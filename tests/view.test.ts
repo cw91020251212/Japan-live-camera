@@ -40,6 +40,7 @@ describe("viewModel", () => {
     expect(view.title).toBe("日本公開鏡頭");
     expect(view.html).toContain('data-view="home"');
     expect(view.html).not.toContain("region-card");
+    expect(view.html).toContain('class="atlas-top-link" href="./atlas/"');
     expect(view.bounds).toEqual([122.9, 24.0, 146.0, 45.6]);
     expect(view.markers.map((marker) => marker.label)).toContain("東北");
     expect(view.markers.find((marker) => marker.id === "tohoku")?.live).toBe(1);
