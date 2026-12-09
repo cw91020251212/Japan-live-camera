@@ -1,0 +1,24 @@
+/* Camera-map discovery is deliberately distinct from the geography picker. */
+.home-main .hero-inner .home-start { flex-wrap: wrap; column-gap: .25rem; row-gap: 0; }
+.home-main .hero-inner .home-start .home-map-entry {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .2rem .18rem;
+  min-width: 0;
+  min-height: 44px;
+  padding: .2rem .2rem;
+  border: 1px solid #9e6653;
+  border-radius: .3rem;
+  color: #81331f;
+  background: #fff9ee;
+  font-size: .75rem;
+  font-weight: 650;
+  text-decoration: none;
+  line-height: 1.4;
+}
+.home-map-entry svg { display: block; flex: 0 0 24px; width: 24px; height: 24px; }
+.home-map-entry .live-cam-label { white-space: nowrap; font-size: .72rem; font-weight: 750; letter-spacing: .015em; }
+.site-header nav a[href='/map/all'] svg { flex: 0 0 24px; width: 24px; height: 24px; }
+.pf-map-link { display: inline-flex; align-items: center; flex-wrap: wrap; gap: .35rem; }
+.pf-map-link svg { flex: 0 0 24px; }

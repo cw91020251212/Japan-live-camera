@@ -1,0 +1,6 @@
+.yt-poster{display:block;position:relative;isolation:isolate;overflow:hidden;aspect-ratio:16/9;background:#e9ece5;border-radius:.3rem;color:#283b32;max-width:100%;min-width:0;}
+.yt-poster-list{width:6.5rem;flex:0 0 auto;}
+.yt-poster-detail{width:100%;}
+.yt-poster img{display:block;width:100%;height:100%;object-fit:cover;}
+.yt-poster .yt-poster-fallback{position:absolute;inset:0;display:grid;place-content:center;padding:.25rem;text-align:center;font-size:.9rem;line-height:1.4;font-weight:650;white-space:normal;}
+.yt-poster [hidden]{display:none!important;}

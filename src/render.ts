@@ -24,7 +24,7 @@ export function renderHome(counts: { id: string; label: string; live: number; do
         `<a class="region-card" href="#/${escapeHtml(count.id)}"><span class="region-name">${escapeHtml(count.label)}</span><span>${count.live} 有畫面</span><span>${count.doors} 官方入口</span></a>`,
     )
     .join("");
-  return `<main class="home" data-view="home"><h1>Live Camera</h1><p class="subtitle">日本公開鏡頭</p><nav class="regions">${cards}</nav></main>`;
+  return `<main class="home" data-view="home"><h1>Live Camera</h1><p class="subtitle">日本公開鏡頭</p><p class="atlas-entry"><a href="./atlas/">街觀日本：睇風景相、揀縣搵景點 →</a></p><nav class="regions">${cards}</nav></main>`;
 }
 
 export function renderSheet(camera: Camera): string {

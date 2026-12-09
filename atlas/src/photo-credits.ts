@@ -1,0 +1,50 @@
+import './style.css';
+import './reading.css';
+import './explore-priority.css';
+import { bindReadingSize } from './reading-size';
+
+const control = document.querySelector<HTMLButtonElement>('.reading-trigger');
+if (control) bindReadingSize(control);
+
+function makeLink(label: string, href: string): HTMLAnchorElement {
+  const a = document.createElement('a');
+  a.href = href;
+  a.textContent = label;
+  a.target = '_blank';
+  a.rel = 'noopener noreferrer';
+  return a;
+}
+
+const disclosure = document.querySelector<HTMLDetailsElement>('#credit-prefectures');
+let rendered = false;
+disclosure?.addEventListener('toggle', async () => {
+  if (!disclosure.open || rendered) return;
+  const list = document.getElementById('prefecture-photo-credits');
+  if (!list) return;
+  rendered = true;
+  try {
+    const [{ PREFECTURES }, { getPrefectureProfile }, { getExtraPhotos }] = await Promise.all([
+      import('./regions'), import('./prefecture-profiles'), import('./extra-photos'),
+    ]);
+    const items = document.createDocumentFragment();
+    function add(place: string, title: string, author: string, source: string, licenseText: string, license?: string) {
+      const li = document.createElement('li');
+      const location = document.createElement('strong');
+      location.textContent = place;
+      li.append(location, ` — ${title}，`, makeLink(author, source));
+      if (license) li.append(' · ', makeLink(licenseText, license));
+      items.append(li);
+    }
+    for (const pref of PREFECTURES) {
+      const photo = getPrefectureProfile(pref.code).photo;
+      if (photo) add(pref.zh, photo.alt, photo.credit, photo.creditUrl, '授權條款', photo.licenseUrl);
+      for (const extra of getExtraPhotos(pref.code)) {
+        add(pref.zh, extra.caption, extra.author, extra.sourceUrl, extra.license, extra.licenseUrl);
+      }
+    }
+    list.replaceChildren(items);
+  } catch {
+    rendered = false;
+    list.textContent = '未能載入出處。請重新展開，或使用各縣相片下方的出處連結。';
+  }
+});

@@ -1,0 +1,895 @@
+[
+  {
+    "code": "01",
+    "slug": "hokkaido",
+    "url": "https://www.japan.travel/tw/destinations/hokkaido/hokkaido/",
+    "title": "北海道 | 北海道 | Destinations | Travel Japan - 日本觀光局（官方網站）",
+    "fetchedUrl": "https://www.japan.travel/tw/destinations/hokkaido/hokkaido/?language=tw",
+    "selectedCards": [
+      {
+        "name": "五稜郭塔",
+        "url": "https://www.japan.travel/tw/spot/1903/",
+        "discoveredOn": "https://www.japan.travel/tw/destinations/hokkaido/hokkaido/"
+      },
+      {
+        "name": "札幌啤酒博物館",
+        "url": "https://www.japan.travel/tw/spot/1922/",
+        "discoveredOn": "https://www.japan.travel/tw/destinations/hokkaido/hokkaido/"
+      }
+    ]
+  },
+  {
+    "code": "02",
+    "slug": "aomori",
+    "url": "https://www.japan.travel/tw/destinations/tohoku/aomori/",
+    "title": "青森 | 東北 | Destinations | Travel Japan - 日本觀光局（官方網站）",
+    "fetchedUrl": "https://www.japan.travel/tw/destinations/tohoku/aomori/?language=tw",
+    "selectedCards": [
+      {
+        "name": "弘前城",
+        "url": "https://www.japan.travel/tw/spot/1836/",
+        "discoveredOn": "https://www.japan.travel/tw/destinations/tohoku/aomori/"
+      },
+      {
+        "name": "青森縣立美術館",
+        "url": "https://www.japan.travel/tw/spot/1847/",
+        "discoveredOn": "https://www.japan.travel/tw/destinations/tohoku/aomori/"
+      }
+    ]
+  },
+  {
+    "code": "03",
+    "slug": "iwate",
+    "url": "https://www.japan.travel/tw/destinations/tohoku/iwate/",
+    "title": "岩手 | 東北 | Destinations | Travel Japan - 日本觀光局（官方網站）",
+    "fetchedUrl": "https://www.japan.travel/tw/destinations/tohoku/iwate/?language=tw",
+    "selectedCards": [
+      {
+        "name": "龍泉洞",
+        "url": "https://www.japan.travel/tw/spot/1814/",
+        "discoveredOn": "https://www.japan.travel/tw/destinations/tohoku/iwate/"
+      },
+      {
+        "name": "淨土之濱",
+        "url": "https://www.japan.travel/tw/spot/1815/",
+        "discoveredOn": "https://www.japan.travel/tw/destinations/tohoku/iwate/"
+      }
+    ]
+  },
+  {
+    "code": "04",
+    "slug": "miyagi",
+    "url": "https://www.japan.travel/tw/destinations/tohoku/miyagi/",
+    "title": "宮城 | 東北 | Destinations | Travel Japan - 日本觀光局（官方網站）",
+    "fetchedUrl": "https://www.japan.travel/tw/destinations/tohoku/miyagi/?language=tw",
+    "selectedCards": [
+      {
+        "name": "松島",
+        "url": "https://www.japan.travel/tw/spot/2127/",
+        "discoveredOn": "https://www.japan.travel/tw/destinations/tohoku/miyagi/"
+      },
+      {
+        "name": "宮城藏王狐狸村",
+        "url": "https://www.japan.travel/tw/spot/1773/",
+        "discoveredOn": "https://www.japan.travel/tw/destinations/tohoku/miyagi/"
+      }
+    ]
+  },
+  {
+    "code": "05",
+    "slug": "akita",
+    "url": "https://www.japan.travel/tw/destinations/tohoku/akita/",
+    "title": "秋田 | 東北 | Destinations | Travel Japan - 日本觀光局（官方網站）",
+    "fetchedUrl": "https://www.japan.travel/tw/destinations/tohoku/akita/?language=tw",
+    "selectedCards": [
+      {
+        "name": "角館町",
+        "url": "https://www.japan.travel/tw/spot/2135/",
+        "discoveredOn": "https://www.japan.travel/tw/destinations/tohoku/akita/"
+      },
+      {
+        "name": "抱返溪谷",
+        "url": "https://www.japan.travel/tw/spot/1821/",
+        "discoveredOn": "https://www.japan.travel/tw/destinations/tohoku/akita/"
+      }
+    ]
+  },
+  {
+    "code": "06",
+    "slug": "yamagata",
+    "url": "https://www.japan.travel/tw/destinations/tohoku/yamagata/",
+    "title": "山形 | 東北 | Destinations | Travel Japan - 日本觀光局（官方網站）",
+    "fetchedUrl": "https://www.japan.travel/tw/destinations/tohoku/yamagata/?language=tw",
+    "selectedCards": [
+      {
+        "name": "十六羅漢岩",
+        "url": "https://www.japan.travel/tw/spot/433/",
+        "discoveredOn": "https://www.japan.travel/tw/destinations/tohoku/yamagata/"
+      },
+      {
+        "name": "加茂水族館",
+        "url": "https://www.japan.travel/tw/spot/1790/",
+        "discoveredOn": "https://www.japan.travel/tw/destinations/tohoku/yamagata/"
+      }
+    ]
+  },
+  {
+    "code": "07",
+    "slug": "fukushima",
+    "url": "https://www.japan.travel/tw/destinations/tohoku/fukushima/",
+    "title": "福島 | 東北 | Destinations | Travel Japan - 日本觀光局（官方網站）",
+    "fetchedUrl": "https://www.japan.travel/tw/destinations/tohoku/fukushima/?language=tw",
+    "selectedCards": [
+      {
+        "name": "大內宿",
+        "url": "https://www.japan.travel/tw/spot/1759/",
+        "discoveredOn": "https://www.japan.travel/tw/destinations/tohoku/fukushima/"
+      },
+      {
+        "name": "鶴之城公園",
+        "url": "https://www.japan.travel/tw/spot/658/",
+        "discoveredOn": "https://www.japan.travel/tw/destinations/tohoku/fukushima/"
+      }
+    ]
+  },
+  {
+    "code": "08",
+    "slug": "ibaraki",
+    "url": "https://www.japan.travel/tw/destinations/kanto/ibaraki/",
+    "title": "茨城 | 關東 | Destinations | Travel Japan - 日本觀光局（官方網站）",
+    "fetchedUrl": "https://www.japan.travel/tw/destinations/kanto/ibaraki/?language=tw",
+    "selectedCards": [
+      {
+        "name": "筑波宇宙中心",
+        "url": "https://www.japan.travel/tw/spot/1453/",
+        "discoveredOn": "https://www.japan.travel/tw/destinations/kanto/ibaraki/"
+      },
+      {
+        "name": "偕樂園",
+        "url": "https://www.japan.travel/tw/spot/1469/",
+        "discoveredOn": "https://www.japan.travel/tw/destinations/kanto/ibaraki/"
+      }
+    ]
+  },
+  {
+    "code": "09",
+    "slug": "tochigi",
+    "url": "https://www.japan.travel/tw/destinations/kanto/tochigi/",
+    "title": "栃木 | 關東 | Destinations | Travel Japan - 日本觀光局（官方網站）",
+    "fetchedUrl": "https://www.japan.travel/tw/destinations/kanto/tochigi/?language=tw",
+    "selectedCards": [
+      {
+        "name": "日光東照宮",
+        "url": "https://www.japan.travel/tw/spot/1482/",
+        "discoveredOn": "https://www.japan.travel/tw/destinations/kanto/tochigi/"
+      },
+      {
+        "name": "中禪寺湖",
+        "url": "https://www.japan.travel/tw/spot/1484/",
+        "discoveredOn": "https://www.japan.travel/tw/destinations/kanto/tochigi/"
+      }
+    ]
+  },
+  {
+    "code": "10",
+    "slug": "gunma",
+    "url": "https://www.japan.travel/tw/destinations/kanto/gunma/",
+    "title": "群馬 | 關東 | Destinations | Travel Japan - 日本觀光局（官方網站）",
+    "fetchedUrl": "https://www.japan.travel/tw/destinations/kanto/gunma/?language=tw",
+    "selectedCards": [
+      {
+        "name": "草津溫泉",
+        "url": "https://www.japan.travel/tw/spot/1518/",
+        "discoveredOn": "https://www.japan.travel/tw/destinations/kanto/gunma/"
+      },
+      {
+        "name": "伊香保溫泉",
+        "url": "https://www.japan.travel/tw/spot/311/",
+        "discoveredOn": "https://www.japan.travel/tw/destinations/kanto/gunma/"
+      }
+    ]
+  },
+  {
+    "code": "11",
+    "slug": "saitama",
+    "url": "https://www.japan.travel/tw/destinations/kanto/saitama/",
+    "title": "埼玉 | 關東 | Destinations | Travel Japan - 日本觀光局（官方網站）",
+    "fetchedUrl": "https://www.japan.travel/tw/destinations/kanto/saitama/?language=tw",
+    "selectedCards": [
+      {
+        "name": "鐵道博物館",
+        "url": "https://www.japan.travel/tw/spot/321/",
+        "discoveredOn": "https://www.japan.travel/tw/destinations/kanto/saitama/"
+      },
+      {
+        "name": "首都圈外郭放水路",
+        "url": "https://www.japan.travel/tw/spot/1524/",
+        "discoveredOn": "https://www.japan.travel/tw/destinations/kanto/saitama/"
+      }
+    ]
+  },
+  {
+    "code": "12",
+    "slug": "chiba",
+    "url": "https://www.japan.travel/tw/destinations/kanto/chiba/",
+    "title": "千葉 | 關東 | Destinations | Travel Japan - 日本觀光局（官方網站）",
+    "fetchedUrl": "https://www.japan.travel/tw/destinations/kanto/chiba/?language=tw",
+    "selectedCards": [
+      {
+        "name": "成田山新勝寺",
+        "url": "https://www.japan.travel/tw/spot/1549/",
+        "discoveredOn": "https://www.japan.travel/tw/destinations/kanto/chiba/"
+      },
+      {
+        "name": "鋸山",
+        "url": "https://www.japan.travel/tw/spot/2187/",
+        "discoveredOn": "https://www.japan.travel/tw/destinations/kanto/chiba/"
+      }
+    ]
+  },
+  {
+    "code": "13",
+    "slug": "tokyo",
+    "url": "https://www.japan.travel/tw/destinations/kanto/tokyo/",
+    "title": "東京 | 關東 | Destinations | Travel Japan - 日本觀光局（官方網站）",
+    "fetchedUrl": "https://www.japan.travel/tw/destinations/kanto/tokyo/?language=tw",
+    "selectedCards": [
+      {
+        "name": "東京車站",
+        "url": "https://www.japan.travel/tw/spot/1710/",
+        "discoveredOn": "https://www.japan.travel/tw/destinations/kanto/tokyo/"
+      },
+      {
+        "name": "歌舞伎座",
+        "url": "https://www.japan.travel/tw/spot/1729/",
+        "discoveredOn": "https://www.japan.travel/tw/destinations/kanto/tokyo/"
+      }
+    ]
+  },
+  {
+    "code": "14",
+    "slug": "kanagawa",
+    "url": "https://www.japan.travel/tw/destinations/kanto/kanagawa/",
+    "title": "神奈川 | 關東 | Destinations | Travel Japan - 日本觀光局（官方網站）",
+    "fetchedUrl": "https://www.japan.travel/tw/destinations/kanto/kanagawa/?language=tw",
+    "selectedCards": [
+      {
+        "name": "蘆之湖",
+        "url": "https://www.japan.travel/tw/spot/1569/",
+        "discoveredOn": "https://www.japan.travel/tw/destinations/kanto/kanagawa/"
+      },
+      {
+        "name": "鎌倉大佛",
+        "url": "https://www.japan.travel/tw/spot/1588/",
+        "discoveredOn": "https://www.japan.travel/tw/destinations/kanto/kanagawa/"
+      }
+    ]
+  },
+  {
+    "code": "15",
+    "slug": "niigata",
+    "url": "https://www.japan.travel/tw/destinations/hokuriku-shinetsu/niigata/",
+    "title": "新潟 | 北陸信越 | Destinations | Travel Japan - 日本觀光局（官方網站）",
+    "fetchedUrl": "https://www.japan.travel/tw/destinations/hokuriku-shinetsu/niigata/?language=tw",
+    "selectedCards": [
+      {
+        "name": "苗場滑雪場",
+        "url": "https://www.japan.travel/tw/spot/1447/",
+        "discoveredOn": "https://www.japan.travel/tw/destinations/hokuriku-shinetsu/niigata/"
+      },
+      {
+        "name": "妙高杉之原滑雪場",
+        "url": "https://www.japan.travel/tw/spot/1438/",
+        "discoveredOn": "https://www.japan.travel/tw/destinations/hokuriku-shinetsu/niigata/"
+      }
+    ]
+  },
+  {
+    "code": "16",
+    "slug": "toyama",
+    "url": "https://www.japan.travel/tw/destinations/hokuriku-shinetsu/toyama/",
+    "title": "富山 | 北陸信越 | Destinations | Travel Japan - 日本觀光局（官方網站）",
+    "fetchedUrl": "https://www.japan.travel/tw/destinations/hokuriku-shinetsu/toyama/?language=tw",
+    "selectedCards": [
+      {
+        "name": "黑部峽谷",
+        "url": "https://www.japan.travel/tw/spot/248/",
+        "discoveredOn": "https://www.japan.travel/tw/destinations/hokuriku-shinetsu/toyama/"
+      },
+      {
+        "name": "高岡古城公園",
+        "url": "https://www.japan.travel/tw/spot/1410/",
+        "discoveredOn": "https://www.japan.travel/tw/destinations/hokuriku-shinetsu/toyama/"
+      }
+    ]
+  },
+  {
+    "code": "17",
+    "slug": "ishikawa",
+    "url": "https://www.japan.travel/tw/destinations/hokuriku-shinetsu/ishikawa/",
+    "title": "石川 | 北陸信越 | Destinations | Travel Japan - 日本觀光局（官方網站）",
+    "fetchedUrl": "https://www.japan.travel/tw/destinations/hokuriku-shinetsu/ishikawa/?language=tw",
+    "selectedCards": [
+      {
+        "name": "兼六園",
+        "url": "https://www.japan.travel/tw/spot/1399/",
+        "discoveredOn": "https://www.japan.travel/tw/destinations/hokuriku-shinetsu/ishikawa/"
+      },
+      {
+        "name": "東山東茶屋街",
+        "url": "https://www.japan.travel/tw/spot/1405/",
+        "discoveredOn": "https://www.japan.travel/tw/destinations/hokuriku-shinetsu/ishikawa/"
+      }
+    ]
+  },
+  {
+    "code": "18",
+    "slug": "fukui",
+    "url": "https://www.japan.travel/tw/destinations/hokuriku-shinetsu/fukui/",
+    "title": "福井 | 北陸信越 | Destinations | Travel Japan - 日本觀光局（官方網站）",
+    "fetchedUrl": "https://www.japan.travel/tw/destinations/hokuriku-shinetsu/fukui/?language=tw",
+    "selectedCards": [
+      {
+        "name": "東尋坊",
+        "url": "https://www.japan.travel/tw/spot/1380/",
+        "discoveredOn": "https://www.japan.travel/tw/destinations/hokuriku-shinetsu/fukui/"
+      },
+      {
+        "name": "福井縣立恐龍博物館",
+        "url": "https://www.japan.travel/tw/spot/1384/",
+        "discoveredOn": "https://www.japan.travel/tw/destinations/hokuriku-shinetsu/fukui/"
+      }
+    ]
+  },
+  {
+    "code": "19",
+    "slug": "yamanashi",
+    "url": "https://www.japan.travel/tw/destinations/tokai/yamanashi/",
+    "title": "山梨 | 東海 | Destinations | Travel Japan - 日本觀光局（官方網站）",
+    "fetchedUrl": "https://www.japan.travel/tw/destinations/tokai/yamanashi/?language=tw",
+    "selectedCards": [
+      {
+        "name": "河口湖",
+        "url": "https://www.japan.travel/tw/spot/1329/",
+        "discoveredOn": "https://www.japan.travel/tw/destinations/tokai/yamanashi/"
+      },
+      {
+        "name": "富士急高原樂園",
+        "url": "https://www.japan.travel/tw/spot/1332/",
+        "discoveredOn": "https://www.japan.travel/tw/destinations/tokai/yamanashi/"
+      }
+    ]
+  },
+  {
+    "code": "20",
+    "slug": "nagano",
+    "url": "https://www.japan.travel/tw/destinations/hokuriku-shinetsu/nagano/",
+    "title": "長野 | 北陸信越 | Destinations | Travel Japan - 日本觀光局（官方網站）",
+    "fetchedUrl": "https://www.japan.travel/tw/destinations/hokuriku-shinetsu/nagano/?language=tw",
+    "selectedCards": [
+      {
+        "name": "善光寺",
+        "url": "https://www.japan.travel/tw/spot/1338/",
+        "discoveredOn": "https://www.japan.travel/tw/destinations/hokuriku-shinetsu/nagano/"
+      },
+      {
+        "name": "松本城",
+        "url": "https://www.japan.travel/tw/spot/1356/",
+        "discoveredOn": "https://www.japan.travel/tw/destinations/hokuriku-shinetsu/nagano/matsumoto-and-around/"
+      }
+    ]
+  },
+  {
+    "code": "21",
+    "slug": "gifu",
+    "url": "https://www.japan.travel/tw/destinations/tokai/gifu/",
+    "title": "岐阜 | 東海 | Destinations | Travel Japan - 日本觀光局（官方網站）",
+    "fetchedUrl": "https://www.japan.travel/tw/destinations/tokai/gifu/?language=tw",
+    "selectedCards": [
+      {
+        "name": "白川鄉",
+        "url": "https://www.japan.travel/tw/spot/2031/",
+        "discoveredOn": "https://www.japan.travel/tw/destinations/tokai/gifu/"
+      },
+      {
+        "name": "莫內之池",
+        "url": "https://www.japan.travel/tw/spot/154/",
+        "discoveredOn": "https://www.japan.travel/tw/destinations/tokai/gifu/"
+      }
+    ]
+  },
+  {
+    "code": "22",
+    "slug": "shizuoka",
+    "url": "https://www.japan.travel/tw/destinations/tokai/shizuoka/",
+    "title": "靜岡 | 東海 | Destinations | Travel Japan - 日本觀光局（官方網站）",
+    "fetchedUrl": "https://www.japan.travel/tw/destinations/tokai/shizuoka/?language=tw",
+    "selectedCards": [
+      {
+        "name": "航空自衛隊濱松宣傳館",
+        "url": "https://www.japan.travel/tw/spot/1298/",
+        "discoveredOn": "https://www.japan.travel/tw/destinations/tokai/shizuoka/"
+      },
+      {
+        "name": "修禪寺",
+        "url": "https://www.japan.travel/tw/spot/1287/",
+        "discoveredOn": "https://www.japan.travel/tw/destinations/tokai/shizuoka/"
+      }
+    ]
+  },
+  {
+    "code": "23",
+    "slug": "aichi",
+    "url": "https://www.japan.travel/tw/destinations/tokai/aichi/",
+    "title": "愛知 | 東海 | Destinations | Travel Japan - 日本觀光局（官方網站）",
+    "fetchedUrl": "https://www.japan.travel/tw/destinations/tokai/aichi/?language=tw",
+    "selectedCards": [
+      {
+        "name": "名古屋城",
+        "url": "https://www.japan.travel/tw/spot/1241/",
+        "discoveredOn": "https://www.japan.travel/tw/destinations/tokai/aichi/"
+      },
+      {
+        "name": "磁浮鐵道館",
+        "url": "https://www.japan.travel/tw/spot/1228/",
+        "discoveredOn": "https://www.japan.travel/tw/destinations/tokai/aichi/"
+      }
+    ]
+  },
+  {
+    "code": "24",
+    "slug": "mie",
+    "url": "https://www.japan.travel/tw/destinations/tokai/mie/",
+    "title": "三重 | 東海 | Destinations | Travel Japan - 日本觀光局（官方網站）",
+    "fetchedUrl": "https://www.japan.travel/tw/destinations/tokai/mie/?language=tw",
+    "selectedCards": [
+      {
+        "name": "伊勢神宮內宮",
+        "url": "https://www.japan.travel/tw/spot/1210/",
+        "discoveredOn": "https://www.japan.travel/tw/destinations/tokai/mie/"
+      },
+      {
+        "name": "伊賀流忍者博物館",
+        "url": "https://www.japan.travel/tw/spot/1212/",
+        "discoveredOn": "https://www.japan.travel/tw/destinations/tokai/mie/"
+      }
+    ]
+  },
+  {
+    "code": "25",
+    "slug": "shiga",
+    "url": "https://www.japan.travel/tw/destinations/kansai/shiga/",
+    "title": "滋賀 | 關西 | Destinations | Travel Japan - 日本觀光局（官方網站）",
+    "fetchedUrl": "https://www.japan.travel/tw/destinations/kansai/shiga/?language=tw",
+    "selectedCards": [
+      {
+        "name": "彥根城",
+        "url": "https://www.japan.travel/tw/spot/1076/",
+        "discoveredOn": "https://www.japan.travel/tw/destinations/kansai/shiga/"
+      },
+      {
+        "name": "甲賀之里忍術村",
+        "url": "https://www.japan.travel/tw/spot/1057/",
+        "discoveredOn": "https://www.japan.travel/tw/destinations/kansai/shiga/"
+      }
+    ]
+  },
+  {
+    "code": "26",
+    "slug": "kyoto",
+    "url": "https://www.japan.travel/tw/destinations/kansai/kyoto/",
+    "title": "京都 | 關西 | Destinations | Travel Japan - 日本觀光局（官方網站）",
+    "fetchedUrl": "https://www.japan.travel/tw/destinations/kansai/kyoto/?language=tw",
+    "selectedCards": [
+      {
+        "name": "清水寺",
+        "url": "https://www.japan.travel/tw/spot/2199/",
+        "discoveredOn": "https://www.japan.travel/tw/destinations/kansai/kyoto/"
+      },
+      {
+        "name": "將軍塚青龍殿",
+        "url": "https://www.japan.travel/tw/spot/1173/",
+        "discoveredOn": "https://www.japan.travel/tw/destinations/kansai/kyoto/"
+      }
+    ]
+  },
+  {
+    "code": "27",
+    "slug": "osaka",
+    "url": "https://www.japan.travel/tw/destinations/kansai/osaka/",
+    "title": "大阪 | 關西 | Destinations | Travel Japan - 日本觀光局（官方網站）",
+    "fetchedUrl": "https://www.japan.travel/tw/destinations/kansai/osaka/?language=tw",
+    "selectedCards": [
+      {
+        "name": "通天閣",
+        "url": "https://www.japan.travel/tw/spot/1100/",
+        "discoveredOn": "https://www.japan.travel/tw/destinations/kansai/osaka/"
+      },
+      {
+        "name": "海遊館",
+        "url": "https://www.japan.travel/tw/spot/1113/",
+        "discoveredOn": "https://www.japan.travel/tw/destinations/kansai/osaka/"
+      }
+    ]
+  },
+  {
+    "code": "28",
+    "slug": "hyogo",
+    "url": "https://www.japan.travel/tw/destinations/kansai/hyogo/",
+    "title": "兵庫 | 關西 | Destinations | Travel Japan - 日本觀光局（官方網站）",
+    "fetchedUrl": "https://www.japan.travel/tw/destinations/kansai/hyogo/?language=tw",
+    "selectedCards": [
+      {
+        "name": "竹田城舊址",
+        "url": "https://www.japan.travel/tw/spot/1023/",
+        "discoveredOn": "https://www.japan.travel/tw/destinations/kansai/hyogo/"
+      },
+      {
+        "name": "姬路城",
+        "url": "https://www.japan.travel/tw/spot/1030/",
+        "discoveredOn": "https://www.japan.travel/tw/destinations/kansai/hyogo/"
+      }
+    ]
+  },
+  {
+    "code": "29",
+    "slug": "nara",
+    "url": "https://www.japan.travel/tw/destinations/kansai/nara/",
+    "title": "奈良 | 關西 | Destinations | Travel Japan - 日本觀光局（官方網站）",
+    "fetchedUrl": "https://www.japan.travel/tw/destinations/kansai/nara/?language=tw",
+    "selectedCards": [
+      {
+        "name": "春日大社",
+        "url": "https://www.japan.travel/tw/spot/1013/",
+        "discoveredOn": "https://www.japan.travel/tw/destinations/kansai/nara/"
+      },
+      {
+        "name": "興福寺",
+        "url": "https://www.japan.travel/tw/spot/1012/",
+        "discoveredOn": "https://www.japan.travel/tw/destinations/kansai/nara/"
+      }
+    ]
+  },
+  {
+    "code": "30",
+    "slug": "wakayama",
+    "url": "https://www.japan.travel/tw/destinations/kansai/wakayama/",
+    "title": "和歌山 | 關西 | Destinations | Travel Japan - 日本觀光局（官方網站）",
+    "fetchedUrl": "https://www.japan.travel/tw/destinations/kansai/wakayama/?language=tw",
+    "selectedCards": [
+      {
+        "name": "熊野本宮大社",
+        "url": "https://www.japan.travel/tw/spot/980/",
+        "discoveredOn": "https://www.japan.travel/tw/destinations/kansai/wakayama/"
+      },
+      {
+        "name": "奧之院",
+        "url": "https://www.japan.travel/tw/spot/974/",
+        "discoveredOn": "https://www.japan.travel/tw/destinations/kansai/wakayama/"
+      }
+    ]
+  },
+  {
+    "code": "31",
+    "slug": "tottori",
+    "url": "https://www.japan.travel/tw/destinations/chugoku/tottori/",
+    "title": "鳥取 | 中國 | Destinations | Travel Japan - 日本觀光局（官方網站）",
+    "fetchedUrl": "https://www.japan.travel/tw/destinations/chugoku/tottori/?language=tw",
+    "selectedCards": [
+      {
+        "name": "鳥取砂丘",
+        "url": "https://www.japan.travel/tw/spot/949/",
+        "discoveredOn": "https://www.japan.travel/tw/destinations/chugoku/tottori/"
+      },
+      {
+        "name": "鳥取砂丘砂之美術館",
+        "url": "https://www.japan.travel/tw/spot/951/",
+        "discoveredOn": "https://www.japan.travel/tw/destinations/chugoku/tottori/"
+      }
+    ]
+  },
+  {
+    "code": "32",
+    "slug": "shimane",
+    "url": "https://www.japan.travel/tw/destinations/chugoku/shimane/",
+    "title": "島根 | 中國 | Destinations | Travel Japan - 日本觀光局（官方網站）",
+    "fetchedUrl": "https://www.japan.travel/tw/destinations/chugoku/shimane/?language=tw",
+    "selectedCards": [
+      {
+        "name": "石見銀山",
+        "url": "https://www.japan.travel/tw/spot/928/",
+        "discoveredOn": "https://www.japan.travel/tw/destinations/chugoku/shimane/"
+      },
+      {
+        "name": "松江城",
+        "url": "https://www.japan.travel/tw/spot/933/",
+        "discoveredOn": "https://www.japan.travel/tw/destinations/chugoku/shimane/"
+      }
+    ]
+  },
+  {
+    "code": "33",
+    "slug": "okayama",
+    "url": "https://www.japan.travel/tw/destinations/chugoku/okayama/",
+    "title": "岡山 | 中國 | Destinations | Travel Japan - 日本觀光局（官方網站）",
+    "fetchedUrl": "https://www.japan.travel/tw/destinations/chugoku/okayama/?language=tw",
+    "selectedCards": [
+      {
+        "name": "備中松山城",
+        "url": "https://www.japan.travel/tw/spot/904/",
+        "discoveredOn": "https://www.japan.travel/tw/destinations/chugoku/okayama/"
+      },
+      {
+        "name": "岡山後樂園",
+        "url": "https://www.japan.travel/tw/spot/916/",
+        "discoveredOn": "https://www.japan.travel/tw/destinations/chugoku/okayama/"
+      }
+    ]
+  },
+  {
+    "code": "34",
+    "slug": "hiroshima",
+    "url": "https://www.japan.travel/tw/destinations/chugoku/hiroshima/",
+    "title": "廣島 | 中國 | Destinations | Travel Japan - 日本觀光局（官方網站）",
+    "fetchedUrl": "https://www.japan.travel/tw/destinations/chugoku/hiroshima/?language=tw",
+    "selectedCards": [
+      {
+        "name": "嚴島神社",
+        "url": "https://www.japan.travel/tw/spot/887/",
+        "discoveredOn": "https://www.japan.travel/tw/destinations/chugoku/hiroshima/"
+      },
+      {
+        "name": "廣島原爆圓頂館",
+        "url": "https://www.japan.travel/tw/spot/2202/",
+        "discoveredOn": "https://www.japan.travel/tw/destinations/chugoku/hiroshima/"
+      }
+    ]
+  },
+  {
+    "code": "35",
+    "slug": "yamaguchi",
+    "url": "https://www.japan.travel/tw/destinations/chugoku/yamaguchi/",
+    "title": "山口 | 中國 | Destinations | Travel Japan - 日本觀光局（官方網站）",
+    "fetchedUrl": "https://www.japan.travel/tw/destinations/chugoku/yamaguchi/?language=tw",
+    "selectedCards": [
+      {
+        "name": "元乃隅神社",
+        "url": "https://www.japan.travel/tw/spot/866/",
+        "discoveredOn": "https://www.japan.travel/tw/destinations/chugoku/yamaguchi/"
+      },
+      {
+        "name": "角島大橋",
+        "url": "https://www.japan.travel/tw/spot/858/",
+        "discoveredOn": "https://www.japan.travel/tw/destinations/chugoku/yamaguchi/"
+      }
+    ]
+  },
+  {
+    "code": "36",
+    "slug": "tokushima",
+    "url": "https://www.japan.travel/tw/destinations/shikoku/tokushima/",
+    "title": "德島 | 四國 | Destinations | Travel Japan - 日本觀光局（官方網站）",
+    "fetchedUrl": "https://www.japan.travel/tw/destinations/shikoku/tokushima/?language=tw",
+    "selectedCards": [
+      {
+        "name": "大步危與小步危",
+        "url": "https://www.japan.travel/tw/spot/849/",
+        "discoveredOn": "https://www.japan.travel/tw/destinations/shikoku/tokushima/"
+      },
+      {
+        "name": "祖谷蔓橋",
+        "url": "https://www.japan.travel/tw/spot/851/",
+        "discoveredOn": "https://www.japan.travel/tw/destinations/shikoku/tokushima/"
+      }
+    ]
+  },
+  {
+    "code": "37",
+    "slug": "kagawa",
+    "url": "https://www.japan.travel/tw/destinations/shikoku/kagawa/",
+    "title": "香川 | 四國 | Destinations | Travel Japan - 日本觀光局（官方網站）",
+    "fetchedUrl": "https://www.japan.travel/tw/destinations/shikoku/kagawa/?language=tw",
+    "selectedCards": [
+      {
+        "name": "直島",
+        "url": "https://www.japan.travel/tw/spot/220/",
+        "discoveredOn": "https://www.japan.travel/tw/destinations/shikoku/kagawa/"
+      },
+      {
+        "name": "栗林公園",
+        "url": "https://www.japan.travel/tw/spot/833/",
+        "discoveredOn": "https://www.japan.travel/tw/destinations/shikoku/kagawa/"
+      }
+    ]
+  },
+  {
+    "code": "38",
+    "slug": "ehime",
+    "url": "https://www.japan.travel/tw/destinations/shikoku/ehime/",
+    "title": "愛媛 | 四國 | Destinations | Travel Japan - 日本觀光局（官方網站）",
+    "fetchedUrl": "https://www.japan.travel/tw/destinations/shikoku/ehime/?language=tw",
+    "selectedCards": [
+      {
+        "name": "道後溫泉",
+        "url": "https://www.japan.travel/tw/spot/821/",
+        "discoveredOn": "https://www.japan.travel/tw/destinations/shikoku/ehime/"
+      },
+      {
+        "name": "大洲城",
+        "url": "https://www.japan.travel/tw/spot/242/",
+        "discoveredOn": "https://www.japan.travel/tw/destinations/shikoku/ehime/"
+      }
+    ]
+  },
+  {
+    "code": "39",
+    "slug": "kochi",
+    "url": "https://www.japan.travel/tw/destinations/shikoku/kochi/",
+    "title": "高知 | 四國 | Destinations | Travel Japan - 日本觀光局（官方網站）",
+    "fetchedUrl": "https://www.japan.travel/tw/destinations/shikoku/kochi/?language=tw",
+    "selectedCards": [
+      {
+        "name": "四萬十川",
+        "url": "https://www.japan.travel/tw/spot/799/",
+        "discoveredOn": "https://www.japan.travel/tw/destinations/shikoku/kochi/"
+      },
+      {
+        "name": "足摺岬",
+        "url": "https://www.japan.travel/tw/spot/1975/",
+        "discoveredOn": "https://www.japan.travel/tw/destinations/shikoku/kochi/"
+      }
+    ]
+  },
+  {
+    "code": "40",
+    "slug": "fukuoka",
+    "url": "https://www.japan.travel/tw/destinations/kyushu/fukuoka/",
+    "title": "福岡 | 九州 | Destinations | Travel Japan - 日本觀光局（官方網站）",
+    "fetchedUrl": "https://www.japan.travel/tw/destinations/kyushu/fukuoka/?language=tw",
+    "selectedCards": [
+      {
+        "name": "太宰府天滿宮",
+        "url": "https://www.japan.travel/tw/spot/798/",
+        "discoveredOn": "https://www.japan.travel/tw/destinations/kyushu/fukuoka/"
+      },
+      {
+        "name": "柳川乘船",
+        "url": "https://www.japan.travel/tw/spot/316/",
+        "discoveredOn": "https://www.japan.travel/tw/destinations/kyushu/fukuoka/"
+      }
+    ]
+  },
+  {
+    "code": "41",
+    "slug": "saga",
+    "url": "https://www.japan.travel/tw/destinations/kyushu/saga/",
+    "title": "佐賀 | 九州 | Destinations | Travel Japan - 日本觀光局（官方網站）",
+    "fetchedUrl": "https://www.japan.travel/tw/destinations/kyushu/saga/?language=tw",
+    "selectedCards": [
+      {
+        "name": "吉野里歷史公園",
+        "url": "https://www.japan.travel/tw/spot/757/",
+        "discoveredOn": "https://www.japan.travel/tw/destinations/kyushu/saga/"
+      },
+      {
+        "name": "大川內山",
+        "url": "https://www.japan.travel/tw/spot/322/",
+        "discoveredOn": "https://www.japan.travel/tw/destinations/kyushu/saga/"
+      }
+    ]
+  },
+  {
+    "code": "42",
+    "slug": "nagasaki",
+    "url": "https://www.japan.travel/tw/destinations/kyushu/nagasaki/",
+    "title": "長崎 | 九州 | Destinations | Travel Japan - 日本觀光局（官方網站）",
+    "fetchedUrl": "https://www.japan.travel/tw/destinations/kyushu/nagasaki/?language=tw",
+    "selectedCards": [
+      {
+        "name": "長崎原爆資料館",
+        "url": "https://www.japan.travel/tw/spot/746/",
+        "discoveredOn": "https://www.japan.travel/tw/destinations/kyushu/nagasaki/"
+      },
+      {
+        "name": "端島（軍艦島）",
+        "url": "https://www.japan.travel/tw/spot/752/",
+        "discoveredOn": "https://www.japan.travel/tw/destinations/kyushu/nagasaki/"
+      }
+    ]
+  },
+  {
+    "code": "43",
+    "slug": "kumamoto",
+    "url": "https://www.japan.travel/tw/destinations/kyushu/kumamoto/",
+    "title": "熊本 | 九州 | Destinations | Travel Japan - 日本觀光局（官方網站）",
+    "fetchedUrl": "https://www.japan.travel/tw/destinations/kyushu/kumamoto/?language=tw",
+    "selectedCards": [
+      {
+        "name": "熊本城",
+        "url": "https://www.japan.travel/tw/spot/638/",
+        "discoveredOn": "https://www.japan.travel/tw/destinations/kyushu/kumamoto/"
+      },
+      {
+        "name": "黑川溫泉",
+        "url": "https://www.japan.travel/tw/spot/643/",
+        "discoveredOn": "https://www.japan.travel/tw/destinations/kyushu/kumamoto/"
+      }
+    ]
+  },
+  {
+    "code": "44",
+    "slug": "oita",
+    "url": "https://www.japan.travel/tw/destinations/kyushu/oita/",
+    "title": "大分 | 九州 | Destinations | Travel Japan - 日本觀光局（官方網站）",
+    "fetchedUrl": "https://www.japan.travel/tw/destinations/kyushu/oita/?language=tw",
+    "selectedCards": [
+      {
+        "name": "別府地獄巡禮",
+        "url": "https://www.japan.travel/tw/spot/713/",
+        "discoveredOn": "https://www.japan.travel/tw/destinations/kyushu/oita/"
+      },
+      {
+        "name": "由布院溫泉",
+        "url": "https://www.japan.travel/tw/spot/707/",
+        "discoveredOn": "https://www.japan.travel/tw/destinations/kyushu/oita/"
+      }
+    ]
+  },
+  {
+    "code": "45",
+    "slug": "miyazaki",
+    "url": "https://www.japan.travel/tw/destinations/kyushu/miyazaki/",
+    "title": "宮崎 | 九州 | Destinations | Travel Japan - 日本觀光局（官方網站）",
+    "fetchedUrl": "https://www.japan.travel/tw/destinations/kyushu/miyazaki/?language=tw",
+    "selectedCards": [
+      {
+        "name": "飫肥城下町",
+        "url": "https://www.japan.travel/tw/spot/487/",
+        "discoveredOn": "https://www.japan.travel/tw/destinations/kyushu/miyazaki/"
+      },
+      {
+        "name": "都井岬",
+        "url": "https://www.japan.travel/tw/spot/1951/",
+        "discoveredOn": "https://www.japan.travel/tw/destinations/kyushu/miyazaki/"
+      }
+    ]
+  },
+  {
+    "code": "46",
+    "slug": "kagoshima",
+    "url": "https://www.japan.travel/tw/destinations/kyushu/kagoshima/",
+    "title": "鹿兒島 | 九州 | Destinations | Travel Japan - 日本觀光局（官方網站）",
+    "fetchedUrl": "https://www.japan.travel/tw/destinations/kyushu/kagoshima/?language=tw",
+    "selectedCards": [
+      {
+        "name": "櫻島",
+        "url": "https://www.japan.travel/tw/spot/603/",
+        "discoveredOn": "https://www.japan.travel/tw/destinations/kyushu/kagoshima/"
+      },
+      {
+        "name": "仙巖園",
+        "url": "https://www.japan.travel/tw/spot/602/",
+        "discoveredOn": "https://www.japan.travel/tw/destinations/kyushu/kagoshima/"
+      }
+    ]
+  },
+  {
+    "code": "47",
+    "slug": "okinawa",
+    "url": "https://www.japan.travel/tw/destinations/okinawa/okinawa/",
+    "title": "沖繩 | 沖繩 | Destinations | Travel Japan - 日本觀光局（官方網站）",
+    "fetchedUrl": "https://www.japan.travel/tw/destinations/okinawa/okinawa/?language=tw",
+    "selectedCards": [
+      {
+        "name": "沖繩美麗海水族館",
+        "url": "https://www.japan.travel/tw/spot/581/",
+        "discoveredOn": "https://www.japan.travel/tw/destinations/okinawa/okinawa/"
+      },
+      {
+        "name": "首里城",
+        "url": "https://www.japan.travel/tw/spot/574/",
+        "discoveredOn": "https://www.japan.travel/tw/destinations/okinawa/okinawa/"
+      }
+    ]
+  }
+]

@@ -1,0 +1,284 @@
+[
+  {
+    "code": "01",
+    "url": "https://www.japan.travel/tw/destinations/hokkaido/hokkaido/?language=tw",
+    "title": "北海道 | 北海道 | Destinations | Travel Japan - 日本觀光局（官方網站）",
+    "provenance": "docs/prefecture-sights-inventory.json"
+  },
+  {
+    "code": "02",
+    "url": "https://www.japan.travel/tw/destinations/tohoku/aomori/?language=tw",
+    "title": "青森 | 東北 | Destinations | Travel Japan - 日本觀光局（官方網站）",
+    "provenance": "docs/prefecture-sights-inventory.json"
+  },
+  {
+    "code": "03",
+    "url": "https://www.japan.travel/tw/destinations/tohoku/iwate/?language=tw",
+    "title": "岩手 | 東北 | Destinations | Travel Japan - 日本觀光局（官方網站）",
+    "provenance": "docs/prefecture-sights-inventory.json"
+  },
+  {
+    "code": "04",
+    "url": "https://www.japan.travel/tw/destinations/tohoku/miyagi/?language=tw",
+    "title": "宮城 | 東北 | Destinations | Travel Japan - 日本觀光局（官方網站）",
+    "provenance": "docs/prefecture-sights-inventory.json"
+  },
+  {
+    "code": "05",
+    "url": "https://www.japan.travel/tw/destinations/tohoku/akita/?language=tw",
+    "title": "秋田 | 東北 | Destinations | Travel Japan - 日本觀光局（官方網站）",
+    "provenance": "docs/prefecture-sights-inventory.json"
+  },
+  {
+    "code": "06",
+    "url": "https://www.japan.travel/tw/destinations/tohoku/yamagata/?language=tw",
+    "title": "山形 | 東北 | Destinations | Travel Japan - 日本觀光局（官方網站）",
+    "provenance": "docs/prefecture-sights-inventory.json"
+  },
+  {
+    "code": "07",
+    "url": "https://www.japan.travel/tw/destinations/tohoku/fukushima/?language=tw",
+    "title": "福島 | 東北 | Destinations | Travel Japan - 日本觀光局（官方網站）",
+    "provenance": "docs/prefecture-sights-inventory.json"
+  },
+  {
+    "code": "08",
+    "url": "https://www.japan.travel/tw/destinations/kanto/ibaraki/?language=tw",
+    "title": "茨城 | 關東 | Destinations | Travel Japan - 日本觀光局（官方網站）",
+    "provenance": "docs/prefecture-sights-inventory.json"
+  },
+  {
+    "code": "09",
+    "url": "https://www.japan.travel/tw/destinations/kanto/tochigi/?language=tw",
+    "title": "栃木 | 關東 | Destinations | Travel Japan - 日本觀光局（官方網站）",
+    "provenance": "docs/prefecture-sights-inventory.json"
+  },
+  {
+    "code": "10",
+    "url": "https://www.japan.travel/tw/destinations/kanto/gunma/?language=tw",
+    "title": "群馬 | 關東 | Destinations | Travel Japan - 日本觀光局（官方網站）",
+    "provenance": "docs/prefecture-sights-inventory.json"
+  },
+  {
+    "code": "11",
+    "url": "https://www.japan.travel/tw/destinations/kanto/saitama/?language=tw",
+    "title": "埼玉 | 關東 | Destinations | Travel Japan - 日本觀光局（官方網站）",
+    "provenance": "docs/prefecture-sights-inventory.json"
+  },
+  {
+    "code": "12",
+    "url": "https://www.japan.travel/tw/destinations/kanto/chiba/?language=tw",
+    "title": "千葉 | 關東 | Destinations | Travel Japan - 日本觀光局（官方網站）",
+    "provenance": "docs/prefecture-sights-inventory.json"
+  },
+  {
+    "code": "13",
+    "url": "https://www.japan.travel/tw/destinations/kanto/tokyo/?language=tw",
+    "title": "東京 | 關東 | Destinations | Travel Japan - 日本觀光局（官方網站）",
+    "provenance": "docs/prefecture-sights-inventory.json"
+  },
+  {
+    "code": "14",
+    "url": "https://www.japan.travel/tw/destinations/kanto/kanagawa/?language=tw",
+    "title": "神奈川 | 關東 | Destinations | Travel Japan - 日本觀光局（官方網站）",
+    "provenance": "docs/prefecture-sights-inventory.json"
+  },
+  {
+    "code": "15",
+    "url": "https://www.japan.travel/tw/destinations/hokuriku-shinetsu/niigata/?language=tw",
+    "title": "新潟 | 北陸信越 | Destinations | Travel Japan - 日本觀光局（官方網站）",
+    "provenance": "docs/prefecture-sights-inventory.json"
+  },
+  {
+    "code": "16",
+    "url": "https://www.japan.travel/tw/destinations/hokuriku-shinetsu/toyama/?language=tw",
+    "title": "富山 | 北陸信越 | Destinations | Travel Japan - 日本觀光局（官方網站）",
+    "provenance": "docs/prefecture-sights-inventory.json"
+  },
+  {
+    "code": "17",
+    "url": "https://www.japan.travel/tw/destinations/hokuriku-shinetsu/ishikawa/?language=tw",
+    "title": "石川 | 北陸信越 | Destinations | Travel Japan - 日本觀光局（官方網站）",
+    "provenance": "docs/prefecture-sights-inventory.json"
+  },
+  {
+    "code": "18",
+    "url": "https://www.japan.travel/tw/destinations/hokuriku-shinetsu/fukui/?language=tw",
+    "title": "福井 | 北陸信越 | Destinations | Travel Japan - 日本觀光局（官方網站）",
+    "provenance": "docs/prefecture-sights-inventory.json"
+  },
+  {
+    "code": "19",
+    "url": "https://www.japan.travel/tw/destinations/tokai/yamanashi/?language=tw",
+    "title": "山梨 | 東海 | Destinations | Travel Japan - 日本觀光局（官方網站）",
+    "provenance": "docs/prefecture-sights-inventory.json"
+  },
+  {
+    "code": "20",
+    "url": "https://www.japan.travel/tw/destinations/hokuriku-shinetsu/nagano/?language=tw",
+    "title": "長野 | 北陸信越 | Destinations | Travel Japan - 日本觀光局（官方網站）",
+    "provenance": "docs/prefecture-sights-inventory.json"
+  },
+  {
+    "code": "21",
+    "url": "https://www.japan.travel/tw/destinations/tokai/gifu/?language=tw",
+    "title": "岐阜 | 東海 | Destinations | Travel Japan - 日本觀光局（官方網站）",
+    "provenance": "docs/prefecture-sights-inventory.json"
+  },
+  {
+    "code": "22",
+    "url": "https://www.japan.travel/tw/destinations/tokai/shizuoka/?language=tw",
+    "title": "靜岡 | 東海 | Destinations | Travel Japan - 日本觀光局（官方網站）",
+    "provenance": "docs/prefecture-sights-inventory.json"
+  },
+  {
+    "code": "23",
+    "url": "https://www.japan.travel/tw/destinations/tokai/aichi/?language=tw",
+    "title": "愛知 | 東海 | Destinations | Travel Japan - 日本觀光局（官方網站）",
+    "provenance": "docs/prefecture-sights-inventory.json"
+  },
+  {
+    "code": "24",
+    "url": "https://www.japan.travel/tw/destinations/tokai/mie/?language=tw",
+    "title": "三重 | 東海 | Destinations | Travel Japan - 日本觀光局（官方網站）",
+    "provenance": "docs/prefecture-sights-inventory.json"
+  },
+  {
+    "code": "25",
+    "url": "https://www.japan.travel/tw/destinations/kansai/shiga/?language=tw",
+    "title": "滋賀 | 關西 | Destinations | Travel Japan - 日本觀光局（官方網站）",
+    "provenance": "docs/prefecture-sights-inventory.json"
+  },
+  {
+    "code": "26",
+    "url": "https://www.japan.travel/tw/destinations/kansai/kyoto/?language=tw",
+    "title": "京都 | 關西 | Destinations | Travel Japan - 日本觀光局（官方網站）",
+    "provenance": "docs/prefecture-sights-inventory.json"
+  },
+  {
+    "code": "27",
+    "url": "https://www.japan.travel/tw/destinations/kansai/osaka/?language=tw",
+    "title": "大阪 | 關西 | Destinations | Travel Japan - 日本觀光局（官方網站）",
+    "provenance": "docs/prefecture-sights-inventory.json"
+  },
+  {
+    "code": "28",
+    "url": "https://www.japan.travel/tw/destinations/kansai/hyogo/?language=tw",
+    "title": "兵庫 | 關西 | Destinations | Travel Japan - 日本觀光局（官方網站）",
+    "provenance": "docs/prefecture-sights-inventory.json"
+  },
+  {
+    "code": "29",
+    "url": "https://www.japan.travel/tw/destinations/kansai/nara/?language=tw",
+    "title": "奈良 | 關西 | Destinations | Travel Japan - 日本觀光局（官方網站）",
+    "provenance": "docs/prefecture-sights-inventory.json"
+  },
+  {
+    "code": "30",
+    "url": "https://www.japan.travel/tw/destinations/kansai/wakayama/?language=tw",
+    "title": "和歌山 | 關西 | Destinations | Travel Japan - 日本觀光局（官方網站）",
+    "provenance": "docs/prefecture-sights-inventory.json"
+  },
+  {
+    "code": "31",
+    "url": "https://www.japan.travel/tw/destinations/chugoku/tottori/?language=tw",
+    "title": "鳥取 | 中國 | Destinations | Travel Japan - 日本觀光局（官方網站）",
+    "provenance": "docs/prefecture-sights-inventory.json"
+  },
+  {
+    "code": "32",
+    "url": "https://www.japan.travel/tw/destinations/chugoku/shimane/?language=tw",
+    "title": "島根 | 中國 | Destinations | Travel Japan - 日本觀光局（官方網站）",
+    "provenance": "docs/prefecture-sights-inventory.json"
+  },
+  {
+    "code": "33",
+    "url": "https://www.japan.travel/tw/destinations/chugoku/okayama/?language=tw",
+    "title": "岡山 | 中國 | Destinations | Travel Japan - 日本觀光局（官方網站）",
+    "provenance": "docs/prefecture-sights-inventory.json"
+  },
+  {
+    "code": "34",
+    "url": "https://www.japan.travel/tw/destinations/chugoku/hiroshima/?language=tw",
+    "title": "廣島 | 中國 | Destinations | Travel Japan - 日本觀光局（官方網站）",
+    "provenance": "docs/prefecture-sights-inventory.json"
+  },
+  {
+    "code": "35",
+    "url": "https://www.japan.travel/tw/destinations/chugoku/yamaguchi/?language=tw",
+    "title": "山口 | 中國 | Destinations | Travel Japan - 日本觀光局（官方網站）",
+    "provenance": "docs/prefecture-sights-inventory.json"
+  },
+  {
+    "code": "36",
+    "url": "https://www.japan.travel/tw/destinations/shikoku/tokushima/?language=tw",
+    "title": "德島 | 四國 | Destinations | Travel Japan - 日本觀光局（官方網站）",
+    "provenance": "docs/prefecture-sights-inventory.json"
+  },
+  {
+    "code": "37",
+    "url": "https://www.japan.travel/tw/destinations/shikoku/kagawa/?language=tw",
+    "title": "香川 | 四國 | Destinations | Travel Japan - 日本觀光局（官方網站）",
+    "provenance": "docs/prefecture-sights-inventory.json"
+  },
+  {
+    "code": "38",
+    "url": "https://www.japan.travel/tw/destinations/shikoku/ehime/?language=tw",
+    "title": "愛媛 | 四國 | Destinations | Travel Japan - 日本觀光局（官方網站）",
+    "provenance": "docs/prefecture-sights-inventory.json"
+  },
+  {
+    "code": "39",
+    "url": "https://www.japan.travel/tw/destinations/shikoku/kochi/?language=tw",
+    "title": "高知 | 四國 | Destinations | Travel Japan - 日本觀光局（官方網站）",
+    "provenance": "docs/prefecture-sights-inventory.json"
+  },
+  {
+    "code": "40",
+    "url": "https://www.japan.travel/tw/destinations/kyushu/fukuoka/?language=tw",
+    "title": "福岡 | 九州 | Destinations | Travel Japan - 日本觀光局（官方網站）",
+    "provenance": "docs/prefecture-sights-inventory.json"
+  },
+  {
+    "code": "41",
+    "url": "https://www.japan.travel/tw/destinations/kyushu/saga/?language=tw",
+    "title": "佐賀 | 九州 | Destinations | Travel Japan - 日本觀光局（官方網站）",
+    "provenance": "docs/prefecture-sights-inventory.json"
+  },
+  {
+    "code": "42",
+    "url": "https://www.japan.travel/tw/destinations/kyushu/nagasaki/?language=tw",
+    "title": "長崎 | 九州 | Destinations | Travel Japan - 日本觀光局（官方網站）",
+    "provenance": "docs/prefecture-sights-inventory.json"
+  },
+  {
+    "code": "43",
+    "url": "https://www.japan.travel/tw/destinations/kyushu/kumamoto/?language=tw",
+    "title": "熊本 | 九州 | Destinations | Travel Japan - 日本觀光局（官方網站）",
+    "provenance": "docs/prefecture-sights-inventory.json"
+  },
+  {
+    "code": "44",
+    "url": "https://www.japan.travel/tw/destinations/kyushu/oita/?language=tw",
+    "title": "大分 | 九州 | Destinations | Travel Japan - 日本觀光局（官方網站）",
+    "provenance": "docs/prefecture-sights-inventory.json"
+  },
+  {
+    "code": "45",
+    "url": "https://www.japan.travel/tw/destinations/kyushu/miyazaki/?language=tw",
+    "title": "宮崎 | 九州 | Destinations | Travel Japan - 日本觀光局（官方網站）",
+    "provenance": "docs/prefecture-sights-inventory.json"
+  },
+  {
+    "code": "46",
+    "url": "https://www.japan.travel/tw/destinations/kyushu/kagoshima/?language=tw",
+    "title": "鹿兒島 | 九州 | Destinations | Travel Japan - 日本觀光局（官方網站）",
+    "provenance": "docs/prefecture-sights-inventory.json"
+  },
+  {
+    "code": "47",
+    "url": "https://www.japan.travel/tw/destinations/okinawa/okinawa/?language=tw",
+    "title": "沖繩 | 沖繩 | Destinations | Travel Japan - 日本觀光局（官方網站）",
+    "provenance": "docs/prefecture-sights-inventory.json"
+  }
+]

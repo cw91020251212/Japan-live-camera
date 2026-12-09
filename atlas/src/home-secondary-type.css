@@ -1,0 +1,199 @@
+/* Mobile homepage secondary type only. Keep the shared 20px / 24px root
+   preference and hero styling intact. Import after home-reading.css so equal
+   specificity rules (such as section titles) use this secondary type scale. */
+@media (max-width: 929.98px) {
+  /* Section titles: 25px at the default root; card titles: 20px.
+     All rem sizes scale with the XL reading preference. */
+  .home-main .regional h2#regions,
+  .home-main .featured-covers h2 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.45;
+    letter-spacing: .015em;
+  }
+  .home-main .regional .regional-head p,
+  .home-main .featured-covers p {
+    font-size: .9rem;
+    font-weight: 400;
+    line-height: 1.65;
+  }
+  .home-main .regional .view-switch button {
+    min-width: 44px;
+    min-height: 44px;
+    font-size: .85rem;
+    font-weight: 500;
+    line-height: 1.5;
+  }
+  .home-main .regional .region-card,
+  .home-main .featured-covers .featured-cover-grid a {
+    min-height: 44px;
+  }
+  .home-main .regional .region-title h3,
+  .home-main .featured-covers .featured-caption strong {
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.5;
+    letter-spacing: .01em;
+  }
+  .home-main .regional .region-counts {
+    font-size: .8rem;
+    font-weight: 400;
+    line-height: 1.6;
+  }
+  .home-main .regional .region-counts svg {
+    width: .9rem;
+    height: .9rem;
+    margin-top: .18rem;
+  }
+  .home-main .regional .catalog-note {
+    font-size: .8rem;
+    font-weight: 400;
+    line-height: 1.6;
+  }
+
+  /* Do not reserve a 12rem destination column: short destinations share
+     the same row; long names wrap without ellipsis or enlarged bold text. */
+  .home-main .resume-last a {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: .35rem;
+    min-height: 44px;
+    padding: .5rem .6rem;
+    font-size: .8rem;
+    font-weight: 400;
+    line-height: 1.55;
+  }
+  .home-main .resume-last a strong {
+    flex: 0 0 auto;
+    font-size: .8rem;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  .home-main .resume-last a span {
+    flex: 1 1 auto;
+    min-width: 0;
+    font-size: .8rem;
+    font-weight: 400;
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+    overflow-wrap: anywhere;
+  }
+  .home-main .resume-last a > svg {
+    width: .9rem;
+    height: .9rem;
+    flex: 0 0 auto;
+  }
+
+  /* Search results are the only override inside the hero subtree. */
+  .home-main #home-search-results .result-head strong {
+    font-size: .95rem;
+    font-weight: 600;
+    line-height: 1.5;
+  }
+  .home-main #home-search-results .result-head span {
+    font-size: .8rem;
+    font-weight: 400;
+    line-height: 1.6;
+  }
+  .home-main #home-search-results .match-list a {
+    min-height: 44px;
+    font-size: .85rem;
+    font-weight: 400;
+  }
+  .home-main #home-search-results .match-list strong {
+    font-size: .95rem;
+    font-weight: 600;
+    line-height: 1.5;
+  }
+  .home-main #home-search-results .match-list small {
+    font-size: .8rem;
+    font-weight: 400;
+    line-height: 1.6;
+  }
+  .home-main #home-search-results .close-result,
+  .home-main #home-search-results .more-matches {
+    min-width: 44px;
+    min-height: 44px;
+    font-size: .8rem;
+    font-weight: 500;
+    line-height: 1.5;
+  }
+  .home-main #home-search-results .no-result {
+    font-size: .9rem;
+    font-weight: 400;
+    line-height: 1.65;
+  }
+
+  .home-main .map-banner strong {
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.5;
+  }
+  .home-main .map-banner small {
+    font-size: .9rem;
+    font-weight: 400;
+    line-height: 1.65;
+  }
+  .home-main .map-banner a {
+    min-width: 44px;
+    min-height: 44px;
+    font-size: .85rem;
+    font-weight: 500;
+    line-height: 1.5;
+  }
+  .home-main ~ .site-foot,
+  .home-main ~ .site-foot small,
+  .home-main ~ .site-foot .sources-trigger {
+    font-size: .8rem;
+    font-weight: 400;
+    line-height: 1.6;
+  }
+  .home-main ~ .site-foot strong {
+    font-size: .9rem;
+    font-weight: 500;
+    white-space: normal;
+  }
+  .home-main ~ .site-foot .sources-trigger {
+    min-width: 44px;
+    min-height: 44px;
+    font-weight: 500;
+  }
+
+  /* The dialog is mounted on body, not in the header. This gate prevents
+     changing the same reading-size controls on map pages. */
+  body:has(.home-site-header) .reading-dialog h2 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.45;
+  }
+  body:has(.home-site-header) .reading-inner p {
+    font-size: .9rem;
+    font-weight: 400;
+    line-height: 1.65;
+  }
+  body:has(.home-site-header) .reading-inner fieldset label {
+    min-height: 44px;
+    font-size: .85rem;
+    font-weight: 500;
+    line-height: 1.5;
+  }
+  body:has(.home-site-header) .reading-example span,
+  body:has(.home-site-header) .reading-inner .reading-feedback {
+    font-size: .8rem;
+    font-weight: 400;
+    line-height: 1.6;
+  }
+  body:has(.home-site-header) .reading-example p {
+    font-size: .9rem;
+  }
+  body:has(.home-site-header) .reading-close,
+  body:has(.home-site-header) .reading-done {
+    min-width: 44px;
+    min-height: 44px;
+    font-size: .8rem;
+    font-weight: 500;
+    line-height: 1.5;
+  }
+}

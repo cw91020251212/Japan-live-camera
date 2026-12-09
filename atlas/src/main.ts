@@ -1,0 +1,142 @@
+import './style.css';
+import './reading.css';
+import './home-header.css';
+import './map-header.css';
+import './explore-priority.css';
+import './live-cam.css';
+import {getGalleryPreferences} from './memory';
+import {bindMemoryControls} from './memory-controls';
+import {bindReadingSize} from './reading-size';
+import type {Catalog} from './catalog';
+import {REGIONS} from './regions';
+import {canonicalAtlasUrl,resolveAtlasRoute} from './place-route';
+import {backToDirectory,directoryContext} from './directory-context';
+import {icon} from './ui';
+
+const app=document.getElementById('app')!;
+const canonicalUrl=canonicalAtlasUrl(new URL(location.href));
+if(canonicalUrl.href!==location.href)history.replaceState(history.state,'',canonicalUrl);
+const params=new URLSearchParams(canonicalUrl.search);
+const route=resolveAtlasRoute(location.pathname,params);
+const atlasPage=route.kind==='prefecture-map';
+const mapPage=route.kind==='map'||atlasPage;
+const placePage=route.kind==='place';
+const compactHeader=mapPage||placePage;
+const mapLabel=route.kind==='prefecture-map'?(route.pref?.zh??'都道府縣地圖'):route.kind==='map'?(route.pref?.zh??(REGIONS.find(r=>r.id===route.region)?.label||'全國地圖')):'';
+const placeLabel=route.kind==='place'?route.pref.zh:'';
+const indexHref=route.kind==='prefecture-map'?backToDirectory(route.pref,params):route.kind==='place'||(route.kind==='map'&&route.pref)?backToDirectory(route.pref!,params):'/';
+const readingButton=`<button type="button" class="reading-trigger" aria-label="字體大小"><span class="reading-glyph" aria-hidden="true">Aa</span> ${compactHeader?'字體大小':'<span class="reading-full-label">字體大小</span><span class="reading-short-label" aria-hidden="true">字級</span>'}</button>`;
+// On the homepage, request the opening photograph alongside the camera catalogue.
+if(route.kind==='home'&&getGalleryPreferences().season==='all'){
+  const photo=document.createElement('link');
+  photo.rel='preload';photo.as='image';photo.fetchPriority='high';
+  photo.href=window.matchMedia('(max-width: 640px)').matches?'/photos/hero-shinjuku-sm.webp':'/photos/hero-shinjuku.webp';
+  document.head.append(photo);
+}
+app.innerHTML=`<header class="site-header ${compactHeader?'map-site-header':'home-site-header'}"><div class="header-inner">
+  <a href="/" class="brand" aria-label="街觀日本首頁"><img src="/mark.svg" alt="" width="40" height="40"><b>街觀日本</b></a>
+  ${compactHeader?`<span class="map-header-place" aria-label="${mapPage?'目前地圖':'目前地方'}：${mapLabel||placeLabel}">${mapLabel||placeLabel}</span>`:readingButton}
+  <button type="button" class="${compactHeader?'map-menu-trigger':'home-menu-trigger'}" aria-expanded="false" aria-controls="${compactHeader?'map-navigation':'home-navigation'}">選單</button>
+  <div class="nav-row" id="${compactHeader?'map-navigation':'home-navigation'}"><nav aria-label="主要導覽"><a href="/" class="${route.kind==='map'?'':'active'}" ${route.kind==='home'?'aria-current="page"':''}>${icon('compass',20)} <span>地方探索</span></a><a href="/map/all" aria-label="LIVE CAM 全國鏡頭地圖" class="${route.kind==='map'?'active':''}" ${route.kind==='map'&&route.region==='all'?'aria-current="page"':''}>${icon('video',24)} <span><span lang="en">LIVE CAM</span> 鏡頭地圖</span></a></nav>
+  ${compactHeader?readingButton:''}
+  <button type="button" class="guide-trigger" aria-label="使用指南" aria-haspopup="dialog">${icon('book',20)} <span>指南</span></button></div>
+</div></header><main id="main" class="${mapPage?'map-main':placePage?'place-main':'home-main'}" tabindex="-1"></main>
+${mapPage?'':'<footer class="site-foot"><strong>街觀日本</strong><small>本站整理公開鏡頭，不儲存直播影像。</small><button class="sources-trigger" aria-haspopup="dialog">資料與出處</button></footer>'}
+<dialog class="guide" aria-labelledby="guide-title"><div class="guide-wrap"><div class="guide-top"><h2 id="guide-title">使用指南</h2><button type="button" class="guide-close" aria-label="關閉使用指南">關閉</button></div>
+<ol class="guide-steps"><li>想找地方，在首頁「選都道府縣」點縣名，或按「從地圖選」。</li><li>想看鏡頭，可開全國 LIVE CAM 地圖，或在地方介紹按 LIVE CAM 只看當地。</li><li>無法播放時，到原站觀看。</li></ol>
+<details><summary>怎樣使用地圖？</summary><p>「從地圖選」以色塊區分都道府縣。在縣內頁按「看位置」，就只會標示該縣。LIVE CAM 鏡頭地圖上的數字是收錄鏡頭數，不代表目前在線。位置圖左上角可選 47 個都道府縣，在同一幅圖放大縣界。按「全圖」看它在日本的位置，按「全螢幕」可專注看圖。兩種地圖都可雙指縮放及拖動。</p></details>
+<details><summary>YouTube 要求登入怎麼辦？</summary><p>在鏡頭卡選「在 YouTube 觀看並記住」，再到 YouTube 登入。同一瀏覽器或 YouTube App 可沿用仍有效的登入。</p><p>本站不儲存帳號或密碼。登出、清除 Cookie 或 Google 要求驗證時，可能要再次登入。</p></details>
+<details><summary>哪些畫面不是即時？</summary><p>首頁相簿、地方照片與 YouTube 影片封面都不是即時畫面。360° 街景是 Google Maps 過往拍下的全景；部分地點沒有街景。</p></details>
+<details class="guide-privacy"><summary>私隱與播放器載入</summary><p>本站整理公開鏡頭，不儲存直播影像。影片及相片由原站提供。</p><p>瀏覽 YouTube 鏡頭時，瀏覽器會向 YouTube 取得影片封面。只有按「開啟播放器」才載入站內播放器；沒有封面仍可到原站觀看。</p></details>
+<details class="guide-memory"><summary>這部裝置的紀錄</summary></details>
+<details class="guide-sources"><summary>鏡頭資料與攝影出處</summary><p><a href="/photo-credits.html">所有照片的來源與授權</a></p><p>本目錄沿用 Japan-live-camera 整理的<a href="https://github.com/w16y/opendata-livecamera-jp" target="_blank" rel="noopener noreferrer">日本公開鏡頭資料</a>。沒有座標的官方網站另列於各地方。數目來自目錄，非在線狀態。</p></details></div></dialog>`;
+
+const menu=document.querySelector<HTMLButtonElement>('.home-menu-trigger,.map-menu-trigger')!;
+const header=document.querySelector<HTMLElement>('.site-header')!;
+const navigation=document.getElementById(menu.getAttribute('aria-controls')!)!;
+const restoreVisibleOpener=(target:HTMLElement)=>{
+  (navigation.hidden&&navigation.contains(target)?menu:target).focus();
+};
+let closeMenu:((restoreFocus?:boolean)=>void)|undefined;
+if(menu){
+  const exploreLink=navigation.querySelector<HTMLAnchorElement>('a')!;
+  const mobile=window.matchMedia(compactHeader?'(max-width: 768px)':'(max-width: 760px)');
+  let expanded=false;
+  const setExpanded=(open:boolean,restoreFocus=false)=>{
+    expanded=mobile.matches&&open;
+    menu.setAttribute('aria-expanded',String(expanded));
+    navigation.hidden=mobile.matches&&!expanded;
+    exploreLink.setAttribute('href',route.kind==='home'&&mobile.matches?'#regions':indexHref);
+    if(restoreFocus)menu.focus();
+  };
+  closeMenu=(restoreFocus=false)=>setExpanded(false,restoreFocus);
+  setExpanded(false);
+  menu.addEventListener('click',()=>setExpanded(!expanded));
+  mobile.addEventListener('change',()=>{
+    const focusWasInNavigation=navigation.contains(document.activeElement);
+    const focusWasOnMenu=document.activeElement===menu;
+    setExpanded(false,mobile.matches&&focusWasInNavigation);
+    if(!mobile.matches&&focusWasOnMenu)exploreLink.focus();
+  });
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Escape'&&expanded){e.preventDefault();setExpanded(false,true);}
+  });
+  document.addEventListener('click',e=>{
+    if(expanded&&e.target instanceof Node&&!header.contains(e.target))setExpanded(false);
+  });
+  navigation.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>setExpanded(false)));
+  // A map dialog must not retain its now-hidden menu item as native return focus.
+  header.querySelector('.reading-trigger')!.addEventListener('click',()=>{
+    setExpanded(false,compactHeader&&mobile.matches);
+  },{capture:true});
+}
+
+const readingTrigger=document.querySelector<HTMLButtonElement>('.reading-trigger')!;
+bindReadingSize(readingTrigger);
+// Run after the existing reading dialog's own return-focus handler.
+if(compactHeader)document.getElementById('reading-options')?.addEventListener('close',()=>restoreVisibleOpener(readingTrigger));
+const modal=document.querySelector<HTMLDialogElement>('.guide')!;
+const sources=modal.querySelector<HTMLDetailsElement>('.guide-sources')!;
+let opener:HTMLElement|null=null;
+document.querySelectorAll<HTMLButtonElement>('.guide-trigger,.sources-trigger').forEach(b=>b.addEventListener('click',()=>{
+  const fromMobileMenu=b.classList.contains('guide-trigger')&&menu.getAttribute('aria-expanded')==='true';
+  opener=b;
+  closeMenu?.(fromMobileMenu);
+  if(b.classList.contains('sources-trigger'))sources.open=true;
+  modal.showModal();if(b.classList.contains('sources-trigger'))sources.querySelector('summary')?.focus();
+}));
+modal.querySelector<HTMLButtonElement>('.guide-close')!.onclick=()=>modal.close();
+modal.onclick=e=>{if(e.target===modal)modal.close();};
+modal.onclose=()=>{if(opener)restoreVisibleOpener(opener);};
+bindMemoryControls(modal);
+const root=document.getElementById('main')!;
+async function run(){
+  try{
+    if(route.kind==='missing'){
+      document.title='找不到這個地方｜街觀日本';
+      root.innerHTML='<section class="error-block"><h1>找不到這個地方</h1><a href="/#regions">返回都道府縣目錄</a></section>';
+      return;
+    }
+    if(route.kind==='prefecture-map'){
+      document.title=route.pref?`${route.pref.zh}・都道府縣位置地圖｜街觀日本`:'都道府縣位置地圖｜街觀日本';
+      const atlasParams=new URLSearchParams(route.pref?{pref:route.pref.code}:{});
+      directoryContext(params).forEach((value,key)=>atlasParams.set(key,value));
+      const {mountPrefectureAtlas}=await import('./prefecture-atlas');
+      mountPrefectureAtlas(root,atlasParams);
+      return;
+    }
+    const response=await fetch('/catalog.json');if(!response.ok)throw Error('catalog');
+    const catalog=await response.json() as Catalog;
+    if(route.kind==='map'){
+      document.title=`${mapLabel==='全國地圖'?'全國':mapLabel}・LIVE CAM 鏡頭地圖｜街觀日本`;
+      const {mountMap}=await import('./map-page');mountMap(root,catalog,route.region,params.get('camera'),route.pref);
+    }else if(route.kind==='place'){
+      document.title=`${route.pref.zh}・景點與鏡頭｜街觀日本`;
+      const {mountPrefecture}=await import('./prefecture-page');mountPrefecture(root,catalog,route.pref);
+    }else{
+      const {mountHome}=await import('./home');mountHome(root,catalog);
+      if(location.hash==='#regions')document.getElementById('regions')?.scrollIntoView?.({block:'start',behavior:'instant'});
+    }
+  }catch(error){console.error(error);root.innerHTML='<section class="error-block"><h1>暫時未能載入</h1><p>請確認網絡連線後再試。</p><button onclick="location.reload()">重新載入</button></section>';}
+}
+void run();

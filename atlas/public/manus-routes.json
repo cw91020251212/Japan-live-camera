@@ -1,0 +1,24 @@
+{
+  "routes": [
+    {
+      "path": "/",
+      "title": "街觀日本・地方探索"
+    },
+    {
+      "path": "/places/:code",
+      "title": "都道府縣・景點與當地鏡頭"
+    },
+    {
+      "path": "/prefecture-map",
+      "title": "都道府縣位置地圖"
+    },
+    {
+      "path": "/map/:region",
+      "title": "LIVE CAM 日本鏡頭互動地圖"
+    },
+    {
+      "path": "/photo-credits.html",
+      "title": "攝影出處"
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+/* A document viewport, not screen.width/height: embedded maps fill their frame. */
+html body .pa-sheet.pa-sheet.pa-sheet.is-fullscreen {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100% !important;
+  width: 100vw !important;
+  height: 100% !important;
+  height: 100vh !important;
+  height: 100dvh !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  max-width: none !important;
+  max-height: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-sizing: border-box !important;
+  overflow: hidden !important;
+  visibility: visible !important;
+  z-index: 2147483647 !important;
+  overscroll-behavior: none;
+}
+
+/* Fixed-position children must not be clipped or bound to .map-main/atlas ancestors. */
+html body.pa-fullscreen-ancestor,
+html body .pa-fullscreen-ancestor.pa-fullscreen-ancestor {
+  transform: none !important;
+  translate: none !important;
+  rotate: none !important;
+  scale: none !important;
+  perspective: none !important;
+  filter: none !important;
+  backdrop-filter: none !important;
+  contain: none !important;
+  content-visibility: visible !important;
+  will-change: auto !important;
+  clip-path: none !important;
+  overflow: visible !important;
+  isolation: auto !important;
+  z-index: auto !important;
+}
+
+html body .pa-fullscreen-hidden.pa-fullscreen-hidden,
+html body .pa-fullscreen-hidden.pa-fullscreen-hidden * {
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+/* Only the sheet changes geometry; safe-area positioning belongs to its overlays. */

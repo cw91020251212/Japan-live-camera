@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && npm --prefix atlas ci --no-audit --no-fund && npm --prefix atlas run build:pages -- --base /Japan-live-camera/atlas/ --outDir ../dist/atlas",
     "test": "vitest run",
     "catalog": "tsx scripts/build-catalog.ts"
   },

@@ -1,0 +1,1972 @@
+{
+  "schemaVersion": 1,
+  "retrievedAt": "2026-12-09T03:41:43.877483+00:00",
+  "source": "Wikidata wbgetentities: jawiki prefecture articles → P948 → Commons imageinfo extmetadata",
+  "policy": "Same algorithm for 47 prefectures; at most one Credit-linked original; explicit matching prefecture in original description/categories; no open-ended searches. License and author gate before thumbnail download. Concurrency 2, global spacing 650ms, no HTTP retries; 429 halts downloads. No originals retained.",
+  "documentation": [
+    "https://www.mediawiki.org/wiki/Extension:WikidataPageBanner",
+    "https://www.mediawiki.org/wiki/Extension:CommonsMetadata"
+  ],
+  "prefectures": [
+    {
+      "code": "01",
+      "ja": "北海道",
+      "zh": "北海道",
+      "wikidataURL": "https://www.wikidata.org/wiki/Q35581",
+      "englishName": "Hokkaidō",
+      "banners": [
+        "File:Hokkaido Banner Toyako lake.jpg"
+      ],
+      "status": "using-existing",
+      "photo": null,
+      "attempts": []
+    },
+    {
+      "code": "02",
+      "ja": "青森県",
+      "zh": "青森縣",
+      "wikidataURL": "https://www.wikidata.org/wiki/Q71699",
+      "englishName": "Aomori Prefecture",
+      "banners": [
+        "File:Hirosaki (Aomori) banner.jpg"
+      ],
+      "status": "using-existing",
+      "photo": null,
+      "attempts": []
+    },
+    {
+      "code": "03",
+      "ja": "岩手県",
+      "zh": "岩手縣",
+      "wikidataURL": "https://www.wikidata.org/wiki/Q48326",
+      "englishName": "Iwate Prefecture",
+      "banners": [
+        "File:Iwate banner.jpg"
+      ],
+      "status": "unavailable",
+      "photo": null,
+      "attempts": [
+        {
+          "banner": "File:Iwate banner.jpg",
+          "candidate": "File:Panoramic around the crater of Mount Iwate.jpg",
+          "rejection": "too narrow/portrait/low-resolution for a small detail photo"
+        }
+      ]
+    },
+    {
+      "code": "04",
+      "ja": "宮城県",
+      "zh": "宮城縣",
+      "wikidataURL": "https://www.wikidata.org/wiki/Q47896",
+      "englishName": "Miyagi Prefecture",
+      "banners": [
+        "File:Naruko Ravine Wikivoyage banner.JPG"
+      ],
+      "status": "using-existing",
+      "photo": null,
+      "attempts": []
+    },
+    {
+      "code": "05",
+      "ja": "秋田県",
+      "zh": "秋田縣",
+      "wikidataURL": "https://www.wikidata.org/wiki/Q81863",
+      "englishName": "Akita Prefecture",
+      "banners": [
+        "File:Akita prefecture banner.jpg"
+      ],
+      "status": "unavailable",
+      "photo": null,
+      "attempts": [
+        {
+          "banner": "File:Akita prefecture banner.jpg",
+          "candidate": "File:Towada-ko(lake) View 湖畔(こはん).jpg",
+          "rejection": "original description/categories do not independently establish this prefecture"
+        }
+      ]
+    },
+    {
+      "code": "06",
+      "ja": "山形県",
+      "zh": "山形縣",
+      "wikidataURL": "https://www.wikidata.org/wiki/Q125863",
+      "englishName": "Yamagata Prefecture",
+      "banners": [
+        "File:Yamagata Prefecture banner.jpg"
+      ],
+      "status": "using-existing",
+      "photo": null,
+      "attempts": []
+    },
+    {
+      "code": "07",
+      "ja": "福島県",
+      "zh": "福島縣",
+      "wikidataURL": "https://www.wikidata.org/wiki/Q71707",
+      "englishName": "Fukushima Prefecture",
+      "banners": [
+        "File:Mount Nasu (Fukushima) banner.jpg"
+      ],
+      "status": "unavailable",
+      "photo": null,
+      "attempts": [
+        {
+          "banner": "File:Mount Nasu (Fukushima) banner.jpg",
+          "candidate": "File:Nasu asahidake.jpg",
+          "rejection": "original description/categories do not independently establish this prefecture"
+        }
+      ]
+    },
+    {
+      "code": "08",
+      "ja": "茨城県",
+      "zh": "茨城縣",
+      "wikidataURL": "https://www.wikidata.org/wiki/Q83273",
+      "englishName": "Ibaraki Prefecture",
+      "banners": [
+        "File:Ibaraki banner.jpg"
+      ],
+      "status": "unavailable",
+      "photo": null,
+      "attempts": [
+        {
+          "banner": "File:Ibaraki banner.jpg",
+          "candidate": "File:Mount Tsukuba panoramic view north (2012-10-24).jpg",
+          "rejection": "too narrow/portrait/low-resolution for a small detail photo"
+        }
+      ]
+    },
+    {
+      "code": "09",
+      "ja": "栃木県",
+      "zh": "栃木縣",
+      "wikidataURL": "https://www.wikidata.org/wiki/Q44843",
+      "englishName": "Tochigi Prefecture",
+      "banners": [
+        "File:Nikko National Park banner.jpg"
+      ],
+      "status": "unavailable",
+      "photo": null,
+      "attempts": [
+        {
+          "banner": "File:Nikko National Park banner.jpg",
+          "candidate": "File:Lake Chuzenji - Nikko National Park.jpg",
+          "rejection": "non-photo/composite/annotated or unresolved location"
+        }
+      ]
+    },
+    {
+      "code": "10",
+      "ja": "群馬県",
+      "zh": "群馬縣",
+      "wikidataURL": "https://www.wikidata.org/wiki/Q129499",
+      "englishName": "Gunma Prefecture",
+      "banners": [
+        "File:Katashima (Gunma) banner Ozegahara wetland.jpg"
+      ],
+      "status": "unavailable",
+      "photo": null,
+      "attempts": [
+        {
+          "banner": "File:Katashima (Gunma) banner Ozegahara wetland.jpg",
+          "candidate": "File:Katashima (Gunma) banner Ozegahara wetland.jpg",
+          "rejection": "too narrow/portrait/low-resolution for a small detail photo"
+        }
+      ]
+    },
+    {
+      "code": "11",
+      "ja": "埼玉県",
+      "zh": "埼玉縣",
+      "wikidataURL": "https://www.wikidata.org/wiki/Q128186",
+      "englishName": "Saitama Prefecture",
+      "banners": [
+        "File:Nagatoro (Saitama) banner.jpg"
+      ],
+      "status": "available",
+      "photo": {
+        "author": "hiyang.on.flickr",
+        "license": "CC BY",
+        "licenseVersion": "2.0",
+        "licenseLabel": "CC BY 2.0",
+        "licenseURL": "https://creativecommons.org/licenses/by/2.0/",
+        "commonsFileURL": "https://commons.wikimedia.org/wiki/File:Nagatorokeikoku2.jpg",
+        "commonsTitle": "File:Nagatorokeikoku2.jpg",
+        "sourceDescription": "長瀞 。 Nagatoro .",
+        "locationEvidence": "長瀞 。 Nagatoro . | Taken with Olympus E-410|Nagatoro (gorge)|Flickr images reviewed by FlickreviewR|Spring in Saitama prefecture",
+        "thumbnailURL": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Nagatorokeikoku2.jpg/960px-Nagatorokeikoku2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "originalDimensions": [
+          3648,
+          2736
+        ],
+        "extmetadata": {
+          "Artist": {
+            "value": "<a rel=\"nofollow\" class=\"external text\" href=\"https://www.flickr.com/people/8136063@N06\">hiyang.on.flickr</a>",
+            "source": "commons-desc-page"
+          },
+          "LicenseShortName": {
+            "value": "CC BY 2.0",
+            "source": "commons-desc-page",
+            "hidden": ""
+          },
+          "LicenseUrl": {
+            "value": "https://creativecommons.org/licenses/by/2.0",
+            "source": "commons-desc-page"
+          },
+          "Copyrighted": {
+            "value": "True",
+            "source": "commons-desc-page",
+            "hidden": ""
+          },
+          "UsageTerms": {
+            "value": "Creative Commons Attribution 2.0",
+            "source": "commons-desc-page"
+          },
+          "Credit": {
+            "value": "<a rel=\"nofollow\" class=\"external text\" href=\"https://www.flickr.com/photos/hiyang/2518969726/\">岩畳</a>",
+            "source": "commons-desc-page"
+          },
+          "Categories": {
+            "value": "Taken with Olympus E-410|Nagatoro (gorge)|Flickr images reviewed by FlickreviewR|Spring in Saitama prefecture",
+            "source": "commons-categories",
+            "hidden": ""
+          },
+          "ImageDescription": {
+            "value": "<a href=\"//commons.wikimedia.org/wiki/Category:Nagatoro_(gorge)\" title=\"Category:Nagatoro (gorge)\">長瀞</a>。<br><a href=\"//commons.wikimedia.org/wiki/Category:Nagatoro_(gorge)\" title=\"Category:Nagatoro (gorge)\">Nagatoro</a>.",
+            "source": "commons-desc-page"
+          }
+        },
+        "url": "/photos/prefectures/11.webp",
+        "alt": "埼玉縣・長瀞溪谷岩疊",
+        "credit": "hiyang.on.flickr · CC BY 2.0",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:Nagatorokeikoku2.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "dimensions": [
+          800,
+          600
+        ],
+        "bytes": 64940,
+        "cropped": false,
+        "modifications": "Resized proportionally and re-encoded as WebP; no additional crop.",
+        "bannerSourceURL": "https://commons.wikimedia.org/wiki/File:Nagatoro_(Saitama)_banner.jpg",
+        "sourceSelection": "Single original file explicitly linked in banner Commons Credit"
+      },
+      "attempts": [
+        {
+          "banner": "File:Nagatoro (Saitama) banner.jpg",
+          "candidate": "File:Nagatorokeikoku2.jpg",
+          "rejection": null
+        }
+      ]
+    },
+    {
+      "code": "12",
+      "ja": "千葉県",
+      "zh": "千葉縣",
+      "wikidataURL": "https://www.wikidata.org/wiki/Q80011",
+      "englishName": "Chiba Prefecture",
+      "banners": [
+        "File:Chiba banner.jpg"
+      ],
+      "status": "available",
+      "photo": {
+        "author": "katorisi",
+        "license": "CC BY-SA",
+        "licenseVersion": "3.0",
+        "licenseLabel": "CC BY-SA 3.0",
+        "licenseURL": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "commonsFileURL": "https://commons.wikimedia.org/wiki/File:Sawara_festival_in_Autumn,Katori-city,Japan.jpg",
+        "commonsTitle": "File:Sawara festival in Autumn,Katori-city,Japan.jpg",
+        "sourceDescription": "Sawara festival in Autumn,Minami-Yokojyuku and Shimowake, Katori-city,Japan",
+        "locationEvidence": "Sawara festival in Autumn,Minami-Yokojyuku and Shimowake, Katori-city,Japan | GFDL|Taken with Nikon D60|Sawara Matsuri|License migration redundant|Self-published work|Night in Chiba prefecture|Photographs taken on 2009-10-11",
+        "thumbnailURL": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Sawara_festival_in_Autumn%2CKatori-city%2CJapan.jpg/960px-Sawara_festival_in_Autumn%2CKatori-city%2CJapan.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "originalDimensions": [
+          3872,
+          2592
+        ],
+        "extmetadata": {
+          "Artist": {
+            "value": "katorisi",
+            "source": "commons-desc-page"
+          },
+          "LicenseShortName": {
+            "value": "CC BY-SA 3.0",
+            "source": "commons-desc-page",
+            "hidden": ""
+          },
+          "LicenseUrl": {
+            "value": "https://creativecommons.org/licenses/by-sa/3.0",
+            "source": "commons-desc-page"
+          },
+          "Copyrighted": {
+            "value": "True",
+            "source": "commons-desc-page",
+            "hidden": ""
+          },
+          "UsageTerms": {
+            "value": "Creative Commons Attribution-Share Alike 3.0",
+            "source": "commons-desc-page"
+          },
+          "Credit": {
+            "value": "<span class=\"int-own-work\" lang=\"en\">Own work</span>",
+            "source": "commons-desc-page"
+          },
+          "Categories": {
+            "value": "GFDL|Taken with Nikon D60|Sawara Matsuri|License migration redundant|Self-published work|Night in Chiba prefecture|Photographs taken on 2009-10-11",
+            "source": "commons-categories",
+            "hidden": ""
+          },
+          "ImageDescription": {
+            "value": "Sawara festival in Autumn,Minami-Yokojyuku and Shimowake,\nKatori-city,Japan",
+            "source": "commons-desc-page"
+          }
+        },
+        "url": "/photos/prefectures/12.webp",
+        "alt": "千葉縣・佐原秋祭夜景",
+        "credit": "katorisi · CC BY-SA 3.0",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:Sawara_festival_in_Autumn,Katori-city,Japan.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "dimensions": [
+          800,
+          536
+        ],
+        "bytes": 49588,
+        "cropped": false,
+        "modifications": "Resized proportionally and re-encoded as WebP; no additional crop.",
+        "bannerSourceURL": "https://commons.wikimedia.org/wiki/File:Chiba_banner.jpg",
+        "sourceSelection": "Single original file explicitly linked in banner Commons Credit"
+      },
+      "attempts": [
+        {
+          "banner": "File:Chiba banner.jpg",
+          "candidate": "File:Sawara festival in Autumn,Katori-city,Japan.jpg",
+          "rejection": null
+        }
+      ]
+    },
+    {
+      "code": "13",
+      "ja": "東京都",
+      "zh": "東京都",
+      "wikidataURL": "https://www.wikidata.org/wiki/Q1490",
+      "englishName": "Tokyo",
+      "banners": [
+        "File:Tokyo banner.jpg"
+      ],
+      "status": "using-existing",
+      "photo": null,
+      "attempts": []
+    },
+    {
+      "code": "14",
+      "ja": "神奈川県",
+      "zh": "神奈川縣",
+      "wikidataURL": "https://www.wikidata.org/wiki/Q127513",
+      "englishName": "Kanagawa Prefecture",
+      "banners": [
+        "File:Enoshima banner Enoshima 02.jpg"
+      ],
+      "status": "unavailable",
+      "photo": null,
+      "attempts": [
+        {
+          "banner": "File:Enoshima banner Enoshima 02.jpg",
+          "candidate": "File:Enoshima 02.jpg",
+          "rejection": "original description/categories do not independently establish this prefecture"
+        }
+      ]
+    },
+    {
+      "code": "15",
+      "ja": "新潟県",
+      "zh": "新潟縣",
+      "wikidataURL": "https://www.wikidata.org/wiki/Q132705",
+      "englishName": "Niigata Prefecture",
+      "banners": [
+        "File:Niigata prefecture banner.jpg"
+      ],
+      "status": "unavailable",
+      "photo": null,
+      "attempts": [
+        {
+          "banner": "File:Niigata prefecture banner.jpg",
+          "candidate": "File:Z-zaka2 bike A-type60km-point, Long Distance triathlon course in Sado island, Japan.jpg",
+          "rejection": "too narrow/portrait/low-resolution for a small detail photo"
+        }
+      ]
+    },
+    {
+      "code": "16",
+      "ja": "富山県",
+      "zh": "富山縣",
+      "wikidataURL": "https://www.wikidata.org/wiki/Q132929",
+      "englishName": "Toyama Prefecture",
+      "banners": [
+        "File:Toyama banner.jpg"
+      ],
+      "status": "unavailable",
+      "photo": null,
+      "attempts": [
+        {
+          "banner": "File:Toyama banner.jpg",
+          "candidate": "File:Himi-line-amaharashi.jpg",
+          "rejection": "original description/categories do not independently establish this prefecture"
+        }
+      ]
+    },
+    {
+      "code": "17",
+      "ja": "石川県",
+      "zh": "石川縣",
+      "wikidataURL": "https://www.wikidata.org/wiki/Q131281",
+      "englishName": "Ishikawa Prefecture",
+      "banners": [
+        "File:Ishikawa prefecture banner.jpg"
+      ],
+      "status": "unavailable",
+      "photo": null,
+      "attempts": [
+        {
+          "banner": "File:Ishikawa prefecture banner.jpg",
+          "candidate": "File:Kanazawa higashi yama 2006 03 03.JPG",
+          "rejection": "missing/ambiguous author or unsupported/inconsistent license"
+        }
+      ]
+    },
+    {
+      "code": "18",
+      "ja": "福井県",
+      "zh": "福井縣",
+      "wikidataURL": "https://www.wikidata.org/wiki/Q133879",
+      "englishName": "Fukui Prefecture",
+      "banners": [
+        "File:Fukui banner.jpg"
+      ],
+      "status": "available",
+      "photo": {
+        "author": "Alpsdake",
+        "license": "CC BY-SA",
+        "licenseVersion": "3.0",
+        "licenseLabel": "CC BY-SA 3.0",
+        "licenseURL": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "commonsFileURL": "https://commons.wikimedia.org/wiki/File:Pond_Yasyagaike_2013-06-17.jpg",
+        "commonsTitle": "File:Pond Yasyagaike 2013-06-17.jpg",
+        "sourceDescription": "Pond, Yasyagaike, in Minamiechizen, Fukui pref., Japan.",
+        "locationEvidence": "Pond, Yasyagaike, in Minamiechizen, Fukui pref., Japan. | Taken with Canon EOS 600D|Self-published work|Yashagaike",
+        "thumbnailURL": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Pond_Yasyagaike_2013-06-17.jpg/960px-Pond_Yasyagaike_2013-06-17.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "originalDimensions": [
+          3840,
+          2560
+        ],
+        "extmetadata": {
+          "Artist": {
+            "value": "<a href=\"//commons.wikimedia.org/wiki/User:Alpsdake\" title=\"User:Alpsdake\">Alpsdake</a>",
+            "source": "commons-desc-page"
+          },
+          "LicenseShortName": {
+            "value": "CC BY-SA 3.0",
+            "source": "commons-desc-page",
+            "hidden": ""
+          },
+          "LicenseUrl": {
+            "value": "https://creativecommons.org/licenses/by-sa/3.0",
+            "source": "commons-desc-page"
+          },
+          "Copyrighted": {
+            "value": "True",
+            "source": "commons-desc-page",
+            "hidden": ""
+          },
+          "UsageTerms": {
+            "value": "Creative Commons Attribution-Share Alike 3.0",
+            "source": "commons-desc-page"
+          },
+          "Credit": {
+            "value": "<span class=\"int-own-work\" lang=\"en\">Own work</span>",
+            "source": "commons-desc-page"
+          },
+          "Categories": {
+            "value": "Taken with Canon EOS 600D|Self-published work|Yashagaike",
+            "source": "commons-categories",
+            "hidden": ""
+          },
+          "ImageDescription": {
+            "value": "Pond, Yasyagaike, in Minamiechizen, Fukui pref., Japan.",
+            "source": "commons-desc-page"
+          }
+        },
+        "url": "/photos/prefectures/18.webp",
+        "alt": "福井縣・夜叉池與周圍山林",
+        "credit": "Alpsdake · CC BY-SA 3.0",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:Pond_Yasyagaike_2013-06-17.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "dimensions": [
+          600,
+          400
+        ],
+        "bytes": 69762,
+        "cropped": false,
+        "modifications": "Resized proportionally and re-encoded as WebP; no additional crop.",
+        "bannerSourceURL": "https://commons.wikimedia.org/wiki/File:Fukui_banner.jpg",
+        "sourceSelection": "Single original file explicitly linked in banner Commons Credit"
+      },
+      "attempts": [
+        {
+          "banner": "File:Fukui banner.jpg",
+          "candidate": "File:Pond Yasyagaike 2013-06-17.jpg",
+          "rejection": null
+        }
+      ]
+    },
+    {
+      "code": "19",
+      "ja": "山梨県",
+      "zh": "山梨縣",
+      "wikidataURL": "https://www.wikidata.org/wiki/Q132720",
+      "englishName": "Yamanashi Prefecture",
+      "banners": [
+        "File:Yamanashi prefecture banner.jpg"
+      ],
+      "status": "using-existing",
+      "photo": null,
+      "attempts": []
+    },
+    {
+      "code": "20",
+      "ja": "長野県",
+      "zh": "長野縣",
+      "wikidataURL": "https://www.wikidata.org/wiki/Q127877",
+      "englishName": "Nagano Prefecture",
+      "banners": [
+        "File:Nagano prefecture banner.jpg"
+      ],
+      "status": "using-existing",
+      "photo": null,
+      "attempts": []
+    },
+    {
+      "code": "21",
+      "ja": "岐阜県",
+      "zh": "岐阜縣",
+      "wikidataURL": "https://www.wikidata.org/wiki/Q131277",
+      "englishName": "Gifu Prefecture",
+      "banners": [
+        "File:Gifu banner.jpg"
+      ],
+      "status": "available",
+      "photo": {
+        "author": "663highland",
+        "license": "CC BY",
+        "licenseVersion": "2.5",
+        "licenseLabel": "CC BY 2.5",
+        "licenseURL": "https://creativecommons.org/licenses/by/2.5/",
+        "commonsFileURL": "https://commons.wikimedia.org/wiki/File:Hotakadake_Takayama02j3872.jpg",
+        "commonsTitle": "File:Hotakadake Takayama02j3872.jpg",
+        "sourceDescription": "Mount Nishihotaka (2909m) view from Nishihotaka-guchi Station (2156m) of Shinhotaka Ropeway in Takayama Gifu prefecture , Japan .",
+        "locationEvidence": "Mount Nishihotaka (2909m) view from Nishihotaka-guchi Station (2156m) of Shinhotaka Ropeway in Takayama Gifu prefecture , Japan . | Mount Nishihotaka|GFDL|Taken with Sony DSLR-A100|License migration redundant|Self-published work|Autumn in Japan|Files with coordinates missing SDC location of creation|Japan photographs taken on 2007-11-23|Views from Nishihotakaguchi Station",
+        "thumbnailURL": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Hotakadake_Takayama02j3872.jpg/960px-Hotakadake_Takayama02j3872.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "originalDimensions": [
+          3872,
+          2592
+        ],
+        "extmetadata": {
+          "Artist": {
+            "value": "<a href=\"https://ja.wikipedia.org/wiki/user:663highland\" class=\"extiw\" title=\"ja:user:663highland\">663highland</a>",
+            "source": "commons-desc-page"
+          },
+          "Attribution": {
+            "value": "<a href=\"https://ja.wikipedia.org/wiki/user:663highland\" class=\"extiw\" title=\"ja:user:663highland\">663highland</a>",
+            "source": "commons-desc-page",
+            "hidden": ""
+          },
+          "LicenseShortName": {
+            "value": "CC BY 2.5",
+            "source": "commons-desc-page",
+            "hidden": ""
+          },
+          "LicenseUrl": {
+            "value": "https://creativecommons.org/licenses/by/2.5",
+            "source": "commons-desc-page"
+          },
+          "Copyrighted": {
+            "value": "True",
+            "source": "commons-desc-page",
+            "hidden": ""
+          },
+          "UsageTerms": {
+            "value": "Creative Commons Attribution 2.5",
+            "source": "commons-desc-page"
+          },
+          "Credit": {
+            "value": "<span class=\"int-own-work\" lang=\"en\">Own work</span>",
+            "source": "commons-desc-page"
+          },
+          "Categories": {
+            "value": "Mount Nishihotaka|GFDL|Taken with Sony DSLR-A100|License migration redundant|Self-published work|Autumn in Japan|Files with coordinates missing SDC location of creation|Japan photographs taken on 2007-11-23|Views from Nishihotakaguchi Station",
+            "source": "commons-categories",
+            "hidden": ""
+          },
+          "ImageDescription": {
+            "value": "<a href=\"https://en.wikipedia.org/wiki/Mount_Hotaka_(Nagano,_Gifu)\" class=\"extiw\" title=\"en:Mount Hotaka (Nagano, Gifu)\">Mount Nishihotaka</a> (2909m) view from Nishihotaka-guchi Station (2156m) of <a href=\"https://en.wikipedia.org/wiki/Shinhotaka_Ropeway\" class=\"extiw\" title=\"en:Shinhotaka Ropeway\">Shinhotaka Ropeway</a> in <a href=\"https://en.wikipedia.org/wiki/Takayama,_Gifu\" class=\"extiw\" title=\"en:Takayama, Gifu\">Takayama</a> <a href=\"https://en.wikipedia.org/wiki/Gifu_prefecture\" class=\"extiw\" title=\"en:Gifu prefecture\">Gifu prefecture</a>, <a href=\"https://en.wikipedia.org/wiki/Japan\" class=\"extiw\" title=\"en:Japan\">Japan</a>.",
+            "source": "commons-desc-page"
+          }
+        },
+        "url": "/photos/prefectures/21.webp",
+        "alt": "岐阜縣・高山新穗高纜車站眺望西穗高岳",
+        "credit": "663highland · CC BY 2.5",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:Hotakadake_Takayama02j3872.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.5/",
+        "dimensions": [
+          640,
+          429
+        ],
+        "bytes": 62436,
+        "cropped": false,
+        "modifications": "Resized proportionally and re-encoded as WebP; no additional crop.",
+        "bannerSourceURL": "https://commons.wikimedia.org/wiki/File:Gifu_banner.jpg",
+        "sourceSelection": "Single original file explicitly linked in banner Commons Credit"
+      },
+      "attempts": [
+        {
+          "banner": "File:Gifu banner.jpg",
+          "candidate": "File:Hotakadake Takayama02j3872.jpg",
+          "rejection": null
+        }
+      ]
+    },
+    {
+      "code": "22",
+      "ja": "静岡県",
+      "zh": "靜岡縣",
+      "wikidataURL": "https://www.wikidata.org/wiki/Q131320",
+      "englishName": "Shizuoka Prefecture",
+      "banners": [
+        "File:N700A-Fujikawa-Bridge Wikivoyage banner.jpg"
+      ],
+      "status": "unavailable",
+      "photo": null,
+      "attempts": [
+        {
+          "banner": "File:N700A-Fujikawa-Bridge Wikivoyage banner.jpg",
+          "candidate": "File:N700A-Fujikawa-Bridge Wikivoyage banner.jpg",
+          "rejection": "too narrow/portrait/low-resolution for a small detail photo"
+        }
+      ]
+    },
+    {
+      "code": "23",
+      "ja": "愛知県",
+      "zh": "愛知縣",
+      "wikidataURL": "https://www.wikidata.org/wiki/Q80434",
+      "englishName": "Aichi Prefecture",
+      "banners": [
+        "File:Aichi banner.jpg"
+      ],
+      "status": "unavailable",
+      "photo": null,
+      "attempts": [
+        {
+          "banner": "File:Aichi banner.jpg",
+          "candidate": "File:Shiokawa Higata from Mount Zao.jpg",
+          "rejection": "non-photo/composite/annotated or unresolved location"
+        }
+      ]
+    },
+    {
+      "code": "24",
+      "ja": "三重県",
+      "zh": "三重縣",
+      "wikidataURL": "https://www.wikidata.org/wiki/Q128196",
+      "englishName": "Mie Prefecture",
+      "banners": [
+        "File:Mie prefecture banner.jpg"
+      ],
+      "status": "unavailable",
+      "photo": null,
+      "attempts": [
+        {
+          "banner": "File:Mie prefecture banner.jpg",
+          "candidate": "File:2011 05 25丸山千枚田.jpg",
+          "rejection": "original description/categories do not independently establish this prefecture"
+        }
+      ]
+    },
+    {
+      "code": "25",
+      "ja": "滋賀県",
+      "zh": "滋賀縣",
+      "wikidataURL": "https://www.wikidata.org/wiki/Q131358",
+      "englishName": "Shiga Prefecture",
+      "banners": [
+        "File:Shiga prefecture banner.jpg"
+      ],
+      "status": "available",
+      "photo": {
+        "author": "663highland",
+        "license": "CC BY",
+        "licenseVersion": "2.5",
+        "licenseLabel": "CC BY 2.5",
+        "licenseURL": "https://creativecommons.org/licenses/by/2.5/",
+        "commonsFileURL": "https://commons.wikimedia.org/wiki/File:Genkyuen09s3200.jpg",
+        "commonsTitle": "File:Genkyuen09s3200.jpg",
+        "sourceDescription": "Genkyuen garden in Hikone , Shiga prefecture , Japan",
+        "locationEvidence": "Genkyuen garden in Hikone , Shiga prefecture , Japan | GFDL|Taken with Sony DSLR-A100|License migration redundant|Self-published work|September 2006 in Shiga prefecture|Japan photographs taken on 2006-09-09|Rinchi-kaku, Genkyū-en",
+        "thumbnailURL": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Genkyuen09s3200.jpg/960px-Genkyuen09s3200.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "originalDimensions": [
+          3872,
+          2592
+        ],
+        "extmetadata": {
+          "Artist": {
+            "value": "<a href=\"https://ja.wikipedia.org/wiki/user:663highland\" class=\"extiw\" title=\"ja:user:663highland\">663highland</a>",
+            "source": "commons-desc-page"
+          },
+          "LicenseShortName": {
+            "value": "CC BY 2.5",
+            "source": "commons-desc-page",
+            "hidden": ""
+          },
+          "LicenseUrl": {
+            "value": "https://creativecommons.org/licenses/by/2.5",
+            "source": "commons-desc-page"
+          },
+          "Copyrighted": {
+            "value": "True",
+            "source": "commons-desc-page",
+            "hidden": ""
+          },
+          "UsageTerms": {
+            "value": "Creative Commons Attribution 2.5",
+            "source": "commons-desc-page"
+          },
+          "Credit": {
+            "value": "<span class=\"int-own-work\" lang=\"en\">Own work</span>",
+            "source": "commons-desc-page"
+          },
+          "Categories": {
+            "value": "GFDL|Taken with Sony DSLR-A100|License migration redundant|Self-published work|September 2006 in Shiga prefecture|Japan photographs taken on 2006-09-09|Rinchi-kaku, Genkyū-en",
+            "source": "commons-categories",
+            "hidden": ""
+          },
+          "ImageDescription": {
+            "value": "<b><a href=\"https://en.wikipedia.org/wiki/Genkyuen\" class=\"extiw\" title=\"en:Genkyuen\">Genkyuen</a></b> garden in <a href=\"//commons.wikimedia.org/w/index.php?title=Hikone&amp;action=edit&amp;redlink=1\" class=\"new\" title=\"Hikone (page does not exist)\">Hikone</a>, <a href=\"//commons.wikimedia.org/wiki/Shiga_prefecture\" title=\"Shiga prefecture\">Shiga prefecture</a>, Japan",
+            "source": "commons-desc-page"
+          }
+        },
+        "url": "/photos/prefectures/25.webp",
+        "alt": "滋賀縣・彥根玄宮園湖景",
+        "credit": "663highland · CC BY 2.5",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:Genkyuen09s3200.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.5/",
+        "dimensions": [
+          760,
+          509
+        ],
+        "bytes": 63330,
+        "cropped": false,
+        "modifications": "Resized proportionally and re-encoded as WebP; no additional crop.",
+        "bannerSourceURL": "https://commons.wikimedia.org/wiki/File:Shiga_prefecture_banner.jpg",
+        "sourceSelection": "Single original file explicitly linked in banner Commons Credit"
+      },
+      "attempts": [
+        {
+          "banner": "File:Shiga prefecture banner.jpg",
+          "candidate": "File:Genkyuen09s3200.jpg",
+          "rejection": null
+        }
+      ]
+    },
+    {
+      "code": "26",
+      "ja": "京都府",
+      "zh": "京都府",
+      "wikidataURL": "https://www.wikidata.org/wiki/Q120730",
+      "englishName": "Kyoto Prefecture",
+      "banners": [
+        "File:Kyoto prefecture banner.jpg"
+      ],
+      "status": "using-existing",
+      "photo": null,
+      "attempts": []
+    },
+    {
+      "code": "27",
+      "ja": "大阪府",
+      "zh": "大阪府",
+      "wikidataURL": "https://www.wikidata.org/wiki/Q122723",
+      "englishName": "Osaka Prefecture",
+      "banners": [
+        "File:Osaka castle & OBP banner.jpg"
+      ],
+      "status": "available",
+      "photo": {
+        "author": "663highland",
+        "license": "CC BY",
+        "licenseVersion": "2.5",
+        "licenseLabel": "CC BY 2.5",
+        "licenseURL": "https://creativecommons.org/licenses/by/2.5/",
+        "commonsFileURL": "https://commons.wikimedia.org/wiki/File:Osaka_Castle_03bs3200.jpg",
+        "commonsTitle": "File:Osaka Castle 03bs3200.jpg",
+        "sourceDescription": "Osaka Castle in Chuo-ku, Osaka , Osaka prefecture, Japan",
+        "locationEvidence": "Osaka Castle in Chuo-ku, Osaka , Osaka prefecture, Japan | GFDL|Taken with Sony DSLR-A700|License migration redundant|Self-published work|FoP-Japan|September 2009 in Osaka|Japan photographs taken on 2009-09-05|Views of Osaka Castle and Osaka Business Park from the Osaka Museum of History|2009 at Osaka Castle",
+        "thumbnailURL": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Osaka_Castle_03bs3200.jpg/960px-Osaka_Castle_03bs3200.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "originalDimensions": [
+          3200,
+          2133
+        ],
+        "extmetadata": {
+          "Artist": {
+            "value": "<a href=\"https://ja.wikipedia.org/wiki/user:663highland\" class=\"extiw\" title=\"ja:user:663highland\">663highland</a>",
+            "source": "commons-desc-page"
+          },
+          "LicenseShortName": {
+            "value": "CC BY 2.5",
+            "source": "commons-desc-page",
+            "hidden": ""
+          },
+          "LicenseUrl": {
+            "value": "https://creativecommons.org/licenses/by/2.5",
+            "source": "commons-desc-page"
+          },
+          "Copyrighted": {
+            "value": "True",
+            "source": "commons-desc-page",
+            "hidden": ""
+          },
+          "UsageTerms": {
+            "value": "Creative Commons Attribution 2.5",
+            "source": "commons-desc-page"
+          },
+          "Credit": {
+            "value": "<span class=\"int-own-work\" lang=\"en\">Own work</span>",
+            "source": "commons-desc-page"
+          },
+          "Categories": {
+            "value": "GFDL|Taken with Sony DSLR-A700|License migration redundant|Self-published work|FoP-Japan|September 2009 in Osaka|Japan photographs taken on 2009-09-05|Views of Osaka Castle and Osaka Business Park from the Osaka Museum of History|2009 at Osaka Castle",
+            "source": "commons-categories",
+            "hidden": ""
+          },
+          "ImageDescription": {
+            "value": "<b><a href=\"https://en.wikipedia.org/wiki/Osaka_Castle\" class=\"extiw\" title=\"en:Osaka Castle\">Osaka Castle</a></b> in Chuo-ku, <a href=\"//commons.wikimedia.org/wiki/Osaka\" class=\"mw-redirect\" title=\"Osaka\">Osaka</a>, Osaka prefecture, <a href=\"//commons.wikimedia.org/wiki/Japan\" class=\"mw-redirect\" title=\"Japan\">Japan</a>",
+            "source": "commons-desc-page"
+          }
+        },
+        "url": "/photos/prefectures/27.webp",
+        "alt": "大阪府・大阪城與大阪商務園區",
+        "credit": "663highland · CC BY 2.5",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:Osaka_Castle_03bs3200.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.5/",
+        "dimensions": [
+          760,
+          507
+        ],
+        "bytes": 60826,
+        "cropped": false,
+        "modifications": "Resized proportionally and re-encoded as WebP; no additional crop.",
+        "bannerSourceURL": "https://commons.wikimedia.org/wiki/File:Osaka_castle_&_OBP_banner.jpg",
+        "sourceSelection": "Single original file explicitly linked in banner Commons Credit"
+      },
+      "attempts": [
+        {
+          "banner": "File:Osaka castle & OBP banner.jpg",
+          "candidate": "File:Osaka Castle 03bs3200.jpg",
+          "rejection": null
+        }
+      ]
+    },
+    {
+      "code": "28",
+      "ja": "兵庫県",
+      "zh": "兵庫縣",
+      "wikidataURL": "https://www.wikidata.org/wiki/Q130290",
+      "englishName": "Hyōgo Prefecture",
+      "banners": [
+        "File:Hyogo prefecture banner.jpg"
+      ],
+      "status": "available",
+      "photo": {
+        "author": "663highland",
+        "license": "CC BY",
+        "licenseVersion": "2.5",
+        "licenseLabel": "CC BY 2.5",
+        "licenseURL": "https://creativecommons.org/licenses/by/2.5/",
+        "commonsFileURL": "https://commons.wikimedia.org/wiki/File:Tonomine_highland_Kamikawa_Hyogo_pref_Japan18n.jpg",
+        "commonsTitle": "File:Tonomine highland Kamikawa Hyogo pref Japan18n.jpg",
+        "sourceDescription": "Tonomine highlands in Kamikawa , Hyogo prefecture , Japan .",
+        "locationEvidence": "Tonomine highlands in Kamikawa , Hyogo prefecture , Japan . | Tonomine highlands|GFDL|Taken with Sony NEX-5N|License migration redundant|Self-published work",
+        "thumbnailURL": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Tonomine_highland_Kamikawa_Hyogo_pref_Japan18n.jpg/960px-Tonomine_highland_Kamikawa_Hyogo_pref_Japan18n.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "originalDimensions": [
+          4912,
+          3264
+        ],
+        "extmetadata": {
+          "Artist": {
+            "value": "<a href=\"https://ja.wikipedia.org/wiki/user:663highland\" class=\"extiw\" title=\"ja:user:663highland\">663highland</a>",
+            "source": "commons-desc-page"
+          },
+          "LicenseShortName": {
+            "value": "CC BY 2.5",
+            "source": "commons-desc-page",
+            "hidden": ""
+          },
+          "LicenseUrl": {
+            "value": "https://creativecommons.org/licenses/by/2.5",
+            "source": "commons-desc-page"
+          },
+          "Copyrighted": {
+            "value": "True",
+            "source": "commons-desc-page",
+            "hidden": ""
+          },
+          "UsageTerms": {
+            "value": "Creative Commons Attribution 2.5",
+            "source": "commons-desc-page"
+          },
+          "Credit": {
+            "value": "<span class=\"int-own-work\" lang=\"en\">Own work</span>",
+            "source": "commons-desc-page"
+          },
+          "Categories": {
+            "value": "Tonomine highlands|GFDL|Taken with Sony NEX-5N|License migration redundant|Self-published work",
+            "source": "commons-categories",
+            "hidden": ""
+          },
+          "ImageDescription": {
+            "value": "<b>Tonomine highlands</b> in <a href=\"//commons.wikimedia.org/w/index.php?title=Kamikawa,_Hyogo&amp;action=edit&amp;redlink=1\" class=\"new\" title=\"Kamikawa, Hyogo (page does not exist)\">Kamikawa</a>, <a href=\"//commons.wikimedia.org/wiki/Hyogo_prefecture\" class=\"mw-redirect\" title=\"Hyogo prefecture\">Hyogo prefecture</a>, <a href=\"//commons.wikimedia.org/wiki/Japan\" class=\"mw-redirect\" title=\"Japan\">Japan</a>.",
+            "source": "commons-desc-page"
+          }
+        },
+        "url": "/photos/prefectures/28.webp",
+        "alt": "兵庫縣・砥峰高原芒草步道",
+        "credit": "663highland · CC BY 2.5",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:Tonomine_highland_Kamikawa_Hyogo_pref_Japan18n.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.5/",
+        "dimensions": [
+          720,
+          479
+        ],
+        "bytes": 60660,
+        "cropped": false,
+        "modifications": "Resized proportionally and re-encoded as WebP; no additional crop.",
+        "bannerSourceURL": "https://commons.wikimedia.org/wiki/File:Hyogo_prefecture_banner.jpg",
+        "sourceSelection": "Single original file explicitly linked in banner Commons Credit"
+      },
+      "attempts": [
+        {
+          "banner": "File:Hyogo prefecture banner.jpg",
+          "candidate": "File:Tonomine highland Kamikawa Hyogo pref Japan18n.jpg",
+          "rejection": null
+        }
+      ]
+    },
+    {
+      "code": "29",
+      "ja": "奈良県",
+      "zh": "奈良縣",
+      "wikidataURL": "https://www.wikidata.org/wiki/Q131287",
+      "englishName": "Nara Prefecture",
+      "banners": [
+        "File:Nara prefecture banner.jpg"
+      ],
+      "status": "available",
+      "photo": {
+        "author": "663highland",
+        "license": "CC BY-SA",
+        "licenseVersion": "4.0",
+        "licenseLabel": "CC BY-SA 4.0",
+        "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "commonsFileURL": "https://commons.wikimedia.org/wiki/File:Kofukuji12st5s3200.jpg",
+        "commonsTitle": "File:Kofukuji12st5s3200.jpg",
+        "sourceDescription": "Tokondo (Japan's National Treasure) and Five-storied pagoda (Japan's National Treasure) of Kōfuku-ji in Nara , Nara prefecture , Japan",
+        "locationEvidence": "Tokondo (Japan's National Treasure) and Five-storied pagoda (Japan's National Treasure) of Kōfuku-ji in Nara , Nara prefecture , Japan | Taken with Sony DSLR-A700|Self-published work|Files with coordinates missing SDC location of creation|Japan photographs taken on 2010-04-24|April 2010 in Nara|Views of the Five-storied Pagoda and the Eastern Golden Hall, Kofuku-ji from northwest",
+        "thumbnailURL": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Kofukuji12st5s3200.jpg/960px-Kofukuji12st5s3200.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "originalDimensions": [
+          4272,
+          2848
+        ],
+        "extmetadata": {
+          "Artist": {
+            "value": "<a href=\"https://ja.wikipedia.org/wiki/user:663highland\" class=\"extiw\" title=\"ja:user:663highland\">663highland</a>",
+            "source": "commons-desc-page"
+          },
+          "LicenseShortName": {
+            "value": "CC BY-SA 4.0",
+            "source": "commons-desc-page",
+            "hidden": ""
+          },
+          "LicenseUrl": {
+            "value": "https://creativecommons.org/licenses/by-sa/4.0",
+            "source": "commons-desc-page"
+          },
+          "Copyrighted": {
+            "value": "True",
+            "source": "commons-desc-page",
+            "hidden": ""
+          },
+          "UsageTerms": {
+            "value": "Creative Commons Attribution-Share Alike 4.0",
+            "source": "commons-desc-page"
+          },
+          "Credit": {
+            "value": "<span class=\"int-own-work\" lang=\"en\">Own work</span>",
+            "source": "commons-desc-page"
+          },
+          "Categories": {
+            "value": "Taken with Sony DSLR-A700|Self-published work|Files with coordinates missing SDC location of creation|Japan photographs taken on 2010-04-24|April 2010 in Nara|Views of the Five-storied Pagoda and the Eastern Golden Hall, Kofuku-ji from northwest",
+            "source": "commons-categories",
+            "hidden": ""
+          },
+          "ImageDescription": {
+            "value": "Tokondo (Japan's National Treasure)  and Five-storied pagoda (Japan's National Treasure)  of <b><a href=\"https://en.wikipedia.org/wiki/K%C5%8Dfuku-ji\" class=\"extiw\" title=\"en:Kōfuku-ji\">Kōfuku-ji</a></b> in <a href=\"//commons.wikimedia.org/wiki/Nara\" class=\"mw-redirect\" title=\"Nara\">Nara</a>, <a href=\"//commons.wikimedia.org/wiki/Nara_prefecture\" title=\"Nara prefecture\">Nara prefecture</a>, <a href=\"//commons.wikimedia.org/wiki/Japan\" class=\"mw-redirect\" title=\"Japan\">Japan</a>",
+            "source": "commons-desc-page"
+          }
+        },
+        "url": "/photos/prefectures/29.webp",
+        "alt": "奈良縣・興福寺東金堂與五重塔",
+        "credit": "663highland · CC BY-SA 4.0",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:Kofukuji12st5s3200.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "dimensions": [
+          800,
+          533
+        ],
+        "bytes": 62184,
+        "cropped": false,
+        "modifications": "Resized proportionally and re-encoded as WebP; no additional crop.",
+        "bannerSourceURL": "https://commons.wikimedia.org/wiki/File:Nara_prefecture_banner.jpg",
+        "sourceSelection": "Single original file explicitly linked in banner Commons Credit"
+      },
+      "attempts": [
+        {
+          "banner": "File:Nara prefecture banner.jpg",
+          "candidate": "File:Kofukuji12st5s3200.jpg",
+          "rejection": null
+        }
+      ]
+    },
+    {
+      "code": "30",
+      "ja": "和歌山県",
+      "zh": "和歌山縣",
+      "wikidataURL": "https://www.wikidata.org/wiki/Q131314",
+      "englishName": "Wakayama Prefecture",
+      "banners": [
+        "File:Wakayama prefecture banner.jpg"
+      ],
+      "status": "available",
+      "photo": {
+        "author": "Takuji Matsubara",
+        "license": "CC BY-SA",
+        "licenseVersion": "3.0",
+        "licenseLabel": "CC BY-SA 3.0",
+        "licenseURL": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "commonsFileURL": "https://commons.wikimedia.org/wiki/File:HashiGuiIwa.jpg",
+        "commonsTitle": "File:HashiGuiIwa.jpg",
+        "sourceDescription": "Tourist spot of Japanese country Wakayama Prefecture Higashimuro-gun Kushimoto-cho.",
+        "locationEvidence": "Tourist spot of Japanese country Wakayama Prefecture Higashimuro-gun Kushimoto-cho. | GFDL|Taken with Canon EOS 5D|CC-BY-SA-3.0,2.5,2.0,1.0|Hashiguiiwa|License migration redundant|Self-published work",
+        "thumbnailURL": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/HashiGuiIwa.jpg/960px-HashiGuiIwa.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "originalDimensions": [
+          4368,
+          2912
+        ],
+        "extmetadata": {
+          "Artist": {
+            "value": "Takuji Matsubara",
+            "source": "commons-desc-page"
+          },
+          "LicenseShortName": {
+            "value": "CC BY-SA 3.0",
+            "source": "commons-desc-page",
+            "hidden": ""
+          },
+          "LicenseUrl": {
+            "value": "https://creativecommons.org/licenses/by-sa/3.0",
+            "source": "commons-desc-page"
+          },
+          "Copyrighted": {
+            "value": "True",
+            "source": "commons-desc-page",
+            "hidden": ""
+          },
+          "UsageTerms": {
+            "value": "Creative Commons Attribution-Share Alike 3.0",
+            "source": "commons-desc-page"
+          },
+          "Credit": {
+            "value": "<span class=\"int-own-work\" lang=\"en\">Own work</span>",
+            "source": "commons-desc-page"
+          },
+          "Categories": {
+            "value": "GFDL|Taken with Canon EOS 5D|CC-BY-SA-3.0,2.5,2.0,1.0|Hashiguiiwa|License migration redundant|Self-published work",
+            "source": "commons-categories",
+            "hidden": ""
+          },
+          "ImageDescription": {
+            "value": "Tourist spot of Japanese country Wakayama Prefecture Higashimuro-gun Kushimoto-cho.",
+            "source": "commons-desc-page"
+          }
+        },
+        "url": "/photos/prefectures/30.webp",
+        "alt": "和歌山縣・串本橋杭岩海岸",
+        "credit": "Takuji Matsubara · CC BY-SA 3.0",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:HashiGuiIwa.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "dimensions": [
+          800,
+          533
+        ],
+        "bytes": 39380,
+        "cropped": false,
+        "modifications": "Resized proportionally and re-encoded as WebP; no additional crop.",
+        "bannerSourceURL": "https://commons.wikimedia.org/wiki/File:Wakayama_prefecture_banner.jpg",
+        "sourceSelection": "Single original file explicitly linked in banner Commons Credit"
+      },
+      "attempts": [
+        {
+          "banner": "File:Wakayama prefecture banner.jpg",
+          "candidate": "File:HashiGuiIwa.jpg",
+          "rejection": null
+        }
+      ]
+    },
+    {
+      "code": "31",
+      "ja": "鳥取県",
+      "zh": "鳥取縣",
+      "wikidataURL": "https://www.wikidata.org/wiki/Q133935",
+      "englishName": "Tottori Prefecture",
+      "banners": [
+        "File:Tottori-Sakyu Tottori Japan (cropped).JPG"
+      ],
+      "status": "unavailable",
+      "photo": null,
+      "attempts": [
+        {
+          "banner": "File:Tottori-Sakyu Tottori Japan (cropped).JPG",
+          "candidate": "File:Tottori-Sakyu Tottori Japan (cropped).JPG",
+          "rejection": "too narrow/portrait/low-resolution for a small detail photo"
+        }
+      ]
+    },
+    {
+      "code": "32",
+      "ja": "島根県",
+      "zh": "島根縣",
+      "wikidataURL": "https://www.wikidata.org/wiki/Q132751",
+      "englishName": "Shimane Prefecture",
+      "banners": [
+        "File:Shimane banner.jpg"
+      ],
+      "status": "available",
+      "photo": {
+        "author": "663highland",
+        "license": "CC BY",
+        "licenseVersion": "2.5",
+        "licenseLabel": "CC BY 2.5",
+        "licenseURL": "https://creativecommons.org/licenses/by/2.5/",
+        "commonsFileURL": "https://commons.wikimedia.org/wiki/File:Tamatsukuri_onsen01st3200.jpg",
+        "commonsTitle": "File:Tamatsukuri onsen01st3200.jpg",
+        "sourceDescription": "Tamatsukuri Onsen in Matsue , Shimane prefecture , Japan",
+        "locationEvidence": "Tamatsukuri Onsen in Matsue , Shimane prefecture , Japan | GFDL|Taken with Sony DSLR-A350|Tamatsukuri Onsen|License migration redundant|Self-published work|July 2008 in Shimane prefecture",
+        "thumbnailURL": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Tamatsukuri_onsen01st3200.jpg/960px-Tamatsukuri_onsen01st3200.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "originalDimensions": [
+          4380,
+          2920
+        ],
+        "extmetadata": {
+          "Artist": {
+            "value": "<a href=\"https://ja.wikipedia.org/wiki/user:663highland\" class=\"extiw\" title=\"ja:user:663highland\">663highland</a>",
+            "source": "commons-desc-page"
+          },
+          "LicenseShortName": {
+            "value": "CC BY 2.5",
+            "source": "commons-desc-page",
+            "hidden": ""
+          },
+          "LicenseUrl": {
+            "value": "https://creativecommons.org/licenses/by/2.5",
+            "source": "commons-desc-page"
+          },
+          "Copyrighted": {
+            "value": "True",
+            "source": "commons-desc-page",
+            "hidden": ""
+          },
+          "UsageTerms": {
+            "value": "Creative Commons Attribution 2.5",
+            "source": "commons-desc-page"
+          },
+          "Credit": {
+            "value": "<span class=\"int-own-work\" lang=\"en\">Own work</span>",
+            "source": "commons-desc-page"
+          },
+          "Categories": {
+            "value": "GFDL|Taken with Sony DSLR-A350|Tamatsukuri Onsen|License migration redundant|Self-published work|July 2008 in Shimane prefecture",
+            "source": "commons-categories",
+            "hidden": ""
+          },
+          "ImageDescription": {
+            "value": "<b>Tamatsukuri Onsen</b> in <a href=\"//commons.wikimedia.org/wiki/Matsue\" class=\"mw-redirect\" title=\"Matsue\">Matsue</a>, <a href=\"//commons.wikimedia.org/wiki/Shimane_prefecture\" title=\"Shimane prefecture\">Shimane prefecture</a>, Japan",
+            "source": "commons-desc-page"
+          }
+        },
+        "url": "/photos/prefectures/32.webp",
+        "alt": "島根縣・松江玉造溫泉街",
+        "credit": "663highland · CC BY 2.5",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:Tamatsukuri_onsen01st3200.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.5/",
+        "dimensions": [
+          600,
+          400
+        ],
+        "bytes": 61830,
+        "cropped": false,
+        "modifications": "Resized proportionally and re-encoded as WebP; no additional crop.",
+        "bannerSourceURL": "https://commons.wikimedia.org/wiki/File:Shimane_banner.jpg",
+        "sourceSelection": "Single original file explicitly linked in banner Commons Credit"
+      },
+      "attempts": [
+        {
+          "banner": "File:Shimane banner.jpg",
+          "candidate": "File:Tamatsukuri onsen01st3200.jpg",
+          "rejection": null
+        }
+      ]
+    },
+    {
+      "code": "33",
+      "ja": "岡山県",
+      "zh": "岡山縣",
+      "wikidataURL": "https://www.wikidata.org/wiki/Q132936",
+      "englishName": "Okayama Prefecture",
+      "banners": [
+        "File:Okayama prefecture banner.jpg"
+      ],
+      "status": "unavailable",
+      "photo": null,
+      "attempts": [
+        {
+          "banner": "File:Okayama prefecture banner.jpg",
+          "candidate": "File:Hinase-wan -01.jpg",
+          "rejection": "too narrow/portrait/low-resolution for a small detail photo"
+        }
+      ]
+    },
+    {
+      "code": "34",
+      "ja": "広島県",
+      "zh": "廣島縣",
+      "wikidataURL": "https://www.wikidata.org/wiki/Q617375",
+      "englishName": "Hiroshima Prefecture",
+      "banners": [
+        "File:Hiroshima banner Peace Memorial.jpg"
+      ],
+      "status": "using-existing",
+      "photo": null,
+      "attempts": []
+    },
+    {
+      "code": "35",
+      "ja": "山口県",
+      "zh": "山口縣",
+      "wikidataURL": "https://www.wikidata.org/wiki/Q127264",
+      "englishName": "Yamaguchi Prefecture",
+      "banners": [
+        "File:Wikivoyage banner of Yamaguchi Prefecture.JPG"
+      ],
+      "status": "unavailable",
+      "photo": null,
+      "attempts": [
+        {
+          "banner": "File:Wikivoyage banner of Yamaguchi Prefecture.JPG",
+          "candidate": "File:Wikivoyage banner of Yamaguchi Prefecture.JPG",
+          "rejection": "too narrow/portrait/low-resolution for a small detail photo"
+        }
+      ]
+    },
+    {
+      "code": "36",
+      "ja": "徳島県",
+      "zh": "德島縣",
+      "wikidataURL": "https://www.wikidata.org/wiki/Q160734",
+      "englishName": "Tokushima Prefecture",
+      "banners": [
+        "File:Tokushima banner.jpg"
+      ],
+      "status": "using-existing",
+      "photo": null,
+      "attempts": []
+    },
+    {
+      "code": "37",
+      "ja": "香川県",
+      "zh": "香川縣",
+      "wikidataURL": "https://www.wikidata.org/wiki/Q161454",
+      "englishName": "Kagawa Prefecture",
+      "banners": [
+        "File:Kagawa banner.jpg"
+      ],
+      "status": "available",
+      "photo": {
+        "author": "663highland",
+        "license": "CC BY",
+        "licenseVersion": "2.5",
+        "licenseLabel": "CC BY 2.5",
+        "licenseURL": "https://creativecommons.org/licenses/by/2.5/",
+        "commonsFileURL": "https://commons.wikimedia.org/wiki/File:201211Kankakei_Shodoshima_Kagawa_pref_Japan21s3.jpg",
+        "commonsTitle": "File:201211Kankakei Shodoshima Kagawa pref Japan21s3.jpg",
+        "sourceDescription": "Kankakei in Shodoshima , Kagawa Prefecture , Japan",
+        "locationEvidence": "Kankakei in Shodoshima , Kagawa Prefecture , Japan | GFDL|Taken with Sony SLT-A55V|Kankakei|License migration redundant|Self-published work|Files with coordinates missing SDC location of creation|Japan photographs taken on 2012-11-22",
+        "thumbnailURL": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/201211Kankakei_Shodoshima_Kagawa_pref_Japan21s3.jpg/960px-201211Kankakei_Shodoshima_Kagawa_pref_Japan21s3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "originalDimensions": [
+          4912,
+          3264
+        ],
+        "extmetadata": {
+          "Artist": {
+            "value": "<a href=\"https://ja.wikipedia.org/wiki/user:663highland\" class=\"extiw\" title=\"ja:user:663highland\">663highland</a>",
+            "source": "commons-desc-page"
+          },
+          "LicenseShortName": {
+            "value": "CC BY 2.5",
+            "source": "commons-desc-page",
+            "hidden": ""
+          },
+          "LicenseUrl": {
+            "value": "https://creativecommons.org/licenses/by/2.5",
+            "source": "commons-desc-page"
+          },
+          "Copyrighted": {
+            "value": "True",
+            "source": "commons-desc-page",
+            "hidden": ""
+          },
+          "UsageTerms": {
+            "value": "Creative Commons Attribution 2.5",
+            "source": "commons-desc-page"
+          },
+          "Credit": {
+            "value": "<span class=\"int-own-work\" lang=\"en\">Own work</span>",
+            "source": "commons-desc-page"
+          },
+          "Categories": {
+            "value": "GFDL|Taken with Sony SLT-A55V|Kankakei|License migration redundant|Self-published work|Files with coordinates missing SDC location of creation|Japan photographs taken on 2012-11-22",
+            "source": "commons-categories",
+            "hidden": ""
+          },
+          "ImageDescription": {
+            "value": "<b><a href=\"https://en.wikipedia.org/wiki/Kankakei\" class=\"extiw\" title=\"en:Kankakei\">Kankakei</a></b> in <a href=\"https://en.wikipedia.org/wiki/Shodoshima\" class=\"extiw\" title=\"en:Shodoshima\">Shodoshima</a>, <a href=\"//commons.wikimedia.org/wiki/Kagawa_Prefecture\" class=\"mw-redirect\" title=\"Kagawa Prefecture\">Kagawa Prefecture</a>, <a href=\"//commons.wikimedia.org/wiki/Japan\" class=\"mw-redirect\" title=\"Japan\">Japan</a>",
+            "source": "commons-desc-page"
+          }
+        },
+        "url": "/photos/prefectures/37.webp",
+        "alt": "香川縣・小豆島寒霞溪",
+        "credit": "663highland · CC BY 2.5",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:201211Kankakei_Shodoshima_Kagawa_pref_Japan21s3.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.5/",
+        "dimensions": [
+          600,
+          399
+        ],
+        "bytes": 61992,
+        "cropped": false,
+        "modifications": "Resized proportionally and re-encoded as WebP; no additional crop.",
+        "bannerSourceURL": "https://commons.wikimedia.org/wiki/File:Kagawa_banner.jpg",
+        "sourceSelection": "Single original file explicitly linked in banner Commons Credit"
+      },
+      "attempts": [
+        {
+          "banner": "File:Kagawa banner.jpg",
+          "candidate": "File:201211Kankakei Shodoshima Kagawa pref Japan21s3.jpg",
+          "rejection": null
+        }
+      ]
+    },
+    {
+      "code": "38",
+      "ja": "愛媛県",
+      "zh": "愛媛縣",
+      "wikidataURL": "https://www.wikidata.org/wiki/Q123376",
+      "englishName": "Ehime Prefecture",
+      "banners": [
+        "File:Ehime banner.jpg"
+      ],
+      "status": "available",
+      "photo": {
+        "author": "mukarin",
+        "license": "CC BY-SA",
+        "licenseVersion": "2.0",
+        "licenseLabel": "CC BY-SA 2.0",
+        "licenseURL": "https://creativecommons.org/licenses/by-sa/2.0/",
+        "commonsFileURL": "https://commons.wikimedia.org/wiki/File:Kurushima_Kaikyo_Bridge_-%E6%9D%A5%E5%B3%B6%E6%B5%B7%E5%B3%A1%E5%A4%A7%E6%A9%8B-.jpg",
+        "commonsTitle": "File:Kurushima Kaikyo Bridge -来島海峡大橋-.jpg",
+        "sourceDescription": "This bridge is KuruShima Kaikyo Bridge and taken at Sunrize Itoyama (Imabari , Ehime prefecture). For more detail... <a href=\" http://www.jnto.go.jp/eng/location/regional/hiroshima/shimanamikaidou.html \" rel=\"nofollow\">www.jnto.go.jp/eng/location/regional/hiroshima/shimanamik...</a> 来島海峡大橋です。 しまなみ海道の愛媛側入り口、サンライズ糸山から撮ったものです。",
+        "locationEvidence": "This bridge is KuruShima Kaikyo Bridge and taken at Sunrize Itoyama (Imabari , Ehime prefecture). For more detail... <a href=\" http://www.jnto.go.jp/eng/location/regional/hiroshima/shimanamikaidou.html \" rel=\"nofollow\">www.jnto.go.jp/eng/location/regional/hiroshima/shimanamik...</a> 来島海峡大橋です。 しまなみ海道の愛媛側入り口、サンライズ糸山から撮ったものです。 | Taken with Nikon D90|Kurushima-Kaikyo Bridge|Flickr images uploaded by Flickr upload bot",
+        "thumbnailURL": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Kurushima_Kaikyo_Bridge_-%E6%9D%A5%E5%B3%B6%E6%B5%B7%E5%B3%A1%E5%A4%A7%E6%A9%8B-.jpg/960px-Kurushima_Kaikyo_Bridge_-%E6%9D%A5%E5%B3%B6%E6%B5%B7%E5%B3%A1%E5%A4%A7%E6%A9%8B-.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "originalDimensions": [
+          4288,
+          2848
+        ],
+        "extmetadata": {
+          "Artist": {
+            "value": "<a href=\"//www.flickr.com/people/48038082@N05\" class=\"extiw\" title=\"flickruser:48038082@N05\">mukarin</a>",
+            "source": "commons-desc-page"
+          },
+          "LicenseShortName": {
+            "value": "CC BY-SA 2.0",
+            "source": "commons-desc-page",
+            "hidden": ""
+          },
+          "LicenseUrl": {
+            "value": "https://creativecommons.org/licenses/by-sa/2.0",
+            "source": "commons-desc-page"
+          },
+          "Copyrighted": {
+            "value": "True",
+            "source": "commons-desc-page",
+            "hidden": ""
+          },
+          "UsageTerms": {
+            "value": "Creative Commons Attribution-Share Alike 2.0",
+            "source": "commons-desc-page"
+          },
+          "Credit": {
+            "value": "<a href=\"//commons.wikimedia.org/wiki/Flickr\" class=\"mw-redirect\" title=\"Flickr\">Flickr</a>: <a rel=\"nofollow\" class=\"external text\" href=\"https://www.flickr.com/photos/48038082@N05/4675030760\">Kurushima Kaikyo Bridge -来島海峡大橋-</a>",
+            "source": "commons-desc-page"
+          },
+          "Categories": {
+            "value": "Taken with Nikon D90|Kurushima-Kaikyo Bridge|Flickr images uploaded by Flickr upload bot",
+            "source": "commons-categories",
+            "hidden": ""
+          },
+          "ImageDescription": {
+            "value": "<p>This bridge is KuruShima Kaikyo Bridge and taken at Sunrize Itoyama (Imabari , Ehime prefecture).\nFor more detail...\n&lt;a href=\"<a rel=\"nofollow\" class=\"external free\" href=\"http://www.jnto.go.jp/eng/location/regional/hiroshima/shimanamikaidou.html\">http://www.jnto.go.jp/eng/location/regional/hiroshima/shimanamikaidou.html</a>\" rel=\"nofollow\"&gt;www.jnto.go.jp/eng/location/regional/hiroshima/shimanamik...&lt;/a&gt;\n来島海峡大橋です。\n</p>\nしまなみ海道の愛媛側入り口、サンライズ糸山から撮ったものです。",
+            "source": "commons-desc-page"
+          }
+        },
+        "url": "/photos/prefectures/38.webp",
+        "alt": "愛媛縣・從今治眺望來島海峽大橋",
+        "credit": "mukarin · CC BY-SA 2.0",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:Kurushima_Kaikyo_Bridge_-%E6%9D%A5%E5%B3%B6%E6%B5%B7%E5%B3%A1%E5%A4%A7%E6%A9%8B-.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+        "dimensions": [
+          800,
+          532
+        ],
+        "bytes": 26532,
+        "cropped": false,
+        "modifications": "Resized proportionally and re-encoded as WebP; no additional crop.",
+        "bannerSourceURL": "https://commons.wikimedia.org/wiki/File:Ehime_banner.jpg",
+        "sourceSelection": "Single original file explicitly linked in banner Commons Credit"
+      },
+      "attempts": [
+        {
+          "banner": "File:Ehime banner.jpg",
+          "candidate": "File:Kurushima Kaikyo Bridge -来島海峡大橋-.jpg",
+          "rejection": null
+        }
+      ]
+    },
+    {
+      "code": "39",
+      "ja": "高知県",
+      "zh": "高知縣",
+      "wikidataURL": "https://www.wikidata.org/wiki/Q134093",
+      "englishName": "Kōchi Prefecture",
+      "banners": [
+        "File:Kochi prefecture banner.jpg"
+      ],
+      "status": "available",
+      "photo": {
+        "author": "Reggaeman",
+        "license": "CC BY-SA",
+        "licenseVersion": "3.0",
+        "licenseLabel": "CC BY-SA 3.0",
+        "licenseURL": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "commonsFileURL": "https://commons.wikimedia.org/wiki/File:Kashiwajima_02.jpg",
+        "commonsTitle": "File:Kashiwajima 02.jpg",
+        "sourceDescription": "Kashiwa-jima of Darkness",
+        "locationEvidence": "Kashiwa-jima of Darkness | Taken with Nikon D300|Kashiwajima (Otsuki)|Okinoshima, Kochi|Odo Coast|Self-published work",
+        "thumbnailURL": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Kashiwajima_02.jpg/960px-Kashiwajima_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "originalDimensions": [
+          4271,
+          2823
+        ],
+        "extmetadata": {
+          "Artist": {
+            "value": "<a href=\"//commons.wikimedia.org/wiki/User:Reggaeman\" title=\"User:Reggaeman\">Reggaeman</a>",
+            "source": "commons-desc-page"
+          },
+          "LicenseShortName": {
+            "value": "CC BY-SA 3.0",
+            "source": "commons-desc-page",
+            "hidden": ""
+          },
+          "LicenseUrl": {
+            "value": "https://creativecommons.org/licenses/by-sa/3.0",
+            "source": "commons-desc-page"
+          },
+          "Copyrighted": {
+            "value": "True",
+            "source": "commons-desc-page",
+            "hidden": ""
+          },
+          "UsageTerms": {
+            "value": "Creative Commons Attribution-Share Alike 3.0",
+            "source": "commons-desc-page"
+          },
+          "Credit": {
+            "value": "<span class=\"int-own-work\" lang=\"en\">Own work</span>",
+            "source": "commons-desc-page"
+          },
+          "Categories": {
+            "value": "Taken with Nikon D300|Kashiwajima (Otsuki)|Okinoshima, Kochi|Odo Coast|Self-published work",
+            "source": "commons-categories",
+            "hidden": ""
+          },
+          "ImageDescription": {
+            "value": "Kashiwa-jima of Darkness",
+            "source": "commons-desc-page"
+          }
+        },
+        "url": "/photos/prefectures/39.webp",
+        "alt": "高知縣・柏島海景",
+        "credit": "Reggaeman · CC BY-SA 3.0",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:Kashiwajima_02.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "dimensions": [
+          800,
+          529
+        ],
+        "bytes": 40016,
+        "cropped": false,
+        "modifications": "Resized proportionally and re-encoded as WebP; no additional crop.",
+        "bannerSourceURL": "https://commons.wikimedia.org/wiki/File:Kochi_prefecture_banner.jpg",
+        "sourceSelection": "Single original file explicitly linked in banner Commons Credit"
+      },
+      "attempts": [
+        {
+          "banner": "File:Kochi prefecture banner.jpg",
+          "candidate": "File:Kashiwajima 02.jpg",
+          "rejection": null
+        }
+      ]
+    },
+    {
+      "code": "40",
+      "ja": "福岡県",
+      "zh": "福岡縣",
+      "wikidataURL": "https://www.wikidata.org/wiki/Q123258",
+      "englishName": "Fukuoka Prefecture",
+      "banners": [
+        "File:Fukuoka banner.jpg"
+      ],
+      "status": "available",
+      "photo": {
+        "author": "yk",
+        "license": "CC BY-SA",
+        "licenseVersion": "3.0",
+        "licenseLabel": "CC BY-SA 3.0",
+        "licenseURL": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "commonsFileURL": "https://commons.wikimedia.org/wiki/File:%E9%87%8E%E5%8C%97%E6%B5%B7%E5%B2%B8.jpg",
+        "commonsTitle": "File:野北海岸.jpg",
+        "sourceDescription": "美しい野北海岸",
+        "locationEvidence": "美しい野北海岸 | Taken with Nikon D90|Self-published work|Beaches of Fukuoka prefecture|August 2010 in Fukuoka prefecture|Geography of Itoshima|Japan photographs taken on 2010-08-06",
+        "thumbnailURL": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/%E9%87%8E%E5%8C%97%E6%B5%B7%E5%B2%B8.jpg/960px-%E9%87%8E%E5%8C%97%E6%B5%B7%E5%B2%B8.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "originalDimensions": [
+          4288,
+          2848
+        ],
+        "extmetadata": {
+          "Artist": {
+            "value": "<a href=\"//commons.wikimedia.org/w/index.php?title=User:Yoshizumikaihastu&amp;action=edit&amp;redlink=1\" class=\"new\" title=\"User:Yoshizumikaihastu (page does not exist)\">yk</a>",
+            "source": "commons-desc-page"
+          },
+          "LicenseShortName": {
+            "value": "CC BY-SA 3.0",
+            "source": "commons-desc-page",
+            "hidden": ""
+          },
+          "LicenseUrl": {
+            "value": "https://creativecommons.org/licenses/by-sa/3.0",
+            "source": "commons-desc-page"
+          },
+          "Copyrighted": {
+            "value": "True",
+            "source": "commons-desc-page",
+            "hidden": ""
+          },
+          "UsageTerms": {
+            "value": "Creative Commons Attribution-Share Alike 3.0",
+            "source": "commons-desc-page"
+          },
+          "Credit": {
+            "value": "<span class=\"int-own-work\" lang=\"en\">Own work</span>",
+            "source": "commons-desc-page"
+          },
+          "Categories": {
+            "value": "Taken with Nikon D90|Self-published work|Beaches of Fukuoka prefecture|August 2010 in Fukuoka prefecture|Geography of Itoshima|Japan photographs taken on 2010-08-06",
+            "source": "commons-categories",
+            "hidden": ""
+          },
+          "ImageDescription": {
+            "value": "美しい野北海岸",
+            "source": "commons-desc-page"
+          }
+        },
+        "url": "/photos/prefectures/40.webp",
+        "alt": "福岡縣・糸島野北海岸",
+        "credit": "yk · CC BY-SA 3.0",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:%E9%87%8E%E5%8C%97%E6%B5%B7%E5%B2%B8.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "dimensions": [
+          800,
+          532
+        ],
+        "bytes": 46310,
+        "cropped": false,
+        "modifications": "Resized proportionally and re-encoded as WebP; no additional crop.",
+        "bannerSourceURL": "https://commons.wikimedia.org/wiki/File:Fukuoka_banner.jpg",
+        "sourceSelection": "Single original file explicitly linked in banner Commons Credit"
+      },
+      "attempts": [
+        {
+          "banner": "File:Fukuoka banner.jpg",
+          "candidate": "File:野北海岸.jpg",
+          "rejection": null
+        }
+      ]
+    },
+    {
+      "code": "41",
+      "ja": "佐賀県",
+      "zh": "佐賀縣",
+      "wikidataURL": "https://www.wikidata.org/wiki/Q160420",
+      "englishName": "Saga Prefecture",
+      "banners": [
+        "File:Saga Prefecture banner.jpg"
+      ],
+      "status": "unavailable",
+      "photo": null,
+      "attempts": [
+        {
+          "banner": "File:Saga Prefecture banner.jpg",
+          "candidate": "File:Karatsu-kaupunki.jpg",
+          "rejection": "missing/ambiguous author or unsupported/inconsistent license"
+        }
+      ]
+    },
+    {
+      "code": "42",
+      "ja": "長崎県",
+      "zh": "長崎縣",
+      "wikidataURL": "https://www.wikidata.org/wiki/Q169376",
+      "englishName": "Nagasaki Prefecture",
+      "banners": [
+        "File:Nagasaki prefecture banner.jpg",
+        "File:Nagasaki banner Nightscape from Glover Garden.jpg"
+      ],
+      "status": "unavailable",
+      "photo": null,
+      "attempts": [
+        {
+          "banner": "File:Nagasaki prefecture banner.jpg",
+          "candidate": "File:Glover Garden Nagasaki Japan01s5.jpg",
+          "rejection": "too narrow/portrait/low-resolution for a small detail photo"
+        },
+        {
+          "banner": "File:Nagasaki banner Nightscape from Glover Garden.jpg",
+          "candidate": "File:Nagasaki banner Nightscape from Glover Garden.jpg",
+          "rejection": "too narrow/portrait/low-resolution for a small detail photo"
+        }
+      ]
+    },
+    {
+      "code": "43",
+      "ja": "熊本県",
+      "zh": "熊本縣",
+      "wikidataURL": "https://www.wikidata.org/wiki/Q130308",
+      "englishName": "Kumamoto Prefecture",
+      "banners": [
+        "File:WV Kumamoto-ken Banner.jpg"
+      ],
+      "status": "using-existing",
+      "photo": null,
+      "attempts": []
+    },
+    {
+      "code": "44",
+      "ja": "大分県",
+      "zh": "大分縣",
+      "wikidataURL": "https://www.wikidata.org/wiki/Q133924",
+      "englishName": "Ōita Prefecture",
+      "banners": [
+        "File:Oita prefecture banner.jpg"
+      ],
+      "status": "available",
+      "photo": {
+        "author": "663highland",
+        "license": "CC BY",
+        "licenseVersion": "2.5",
+        "licenseLabel": "CC BY 2.5",
+        "licenseURL": "https://creativecommons.org/licenses/by/2.5/",
+        "commonsFileURL": "https://commons.wikimedia.org/wiki/File:Beppu_Shiraike-jigoku02n4272.jpg",
+        "commonsTitle": "File:Beppu Shiraike-jigoku02n4272.jpg",
+        "sourceDescription": "Shiraike Jigoku of Beppu Jigokumeguri , Beppu, Oita prefecture , Japan",
+        "locationEvidence": "Shiraike Jigoku of Beppu Jigokumeguri , Beppu, Oita prefecture , Japan | GFDL|Taken with Sony DSLR-A700|License migration redundant|Self-published work|Geothermal features in Japan|Volcanic degassing in Japan|Shiraike-jigoku",
+        "thumbnailURL": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Beppu_Shiraike-jigoku02n4272.jpg/960px-Beppu_Shiraike-jigoku02n4272.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "originalDimensions": [
+          4272,
+          2848
+        ],
+        "extmetadata": {
+          "Artist": {
+            "value": "<a href=\"https://ja.wikipedia.org/wiki/user:663highland\" class=\"extiw\" title=\"ja:user:663highland\">663highland</a>",
+            "source": "commons-desc-page"
+          },
+          "LicenseShortName": {
+            "value": "CC BY 2.5",
+            "source": "commons-desc-page",
+            "hidden": ""
+          },
+          "LicenseUrl": {
+            "value": "https://creativecommons.org/licenses/by/2.5",
+            "source": "commons-desc-page"
+          },
+          "Copyrighted": {
+            "value": "True",
+            "source": "commons-desc-page",
+            "hidden": ""
+          },
+          "UsageTerms": {
+            "value": "Creative Commons Attribution 2.5",
+            "source": "commons-desc-page"
+          },
+          "Credit": {
+            "value": "<span class=\"int-own-work\" lang=\"en\">Own work</span>",
+            "source": "commons-desc-page"
+          },
+          "Categories": {
+            "value": "GFDL|Taken with Sony DSLR-A700|License migration redundant|Self-published work|Geothermal features in Japan|Volcanic degassing in Japan|Shiraike-jigoku",
+            "source": "commons-categories",
+            "hidden": ""
+          },
+          "ImageDescription": {
+            "value": "<b>Shiraike Jigoku of Beppu Jigokumeguri</b>, Beppu, <a href=\"//commons.wikimedia.org/wiki/Oita_prefecture\" class=\"mw-redirect\" title=\"Oita prefecture\">Oita prefecture</a>, Japan",
+            "source": "commons-desc-page"
+          }
+        },
+        "url": "/photos/prefectures/44.webp",
+        "alt": "大分縣・別府白池地獄溫泉池",
+        "credit": "663highland · CC BY 2.5",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:Beppu_Shiraike-jigoku02n4272.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.5/",
+        "dimensions": [
+          800,
+          533
+        ],
+        "bytes": 63876,
+        "cropped": false,
+        "modifications": "Resized proportionally and re-encoded as WebP; no additional crop.",
+        "bannerSourceURL": "https://commons.wikimedia.org/wiki/File:Oita_prefecture_banner.jpg",
+        "sourceSelection": "Single original file explicitly linked in banner Commons Credit"
+      },
+      "attempts": [
+        {
+          "banner": "File:Oita prefecture banner.jpg",
+          "candidate": "File:Beppu Shiraike-jigoku02n4272.jpg",
+          "rejection": null
+        }
+      ]
+    },
+    {
+      "code": "45",
+      "ja": "宮崎県",
+      "zh": "宮崎縣",
+      "wikidataURL": "https://www.wikidata.org/wiki/Q130300",
+      "englishName": "Miyazaki Prefecture",
+      "banners": [
+        "File:Miyazaki prefecture bannner.jpg"
+      ],
+      "status": "available",
+      "photo": {
+        "author": "TANAKA Juuyoh (田中十洋)",
+        "license": "CC BY",
+        "licenseVersion": "2.0",
+        "licenseLabel": "CC BY 2.0",
+        "licenseURL": "https://creativecommons.org/licenses/by/2.0/",
+        "commonsFileURL": "https://commons.wikimedia.org/wiki/File:Takachiho-kyo(Gorge)_-_River_-_%E5%B7%9D.jpg",
+        "commonsTitle": "File:Takachiho-kyo(Gorge) - River - 川.jpg",
+        "sourceDescription": "Takachiho-kyo(Gorge) , Nishi-Usuki-gun(County) Miyazaki-ken(Prefecture), Japan",
+        "locationEvidence": "Takachiho-kyo(Gorge) , Nishi-Usuki-gun(County) Miyazaki-ken(Prefecture), Japan | Taken with Canon EOS 5D Mark II|Takachihokyo|Oars|Columnar basalts|Small boats|Flickr images reviewed by FlickreviewR|March 2009 in Miyazaki prefecture|Files with coordinates missing SDC location of creation|Japan photographs taken on 2009-03-28|Photographs by Tanaka Juuyoh",
+        "thumbnailURL": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Takachiho-kyo%28Gorge%29_-_River_-_%E5%B7%9D.jpg/960px-Takachiho-kyo%28Gorge%29_-_River_-_%E5%B7%9D.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "originalDimensions": [
+          4943,
+          3479
+        ],
+        "extmetadata": {
+          "Artist": {
+            "value": "<a rel=\"nofollow\" class=\"external text\" href=\"https://www.flickr.com/people/13910409@N05\">TANAKA Juuyoh (田中十洋)</a>",
+            "source": "commons-desc-page"
+          },
+          "LicenseShortName": {
+            "value": "CC BY 2.0",
+            "source": "commons-desc-page",
+            "hidden": ""
+          },
+          "LicenseUrl": {
+            "value": "https://creativecommons.org/licenses/by/2.0",
+            "source": "commons-desc-page"
+          },
+          "Copyrighted": {
+            "value": "True",
+            "source": "commons-desc-page",
+            "hidden": ""
+          },
+          "UsageTerms": {
+            "value": "Creative Commons Attribution 2.0",
+            "source": "commons-desc-page"
+          },
+          "Credit": {
+            "value": "<a rel=\"nofollow\" class=\"external text\" href=\"https://www.flickr.com/photos/13910409@N05/3429775743/\">River / 川</a>",
+            "source": "commons-desc-page"
+          },
+          "Categories": {
+            "value": "Taken with Canon EOS 5D Mark II|Takachihokyo|Oars|Columnar basalts|Small boats|Flickr images reviewed by FlickreviewR|March 2009 in Miyazaki prefecture|Files with coordinates missing SDC location of creation|Japan photographs taken on 2009-03-28|Photographs by Tanaka Juuyoh",
+            "source": "commons-categories",
+            "hidden": ""
+          },
+          "ImageDescription": {
+            "value": "<a rel=\"nofollow\" class=\"external text\" href=\"http://www.jnto.go.jp/eng/location/regional/miyazaki/takachihokyo.html\">Takachiho-kyo(Gorge)</a>, Nishi-Usuki-gun(County) Miyazaki-ken(Prefecture), Japan",
+            "source": "commons-desc-page"
+          }
+        },
+        "url": "/photos/prefectures/45.webp",
+        "alt": "宮崎縣・高千穗峽與河上小舟",
+        "credit": "TANAKA Juuyoh (田中十洋) · CC BY 2.0",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:Takachiho-kyo(Gorge)_-_River_-_%E5%B7%9D.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "dimensions": [
+          640,
+          451
+        ],
+        "bytes": 61718,
+        "cropped": false,
+        "modifications": "Resized proportionally and re-encoded as WebP; no additional crop.",
+        "bannerSourceURL": "https://commons.wikimedia.org/wiki/File:Miyazaki_prefecture_bannner.jpg",
+        "sourceSelection": "Single original file explicitly linked in banner Commons Credit"
+      },
+      "attempts": [
+        {
+          "banner": "File:Miyazaki prefecture bannner.jpg",
+          "candidate": "File:Takachiho-kyo(Gorge) - River - 川.jpg",
+          "rejection": null
+        }
+      ]
+    },
+    {
+      "code": "46",
+      "ja": "鹿児島県",
+      "zh": "鹿兒島縣",
+      "wikidataURL": "https://www.wikidata.org/wiki/Q15701",
+      "englishName": "Kagoshima Prefecture",
+      "banners": [
+        "File:Kagoshima prefecture.jpg"
+      ],
+      "status": "available",
+      "photo": {
+        "author": "663highland",
+        "license": "CC BY",
+        "licenseVersion": "2.5",
+        "licenseLabel": "CC BY 2.5",
+        "licenseURL": "https://creativecommons.org/licenses/by/2.5/",
+        "commonsFileURL": "https://commons.wikimedia.org/wiki/File:Kirishima-jingu03n4592.jpg",
+        "commonsTitle": "File:Kirishima-jingu03n4592.jpg",
+        "sourceDescription": "Kirishima-jingu in Kirishima , Kagoshima prefecture , Japan .",
+        "locationEvidence": "Kirishima-jingu in Kirishima , Kagoshima prefecture , Japan . | GFDL|Taken with Sony NEX-5|License migration redundant|Self-published work|Shaden, Kirishima-jingu",
+        "thumbnailURL": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Kirishima-jingu03n4592.jpg/960px-Kirishima-jingu03n4592.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "originalDimensions": [
+          4592,
+          3056
+        ],
+        "extmetadata": {
+          "Artist": {
+            "value": "<a href=\"https://ja.wikipedia.org/wiki/user:663highland\" class=\"extiw\" title=\"ja:user:663highland\">663highland</a>",
+            "source": "commons-desc-page"
+          },
+          "LicenseShortName": {
+            "value": "CC BY 2.5",
+            "source": "commons-desc-page",
+            "hidden": ""
+          },
+          "LicenseUrl": {
+            "value": "https://creativecommons.org/licenses/by/2.5",
+            "source": "commons-desc-page"
+          },
+          "Copyrighted": {
+            "value": "True",
+            "source": "commons-desc-page",
+            "hidden": ""
+          },
+          "UsageTerms": {
+            "value": "Creative Commons Attribution 2.5",
+            "source": "commons-desc-page"
+          },
+          "Credit": {
+            "value": "<span class=\"int-own-work\" lang=\"en\">Own work</span>",
+            "source": "commons-desc-page"
+          },
+          "Categories": {
+            "value": "GFDL|Taken with Sony NEX-5|License migration redundant|Self-published work|Shaden, Kirishima-jingu",
+            "source": "commons-categories",
+            "hidden": ""
+          },
+          "ImageDescription": {
+            "value": "<b><a href=\"https://en.wikipedia.org/wiki/Kirishima-jingu\" class=\"extiw\" title=\"en:Kirishima-jingu\">Kirishima-jingu</a></b> in <a href=\"//commons.wikimedia.org/w/index.php?title=Kirishima&amp;action=edit&amp;redlink=1\" class=\"new\" title=\"Kirishima (page does not exist)\">Kirishima</a>, <a href=\"//commons.wikimedia.org/wiki/Kagoshima_prefecture\" title=\"Kagoshima prefecture\">Kagoshima prefecture</a>, <a href=\"//commons.wikimedia.org/wiki/Japan\" class=\"mw-redirect\" title=\"Japan\">Japan</a>.",
+            "source": "commons-desc-page"
+          }
+        },
+        "url": "/photos/prefectures/46.webp",
+        "alt": "鹿兒島縣・霧島神宮",
+        "credit": "663highland · CC BY 2.5",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:Kirishima-jingu03n4592.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.5/",
+        "dimensions": [
+          680,
+          453
+        ],
+        "bytes": 64130,
+        "cropped": false,
+        "modifications": "Resized proportionally and re-encoded as WebP; no additional crop.",
+        "bannerSourceURL": "https://commons.wikimedia.org/wiki/File:Kagoshima_prefecture.jpg",
+        "sourceSelection": "Single original file explicitly linked in banner Commons Credit"
+      },
+      "attempts": [
+        {
+          "banner": "File:Kagoshima prefecture.jpg",
+          "candidate": "File:Kirishima-jingu03n4592.jpg",
+          "rejection": null
+        }
+      ]
+    },
+    {
+      "code": "47",
+      "ja": "沖縄県",
+      "zh": "沖繩縣",
+      "wikidataURL": "https://www.wikidata.org/wiki/Q766445",
+      "englishName": "Okinawa Prefecture",
+      "banners": [
+        "File:Okinawa (Kabira Bay) banner.jpg"
+      ],
+      "status": "unavailable",
+      "photo": null,
+      "attempts": [
+        {
+          "banner": "File:Okinawa (Kabira Bay) banner.jpg",
+          "candidate": "File:Kabira Bay Ishigaki Island02s3s8000.jpg",
+          "rejection": "too narrow/portrait/low-resolution for a small detail photo"
+        }
+      ]
+    }
+  ]
+}

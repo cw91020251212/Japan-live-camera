@@ -302,3 +302,6 @@ button[aria-pressed="true"] {
   .panel { max-height: 34%; }
   .card img, .card iframe { max-height: 96px; }
 }
+
+.home .atlas-entry { margin: .35rem 0 .8rem; }
+.atlas-entry a { display:inline-block; padding:.25rem 0; color:#15554f; font-weight:600; text-underline-offset:.18em; }

@@ -1,0 +1,90 @@
+[
+  {
+    "slug": "fuji-spring",
+    "label": "富士吉田・富士山與櫻花",
+    "season": "spring",
+    "title": "Fuji with Chureito Pagoda",
+    "photographer": "Reginald Pentinio (reggiepen)",
+    "source": "https://commons.wikimedia.org/wiki/File:Chuurei-tou_Fujiyoshida_17025277650_c59733d6ba_o.jpg",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "evidence": "Wikimedia Commons 檔案頁明確記錄拍攝日期 2015-04-18 08:28:56，並描述日本山梨縣富士吉田新倉山淺間公園的忠靈塔、富士山與櫻花。攝影師原始 Flickr 頁 https://www.flickr.com/photos/reggiepen/17025277650/ 同樣記錄 Taken on April 18, 2015，並明述 sakura trees and the Chureito Pagoda during spring season；原頁現行授權與 Commons Flickr 審核均為 CC BY 2.0。已視覺確認照片包含盛開櫻花、富士山與忠靈塔。"
+  },
+  {
+    "slug": "furano",
+    "label": "美瑛・四季彩之丘",
+    "season": "summer",
+    "title": "It is colorful, indeed...",
+    "photographer": "Charlie_or_Y-N",
+    "source": "https://find47.jp/ja/i/oDkiM",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "evidence": "FIND/47 原作頁 NO.00003654 明列作者 Charlie_or_Y-N、拍攝日期 2021-08-20 14:55:32 +0900、相機 FUJIFILM X-Pro2 與鏡頭 XF10-24mmF4 R OIS，並明示可依 CC BY 4.0 商用及改作。頁面地圖座標 43.529919546874,142.4650824 位於北海道美瑛四季彩之丘；園方 https://www.shikisainooka.jp/en/ 確認其為美瑛花田。原圖直接取得自該頁 XL 下載連結 https://find47.jp/uploads/image_file/content/000/003/654/xl.jpg ，6000×4000 JPEG。目檢可見紅、紫、黃、橙、白色花帶、步道及遠山，無水印。仅做等比縮小和 WebP 轉檔，無合成、無裁切、無放大；成品 1280×853，300448 bytes，quality 84。重用署名規範見 https://find47.jp/ja/credit/ ，網站呈現時須讓閱覽者看見作品題名、作者、授權連結及縮小轉檔說明。"
+  },
+  {
+    "slug": "fuji-summer",
+    "label": "山中湖・夏季富士山倒影",
+    "season": "summer",
+    "title": "Mount Fuji from Lake Yamanaka 1995-7-30.jpg",
+    "photographer": "Alpsdake",
+    "source": "https://commons.wikimedia.org/wiki/File:Mount_Fuji_from_Lake_Yamanaka_1995-7-30.jpg",
+    "license": "CC0 1.0 Universal",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "evidence": "Wikimedia Commons單獨檔案頁記載拍攝日期為1995年7月30日，來源為攝影者Alpsdake的Own work。英文描述明確為『Red Mount Fuji from Lake Yamanaka in summer』，日文描述為『山中湖から望む夏の赤富士』；檔案頁由著作權人以CC0 1.0釋出，授權頁明確允許商業複製、修改與發行。已視覺確認富士山、山中湖與倒影，無文字合成。使用圖像搜尋工具取得該頁所連結1600×1065原圖，等比例縮至1280×852、嵌入sRGB ICC並以WebP quality 80轉檔，未放大。"
+  },
+  {
+    "slug": "fuji-autumn",
+    "label": "河口湖・富士山紅葉",
+    "season": "autumn",
+    "title": "Autumn leaf color and Mount Fuji from Lake Kawaguchi",
+    "photographer": "Alpsdake",
+    "source": "https://commons.wikimedia.org/wiki/File:Autumn_leaf_color_and_Mount_Fuji_from_Lake_Kawaguchi.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "evidence": "Wikimedia Commons 單獨檔案頁列明拍攝日期為 2015-10-26 08:25:38，來源 Own work，作者 Alpsdake；日文描述為『河口湖畔から望む紅葉と冠雪した富士山、山梨県富士河口湖町にて』，英文明確描述河口湖所見秋葉與冠雪富士山。檔案 EXIF 亦列 2015-10-26。"
+  },
+  {
+    "slug": "otaru",
+    "label": "北海道・小樽運河",
+    "season": "winter",
+    "title": "Otaru Canal Night.jpg",
+    "photographer": "Haha169",
+    "source": "https://commons.wikimedia.org/wiki/File:Otaru_Canal_Night.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "evidence": "Wikimedia Commons 原作檔案頁描述為 A view of Otaru Canal at night，Source 為 Own work，作者 Haha169，拍攝日期為 2016-02-16。頁面分類包括 February 2016 in Hokkaido、Otaru Canal at night、Snow in Hokkaido 與 Icicles in Hokkaido，支持北海道冬季運河雪景。"
+  },
+  {
+    "slug": "sunflower",
+    "label": "北海道・北竜町向日葵之里",
+    "season": "summer",
+    "title": "ひまわりの里-01.JPG",
+    "photographer": "Captain76",
+    "source": "https://commons.wikimedia.org/wiki/File:%E3%81%B2%E3%81%BE%E3%82%8F%E3%82%8A%E3%81%AE%E9%87%8C-01.JPG",
+    "license": "Public domain (PD-self)",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-self",
+    "evidence": "Commons 個別檔案頁明確描述北海道北竜町・北竜町ひまわりの里，拍攝日期為 2008-08-14；EXIF 原始拍攝時間為 2008-08-14 17:01，證明夏季。作者 Captain76 聲明為 Own work 並將作品全球釋出至公有領域，允許任何用途。"
+  },
+  {
+    "slug": "onsen-autumn",
+    "label": "宮城・鳴子峽紅葉",
+    "season": "autumn",
+    "title": "宮城県 秋の鳴子峡",
+    "photographer": "T-KIMURA",
+    "source": "https://commons.wikimedia.org/wiki/File:Miyagi_Naruko-kyo_in_autumn_xl.jpg",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "evidence": "Wikimedia Commons 單檔頁描述『宮城県 秋の鳴子峡』及『秋の紅葉』，日期為 2015-10-24；攝影原始發布頁 https://search.find47.jp/ja/i/Il8az 同樣明確描述鳴子峽秋季紅葉，列出拍攝日時 2015-10-24 14:20:56 +0900、攝影者 T-KIMURA，且明示 CC BY 4.0 可商業複製或改作。視覺確認為紅、黃秋葉覆蓋的山谷與拱橋。"
+  },
+  {
+    "slug": "onsen",
+    "label": "山形・銀山溫泉雪夜",
+    "season": "winter",
+    "title": "Evening twilight in Ginzan Onsen town January 2022 A.jpg",
+    "photographer": "さかおり",
+    "source": "https://commons.wikimedia.org/wiki/File:Evening_twilight_in_Ginzan_Onsen_town_January_2022_A.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "evidence": "原作記錄 2022-01-22 傍晚，拍攝於山形縣尾花澤市銀山溫泉。原作者釋出 CC BY-SA 4.0；使用原作的 500×333 同圖縮圖，轉為 WebP，不放大。"
+  }
+]

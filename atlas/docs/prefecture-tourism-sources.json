@@ -1,0 +1,424 @@
+{
+  "01": {
+    "prefecture": "北海道",
+    "url": "https://www.visit-hokkaido.jp/tw/index.html",
+    "language": "zh-Hant",
+    "title": "HOKKAIDO LOVE! -北海道官方旅遊網站",
+    "sourceUrl": "https://yoitabi.jp/travelinfo/",
+    "checkedOn": "2026-12-09",
+    "listedUrl": "https://www.visit-hokkaido.jp/"
+  },
+  "02": {
+    "prefecture": "青森縣",
+    "url": "https://aomori-tourism.com/tw/",
+    "language": "zh-Hant",
+    "title": "Amazing AOMORI - The Official Aomori Travel Guide",
+    "sourceUrl": "https://yoitabi.jp/travelinfo/",
+    "checkedOn": "2026-12-09",
+    "listedUrl": "https://aomori-tourism.com/"
+  },
+  "03": {
+    "prefecture": "岩手縣",
+    "url": "https://iwatetabi.jp/tw/",
+    "language": "zh-Hant",
+    "title": "岩手之旅 岩手官方旅遊網",
+    "sourceUrl": "https://yoitabi.jp/travelinfo/",
+    "checkedOn": "2026-12-09",
+    "listedUrl": "http://www.iwatetabi.jp/"
+  },
+  "04": {
+    "prefecture": "宮城縣",
+    "url": "https://tw.visitmiyagi.com/",
+    "language": "zh-Hant",
+    "title": "VISIT MIYAGI | Official Travel Guide",
+    "sourceUrl": "https://members.jnto.go.jp/partners/chc/destination.php",
+    "checkedOn": "2026-12-09",
+    "listedUrl": "https://tw.visitmiyagi.com"
+  },
+  "05": {
+    "prefecture": "秋田縣",
+    "url": "https://stayakita.com/zh-tw/",
+    "language": "zh-Hant",
+    "title": "住在秋田 – 探究它的美",
+    "sourceUrl": "https://yoitabi.jp/travelinfo/",
+    "checkedOn": "2026-12-09",
+    "listedUrl": "https://akita-fun.jp/"
+  },
+  "06": {
+    "prefecture": "山形縣",
+    "url": "https://yamagatakanko.com/zh_TW/",
+    "language": "zh-Hant",
+    "title": "STAY YAMAGATA",
+    "sourceUrl": "https://yoitabi.jp/travelinfo/",
+    "checkedOn": "2026-12-09",
+    "listedUrl": "http://yamagatakanko.com/"
+  },
+  "07": {
+    "prefecture": "福島縣",
+    "url": "https://visitfukushima.tw/",
+    "language": "zh-Hant",
+    "title": "福島中文官網 | 日本好好玩 福島 GO GO GO",
+    "sourceUrl": "https://www.pref.fukushima.lg.jp/site/portal-zht/tiiki-kanko-zht.html",
+    "checkedOn": "2026-12-09",
+    "note": "由福島縣政府繁中地區觀光名單連至「日本好好玩 福島GO GO GO」；目的地頁為福島中文官網，設有景點及行程。"
+  },
+  "08": {
+    "prefecture": "茨城縣",
+    "url": "https://visit.ibarakiguide.jp/zh-hant/",
+    "language": "zh-Hant",
+    "title": "IBARAKI GUIDE",
+    "sourceUrl": "https://yoitabi.jp/travelinfo/",
+    "checkedOn": "2026-12-09",
+    "listedUrl": "http://www.ibarakiguide.jp/"
+  },
+  "09": {
+    "prefecture": "栃木縣",
+    "url": "https://www.pref.tochigi.lg.jp/f05/kanko_pamphlet.html",
+    "language": "ja",
+    "title": "栃木県／「本物の出会い 栃木」観光ガイドブック",
+    "sourceUrl": "https://www.pref.tochigi.lg.jp/f05/kanko_pamphlet.html",
+    "checkedOn": "2026-12-09",
+    "note": "觀光協會兩個旅遊網站暫停對外開放，改連至栃木縣政府的全縣旅遊指南。",
+    "maintenanceNotice": "https://www.pref.tochigi.lg.jp/f05/2026tochigitabinettoakusesuseigenn.html"
+  },
+  "10": {
+    "prefecture": "群馬縣",
+    "url": "https://www.visit-gunma.jp/tcn/",
+    "language": "zh-Hant",
+    "title": "群馬官方觀光指南 | 浸在群馬美景",
+    "sourceUrl": "https://yoitabi.jp/travelinfo/",
+    "checkedOn": "2026-12-09",
+    "listedUrl": "https://gunma-kanko.jp/"
+  },
+  "11": {
+    "prefecture": "埼玉縣",
+    "url": "https://saitama-supportdesk.com/zh-hant/",
+    "language": "zh-Hant",
+    "title": "【官網】埼玉觀光資訊 | Just North of Tokyo",
+    "sourceUrl": "https://saitama-supportdesk.com/zh-hant/",
+    "checkedOn": "2026-12-09",
+    "note": "埼玉縣物產觀光協會營運；涵蓋川越、秩父及縣內各區。"
+  },
+  "12": {
+    "prefecture": "千葉縣",
+    "url": "https://www.visitchiba.jp/tc/",
+    "language": "zh-Hant",
+    "title": "千葉玩透透 | Visit Chiba",
+    "sourceUrl": "https://www.visitchiba.jp/tc/",
+    "checkedOn": "2026-12-09",
+    "note": "縣觀光物產協會署名；涵蓋成田、房總及千葉海岸。"
+  },
+  "13": {
+    "prefecture": "東京都",
+    "url": "https://www.gotokyo.org/tc/index.html",
+    "language": "zh-Hant",
+    "title": "首頁 / 東京旅遊官方網站GO TOKYO",
+    "sourceUrl": "https://yoitabi.jp/travelinfo/",
+    "checkedOn": "2026-12-09",
+    "listedUrl": "http://www.gotokyo.org/"
+  },
+  "14": {
+    "prefecture": "神奈川縣",
+    "url": "https://trip.pref.kanagawa.jp/tc",
+    "language": "zh-Hant",
+    "title": "Visit Kanagawa：神奈川旅遊資訊",
+    "sourceUrl": "https://members.jnto.go.jp/partners/chc/destination.php",
+    "checkedOn": "2026-12-09",
+    "note": "縣政府網域的繁體中文頁面，列出神奈川縣觀光協會及箱根、橫濱、湘南等地。"
+  },
+  "15": {
+    "prefecture": "新潟縣",
+    "url": "https://enjoyniigata.com/tc/",
+    "language": "zh-Hant",
+    "title": "暢享新潟",
+    "sourceUrl": "https://yoitabi.jp/travelinfo/",
+    "checkedOn": "2026-12-09",
+    "listedUrl": "http://www.niigata-kankou.or.jp/"
+  },
+  "16": {
+    "prefecture": "富山縣",
+    "url": "https://visit-toyama-japan.com/zh-TW",
+    "language": "zh-Hant",
+    "title": "The Official Tourism Website of Toyama \"Visit Toyama\"",
+    "sourceUrl": "https://yoitabi.jp/travelinfo/",
+    "checkedOn": "2026-12-09",
+    "listedUrl": "http://www.info-toyama.com/"
+  },
+  "17": {
+    "prefecture": "石川縣",
+    "url": "https://www.ishikawatravel.jp/tw/",
+    "language": "zh-Hant",
+    "title": "金緻景點，盡在石川  | Ishikawa Travel",
+    "sourceUrl": "https://yoitabi.jp/travelinfo/",
+    "checkedOn": "2026-12-09",
+    "listedUrl": "https://www.hot-ishikawa.jp/"
+  },
+  "18": {
+    "prefecture": "福井縣",
+    "url": "https://www.fuku-e.com/zh-TW/",
+    "language": "zh-Hant",
+    "title": "DISCOVER FUKUI – Official Travel Guide to Fukui Prefecture, Japan",
+    "sourceUrl": "https://yoitabi.jp/travelinfo/",
+    "checkedOn": "2026-12-09",
+    "listedUrl": "http://www.fuku-e.com/"
+  },
+  "19": {
+    "prefecture": "山梨縣",
+    "url": "https://www.yamanashi-kankou.jp/chinese_t/index.html",
+    "language": "zh-Hant",
+    "title": "首頁/山梨縣官方旅遊指南",
+    "sourceUrl": "https://members.jnto.go.jp/partners/chc/destination.php",
+    "checkedOn": "2026-12-09"
+  },
+  "20": {
+    "prefecture": "長野縣",
+    "url": "https://www.go-nagano.net/zh-hant/",
+    "language": "zh-Hant",
+    "title": "Go NAGANO",
+    "sourceUrl": "https://yoitabi.jp/travelinfo/",
+    "checkedOn": "2026-12-09",
+    "listedUrl": "https://www.go-nagano.net/"
+  },
+  "21": {
+    "prefecture": "岐阜縣",
+    "url": "https://visitgifu.com/tw/",
+    "language": "zh-Hant",
+    "title": "深入探索岐阜的魅力與特色 | 了解日本岐阜縣的美麗景點 | VISIT GIFU – 岐阜觀光官網",
+    "sourceUrl": "https://yoitabi.jp/travelinfo/",
+    "checkedOn": "2026-12-09",
+    "listedUrl": "http://www.kankou-gifu.jp/"
+  },
+  "22": {
+    "prefecture": "靜岡縣",
+    "url": "https://exploreshizuoka.jp/tw/",
+    "language": "zh-Hant",
+    "title": "靜岡縣官方觀光網站 - Explore Shizuoka",
+    "sourceUrl": "https://yoitabi.jp/travelinfo/",
+    "checkedOn": "2026-12-09",
+    "listedUrl": "http://hellonavi.jp/"
+  },
+  "23": {
+    "prefecture": "愛知縣",
+    "url": "https://aichinow.pref.aichi.jp/tw/",
+    "language": "zh-Hant",
+    "title": "AichiNow-愛知旅遊官方網站",
+    "sourceUrl": "https://aichinow.pref.aichi.jp/en/news/detail/41/",
+    "checkedOn": "2026-12-09",
+    "note": "使用愛知縣更新後的繁體中文觀光入口。"
+  },
+  "24": {
+    "prefecture": "三重縣",
+    "url": "https://visitmie-japan.travel/tw/",
+    "language": "zh-Hant",
+    "title": "造訪一生必去一次的日本三重縣",
+    "sourceUrl": "https://yoitabi.jp/travelinfo/",
+    "checkedOn": "2026-12-09",
+    "listedUrl": "https://www.kankomie.or.jp/"
+  },
+  "25": {
+    "prefecture": "滋賀縣",
+    "url": "https://global.biwako-visitors.jp/zh-hant/",
+    "language": "zh-Hant",
+    "title": "探索日本滋賀 | Explore Shiga Japan 官方旅遊網站",
+    "sourceUrl": "https://yoitabi.jp/travelinfo/",
+    "checkedOn": "2026-12-09",
+    "listedUrl": "https://www.biwako-visitors.jp/"
+  },
+  "26": {
+    "prefecture": "京都府",
+    "url": "https://www.kyototourism.org/zh-hant/",
+    "language": "zh-Hant",
+    "title": "Another Kyoto 官方旅遊網站",
+    "sourceUrl": "https://yoitabi.jp/travelinfo/",
+    "checkedOn": "2026-12-09",
+    "listedUrl": "http://www.kyoto-kankou.or.jp/"
+  },
+  "27": {
+    "prefecture": "大阪府",
+    "url": "https://osaka-info.jp/zh-Hant-TW/",
+    "language": "zh-Hant",
+    "title": "大阪觀光官方指南 OSAKA-INFO",
+    "sourceUrl": "https://osaka-info.jp/zh-Hant-TW/",
+    "checkedOn": "2026-12-09",
+    "note": "大阪觀光局繁中綜合官網，含景點、活動與推薦行程。"
+  },
+  "28": {
+    "prefecture": "兵庫縣",
+    "url": "https://www.hyogo-tourism.jp/zh-TW/",
+    "language": "zh-Hant",
+    "title": "Visit HYOGO -兵庫縣官方觀光網站",
+    "sourceUrl": "https://yoitabi.jp/travelinfo/",
+    "checkedOn": "2026-12-09",
+    "listedUrl": "http://www.hyogo-tourism.jp/"
+  },
+  "29": {
+    "prefecture": "奈良縣",
+    "url": "https://www.visitnara.jp/",
+    "language": "en",
+    "title": "The Official Nara Travel Guide",
+    "sourceUrl": "https://www.visitnara.jp/",
+    "checkedOn": "2026-12-09",
+    "note": "奈良縣政府署名。涵蓋奈良公園、吉野及飛鳥等地，非僅奈良市。"
+  },
+  "30": {
+    "prefecture": "和歌山縣",
+    "url": "https://visitwakayama.jp/zh-TW/",
+    "language": "zh-Hant",
+    "title": "Visit Wakayama 探訪和歌山 - 和歌山縣旅遊官方網站",
+    "sourceUrl": "https://yoitabi.jp/travelinfo/",
+    "checkedOn": "2026-12-09",
+    "listedUrl": "http://www.wakayama-kanko.or.jp/"
+  },
+  "31": {
+    "prefecture": "鳥取縣",
+    "url": "https://www.tottori-tour.jp/zh-tw/",
+    "language": "zh-Hant",
+    "title": "鳥取縣旅遊指南——享受日本自然美",
+    "sourceUrl": "https://yoitabi.jp/travelinfo/",
+    "checkedOn": "2026-12-09",
+    "listedUrl": "http://www.tottori-guide.jp/"
+  },
+  "32": {
+    "prefecture": "島根縣",
+    "url": "https://www.kankou-shimane.com/zh-tw/",
+    "language": "zh-Hant",
+    "title": "島根日本官方旅遊指南",
+    "sourceUrl": "https://yoitabi.jp/travelinfo/",
+    "checkedOn": "2026-12-09",
+    "listedUrl": "http://www.kankou-shimane.com"
+  },
+  "33": {
+    "prefecture": "岡山縣",
+    "url": "https://www.okayama-japan.jp/tw/",
+    "language": "zh-Hant",
+    "title": "首頁 - 岡山縣官方觀光導覽 探索岡山 晴天之國",
+    "sourceUrl": "https://yoitabi.jp/travelinfo/",
+    "checkedOn": "2026-12-09",
+    "listedUrl": "https://www.okayama-kanko.jp/"
+  },
+  "34": {
+    "prefecture": "廣島縣",
+    "url": "https://dive-hiroshima.com/tw/",
+    "language": "zh-Hant",
+    "title": "廣島旅游官方網站  Dive! Hiroshima  | 廣島官方指南｜Dive! Hiroshima",
+    "sourceUrl": "https://yoitabi.jp/travelinfo/",
+    "checkedOn": "2026-12-09",
+    "listedUrl": "https://www.hiroshima-kankou.com/"
+  },
+  "35": {
+    "prefecture": "山口縣",
+    "url": "https://www.visit-jy.com/zh-tw/",
+    "language": "zh-Hant",
+    "title": "YAMAGUCHI JAPAN TRAVEL GUIDE",
+    "sourceUrl": "https://yoitabi.jp/travelinfo/",
+    "checkedOn": "2026-12-09",
+    "listedUrl": "http://www.oidemase.or.jp/"
+  },
+  "36": {
+    "prefecture": "德島縣",
+    "url": "https://discovertokushima.net/tw/",
+    "language": "zh-Hant",
+    "title": "德島觀光 | Discover Tokushima, Japan",
+    "sourceUrl": "https://yoitabi.jp/travelinfo/",
+    "checkedOn": "2026-12-09",
+    "listedUrl": "http://www.awanavi.jp/"
+  },
+  "37": {
+    "prefecture": "香川縣",
+    "url": "https://www.my-kagawa.jp/zh-TW",
+    "language": "zh-Hant",
+    "title": "香川探訪 - 香川縣觀光官網",
+    "sourceUrl": "https://members.jnto.go.jp/partners/chc/destination.php",
+    "checkedOn": "2026-12-09",
+    "note": "直接開啟 HTTPS 繁中首頁，香川縣觀光協會署名；含栗林公園、島嶼及交通。"
+  },
+  "38": {
+    "prefecture": "愛媛縣",
+    "url": "https://www.visitehimejapan.com/zh-tw/",
+    "language": "zh-Hant",
+    "title": "HOME | Visit Ehime Japan",
+    "sourceUrl": "https://yoitabi.jp/travelinfo/",
+    "checkedOn": "2026-12-09",
+    "listedUrl": "https://www.iyokannet.jp/"
+  },
+  "39": {
+    "prefecture": "高知縣",
+    "url": "https://visitkochijapan.com/zh_TW/",
+    "language": "zh-Hant",
+    "title": "VISIT KOCHI JAPAN",
+    "sourceUrl": "https://members.jnto.go.jp/partners/chc/destination.php",
+    "checkedOn": "2026-12-09",
+    "listedUrl": "https://visitkochijapan.com/zh_TW"
+  },
+  "40": {
+    "prefecture": "福岡縣",
+    "url": "https://www.crossroadfukuoka.jp/tw",
+    "language": "zh-Hant",
+    "title": "VISIT FUKUOKA -福岡縣旅遊官網",
+    "sourceUrl": "https://yoitabi.jp/travelinfo/",
+    "checkedOn": "2026-12-09",
+    "listedUrl": "http://www.crossroadfukuoka.jp/"
+  },
+  "41": {
+    "prefecture": "佐賀縣",
+    "url": "https://www.asobo-saga.jp/tw/",
+    "language": "zh-Hant",
+    "title": "歡迎來到佐賀",
+    "sourceUrl": "https://members.jnto.go.jp/partners/chc/destination.php",
+    "checkedOn": "2026-12-09"
+  },
+  "42": {
+    "prefecture": "長崎縣",
+    "url": "https://www.discover-nagasaki.com/zh-TW",
+    "language": "zh-Hant",
+    "title": "DISCOVER NAGASAKI/日本長崎縣官方網站",
+    "sourceUrl": "https://yoitabi.jp/travelinfo/",
+    "checkedOn": "2026-12-09",
+    "listedUrl": "https://www.nagasaki-tabinet.com/"
+  },
+  "43": {
+    "prefecture": "熊本縣",
+    "url": "https://kumamoto.guide/tw/",
+    "language": "zh-Hant",
+    "title": "【官方】熊本縣觀光旅遊網站 更多、更～多！更多熊本。",
+    "sourceUrl": "https://members.jnto.go.jp/partners/chc/destination.php",
+    "checkedOn": "2026-12-09",
+    "listedUrl": "https://kumanago.jp/tw/"
+  },
+  "44": {
+    "prefecture": "大分縣",
+    "url": "https://oita-tourism.com/zh-TW/",
+    "language": "zh-Hant",
+    "title": "Visit Oita - The Official Tourism Website of Oita,Kyushu,Japan",
+    "sourceUrl": "https://yoitabi.jp/travelinfo/",
+    "checkedOn": "2026-12-09",
+    "listedUrl": "http://www.visit-oita.jp/"
+  },
+  "45": {
+    "prefecture": "宮崎縣",
+    "url": "https://www.kanko-miyazaki.jp/zh-TW",
+    "language": "zh-Hant",
+    "title": "宮崎旅遊 -宮崎縣官方旅遊網站-",
+    "sourceUrl": "https://yoitabi.jp/travelinfo/",
+    "checkedOn": "2026-12-09",
+    "listedUrl": "http://www.kanko-miyazaki.jp/"
+  },
+  "46": {
+    "prefecture": "鹿兒島縣",
+    "url": "https://www.kagoshima-kankou.com/tw",
+    "language": "zh-Hant",
+    "title": "【官方】鹿兒島縣旅遊指南｜DISCOVER KAGOSHIMA",
+    "sourceUrl": "https://yoitabi.jp/travelinfo/",
+    "checkedOn": "2026-12-09",
+    "listedUrl": "http://www.kagoshima-kankou.com/"
+  },
+  "47": {
+    "prefecture": "沖繩縣",
+    "url": "https://visitokinawajapan.com/zh-hant/",
+    "language": "zh-Hant",
+    "title": "VISIT OKINAWA JAPAN | Official Okinawa Travel Guide",
+    "sourceUrl": "https://yoitabi.jp/travelinfo/",
+    "checkedOn": "2026-12-09",
+    "listedUrl": "http://www.okinawastory.jp/"
+  }
+}

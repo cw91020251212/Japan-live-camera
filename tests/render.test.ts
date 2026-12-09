@@ -26,6 +26,7 @@ describe("render", () => {
   it("renders eight region links with both counts", () => {
     const html = renderHome([{ id: "tohoku", label: "東北", live: 24, doors: 6 }]);
     expect(html).toContain('href="#/tohoku"');
+    expect(html).toContain('href="./atlas/"');
     expect(html).toContain("24 有畫面");
     expect(html).toContain("6 官方入口");
   });

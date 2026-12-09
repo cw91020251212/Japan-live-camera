@@ -1,0 +1,38 @@
+/* Scoped to this vector basemap. No tiles, land-cover texture or city labels. */
+.leaflet-container.ma-camera-basemap { background: #e2f0f5; }
+.ma-camera-basemap .leaflet-cameraGeography-pane,
+.ma-camera-basemap .leaflet-cameraGeographyNames-pane,
+.ma-camera-basemap .ma-camera-land,
+.ma-camera-basemap .ma-prefecture-labels,
+.ma-camera-basemap .ma-prefecture-label { pointer-events: none !important; }
+.ma-prefecture-labels { position: absolute; left: 0; top: 0; }
+.ma-prefecture-label {
+  position: absolute;
+  display: block;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: #314d48;
+  font-family: system-ui, 'Noto Sans CJK TC', 'Noto Sans TC', sans-serif;
+  font-size: 16px;
+  font-weight: 650;
+  line-height: 1.25;
+  letter-spacing: 0;
+  text-align: center;
+  text-shadow: -1px -1px 0 #fffef8, 1px -1px 0 #fffef8,
+    -1px 1px 0 #fffef8, 1px 1px 0 #fffef8, 0 0 3px #fffef8;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.ma-prefecture-labels.is-large .ma-prefecture-label { font-size: 24px; }
+.ma-prefecture-label.is-selected { color: #005d61; font-weight: 750; }
+.ma-prefecture-labels[hidden], .ma-prefecture-label[hidden] { display: none !important; }
+@media (forced-colors: active) {
+  .leaflet-container.ma-camera-basemap { background: Canvas; }
+  .ma-prefecture-label { color: CanvasText; text-shadow: none; }
+  .ma-prefecture-label.is-selected { color: Highlight; }
+  .ma-camera-land { stroke: CanvasText; }
+  .ma-camera-land.is-selected { stroke: Highlight; }
+}

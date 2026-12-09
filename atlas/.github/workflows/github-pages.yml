@@ -1,0 +1,69 @@
+name: Deploy GitHub Pages (manual)
+
+on:
+  workflow_dispatch:
+    inputs:
+      base_path:
+        description: 'Optional override: /, /repository/, or /repository/atlas/ (blank uses Pages metadata)'
+        required: false
+        default: ''
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Configure Pages
+        id: pages
+        uses: actions/configure-pages@v5
+      - run: npm ci
+      - name: Test Pages portability
+        run: npm run test:pages
+      - name: Build Pages artifact
+        env:
+          REQUESTED_BASE: ${{ inputs.base_path }}
+          DETECTED_BASE: ${{ steps.pages.outputs.base_path }}
+        run: |
+          SITE_BASE="${DETECTED_BASE%/}/"
+          BASE="${REQUESTED_BASE:-$SITE_BASE}"
+          case "$BASE" in
+            "$SITE_BASE"*) ;;
+            *) echo "Base must be inside the configured Pages site: $SITE_BASE"; exit 1 ;;
+          esac
+          PREFIX="${BASE#"$SITE_BASE"}"
+          OUT="dist-pages/$PREFIX"
+          npm run build:pages -- --base "$BASE" --outDir "$OUT"
+          npm run verify:pages -- --base "$BASE" --dir "$OUT"
+          if [ -n "$PREFIX" ]; then
+            cp "${OUT%/}/404.html" dist-pages/404.html
+            touch dist-pages/.nojekyll
+          fi
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist-pages
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy Pages artifact
+        id: deployment
+        uses: actions/deploy-pages@v4

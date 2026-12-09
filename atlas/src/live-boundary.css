@@ -1,0 +1,12 @@
+.ma-map-page .ma-boundary-heading { display:flex; flex-wrap:wrap; align-items:center; gap:.15rem .7rem; }
+.ma-boundary-count { display:none; font-size:.75rem; color:#485349; white-space:nowrap; }
+.ma-boundary-note { display:inline-flex; align-items:center; gap:.32rem; color:#45574d; font-size:.75rem; line-height:1.5; }
+.ma-boundary-note[data-state="visible"]::before { content:""; width:1rem; border-top:3px solid #006d72; }
+.ma-boundary-note[data-state="error"] { color:#81331f; }
+.ma-map-page .ma-map-dock > .ma-prefecture-empty { position:static; display:flex; flex-wrap:wrap; align-items:center; gap:0 .5rem; width:auto; max-width:none; margin:0; padding:0 .65rem; border:0; border-radius:0; background:var(--ma-paper); border-top:1px solid #aab8ad; }
+.ma-map-dock > .ma-prefecture-empty p { margin:.25rem 0; }
+@media(max-width:768px) {
+  .ma-boundary-count { display:inline; }
+  .ma-map-page .ma-boundary-heading { flex:1 1 100%; gap:.15rem .6rem; }
+  .ma-map-page.ma-prefecture-map .ma-boundary-heading .ma-area-title { flex:0 1 auto; }
+}
