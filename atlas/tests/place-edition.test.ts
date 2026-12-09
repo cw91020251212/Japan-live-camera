@@ -31,7 +31,11 @@ describe('prefecture reading edition content and semantics', () => {
       expect(page.getAttribute('aria-labelledby')).toBe('pf-title');
       expect(page.querySelector('h1')?.textContent).toBe(pref.zh);
       expect(page.querySelectorAll('.pf-local-guide')).toHaveLength(1);
-      expect(page.querySelectorAll('.lg-highlight-list .lg-item')).toHaveLength(3);
+      if (pref.code === '01') {
+        expect(page.querySelector('#lg-highlights-title')?.textContent).toBe('北海道分區遊');
+        expect(Array.from(page.querySelectorAll('.lg-category-label'), el => el.textContent?.slice(0, 2)))
+          .toEqual(['道央', '道南', '道北', '道東']);
+      } else expect(page.querySelectorAll('.lg-highlight-list .lg-item')).toHaveLength(3);
       expect(page.querySelectorAll('.lg-item')).toHaveLength(guide.items.length);
       expect(page.querySelector('#lg-facts-title')?.textContent).toBe('地方小檔案');
       expect(page.querySelector('.lg-facts dl dt')?.textContent).toBe('日文讀音');

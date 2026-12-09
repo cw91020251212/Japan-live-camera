@@ -3,9 +3,11 @@ import populationJson from '../data/prefecture-population.json?raw';
 
 export type GuideSource = { sourceLabel: string; url: string };
 export type GuideAccess = GuideSource & { text: string };
-export type GuideItem = GuideAccess & { category: string; title: string };
+export type GuideArea = GuideAccess & { id: string; title: string };
+export type GuideItem = GuideAccess & { category: string; title: string; area?: string };
 export type GuideCard = {
   code: string; reading: string; capital: string; access: GuideAccess; items: GuideItem[];
+  areas?: GuideArea[];
 };
 export type LocalGuide = GuideCard & {
   population: GuideSource & { persons: number; asOf: string };

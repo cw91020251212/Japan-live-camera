@@ -166,6 +166,7 @@ describe('travel search over rendered prefecture content', () => {
       for (const anchor of ['pf-title', 'travel-intro', 'travel-access', 'travel-capital', 'travel-reading', 'travel-photo-main']) {
         allowed.add(`${pref.code}:${anchor}`);
       }
+      for (const area of getLocalGuide(pref.code)!.areas ?? []) allowed.add(`${pref.code}:travel-area-${area.id}`);
       for (const sight of getPrefectureSights(pref.code)) allowed.add(`${pref.code}:${travelAnchor('sight', sight.name)}`);
       for (const item of getLocalGuide(pref.code)!.items) allowed.add(`${pref.code}:${travelAnchor('guide', item.title)}`);
       for (const photo of getExtraPhotos(pref.code)) allowed.add(`${pref.code}:${travelAnchor('photo', photo.caption)}`);

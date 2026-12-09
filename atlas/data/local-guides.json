@@ -5,9 +5,9 @@
     "reading": "ほっかいどう",
     "capital": "札幌市",
     "access": {
-      "text": "從新千歲機場國內線航廈前往地下直結的新千歲機場站，搭乘JR「Airport」列車到札幌站；部分列車直通小樽站。",
-      "sourceLabel": "JR北海道・機場交通",
-      "url": "https://www.jrhokkaido.co.jp/airport/"
+      "text": "從新千歲機場可乘 JR「Airport」列車往札幌，部分班次直達小樽。函館、旭川和釧路亦各有機場。先選想去的地區，再用道內交通指南比較城際鐵路、巴士和駕車路程。",
+      "sourceLabel": "北海道官方旅遊網站・道內交通及機場分布",
+      "url": "https://www.visit-hokkaido.jp/access/in_hokkaido.html"
     },
     "items": [
       {
@@ -15,28 +15,32 @@
         "title": "札幌雪祭",
         "text": "冬季雪祭期間，到札幌市大通公園看大型雪像與入夜燈光。薄野會場另有冰雕，兩處呈現不同的冰雪造型。",
         "sourceLabel": "札幌觀光協會・札幌雪祭",
-        "url": "https://www.sapporo.travel/event/event-list/sapporo_snow_festival/"
+        "url": "https://www.sapporo.travel/event/event-list/sapporo_snow_festival/",
+        "area": "central"
       },
       {
         "category": "food",
         "title": "成吉思汗烤羊肉",
         "text": "在札幌市的專門店品嘗北海道鄉土料理，以中央隆起的專用鍋烤羊肉與蔬菜。可留意先醃醬汁或烤後蘸醬的差別。",
         "sourceLabel": "札幌觀光協會・成吉思汗烤羊肉指南",
-        "url": "https://www.sapporo.travel/gourmet/feature/hokkaido-local-dish-genghis-khan-mongolian-barbecue/"
+        "url": "https://www.sapporo.travel/gourmet/feature/hokkaido-local-dish-genghis-khan-mongolian-barbecue/",
+        "area": "central"
       },
       {
         "category": "history",
         "title": "Upopoy阿伊努文化園",
         "text": "到白老町Upopoy認識阿伊努文化，在交流館欣賞傳統舞蹈。園內有重建的茅草民居，可入內了解生活與文化。",
         "sourceLabel": "Upopoy官方・國立民族共生公園",
-        "url": "https://ainu-upopoy.go.jp/en/facility/park/"
+        "url": "https://ainu-upopoy.go.jp/en/facility/park/",
+        "area": "central"
       },
       {
         "category": "walk",
         "title": "小樽運河",
         "text": "在小樽市沿運河南段步道散步，留意昔日港口的石造倉庫。黃昏煤氣燈亮起，倉庫倒映水面，適合日落前後走訪。",
         "sourceLabel": "北海道觀光振興機構・小樽運河",
-        "url": "https://www.visit-hokkaido.jp/en/spot/detail_10040.html"
+        "url": "https://www.visit-hokkaido.jp/en/spot/detail_10040.html",
+        "area": "central"
       },
       {
         "category": "walk",
@@ -44,6 +48,95 @@
         "text": "從昭和新山山麓乘纜車上山，途中可以望見洞爺湖。想看火山口，可由山頂站步行到 USU360 環形展望步道，俯瞰銀沼大火口。",
         "sourceLabel": "北海道官方旅遊網站・有珠山纜車",
         "url": "https://www.visit-hokkaido.jp/tw/spot/detail_10424.html",
+        "checkedOn": "2026-12-10",
+        "area": "central"
+      },
+      {
+        "category": "walk",
+        "title": "函館元町：沿八幡坂望向海港",
+        "text": "在市電末廣町站下車，經元町公園步行到舊函館區公會堂。再到八幡坂上端，沿筆直的斜坡望向港口；回程可經教會群走到十字街站，不用折返。",
+        "sourceLabel": "函館市官方觀光網站・元町散步路線",
+        "url": "https://www.hakobura.jp/courses/1",
+        "area": "south",
+        "checkedOn": "2026-12-10"
+      },
+      {
+        "category": "walk",
+        "title": "七飯町大沼：跨橋走湖中小島",
+        "text": "從 JR 大沼公園站步行約五分鐘到公園廣場。「島巡りの路」從廣場出發，沿小橋串連湖中島嶼，途中可隔湖看北海道駒岳。夏季走一圈約五十分鐘，林蔭下有樹根和凹凸岩面。",
+        "sourceLabel": "大沼國定公園・夏季散步路線",
+        "url": "https://onumakouen.com/notice_jp/10951/",
+        "area": "south",
+        "checkedOn": "2026-12-10"
+      },
+      {
+        "category": "season",
+        "title": "美瑛：白金青池",
+        "text": "從 JR 美瑛站駕車約二十分鐘，到白金青池的池畔步道。藍色水面上豎着枯立的落葉松；風平時，水裏會映出一排樹影。遇上惡劣天氣，出發前先查開放情況。",
+        "sourceLabel": "北海道官方旅遊網站・白金青池",
+        "url": "https://www.visit-hokkaido.jp/tw/spot/detail_10511.html",
+        "area": "north",
+        "checkedOn": "2026-12-10"
+      },
+      {
+        "category": "walk",
+        "title": "稚內：宗谷岬的最北端之地碑",
+        "text": "從稚內站前巴士總站乘車，在「宗谷岬」下車。走到三角形的「日本最北端之地碑」，面前就是宗谷海峽；天氣晴朗、能見度高時，對岸的薩哈林島也可能看得見。",
+        "sourceLabel": "北海道官方旅遊網站・宗谷岬",
+        "url": "https://www.visit-hokkaido.jp/tw/spot/detail_10140.html",
+        "area": "north",
+        "checkedOn": "2026-12-10"
+      },
+      {
+        "category": "season",
+        "title": "釧路濕原：細岡展望台",
+        "text": "從釧路站乘 JR 釧網本線到釧路濕原站，步行可至細岡展望台。這裏從高處望向濕原，能看見釧路川拐出一道道彎；天氣好時，還可以看到遠方的雄阿寒岳和雌阿寒岳。",
+        "sourceLabel": "北海道官方旅遊網站・細岡展望台",
+        "url": "https://www.visit-hokkaido.jp/spot/detail_10181.html",
+        "area": "east",
+        "checkedOn": "2026-12-10"
+      },
+      {
+        "category": "walk",
+        "title": "知床五湖：沿高架木道到第一湖",
+        "text": "高架木道往返約四十分鐘，可從第一湖畔看知床連山的倒影，途中亦能望見鄂霍次克海。這條木道只到第一湖；想繼續走地上步道，須按當季規定參加講習或由導遊帶領。",
+        "sourceLabel": "知床五湖・高架木道",
+        "url": "https://www.goko.go.jp/elevated_wooden_path.html",
+        "area": "east",
+        "checkedOn": "2026-12-10"
+      }
+    ],
+    "areas": [
+      {
+        "id": "central",
+        "title": "道央｜札幌、小樽、白老、洞爺湖",
+        "text": "從新千歲機場乘 JR，可先遊札幌和小樽。若改往洞爺湖溫泉，湖畔不在 JR 洞爺站旁；在洞爺站下車後，還要轉乘道南巴士到湖畔的溫泉街。",
+        "sourceLabel": "北海道官方旅遊網站・道央交通",
+        "url": "https://www.visit-hokkaido.jp/access/in_hokkaido.html",
+        "checkedOn": "2026-12-10"
+      },
+      {
+        "id": "south",
+        "title": "道南｜函館、七飯町大沼",
+        "text": "以函館站作起點，可以坐市電到元町看港口和老街。想換個風景，就從函館站乘特急北斗往大沼公園站，約半小時便由港城來到湖區。",
+        "sourceLabel": "大沼國定公園・函館至大沼交通",
+        "url": "https://onumakouen.com/access/",
+        "checkedOn": "2026-12-10"
+      },
+      {
+        "id": "north",
+        "title": "道北｜旭川、美瑛、稚內",
+        "text": "美瑛可從旭川站搭富良野線前往。想去宗谷岬，就要另排稚內的行程：從旭川站坐特急到稚內站已約需三小時四十分鐘，到站後還要轉巴士才到海角。",
+        "sourceLabel": "北海道官方旅遊網站・旭川出發",
+        "url": "https://www.visit-hokkaido.jp/tw/access/in_hokkaido_1_9_7.html",
+        "checkedOn": "2026-12-10"
+      },
+      {
+        "id": "east",
+        "title": "道東｜釧路濕原、知床半島",
+        "text": "看濕原可從釧路站出發；遊知床五湖則可選半島西岸的宇登呂作據點。宇登呂距五湖尚有約十四公里，乘巴士前要查看當季去程和回程的班次。",
+        "sourceLabel": "知床五湖・交通指南",
+        "url": "https://www.goko.go.jp/access.html",
         "checkedOn": "2026-12-10"
       }
     ]

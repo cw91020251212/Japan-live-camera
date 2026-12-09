@@ -99,25 +99,31 @@ export function renderLocalGuide(pref: Prefecture, guide: LocalGuide, existingSo
   });
   const wrapper = node('div', 'pf-local-guide');
   if (items.length) {
+    const areas = (guide.areas ?? []).filter(area => /^[a-z]+$/.test(area.id) && clean(area.title)
+      && clean(area.text) && clean(area.sourceLabel) && localGuideHttpsUrl(area.url));
+    const byArea = new Map(areas.map(area => [area.id, area]));
+    const regional = byArea.size > 0;
     const highlights = node('section', 'lg-highlights');
     highlights.setAttribute('aria-labelledby', 'lg-highlights-title');
-    const heading = node('h2', 'lg-title', '先認識這裡');
+    const heading = node('h2', 'lg-title', regional ? `${pref.zh}分區遊` : '先認識這裡');
     heading.id = 'lg-highlights-title';
     highlights.append(heading);
-    const list = node('div', 'lg-highlight-list');
-    // Source order is the editorial priority: the first three never hide in details.
-    items.slice(0, 3).forEach(item => list.append(renderItem(pref.code, item, source)));
-    highlights.append(list);
+    if (!regional) {
+      const list = node('div', 'lg-highlight-list');
+      items.slice(0, 3).forEach(item => list.append(renderItem(pref.code, item, source)));
+      highlights.append(list);
+    }
     const categories = new Map<string, Item[]>();
-    for (const item of items.slice(3)) {
-      const label = categoryName(item.category);
+    if (regional) for (const area of areas) categories.set(area.title, []);
+    for (const item of regional ? items : items.slice(3)) {
+      const label = regional ? (byArea.get(item.area ?? '')?.title ?? '其他地方故事') : categoryName(item.category);
       const group = categories.get(label) ?? [];
       group.push(item);
       categories.set(label, group);
     }
     if (categories.size) {
       const more = node('div', 'lg-more');
-      const hint = node('p', 'lg-more-hint', '更多地方故事，點選類別展開。');
+      const hint = node('p', 'lg-more-hint', regional ? '先選一區，看看區內景點和交通。跨區路程長，排行程前可先比較車程。' : '更多地方故事，點選類別展開。');
       const status = node('p', 'lg-feedback');
       status.setAttribute('role', 'status');
       status.setAttribute('aria-live', 'polite');
@@ -125,14 +131,21 @@ export function renderLocalGuide(pref: Prefecture, guide: LocalGuide, existingSo
       more.append(hint);
       let index = 0;
       for (const [label, group] of categories) {
+        const area = areas.find(area => area.title === label);
         const details = node('details', 'lg-category');
         const summary = node('summary', 'lg-summary');
         const action = node('span', 'lg-toggle-hint', '展開');
         action.setAttribute('aria-hidden', 'true');
-        summary.append(node('span', 'lg-category-label', `${label}（${group.length}）`), action);
+        summary.append(node('span', 'lg-category-label', area ? label : `${label}（${group.length}）`), action);
         const body = node('div', 'lg-category-items');
         body.id = `lg-category-${pref.code}-${index++}`;
         summary.setAttribute('aria-controls', body.id);
+        if (area) {
+          const intro = node('div', 'lg-area-intro');
+          markTravelTarget(intro, `travel-area-${area.id}`);
+          intro.append(node('p', 'lg-item-text', area.text), source(area.sourceLabel, area.url, false));
+          body.append(intro);
+        }
         group.forEach(item => body.append(renderItem(pref.code, item, (label, url) => source(label, url, false))));
         details.append(summary, body);
         details.addEventListener('toggle', () => {

@@ -111,6 +111,11 @@ function materialize(): Locality[] {
     for (const sight of sights) add(sight.name.trim(), travelAnchor('sight', sight.name), [sight.description]);
     if (guide?.code === pref.code) {
       const seen = new Set<string>();
+      for (const area of guide.areas ?? []) {
+        if (/^[a-z]+$/.test(area.id) && clean(area.title) && clean(area.text) && clean(area.sourceLabel) && safeUrl(area.url, true)) {
+          add(area.title, `travel-area-${area.id}`, [area.text]);
+        }
+      }
       for (const item of guide.items ?? []) {
         if (!item || !clean(item.category) || !clean(item.title) || !clean(item.text)
           || !clean(item.sourceLabel) || !safeUrl(item.url, true)) continue;
