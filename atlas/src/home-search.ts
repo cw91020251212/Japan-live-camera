@@ -2,6 +2,7 @@ import type { Catalog } from './catalog';
 import { officialWatchUrl, prefersOfficialYoutube } from './youtube-preference';
 import { createYoutubePoster } from './youtube-poster';
 import { icon, escapeHtml as esc, mapHref, search, displayName, kindLabel } from './ui';
+import { travelPassageHref } from './travel-anchor';
 
 // Structural contract keeps this UI independent of the destination data module.
 export interface HomeTravelHit {
@@ -104,7 +105,7 @@ export function mountHomeSearch(root: HTMLElement, catalog: Catalog,
         `<section class="travel-prefecture"><h3>${esc(hits[0].hit.prefecture)}</h3><ul>${hits.map(({ hit, index }) => {
           // Encode path/hash components as well as HTML escaping. No data or
           // query is treated as markup, and all destinations stay local.
-          const href = import.meta.env.BASE_URL + 'places/' + encodeURIComponent(hit.code) + '/#' + encodeURIComponent(hit.anchor);
+          const href = travelPassageHref(hit.code, hit.anchor);
           return `<li class="travel-match"><a data-travel-index="${index}" href="${esc(href)}"><strong>${esc(hit.title)}</strong><span class="travel-match-kind">${hit.match === 'body' ? '內文符合' : '標題符合'}</span><span class="travel-snippet">${esc(hit.snippet)}</span></a></li>`;
         }).join('')}</ul></section>`).join('') +
         (travelHits.length > travelShown ? '<button type="button" class="more-travel-matches">顯示更多旅遊文字</button>' : '');

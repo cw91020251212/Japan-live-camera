@@ -76,6 +76,16 @@ describe('portable GitHub Pages release', () => {
     expect(scope(readFileSync('src/memory-controls.ts','utf8'))).toContain("assign('/Japan-live-camera/atlas/')");
     expect(scopePagesSource("a[href='/map/all']{}", 'fixture.css', '/repo/', roots)).toBe("a[href='/repo/map/all']{}");
   });
+  it.each(['/', '/repo/', '/Japan-live-camera/atlas/'])('places text hits on the right prefecture and fragment under %s', base => {
+    const source = scope(readFileSync('src/travel-anchor.ts', 'utf8'), base)
+      .replaceAll('import.meta.env.BASE_URL', JSON.stringify(base));
+    const compiled = ts.transpileModule(source, {compilerOptions:{target:ts.ScriptTarget.ES2022, module:ts.ModuleKind.CommonJS}}).outputText;
+    const exports: Record<string, any> = {};
+    runInNewContext(compiled, {exports, URLSearchParams});
+    const id = exports.travelAnchor('guide', '有珠山纜車');
+    expect(exports.travelPassageHref('01', id)).toBe(`${base}places/01/#travel-guide-kcp-mw0-i9d-p0c-s7e`);
+    expect(exports.homeContentSearchHref('洞爺湖')).toBe(`${base}?q=${encodeURIComponent('洞爺湖')}#home-search-results`);
+  });
   it('renders a validated raw extra photo in jsdom with the production nested base', () => {
     const base = '/Japan-live-camera/atlas/';
     history.replaceState(null, '', `${base}places/13/?camera=test#main`);
