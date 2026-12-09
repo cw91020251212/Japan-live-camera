@@ -9,8 +9,9 @@ import { getLocalTourism } from './prefecture-tourism';
 import { PREFECTURE_PROFILES } from './prefecture-profiles.generated';
 import { createExtraPhoto, getExtraPhotos } from './extra-photos';
 import { createLocalGuide } from './local-guide';
+import { getGuideHeroTitle } from './guide-hero-links';
 import { travelAnchor } from './travel-anchor';
-import { bindTravelTargets, markTravelTarget } from './travel-target';
+import { bindTravelTargets, findTravelTarget, markTravelTarget } from './travel-target';
 import './prefecture-page.css';
 import './place-edition.css';
 import './place-corners.css';
@@ -80,7 +81,8 @@ export function mountPrefecture(root: HTMLElement, catalog: Catalog, pref: Prefe
   const isCanonicalProfile = Boolean(canonicalProfile && canonicalSource
     && profile?.sourceName === canonicalProfile.sourceName
     && externalUrl(profile.sourceUrl) === canonicalSource);
-  const extraPhotos = isCanonicalProfile ? getExtraPhotos(pref.code) : [];
+  const allExtraPhotos = isCanonicalProfile ? getExtraPhotos(pref.code) : [];
+  const extraPhotos = allExtraPhotos.slice();
   const suppliedSights = getPrefectureSights(pref.code);
   const sights = (Array.isArray(suppliedSights) ? suppliedSights : []).filter(sight => sight && externalUrl(sight.url) && text(sight.name) && text(sight.description) && text(sight.sourceName)).slice(0, 2);
   const localTourism = getLocalTourism(pref.code);
@@ -302,6 +304,33 @@ export function mountPrefecture(root: HTMLElement, catalog: Catalog, pref: Prefe
     }
     const localGuide = createLocalGuide(pref, existingSources);
     if (localGuide) {
+      // Bind only rendered articles and existing captions in this page. Photos
+      // stay in their original, visible hero/gallery slots, even for closed guides.
+      const bindPhotoArticle = (guideTitle: string, caption: HTMLElement | null, label: string): boolean => {
+        const entry = findTravelTarget(localGuide, `#${travelAnchor('guide', guideTitle)}`);
+        if (!caption || !entry?.matches('article.lg-item') || entry.getAttribute('aria-label') !== guideTitle) return false;
+        if (Array.from(caption.querySelectorAll('a')).some(link => link.getAttribute('href') === `#${entry.id}`)) return true;
+        const jump = element('a', 'lg-source', `看實景相片（${label}）`);
+        jump.href = `#${caption.id}`;
+        const row = element('p', 'lg-item-source');
+        row.append(jump);
+        entry.append(row);
+        const back = element('a', 'pf-credit', `返回文章：${guideTitle}`);
+        back.href = `#${entry.id}`;
+        caption.append(back);
+        return true;
+      };
+      const heroTitle = getGuideHeroTitle(pref.code, photo);
+      const heroBound = Boolean(heroTitle && imageUrl && bindPhotoArticle(heroTitle,
+        findTravelTarget(page, '#travel-photo-main'), photo!.alt));
+      for (const extraPhoto of allExtraPhotos) {
+        const guideTitle = text(extraPhoto.guideTitle);
+        if (extraPhoto.code !== pref.code || !guideTitle) continue;
+        if (heroBound && extraPhoto.url === imageUrl) continue;
+        const caption = findTravelTarget(page, extraPhoto.url === imageUrl
+          ? '#travel-photo-main' : `#${travelAnchor('photo', extraPhoto.caption)}`);
+        bindPhotoArticle(guideTitle, caption, extraPhoto.caption);
+      }
       const locations = localGuide.querySelectorAll<HTMLElement>('[data-destination="true"]');
       const sightsSection = page.querySelector('.pf-sights');
       if (locations.length && sightsSection) {

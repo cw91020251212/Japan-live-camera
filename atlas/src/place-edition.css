@@ -166,6 +166,10 @@ html[data-reading-size='xl'] .pf-page .lg-fact {
 .pf-page [data-travel-target] {
   scroll-margin-block-start: calc(var(--site-header-height, 5rem) + 1rem);
 }
+/* The photo precedes its credited caption. Keep both in view on a photo jump. */
+.pf-page figcaption[data-travel-target] {
+  scroll-margin-block-start: 66svh;
+}
 .pf-page [data-travel-target]:target {
   background-color: #eee9dd;
   box-shadow: inset 3px 0 0 var(--pf-rule);

@@ -3,6 +3,7 @@ export type ExtraPhoto = {
   url: string;
   caption: string;
   alt: string;
+  guideTitle?: string;
   author: string;
   sourceUrl: string;
   license: 'CC0 1.0' | '公有領域';
@@ -46,6 +47,7 @@ export function normalizeExtraPhotos(input: unknown): ExtraPhoto[] {
       code: photo.code, url: photo.url, caption: (photo.caption as string).trim(),
       alt: (photo.alt as string).trim(), author: (photo.author as string).trim(),
       sourceUrl, license: photo.license, licenseUrl, width: photo.width, height: photo.height,
+      ...(typeof photo.guideTitle === 'string' && photo.guideTitle.trim() ? { guideTitle: photo.guideTitle.trim() } : {}),
     });
   }
   return photos;

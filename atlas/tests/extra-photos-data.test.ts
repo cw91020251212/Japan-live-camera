@@ -5,6 +5,8 @@ import { getExtraPhotos, normalizeExtraPhotos } from '../src/extra-photos';
 import { mountPrefecture } from '../src/prefecture-page';
 import { getPrefectureProfile } from '../src/prefecture-profiles';
 import { PREFECTURES } from '../src/regions';
+import { travelAnchor } from '../src/travel-anchor';
+import { findTravelTarget } from '../src/travel-target';
 
 // Deliberately not skipped: the final deliverable must contain usable real data,
 // not only fixture-driven gallery markup or an empty optional glob.
@@ -52,6 +54,14 @@ describe('real additional scenery assets', () => {
         expect(figure.querySelector<HTMLAnchorElement>('.pf-extra-license')?.href).toBe(photo.licenseUrl);
         expect(figure.querySelector('.pf-extra-license')?.textContent).toBe(photo.license);
         expect(images[0].loading).toBe('lazy');
+        expect(images[0].closest('details')).toBeNull();
+        if (photo.guideTitle) {
+          const entry = findTravelTarget(root, `#${travelAnchor('guide', photo.guideTitle)}`)!;
+          const caption = findTravelTarget(root, `#${travelAnchor('photo', photo.caption)}`)!;
+          const jump = entry.querySelector<HTMLAnchorElement>(`a[href="#${caption.id}"]`)!;
+          expect(jump.textContent).toBe(`看實景相片（${photo.caption}）`);
+          expect(caption.querySelector(`a[href="#${entry.id}"]`)).not.toBeNull();
+        }
       }
       if (!originals) {
         expect(root.querySelector('.pf-extra-lead img')?.getAttribute('src')).toBe(grouped[0].url);
