@@ -120,3 +120,7 @@ html[data-reading-size='xl'] .pf-page .pf-extra-grid { grid-template-columns: mi
 
 .pf-page .pf-destination-index { margin-top: 1rem; }
 .pf-page .pf-destination-link { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; }
+
+/* Sight-owned reading copies reuse the existing caption and credit design. */
+.pf-page .pf-sight-photo { margin-top: .6rem; }
+.pf-page .pf-sight-photo .pf-extra-image { width: 100%; height: auto; max-height: none; aspect-ratio: auto; object-fit: contain; }

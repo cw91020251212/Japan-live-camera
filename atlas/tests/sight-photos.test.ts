@@ -1,0 +1,131 @@
+// @vitest-environment jsdom
+import { afterEach, describe, expect, it } from 'vitest';
+import { existsSync, readFileSync } from 'node:fs';
+import rawBindings from '../data/sight-photos.json';
+import sights from '../data/prefecture-sights.json';
+import { createExtraPhoto, getExtraPhotos } from '../src/extra-photos';
+import { createSightPhoto, normalizeSightPhotos } from '../src/sight-photos';
+import { getPrefectureProfile } from '../src/prefecture-profiles';
+import { getLocalGuide } from '../src/local-guide-data';
+import { mountPrefecture } from '../src/prefecture-page';
+import { PREFECTURES } from '../src/regions';
+import { travelAnchor } from '../src/travel-anchor';
+import type { Catalog } from '../src/catalog';
+
+const bindings = normalizeSightPhotos(rawBindings);
+const catalog: Catalog = { cameras: [], doors: [] };
+afterEach(() => { document.body.replaceChildren(); });
+
+describe('exact sight photo bindings', () => {
+  it('keeps every reviewed binding tied to a canonical sight and an existing same-county scene', () => {
+    const normalized = normalizeSightPhotos(rawBindings);
+    expect(normalized).toHaveLength(rawBindings.length);
+    expect(normalized.length).toBeGreaterThanOrEqual(18);
+    expect(new Set(normalized.map(item => `${item.code}:${item.sightUrl}`)).size).toBe(normalized.length);
+    for (const binding of normalized) {
+      expect((sights as Record<string, { name: string; url: string }[]>)[binding.code]).toContainEqual(expect.objectContaining({ name: binding.sightName, url: binding.sightUrl }));
+      const extra = binding.photo ?? getExtraPhotos(binding.code).find(photo => photo.url === binding.photoUrl);
+      const hero = getPrefectureProfile(binding.code).photo;
+      expect(extra || (hero?.url === binding.photoUrl && hero)).toBeTruthy();
+      expect(existsSync(`${process.cwd()}/public${extra?.url ?? hero!.url}`)).toBe(true);
+      if (extra) {
+        expect(extra.role).not.toBe('portrait');
+        const guide = getLocalGuide(binding.code);
+        expect(['people', 'athlete']).not.toContain(guide?.items.find(item => item.title === extra.guideTitle)?.category);
+        if (!binding.photo) expect(binding.matchTitle).toBe(extra.caption);
+      } else if (binding.code === '02') {
+        expect(binding.matchTitle).toBe('弘前城與櫻花');
+        expect(readFileSync('docs/photo-credits.md', 'utf8')).toContain(binding.matchTitle);
+      } else expect(binding.matchTitle).toBe(hero!.alt);
+    }
+  });
+
+  it('rejects fuzzy names, changed official URLs, wrong counties, missing evidence and ambiguous record formats', () => {
+    const original = bindings[0];
+    const validPhoto = getExtraPhotos('10')[0];
+    expect(normalizeSightPhotos([
+      { ...original, sightName: `${original.sightName}附近` },
+      { ...original, sightUrl: original.sightUrl.replace('1836', '1847') },
+      { ...original, code: '01' }, { ...original, evidence: '' },
+      { ...original, photo: validPhoto },
+      { ...original, photoUrl: undefined, photo: validPhoto },
+    ])).toEqual([]);
+    expect(normalizeSightPhotos([original, original])).toHaveLength(1);
+    expect(normalizeSightPhotos(null)).toEqual([]);
+  });
+
+  it('accepts a full new legal scenery record without inserting it in the general photo library', () => {
+    const sight = sights['01'][0];
+    const photo = { ...getExtraPhotos('01')[0], url: '/photos/extra-sight-01-test.webp', caption: '五稜郭塔', alt: '五稜郭塔外觀', guideTitle: undefined };
+    const input = normalizeSightPhotos([{ code: '01', sightName: sight.name, sightUrl: sight.url, photo, matchTitle: photo.caption, evidence: 'Verified exact source and public-domain release.' }]);
+    expect(input).toHaveLength(1);
+    const figure = createSightPhoto('01', sight, [], undefined, input)!;
+    expect(figure.querySelector('img')?.getAttribute('src')).toBe('/photos/extra-sight-01-test.webp');
+    expect(figure.querySelector('img')?.loading).toBe('lazy');
+    expect(getExtraPhotos('01').some(item => item.url === photo.url)).toBe(false);
+    for (const invalid of [{ ...photo, role: 'portrait' }, { ...photo, sourceUrl: 'javascript:alert(1)' }, { ...photo, width: 0 }, { ...photo, license: 'CC BY 4.0', licenseUrl: 'https://creativecommons.org/licenses/by/4.0/' }]) {
+      expect(normalizeSightPhotos([{ ...input[0], photo: invalid }])).toEqual([]);
+    }
+  });
+
+  it('cannot borrow another county, people photo or unresolved safe-looking URL', () => {
+    const sight = sights['01'][0];
+    const identity = { code: '01', sightName: sight.name, sightUrl: sight.url, matchTitle: sight.name, evidence: 'test' };
+    const other = getExtraPhotos('23')[0];
+    expect(createSightPhoto('01', sight, [other], undefined, [{ ...identity, photoUrl: other.url }])).toBeUndefined();
+    expect(createSightPhoto('01', sight, [], undefined, [{ ...identity, photoUrl: '/photos/extra-made-up.webp' }])).toBeUndefined();
+    const people = getExtraPhotos('01').find(photo => photo.guideTitle?.startsWith('髙木美帆'))!;
+    expect(people).toBeTruthy();
+    expect(createSightPhoto('01', sight, [people], undefined, [{ ...identity, photoUrl: people.url }])).toBeUndefined();
+  });
+});
+
+describe('sight paragraph rendering regression', () => {
+  it.each(PREFECTURES)('$code preserves both sights, external links, anchors and one map action', pref => {
+    const root = document.createElement('main'); document.body.append(root);
+    window.history.replaceState({}, '', `/places/${pref.code}?area=north`);
+    mountPrefecture(root, catalog, pref);
+    const entries = Array.from(root.querySelectorAll<HTMLElement>('.pf-sight'));
+    const canonical = (sights as Record<string, typeof sights['01']>)[pref.code];
+    expect(entries).toHaveLength(2);
+    entries.forEach((entry, index) => {
+      const sight = canonical[index];
+      expect(entry.id).toBe(travelAnchor('sight', sight.name));
+      expect(entry.querySelector('.pf-sight-description')?.textContent).toBe(sight.description);
+      expect(entry.querySelector<HTMLAnchorElement>('.pf-sight-source')?.href).toBe(sight.url);
+      const binding = bindings.find(item => item.code === pref.code && item.sightName === sight.name && item.sightUrl === sight.url);
+      const figures = entry.querySelectorAll('.pf-sight-photo');
+      expect(figures).toHaveLength(binding ? 1 : 0);
+      if (!binding) return;
+      const figure = figures[0];
+      const image = figure.querySelector<HTMLImageElement>('img')!;
+      expect(image.getAttribute('src')).toBe(binding.photo?.url ?? binding.photoUrl);
+      expect(image.loading).toBe('lazy');
+      expect(image.decoding).toBe('async');
+      expect(image.alt).not.toBe('');
+      expect(figure.querySelector('figcaption details')).not.toBeNull();
+      expect(figure.querySelector('[id], [data-travel-target]')).toBeNull();
+      const extra = binding.photo ?? getExtraPhotos(pref.code).find(photo => photo.url === binding.photoUrl);
+      if (extra) expect(figure.textContent).toBe(createExtraPhoto(extra).textContent);
+      else {
+        expect(figure.querySelector('figcaption details')?.textContent).toBe(root.querySelector('.pf-hero .pf-photo figcaption details')?.textContent);
+        expect(figure.querySelector('.pf-caption-place')?.textContent).toBe(root.querySelector('.pf-hero .pf-caption-place')?.textContent);
+      }
+      image.dispatchEvent(new Event('error'));
+      expect(figure.querySelector('img')).toBeNull();
+      expect(figure.querySelector('figcaption details')).not.toBeNull();
+      expect(entry.querySelector('.pf-sight-description')?.textContent).toBe(sight.description);
+    });
+    expect(root.querySelectorAll('.pf-sight-photo')).toHaveLength(bindings.filter(item => item.code === pref.code).length);
+    expect(root.querySelector('.pf-extra-gallery .pf-sight-photo, .pf-hero .pf-sight-photo, .lg-item .pf-sight-photo')).toBeNull();
+    expect(root.querySelectorAll('.pf-map-link')).toHaveLength(1);
+    const ids = Array.from(root.querySelectorAll('[id]'), node => node.id);
+    expect(new Set(ids).size).toBe(ids.length);
+  });
+
+  it('uses full-frame scoped CSS without touching the hero crop design', () => {
+    const css = readFileSync('src/prefecture-page.css', 'utf8');
+    expect(css).toMatch(/\.pf-page \.pf-sight-photo \.pf-extra-image \{[^}]*height: auto;[^}]*aspect-ratio: auto;[^}]*object-fit: contain/);
+    expect(css).toMatch(/\.pf-page \.pf-photo-image \{[^}]*object-fit: cover/);
+  });
+});

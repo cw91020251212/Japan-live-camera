@@ -6,6 +6,7 @@ import { PREFECTURES } from '../src/regions';
 import { getPrefectureProfile } from '../src/prefecture-profiles';
 import { getExtraPhotos } from '../src/extra-photos';
 import { getLocalGuide } from '../src/local-guide-data';
+import sightPhotos from '../data/sight-photos.json';
 
 const css = readFileSync(`${process.cwd()}/src/place-edition.css`, 'utf8');
 const pageCss = readFileSync(`${process.cwd()}/src/prefecture-page.css`, 'utf8');
@@ -47,7 +48,10 @@ describe('prefecture reading edition content and semantics', () => {
       const expectedPhotos = [...new Set([
         ...(profile.photo ? [profile.photo.url] : []), ...extraPhotos.map(photo => photo.url),
       ])];
-      expect(Array.from(page.querySelectorAll('img'), image => image.getAttribute('src')).sort()).toEqual(expectedPhotos.sort());
+      // Preserve the canonical hero/gallery/person library; sight-bound scenery copies are separate reading contexts.
+      const originals = Array.from(page.querySelectorAll('img')).filter(image => !image.closest('.pf-sight-photo'));
+      expect(originals.map(image => image.getAttribute('src')).sort()).toEqual(expectedPhotos.sort());
+      expect(page.querySelectorAll('.pf-sight-photo img')).toHaveLength(sightPhotos.filter(photo => photo.code === pref.code).length);
       const hero = page.querySelector('.pf-hero')!;
       const lead = profile.photo ? undefined : extraPhotos[0];
       const peopleLead = lead && guide.items.some(item => ['people', 'athlete'].includes(item.category) && item.title === lead.guideTitle);

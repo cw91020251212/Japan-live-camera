@@ -13,6 +13,7 @@ import { getGuideHeroTitle } from './guide-hero-links';
 import { travelAnchor } from './travel-anchor';
 import { bindTravelTargets, findTravelTarget, markTravelTarget } from './travel-target';
 import { bindGuideInlinePhotos } from './guide-inline-photos';
+import { createSightPhoto } from './sight-photos';
 import './prefecture-page.css';
 import './place-edition.css';
 import './place-corners.css';
@@ -230,6 +231,12 @@ export function mountPrefecture(root: HTMLElement, catalog: Catalog, pref: Prefe
       official?.setAttribute('aria-label', `${sight.name}・${sight.sourceName}官方介紹（新分頁）`);
       name.append(official ?? document.createTextNode(sight.name));
       entry.append(name, element('p','pf-sight-description',sight.description));
+      if (isCanonicalProfile) {
+        const heroFigure = hero.querySelector<HTMLElement>('.pf-photo');
+        const figure = createSightPhoto(pref.code, sight, allExtraPhotos,
+          imageUrl && heroFigure && photo ? { url: photo.url, figure: heroFigure } : undefined);
+        if (figure) entry.append(figure);
+      }
       sightsList.append(entry);
     }
     if (sights.length) sightsSection.append(sightsList);

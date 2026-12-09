@@ -45,7 +45,8 @@ describe('real additional scenery assets', () => {
       const originals = getPrefectureProfile(code).photo;
       const grouped = getExtraPhotos(code);
       for (const photo of grouped) {
-        const images = root.querySelectorAll<HTMLImageElement>(`img[src="${photo.url}"]`);
+        const images = Array.from(root.querySelectorAll<HTMLImageElement>(`img[src="${photo.url}"]`))
+          .filter(image => !image.closest('.pf-sight-photo'));
         expect(images).toHaveLength(1);
         if (originals?.url === photo.url) continue;
         const figure = images[0].closest('figure')!;

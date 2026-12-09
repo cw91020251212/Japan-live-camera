@@ -1,0 +1,146 @@
+[
+  {
+    "code": "02",
+    "sightName": "弘前城",
+    "sightUrl": "https://www.japan.travel/tw/spot/1836/?language=tw",
+    "photoUrl": "/photos/tohoku.webp",
+    "matchTitle": "弘前城與櫻花",
+    "evidence": "docs/photo-credits.md#東北；src/prefecture-profiles.generated.ts：弘前城原作。"
+  },
+  {
+    "code": "04",
+    "sightName": "松島",
+    "sightUrl": "https://www.japan.travel/tw/spot/2127/?language=tw",
+    "photoUrl": "/photos/extra-04-a01b6a524ed8.webp",
+    "matchTitle": "松島灣中覆有松樹的岩島，2006年以前的照片。",
+    "evidence": "同縣原作 Matsushima.jpg，caption 明列松島灣岩島；松島海岸與松島灣為此景點。"
+  },
+  {
+    "code": "05",
+    "sightName": "角館町",
+    "sightUrl": "https://www.japan.travel/tw/spot/2135/?language=tw",
+    "photoUrl": "/photos/extra-05-59462d7191c0.webp",
+    "matchTitle": "角館武家屋敷的岩橋家宅邸（2005年上傳的舊照）。",
+    "evidence": "同縣 caption 明列角館武家屋敷岩橋家宅邸，為景點原文指定武家宅邸街區。"
+  },
+  {
+    "code": "07",
+    "sightName": "鶴之城公園",
+    "sightUrl": "https://www.japan.travel/tw/spot/658/?language=tw",
+    "photoUrl": "/photos/extra-07-bfe8cd7531f7.webp",
+    "matchTitle": "會津若松鶴城的紅瓦天守（2011年3月9日攝）。",
+    "evidence": "同縣 caption 明列會津若松鶴城紅瓦天守；鶴之城與鶴城是同一城堡。"
+  },
+  {
+    "code": "08",
+    "sightName": "偕樂園",
+    "sightUrl": "https://www.japan.travel/tw/spot/1469/?language=tw",
+    "photoUrl": "/photos/extra-08-7065898e8456.webp",
+    "matchTitle": "水戶偕樂園的開花梅林（2009年3月）。",
+    "evidence": "同縣 caption 明列水戶偕樂園，不以水戶梅祭標題推測其他梅園。"
+  },
+  {
+    "code": "10",
+    "sightName": "草津溫泉",
+    "sightUrl": "https://www.japan.travel/tw/spot/1518/?language=tw",
+    "photoUrl": "/photos/extra-10-8d2fcaabe0fd.webp",
+    "matchTitle": "草津溫泉湯畑的木製引水槽與泉池，2025年11月攝。",
+    "evidence": "同縣 caption 明列草津溫泉湯畑，與原文木槽泉池完全對應；優先湯畑實景而非街景。"
+  },
+  {
+    "code": "17",
+    "sightName": "兼六園",
+    "sightUrl": "https://www.japan.travel/tw/spot/1399/?language=tw",
+    "photoUrl": "/photos/extra-17-d056f89e9909.webp",
+    "matchTitle": "兼六園松樹的圓錐形雪吊，2006年3月攝。",
+    "evidence": "同縣 caption 明列兼六園松樹，不借金澤城庭園。"
+  },
+  {
+    "code": "19",
+    "sightName": "河口湖",
+    "sightUrl": "https://www.japan.travel/tw/spot/1329/?language=tw",
+    "photoUrl": "/photos/chubu.webp",
+    "matchTitle": "山梨縣河口湖冬季湖景與積雪的富士山",
+    "evidence": "data/prefecture-profile-photos.json 與 docs/photo-credits.md#中部：河口湖，不借山中湖或精進湖。"
+  },
+  {
+    "code": "20",
+    "sightName": "善光寺",
+    "sightUrl": "https://www.japan.travel/tw/spot/1338/?language=tw",
+    "photoUrl": "/photos/extra-20-6a5cd0fa3171.webp",
+    "matchTitle": "善光寺本堂與御開帳期間的回向柱（2009年4月）；戒壇巡禮位於本堂內，照片不是黑暗迴廊。",
+    "evidence": "同縣 caption 明列善光寺本堂。"
+  },
+  {
+    "code": "20",
+    "sightName": "松本城",
+    "sightUrl": "https://www.japan.travel/tw/spot/1356/?language=tw",
+    "photoUrl": "/photos/extra-20-5bb2a0e8fd57.webp",
+    "matchTitle": "松本城天守的西南側近景（2016年3月）。",
+    "evidence": "同縣 caption 明列松本城天守；另有 NAGANO_PHOTO 同地，單一景點只選一張。"
+  },
+  {
+    "code": "23",
+    "sightName": "名古屋城",
+    "sightUrl": "https://www.japan.travel/tw/spot/1241/?language=tw",
+    "photoUrl": "/photos/extra-23-nagoya-castle.webp",
+    "matchTitle": "愛知縣・名古屋城天守",
+    "evidence": "同縣 caption 明列名古屋城天守。"
+  },
+  {
+    "code": "29",
+    "sightName": "興福寺",
+    "sightUrl": "https://www.japan.travel/tw/spot/1012/?language=tw",
+    "photoUrl": "/photos/prefectures/29.webp",
+    "matchTitle": "奈良縣・興福寺東金堂與五重塔",
+    "evidence": "src/prefecture-photos.ts：興福寺原作 Kofukuji12st5s3200.jpg，未借奈良公園或東大寺。"
+  },
+  {
+    "code": "31",
+    "sightName": "鳥取砂丘",
+    "sightUrl": "https://www.japan.travel/tw/spot/949/?language=tw",
+    "photoUrl": "/photos/extra-31-tottori-dunes.webp",
+    "matchTitle": "鳥取縣・鳥取砂丘",
+    "evidence": "同縣 caption 精確為鳥取砂丘；不可替砂之美術館配砂丘。"
+  },
+  {
+    "code": "33",
+    "sightName": "岡山後樂園",
+    "sightUrl": "https://www.japan.travel/tw/spot/916/?language=tw",
+    "photoUrl": "/photos/extra-33-korakuen.webp",
+    "matchTitle": "岡山縣・後樂園庭園",
+    "evidence": "同縣 caption 與 alt 明列岡山後樂園。"
+  },
+  {
+    "code": "34",
+    "sightName": "嚴島神社",
+    "sightUrl": "https://www.japan.travel/tw/spot/887/?language=tw",
+    "photoUrl": "/photos/chugoku.webp",
+    "matchTitle": "廣島縣宮島嚴島神社立於海中的大鳥居",
+    "evidence": "data/prefecture-profile-photos.json 與 docs/photo-credits.md#中國地方：原作 Itsukushima Shrine Torii Gate。"
+  },
+  {
+    "code": "36",
+    "sightName": "祖谷蔓橋",
+    "sightUrl": "https://www.japan.travel/tw/spot/851/?language=tw",
+    "photoUrl": "/photos/extra-36-50f2c9bf6eab.webp",
+    "matchTitle": "西祖谷善德的藤蔓橋舊貌，攝於1910至1912年間。",
+    "evidence": "同縣 caption 明列西祖谷善德藤蔓橋舊貌；祖谷蔓橋與祖谷藤蔓橋為同一橋，保留歷史年份。"
+  },
+  {
+    "code": "40",
+    "sightName": "柳川乘船",
+    "sightUrl": "https://www.japan.travel/tw/spot/316/?language=tw",
+    "photoUrl": "/photos/extra-40-544a8a7557ca.webp",
+    "matchTitle": "船夫撐舟遊覽柳川掘割水道，攝於2006年10月。",
+    "evidence": "同縣 caption 明列柳川掘割水道撐舟；柳川遊船與柳川乘船為同一活動。"
+  },
+  {
+    "code": "44",
+    "sightName": "別府地獄巡禮",
+    "sightUrl": "https://www.japan.travel/tw/spot/713/?language=tw",
+    "photoUrl": "/photos/extra-44-140f3d95b7bb.webp",
+    "matchTitle": "別府海地獄的藍色泉池與蒸氣（2022年攝）。",
+    "evidence": "同縣 caption 明列別府海地獄，為地獄巡禮泉池；不借鐵輪蒸釜或由布院。"
+  }
+]
