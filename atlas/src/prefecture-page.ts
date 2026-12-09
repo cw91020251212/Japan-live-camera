@@ -274,7 +274,7 @@ export function mountPrefecture(root: HTMLElement, catalog: Catalog, pref: Prefe
     const localGuide = createLocalGuide(pref, existingSources);
     if (localGuide) {
       const gallery = page.querySelector('.pf-extra-gallery');
-      if (gallery) hero.after(gallery, localGuide);
+      if (gallery) gallery.after(localGuide);
       else hero.after(localGuide);
     }
   }
