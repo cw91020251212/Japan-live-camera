@@ -97,3 +97,5 @@ Pages 建置會依既有資料產生 `prefecture-map/index.html`、各區域的 
 建置器只可為本地網址的**開頭**加上 Pages 子目錄。不要把模板字串插值後的 `/` 認作新網址：`https://i.ytimg.com/vi/${id}/${size}.jpg` 兩個參數之間永遠只有 `/`。舊版曾在這裏插入 `/Japan-live-camera/atlas/`，令可用封面回傳 404。這也會令手機相簿的 `01/14` 混入目錄名。
 
 除了 `verify:pages` 檢查本地檔案，部署後請開正式首頁，捲到「幾個街頭片刻」。在瀏覽器 Network 看三張封面的實際網址，再點其中一張進入鏡頭詳情；確認縮圖及詳情圖均能解碼（`naturalWidth > 120`），不要只檢查檔案存在。若某張影片的兩種官方封面本身都無法取得，應保留「暫無封面」，不要用其他景點的相冒充該鏡頭。
+
+公開儲存庫的 `Deploy site` 把上傳和部署拆為 `build` 及 `deploy`（`needs: build`）；主分支、手動發佈和鏡頭刷新後的觸發規則不變。`build` 上傳合併產物後，會執行 `atlas` 的 `test:pages`。若只有 `deploy` 報找不到已上傳的 `github-pages`，先核對同次 run 的產物、名稱和到期狀態。保留成功的 `build`，只重跑失敗的 `deploy`，不重複上傳。見 [GitHub 官方工作流程](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages)及[上傳後暫時讀不到產物的案例](https://github.com/actions/deploy-pages/issues/451)。
