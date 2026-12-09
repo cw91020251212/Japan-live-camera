@@ -17,7 +17,7 @@ beforeEach(() => {
   document.body.innerHTML = shareButtonMarkup;
   registerShareCameraIds(['live-1', 'tokyo_1']);
   trigger = document.querySelector<HTMLButtonElement>('.share-trigger')!;
-  document.title = '東京都・景點與鏡頭｜街觀日本';
+  document.title = '東京都・景點與鏡頭｜日本在望';
   history.replaceState(null, '', '/places/13');
   clipboard = vi.fn().mockResolvedValue(undefined);
   vi.stubGlobal('navigator', {clipboard: {writeText: clipboard}});

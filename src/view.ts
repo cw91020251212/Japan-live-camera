@@ -40,7 +40,7 @@ export function viewModel(
     return {
       kind: "home",
       title: "日本公開鏡頭",
-      html: `<section class="region" data-view="home"><div class="bar"><h1>Live Camera</h1><a class="atlas-top-link" href="./atlas/">街觀日本・景點與相片</a></div><div id="map"></div></section>`,
+      html: `<section class="region" data-view="home"><div class="bar"><h1>Live Camera</h1><a class="atlas-top-link" href="./atlas/">日本在望・景點與相片</a></div><div id="map"></div></section>`,
       bounds: JAPAN_BOUNDS,
       points: [],
       markers,

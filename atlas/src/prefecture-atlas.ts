@@ -68,7 +68,7 @@ export function mountPrefectureAtlas(root:HTMLElement,params:URLSearchParams):vo
     picker.setCurrent(selected?.code??null);region.value=regionBounds.has(scope)?scope:'';
     const header=document.querySelector('.map-header-place');
     if(header){const caption=selected?.zh??'都道府縣地圖';header.textContent=caption;header.setAttribute('aria-label',`目前地圖：${caption}`);}
-    document.title=`${selected?selected.zh+'・':''}都道府縣位置地圖｜街觀日本`;
+    document.title=`${selected?selected.zh+'・':''}都道府縣位置地圖｜日本在望`;
   }
   let width=0,height=0,minK=0,maxK=0,ready=false,frame=0;
   let roof=0,floor=0,side=0;

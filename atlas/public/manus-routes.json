@@ -2,7 +2,7 @@
   "routes": [
     {
       "path": "/",
-      "title": "街觀日本・地方探索"
+      "title": "日本在望・地方探索"
     },
     {
       "path": "/places/:code",

@@ -36,7 +36,7 @@ if(route.kind==='home'&&getGalleryPreferences().season==='all'){
   document.head.append(photo);
 }
 app.innerHTML=`<header class="site-header ${compactHeader?'map-site-header':'home-site-header'}"><div class="header-inner">
-  <a href="/" class="brand" aria-label="街觀日本首頁"><img src="/icons/fuji-180.png" alt="" width="40" height="40"><b>街觀日本</b></a>
+  <a href="/" class="brand" aria-label="日本在望首頁"><img src="/icons/fuji-180.png" alt="" width="40" height="40"><b>日本在望</b></a>
   ${compactHeader?`<span class="map-header-place" aria-label="${mapPage?'目前地圖':'目前地方'}：${mapLabel||placeLabel}">${mapLabel||placeLabel}</span>`:readingButton}
   ${shareButtonMarkup}
   <button type="button" class="${compactHeader?'map-menu-trigger':'home-menu-trigger'}" aria-expanded="false" aria-controls="${compactHeader?'map-navigation':'home-navigation'}">選單</button>
@@ -44,7 +44,7 @@ app.innerHTML=`<header class="site-header ${compactHeader?'map-site-header':'hom
   ${compactHeader?readingButton:''}
   <button type="button" class="guide-trigger" aria-label="使用指南" aria-haspopup="dialog">${icon('book',20)} <span>指南</span></button></div>
 </div></header><main id="main" class="${mapPage?'map-main':placePage?'place-main':'home-main'}" tabindex="-1"></main>
-${mapPage?'':'<footer class="site-foot"><strong>街觀日本</strong><small>本站整理公開鏡頭，不儲存直播影像。</small><button class="sources-trigger" aria-haspopup="dialog">資料與出處</button></footer>'}
+${mapPage?'':'<footer class="site-foot"><strong>日本在望</strong><small>本站整理公開鏡頭，不儲存直播影像。</small><button class="sources-trigger" aria-haspopup="dialog">資料與出處</button></footer>'}
 <dialog class="guide" aria-labelledby="guide-title"><div class="guide-wrap"><div class="guide-top"><h2 id="guide-title">使用指南</h2><button type="button" class="guide-close" aria-label="關閉使用指南">關閉</button></div>
 <ol class="guide-steps"><li>想找地方，在首頁「選都道府縣」點縣名，或按「從地圖選」。</li><li>想看鏡頭，可開全國 LIVE CAM 地圖，或在地方介紹按 LIVE CAM 只看當地。</li><li>無法播放時，到原站觀看。</li></ol>
 <details><summary>怎樣使用地圖？</summary><p>「從地圖選」以色塊區分都道府縣。在縣內頁按「看位置」，就只會標示該縣。LIVE CAM 鏡頭地圖上的數字是收錄鏡頭數，不代表目前在線。位置圖左上角可選 47 個都道府縣，在同一幅圖放大縣界。按「全圖」看它在日本的位置，按「全螢幕」可專注看圖。兩種地圖都可雙指縮放及拖動。</p></details>
@@ -117,12 +117,12 @@ const root=document.getElementById('main')!;
 async function run(){
   try{
     if(route.kind==='missing'){
-      document.title='找不到這個地方｜街觀日本';
+      document.title='找不到這個地方｜日本在望';
       root.innerHTML='<section class="error-block"><h1>找不到這個地方</h1><a href="/#regions">返回都道府縣目錄</a></section>';
       return;
     }
     if(route.kind==='prefecture-map'){
-      document.title=route.pref?`${route.pref.zh}・都道府縣位置地圖｜街觀日本`:'都道府縣位置地圖｜街觀日本';
+      document.title=route.pref?`${route.pref.zh}・都道府縣位置地圖｜日本在望`:'都道府縣位置地圖｜日本在望';
       const atlasParams=new URLSearchParams(route.pref?{pref:route.pref.code}:{});
       directoryContext(params).forEach((value,key)=>atlasParams.set(key,value));
       const {mountPrefectureAtlas}=await import('./prefecture-atlas');
@@ -133,10 +133,10 @@ async function run(){
     const catalog=await response.json() as Catalog;
     registerShareCameraIds(catalog.cameras.map(camera=>camera.id));
     if(route.kind==='map'){
-      document.title=`${mapLabel==='全國地圖'?'全國':mapLabel}・LIVE CAM 鏡頭地圖｜街觀日本`;
+      document.title=`${mapLabel==='全國地圖'?'全國':mapLabel}・LIVE CAM 鏡頭地圖｜日本在望`;
       const {mountMap}=await import('./map-page');mountMap(root,catalog,route.region,params.get('camera'),route.pref);
     }else if(route.kind==='place'){
-      document.title=`${route.pref.zh}・景點與鏡頭｜街觀日本`;
+      document.title=`${route.pref.zh}・景點與鏡頭｜日本在望`;
       const {mountPrefecture}=await import('./prefecture-page');mountPrefecture(root,catalog,route.pref);
     }else{
       const {mountHome}=await import('./home');mountHome(root,catalog);

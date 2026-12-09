@@ -88,7 +88,7 @@ export function bindSiteShare(trigger: HTMLButtonElement, beforeOpen: () => void
     beforeOpen();
     status.textContent = '';
     const url = publicShareUrl();
-    const title = document.title || '街觀日本';
+    const title = document.title || '日本在望';
     if (typeof navigator.share !== 'function') {
       showFallback(title, url, false);
       return;

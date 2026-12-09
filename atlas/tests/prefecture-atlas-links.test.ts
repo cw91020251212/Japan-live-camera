@@ -13,7 +13,7 @@ vi.mock('../src/reading-size',()=>({bindReadingSize:vi.fn()}));
 beforeEach(()=>{
   vi.resetModules();vi.clearAllMocks();localStorage.clear();
   document.body.innerHTML='<div id="app"></div>';
-  document.title='街觀日本';
+  document.title='日本在望';
   history.replaceState(null,'','/');
   vi.stubGlobal('matchMedia',vi.fn(()=>({matches:true,addEventListener:vi.fn(),removeEventListener:vi.fn()})));
   vi.stubGlobal('fetch',vi.fn().mockResolvedValue({ok:true,json:async()=>({cameras:[],doors:[]})}));
@@ -31,7 +31,7 @@ describe('prefecture atlas integration',()=>{
     expect(document.querySelector('.map-site-header')).not.toBeNull();
     expect(document.querySelector('.map-header-place')?.textContent).toBe('都道府縣地圖');
     expect(document.querySelector('.site-foot')).toBeNull();
-    expect(document.title).toBe('都道府縣位置地圖｜街觀日本');
+    expect(document.title).toBe('都道府縣位置地圖｜日本在望');
     expect(document.querySelector('#map-navigation a')?.getAttribute('href')).toBe('/?area=chubu&find=%E6%84%9B%E7%9F%A5#regions');
     expect(fetch).not.toHaveBeenCalled();
     expect(mounts.map).not.toHaveBeenCalled();expect(mounts.home).not.toHaveBeenCalled();expect(mounts.place).not.toHaveBeenCalled();
@@ -41,7 +41,7 @@ describe('prefecture atlas integration',()=>{
     await vi.waitFor(()=>expect(mounts.atlas).toHaveBeenCalledTimes(1));
     const params=mounts.atlas.mock.calls[0][1] as URLSearchParams;
     expect([...params.entries()]).toEqual([['pref','23'],['area','kanto'],['find','愛知']]);
-    expect(document.title).toBe('愛知縣・都道府縣位置地圖｜街觀日本');
+    expect(document.title).toBe('愛知縣・都道府縣位置地圖｜日本在望');
     expect(document.querySelector('.map-header-place')?.getAttribute('aria-label')).toBe('目前地圖：愛知縣');
     expect(fetch).not.toHaveBeenCalled();
   });
@@ -63,7 +63,7 @@ describe('prefecture atlas integration',()=>{
     expect(fetch).toHaveBeenCalledWith('/catalog.json');
     expect(mounts.map.mock.calls[0].slice(2,4)).toEqual(['chubu','example']);
     expect(mounts.map.mock.calls[0][4].code).toBe('23');expect(mounts.atlas).not.toHaveBeenCalled();
-    expect(document.title).toBe('愛知縣・LIVE CAM 鏡頭地圖｜街觀日本');
+    expect(document.title).toBe('愛知縣・LIVE CAM 鏡頭地圖｜日本在望');
   });
   it('registers the unique public route and keeps compact links wrapping in flow at narrow/XL widths',()=>{
     const routes=JSON.parse(readFileSync('public/manus-routes.json','utf8')).routes;

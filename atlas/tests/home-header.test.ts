@@ -130,7 +130,7 @@ describe('compact map header',()=>{
     await mount('/map/kyushu');
     expect(document.querySelector('.home-menu-trigger,.home-site-header')).toBeNull();
     expect(document.querySelector('.brand')?.getAttribute('href')).toBe('/');
-    expect(document.querySelector('.brand')?.getAttribute('aria-label')).toBe('街觀日本首頁');
+    expect(document.querySelector('.brand')?.getAttribute('aria-label')).toBe('日本在望首頁');
     expect(document.querySelector('.map-header-place')?.textContent).toBe('九州・沖繩');
     expect(mapButton().textContent).toBe('選單');
     expect(mapButton().getAttribute('aria-controls')).toBe(mapPanel().id);

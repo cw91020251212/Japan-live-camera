@@ -53,7 +53,7 @@ describe('canonical single-prefecture camera routes',()=>{
     const url=new URL(location.href);
     expect([...url.searchParams.entries()]).toEqual([['camera','old&id'],['q','釧路'],['area','north'],['find','北海道'],['pref','01']]);
     expect(url.hash).toBe('#camera');
-    expect(document.title).toBe('北海道・LIVE CAM 鏡頭地圖｜街觀日本');
+    expect(document.title).toBe('北海道・LIVE CAM 鏡頭地圖｜日本在望');
     vi.resetModules();await import('../src/main');
     await vi.waitFor(()=>expect(mountMap).toHaveBeenCalledTimes(2));
     expect(replace).toHaveBeenCalledTimes(1);expect(history.length).toBe(beforeLength);
