@@ -55,7 +55,7 @@ it('keeps reading choices and done action before storage feedback',()=>{
   document.body.innerHTML='<button>字體大小</button>';bindReadingSize(document.querySelector('button')!);
   const inner=document.querySelector('.reading-inner')!;
   expect(Array.from(inner.children).indexOf(inner.querySelector('.reading-done')!)).toBeLessThan(Array.from(inner.children).indexOf(inner.querySelector('.reading-feedback')!));
-  expect(inner.querySelectorAll('input[type=radio]')).toHaveLength(2);
+  expect(inner.querySelectorAll('input[type=radio]')).toHaveLength(3);
 });
 it('has reachable credit indexes and keeps every named author and external source link',()=>{
   document.body.innerHTML=readFileSync('photo-credits.html','utf8');

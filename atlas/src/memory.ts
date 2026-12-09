@@ -9,13 +9,15 @@ const categories: Set<string> = new Set(['all','road','tourism','weather','other
 type Filter = {category:Category|'all';imagesOnly:boolean};
 type Mode = 'ask'|'image'|'official';
 type Last = {region:string;cameraId:string|null;prefCode?:string};
-export type ReadingSize = 'large'|'xl';
+// Keep the original storage tokens: 'large' is today's middle, 'xl' the largest.
+export type ReadingSize = 'small'|'large'|'xl';
 export type GallerySeason = 'all'|'fuji'|'spring'|'summer'|'autumn'|'winter';
 type State = {gallerySeason?:GallerySeason;galleryPaused?:boolean;last?:Last;filters?:Record<string,Filter>;sources?:Record<string,Mode>;view?:'grid'|'list';readingSize?:ReadingSize;largeMapLabels?:boolean};
 export function getLargeMapLabels():boolean {return read().largeMapLabels!==false;}
 export function saveLargeMapLabels(on:boolean):boolean {return change(s=>{s.largeMapLabels=on;});}
-export function getReadingSize():ReadingSize {return read().readingSize==='xl'?'xl':'large';}
-export function saveReadingSize(size:ReadingSize):boolean {return change(s=>{s.readingSize=size==='xl'?'xl':'large';});}
+export function normalizeReadingSize(value:unknown):ReadingSize {return value==='small'||value==='xl'?value:'large';}
+export function getReadingSize():ReadingSize {return normalizeReadingSize(read().readingSize);}
+export function saveReadingSize(size:ReadingSize):boolean {return change(s=>{s.readingSize=normalizeReadingSize(size);});}
 const own=(x:object,key:string)=>Object.prototype.hasOwnProperty.call(x,key);
 function object(x:unknown):x is Record<string,unknown>{return !!x&&typeof x==='object'&&!Array.isArray(x);}
 // Some upstream IDs contain an entire publisher title (occasionally a URL).

@@ -18,7 +18,7 @@ export function bindMemoryControls(dialog:HTMLDialogElement):void {
   const reset=()=>{prompt.hidden=true;open.setAttribute('aria-expanded','false');refresh();};
   const ask=(action:'clear'|'disable',opener:HTMLElement)=>{
     mode=action;returnFocus=opener;
-    panel.querySelector<HTMLElement>('.clear-message')!.textContent=action==='clear'?'清除全部紀錄？會返回首頁，字級回到預設大字。':'停止記錄並刪除已保存偏好？目前字級不變。';
+    panel.querySelector<HTMLElement>('.clear-message')!.textContent=action==='clear'?'清除全部紀錄？會返回首頁，字級回到預設的「中」。':'停止記錄並刪除已保存偏好？目前字級不變。';
     confirm.textContent=action==='clear'?'清除並返回首頁':'停止並清除';
     prompt.hidden=false;open.setAttribute('aria-expanded','true');cancel.focus();
   };

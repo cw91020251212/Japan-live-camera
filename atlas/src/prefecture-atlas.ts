@@ -94,7 +94,9 @@ export function mountPrefectureAtlas(root:HTMLElement,params:URLSearchParams):vo
     const cs=getComputedStyle(toolbar);
     side=Math.max(7,parseFloat(cs.left)||0,parseFloat(cs.right)||0);floor=Math.max(7,parseFloat(getComputedStyle(sheet).getPropertyValue('--pa-floor'))||0);
     roof=Math.max(0,rect(toolbar).b||44)+6;
-    const nextFont=document.documentElement.dataset.readingSize==='xl'?19:(width>=650?17:15);
+    const level=document.documentElement.dataset.readingSize;
+    const normalFont=width>=650?17:15;
+    const nextFont=level==='xl'?19:level==='small'?normalFont-2:normalFont;
     if(nextFont!==font){font=nextFont;placeNames=prepareAtlasLabels(names,font);layer.style.fontSize=`${font}px`;}
   }
   function paint(v:AtlasView){

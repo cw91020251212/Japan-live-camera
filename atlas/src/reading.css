@@ -1,4 +1,5 @@
 :root{font-size:125%;--paper:#faf9f6;--ink:#222921;--muted:#4b544c;--red:#943a27;--focus:#105e94;--border-strong:#908e82}
+:root[data-reading-size="small"]{font-size:100%}
 :root[data-reading-size="xl"]{font-size:150%}
 body{font-size:1rem;line-height:1.65}
 body :where(a,button,input,summary,select):focus-visible{outline:3px solid var(--focus);outline-offset:3px}

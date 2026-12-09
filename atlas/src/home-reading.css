@@ -1,6 +1,6 @@
 /* Homepage reading layer. Scoped specificity wins over legacy style.css,
    including its narrow-screen rules, regardless of CSS import order.
-   All type follows the shared 20px / 24px root reading-size preference. */
+   All type follows the shared small / medium / large root reading-size preference. */
 .home-main {
   width: min(1370px, calc(100% - 2rem));
   margin: 1.2rem auto 0;
