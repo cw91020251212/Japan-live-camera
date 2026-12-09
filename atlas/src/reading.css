@@ -27,3 +27,6 @@ body :where(a,button,input,summary,select):focus-visible{outline:3px solid var(-
 @media(max-width:340px){.site-header .reading-glyph{display:none}}
 .guide .memory-controls{background:#f5f2eb}.guide .memory-controls button{white-space:normal;text-align:left}.guide .memory-controls label{cursor:pointer}.guide .memory-controls .clear-choice{display:flex;gap:.5rem;flex-wrap:wrap}.guide .memory-controls .clear-choice button{border:1px solid #aaa69a;border-radius:6px;padding:.28rem .55rem;background:#fff}.guide .memory-controls .clear-confirm{color:#802b1c}
 .photo-credit-page a{text-decoration:underline;text-underline-offset:.15em}
+
+.photo-credit-page .credit-colophon { border-top: 2px solid #344955; margin-top: 1.3rem; padding-top: .6rem; color: #344955; }
+.photo-credit-page .credit-colophon p { font-size: .9rem; }

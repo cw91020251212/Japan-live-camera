@@ -1,0 +1,163 @@
+/* Locality reading edition. Imported after prefecture-page.css and the guide's
+   own styles; every selector stays inside .pf-page. Photography, native details,
+   source destinations and the shared reading-size preference remain intact. */
+.pf-page {
+  --pf-paper: #f7f3ea;
+  --pf-ink: #25364a;
+  --pf-muted: #515d67;
+  --pf-green: #263f56; /* Existing links and disclosure markers use this token. */
+  --pf-rust: #963d2d;
+  --pf-rule: #c9c5b9;
+  --pf-section-space: clamp(1.25rem, 2.8vw, 2rem);
+  background: var(--pf-paper);
+  line-height: 1.75;
+}
+.pf-page .pf-back { color: var(--pf-muted); }
+.pf-page .pf-hero {
+  border-top: 3px solid var(--pf-green);
+  border-bottom-color: var(--pf-rule);
+  background: transparent;
+}
+.pf-page .pf-hero-copy { padding: clamp(1rem, 2.6vw, 1.8rem); }
+.pf-page .pf-title { color: var(--pf-ink); letter-spacing: .055em; }
+.pf-page .pf-intro { line-height: 1.8; }
+.pf-page .pf-shortcuts { gap: .25rem .85rem; margin-block: .65rem; }
+.pf-page .pf-jump { text-decoration-thickness: 1px; }
+.pf-page .pf-map-link {
+  background: var(--pf-green);
+  color: #fffdf8;
+  font-size: .95rem;
+  border-radius: .15rem;
+}
+.pf-page .pf-map-link:hover { background: #1b3043; color: #fffdf8; }
+
+/* Captions occupy their own paper strip, never an image overlay. The place is
+   the primary caption; provenance remains readable and keyboard reachable. */
+.pf-page .pf-photo { background: #e9e4d9; }
+.pf-page .pf-photo-credit {
+  background: var(--pf-paper);
+  border-top: 1px solid var(--pf-rule);
+  padding: .3rem .75rem;
+  gap: .15rem .75rem;
+  font-size: .95rem;
+  line-height: 1.6;
+}
+.pf-page .pf-caption-place { font-size: .95rem; font-weight: 650; color: var(--pf-ink); }
+.pf-page .pf-attribution { color: var(--pf-muted); overflow-wrap: anywhere; }
+.pf-page .pf-attribution summary,
+.pf-page .pf-attribution a { font-size: .9rem; }
+.pf-page .pf-attribution summary { color: var(--pf-muted); }
+.pf-page .pf-attribution[open] { text-align: start; }
+.pf-page .pf-extra-caption {
+  padding: .5rem 0 .25rem;
+  border-bottom: 1px solid var(--pf-rule);
+  background: transparent;
+}
+.pf-page .pf-extra-place { color: var(--pf-ink); font-size: 1rem; line-height: 1.6; }
+.pf-page .pf-extra-provenance { margin-top: .15rem; font-size: .9rem; line-height: 1.65; }
+.pf-page .pf-extra-provenance a { min-height: 44px; display: inline-flex; align-items: center; }
+
+/* Open editorial columns, not a deck of cards. Indigo section rules and a small
+   vermilion title edge separate headings from copy without adding ornaments. */
+.pf-page :is(.pf-sights, .pf-extra-gallery, .pf-original-section, .pf-local-guide) {
+  margin-top: var(--pf-section-space);
+}
+.pf-page :is(.pf-section-head, .pf-extra-gallery > .pf-section-title, .pf-original-section > .pf-section-title) {
+  padding-top: .65rem;
+  border-top: 2px solid var(--pf-green);
+}
+.pf-page :is(.pf-section-title, .lg-title) {
+  color: var(--pf-ink);
+  font: 800 1.45rem/1.45 var(--serif, serif);
+  letter-spacing: .025em;
+}
+.pf-page .pf-section-hint { font-size: .9rem; color: var(--pf-muted); }
+.pf-page .pf-tourism { margin-top: .65rem; }
+.pf-page .pf-tourism-title { color: var(--pf-muted); font-size: 1rem; }
+.pf-page .pf-tourism-links { gap: .15rem 1.2rem; }
+.pf-page .pf-sights-list { gap: 1.4rem; margin-top: .85rem; }
+.pf-page .pf-sight { border-top-color: var(--pf-rule); padding-top: .6rem; }
+.pf-page .pf-sight-name { font: 750 1.2rem/1.55 var(--serif, serif); }
+.pf-page .pf-sight .pf-sight-source { text-decoration-color: var(--pf-rust); text-decoration-thickness: 1px; }
+.pf-page .pf-sight-description { margin-top: .25rem; line-height: 1.75; }
+.pf-page .pf-resource {
+  padding: .6rem 0 .6rem .85rem;
+  margin-top: var(--pf-section-space);
+  border-left-color: var(--pf-rust);
+  background: transparent;
+}
+
+.pf-page .pf-local-guide { gap: clamp(1.25rem, 3vw, 2rem); }
+.pf-page .pf-local-guide > section {
+  padding: .75rem 0 0;
+  border-top: 2px solid var(--pf-green);
+  background: transparent;
+}
+.pf-page .lg-title {
+  padding-left: .6rem;
+  border-left: 3px solid var(--pf-rust);
+  margin-bottom: .65rem;
+}
+.pf-page .lg-item { padding: .7rem 0; }
+.pf-page .lg-item + .lg-item { border-top-color: var(--pf-rule); }
+.pf-page :is(.lg-item-title, .lg-arrival-title) {
+  color: var(--pf-ink);
+  font: 750 1.1rem/1.6 var(--serif, serif);
+}
+.pf-page :is(.lg-item-text, .lg-arrival-text) { margin-top: .3rem; line-height: 1.75; }
+.pf-page .lg-item-source { margin-top: .2rem; }
+.pf-page .lg-source {
+  color: var(--pf-muted);
+  font-size: .9rem;
+  text-decoration-color: var(--pf-rule);
+  text-decoration-thickness: 1px;
+}
+.pf-page .lg-source:hover { color: var(--pf-rust); text-decoration-color: currentColor; }
+.pf-page .lg-fact { border-bottom-color: var(--pf-rule); padding-block: .6rem; }
+.pf-page .lg-fact-label { font-weight: 650; color: var(--pf-muted); }
+.pf-page .lg-fact-value { font-variant-numeric: tabular-nums; }
+.pf-page .lg-fact-value > .lg-source { display: flex; width: fit-content; }
+.pf-page .lg-measurement { margin-top: .2rem; line-height: 1.6; }
+.pf-page .lg-pronunciation-disclosure { font-size: .9rem; color: var(--pf-muted); }
+.pf-page .lg-arrival { margin-top: 1rem; }
+.pf-page .lg-category { border-top-color: var(--pf-rule); }
+.pf-page .lg-summary { padding-block: .6rem; }
+.pf-page .lg-category-items { padding-left: .6rem; border-left: 2px solid var(--pf-rule); }
+.pf-page :is(.lg-term-reading, .pronunciation-feedback) { color: var(--pf-muted); }
+.pf-page .pronunciation-player { font-size: .9rem; }
+.pf-page .pronunciation-button { color: var(--pf-green); }
+.pf-page .pronunciation-button:hover,
+.pf-page .pronunciation-button[data-state='playing'] {
+  background: #ece6da;
+  border-color: var(--pf-rule);
+}
+
+/* The facts column needs room for Japanese readings and full citations. Fold
+   it before it becomes a narrow sidebar; XL already uses this natural flow. */
+@media (max-width: 1020px) {
+  .pf-page .pf-local-guide { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 760px) {
+  .pf-page { --pf-section-space: 1.15rem; }
+  .pf-page .pf-hero-copy { padding: 0; }
+  .pf-page .pf-hero .pf-title { font-size: 1.85rem; }
+  .pf-page .pf-shortcuts { margin-block: .15rem; gap: .15rem .65rem; }
+  .pf-page .pf-back,
+  .pf-page .pf-jump { font-size: .9rem; }
+  .pf-page .pf-intro { font-size: 1rem; line-height: 1.7; margin-top: .65rem; }
+  .pf-page .pf-photo-credit { padding-inline: .45rem; }
+  .pf-page :is(.pf-section-title, .lg-title) { font-size: 1.25rem; }
+  .pf-page .pf-sights-list { gap: .85rem; }
+  .pf-page .pf-sight-description { font-size: 1rem; }
+  .pf-page .pf-local-guide { gap: 1.15rem; }
+  .pf-page .pf-local-guide > section { padding: .65rem 0 0; }
+  .pf-page .lg-item { padding-block: .6rem; }
+}
+@media (max-width: 380px) {
+  .pf-page .pf-shortcuts { column-gap: .5rem; }
+  .pf-page .lg-fact { grid-template-columns: minmax(0, 1fr); }
+}
+html[data-reading-size='xl'] .pf-page .pf-local-guide,
+html[data-reading-size='xl'] .pf-page .lg-fact {
+  grid-template-columns: minmax(0, 1fr);
+}

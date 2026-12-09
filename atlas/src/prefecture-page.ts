@@ -10,6 +10,7 @@ import { PREFECTURE_PROFILES } from './prefecture-profiles.generated';
 import { createExtraPhoto, getExtraPhotos } from './extra-photos';
 import { createLocalGuide } from './local-guide';
 import './prefecture-page.css';
+import './place-edition.css';
 
 const CHAPTER_NAMES: Record<string, string> = { north: '北海道・東北', kanto: '關東', chubu: '中部', kansai: '關西', chugoku: '中國', shikoku: '四國', kyushu: '九州・沖繩' };
 

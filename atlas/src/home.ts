@@ -12,6 +12,7 @@ import { icon,escapeHtml as esc, mapHref, search, displayName, kindLabel } from 
 
 import {mountStreetGallery} from './street-gallery';
 import {seasonalPhotos} from './seasonal-photos';
+import './home-edition.css';
 
 export function mountHome(root:HTMLElement,catalog:Catalog){
  const counts=regionCounts(catalog.cameras,catalog.doors);
@@ -40,13 +41,14 @@ export function mountHome(root:HTMLElement,catalog:Catalog){
     </div>
    </div>
   </section>
-  <div class="hero-inner"><div class="hero-kicker">日本街景圖鑑</div>
+  <div class="hero-inner"><div class="home-editorial-intro"><div class="hero-kicker">日本街景圖鑑</div>
    <div class="search-title-row"><h1 id="hero-title"><span class="wide-title">探索日本街景<span>。</span></span><span class="compact-title">想看哪裡？</span></h1></div>
    <p class="hero-intro">從北海道到沖繩，看看今天的日本街頭。</p>
    <nav class="home-start" aria-label="從地圖找鏡頭"><a class="home-map-entry" href="/map/all" aria-label="LIVE CAM 全國鏡頭地圖">${icon('video',24)}<span class="live-cam-label" lang="en">LIVE CAM</span><span>全國鏡頭地圖</span></a></nav>
-   <label class="search-label" for="spot">搜尋鏡頭</label>
+   </div><div class="home-camera-search"><label class="search-label" for="spot">搜尋鏡頭</label>
    <form class="spot-search" role="search">${icon('search',24)}<input type="search" id="spot" aria-label="搜尋全國鏡頭" aria-controls="home-search-results" aria-expanded="false" aria-describedby="search-hint" placeholder="搜尋地名或鏡頭" autocomplete="off"><button type="submit">搜尋 ${icon('right',20)}</button></form>
    <p id="search-hint" class="search-hint">可輸入地名、都道府縣或鏡頭名稱。</p>
+   </div>
    <div id="home-search-results" class="result-box" role="region" aria-label="搜尋結果" hidden></div>
   </div></div></section>
  <div class="directory-mount"></div>`;

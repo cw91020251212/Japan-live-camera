@@ -1,0 +1,130 @@
+// @vitest-environment jsdom
+import { afterEach, describe, expect, it } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { mountPrefecture } from '../src/prefecture-page';
+import { PREFECTURES } from '../src/regions';
+import { getPrefectureProfile } from '../src/prefecture-profiles';
+import { getExtraPhotos } from '../src/extra-photos';
+import { getLocalGuide } from '../src/local-guide-data';
+
+const css = readFileSync(`${process.cwd()}/src/place-edition.css`, 'utf8');
+const pageCss = readFileSync(`${process.cwd()}/src/prefecture-page.css`, 'utf8');
+const guideCss = readFileSync(`${process.cwd()}/src/local-guide.css`, 'utf8');
+const renderer = readFileSync(`${process.cwd()}/src/prefecture-page.ts`, 'utf8');
+afterEach(() => {
+  document.body.replaceChildren();
+  document.documentElement.removeAttribute('data-reading-size');
+});
+
+describe('prefecture reading edition content and semantics', () => {
+  it.each(PREFECTURES)('$code $zh keeps its full guide, all photos and one scoped LIVE CAM in normal and XL modes', pref => {
+    const root = document.createElement('main');
+    document.body.append(root);
+    const profile = getPrefectureProfile(pref.code);
+    const extraPhotos = getExtraPhotos(pref.code);
+    const guide = getLocalGuide(pref.code)!;
+    for (const readingSize of ['normal', 'xl']) {
+      document.documentElement.dataset.readingSize = readingSize;
+      window.history.replaceState({}, '', `/places/${pref.code}?area=kanto&find=%E6%9D%B1%E4%BA%AC`);
+      mountPrefecture(root, { cameras: [], doors: [] }, pref);
+      const page = root.querySelector('.pf-page')!;
+      expect(page.getAttribute('aria-labelledby')).toBe('pf-title');
+      expect(page.querySelector('h1')?.textContent).toBe(pref.zh);
+      expect(page.querySelectorAll('.pf-local-guide')).toHaveLength(1);
+      expect(page.querySelectorAll('.lg-highlight-list .lg-item')).toHaveLength(3);
+      expect(page.querySelectorAll('.lg-item')).toHaveLength(guide.items.length);
+      expect(page.querySelector('#lg-facts-title')?.textContent).toBe('地方小檔案');
+      expect(page.querySelector('.lg-facts dl dt')?.textContent).toBe('日文讀音');
+      expect(page.querySelector('.lg-facts [lang="ja"]')?.textContent).toContain(guide.reading);
+      expect(page.querySelector('.lg-facts .pronunciation-button')).not.toBeNull();
+      expect(page.querySelector('.lg-measurement')?.textContent).toContain(guide.population.asOf);
+      expect(page.querySelector('.lg-arrival-text')?.textContent).toBe(guide.access.text);
+
+      const expectedPhotos = [...new Set([
+        ...(profile.photo ? [profile.photo.url] : []), ...extraPhotos.map(photo => photo.url),
+      ])];
+      expect(Array.from(page.querySelectorAll('img'), image => image.getAttribute('src')).sort()).toEqual(expectedPhotos.sort());
+      const hero = page.querySelector('.pf-hero')!;
+      expect(Boolean(hero.querySelector('figure'))).toBe(expectedPhotos.length > 0);
+      expect(Array.from(page.children).indexOf(hero)).toBeLessThan(Array.from(page.children).indexOf(page.querySelector('.pf-local-guide')!));
+      page.querySelectorAll('figure').forEach(figure => {
+        expect(figure.querySelector('img')?.nextElementSibling?.tagName).toBe('FIGCAPTION');
+        expect(figure.querySelector('figcaption')?.textContent?.trim()).toBeTruthy();
+        expect(figure.closest('details, [hidden]')).toBeNull();
+      });
+      const maps = page.querySelectorAll<HTMLAnchorElement>('a[href^="/map/"]');
+      expect(maps).toHaveLength(1);
+      expect(maps[0].textContent).toBe('LIVE CAM · 鏡頭 0');
+      expect(maps[0].getAttribute('href')).toBe(`/map/${pref.regionId}?pref=${pref.code}&area=kanto&find=%E6%9D%B1%E4%BA%AC`);
+      maps[0].focus();
+      expect(document.activeElement).toBe(maps[0]);
+      expect(page.querySelector<HTMLAnchorElement>('.pf-location-link')?.getAttribute('href')).toBe(`/prefecture-map?pref=${pref.code}&area=kanto&find=%E6%9D%B1%E4%BA%AC`);
+      expect(page.querySelector('iframe, video, canvas')).toBeNull();
+      page.querySelectorAll<HTMLAnchorElement>('a[target="_blank"]').forEach(link => {
+        expect(link.rel).toContain('noopener');
+        expect(link.getAttribute('aria-label')).toBeTruthy();
+      });
+      const category = page.querySelector<HTMLDetailsElement>('.lg-category');
+      if (category) {
+        const summary = category.querySelector('summary')!;
+        expect(category.open).toBe(false);
+        expect(page.querySelector(`#${summary.getAttribute('aria-controls')}`)).toBe(category.querySelector('.lg-category-items'));
+        category.open = true;
+        category.dispatchEvent(new Event('toggle'));
+        expect(summary.textContent).toContain('收合');
+        expect(page.querySelector('[role="status"]')?.textContent).toContain('已展開');
+        category.open = false;
+        category.dispatchEvent(new Event('toggle'));
+        expect(summary.textContent).toContain('展開');
+      }
+    }
+  });
+});
+
+describe('scoped edition CSS contract (not browser layout measurements)', () => {
+  it('loads last and scopes every presentation rule to the locality article', () => {
+    expect(renderer.indexOf("import './place-edition.css'")).toBeGreaterThan(renderer.indexOf("import './prefecture-page.css'"));
+    const style = document.createElement('style');
+    style.textContent = css;
+    document.head.append(style);
+    function inspect(rules: CSSRuleList): void {
+      for (const rule of Array.from(rules)) {
+        if ('selectorText' in rule) expect((rule as CSSStyleRule).selectorText).toContain('.pf-page');
+        if ('cssRules' in rule) inspect((rule as CSSMediaRule).cssRules);
+      }
+    }
+    expect(style.sheet?.cssRules.length).toBeGreaterThan(30);
+    inspect(style.sheet!.cssRules);
+    style.remove();
+    expect(css).not.toMatch(/url\(|@import|@font-face|animation:|transition:|position:\s*(absolute|fixed|sticky)|overflow:\s*hidden|line-clamp/);
+    expect(css).not.toMatch(/\.site-header|\.site-foot|\.home-main|\.leaflet|\.atlas-/);
+  });
+
+  it('distinguishes facts, highlights and captions without cards or tiny secondary text', () => {
+    expect(css).toMatch(/--pf-paper:\s*#f7f3ea/);
+    expect(css).toMatch(/--pf-ink:\s*#25364a/);
+    expect(css).toMatch(/\.pf-page \.pf-local-guide > section\s*\{[^}]*background: transparent/);
+    expect(css).toMatch(/\.pf-page \.lg-title\s*\{[^}]*border-left: 3px solid var\(--pf-rust\)/);
+    expect(css).toMatch(/\.pf-page \.pf-photo-credit\s*\{[^}]*border-top: 1px solid/);
+    expect(css).toMatch(/\.pf-page \.lg-fact-value > \.lg-source\s*\{[^}]*display: flex/);
+    const sizes = Array.from(css.matchAll(/font-size:\s*(\.[\d]+|[\d.]+)rem/g), match => Number(match[1]));
+    expect(sizes.length).toBeGreaterThan(10);
+    expect(sizes.every(size => size >= .9)).toBe(true);
+  });
+
+  it('retains 320px and enlarged reading flow, photo-first rows and uncropped extra photos', () => {
+    expect(css).toContain('@media (max-width: 760px)');
+    expect(css).toContain('@media (max-width: 380px)');
+    expect(css).toContain("html[data-reading-size='xl'] .pf-page .lg-fact");
+    expect(css).toMatch(/@media \(max-width: 1020px\)[\s\S]*?grid-template-columns: minmax\(0, 1fr\)/);
+    expect(css).not.toMatch(/(?:^|[;{])\s*(?:max-height|height|grid-row|order|object-fit|aspect-ratio)\s*:/m);
+    expect(css).not.toMatch(/white-space:\s*nowrap/);
+    expect(pageCss).toMatch(/\.pf-page \.pf-photo\s*\{[^}]*grid-row:\s*3/);
+    expect(pageCss).toMatch(/\.pf-page \.pf-intro\s*\{[^}]*grid-row:\s*4/);
+    expect(pageCss).toMatch(/\.pf-page \.pf-extra-image\s*\{[^}]*height: auto;[^}]*object-fit: contain/);
+    expect(pageCss).toMatch(/\.pf-page :is\(a, button\)\s*\{[^}]*overflow-wrap: anywhere/);
+    expect(pageCss).toContain('min-height: 44px');
+    expect(guideCss).toContain('min-height: 48px');
+    expect(guideCss).toContain('.lg-summary:focus-visible');
+  });
+});

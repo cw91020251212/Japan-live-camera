@@ -1,0 +1,84 @@
+// @vitest-environment jsdom
+import { readFileSync } from 'node:fs';
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { mountHome } from '../src/home';
+import { unmountStreetGallery } from '../src/street-gallery';
+import type { Catalog } from '../src/catalog';
+
+const catalog: Catalog = JSON.parse(readFileSync('public/catalog.json', 'utf8'));
+const css = readFileSync('src/home-edition.css', 'utf8');
+let root: HTMLElement;
+beforeEach(() => {
+  localStorage.clear();
+  history.replaceState(null, '', '/');
+  document.body.innerHTML = '<main class="home-main"></main>';
+  root = document.querySelector('main')!;
+  mountHome(root, catalog);
+});
+afterEach(() => {
+  unmountStreetGallery(root.querySelector<HTMLElement>('.hero-scene')!);
+  root.remove();
+});
+
+describe('photo-first homepage edition', () => {
+  it('loads the final edition after the existing homepage and directory layers', () => {
+    const source = readFileSync('src/home.ts', 'utf8');
+    const edition = source.indexOf("import './home-edition.css'");
+    expect(edition).toBeGreaterThan(source.indexOf("import './home-reading.css'"));
+    expect(edition).toBeGreaterThan(source.indexOf("import './home-secondary-type.css'"));
+    expect(edition).toBeGreaterThan(source.indexOf("from './prefecture-directory'"));
+  });
+
+  it('leads with photography in source and CSS, with every control after the image', () => {
+    const hero = root.querySelector('.hero')!;
+    const scene = root.querySelector('.hero-scene')!;
+    const picture = root.querySelector('.hero-picture')!;
+    const caption = root.querySelector('.hero-caption')!;
+    expect(hero.firstElementChild).toBe(scene);
+    expect(picture.nextElementSibling).toBe(caption);
+    expect(picture.textContent).toBe('');
+    expect(picture.querySelector('button, select, a, input')).toBeNull();
+    expect(scene.nextElementSibling?.classList.contains('hero-inner')).toBe(true);
+    expect(css).toMatch(/\.home-main \.hero\.hero\s*\{\s*display: block;/);
+    expect(css).toMatch(/\.home-main \.hero \.hero-caption\s*\{\s*position: static;/);
+    expect(css).toMatch(/\.hero:has\(\.result-box:not\(\[hidden\]\)\) \.hero-scene\s*\{\s*position: relative;/);
+  });
+
+  it('preserves map entrances, IDs, labels and gallery controls without new copy', () => {
+    expect(root.querySelector('.home-editorial-intro h1')?.id).toBe('hero-title');
+    expect(root.querySelector('.home-editorial-intro .home-map-entry')?.getAttribute('href')).toBe('/map/all');
+    expect(root.querySelector('.home-camera-search label')?.getAttribute('for')).toBe('spot');
+    expect(root.querySelector('#spot')?.getAttribute('aria-describedby')).toBe('search-hint');
+    expect(root.querySelector('#home-search-results')?.parentElement?.className).toBe('hero-inner');
+    expect(root.querySelector('.directory-atlas-link')?.getAttribute('href')).toBe('/prefecture-map?area=north');
+    expect(root.querySelectorAll('.hero-caption :is(button,select)')).toHaveLength(5);
+    expect(root.querySelectorAll('h2')).toHaveLength(2);
+    expect(root.querySelector('#regions')?.textContent).toBe('選都道府縣');
+    expect(root.querySelector('#cover-heading')?.textContent).toBe('幾個街頭片刻');
+  });
+
+  it('defines wrapping escape routes at 320px for default and XL reading modes (CSS contract)', () => {
+    const narrow = css.slice(css.indexOf('@media (max-width: 380px)'));
+    expect(narrow).toContain('.photo-description { grid-column: 1 / -1; }');
+    expect(narrow).toContain('.gallery-summary { grid-column: 1 / -1; grid-row: 2;');
+    expect(narrow).toContain("html[data-reading-size='xl'] .home-main .hero .spot-search { flex-wrap: wrap; }");
+    expect(narrow).toContain('.directory-atlas-link { white-space: normal; }');
+    expect(css).toContain('grid-template-columns: minmax(0, 1fr) auto;');
+    expect(css).toContain('.home-camera-search { min-width: 0; }');
+    expect(css).toContain('.chapter-navigation > div { flex-wrap: wrap; }');
+    expect(css).not.toMatch(/font-size:\s*\d+px/);
+    expect(css).not.toMatch(/white-space:\s*nowrap|overflow-x:\s*hidden/);
+  });
+
+  it('adds no external assets, motion, shared chrome selectors or photo replacement', () => {
+    expect(css).not.toMatch(/url\(|@import|@font-face|animation:|transition:|@keyframes|background-image:/);
+    expect(css).not.toMatch(/\.site-header|\.site-foot|\.place-main|\.map-main|\.reading-dialog/);
+    const rules = [...css.matchAll(/(?:^|\})\s*([^{}]+)\{/g)]
+      .map(match => match[1].replace(/\/\*[\s\S]*?\*\//g, '').trim())
+      .filter(selector => selector && !selector.startsWith('@'));
+    // Top-level selector lists use line breaks; commas in :is() are not lists.
+    rules.forEach(selector => selector.split(/,\s*\n/).forEach(part => expect(part).toContain('.home-main')));
+    expect(root.querySelector('.hero-picture')?.getAttribute('style')).toContain('/photos/hero-shinjuku');
+    expect(root.querySelectorAll('.featured-cover-grid a')).toHaveLength(3);
+  });
+});

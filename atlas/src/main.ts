@@ -5,6 +5,7 @@ import './map-header.css';
 import './explore-priority.css';
 import './live-cam.css';
 import './share-site.css';
+import './site-edition.css';
 import {bindSiteShare,registerShareCameraIds,shareButtonMarkup} from './share-site';
 import {getGalleryPreferences} from './memory';
 import {bindMemoryControls} from './memory-controls';
@@ -27,6 +28,11 @@ const compactHeader=mapPage||placePage;
 const mapLabel=route.kind==='prefecture-map'?(route.pref?.zh??'都道府縣地圖'):route.kind==='map'?(route.pref?.zh??(REGIONS.find(r=>r.id===route.region)?.label||'全國地圖')):'';
 const placeLabel=route.kind==='place'?route.pref.zh:'';
 const indexHref=route.kind==='prefecture-map'?backToDirectory(route.pref,params):route.kind==='place'||(route.kind==='map'&&route.pref)?backToDirectory(route.pref!,params):'/';
+const byline='作者：<bdi lang="en" dir="ltr">Wong wai</bdi>';
+const siteFooter=`<footer class="site-foot edition-foot" aria-label="網站資訊"><div class="edition-foot-inner">
+  <div class="edition-signature"><strong class="edition-name">日本在望</strong><p class="edition-byline">${byline}</p></div>
+  <div class="edition-sources"><small>本站整理公開鏡頭，不儲存直播影像。</small><button type="button" class="sources-trigger" aria-haspopup="dialog">資料與出處</button></div>
+</div></footer>`;
 const readingButton=`<button type="button" class="reading-trigger" aria-label="字體大小"><span class="reading-glyph" aria-hidden="true">Aa</span> ${compactHeader?'字體大小':'<span class="reading-full-label">字體大小</span><span class="reading-short-label" aria-hidden="true">字級</span>'}</button>`;
 // On the homepage, request the opening photograph alongside the camera catalogue.
 if(route.kind==='home'&&getGalleryPreferences().season==='all'){
@@ -44,7 +50,7 @@ app.innerHTML=`<header class="site-header ${compactHeader?'map-site-header':'hom
   ${compactHeader?readingButton:''}
   <button type="button" class="guide-trigger" aria-label="使用指南" aria-haspopup="dialog">${icon('book',20)} <span>指南</span></button></div>
 </div></header><main id="main" class="${mapPage?'map-main':placePage?'place-main':'home-main'}" tabindex="-1"></main>
-${mapPage?'':'<footer class="site-foot"><strong>日本在望</strong><small>本站整理公開鏡頭，不儲存直播影像。</small><button class="sources-trigger" aria-haspopup="dialog">資料與出處</button></footer>'}
+${mapPage?'':siteFooter}
 <dialog class="guide" aria-labelledby="guide-title"><div class="guide-wrap"><div class="guide-top"><h2 id="guide-title">使用指南</h2><button type="button" class="guide-close" aria-label="關閉使用指南">關閉</button></div>
 <ol class="guide-steps"><li>想找地方，在首頁「選都道府縣」點縣名，或按「從地圖選」。</li><li>想看鏡頭，可開全國 LIVE CAM 地圖，或在地方介紹按 LIVE CAM 只看當地。</li><li>無法播放時，到原站觀看。</li></ol>
 <details><summary>怎樣使用地圖？</summary><p>「從地圖選」以色塊區分都道府縣。在縣內頁按「看位置」，就只會標示該縣。LIVE CAM 鏡頭地圖上的數字是收錄鏡頭數，不代表目前在線。位置圖左上角可選 47 個都道府縣，在同一幅圖放大縣界。按「全圖」看它在日本的位置，按「全螢幕」可專注看圖。兩種地圖都可雙指縮放及拖動。</p></details>
@@ -52,7 +58,8 @@ ${mapPage?'':'<footer class="site-foot"><strong>日本在望</strong><small>本�
 <details><summary>哪些畫面不是即時？</summary><p>首頁相簿、地方照片與 YouTube 影片封面都不是即時畫面。360° 街景是 Google Maps 過往拍下的全景；部分地點沒有街景。</p></details>
 <details class="guide-privacy"><summary>私隱與播放器載入</summary><p>本站整理公開鏡頭，不儲存直播影像。影片及相片由原站提供。</p><p>瀏覽 YouTube 鏡頭時，瀏覽器會向 YouTube 取得影片封面。只有按「開啟播放器」才載入站內播放器；沒有封面仍可到原站觀看。</p></details>
 <details class="guide-memory"><summary>這部裝置的紀錄</summary></details>
-<details class="guide-sources"><summary>鏡頭資料與攝影出處</summary><p><a href="/photo-credits.html">所有照片的來源與授權</a></p><p>本目錄沿用 Japan-live-camera 整理的<a href="https://github.com/w16y/opendata-livecamera-jp" target="_blank" rel="noopener noreferrer">日本公開鏡頭資料</a>。沒有座標的官方網站另列於各地方。數目來自目錄，非在線狀態。</p></details></div></dialog>`;
+<details class="guide-sources"><summary>鏡頭資料與攝影出處</summary><p><a href="/photo-credits.html">所有照片的來源與授權</a></p><p>本目錄沿用 Japan-live-camera 整理的<a href="https://github.com/w16y/opendata-livecamera-jp" target="_blank" rel="noopener noreferrer">日本公開鏡頭資料</a>。沒有座標的官方網站另列於各地方。數目來自目錄，非在線狀態。</p></details>
+${mapPage?`<p class="edition-map-byline">網站${byline}</p>`:''}</div></dialog>`;
 
 const menu=document.querySelector<HTMLButtonElement>('.home-menu-trigger,.map-menu-trigger')!;
 const header=document.querySelector<HTMLElement>('.site-header')!;

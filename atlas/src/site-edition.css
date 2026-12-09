@@ -1,0 +1,89 @@
+/* Shared masthead and end-of-page colophon. Everything stays in document flow. */
+.site-header {
+  background-color: #fbfaf6;
+  border-bottom-color: #c7c7be;
+}
+.site-header .brand b { color: #203749; }
+
+.site-foot.edition-foot {
+  display: block;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: #fff8e8;
+  background: #203644;
+}
+.edition-foot-inner {
+  width: var(--content);
+  margin-inline: auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: .65rem 1.5rem;
+  padding-block: clamp(18px, 3vw, 36px);
+}
+.edition-foot .edition-signature {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: .18rem .85rem;
+  min-width: 0;
+}
+.edition-foot .edition-name {
+  color: #fff9ec;
+  font: 750 1.12rem/1.4 var(--serif);
+  letter-spacing: .08em;
+}
+.edition-foot .edition-byline {
+  margin: 0;
+  color: #f5e4c8;
+  font: 500 .86rem/1.6 system-ui, sans-serif;
+}
+.edition-byline bdi, .edition-map-byline bdi { white-space: nowrap; }
+.edition-foot .edition-sources {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 0 .8rem;
+}
+.edition-foot .edition-sources small {
+  order: 0;
+  width: auto;
+  color: #d5dfdc;
+  font-size: .8rem;
+  line-height: 1.65;
+}
+.edition-foot .sources-trigger {
+  margin: 0;
+  padding: .15rem .1rem;
+  min-height: 44px;
+  background: transparent;
+  border: 0;
+  color: #fff3d9;
+  font-size: .8rem;
+  text-decoration: underline;
+  text-underline-offset: .22em;
+  cursor: pointer;
+}
+.edition-foot .sources-trigger:focus-visible { outline: 3px solid #ffce80; outline-offset: 3px; }
+.edition-foot .sources-trigger:hover { color: white; }
+.guide .edition-map-byline {
+  margin: .8rem 0 0;
+  padding-top: .65rem;
+  border-block-start: 1px solid #c8c6ba;
+  color: #344955;
+  font-size: .87rem;
+}
+@media (max-width: 720px) {
+  .edition-foot-inner { flex-direction: column; align-items: stretch; gap: .4rem; }
+  .edition-foot .edition-sources { justify-content: flex-start; border-top: 1px solid #657782; padding-top: .35rem; }
+}
+@media print {
+  .site-foot.edition-foot { background: transparent; border-top: 1px solid; }
+  .edition-foot :is(.edition-name, .edition-byline, .edition-sources small) { color: #222; }
+  .edition-foot .sources-trigger { display: none; }
+}
