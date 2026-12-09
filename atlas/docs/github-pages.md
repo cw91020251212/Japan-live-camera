@@ -83,3 +83,11 @@ Pages 建置會依既有資料產生 `prefecture-map/index.html`、各區域的 
 [1]: https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site "GitHub Docs — Configuring a publishing source for your GitHub Pages site"
 [2]: https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages "GitHub Docs — Using custom workflows with GitHub Pages"
 [3]: https://docs.github.com/zh/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages "GitHub Docs — 將自訂工作流程與 GitHub Pages 配合使用"
+
+## 分享與書籤圖示
+
+正式站網址定義於 `src/public-site.ts`。發佈至其他網域時，請先更新該地址（頁首分享掣亦使用它），並在建置環境設定 `PAGES_PUBLIC_ORIGIN=https://你的網域`；路徑仍由 `--base` 指定。`scripts/social-preview.ts` 會把各路徑的絕對分享網址、網站名稱及富士山 JPEG 寫入首個 HTML 回應，毋須執行 JavaScript。未宣告公開網址的其他測試路徑不會產生指向正式站的分享標籤。
+
+官網原圖 `public/share/fuji-v1.jpg`、圖示 `public/icons/` 和 `public/site.webmanifest` 一併由 GitHub Pages 提供。更換圖像內容建議改檔名並同步修改標籤和測試，以免沿用社交服務的舊快取。請用公開網址而非儲存庫或預覽網址測試；在 WhatsApp 把連結貼到訊息欄，等候預覽，不必送出。
+
+技術對照：[Meta：WhatsApp 連結預覽](https://developers.facebook.com/documentation/business-messaging/whatsapp/link-previews)、[Apple：主畫面書籤圖示](https://developer.apple.com/library/archive/documentation/AppleApplications/Reference/SafariWebContent/ConfiguringWebApplications/ConfiguringWebApplications.html)。

@@ -41,3 +41,7 @@
 CC BY 與 CC BY-SA 照片發布時須提供攝影者署名、原作來源、授權連結，並說明已縮小與轉檔。CC BY-SA 照片若另行裁切或改作，衍生照片仍須遵守原授權的相同方式分享條款。網站應提供訪客可存取的照片出處連結或對應署名；僅將本文件留在非公開程式庫不一定能滿足署名要求。這些照片授權不表示攝影者為本網站背書。
 
 原先提供的東京與富士吉田 JPEG 未含可辨識的 EXIF 來源資料，因此未採用；本次改採有個別授權頁的 Wikimedia Commons 照片。
+
+## 分享卡片 — public/share/fuji-v1.jpg
+
+冬季河口湖與富士山。由現有 `public/photos/chubu.webp` 保留全幅轉為最佳化基線 JPEG，未放大、裁切、加字或生成修改。攝影者：Marion & Christoph Aistleitner（Mediocrity）。[原作：Fuji Kawaguchi 357.JPG](https://commons.wikimedia.org/wiki/File:Fuji_Kawaguchi_357.JPG)，2014-01-19；依 [CC0 1.0 公眾領域奉獻](https://creativecommons.org/publicdomain/zero/1.0/)可免版權授權使用。

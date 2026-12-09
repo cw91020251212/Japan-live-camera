@@ -4,6 +4,8 @@ import './home-header.css';
 import './map-header.css';
 import './explore-priority.css';
 import './live-cam.css';
+import './share-site.css';
+import {bindSiteShare,shareButtonMarkup} from './share-site';
 import {getGalleryPreferences} from './memory';
 import {bindMemoryControls} from './memory-controls';
 import {bindReadingSize} from './reading-size';
@@ -34,8 +36,9 @@ if(route.kind==='home'&&getGalleryPreferences().season==='all'){
   document.head.append(photo);
 }
 app.innerHTML=`<header class="site-header ${compactHeader?'map-site-header':'home-site-header'}"><div class="header-inner">
-  <a href="/" class="brand" aria-label="街觀日本首頁"><img src="/mark.svg" alt="" width="40" height="40"><b>街觀日本</b></a>
+  <a href="/" class="brand" aria-label="街觀日本首頁"><img src="/icons/fuji-180.png" alt="" width="40" height="40"><b>街觀日本</b></a>
   ${compactHeader?`<span class="map-header-place" aria-label="${mapPage?'目前地圖':'目前地方'}：${mapLabel||placeLabel}">${mapLabel||placeLabel}</span>`:readingButton}
+  ${shareButtonMarkup}
   <button type="button" class="${compactHeader?'map-menu-trigger':'home-menu-trigger'}" aria-expanded="false" aria-controls="${compactHeader?'map-navigation':'home-navigation'}">選單</button>
   <div class="nav-row" id="${compactHeader?'map-navigation':'home-navigation'}"><nav aria-label="主要導覽"><a href="/" class="${route.kind==='map'?'':'active'}" ${route.kind==='home'?'aria-current="page"':''}>${icon('compass',20)} <span>地方探索</span></a><a href="/map/all" aria-label="LIVE CAM 全國鏡頭地圖" class="${route.kind==='map'?'active':''}" ${route.kind==='map'&&route.region==='all'?'aria-current="page"':''}>${icon('video',24)} <span><span lang="en">LIVE CAM</span> 鏡頭地圖</span></a></nav>
   ${compactHeader?readingButton:''}
@@ -91,6 +94,7 @@ if(menu){
   },{capture:true});
 }
 
+bindSiteShare(document.querySelector<HTMLButtonElement>('.share-trigger')!,()=>closeMenu?.());
 const readingTrigger=document.querySelector<HTMLButtonElement>('.reading-trigger')!;
 bindReadingSize(readingTrigger);
 // Run after the existing reading dialog's own return-focus handler.

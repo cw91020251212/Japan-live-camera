@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
 import { readFile, readdir, stat } from 'node:fs/promises';
 import { resolve, sep, extname } from 'node:path';
+import { socialRoot, socialPath } from './social-preview';
 import { normalizePagesBase, pagesRoutes } from './pages-plugin';
 
 const args = process.argv.slice(2);
@@ -37,18 +38,26 @@ assert(address && typeof address !== 'string');
 const origin = `http://127.0.0.1:${address.port}`;
 let routes = 0, resources = 0;
 try {
-  const index = await readFile(resolve(root, 'index.html'),'utf8');
+  const publicRoot = socialRoot(base, process.env.PAGES_PUBLIC_ORIGIN);
+  const applicationScript = (doc: string) => /<script[^>]*type="module"[^>]+src="([^"]+)"/.exec(doc)?.[1];
+  const script = applicationScript(await readFile(resolve(root, 'index.html'),'utf8'));
+  assert(script && script.startsWith(base));
   for (const route of ['', ...pagesRoutes()]) {
     const path = base + route;
     const url = new URL(`${path}?find=%E6%9D%B1%E4%BA%AC&camera=demo#regions`, origin);
     const response = await fetch(url);
     assert.equal(response.status, 200, path);
-    assert.equal(await response.text(), index, path);
+    const html = await response.text();
+    assert.equal(applicationScript(html), script, path);
+    if (publicRoot) {
+      assert(html.includes(`property="og:url" content="${new URL(socialPath(route), publicRoot).href}"`), path);
+      assert(html.includes(`property="og:image" content="${new URL('share/fuji-v1.jpg', publicRoot).href}"`), path);
+    }
     assert.equal(new URL(response.url).search, url.search, 'static directory redirect preserves query');
     assert.equal(url.hash, '#regions', 'no URL-rewriting redirect script');
     routes++;
   }
-  for (const path of ['photo-credits.html', 'catalog.json', 'mark.svg', 'fonts/atlas-serif.ttf', 'prefecture-boundaries/13.json']) {
+  for (const path of ['photo-credits.html', 'catalog.json', 'mark.svg', 'icons/fuji-32.png', 'icons/fuji-180.png', 'icons/fuji-192.png', 'icons/fuji-512.png', 'site.webmanifest', 'share/fuji-v1.jpg', 'fonts/atlas-serif.ttf', 'prefecture-boundaries/13.json']) {
     assert.equal((await fetch(origin + base + path)).status, 200, path); resources++;
   }
   const files: string[] = [];
@@ -78,7 +87,7 @@ try {
     assert.equal((await fetch(origin + base + file)).status, 200, file); resources++;
   }
   assert.equal((await fetch(origin + base + 'unknown-route?camera=demo')).status, 404);
-  assert.equal(await readFile(resolve(root,'404.html'),'utf8'), index);
+  assert.match(await readFile(resolve(root,'404.html'),'utf8'), /name="robots" content="noindex"/);
   console.log(`PASS: ${routes} route URLs; ${resources} asset/link requests; catalog, fonts, local media, boundaries and 404 fallback.`);
   console.log(`Verified built front-end URL: ${origin}${base}?camera=demo#regions`);
   console.log(`Verified deep link: ${origin}${base}map/all?pref=13&camera=demo#main`);

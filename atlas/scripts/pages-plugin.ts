@@ -3,6 +3,7 @@ import { resolve } from 'node:path';
 import ts from 'typescript';
 import type { Plugin } from 'vite';
 import { PREFECTURES, REGIONS } from '../src/regions';
+import { buildSocialPage, socialRoot } from './social-preview';
 
 export function normalizePagesBase(value: string): string {
   if (!/^\/(?:[A-Za-z0-9._~-]+\/)*$/.test(value) || value.split('/').some(p => p === '.' || p === '..')) {
@@ -81,13 +82,17 @@ export function pagesPlugin(): Plugin {
     closeBundle() {
       if (!enabled) return;
       const html = readFileSync(resolve(outDir, 'index.html'), 'utf8');
+      const publicRoot = socialRoot(base, process.env.PAGES_PUBLIC_ORIGIN);
+      writeFileSync(resolve(outDir, 'index.html'), buildSocialPage(html, '', publicRoot));
+      const credits = resolve(outDir, 'photo-credits.html');
+      writeFileSync(credits, buildSocialPage(readFileSync(credits, 'utf8'), 'photo-credits.html', publicRoot));
       for (const route of pagesRoutes()) {
         const directory = resolve(outDir, route);
         mkdirSync(directory, {recursive: true});
-        writeFileSync(resolve(directory, 'index.html'), html);
+        writeFileSync(resolve(directory, 'index.html'), buildSocialPage(html, route, publicRoot));
       }
       // Unknown paths retain the address/query/hash and render the SPA missing page.
-      writeFileSync(resolve(outDir, '404.html'), html);
+      writeFileSync(resolve(outDir, '404.html'), buildSocialPage(html, '404', null));
       writeFileSync(resolve(outDir, '.nojekyll'), '');
     },
   };
