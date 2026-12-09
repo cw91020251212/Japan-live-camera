@@ -1,4 +1,11 @@
 /* Shared masthead and end-of-page colophon. Everything stays in document flow. */
+/* Reading pages only: keep both colours visible within each viewport, even on
+   long locality articles. Map canvases, photographs and controls stay untouched. */
+body:has(.home-main, .place-main) {
+  background: linear-gradient(180deg, #f9e3d2 0%, #e9ede4 48%, #cfe5e3 100%);
+  background-attachment: fixed;
+}
+
 .site-header {
   background-color: #fbfaf6;
   border-bottom-color: #c7c7be;

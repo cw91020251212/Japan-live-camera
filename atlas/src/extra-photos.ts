@@ -112,7 +112,7 @@ function creditLink(label: string, url: string, className: string): HTMLAnchorEl
   return link;
 }
 
-/** Caption and provenance stay below the complete, uncropped photograph. */
+/** Full attribution remains available without interrupting the descriptive caption. */
 export function createExtraPhoto(photo: ExtraPhoto): HTMLElement {
   const figure = document.createElement('figure');
   figure.className = 'pf-extra-photo';
@@ -129,6 +129,10 @@ export function createExtraPhoto(photo: ExtraPhoto): HTMLElement {
   const place = document.createElement('p');
   place.className = 'pf-extra-place';
   place.textContent = photo.caption;
+  const credits = document.createElement('details');
+  credits.className = 'pf-extra-credits';
+  const summary = document.createElement('summary');
+  summary.textContent = '攝影出處';
   const provenance = document.createElement('p');
   provenance.className = 'pf-extra-provenance';
   const author = document.createElement('span');
@@ -136,13 +140,20 @@ export function createExtraPhoto(photo: ExtraPhoto): HTMLElement {
   author.textContent = `攝影：${photo.author}`;
   provenance.append(author, ' · ', creditLink(photo.originalTitle ? `原作：${photo.originalTitle}` : '照片來源', photo.sourceUrl, 'pf-extra-source'),
     ' · ', creditLink(photo.license, photo.licenseUrl, 'pf-extra-license'));
-  caption.append(place, provenance);
+  credits.append(summary, provenance);
   if (photo.attributionNote) {
     const note = document.createElement('p');
     note.className = 'pf-extra-attribution-note';
     note.textContent = photo.attributionNote;
-    caption.append(note);
+    credits.append(note);
   }
+  if (photo.license.startsWith('CC BY-SA')) {
+    const terms = document.createElement('p');
+    terms.className = 'pf-extra-share-alike';
+    terms.textContent = `本站照片沿用 ${photo.license}，依相同條款分享。`;
+    credits.append(terms);
+  }
+  caption.append(place, credits);
   figure.append(image, caption);
   return figure;
 }

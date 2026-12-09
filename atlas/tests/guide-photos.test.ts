@@ -118,7 +118,7 @@ describe('optional article photo bindings', () => {
     expect(photos).toHaveLength(4);
   });
 
-  it('keeps ALL photos in their original lead/gallery order regardless of article binding, including repeated mounts', () => {
+  it('keeps nonpeople photos in their original lead/gallery order regardless of article binding, including repeated mounts', () => {
     sources.profile.mockReturnValue({ ...PREFECTURE_PROFILES['13'], photo: undefined });
     const photos = [shot(1, '文章 1'), shot(2), shot(3, '不存在的文章'), shot(4, '文章 5')];
     sources.photos.mockReturnValue(photos);
@@ -216,6 +216,32 @@ describe('optional article photo bindings', () => {
     expect(details.querySelector('summary .lg-category-label')?.textContent).toBe('工藝（1）');
     expect(summaryText).toContain('展開');
     assertVisibleImages(page);
+  });
+
+  it.each(['gallery', 'lead', 'original'] as const)('moves a people-bound %s photo and caption into its article, including error and old-fragment focus', slot => {
+    const guide = sample(); guide.items[4].category = 'athlete'; sources.guide.mockReturnValue(guide);
+    const photo = shot(1, '文章 5'); sources.photos.mockReturnValue([photo]);
+    if (slot === 'lead') sources.profile.mockReturnValue({ ...PREFECTURE_PROFILES['13'], photo: undefined });
+    if (slot === 'original') sources.profile.mockReturnValue({ ...PREFECTURE_PROFILES['13'], photo: { ...original, url: photo.url } });
+    const id = slot === 'original' ? 'travel-photo-main' : travelAnchor('photo', photo.caption);
+    window.history.replaceState({}, '', `/places/13#${id}`);
+    const page = mount(); const entry = article(page, '文章 5')!;
+    const caption = findTravelTarget(page, `#${id}`)!;
+    expect(entry.contains(caption)).toBe(true);
+    expect(document.activeElement).toBe(caption);
+    expect(entry.closest('details')!.open).toBe(true);
+    expect(page.querySelectorAll(`img[src="${photo.url}"]`)).toHaveLength(1);
+    expect(page.querySelectorAll('.pf-extra-gallery img, .pf-extra-lead img')).toHaveLength(0);
+    if (slot === 'gallery') expect(page.querySelector('.pf-photo-image')?.getAttribute('src')).toBe(original.url);
+    else expect(page.querySelector('.pf-hero')?.classList.contains('pf-hero-text')).toBe(true);
+    expect(entry.querySelector('a[href^="#travel-photo-"]')).toBeNull();
+    caption.closest('figure')!.querySelector('img')!.dispatchEvent(new Event('error'));
+    expect(entry.contains(caption)).toBe(true);
+    expect(document.activeElement).toBe(caption);
+    expect(page.querySelector('.pf-photo-text-only')).toBeNull();
+    expect(caption.querySelector(slot === 'original' ? '.pf-credit.pf-external' : '.pf-extra-source')).not.toBeNull();
+    expect(caption.textContent).not.toContain('相片未能顯示');
+    assertUniqueIds(page);
   });
 
   it('does not inherit photo links in custom profiles or interfere with another root', () => {

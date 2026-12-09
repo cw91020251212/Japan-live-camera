@@ -172,6 +172,7 @@ export function mountPrefecture(root: HTMLElement, catalog: Catalog, pref: Prefe
     if (license) credits.append(' · ', uniqueExternalLink('授權', license, 'pf-license pf-external') ?? element('span', 'pf-license', '授權'));
     figure.append(image, caption);
     image.addEventListener('error', () => {
+      if (figure.closest('.lg-item')) { image.remove(); return; }
       keepPhotoText(caption, note => copy.append(note));
       figure.remove(); hero.classList.add('pf-hero-text');
     }, { once: true });
@@ -187,6 +188,7 @@ export function mountPrefecture(root: HTMLElement, catalog: Catalog, pref: Prefe
     if (caption) markTravelTarget(caption, travelAnchor('photo', leadPhoto.caption));
     lead.classList.add('pf-extra-lead');
     lead.querySelector('img')!.addEventListener('error', () => {
+      if (lead.closest('.lg-item')) { lead.querySelector('img')?.remove(); return; }
       keepPhotoText(caption, note => copy.append(note));
       lead.remove();
       hero.classList.add('pf-hero-text');
@@ -247,6 +249,7 @@ export function mountPrefecture(root: HTMLElement, catalog: Catalog, pref: Prefe
       const caption = figure.querySelector('figcaption');
       if (caption) markTravelTarget(caption, travelAnchor('photo', extraPhoto.caption));
       figure.querySelector('img')!.addEventListener('error', () => {
+        if (figure.closest('.lg-item')) { figure.querySelector('img')?.remove(); return; }
         keepPhotoText(caption, note => gallery.before(note));
         figure.remove();
         if (!grid.childElementCount) gallery.remove();
@@ -305,8 +308,14 @@ export function mountPrefecture(root: HTMLElement, catalog: Catalog, pref: Prefe
     }
     const localGuide = createLocalGuide(pref, existingSources);
     if (localGuide) {
-      // Bind only rendered articles and existing captions in this page. Photos
-      // stay in their original, visible hero/gallery slots, even for closed guides.
+      // Shared URLs outlive replaced or withdrawn portraits. Keep this retired
+      // Gifu photo fragment on the real athlete article, even for external-only photos.
+      if (pref.code === '21') {
+        const athlete = findTravelTarget(localGuide, `#${travelAnchor('guide', '高橋尚子：長良川畔的金牌足印')}`);
+        if (athlete) athlete.dataset.travelAliases = travelAnchor('photo', '高橋尚子正在參加馬拉松。');
+      }
+      // Bind exact rendered articles first; the inline binder then moves people
+      // photos (and their deep anchors) inside those articles, never into the lead.
       const bindPhotoArticle = (guideTitle: string, caption: HTMLElement | null, label: string): boolean => {
         const entry = findTravelTarget(localGuide, `#${travelAnchor('guide', guideTitle)}`);
         if (!caption || !entry?.matches('article.lg-item') || entry.getAttribute('aria-label') !== guideTitle) return false;

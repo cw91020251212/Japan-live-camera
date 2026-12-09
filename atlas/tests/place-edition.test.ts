@@ -49,12 +49,20 @@ describe('prefecture reading edition content and semantics', () => {
       ])];
       expect(Array.from(page.querySelectorAll('img'), image => image.getAttribute('src')).sort()).toEqual(expectedPhotos.sort());
       const hero = page.querySelector('.pf-hero')!;
-      expect(Boolean(hero.querySelector('figure'))).toBe(expectedPhotos.length > 0);
+      const lead = profile.photo ? undefined : extraPhotos[0];
+      const peopleLead = lead && guide.items.some(item => ['people', 'athlete'].includes(item.category) && item.title === lead.guideTitle);
+      expect(Boolean(hero.querySelector('figure'))).toBe(Boolean(profile.photo || (lead && !peopleLead)));
       expect(Array.from(page.children).indexOf(hero)).toBeLessThan(Array.from(page.children).indexOf(page.querySelector('.pf-local-guide')!));
       page.querySelectorAll('figure').forEach(figure => {
         expect(figure.querySelector('img')?.nextElementSibling?.tagName).toBe('FIGCAPTION');
         expect(figure.querySelector('figcaption')?.textContent?.trim()).toBeTruthy();
-        expect(figure.closest('details, [hidden]')).toBeNull();
+        const article = figure.closest('.lg-item');
+        if (article) {
+          const item = guide.items.find(item => item.title === article.getAttribute('aria-label'))!;
+          expect(['people', 'athlete']).toContain(item.category);
+          expect(figure.closest('details')).not.toBeNull();
+          expect(figure.closest('.pf-extra-gallery, .pf-hero')).toBeNull();
+        } else expect(figure.closest('details, [hidden]')).toBeNull();
       });
       const maps = page.querySelectorAll<HTMLAnchorElement>('a[href^="/map/"]');
       expect(maps).toHaveLength(1);

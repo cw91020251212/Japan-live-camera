@@ -61,7 +61,8 @@ it('has reachable credit indexes and keeps every named author and external sourc
   document.body.innerHTML=readFileSync('photo-credits.html','utf8');
   const authors=['Ramon Buçard','sabari nathan','Reginald Pentinio','Charlie_or_Y-N','Alpsdake','Haha169','Captain76','T-KIMURA','さかおり','TOKUMI','Angaurits','Basile Morin','na0905','David Kernan','Marion & Christoph Aistleitner','redlegsfan21','そらみみ'];
   authors.forEach(name=>expect(document.body.textContent).toContain(name));
-  const links=document.querySelectorAll<HTMLAnchorElement>('.credit-index a');expect(links).toHaveLength(3);
+  const links=document.querySelectorAll<HTMLAnchorElement>('.credit-index a');
+  expect(Array.from(links,a=>a.getAttribute('href'))).toEqual(['#credit-home','#credit-seasons','#credit-regions','#credit-prefectures']);
   links.forEach(a=>expect(document.querySelector(a.getAttribute('href')!)).not.toBeNull());
   expect(document.querySelector<HTMLDetailsElement>('.credit-technical')!.open).toBe(false);
   expect(document.querySelectorAll('a[href^="https:"]').length).toBeGreaterThanOrEqual(30);

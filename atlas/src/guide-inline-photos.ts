@@ -18,10 +18,9 @@ function https(value: unknown): string | null {
   } catch { return null; }
 }
 
-/** Canonical hero/gallery images and anchors never move. Reading copies have no IDs,
- * and are created only for visible, expanded articles (not for folded categories).
- * No external portrait is embedded: only an existing credited extra can be published.
- */
+/** People-bound photos live only in their articles, with their original deep anchors.
+ * Scenery retains its canonical hero/gallery and progressive, ID-free reading copies.
+ * External portraits remain links; only existing credited photos are embedded. */
 export function bindGuideInlinePhotos(page: HTMLElement, code: string, photos: readonly ExtraPhoto[], portraitData: PersonPortraits | undefined = portraits): () => void {
   bindings.get(page)?.();
   const win = page.ownerDocument.defaultView;
@@ -30,6 +29,8 @@ export function bindGuideInlinePhotos(page: HTMLElement, code: string, photos: r
   if (!entries.length) return () => {};
   const guide = getLocalGuide(code);
   const people = new Set(guide?.code === code ? guide.items.filter(item => ['people', 'athlete'].includes(item.category)).map(item => item.title.trim()) : []);
+  const personEntries = new Set(entries.filter(entry => people.has(entry.getAttribute('aria-label') ?? '')
+    || Boolean(portraitData?.[code]?.[entry.getAttribute('aria-label') ?? '']?.subject?.trim())));
   const pending = new Set<HTMLElement>();
   const mounted = new Map<HTMLElement, HTMLElement>();
   let disposed = false;
@@ -61,7 +62,9 @@ export function bindGuideInlinePhotos(page: HTMLElement, code: string, photos: r
     return value && typeof value.subject === 'string' && value.subject.trim() ? value : undefined;
   };
   const create = (entry: HTMLElement): void => {
-    if (disposed || !page.isConnected || !open(entry) || mounted.has(entry)) return;
+    if (disposed || !page.isConnected || (!personEntries.has(entry) && !open(entry)) || mounted.has(entry)) return;
+    const existing = entry.querySelector<HTMLElement>('.lg-inline-photos');
+    if (personEntries.has(entry) && existing) { mounted.set(entry, existing); return; }
     const title = entry.getAttribute('aria-label') ?? '';
     const portrait = portraitFor(title);
     const isPerson = people.has(title) || Boolean(portrait);
@@ -78,6 +81,10 @@ export function bindGuideInlinePhotos(page: HTMLElement, code: string, photos: r
       note.className = 'lg-inline-photo-note';
       const linked = new Set<string>();
       for (const subject of subjects) {
+        // An embedded portrait already exposes its source in its own credits.
+        if (subject === portrait && matched.some(item => isPortrait(item.photo))) continue;
+        if (matched.some(item => isPortrait(item.photo) && (subject.photoUrl
+          ? item.photo?.url === subject.photoUrl : item.photo?.sourceUrl === https(subject.sourceUrl)))) continue;
         const sourceUrl = https(subject.sourceUrl);
         if (!sourceUrl || linked.has(sourceUrl)) continue;
         linked.add(sourceUrl);
@@ -86,44 +93,40 @@ export function bindGuideInlinePhotos(page: HTMLElement, code: string, photos: r
         link.href = sourceUrl;
         link.target = '_blank';
         link.rel = 'noopener noreferrer external';
-        link.textContent = `查看${subject.subject.trim()}的人物肖像來源 ↗`;
+        link.textContent = `查看${subject.subject.trim()}的照片 ↗`;
+        link.setAttribute('aria-label', `${subject.subject.trim()}的照片（新分頁）`);
         if (note.childElementCount) note.append(' · ');
         note.append(link);
       }
-      if (!matched.length) note.append(linked.size ? '（肖像在原站觀看；本頁未刊載。）' : '未有可在本頁刊載的已核實人物肖像。');
-      else if (!matched.some(item => isPortrait(item.photo))) note.append(' 圖中是相關地點，並非人物肖像。');
-      if (note.textContent) block.append(note);
+      if (note.childElementCount) block.append(note);
     }
     for (const { figure: canonical, photo } of matched) {
-      // Original heroes retain their original credit wording; extras use the same renderer.
-      const figure = photo && !canonical.classList.contains('pf-photo') ? createExtraPhoto(photo) : canonical.cloneNode(true) as HTMLElement;
-      for (const node of [figure, ...Array.from(figure.querySelectorAll<HTMLElement>('[id], [data-travel-target]'))]) {
-        node.removeAttribute('id'); node.removeAttribute('data-travel-target'); node.removeAttribute('tabindex');
+      // Moving the original keeps existing photo URLs, IDs, focus targets and credits.
+      // Nonpeople reading copies retain the historical scenery architecture.
+      const figure = isPerson ? canonical : photo && !canonical.classList.contains('pf-photo')
+        ? createExtraPhoto(photo) : canonical.cloneNode(true) as HTMLElement;
+      if (!isPerson) {
+        for (const node of [figure, ...Array.from(figure.querySelectorAll<HTMLElement>('[id], [data-travel-target]'))]) {
+          node.removeAttribute('id'); node.removeAttribute('data-travel-target'); node.removeAttribute('tabindex');
+        }
+      } else {
+        const caption = figure.querySelector('figcaption');
+        for (const link of Array.from(entry.querySelectorAll<HTMLAnchorElement>('a[href^="#travel-photo-"]'))) {
+          if (link.getAttribute('href') !== `#${caption?.id}`) continue;
+          const row = link.closest('.lg-item-source');
+          link.remove();
+          if (row && !row.textContent?.trim()) row.remove();
+        }
+        for (const back of Array.from(caption?.querySelectorAll('a') ?? [])) {
+          if (back.getAttribute('href') === `#${entry.id}`) back.remove();
+        }
       }
       figure.classList.remove('pf-photo', 'pf-extra-lead');
       figure.classList.add('lg-inline-photo');
       const image = figure.querySelector('img')!;
       image.className = 'lg-inline-image';
       image.loading = 'lazy';
-      const caption = figure.querySelector('figcaption');
-      if (isPerson && !isPortrait(photo)) {
-        const note = page.ownerDocument.createElement('p');
-        note.className = 'lg-inline-photo-note';
-        note.textContent = '圖中是相關地點，並非人物肖像';
-        caption?.prepend(note);
-      } else if (isPerson && photo && isPortrait(photo)) {
-        const note = page.ownerDocument.createElement('p');
-        note.className = 'lg-inline-photo-note';
-        note.textContent = '人物肖像';
-        caption?.prepend(note);
-      }
-      image.addEventListener('error', () => {
-        image.remove();
-        const note = page.ownerDocument.createElement('p');
-        note.className = 'lg-inline-photo-note';
-        note.textContent = '相片未能顯示；照片來源及授權見下方。';
-        figure.prepend(note);
-      }, { once: true });
+      image.addEventListener('error', () => { image.remove(); }, { once: true });
       block.append(figure);
     }
     if (!block.childElementCount) return;
@@ -155,6 +158,7 @@ export function bindGuideInlinePhotos(page: HTMLElement, code: string, photos: r
   };
   const sync = (): void => {
     for (const entry of entries) {
+      if (personEntries.has(entry)) { create(entry); continue; }
       if (!open(entry)) {
         mounted.get(entry)?.remove(); mounted.delete(entry);
         pending.delete(entry); observer?.unobserve(entry);
@@ -173,7 +177,8 @@ export function bindGuideInlinePhotos(page: HTMLElement, code: string, photos: r
     win.removeEventListener('scroll', schedule); win.removeEventListener('resize', schedule);
     if (frame !== undefined) { if (win.cancelAnimationFrame) win.cancelAnimationFrame(frame); else win.clearTimeout(frame); }
     pending.clear();
-    for (const block of mounted.values()) block.remove();
+    // Article-owned photos are permanent DOM, not disposable reading copies.
+    for (const [entry, block] of mounted) if (!personEntries.has(entry) || !block.querySelector('figure')) block.remove();
     mounted.clear();
     if (bindings.get(page) === dispose) bindings.delete(page);
   };
@@ -182,5 +187,9 @@ export function bindGuideInlinePhotos(page: HTMLElement, code: string, photos: r
   if (!observer) { win.addEventListener('scroll', schedule, { passive: true }); win.addEventListener('resize', schedule); }
   removal.observe(page.ownerDocument.documentElement, { childList: true, subtree: true });
   sync();
+  const gallery = page.querySelector<HTMLElement>('.pf-extra-gallery');
+  if (gallery && !gallery.querySelector('figure')) gallery.remove();
+  const hero = page.querySelector<HTMLElement>('.pf-hero');
+  if (hero && !hero.querySelector('figure')) hero.classList.add('pf-hero-text');
   return dispose;
 }

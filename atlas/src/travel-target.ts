@@ -10,8 +10,9 @@ export function findTravelTarget(page: HTMLElement | null, hash: string | null):
   let id: string;
   try { id = decodeURIComponent(hash.slice(1)); } catch { return null; }
   // Never interpolate the URL into a CSS selector (even after decoding it).
-  return Array.from(page.querySelectorAll<HTMLElement>('[data-travel-target]'))
-    .find(target => target.id === id) ?? null;
+  const targets = Array.from(page.querySelectorAll<HTMLElement>('[data-travel-target]'));
+  return targets.find(target => target.id === id)
+    ?? targets.find(target => target.dataset.travelAliases?.split(' ').includes(id)) ?? null;
 }
 
 const bindings = new WeakMap<HTMLElement, () => void>();

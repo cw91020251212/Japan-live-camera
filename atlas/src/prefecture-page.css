@@ -95,13 +95,17 @@ html[data-reading-size='xl'] .pf-page :is(.pf-original-list, .pf-sights-list) { 
 /* Keep all actions below the title so the longer LIVE CAM label never squeezes
    the county name; on phones the photograph still precedes supporting prose. */
 
-/* Additional CC0/public-domain scenery: full images and visible provenance. */
+/* Full photographs, descriptive captions and opt-in provenance. */
 .pf-page .pf-extra-gallery { margin-top: 1.6rem; }
 .pf-page .pf-extra-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.4rem; margin-top: .8rem; align-items: start; }
 .pf-page .pf-extra-photo { min-width: 0; margin: 0; }
 .pf-page .pf-extra-image { display: block; width: 100%; height: auto; max-height: none; aspect-ratio: auto; object-fit: contain; }
 .pf-page .pf-extra-caption { padding: .55rem 0; line-height: 1.6; }
 .pf-page .pf-extra-place { font-weight: 650; overflow-wrap: anywhere; }
+.pf-page .pf-extra-credits { color: var(--pf-muted); font-size: .85rem; overflow-wrap: anywhere; }
+.pf-page .pf-extra-credits summary { width: fit-content; padding: .2rem 0; cursor: pointer; }
+.pf-page .pf-extra-credits summary:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.pf-page .pf-extra-credits p { margin: .25rem 0; }
 .pf-page .pf-extra-provenance { color: var(--pf-muted); font-size: .9rem; overflow-wrap: anywhere; }
 .pf-page .pf-extra-provenance a { text-decoration: underline; text-underline-offset: .2em; }
 .pf-page .pf-extra-lead { align-self: center; }

@@ -45,7 +45,7 @@ describe('additional prefecture scenery', () => {
     expect(root.querySelector('.pf-extra-source')?.getAttribute('href')).toBe(photo.sourceUrl);
   });
 
-  it('renders scenery after the hero and guide with visible photographer, source and license beneath each image', () => {
+  it('renders a single caption and collapsed photographer, source and license beneath each image', () => {
     mount();
     expect(root.querySelector('.pf-extra-gallery')?.previousElementSibling).toBe(root.querySelector('.pf-sights'));
     expect(root.querySelectorAll('.pf-extra-photo')).toHaveLength(2);
@@ -62,6 +62,10 @@ describe('additional prefecture scenery', () => {
       expect(image.height).toBe(record.height);
       expect(image.nextElementSibling?.tagName).toBe('FIGCAPTION');
       expect(figure.querySelector('.pf-extra-place')?.textContent).toBe(record.caption);
+      const credits = figure.querySelector<HTMLDetailsElement>('.pf-extra-credits')!;
+      expect(credits.open).toBe(false);
+      expect(credits.querySelector('summary')?.textContent).toBe('攝影出處');
+      expect(figure.querySelector('figcaption')?.children).toHaveLength(2);
       expect(figure.querySelector('.pf-extra-author')?.textContent).toBe(`攝影：${record.author}`);
       const source = figure.querySelector<HTMLAnchorElement>('.pf-extra-source')!;
       const license = figure.querySelector<HTMLAnchorElement>('.pf-extra-license')!;
@@ -71,8 +75,12 @@ describe('additional prefecture scenery', () => {
       for (const link of [source, license]) {
         expect(link.target).toBe('_blank');
         expect(link.rel).toContain('noopener');
-        expect(link.closest('details, [hidden], button')).toBeNull();
+        expect(link.closest('details')).toBe(credits);
+        expect(link.closest('[hidden], button')).toBeNull();
       }
+      credits.open = true;
+      expect(credits.textContent).toContain(record.author);
+      expect(credits.textContent).toContain(record.license);
     }
     expect(root.querySelector('.pf-extra-gallery button')).toBeNull();
   });

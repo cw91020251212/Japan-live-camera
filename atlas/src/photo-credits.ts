@@ -37,6 +37,7 @@ disclosure?.addEventListener('toggle', async () => {
       if (originalTitle) li.append(` · 原作：${originalTitle}`);
       if (license) li.append(' · ', makeLink(licenseText, license));
       if (attributionNote) li.append(` · ${attributionNote}`);
+      if (licenseText.startsWith('CC BY-SA')) li.append(` · 本站照片沿用 ${licenseText}，依相同條款分享。`);
       items.append(li);
     }
     for (const pref of PREFECTURES) {
@@ -52,3 +53,10 @@ disclosure?.addEventListener('toggle', async () => {
     list.textContent = '未能載入出處。請重新展開，或使用各縣相片下方的出處連結。';
   }
 });
+
+// A directory link should reveal the credits, not just scroll to a closed heading.
+function revealLinkedCredits() {
+  if (window.location.hash === '#credit-prefectures' && disclosure) disclosure.open = true;
+}
+window.addEventListener('hashchange', revealLinkedCredits);
+revealLinkedCredits();

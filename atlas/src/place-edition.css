@@ -9,7 +9,7 @@
   --pf-rust: #963d2d;
   --pf-rule: #c9c5b9;
   --pf-section-space: clamp(1.25rem, 2.8vw, 2rem);
-  background: var(--pf-paper);
+  background: transparent;
   line-height: 1.75;
 }
 .pf-page .pf-back { color: var(--pf-muted); }

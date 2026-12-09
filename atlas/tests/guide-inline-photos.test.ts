@@ -67,10 +67,10 @@ beforeEach(() => {
 afterEach(() => { dispose?.(); dispose = undefined; bindTravelTargets(root, null); root.remove(); vi.unstubAllGlobals(); vi.restoreAllMocks(); });
 
 describe('progressive reading photos', () => {
-  it('keeps canonical default images once, loads expanded visible articles, removes copies on collapse', () => {
+  it('keeps nonpeople scenery canonical and creates progressive reading copies only while expanded', () => {
     const shots = [photo('人物故事', 1), photo('人物故事', 2)];
-    const entry = setup(shots);
-    dispose = bindGuideInlinePhotos(page, '13', shots);
+    const entry = setup(shots, true, '人物故事', 'walk');
+    dispose = bindGuideInlinePhotos(page, '13', shots, {});
     expect(observed.has(entry)).toBe(false);
     visible(entry); expect(entry.querySelector('img')).toBeNull();
     expect(page.querySelectorAll('img')).toHaveLength(2);
@@ -79,7 +79,7 @@ describe('progressive reading photos', () => {
     visible(entry);
     expect(entry.querySelectorAll('img')).toHaveLength(2);
     expect(page.querySelectorAll('.pf-extra-gallery img')).toHaveLength(2);
-    expect(entry.textContent).toContain('圖中是相關地點，並非人物肖像');
+    expect(entry.textContent).not.toContain('圖中是相關地點，並非人物肖像');
     const figure = entry.querySelector('figure')!;
     expect(figure.querySelector('.pf-extra-author')?.textContent).toBe('攝影：作者 1');
     expect(figure.querySelector('a.pf-extra-source')?.getAttribute('href')).toBe(shots[0].sourceUrl);
@@ -93,7 +93,7 @@ describe('progressive reading photos', () => {
     expect(entry.querySelectorAll('img')).toHaveLength(2); unique();
   });
 
-  it.each(['festival', 'food', 'castle', 'walk', 'history', 'craft', 'athlete'])('works for %s and already-open disclosures', category => {
+  it.each(['festival', 'food', 'castle', 'walk', 'history', 'craft'])('works for %s and already-open disclosures', category => {
     const shots = [photo('故事', 1)]; const entry = setup(shots, true, '故事', category);
     entry.closest('details')!.open = true;
     dispose = bindGuideInlinePhotos(page, '13', shots);
@@ -109,16 +109,32 @@ describe('progressive reading photos', () => {
     expect(entry.querySelector('img')).not.toBeNull();
   });
 
-  it('prioritizes published portraits, shows both subjects, and labels venue alternatives honestly', () => {
+  it('prioritizes published and legacy portraits using factual captions and links only external subjects', () => {
     const shots = [photo('人物故事', 1), photo('人物故事', 2), { ...photo('人物故事', 3), role: 'portrait' } as ExtraPhoto];
     const entry = setup(shots);
     const map: PersonPortraits = { '13': { '人物故事': { subject: '甲', sourceUrl: 'https://example.jp/person-a', photoUrl: shots[1].url,
       otherSubjects: [{ subject: '乙', sourceUrl: 'https://example.jp/person-b' }] } } };
     dispose = bindGuideInlinePhotos(page, '13', shots, map); toggle(entry, true); visible(entry);
     expect(Array.from(entry.querySelectorAll('img'), image => image.getAttribute('src'))).toEqual([shots[1].url, shots[2].url, shots[0].url]);
-    expect(entry.querySelectorAll('.lg-portrait-source')).toHaveLength(2);
-    expect(Array.from(entry.querySelectorAll('figure .lg-inline-photo-note'), note => note.textContent)).toEqual(['人物肖像', '人物肖像', '圖中是相關地點，並非人物肖像']);
+    expect(entry.querySelectorAll('.lg-portrait-source')).toHaveLength(1);
+    expect(entry.querySelector('.lg-portrait-source')?.textContent).toContain('乙');
+    expect(page.querySelectorAll('img')).toHaveLength(3);
+    expect(page.querySelectorAll('.pf-extra-gallery img')).toHaveLength(0);
+    expect(entry.querySelectorAll('figure .lg-inline-photo-note')).toHaveLength(0);
+    expect(entry.textContent).not.toContain('人物肖像');
+    expect(entry.querySelectorAll('.pf-extra-place')).toHaveLength(3);
     unique();
+  });
+
+  it('does not repeat a primary source when the embedded portrait replaces a stale mapped photo', () => {
+    const shots = [{ ...photo('人物故事', 1), role: 'portrait' } as ExtraPhoto];
+    const entry = setup(shots);
+    dispose = bindGuideInlinePhotos(page, '13', shots, { '13': { '人物故事': {
+      subject: '本人', sourceUrl: 'https://example.jp/retired-source', photoUrl: '/photos/retired.webp',
+    } } });
+    expect(entry.querySelectorAll('img')).toHaveLength(1);
+    expect(entry.querySelector('.lg-portrait-source')).toBeNull();
+    expect(entry.querySelector('.pf-extra-source')?.getAttribute('href')).toBe(shots[0].sourceUrl);
   });
 
   it('uses verified external source without embedding an unlicensed portrait; rejects unsafe links', () => {
@@ -127,12 +143,14 @@ describe('progressive reading photos', () => {
     toggle(entry, true); visible(entry);
     expect(entry.querySelector('img')).toBeNull();
     expect(entry.querySelector('.lg-portrait-source')?.textContent).toContain('本人');
-    expect(entry.textContent).toContain('本頁未刊載');
+    expect(entry.querySelector('.lg-portrait-source')?.textContent).toBe('查看本人的照片 ↗');
+    expect(entry.textContent).not.toContain('本頁未刊載');
     dispose();
     dispose = bindGuideInlinePhotos(page, '13', [], { '13': { '人物故事': { subject: '本人', sourceUrl: 'javascript:alert(1)' } } });
     visible(entry);
     expect(entry.querySelector('.lg-portrait-source')).toBeNull();
-    expect(entry.textContent).toContain('未有可在本頁刊載');
+    expect(entry.querySelector('.lg-inline-photos')).toBeNull();
+    expect(entry.textContent).not.toContain('未有可在本頁刊載');
   });
 
   it('places the photo immediately after its story paragraph', () => {
@@ -160,21 +178,37 @@ describe('progressive reading photos', () => {
     unique();
   });
 
-  it('keeps live caption and return targets canonical through reading, errors, and repeated hash navigation', () => {
-    const shots = [photo('人物故事', 1)]; const entry = setup(shots);
+  it.each(['people', 'athlete'])('keeps %s photos and their old anchors solely inside the article before and after opening', category => {
+    const shots = [photo('人物故事', 1), photo('人物故事', 2)];
+    const entry = setup(shots, true, '人物故事', category);
+    const canonical = page.querySelector<HTMLElement>('figcaption')!;
+    const scroll = vi.fn(); canonical.scrollIntoView = scroll;
     dispose = bindGuideInlinePhotos(page, '13', shots);
+    expect(entry.closest('details')!.open).toBe(false);
+    expect(entry.contains(canonical)).toBe(true);
+    expect(page.querySelectorAll('img')).toHaveLength(2);
+    expect(page.querySelector('.pf-extra-gallery')).toBeNull();
+    expect(entry.querySelector('a[href^="#travel-photo-"]')).toBeNull();
+    expect(canonical.querySelector('a[href^="#travel-guide-"]')).toBeNull();
     bindTravelTargets(root, page);
-    window.history.replaceState({}, '', `#${entry.id}`); window.dispatchEvent(new HashChangeEvent('hashchange'));
-    expect(entry.closest('details')!.open).toBe(true);
-    entry.closest('details')!.dispatchEvent(new Event('toggle')); visible(entry);
-    const canonical = page.querySelector<HTMLElement>('.pf-extra-gallery figcaption')!;
     window.history.replaceState({}, '', `#${canonical.id}`); window.dispatchEvent(new HashChangeEvent('hashchange'));
+    expect(entry.closest('details')!.open).toBe(true);
+    expect(document.activeElement).toBe(canonical);
+    expect(scroll).toHaveBeenCalled();
+    toggle(entry, false);
+    expect(entry.querySelectorAll('img')).toHaveLength(2);
+    const link = document.createElement('a'); link.href = `#${canonical.id}`; page.append(link);
+    link.click();
+    expect(entry.closest('details')!.open).toBe(true);
     expect(document.activeElement).toBe(canonical);
     entry.querySelector('img')!.dispatchEvent(new Event('error'));
-    expect(entry.querySelector('img')).toBeNull();
-    expect(entry.textContent).toContain('相片未能顯示');
+    expect(entry.querySelectorAll('img')).toHaveLength(1);
     expect(entry.querySelector('.pf-extra-license')).not.toBeNull();
-    expect(page.querySelector('.pf-extra-gallery img')).not.toBeNull();
+    expect(page.querySelector('.pf-extra-gallery img')).toBeNull();
+    expect(entry.textContent).not.toContain('相片未能顯示');
+    dispose(); dispose = bindGuideInlinePhotos(page, '13', shots);
+    expect(page.querySelectorAll('img')).toHaveLength(1);
+    expect(entry.contains(canonical)).toBe(true);
     unique();
   });
 
