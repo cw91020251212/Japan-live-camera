@@ -76,7 +76,7 @@
     overscroll-behavior: contain;
     background: var(--paper);
     border: 1px solid var(--border-strong);
-    border-radius: 0 0 8px 8px;
+    border-radius: var(--atlas-radius-panel, 12px);
     box-shadow: 0 8px 18px #17201920;
   }
   .site-header.map-site-header .nav-row[hidden] { display: none !important; }
