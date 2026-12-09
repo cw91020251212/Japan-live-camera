@@ -135,13 +135,11 @@ describe('progressive reading photos', () => {
     expect(entry.textContent).toContain('未有可在本頁刊載');
   });
 
-  it('does not separate a Cantonese player from its paragraph', () => {
+  it('places the photo immediately after its story paragraph', () => {
     const shots = [photo('人物故事', 1)]; const entry = setup(shots);
     const text = entry.querySelector('.lg-item-text')!;
-    const player = document.createElement('div'); player.className = 'cantonese-player'; text.after(player);
     dispose = bindGuideInlinePhotos(page, '13', shots); toggle(entry, true); visible(entry);
-    expect(text.nextElementSibling).toBe(player);
-    expect(player.nextElementSibling?.className).toBe('lg-inline-photos');
+    expect(text.nextElementSibling?.className).toBe('lg-inline-photos');
   });
 
   it('shows an original hero inline without cloning its target IDs or changing native attribution', () => {

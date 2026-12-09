@@ -12,7 +12,6 @@ import { createLocalGuide } from './local-guide';
 import { getGuideHeroTitle } from './guide-hero-links';
 import { travelAnchor } from './travel-anchor';
 import { bindTravelTargets, findTravelTarget, markTravelTarget } from './travel-target';
-import { bindCantoneseParagraphs } from './cantonese-player';
 import { bindGuideInlinePhotos } from './guide-inline-photos';
 import './prefecture-page.css';
 import './place-edition.css';
@@ -355,6 +354,5 @@ export function mountPrefecture(root: HTMLElement, catalog: Catalog, pref: Prefe
   }
   root.replaceChildren(page);
   bindGuideInlinePhotos(page, pref.code, allExtraPhotos);
-  bindCantoneseParagraphs(page);
   bindTravelTargets(root, page);
 }

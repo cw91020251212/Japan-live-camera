@@ -129,9 +129,7 @@ export function bindGuideInlinePhotos(page: HTMLElement, code: string, photos: r
     if (!block.childElementCount) return;
     // Photos follow the story text, before pronunciation and citation controls.
     const text = entry.querySelector('.lg-item-text');
-    const player = text?.nextElementSibling;
-    if (player?.classList.contains('cantonese-player')) player.after(block);
-    else if (text) text.after(block);
+    if (text) text.after(block);
     else entry.append(block);
     mounted.set(entry, block);
   };

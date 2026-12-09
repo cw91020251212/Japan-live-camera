@@ -1,4 +1,3 @@
-import { claimArticlePlayback } from './article-playback';
 import './pronunciation-player.css';
 
 export type Pronunciation = { id: string; ja: string; kana: string };
@@ -78,11 +77,9 @@ export function createPronunciationPlayer(sample: Pronunciation): HTMLElement | 
     }
     let observer: MutationObserver | undefined;
     let session: Playback;
-    let release: () => void = () => {};
     const finish = (message: string) => {
       if (active !== session) return;
       active = undefined;
-      release();
       observer?.disconnect();
       window.removeEventListener('pagehide', stop);
       audio.onended = null;
@@ -98,7 +95,6 @@ export function createPronunciationPlayer(sample: Pronunciation): HTMLElement | 
       finish(blocked ? '瀏覽器暫時阻擋語音播放，請再次點選播放。' : '語音暫時無法播放，請稍後再試。');
     };
     session = { audio, host, stop };
-    release = claimArticlePlayback(stop);
     active = session;
     audio.onended = () => finish('播放完畢，可再次播放。');
     audio.onerror = () => failed();
