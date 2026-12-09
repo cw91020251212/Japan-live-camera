@@ -1,0 +1,2041 @@
+{
+  "01": {
+    "code": "01",
+    "checkedOn": "2026-12-09",
+    "reading": "ほっかいどう",
+    "capital": "札幌市",
+    "access": {
+      "text": "從新千歲機場國內線航廈前往地下直結的新千歲機場站，搭乘JR「Airport」列車到札幌站；部分列車直通小樽站。",
+      "sourceLabel": "JR北海道・機場交通",
+      "url": "https://www.jrhokkaido.co.jp/airport/"
+    },
+    "items": [
+      {
+        "category": "festival",
+        "title": "札幌雪祭",
+        "text": "冬季雪祭期間，到札幌市大通公園看大型雪像與入夜燈光。薄野會場另有冰雕，兩處呈現不同的冰雪造型。",
+        "sourceLabel": "札幌觀光協會・札幌雪祭",
+        "url": "https://www.sapporo.travel/event/event-list/sapporo_snow_festival/"
+      },
+      {
+        "category": "food",
+        "title": "成吉思汗烤羊肉",
+        "text": "在札幌市的專門店品嘗北海道鄉土料理，以中央隆起的專用鍋烤羊肉與蔬菜。可留意先醃醬汁或烤後蘸醬的差別。",
+        "sourceLabel": "札幌觀光協會・成吉思汗烤羊肉指南",
+        "url": "https://www.sapporo.travel/gourmet/feature/hokkaido-local-dish-genghis-khan-mongolian-barbecue/"
+      },
+      {
+        "category": "history",
+        "title": "Upopoy阿伊努文化園",
+        "text": "到白老町Upopoy認識阿伊努文化，在交流館欣賞傳統舞蹈。園內有重建的茅草民居，可入內了解生活與文化。",
+        "sourceLabel": "Upopoy官方・國立民族共生公園",
+        "url": "https://ainu-upopoy.go.jp/en/facility/park/"
+      },
+      {
+        "category": "walk",
+        "title": "小樽運河",
+        "text": "在小樽市沿運河南段步道散步，留意昔日港口的石造倉庫。黃昏煤氣燈亮起，倉庫倒映水面，適合日落前後走訪。",
+        "sourceLabel": "北海道觀光振興機構・小樽運河",
+        "url": "https://www.visit-hokkaido.jp/en/spot/detail_10040.html"
+      }
+    ]
+  },
+  "02": {
+    "code": "02",
+    "checkedOn": "2026-12-09",
+    "reading": "あおもりけん",
+    "capital": "青森市",
+    "access": {
+      "text": "青森機場可乘 JR 巴士東北的機場接駁巴士到青森站前；前往弘前則乘弘南巴士到弘前巴士總站。",
+      "sourceLabel": "青森機場：機場接駁巴士",
+      "url": "https://www.aomori-airport.co.jp/access/timetable_bus"
+    },
+    "items": [
+      {
+        "category": "festival",
+        "title": "青森睡魔祭",
+        "text": "青森市通常每年八月舉行睡魔祭，巨型人形燈籠山車巡行，跳人舞者高呼口號隨隊起舞。",
+        "sourceLabel": "青森縣官方觀光網：青森睡魔祭",
+        "url": "https://aomori-tourism.com/spot/detail_15.html"
+      },
+      {
+        "category": "food",
+        "title": "八戶仙貝湯",
+        "text": "到八戶市品嚐仙貝湯，湯用肉魚與蔬菜熬煮，再加入專用南部仙貝；吸滿湯汁仍保留彈韌口感。",
+        "sourceLabel": "青森縣官方觀光網：八戶仙貝湯",
+        "url": "https://aomori-tourism.com/gourmet/detail_2082.html"
+      },
+      {
+        "category": "walk",
+        "title": "奧入瀨溪流",
+        "text": "十和田市的奧入瀨溪流沿岸有步道，可近看清流與苔蘚。五月中旬至六月中旬賞新綠，十月中下旬賞紅葉。",
+        "sourceLabel": "青森縣官方觀光網：奧入瀨溪流",
+        "url": "https://aomori-tourism.com/spot/detail_339.html"
+      },
+      {
+        "category": "season",
+        "title": "弘前公園櫻花",
+        "text": "弘前市的櫻花祭通常在四月下旬至五月上旬舉行。到弘前公園賞櫻，花落時可留意外濠水面鋪滿花瓣的花筏。",
+        "sourceLabel": "青森縣官方觀光網：弘前公園與弘前城",
+        "url": "https://aomori-tourism.com/spot/detail_205.html"
+      }
+    ]
+  },
+  "03": {
+    "code": "03",
+    "checkedOn": "2026-12-09",
+    "reading": "いわてけん",
+    "capital": "盛岡市",
+    "access": {
+      "text": "前往三陸海岸的淨土之濱，可從宮古站乘往奧淨土之濱的巴士，在「奧淨土之濱」站下車。亦可乘往宮古醫院的巴士，在「淨土之濱遊客中心」站下車後步行約15分鐘。",
+      "sourceLabel": "宮古市官方網站・淨土之濱交通",
+      "url": "https://www.city.miyako.iwate.jp/gyosei/soshiki/kanko/4/8/2/1/1154.html"
+    },
+    "items": [
+      {
+        "category": "festival",
+        "title": "盛岡三颯舞",
+        "text": "盛岡市區通常每年8月上旬舉行三颯舞夏祭。看舞者抱着太鼓邊打邊跳，也可留意各地傳統三颯舞團的不同舞步。",
+        "sourceLabel": "盛岡市官方網站・三颯舞",
+        "url": "https://www.city.morioka.iwate.jp/kanko_sports_bunka/rkeishi_bunkazai/rekishi/1022409/1022410/index.html"
+      },
+      {
+        "category": "food",
+        "title": "碗子蕎麥麵",
+        "text": "在盛岡或花卷品嚐碗子蕎麥麵，店員會接連添上小份麵條，配着口號招呼。吃飽時要蓋上碗蓋，才算結束這場熱情款待。",
+        "sourceLabel": "日本政府觀光局・岩手碗子蕎麥麵",
+        "url": "https://www.japan.travel/en/sg/story/unique-soba-eating-experience-iwate-prefecture/"
+      },
+      {
+        "category": "history",
+        "title": "中尊寺金色堂",
+        "text": "平泉町中尊寺的金色堂建於1124年，保留創建時的堂宇面貌。留意內外金箔與夜光貝螺鈿，感受平安時代佛教工藝。",
+        "sourceLabel": "中尊寺官方網站・金色堂",
+        "url": "https://www.chusonji.or.jp/know/konjikido.html"
+      },
+      {
+        "category": "craft",
+        "title": "岩鑄鐵器館",
+        "text": "盛岡市南仙北的岩鑄鐵器館可近距離看南部鐵器製造，留意澆鑄與漆着色工序。展示與賣店也能比較傳統及現代款式。",
+        "sourceLabel": "岩鑄官方網站・岩鑄鐵器館",
+        "url": "https://iwachu.co.jp/pages/about-tekkikan"
+      }
+    ]
+  },
+  "04": {
+    "code": "04",
+    "checkedOn": "2026-12-09",
+    "reading": "みやぎけん",
+    "capital": "仙台市",
+    "access": {
+      "text": "抵達仙台機場後，上航廈二樓經連絡橋到仙台空港站，乘仙台機場交通線前往JR仙台站，作為遊覽仙台市區的起點。",
+      "sourceLabel": "仙台機場：鐵路交通指南",
+      "url": "https://www.sendai-airport.co.jp/access/"
+    },
+    "items": [
+      {
+        "category": "festival",
+        "title": "仙台七夕祭",
+        "text": "仙台市中心商店街通常每年八月掛起大型七夕飾物。留意各店手工製作的和紙短冊與彩色吹流，沿拱廊慢慢欣賞。",
+        "sourceLabel": "宮城縣觀光聯盟：仙台七夕與松島夏旅",
+        "url": "https://www.miyagi-kankou.or.jp/theme/detail.php?id=15782"
+      },
+      {
+        "category": "food",
+        "title": "仙台炭烤牛舌",
+        "text": "到仙台站三樓牛舌通或市內專門店品嚐厚切炭烤牛舌。定食通常配麥飯與牛尾湯，各店調味和配菜各有特色。",
+        "sourceLabel": "宮城縣觀光聯盟：仙台七夕與松島夏旅",
+        "url": "https://www.miyagi-kankou.or.jp/theme/detail.php?id=15782"
+      },
+      {
+        "category": "walk",
+        "title": "松島海岸",
+        "text": "到松島町海岸欣賞日本三景之一的松島，海灣散布著二百六十多座島嶼。可從松島棧橋乘遊覽船，近看島嶼與曲折海岸。",
+        "sourceLabel": "宮城縣觀光聯盟：仙台七夕與松島夏旅",
+        "url": "https://www.miyagi-kankou.or.jp/theme/detail.php?id=15782"
+      },
+      {
+        "category": "castle",
+        "title": "仙台城跡",
+        "text": "仙台市青葉山的仙台城現為遺址，可看石垣與復建的脇櫓。在本丸跡的伊達政宗騎馬像旁，能俯瞰市區與太平洋。",
+        "sourceLabel": "仙台觀光國際協會：仙台城跡",
+        "url": "https://www.sentabi.jp/spots/60"
+      },
+      {
+        "category": "craft",
+        "title": "鳴子木芥子彩繪",
+        "text": "到大崎市鳴子溫泉的菅原屋，體驗木芥子人偶彩繪，也可親手車削木製身體。工匠會替完成的人偶上保護蠟，體驗須預約。",
+        "sourceLabel": "宮城縣官方觀光網：木芥子工坊體驗",
+        "url": "https://visitmiyagi.com/feature/kokeshi-doll-workshops/"
+      }
+    ]
+  },
+  "05": {
+    "code": "05",
+    "checkedOn": "2026-12-09",
+    "reading": "あきたけん",
+    "capital": "秋田市",
+    "access": {
+      "text": "從秋田機場乘機場巴士可到秋田站西口，進入秋田市區。前往仙北市角館，可在秋田站轉乘新幹線至角館站。",
+      "sourceLabel": "秋田機場｜交通指南",
+      "url": "https://www.akita-airport.com/pages/access"
+    },
+    "items": [
+      {
+        "category": "festival",
+        "title": "秋田竿燈祭",
+        "text": "通常每年8月在秋田市竿燈大通舉行。夜間看表演者平衡掛滿燈籠的長竹竿，燈火形似稻穗，寄託祈求豐收的心意。",
+        "sourceLabel": "秋田市觀光網站｜秋田竿燈祭",
+        "url": "https://www.akita-yulala.jp/en/festival/kanto-festival"
+      },
+      {
+        "category": "food",
+        "title": "大館米棒鍋",
+        "text": "到大館市品嚐米棒鍋：搗碎米飯串起烤製，再與比內地雞和蔬菜煮成鍋物。塗甜味噌烤的米棒也是當地吃法。",
+        "sourceLabel": "秋田縣官方觀光網站｜大館市米棒鍋",
+        "url": "https://akita-fun.jp/ike-ike-akita/detail1.html"
+      },
+      {
+        "category": "history",
+        "title": "男鹿生剝鬼館",
+        "text": "男鹿市真山的生剝鬼館展示面具與服裝，並以影片介紹習俗。鄰接的男鹿真山傳承館有實演，可近距離認識當地傳統。",
+        "sourceLabel": "秋田縣官方觀光網站｜生剝鬼館與男鹿真山傳承館",
+        "url": "https://akita-fun.jp/spots/17"
+      },
+      {
+        "category": "walk",
+        "title": "角館武家屋敷通",
+        "text": "在仙北市角館沿武家屋敷通散步，看看宅邸與櫻花樹。以防火空地分隔的武士內町與商人外町，仍保留昔日城下町格局。",
+        "sourceLabel": "田澤湖・角館觀光協會｜武家屋敷通",
+        "url": "https://tazawako-kakunodate.com/spots/5996/"
+      },
+      {
+        "category": "festival",
+        "title": "大曲花火競技大會",
+        "text": "通常每年8月在大仙市大曲的雄物川河畔舉行。全國花火師在此競技，除了各自作品，也可留意結合音樂與光影的大會花火。",
+        "sourceLabel": "秋田縣官方觀光網站｜全國花火競技大會",
+        "url": "https://akita-fun.jp/spots/48"
+      }
+    ]
+  },
+  "06": {
+    "code": "06",
+    "checkedOn": "2026-12-09",
+    "reading": "やまがたけん",
+    "capital": "山形市",
+    "access": {
+      "text": "從東根市的山形機場正門前乘空港接駁巴士，可直達 JR 山形站，前往山形市中心。接駁巴士毋須預約。",
+      "sourceLabel": "山形機場｜山形市內空港接駁巴士",
+      "url": "https://www.yamagata-airport.co.jp/access/liner_01.html"
+    },
+    "items": [
+      {
+        "category": "festival",
+        "title": "山形花笠祭",
+        "text": "通常每年八月在山形市中心舉行，舞者手持紅花裝飾的花笠巡遊。沿七日町通至文翔館前，可留意不同流派的轉笠舞姿。",
+        "sourceLabel": "山形縣官方觀光網｜山形花笠祭",
+        "url": "https://yamagatakanko.com/festivals/detail_2955.html"
+      },
+      {
+        "category": "season",
+        "title": "藏王樹冰",
+        "text": "冬季到山形市藏王地藏岳一帶，乘藏王纜車轉往地藏山頂站，看冰雪覆滿針葉樹的樹冰群。景觀會隨氣象條件變化。",
+        "sourceLabel": "山形縣官方觀光網｜藏王樹冰",
+        "url": "https://yamagatakanko.com/attractions/detail_2721.html"
+      },
+      {
+        "category": "food",
+        "title": "日本第一芋煮會",
+        "text": "通常每年九月在山形市馬見崎川河岸舉行，可品嘗秋季鄉土料理芋煮。現場用超過六米的大鍋配合重型機械烹煮。",
+        "sourceLabel": "山形縣官方觀光網｜日本第一芋煮會節",
+        "url": "https://yamagatakanko.com/festivals/detail_2957.html"
+      },
+      {
+        "category": "history",
+        "title": "山寺立石寺",
+        "text": "到山形市山寺立石寺，沿石階參拜松尾芭蕉留下蟬聲名句的古寺。五大堂可俯瞰山間田園，往奧之院共有一千零十五級石階。",
+        "sourceLabel": "山形縣官方觀光網｜山寺寶珠山立石寺",
+        "url": "https://yamagatakanko.com/attractions/detail_2352.html"
+      }
+    ]
+  },
+  "07": {
+    "code": "07",
+    "checkedOn": "2026-12-09",
+    "reading": "ふくしまけん",
+    "capital": "福島市",
+    "access": {
+      "text": "從東京站乘東北新幹線到郡山站。前往會津若松市，可在郡山站轉乘 JR 磐越西線，到會津若松站下車。",
+      "sourceLabel": "福島縣觀光物產交流協會交通指南",
+      "url": "https://fukushima.travel/page/access"
+    },
+    "items": [
+      {
+        "category": "festival",
+        "title": "相馬野馬追",
+        "text": "通常每年五月底舉行，主會場在南相馬市雲雀ヶ原祭場地。看甲冑騎馬武者競馬，並爭奪從空中落下的神旗。",
+        "sourceLabel": "南相馬市相馬野馬追指南",
+        "url": "https://www.city.minamisoma.lg.jp/tourist/events/nomaoi/index.html"
+      },
+      {
+        "category": "food",
+        "title": "喜多方拉麵",
+        "text": "到喜多方市吃粗捲麵，留意醬油湯底與各店不同的麵條口感。當地也有早上吃拉麵的「朝拉麵」習慣。",
+        "sourceLabel": "福島縣觀光物產交流協會初訪指南",
+        "url": "https://www.tif.ne.jp/jp/welcome.html"
+      },
+      {
+        "category": "castle",
+        "title": "鶴城紅瓦天守",
+        "text": "會津若松市鶴城的天守於一九六五年重建，並換回幕末樣式的紅瓦。館內介紹會津歷史，頂層可眺望城下町。",
+        "sourceLabel": "會津若松觀光局鶴城天守指南",
+        "url": "https://www.tsurugajo.com/tsurugajo/tensyukaku/"
+      },
+      {
+        "category": "craft",
+        "title": "土湯木芥子",
+        "text": "到福島市土湯溫泉看木芥子，辨認頭頂黑色蛇眼圈紋與紅色髮飾。溫泉街亦可體驗彩繪，沿途有足湯可歇腳。",
+        "sourceLabel": "福島縣觀光物產交流協會初訪指南",
+        "url": "https://www.tif.ne.jp/jp/welcome.html"
+      }
+    ]
+  },
+  "08": {
+    "code": "08",
+    "checkedOn": "2026-12-09",
+    "reading": "いばらきけん",
+    "capital": "水戶市",
+    "access": {
+      "text": "從東京上野站乘JR常磐線特急「Hitachi」可到水戶站；前往筑波市則可從秋葉原站乘筑波快線到筑波站。",
+      "sourceLabel": "日本政府觀光局・茨城縣交通指南",
+      "url": "https://www.japan.travel/en/destinations/kanto/ibaraki/"
+    },
+    "items": [
+      {
+        "category": "season",
+        "title": "國營常陸海濱公園",
+        "text": "到常陸那珂市的國營常陸海濱公園，春季看粉蝶花，秋季則有掃帚草與波斯菊。園內另有摩天輪與野餐空間。",
+        "sourceLabel": "國營常陸海濱公園・官方介紹",
+        "url": "https://www.hitachikaihin.jp/foreign-language/en/en.html"
+      },
+      {
+        "category": "food",
+        "title": "北茨城鮟鱇鍋",
+        "text": "到北茨城市品嚐鮟鱇鍋，以味噌和魚肝熬出濃厚湯底，魚身各部位口感不同。官方列出11月至3月為當造期。",
+        "sourceLabel": "北茨城市觀光協會・鮟鱇鍋介紹",
+        "url": "https://www.kitaibarakishi-kankokyokai.gr.jp/page/page000661.html"
+      },
+      {
+        "category": "festival",
+        "title": "水戶梅祭",
+        "text": "水戶市偕樂園與弘道館通常每年2月中旬至3月中旬舉辦梅祭。偕樂園約百個品種的梅花依早、中、晚花期接續綻放。",
+        "sourceLabel": "水戶觀光會議協會・水戶梅祭",
+        "url": "https://visitmito.jp/en/season/ume-festival-in-mito/"
+      },
+      {
+        "category": "walk",
+        "title": "袋田瀑布",
+        "text": "到大子町袋田瀑布，可經觀瀑隧道欣賞高120米的瀑布。秋季看溪谷紅葉，也可沿吊橋後的登山路走向上游生瀨瀑布。",
+        "sourceLabel": "大子町・袋田瀑布與生瀨瀑布",
+        "url": "https://www.town.daigo.ibaraki.jp/page/page001474.html"
+      },
+      {
+        "category": "craft",
+        "title": "笠間工藝之丘",
+        "text": "笠間市的笠間工藝之丘設有陶藝常設展與人間國寶作品展示室，也可參加笠間燒創作體驗，從器物認識當地陶藝。",
+        "sourceLabel": "茨城縣影視委員會・笠間工藝之丘",
+        "url": "https://www.ibarakiguide.jp/ibaraki-fc/location.php?mode=detail&code=186&page=52"
+      }
+    ]
+  },
+  "09": {
+    "code": "09",
+    "checkedOn": "2026-12-09",
+    "reading": "とちぎけん",
+    "capital": "宇都宮市",
+    "access": {
+      "text": "從東京都淺草站或新宿站乘鐵路前往東武日光站，可作為遊覽日光社寺的起點。",
+      "sourceLabel": "日本政府觀光局・日光交通指南",
+      "url": "https://www.japan.travel/en/destinations/kanto/tochigi/nikko-area/"
+    },
+    "items": [
+      {
+        "category": "food",
+        "title": "宇都宮餃子",
+        "text": "宇都宮市有多家餃子專門店，可品嚐薄皮煎餃。餡料常用豬肉和高麗菜，底部煎得香脆，上層仍柔軟。",
+        "sourceLabel": "日本政府觀光局・栃木地方料理",
+        "url": "https://www.japan.travel/en/ca/cuisine/kanto/tochigi/"
+      },
+      {
+        "category": "craft",
+        "title": "益子陶器市",
+        "text": "益子町通常在春季黃金週及十一月三日前後舉辦陶器市。攤位有日用杯盤與花器，也能直接與陶藝家交談。",
+        "sourceLabel": "益子町政府・益子陶器市",
+        "url": "https://www.town.mashiko.lg.jp/sp/page/page000110.html"
+      },
+      {
+        "category": "festival",
+        "title": "鹿沼秋祭",
+        "text": "秋季在鹿沼市今宮神社及周邊街區，看雕刻山車巡行。傍晚山車亮起提燈，並有稱為「ぶっつけ」的祭樂競演。",
+        "sourceLabel": "鹿沼市觀光協會・鹿沼秋祭",
+        "url": "https://kanuma-kanko.jp/purpose/%E9%B9%BF%E6%B2%BC%E7%A7%8B%E3%81%BE%E3%81%A4%E3%82%8A/"
+      },
+      {
+        "category": "season",
+        "title": "足利花卉公園藤花",
+        "text": "足利市的足利花卉公園，藤花通常於四月中旬至五月中旬開放。大藤棚與八十米白藤隧道是賞花重點。",
+        "sourceLabel": "足利花卉公園・藤花物語",
+        "url": "https://www.ashikaga.co.jp/season/season03.html"
+      }
+    ]
+  },
+  "10": {
+    "code": "10",
+    "checkedOn": "2026-12-09",
+    "reading": "ぐんまけん",
+    "capital": "前橋市",
+    "access": {
+      "text": "從東京站乘上越或北陸新幹線到高崎站，可作群馬南部行程的起點。前往草津溫泉，亦可從東京、新宿或澀谷站乘直達高速巴士。",
+      "sourceLabel": "群馬縣官方觀光指南｜前往群馬",
+      "url": "https://www.visit-gunma.jp/en/plan-your-trip/getting-to-gunma/"
+    },
+    "items": [
+      {
+        "category": "walk",
+        "title": "草津湯畑",
+        "text": "到草津町溫泉街中心的湯畑，看大量泉水湧出。沿周邊旅館街散步，再到御座之湯或大滝乃湯泡公共溫泉。",
+        "sourceLabel": "群馬縣官方觀光指南｜草津溫泉",
+        "url": "https://www.visit-gunma.jp/en/spots/kusatsu-onsen/"
+      },
+      {
+        "category": "food",
+        "title": "水澤烏冬",
+        "text": "到伊香保附近水澤觀音門前的烏冬街，試口感滑溜有嚼勁的冷烏冬。配醬油或芝麻蘸汁，也可加點舞茸天婦羅。",
+        "sourceLabel": "群馬縣官方觀光指南｜水澤烏冬",
+        "url": "https://www.visit-gunma.jp/en/discover/stories-and-guides/mizusawa-udon-discover-gunmas-famous-noodles/"
+      },
+      {
+        "category": "history",
+        "title": "富岡製糸場",
+        "text": "在富岡市參觀1872年創立的製絲工廠，如今是世界遺產。留意紅磚建築，認識日本明治時期的製絲現代化。",
+        "sourceLabel": "群馬縣官方觀光指南｜富岡製糸場",
+        "url": "https://www.visit-gunma.jp/en/spots/tomioka-silk-mill/"
+      },
+      {
+        "category": "festival",
+        "title": "高崎祭大花火大會",
+        "text": "高崎市烏川和田橋上游河岸是花火施放地點。2026年8月的官方介紹以短時間密集施放約一萬五千發為特色。",
+        "sourceLabel": "高崎祭官方網站｜大花火大會",
+        "url": "https://www.takasaki-matsuri.jp/oohanabi_taikai/"
+      },
+      {
+        "category": "craft",
+        "title": "高崎達摩",
+        "text": "在高崎市挑選手繪達摩，留意以鶴作眉、龜作鬍鬚的長壽圖案。傳統上先畫左眼許願，願望實現後再補右眼。",
+        "sourceLabel": "群馬縣官方觀光指南｜高崎達摩",
+        "url": "https://www.visit-gunma.jp/en/spots/takasaki-daruma/"
+      }
+    ]
+  },
+  "11": {
+    "code": "11",
+    "checkedOn": "2026-12-09",
+    "reading": "さいたまけん",
+    "capital": "埼玉市",
+    "access": {
+      "text": "從東京池袋站乘西武鐵道 Laview 特急到西武秩父站，可到秩父市中心遊覽；特急須預約座位。",
+      "sourceLabel": "日本觀光局：秩父夜祭交通指南",
+      "url": "https://www.japan.travel/en/spot/330/"
+    },
+    "items": [
+      {
+        "category": "festival",
+        "title": "秩父夜祭",
+        "text": "秩父市的秩父神社及市街通常每年12月舉行夜祭。六座華麗山車巡行，留意團子坂拉車上坡與冬夜花火。",
+        "sourceLabel": "埼玉縣物產觀光協會：秩父夜祭",
+        "url": "https://chocotabi-saitama.jp/spot/159300/"
+      },
+      {
+        "category": "craft",
+        "title": "大宮盆栽美術館",
+        "text": "到埼玉市大宮盆栽美術館，近看盆栽樹形與日式座敷的陳設方式；二樓露台可俯瞰盆栽庭園的整體布局。",
+        "sourceLabel": "埼玉市觀光國際協會：大宮盆栽美術館詳介",
+        "url": "https://www.stib.jp/saitamacity-visitorsguide/spots/learnmore_omiyabonsaiartmuseum/"
+      },
+      {
+        "category": "food",
+        "title": "浦和鰻魚蒲燒",
+        "text": "在埼玉市浦和找老店品嚐鰻魚蒲燒。這道料理承接江戶時代接待遊客的飲食傳統，可留意炭火與各店醬汁風味。",
+        "sourceLabel": "埼玉市觀光國際協會：浦和鰻魚",
+        "url": "https://visitsaitamacity.jp/gourmets/2"
+      },
+      {
+        "category": "castle",
+        "title": "川越城本丸御殿",
+        "text": "川越市保留1848年興建的本丸御殿部分建築，並非天守。入內可看主座敷與家老居室，了解藩政時期的空間配置。",
+        "sourceLabel": "埼玉市觀光國際協會：三市周遊指南",
+        "url": "https://visitsaitamacity.jp/features/22"
+      },
+      {
+        "category": "walk",
+        "title": "長瀞岩疊",
+        "text": "長瀞町的岩疊距長瀞站步行約五分鐘，可沿荒川欣賞岩石地景。秋季看溪谷紅葉，也可乘船從河上觀看兩岸景色。",
+        "sourceLabel": "埼玉縣物產觀光協會：長瀞溪谷與岩疊",
+        "url": "https://chocotabi-saitama.jp/spot/34447/"
+      }
+    ]
+  },
+  "12": {
+    "code": "12",
+    "checkedOn": "2026-12-09",
+    "reading": "ちばけん",
+    "capital": "千葉市",
+    "access": {
+      "text": "從千葉縣成田國際機場搭鐵路到 JR 成田站或京成成田站，再沿表參道步行至成田山新勝寺。前往香取市佐原，可在 JR 成田站轉乘成田線至佐原站。",
+      "sourceLabel": "千葉縣觀光物產協會・成田機場周邊指南",
+      "url": "https://www.visitchiba.jp/things/what-to-do-around-narita-airport/"
+    },
+    "items": [
+      {
+        "category": "festival",
+        "title": "佐原大祭",
+        "text": "香取市佐原通常每年七月及十月舉行大祭。掛有大型人偶與精緻木雕的山車穿行老街，伴隨佐原囃子的樂聲。",
+        "sourceLabel": "香取市・佐原大祭",
+        "url": "https://www.city.katori.lg.jp/sightseeing/matsuri/"
+      },
+      {
+        "category": "food",
+        "title": "房總生魚味噌泥",
+        "text": "到南房總市可試鄉土料理「なめろう」，將生竹莢魚與味噌、薑等藥味剁至黏稠；烤熟的版本稱為「さんが焼き」。",
+        "sourceLabel": "千葉縣觀光物產協會・なめろう料理特集",
+        "url": "https://maruchiba.jp/gourmet/feature/detail_454.html"
+      },
+      {
+        "category": "walk",
+        "title": "鋸山採石遺跡",
+        "text": "從富津市金谷出發登鋸山，可沿步道近看昔日採石留下的垂直岩壁。東京灣展望台能俯瞰海岸，山上亦有日本寺石佛。",
+        "sourceLabel": "千葉縣觀光物產協會・鋸山步道指南",
+        "url": "https://www.visitchiba.jp/things/mt-nokogiri-hiking-trail-guide/"
+      }
+    ]
+  },
+  "13": {
+    "code": "13",
+    "checkedOn": "2026-12-09",
+    "reading": "とうきょうと",
+    "capital": "新宿區",
+    "access": {
+      "text": "從羽田機場可乘京急線前往品川站，或乘東京單軌電車前往濱松町站。第1、2航廈的鐵路月台均在地下一樓。",
+      "sourceLabel": "羽田機場官方網站：鐵路與單軌電車",
+      "url": "https://tokyo-haneda.com/en/access/train/index.html"
+    },
+    "items": [
+      {
+        "category": "festival",
+        "title": "淺草三社祭",
+        "text": "台東區淺草神社的三社祭自江戶時代延續至今，可感受下町祭典氣氛。2026年一屆於5月15至17日舉行。",
+        "sourceLabel": "東京觀光財團：三社祭",
+        "url": "https://www.gotokyo.org/en/spot/ev030/index.html"
+      },
+      {
+        "category": "food",
+        "title": "月島文字燒街",
+        "text": "中央區月島的文字燒街聚集專門店，可在桌上鐵板親手烹調。麵糊配高麗菜與海鮮等材料，用小鏟品嚐東京地方滋味。",
+        "sourceLabel": "東京觀光財團：月島文字燒街",
+        "url": "https://www.gotokyo.org/en/spot/85/index.html"
+      },
+      {
+        "category": "history",
+        "title": "濱離宮恩賜庭園",
+        "text": "中央區濱離宮曾是德川將軍家的庭園，池水連通東京灣，隨潮汐漲退。可沿池散步，到中島茶屋喝抹茶。",
+        "sourceLabel": "東京觀光財團：濱離宮恩賜庭園",
+        "url": "https://www.gotokyo.org/en/spot/20/index.html"
+      },
+      {
+        "category": "people",
+        "title": "葛飾北齋的畫室",
+        "text": "墨田北齋美術館的常設展用原尺寸複製畫介紹葛飾北齋。看過浮世繪後，可走到畫室模型前，找出北齋和女兒一起工作的身影。",
+        "sourceLabel": "日本政府觀光局・墨田北齋美術館",
+        "url": "https://www.japan.travel/en/spot/1689/"
+      },
+      {
+        "category": "walk",
+        "title": "高尾山步道",
+        "text": "八王子市高尾山有難度不同的步道，也可搭纜車到半山再步行。途中參訪藥王院，留意寺內長鼻紅臉的天狗像。",
+        "sourceLabel": "東京觀光財團：高尾山及周邊指南",
+        "url": "https://www.gotokyo.org/en/destinations/outlying-area/mt-takao-and-around/index.html"
+      }
+    ]
+  },
+  "14": {
+    "code": "14",
+    "checkedOn": "2026-12-09",
+    "reading": "かながわけん",
+    "capital": "橫濱市",
+    "access": {
+      "text": "由位於東京都的羽田機場出發，可在羽田機場第1・第2航廈站或第3航廈站乘京急電鐵前往橫濱站，進入神奈川縣。",
+      "sourceLabel": "京急電鐵｜羽田機場鐵路交通",
+      "url": "https://www.keikyu.co.jp/visit/haneda-airport/access/train.html"
+    },
+    "items": [
+      {
+        "category": "food",
+        "title": "三崎鮪魚料理",
+        "text": "到三浦市三崎港一帶品嚐鮪魚料理。除了赤身與肥美腹肉，當地餐廳也料理魚的不同部位，例如烤鮪魚頭。",
+        "sourceLabel": "日本農林水產省｜神奈川鄉土料理",
+        "url": "https://www.maff.go.jp/e/policies/market/k_ryouri/areastory/1316/index.html"
+      },
+      {
+        "category": "festival",
+        "title": "湘南平塚七夕祭",
+        "text": "通常每年7月在平塚市中心舉行，以湘南星光商店街為主要會場。大型七夕飾物懸滿街道，部分高逾五米，晚上亮燈。",
+        "sourceLabel": "神奈川縣觀光協會｜湘南平塚七夕祭",
+        "url": "https://visitkanagawa.jp/destination/shonan-hiratsuka-tanabata-festival/1610"
+      },
+      {
+        "category": "craft",
+        "title": "畑宿寄木會館",
+        "text": "到箱根町畑宿寄木會館認識寄木細工。館內以工具與展板介紹製作過程，也可看製作示範或體驗拼製杯墊。",
+        "sourceLabel": "箱根町觀光協會｜畑宿寄木會館",
+        "url": "https://www.hakone.or.jp/5518"
+      },
+      {
+        "category": "castle",
+        "title": "小田原城天守",
+        "text": "小田原市的天守是1960年以鋼筋混凝土復建，外觀參照江戶時代模型與圖紙。館內介紹北條氏歷史，頂層可眺望相模灣。",
+        "sourceLabel": "小田原市｜小田原城天守閣",
+        "url": "https://odawaracastle.com/castlepark/tennsyukaku/"
+      }
+    ]
+  },
+  "15": {
+    "code": "15",
+    "checkedOn": "2026-12-09",
+    "reading": "にいがたけん",
+    "capital": "新潟市",
+    "access": {
+      "text": "從新潟機場可乘機場利木津巴士直達新潟站，車程約25分鐘；亦有一般路線巴士可選。",
+      "sourceLabel": "新潟機場・新潟站巴士交通",
+      "url": "https://www.niigata-airport.gr.jp/access/bus/"
+    },
+    "items": [
+      {
+        "category": "festival",
+        "title": "長岡大花火",
+        "text": "長岡市信濃川大手大橋一帶通常每年8月舉行大花火。留意紀念中越地震災後復興的「鳳凰」花火。",
+        "sourceLabel": "日本政府觀光局・長岡大花火",
+        "url": "https://www.japan.travel/en/spot/256/"
+      },
+      {
+        "category": "food",
+        "title": "布海苔蕎麥麵",
+        "text": "到小千谷市或十日町市嚐「へぎそば」。麵條以海藻布海苔黏合，分成一口份量排在方形木盤上。",
+        "sourceLabel": "新潟縣觀光協會・小千谷與十日町蕎麥麵特集",
+        "url": "https://niigata-kankou.or.jp/feature/hegisoba/"
+      },
+      {
+        "category": "history",
+        "title": "佐渡金山坑道",
+        "text": "到佐渡市下相川的佐渡金山走進採礦坑道。宗太夫坑以人偶重現採掘作業，道遊坑保留近代採礦設備。",
+        "sourceLabel": "佐渡觀光交流機構・史跡佐渡金山",
+        "url": "https://www.visitsado.com/spot/detail0098/"
+      },
+      {
+        "category": "walk",
+        "title": "彌彥神社",
+        "text": "彌彥村的彌彥神社位於彌彥山麓，可在老杉與古櫸環繞的境內散步。現有社殿於1916年重建。",
+        "sourceLabel": "彌彥觀光協會・彌彥神社",
+        "url": "https://www.e-yahiko.com/spot/yahikojinnja/"
+      }
+    ]
+  },
+  "16": {
+    "code": "16",
+    "checkedOn": "2026-12-09",
+    "reading": "とやまけん",
+    "capital": "富山市",
+    "access": {
+      "text": "從富山機場乘機場聯絡巴士可到富山站。前往五箇山相倉合掌聚落，可從高岡站或新高岡站乘「世界遺產巴士」。",
+      "sourceLabel": "富山縣觀光推進機構・五箇山交通指南",
+      "url": "https://www.info-toyama.com/stories/gokayama"
+    },
+    "items": [
+      {
+        "category": "season",
+        "title": "立山室堂雪壁",
+        "text": "立山町室堂的雪壁走廊，通常每年四月中旬至六月下旬開放步行。沿路近看高聳雪牆，越近季末高度越低。",
+        "sourceLabel": "富山縣官方觀光網站・立山黑部路線",
+        "url": "https://visit-toyama-japan.com/zh-TW/travel-inspiration/tateyama-kurobe-alpine-route"
+      },
+      {
+        "category": "festival",
+        "title": "越中八尾風之盆",
+        "text": "富山市八尾通常每年九月舉行風之盆。戴編笠的舞者隨胡弓與三味線沿街起舞，各町的服飾和舞步各有特色。",
+        "sourceLabel": "富山縣觀光推進機構・風之盆指南",
+        "url": "https://www.info-toyama.com/stories/owarakazenobon_toyama"
+      },
+      {
+        "category": "food",
+        "title": "富山灣鮨",
+        "text": "到富山市等地的加盟壽司店品嚐富山灣鮨，以當季地魚配縣產米。春夏可留意白蝦與螢烏賊，魚料隨季節更換。",
+        "sourceLabel": "富山縣觀光推進機構・富山灣鮨",
+        "url": "https://www.info-toyama.com/stories/toyamawan-sushi"
+      },
+      {
+        "category": "craft",
+        "title": "高岡錫飾手作",
+        "text": "高岡市金屋町的大寺幸八郎商店可體驗錫飾製作。剪裁錫條後敲出紋理，製成戒指或手鍊，也可看看附設畫廊。",
+        "sourceLabel": "富山縣官方觀光網站・高岡錫業工藝",
+        "url": "https://visit-toyama-japan.com/zh-TW/travel-inspiration/craft-of-takaoka-tin"
+      },
+      {
+        "category": "history",
+        "title": "五箇山合掌聚落",
+        "text": "南礪市五箇山的相倉與菅沼保留茅葺合掌家屋，至今仍有人居住。到聚落資料館看養蠶與製硝歷史，勿闖入民宅。",
+        "sourceLabel": "富山縣觀光推進機構・五箇山合掌聚落",
+        "url": "https://www.info-toyama.com/stories/gokayama"
+      }
+    ]
+  },
+  "17": {
+    "code": "17",
+    "checkedOn": "2026-12-09",
+    "reading": "いしかわけん",
+    "capital": "金澤市",
+    "access": {
+      "text": "從小松空港乘機場巴士可直達金澤站西口；前往金澤市中心香林坊，也可選擇該方向的機場巴士。出發前先確認當日路線與時刻。",
+      "sourceLabel": "小松空港：巴士交通",
+      "url": "https://www.komatsuairport.jp/access/bus.html"
+    },
+    "items": [
+      {
+        "category": "season",
+        "title": "兼六園雪吊",
+        "text": "冬季到金澤市兼六園，留意松樹上呈圓錐狀的雪吊繩索。這是保護枝條免被積雪壓斷的傳統技術，也是冬日庭園特色。",
+        "sourceLabel": "金澤市觀光協會：兼六園",
+        "url": "https://visitkanazawa.jp/en/attractions/detail_10106.html"
+      },
+      {
+        "category": "festival",
+        "title": "金澤百萬石祭",
+        "text": "初夏到金澤市感受百萬石祭，祭典紀念前田利家入城。百萬石行列是重點，並有延續數百年的金澤傳統行事。",
+        "sourceLabel": "金澤百萬石祭實行委員會",
+        "url": "https://100mangoku.net/"
+      },
+      {
+        "category": "food",
+        "title": "治部煮",
+        "text": "金澤市兼六園內的兼六亭供應治部煮御膳與名物治部蕎麥麵，可邊用餐邊欣賞園內噴水，把庭園散步與午餐連在一起。",
+        "sourceLabel": "金澤市觀光協會：兼六亭",
+        "url": "https://www.kanazawa-kankoukyoukai.or.jp/gourmet/detail_50070.html"
+      },
+      {
+        "category": "craft",
+        "title": "九谷燒美術館",
+        "text": "到加賀市大聖寺的石川縣九谷燒美術館，欣賞從古九谷起的彩繪瓷器。青手、色繪五彩與赤繪金襴分置不同展示空間。",
+        "sourceLabel": "石川縣觀光連盟：九谷燒美術館",
+        "url": "https://www.hot-ishikawa.jp/spot/detail_4601.html"
+      }
+    ]
+  },
+  "18": {
+    "code": "18",
+    "checkedOn": "2026-12-09",
+    "reading": "ふくいけん",
+    "capital": "福井市",
+    "access": {
+      "text": "從JR福井站轉乘越前鐵道勝山永平寺線，到終點勝山站下車，再搭巴士或的士前往勝山市的福井縣立恐龍博物館。",
+      "sourceLabel": "福井縣立恐龍博物館・交通指南",
+      "url": "https://www.dinosaur.pref.fukui.jp/visit/"
+    },
+    "items": [
+      {
+        "category": "food",
+        "title": "越前蟹",
+        "text": "冬季到越前町海岸沿線的食肆品嚐越前蟹，留意標示產地的黃色蟹牌。這是福井水揚的雄性雪蟹，蟹肉帶甜，蟹膏濃郁。",
+        "sourceLabel": "越前町觀光聯盟・越前蟹之町",
+        "url": "https://www.town-echizen.jp/about/feature.php?id=1"
+      },
+      {
+        "category": "festival",
+        "title": "三國祭",
+        "text": "坂井市三國神社的例祭，以約6.5米高的武者人偶山車為看點。山車伴隨笛子、太鼓與三味線的祭樂，巡行三國街巷。",
+        "sourceLabel": "福井縣觀光聯盟・三國祭",
+        "url": "https://www.fuku-e.com/event/detail_5285.html"
+      },
+      {
+        "category": "castle",
+        "title": "丸岡城",
+        "text": "坂井市丸岡城是日本現存十二天守之一，外觀兩層、內部三層。天守正進行大型修理，官方預計至2027年11月，出發前留意參觀公告。",
+        "sourceLabel": "福井縣觀光聯盟・丸岡城",
+        "url": "https://www.fuku-e.com/spot/detail_1018.html"
+      }
+    ]
+  },
+  "19": {
+    "code": "19",
+    "checkedOn": "2026-12-09",
+    "reading": "やまなしけん",
+    "capital": "甲府市",
+    "access": {
+      "text": "從東京都新宿站搭乘 JR 中央線特急列車，可到甲府站，適合作為甲府市區與周邊觀光的起點。",
+      "sourceLabel": "日本政府觀光局・甲府交通指南",
+      "url": "https://www.japan.travel/en/destinations/tokai/yamanashi/kofu-and-around/"
+    },
+    "items": [
+      {
+        "category": "walk",
+        "title": "精進湖子抱富士",
+        "text": "在富士河口湖町精進湖畔，看富士山與前方大室山重疊的「子抱富士」。這是富士五湖中最小的湖，適合湖畔散步與取景。",
+        "sourceLabel": "富士河口湖町官方觀光網・四湖巡遊",
+        "url": "https://fujisan.ne.jp/feature/806/"
+      },
+      {
+        "category": "food",
+        "title": "餺飥味噌麵鍋",
+        "text": "到甲府市或富士河口湖町品嚐餺飥（ほうとう），寬扁麵與南瓜等蔬菜一同煮進味噌湯。湯汁帶有蔬菜甜味，煮後略帶濃稠。",
+        "sourceLabel": "山梨觀光推進機構・餺飥名店指南",
+        "url": "https://www.yamanashi-kankou.jp/special/gourmet_hoto.html"
+      },
+      {
+        "category": "festival",
+        "title": "河口湖湖上祭",
+        "text": "富士河口湖町的河口湖湖上祭在夏季八月舉行，可到船津浜一帶觀賞湖上花火。連發花火照亮湖面，平浜停車場周邊亦有攤檔。",
+        "sourceLabel": "富士河口湖町官方觀光網・湖上花火特集",
+        "url": "https://fujisan.ne.jp/feature/804/"
+      },
+      {
+        "category": "craft",
+        "title": "甲州印傳博物館",
+        "text": "甲府市中央的印傳博物館設於印傳屋本店二樓，展示歷代皮革工藝作品。可留意甲州印傳在鹿皮上以漆描出紋樣的傳統技法。",
+        "sourceLabel": "山梨觀光推進機構・印傳博物館",
+        "url": "https://www.yamanashi-kankou.jp/kankou/spot/p1_4848.html"
+      },
+      {
+        "category": "history",
+        "title": "武田神社館跡",
+        "text": "甲府市武田神社建於躑躅崎館遺址，曾是武田信虎、信玄與勝賴三代施政之地。神社祭祀武田信玄，可從甲府站乘巴士前往。",
+        "sourceLabel": "山梨觀光推進機構・武田信玄歷史路線",
+        "url": "https://www.yamanashi-kankou.jp/course/study/013.html"
+      }
+    ]
+  },
+  "20": {
+    "code": "20",
+    "checkedOn": "2026-12-09",
+    "reading": "ながのけん",
+    "capital": "長野市",
+    "access": {
+      "text": "由信州松本機場乘機場接駁巴士到松本站，再步行約20分鐘到松本城。也可從松本站城口乘周遊巴士北路線，在「松本城・市役所前」下車。",
+      "sourceLabel": "松本城官方網站交通指南",
+      "url": "https://www.matsumoto-castle.jp/access"
+    },
+    "items": [
+      {
+        "category": "castle",
+        "title": "松本城現存天守",
+        "text": "松本市的國寶松本城保留現存五重六層木造天守。登樓只能走樓梯，內部階梯狹窄陡峭，宜穿方便步行的鞋。",
+        "sourceLabel": "松本市松本城參觀指南",
+        "url": "https://www.city.matsumoto.nagano.jp/soshiki/135/4118.html"
+      },
+      {
+        "category": "food",
+        "title": "戶隱蕎麥麵",
+        "text": "到長野市戶隱品嚐傳承自山岳修行文化的蕎麥麵。各店麵條粗細與蘸汁風味不同，適合選幾家比較。",
+        "sourceLabel": "戶隱觀光協會蕎麥麵指南",
+        "url": "https://togakushi-21.jp/spot/genre/soba/"
+      },
+      {
+        "category": "festival",
+        "title": "諏訪湖祭湖上花火",
+        "text": "諏訪市上諏訪溫泉的諏訪湖上通常每年8月舉行花火大會。留意湖面綻放的水上連發花火，四周山岳令聲響迴盪。",
+        "sourceLabel": "諏訪觀光協會諏訪湖花火介紹",
+        "url": "https://www.suwakanko.jp/story/hanabi-suwako/"
+      },
+      {
+        "category": "walk",
+        "title": "上高地自然研究路",
+        "text": "在上高地沿河童橋至大正池的自然研究路散步，可看梓川與燒岳。也可選林間木棧道，春季留意樹木萌芽。",
+        "sourceLabel": "上高地官方網站步道指南",
+        "url": "https://www.kamikochi.or.jp/enjoy/walking/"
+      },
+      {
+        "category": "history",
+        "title": "善光寺戒壇巡禮",
+        "text": "長野市善光寺的戒壇巡禮穿過瑠璃壇下方全黑的迴廊。參拜者摸索「極樂之鎖」，是與秘佛本尊結緣的宗教儀式。",
+        "sourceLabel": "善光寺官方網站內內陣介紹",
+        "url": "https://www.zenkoji.jp/about/nainaijin/"
+      }
+    ]
+  },
+  "21": {
+    "code": "21",
+    "checkedOn": "2026-12-09",
+    "reading": "ぎふけん",
+    "capital": "岐阜市",
+    "access": {
+      "text": "從名古屋站或岐阜站乘 JR 高山本線到高山站，可遊覽高山市。前往白川鄉則在高山巴士中心轉乘巴士。",
+      "sourceLabel": "日本政府觀光局・白川鄉交通",
+      "url": "https://www.japan.travel/en/spot/2031/"
+    },
+    "items": [
+      {
+        "category": "festival",
+        "title": "高山祭",
+        "text": "高山市通常每年四月與十月舉行高山祭，分別是日枝神社與櫻山八幡宮的祭典。重點是華麗祭典花車與祭禮巡遊。",
+        "sourceLabel": "飛驒・高山觀光會議協會・高山祭指南",
+        "url": "https://www.hidatakayama.or.jp/special/detail_55.html"
+      },
+      {
+        "category": "food",
+        "title": "飛驒牛",
+        "text": "高山市上三之町可品嚐飛驒牛：坂口屋以蝦餅盛載握壽司，久田屋則供應飛驒牛朴葉味噌，適合古街散步時用餐。",
+        "sourceLabel": "飛驒・高山觀光會議協會・古街美食專題",
+        "url": "https://www.hidatakayama.or.jp/special/detail_131.html"
+      },
+      {
+        "category": "festival",
+        "title": "郡上舞",
+        "text": "郡上市八幡町通常每年七月中旬至九月上旬舉行郡上舞。遊客可與居民圍圈共舞，盂蘭盆節期間另有徹夜舞蹈。",
+        "sourceLabel": "岐阜縣觀光聯盟・郡上舞",
+        "url": "https://www.kankou-gifu.jp/spot/detail_1157.html"
+      },
+      {
+        "category": "craft",
+        "title": "美濃和紙",
+        "text": "美濃市板取川畔的美濃和紙之里會館設有和紙展覽，可預約以真正造紙工具體驗手抄紙，認識延續千年的工藝。",
+        "sourceLabel": "岐阜縣觀光聯盟・美濃和紙專題",
+        "url": "https://www.kankou-gifu.jp/article/detail_6.html"
+      }
+    ]
+  },
+  "22": {
+    "code": "22",
+    "checkedOn": "2026-12-09",
+    "reading": "しずおかけん",
+    "capital": "靜岡市",
+    "access": {
+      "text": "從富士山靜岡機場乘搭靜鐵 Justline 機場巴士，可直達靜岡站及新靜岡，適合以靜岡市區為行程起點。",
+      "sourceLabel": "富士山靜岡機場・靜岡站巴士交通",
+      "url": "https://www.mtfuji-shizuokaairport.jp/access/bus-train/shizuokasta02/"
+    },
+    "items": [
+      {
+        "category": "walk",
+        "title": "三保松原",
+        "text": "到靜岡市清水區沿海松林散步，欣賞松原與富士山同框的景色。「羽衣之松」是天女羽衣傳說的舞台。",
+        "sourceLabel": "三保松原官方網站・三保松原介紹",
+        "url": "https://miho-no-matsubara.jp/about/"
+      },
+      {
+        "category": "festival",
+        "title": "濱松祭",
+        "text": "濱松市通常在春末黃金週舉行祭典，白天看巨型風箏以摩擦切斷對手風箏線，晚上欣賞精雕花車巡遊。",
+        "sourceLabel": "日本政府觀光局・濱松祭",
+        "url": "https://www.japan.travel/en/spot/2043/"
+      },
+      {
+        "category": "food",
+        "title": "由比櫻花蝦",
+        "text": "到靜岡市由比漁港的「浜のかきあげや」，品嚐漁協直營食堂的櫻花蝦炸餅；春秋漁期還有曬蝦風景。",
+        "sourceLabel": "靜岡縣美食旅遊・天日乾燥與櫻花蝦",
+        "url": "https://shizuoka-gastronomy.jp/area-guide/shizuoka/"
+      },
+      {
+        "category": "history",
+        "title": "茶之都博物館",
+        "text": "島田市金谷的茶之都博物館介紹茶的產業、歷史與文化。可參加茶飲比較、抹茶研磨或茶道體驗。",
+        "sourceLabel": "島田市觀光協會・富士之國茶之都博物館",
+        "url": "https://shimada-ta.jp/tourist/fujinokuni-tea-museum/"
+      }
+    ]
+  },
+  "23": {
+    "code": "23",
+    "checkedOn": "2026-12-09",
+    "reading": "あいちけん",
+    "capital": "名古屋市",
+    "access": {
+      "text": "由中部國際機場乘名鐵μ-SKY或特急到名鐵名古屋站；站區可轉乘JR、近鐵及地下鐵東山線或櫻通線。",
+      "sourceLabel": "名古屋市官方觀光網｜中部國際機場交通",
+      "url": "https://www.nagoya-info.jp/access/centrair/"
+    },
+    "items": [
+      {
+        "category": "festival",
+        "title": "犬山祭",
+        "text": "犬山市城下町通常每年4月首個週末舉行犬山祭。十三輛三層車山奉納機關人偶，入夜點亮提燈巡行。",
+        "sourceLabel": "犬山市觀光協會｜犬山祭",
+        "url": "https://inuyama.gr.jp/event/detail/1/"
+      },
+      {
+        "category": "food",
+        "title": "鰻魚飯三吃",
+        "text": "到名古屋市品嘗切成細條的蒲燒鰻魚飯。先吃原味，再加佐料，最後沖入高湯或茶，體會三種吃法。",
+        "sourceLabel": "名古屋市官方觀光網｜名古屋美食",
+        "url": "https://www.nagoya-info.jp/gourmet/digest/"
+      },
+      {
+        "category": "craft",
+        "title": "有松鳴海絞染",
+        "text": "名古屋市綠區的有松・鳴海絞會館展示絞染歷史，並有現場示範。想親手製作，可預約絞染體驗。",
+        "sourceLabel": "愛知縣官方觀光網｜有松・鳴海絞會館",
+        "url": "https://aichinow.pref.aichi.jp/spots/detail/1987/"
+      },
+      {
+        "category": "castle",
+        "title": "國寶犬山城",
+        "text": "犬山市的犬山城保留現存木造天守，城內可留意古木材與地板細節。登上最上層迴廊，眺望木曾川。",
+        "sourceLabel": "犬山市觀光協會｜國寶犬山城",
+        "url": "https://inuyama.gr.jp/experience/detail/1/"
+      },
+      {
+        "category": "history",
+        "title": "博物館明治村",
+        "text": "犬山市內山的明治村是野外博物館，移築保存明治時代建築。沿園區步行，近看近代建築的不同面貌。",
+        "sourceLabel": "愛知縣官方觀光網｜犬山市歷史文化特集",
+        "url": "https://aichinow.pref.aichi.jp/features/detail/173/"
+      }
+    ]
+  },
+  "24": {
+    "code": "24",
+    "checkedOn": "2026-12-09",
+    "reading": "みえけん",
+    "capital": "津市",
+    "access": {
+      "text": "從名古屋站乘近鐵特急或 JR 快速「三重」號前往伊勢市站，適合作為遊覽伊勢的起點。從大阪難波站亦可乘近鐵特急到伊勢市站。",
+      "sourceLabel": "伊勢市觀光協會｜交通指南",
+      "url": "https://en.ise-kanko.jp/access/"
+    },
+    "items": [
+      {
+        "category": "history",
+        "title": "伊勢神宮",
+        "text": "到伊勢市參拜，按傳統先走外宮，再往五十鈴川畔的內宮。沿參道感受神宮森林，留意兩宮分別祭祀豐受大御神與天照大御神。",
+        "sourceLabel": "伊勢神宮｜初訪神宮指南",
+        "url": "https://www.isejingu.or.jp/first/beginner.html"
+      },
+      {
+        "category": "food",
+        "title": "松阪牛壽喜燒",
+        "text": "到松阪市魚町的牛銀本店品嚐松阪牛壽喜燒。加熱後的甘甜肉香與入口融化的脂肪，是這款地方和牛值得細味之處。",
+        "sourceLabel": "三重縣觀光連盟｜松阪牛專頁",
+        "url": "https://www.kankomie.or.jp/special/matsusakaushi"
+      },
+      {
+        "category": "festival",
+        "title": "桑名石取祭",
+        "text": "桑名市通常每年八月第一個星期日及前一天舉行石取祭。到春日神社周邊看華麗祭車巡行，聽鉦與太鼓交織的響亮囃子。",
+        "sourceLabel": "三重縣觀光連盟｜桑名石取祭介紹",
+        "url": "https://www.kankomie.or.jp/report/1525"
+      },
+      {
+        "category": "castle",
+        "title": "伊賀上野城",
+        "text": "伊賀市上野公園的三層天守是昭和時期建造的模擬天守。可留意約三十米高的內堀石垣，並入內欣賞著名畫家的天井畫。",
+        "sourceLabel": "津市觀光協會｜伊賀上野城",
+        "url": "https://tsukanko.jp/spot/s925/"
+      }
+    ]
+  },
+  "25": {
+    "code": "25",
+    "checkedOn": "2026-12-09",
+    "reading": "しがけん",
+    "capital": "大津市",
+    "access": {
+      "text": "由京都站搭乘 JR 前往大津站，可從大津開始遊覽滋賀縣。",
+      "sourceLabel": "滋賀縣官方觀光手冊・交通指南",
+      "url": "https://www.pref.shiga.lg.jp/documents/2481/4016082.pdf"
+    },
+    "items": [
+      {
+        "category": "food",
+        "title": "近江牛",
+        "text": "近江八幡站至八幡堀周邊可找近江牛料理，從牛排到壽喜燒都有選擇。留意肉脂的甘味，也可配當地名物赤蒟蒻。",
+        "sourceLabel": "近江八幡市官方觀光站・近江牛午餐",
+        "url": "https://www.omi8.com/stories/detail_56.html"
+      },
+      {
+        "category": "festival",
+        "title": "大津祭",
+        "text": "通常每年十月在大津市天孫神社及舊市街舉行，十三座曳山巡行。留意沿途的機關人偶表演，宵宮則可看提燈裝飾。",
+        "sourceLabel": "滋賀縣觀光政策局・大津祭介紹",
+        "url": "https://www.pref.shiga.lg.jp/sa00/report/34165.html"
+      },
+      {
+        "category": "walk",
+        "title": "八幡堀",
+        "text": "在近江八幡市沿八幡堀石板步道散步，看白壁土藏與舊民宅。這條水路曾連接城下町與琵琶湖，也可乘船欣賞兩岸。",
+        "sourceLabel": "近江八幡市官方觀光站・八幡堀",
+        "url": "https://www.omi8.com/stories/detail_141.html"
+      },
+      {
+        "category": "craft",
+        "title": "信樂燒與陶藝之森",
+        "text": "到甲賀市信樂町的縣立陶藝之森，看陶藝美術館及大型戶外作品。信樂產業展示館設有信樂燒商店與藝廊，可挑選陶器。",
+        "sourceLabel": "琵琶湖觀光局・滋賀縣立陶藝之森",
+        "url": "https://www.biwako-visitors.jp/spot/detail/706/"
+      }
+    ]
+  },
+  "26": {
+    "code": "26",
+    "checkedOn": "2026-12-09",
+    "reading": "きょうとふ",
+    "capital": "京都市",
+    "access": {
+      "text": "從位於大阪府的關西國際機場，可在關西機場站搭乘JR特急HARUKA直達京都站，作為遊覽京都市的起點。",
+      "sourceLabel": "JR西日本：HARUKA交通指南",
+      "url": "https://www.westjr.co.jp/travel-information/en/tickets-passes/oneway/haruka/"
+    },
+    "items": [
+      {
+        "category": "festival",
+        "title": "祇園祭",
+        "text": "京都市通常每年7月舉行八坂神社的祇園祭。山鉾巡行經過市中心街道，宵山則可看燈籠裝飾並聽祇園囃子。",
+        "sourceLabel": "京都市官方旅遊指南：祇園祭",
+        "url": "https://kyoto.travel/en/travel-inspiration/gion-matsuri-festival/"
+      },
+      {
+        "category": "food",
+        "title": "宇治茶匠之館",
+        "text": "到宇治市宇治川旁的匠之館，可品嘗玉露、抹茶或煎茶配茶點，也能在日本茶導師指導下學習泡茶。",
+        "sourceLabel": "京都府官方旅遊網站：宇治茶道場匠之館",
+        "url": "https://www.kyototourism.org/zh-hant/sightseeing/32731/"
+      },
+      {
+        "category": "walk",
+        "title": "天橋立松林沙洲",
+        "text": "到宮津市天橋立沿松林沙洲散步或騎單車，可近看白沙與海岸。登上傘松公園或天橋立View Land則能俯瞰全景。",
+        "sourceLabel": "京都府官方旅遊網站：天橋立",
+        "url": "https://www.kyototourism.org/zh-hant/sightseeing/829/"
+      },
+      {
+        "category": "walk",
+        "title": "伊根舟屋",
+        "text": "伊根町灣岸的舟屋把一樓泊船處與二樓生活空間結合。可沿街散步或乘船看聚落，多數仍是民居，請勿擅自進入。",
+        "sourceLabel": "京都府官方旅遊網站：海之京都景點與行程",
+        "url": "https://www.kyototourism.org/zh-hant/column/10030/"
+      },
+      {
+        "category": "castle",
+        "title": "福知山城",
+        "text": "福知山市的天守於1986年重建，並非現存古天守；內部是鄉土資料館。城址仍可看石垣與豐磐之井。",
+        "sourceLabel": "京都府官方旅遊網站：福知山城",
+        "url": "https://www.kyototourism.org/zh-hant/sightseeing/802/"
+      },
+      {
+        "category": "craft",
+        "title": "丹後縮緬街道",
+        "text": "與謝野町的縮緬街道保留傳統老屋、工廠與店面。沿街步行，可認識當地延續約300年的和服絲織品生產文化。",
+        "sourceLabel": "京都府官方旅遊網站：海之京都景點與行程",
+        "url": "https://www.kyototourism.org/zh-hant/column/10030/"
+      }
+    ]
+  },
+  "27": {
+    "code": "27",
+    "checkedOn": "2026-12-09",
+    "reading": "おおさかふ",
+    "capital": "大阪市",
+    "access": {
+      "text": "從關西國際機場前往大阪市難波，可在第一航廈二樓外的南海關西機場站乘搭南海電鐵。",
+      "sourceLabel": "關西國際機場｜前往難波站",
+      "url": "https://www.kansai-airport.or.jp/en/faq/2721"
+    },
+    "items": [
+      {
+        "category": "festival",
+        "title": "天神祭",
+        "text": "大阪市的天神祭通常每年七月舉行，以大阪天滿宮和大川為中心。看點是神轎巡行、夜間船渡御與河上花火。",
+        "sourceLabel": "日本政府觀光局｜天神祭",
+        "url": "https://www.japan.travel/en/spot/30/"
+      },
+      {
+        "category": "food",
+        "title": "道頓堀章魚燒",
+        "text": "到大阪市道頓堀的粉食博物館品嚐章魚燒，觀看師傅製作。館內亦介紹粉食與醬汁歷史，可體驗製作章魚燒食品模型。",
+        "sourceLabel": "大阪觀光局｜道頓堀粉食博物館",
+        "url": "https://osaka-info.jp/spot/dotonbori-konamon-museum/"
+      },
+      {
+        "category": "castle",
+        "title": "大阪城天守閣",
+        "text": "大阪市大阪城現今的天守閣於一九三一年復建，並非現存古天守。館內展示豐臣秀吉與城郭歷史，八樓可眺望城公園。",
+        "sourceLabel": "大阪城天守閣｜官方導覽",
+        "url": "https://www.osakacastle.net/pdf/leaflet/english_202604.pdf"
+      },
+      {
+        "category": "season",
+        "title": "箕面公園紅葉",
+        "text": "箕面市的箕面公園可沿鋪設步道走向瀑布，秋季看紅葉映襯水流。途中可停留瀧安寺，並嚐裹粉油炸的楓葉點心。",
+        "sourceLabel": "日本政府觀光局｜箕面公園",
+        "url": "https://www.japan.travel/en/spot/1080/"
+      },
+      {
+        "category": "craft",
+        "title": "堺傳匠館刃物",
+        "text": "到堺市堺傳匠館看廚刀的歷史與製造工序，留意以刀具材料製成的吊燈。館內亦展示注染工藝，一樓可選購堺刃物。",
+        "sourceLabel": "大阪觀光局｜堺傳匠館",
+        "url": "https://osaka-info.jp/spot/sakai-traditional-crafts-museum/"
+      }
+    ]
+  },
+  "28": {
+    "code": "28",
+    "checkedOn": "2026-12-09",
+    "reading": "ひょうごけん",
+    "capital": "神戶市",
+    "access": {
+      "text": "從神戶機場乘 Port Liner（港灣人工島線）可直達神戶市中心的三宮站，適合作為市區旅程起點。",
+      "sourceLabel": "神戶機場・Port Liner 交通指南",
+      "url": "https://www.kairport.co.jp/access/portliner"
+    },
+    "items": [
+      {
+        "category": "food",
+        "title": "明石燒",
+        "text": "到明石市品嚐當地稱為「玉子燒」的明石燒。鬆軟的蛋香麵糊包着章魚，以高湯蘸食，與淋醬汁的章魚燒吃法不同。",
+        "sourceLabel": "明石觀光協會・明石燒介紹",
+        "url": "https://www.yokoso-akashi.jp/akashi/akashi-yaki.html"
+      },
+      {
+        "category": "festival",
+        "title": "灘之打鬥祭",
+        "text": "姬路市白濱町的松原八幡神社通常每年十月舉行秋祭。重點是三座神轎互相碰撞的神事，以及七台華麗祭典屋台巡行。",
+        "sourceLabel": "兵庫縣觀光本部・灘之打鬥祭",
+        "url": "https://www.hyogo-tourism.jp/event/detail_2039.html"
+      },
+      {
+        "category": "walk",
+        "title": "城崎溫泉街",
+        "text": "豐岡市城崎溫泉的大谿川兩岸散布日式旅館，可穿浴衣沿河散步。鎮內七座公共浴場是特色，也有可歇腳的足湯。",
+        "sourceLabel": "日本政府觀光局・城崎溫泉",
+        "url": "https://www.japan.travel/en/spot/2005/"
+      }
+    ]
+  },
+  "29": {
+    "code": "29",
+    "checkedOn": "2026-12-09",
+    "reading": "ならけん",
+    "capital": "奈良市",
+    "access": {
+      "text": "從近鐵奈良站向東步行可到奈良公園。從JR奈良站沿三條通步行約20分鐘亦可抵達，或改乘市內巴士前往。",
+      "sourceLabel": "奈良縣官方旅遊指南・奈良公園交通",
+      "url": "https://www.visitnara.jp/destinations/area/nara-park/"
+    },
+    "items": [
+      {
+        "category": "history",
+        "title": "東大寺與奈良公園",
+        "text": "奈良市的東大寺可看約15米高的大佛與南大門金剛力士像。寺院周邊的奈良公園有野生鹿自由走動。",
+        "sourceLabel": "奈良縣官方旅遊指南・奈良公園",
+        "url": "https://www.visitnara.jp/destinations/area/nara-park/"
+      },
+      {
+        "category": "festival",
+        "title": "若草山燒山",
+        "text": "奈良市若草山通常每年1月舉行燒山，先放花火，再點燃山坡草地。冬夜可見火光照亮山形。",
+        "sourceLabel": "奈良縣觀光協會・若草山燒山",
+        "url": "https://yamatoji.nara-kankou.or.jp/02nature/01mountain/01north_area/wakakusayama/event/wa19m8mbht/"
+      },
+      {
+        "category": "food",
+        "title": "柿葉壽司",
+        "text": "奈良市東向中町的田中奈良本店供應柿葉壽司，後方茶室可配柿葉茶享用。店內也售五條地區的柿乾等土產。",
+        "sourceLabel": "奈良縣官方旅遊指南・田中奈良本店",
+        "url": "https://www.visitnara.jp/venues/D00067/"
+      },
+      {
+        "category": "season",
+        "title": "吉野山櫻花",
+        "text": "春天到吉野山看滿山櫻花，下千本至奧千本分區錯開綻放。可沿山路散步，順訪金峯山寺等修驗道聖地。",
+        "sourceLabel": "日本政府觀光局・吉野山",
+        "url": "https://www.japan.travel/en/spot/985/"
+      },
+      {
+        "category": "walk",
+        "title": "奈良町町家",
+        "text": "奈良市奈良町保留窄巷與商人町家，部分改為咖啡店和小店。到百年町家「奈良町熱鬧之家」可看昔日生活空間。",
+        "sourceLabel": "日本政府觀光局・奈良町",
+        "url": "https://www.japan.travel/en/spot/2001/"
+      }
+    ]
+  },
+  "30": {
+    "code": "30",
+    "checkedOn": "2026-12-09",
+    "reading": "わかやまけん",
+    "capital": "和歌山市",
+    "access": {
+      "text": "由大阪府的關西國際機場搭 JR 關西機場線至日根野站，轉阪和線前往和歌山站。搭南海電鐵則在泉佐野站轉車，抵達和歌山市站。",
+      "sourceLabel": "關西國際機場・前往和歌山交通指南",
+      "url": "https://www.kansai-airport.or.jp/en/explorekansai/wakayama/22146"
+    },
+    "items": [
+      {
+        "category": "walk",
+        "title": "熊野古道大門坂",
+        "text": "在那智勝浦町沿長滿青苔的石階穿過古杉林，再往熊野那智大社與那智瀑布。全程多上坡階梯，宜穿防滑步行鞋。",
+        "sourceLabel": "和歌山縣官方觀光網站・大門坂步行路線",
+        "url": "https://visitwakayama.jp/en/itineraries/detail_34.html"
+      },
+      {
+        "category": "festival",
+        "title": "那智扇祭",
+        "text": "那智勝浦町的熊野那智大社通常每年七月舉行扇祭。扇神輿往那智瀑布前進，十二支大火把以火焰迎接並淨化神輿。",
+        "sourceLabel": "和歌山縣觀光聯盟・那智扇祭",
+        "url": "https://www.wakayama-kanko.or.jp/events/detail_79.html"
+      },
+      {
+        "category": "food",
+        "title": "和歌山拉麵",
+        "text": "到和歌山市老店吃當地稱為「中華そば」的拉麵，留意醬油與豚骨的湯底風味。部分店桌上另備早馴壽司和水煮蛋。",
+        "sourceLabel": "和歌山縣觀光聯盟・和歌山拉麵特色",
+        "url": "https://www.wakayama-kanko.or.jp/features/detail_616.html"
+      },
+      {
+        "category": "history",
+        "title": "高野山金剛峯寺",
+        "text": "高野町的金剛峯寺是高野山真言宗總本山，可看彩繪襖門與蟠龍庭石庭。山上也有寺院宿坊，可體驗抄經或禪修。",
+        "sourceLabel": "和歌山縣官方觀光網站・高野山",
+        "url": "https://visitwakayama.jp/en/stories/koyasan"
+      },
+      {
+        "category": "castle",
+        "title": "和歌山城",
+        "text": "和歌山市的天守在戰火中焚毀，現為戰後復建，館內展示武具與甲冑。岡口門則是少數保存至今的原有建築。",
+        "sourceLabel": "日本政府觀光局・和歌山城",
+        "url": "https://www.japan.travel/en/spot/957/"
+      }
+    ]
+  },
+  "31": {
+    "code": "31",
+    "checkedOn": "2026-12-09",
+    "reading": "とっとりけん",
+    "capital": "鳥取市",
+    "access": {
+      "text": "從鳥取砂丘柯南機場搭接駁巴士到 JR 鳥取站，再於北口巴士總站轉乘鳥取砂丘線。到「砂丘會館（鳥取砂丘）」站下車，步行幾分鐘即可到砂丘。",
+      "sourceLabel": "鳥取市觀光網站｜鳥取站與機場往砂丘交通",
+      "url": "https://www.torican.jp/en/feature/busstop"
+    },
+    "items": [
+      {
+        "category": "people",
+        "title": "水木茂與《鬼太郎》",
+        "text": "由境港站沿妖怪銅像走到水木茂紀念館。常設展從他的童年漫畫說起，再帶你走進《鬼太郎》的妖怪世界。",
+        "sourceLabel": "鳥取縣觀光連盟・水木茂紀念館",
+        "url": "https://www.tottori-guide.jp/tourism/tour/view/1078"
+      },
+      {
+        "category": "food",
+        "title": "境港松葉蟹",
+        "text": "到境港市的境港水產物直賣中心找松葉蟹與紅楚蟹。市場旁有海鮮食堂，也設有可即場享用購入食品的用餐區。",
+        "sourceLabel": "境港水產物直賣中心",
+        "url": "https://sanmaki-direct.jp/"
+      },
+      {
+        "category": "festival",
+        "title": "鳥取香香傘舞祭",
+        "text": "鳥取市若櫻街道一帶通常於每年八月中旬舉行傘舞祭。舞蹈由因幡傘舞改編，彩傘與鈴聲是主要看點。",
+        "sourceLabel": "鳥取縣官方觀光指南｜香香祭",
+        "url": "https://www.tottori-tour.jp/en/sightseeing/772/"
+      },
+      {
+        "category": "history",
+        "title": "倉吉白壁土藏群",
+        "text": "沿倉吉市玉川散步，看看江戶與明治時期留下的白壁倉庫、紅色石州瓦及石橋。舊倉庫與町家也改作商店和咖啡店。",
+        "sourceLabel": "倉吉觀光 MICE 協會｜白壁土藏群",
+        "url": "https://www.kurayoshi-kankou.jp/kurayoshi_area/shirakabedozogun/"
+      }
+    ]
+  },
+  "32": {
+    "code": "32",
+    "checkedOn": "2026-12-09",
+    "reading": "しまねけん",
+    "capital": "松江市",
+    "access": {
+      "text": "從出雲緣結機場可搭空港連絡巴士到 JR 松江站或 JR 出雲市站；前往出雲大社也有機場接駁巴士，可按目的地選線。",
+      "sourceLabel": "出雲緣結機場｜公共交通指南",
+      "url": "https://www.izumo-airport.co.jp/airport-guide/traffic"
+    },
+    "items": [
+      {
+        "category": "history",
+        "title": "出雲大社",
+        "text": "到出雲市大社町參訪供奉大國主大神的出雲大社。留意國寶本殿的大社造建築，以及神樂殿懸掛的巨大注連繩。",
+        "sourceLabel": "島根縣官方觀光網｜松江與出雲路線",
+        "url": "https://www.kankou-shimane.com/en/modelcourses/9639"
+      },
+      {
+        "category": "food",
+        "title": "出雲蕎麥麵",
+        "text": "出雲市大社町的神門通及周邊可吃到出雲蕎麥麵，色深而香氣濃。冷割子或熱釜揚款，都把醬汁直接淋在麵上吃。",
+        "sourceLabel": "島根縣官方觀光網｜出雲大社周邊美食",
+        "url": "https://www.kankou-shimane.com/pickup/29799.html"
+      },
+      {
+        "category": "festival",
+        "title": "石見神樂",
+        "text": "石見地方每年九至十一月的秋祭盛行奉納神樂，以華麗衣裝演繹神話。大田市溫泉津的龍御前神社也有夜神樂公演。",
+        "sourceLabel": "島根縣官方觀光網｜石見神樂觀賞指南",
+        "url": "https://www.kankou-shimane.com/pickup/6770.html"
+      },
+      {
+        "category": "festival",
+        "title": "松江水鄉祭花火",
+        "text": "松江市宍道湖東岸可觀賞湖上花火，亮點是夜空與湖面的倒影。二〇二六年活動於八月一至二日舉行。",
+        "sourceLabel": "島根縣官方觀光網｜松江水鄉祭2026",
+        "url": "https://www.kankou-shimane.com/events/43924"
+      },
+      {
+        "category": "walk",
+        "title": "鹽見繩手",
+        "text": "沿松江城北側護城河走鹽見繩手，欣賞老松與城下町建築。途中可到武家屋敷，或順訪小泉八雲紀念館與舊居。",
+        "sourceLabel": "島根縣官方觀光網｜松江與出雲路線",
+        "url": "https://www.kankou-shimane.com/en/modelcourses/9639"
+      }
+    ]
+  },
+  "33": {
+    "code": "33",
+    "checkedOn": "2026-12-09",
+    "reading": "おかやまけん",
+    "capital": "岡山市",
+    "access": {
+      "text": "從岡山桃太郎機場可乘機場巴士到岡山站西口；前往倉敷市則可選往倉敷站北口的機場巴士。",
+      "sourceLabel": "岡山桃太郎機場｜巴士交通",
+      "url": "https://www.okayama-airport.org/access/bus"
+    },
+    "items": [
+      {
+        "category": "walk",
+        "title": "倉敷美觀地區",
+        "text": "到倉敷市沿柳樹河岸散步，看江戶至明治時期的商家與倉庫。舊建築如今設有店舖和咖啡館，也可乘小舟看街景。",
+        "sourceLabel": "日本政府觀光局｜倉敷",
+        "url": "https://www.japan.travel/en/destinations/chugoku/okayama/kurashiki/"
+      },
+      {
+        "category": "food",
+        "title": "岡山散壽司",
+        "text": "到岡山市所在的備前地區品嚐散壽司，留意瀨戶內海魚鮮與蔬菜鋪滿飯面的做法。這是祭典與喜慶場合的鄉土料理。",
+        "sourceLabel": "日本農林水產省｜岡山鄉土料理",
+        "url": "https://www.maff.go.jp/e/policies/market/k_ryouri/areastory/1459/index.html"
+      },
+      {
+        "category": "festival",
+        "title": "Uraja 舞祭",
+        "text": "岡山市中心通常每年八月舉行舞祭，舞者畫上溫羅妝巡遊街頭。壓軸「總舞」讓觀眾與舞者一起跳舞。",
+        "sourceLabel": "Uraja 主辦方｜舞祭基礎知識",
+        "url": "https://uraja.jp/about/overview/"
+      },
+      {
+        "category": "craft",
+        "title": "兒島牛仔褲街",
+        "text": "到倉敷市兒島逛牛仔褲街，挑選本地製作的牛仔服飾。當地小型工房延續傳統機器與染色技術，可留意各店的布料特色。",
+        "sourceLabel": "日本政府觀光局｜倉敷",
+        "url": "https://www.japan.travel/en/destinations/chugoku/okayama/kurashiki/"
+      }
+    ]
+  },
+  "34": {
+    "code": "34",
+    "checkedOn": "2026-12-09",
+    "reading": "ひろしまけん",
+    "capital": "廣島市",
+    "access": {
+      "text": "從廣島機場乘機場利木津巴士，可直達廣島站新幹線口，適合以廣島市為旅程起點。",
+      "sourceLabel": "廣島機場：廣島站新幹線口交通",
+      "url": "https://www.hij.airport.jp/en/access/timetable/2.html"
+    },
+    "items": [
+      {
+        "category": "food",
+        "title": "廣島燒",
+        "text": "在廣島品嚐廣島燒，薄麵糊上分層疊放高麗菜與麵條，再淋醬汁。選鐵板前座位，可近看店員逐層煎製。",
+        "sourceLabel": "廣島縣官方觀光網：廣島燒",
+        "url": "https://dive-hiroshima.com/en/feature/feature-38916/"
+      },
+      {
+        "category": "festival",
+        "title": "廣島花節",
+        "text": "通常每年五月，廣島市中區平和大通與和平紀念公園舉行花節。花飾巡遊與音樂舞臺之外，可看市民培育的花卉展示。",
+        "sourceLabel": "廣島花節實行委員會：花節介紹",
+        "url": "https://www.hiroshima-ff.com/about/index.html"
+      },
+      {
+        "category": "craft",
+        "title": "熊野筆",
+        "text": "到熊野町留意職人逐支手製的熊野筆，製筆傳統已有約一百八十年。除了書法毛筆，亦可認識延伸出的畫筆與化妝掃。",
+        "sourceLabel": "廣島縣官方觀光網：熊野筆",
+        "url": "https://dive-hiroshima.com/explore/386/"
+      }
+    ]
+  },
+  "35": {
+    "code": "35",
+    "checkedOn": "2026-12-09",
+    "reading": "やまぐちけん",
+    "capital": "山口市",
+    "access": {
+      "text": "從山口宇部機場乘空港連絡巴士到新山口站，再轉路線巴士前往山口市湯田溫泉。也可在新山口站轉乘 JR 山口線到湯田溫泉站或山口站。",
+      "sourceLabel": "山口宇部機場：新山口站、湯田溫泉交通",
+      "url": "https://www.yamaguchiube-airport.jp/mapaccess/shin-yamaguchi-yuda/"
+    },
+    "items": [
+      {
+        "category": "walk",
+        "title": "錦帶橋",
+        "text": "岩國市錦川上的五連木橋，以精細木組構成拱形橋身。走上橋看河景，春季賞櫻、秋季看紅葉各有景致。",
+        "sourceLabel": "山口縣觀光連盟：錦帶橋",
+        "url": "https://yamaguchi-tourism.jp/spot/detail_11342.html"
+      },
+      {
+        "category": "food",
+        "title": "唐戶市場河豚料理",
+        "text": "到下關市唐戶市場品嚐河豚刺身與炸河豚。週末及日本假日的海鮮攤位還有河豚湯，可望着關門海峽吃午餐。",
+        "sourceLabel": "山口縣觀光連盟：唐戶市場",
+        "url": "https://yamaguchi-tourism.jp/spot/detail_11069.html"
+      },
+      {
+        "category": "festival",
+        "title": "山口七夕燈籠祭",
+        "text": "通常每年8月在山口市舉行，大殿地區與商店街以紅燈籠相連。留意提燈山笠，以及掛滿燈籠的大型燈籠樹。",
+        "sourceLabel": "山口市故鄉祭實行委員會：燈籠祭歷史",
+        "url": "https://y-chouchin.jp/history"
+      },
+      {
+        "category": "history",
+        "title": "萩城下町",
+        "text": "萩市城下町保留武士宅邸、土牆與舊街道格局，適合步行細看。可到菊屋家住宅，了解昔日富商生活與町屋建築。",
+        "sourceLabel": "萩市觀光協會：萩城下町",
+        "url": "https://www.hagishi.com/en/locations/castle_town/"
+      }
+    ]
+  },
+  "36": {
+    "code": "36",
+    "checkedOn": "2026-12-09",
+    "reading": "とくしまけん",
+    "capital": "德島市",
+    "access": {
+      "text": "從松茂町的德島阿波舞機場，可乘德島巴士的機場接駁巴士前往德島站前。巴士不接受座位預約，滿座時需改搭下一班或的士。",
+      "sourceLabel": "德島阿波舞機場：機場接駁巴士",
+      "url": "https://www.tokushima-airport.co.jp/access/limousine/"
+    },
+    "items": [
+      {
+        "category": "festival",
+        "title": "阿波舞",
+        "text": "德島市中心通常每年八月舉行阿波舞，舞團隨伴奏在街頭演舞。錯過夏祭，也可到阿波舞會館看全年公演。",
+        "sourceLabel": "德島市官方觀光站：阿波舞",
+        "url": "https://funfun-tokushima.jp/event/%E9%98%BF%E6%B3%A2%E3%81%8A%E3%81%A9%E3%82%8A/"
+      },
+      {
+        "category": "food",
+        "title": "德島拉麵",
+        "text": "在德島市品嚐以茶色湯頭配豬腩肉和生雞蛋的拉麵，當地常搭白飯吃。各店也有黃系與白系湯頭可比較。",
+        "sourceLabel": "德島市官方觀光站：德島拉麵的現在",
+        "url": "https://funfun-tokushima.jp/enjoy/special/rahmen/"
+      },
+      {
+        "category": "walk",
+        "title": "祖谷藤蔓橋",
+        "text": "到三好市西祖谷走過以藤蔓編成的吊橋，橋面縫隙可見下方溪谷。橋身每三年換架，過橋後可順道看琵琶瀑布。",
+        "sourceLabel": "三好市官方觀光站：祖谷藤蔓橋",
+        "url": "https://miyoshi-tourism.jp/ja/spot/46/"
+      },
+      {
+        "category": "craft",
+        "title": "藍之館",
+        "text": "藍住町的藍之館設於藍商奥村家舊宅，展示阿波藍的栽培與加工用具。館內可體驗以天然灰汁發酵染液進行藍染。",
+        "sourceLabel": "德島縣觀光資訊阿波導航：藍之館",
+        "url": "https://www.awanavi.jp/archives/spot/2884"
+      },
+      {
+        "category": "season",
+        "title": "鳴門漩渦",
+        "text": "鳴門市的鳴門海峽可觀察潮汐形成的漩渦，春秋大潮時尤其壯觀。出發前先查潮汐表，平潮時看不到漩渦。",
+        "sourceLabel": "鳴門市官方旅遊站：鳴門漩渦",
+        "url": "https://naruto-tourism.jp/en/spot/14864"
+      }
+    ]
+  },
+  "37": {
+    "code": "37",
+    "checkedOn": "2026-12-09",
+    "reading": "かがわけん",
+    "capital": "高松市",
+    "access": {
+      "text": "從高松機場乘琴電機場巴士，可到高松站或栗林公園前，適合先遊高松市區。前往琴平町則可乘琴空巴士到 JR 琴平站。",
+      "sourceLabel": "高松機場｜巴士交通指南",
+      "url": "https://www.takamatsu-airport.com/access/bus/index.php"
+    },
+    "items": [
+      {
+        "category": "food",
+        "title": "讚岐烏冬",
+        "text": "在丸龜市吃讚岐烏冬，可到一屋丸龜三條店嚐有嚼勁的麵條與甘辛牛肉。天婦羅和稻荷壽司也是店內配餐。",
+        "sourceLabel": "香川縣觀光協會｜自助烏冬店巡遊",
+        "url": "https://www.my-kagawa.jp/course/2406/"
+      },
+      {
+        "category": "castle",
+        "title": "丸龜城",
+        "text": "丸龜市的丸龜城保留三層三階木造天守，是日本十二座現存天守之一。登城時留意石垣向上彎曲的「扇之坡度」。",
+        "sourceLabel": "香川縣觀光協會｜丸龜城",
+        "url": "https://www.my-kagawa.jp/point/117"
+      },
+      {
+        "category": "festival",
+        "title": "丸龜城祭",
+        "text": "丸龜市通常每年五月在丸龜城舉行城祭，城區有多種活動。可一併走訪城內觀光案內所，看看當地傳統團扇。",
+        "sourceLabel": "香川縣觀光協會｜丸龜城與城祭",
+        "url": "https://www.my-kagawa.jp/en/see-and-do/10084"
+      }
+    ]
+  },
+  "38": {
+    "code": "38",
+    "checkedOn": "2026-12-09",
+    "reading": "えひめけん",
+    "capital": "松山市",
+    "access": {
+      "text": "從松山機場乘機場巴士可到道後溫泉站前。從 JR 松山站前亦可乘伊予鐵道市內電車，前往道後溫泉。",
+      "sourceLabel": "道後溫泉官方網站・交通指南",
+      "url": "https://dogo.jp/access"
+    },
+    "items": [
+      {
+        "category": "food",
+        "title": "宇和島鯛魚飯",
+        "text": "到宇和島市品嚐以鯛魚刺身製作的鄉土飯。魚片拌入雞蛋與特製醬汁，再鋪上熱飯，與整尾鯛魚炊煮的版本不同。",
+        "sourceLabel": "愛媛縣官方觀光網・鯛魚飯特集",
+        "url": "https://www.iyokannet.jp/feature/tai/taimeshi"
+      },
+      {
+        "category": "festival",
+        "title": "新居濱太鼓祭",
+        "text": "新居濱市通常每年十月舉行太鼓祭，山根運動場等地可看太鼓台競演。留意金銀線刺繡飾幕，以及眾人將太鼓台高舉過頭的場面。",
+        "sourceLabel": "愛媛縣官方觀光網・新居濱太鼓祭",
+        "url": "https://www.iyokannet.jp/event/2553"
+      },
+      {
+        "category": "castle",
+        "title": "松山城天守",
+        "text": "松山市的松山城保有江戶時代現存天守，相連建物則為昭和時期復建。可留意瓦上的葵紋，並從頂層眺望市街。",
+        "sourceLabel": "松山城官方網站・天守與本壇",
+        "url": "https://www.matsuyamajo.jp/discover/tenshu.html"
+      },
+      {
+        "category": "craft",
+        "title": "今治毛巾 LAB",
+        "text": "到今治市的今治毛巾本店與 LAB，可選購品牌認證毛巾。館內以吸水性五秒規則展示品質，也有毛巾織造體驗與織機示範。",
+        "sourceLabel": "愛媛縣官方觀光網・今治毛巾本店與 LAB",
+        "url": "https://www.iyokannet.jp/spot/2643"
+      }
+    ]
+  },
+  "39": {
+    "code": "39",
+    "checkedOn": "2026-12-09",
+    "reading": "こうちけん",
+    "capital": "高知市",
+    "access": {
+      "text": "從高知龍馬機場乘空港連絡巴士，可到高知市的播磨屋橋或 JR 高知站北口巴士總站。機場巴士在航廈外的 2 號乘車處上車。",
+      "sourceLabel": "高知站前觀光・空港連絡巴士",
+      "url": "https://kochiekimaekanko.jp/airportbus/"
+    },
+    "items": [
+      {
+        "category": "festival",
+        "title": "夜來祭鳴子舞",
+        "text": "高知市通常每年八月舉行夜來祭，可在追手筋等演舞場看鳴子舞。各隊服裝與領隊彩車各有設計，舞者沿街演出。",
+        "sourceLabel": "高知市觀光協會・夜來祭",
+        "url": "https://welcome-kochi.jp/yosakoi/"
+      },
+      {
+        "category": "food",
+        "title": "稻草炙燒鰹魚",
+        "text": "到高知市仁井田的土佐鰹魚道場，親手以稻草火炙燒鰹魚，再由店員切片上桌。當日鰹魚售完即止，宜早點到訪。",
+        "sourceLabel": "高知縣官方旅遊網・土佐鰹魚道場",
+        "url": "https://visitkochijapan.com/zh_CN/activities/10430"
+      },
+      {
+        "category": "castle",
+        "title": "高知城現存天守",
+        "text": "高知市丸之內的高知城保留江戶時代天守，本丸御殿仍與天守相連。從追手門可把城門與天守一起攝入照片。",
+        "sourceLabel": "高知城管理事務所・高知城看點",
+        "url": "https://kochipark.jp/kochijyo/highlights"
+      },
+      {
+        "category": "people",
+        "title": "坂本龍馬寫給姐姐的信",
+        "text": "高知市浦戶的坂本龍馬紀念館展出他寄給姐姐乙女的書信複製件。其中一封有他親手畫的新婚旅行見聞。",
+        "sourceLabel": "高知縣立坂本龍馬紀念館・常設展",
+        "url": "https://ryoma-kinenkan.jp/collection/exhibition.html"
+      },
+      {
+        "category": "walk",
+        "title": "桂濱海岸散步",
+        "text": "到高知市桂濱沿海岸步道散步，可看面向太平洋的坂本龍馬像。走上龍王岬展望台，俯瞰沙灘與海面；階梯較陡。",
+        "sourceLabel": "高知縣觀光推廣委員會・桂濱散策指南",
+        "url": "https://doppuri.kochi-tabi.jp/article/article.html?id=19"
+      }
+    ]
+  },
+  "40": {
+    "code": "40",
+    "checkedOn": "2026-12-09",
+    "reading": "ふくおかけん",
+    "capital": "福岡市",
+    "access": {
+      "text": "福岡機場國內線航廈直通地下鐵福岡空港站，可乘車前往博多站或天神站。國際線旅客先搭航廈連絡巴士到國內線，再轉地下鐵進市區。",
+      "sourceLabel": "福岡機場・地下鐵交通指南",
+      "url": "https://www.fukuoka-airport.jp/access/subway.html"
+    },
+    "items": [
+      {
+        "category": "festival",
+        "title": "博多祇園山笠",
+        "text": "通常每年七月在福岡市櫛田神社及博多街頭舉行。可看華麗的飾山笠，壓軸追山笠則由各區隊伍抬山笠奔跑。",
+        "sourceLabel": "福岡縣官方觀光站・博多祇園山笠",
+        "url": "https://www.crossroadfukuoka.jp/event/11429"
+      },
+      {
+        "category": "food",
+        "title": "福岡屋台",
+        "text": "福岡市中洲、天神及長濱一帶散布夜間屋台。除拉麵外，也可嚐餃子與關東煮，感受街邊小攤的飲食文化。",
+        "sourceLabel": "福岡縣官方觀光站・屋台",
+        "url": "https://www.crossroadfukuoka.jp/spot/12645"
+      },
+      {
+        "category": "walk",
+        "title": "柳川遊船",
+        "text": "到柳川市乘小舟遊覽掘割水道，聽船夫說故事或唱歌。一般路線由柳川站附近出發，往沖端與御花周邊。",
+        "sourceLabel": "柳川市觀光協會・川下り",
+        "url": "https://www.yanagawa-net.com/ohori/"
+      },
+      {
+        "category": "castle",
+        "title": "小倉城",
+        "text": "北九州市小倉城的現今天守於1959年重建。城內展示小倉歷史，可到五樓眺望市街，留意唐造式外觀。",
+        "sourceLabel": "福岡縣官方觀光站・小倉城",
+        "url": "https://www.crossroadfukuoka.jp/spot/13192"
+      }
+    ]
+  },
+  "41": {
+    "code": "41",
+    "checkedOn": "2026-12-09",
+    "reading": "さがけん",
+    "capital": "佐賀市",
+    "access": {
+      "text": "從佐賀空港乘佐賀空港線往佐賀站巴士中心，在「博物館前」下車即可到佐賀城本丸歷史館。從 JR 佐賀站亦可乘佐賀城跡線，在「佐賀城跡」下車。",
+      "sourceLabel": "佐賀縣立佐賀城本丸歷史館・交通指南",
+      "url": "https://saga-museum.jp/sagajou/access/"
+    },
+    "items": [
+      {
+        "category": "festival",
+        "title": "唐津祭",
+        "text": "唐津市通常每年十一月舉行唐津神社秋季大祭。十四台華麗曳山巡行舊城下町，夜間燈籠與御旅所的曳入場面是看點。",
+        "sourceLabel": "唐津觀光協會・唐津祭",
+        "url": "https://www.karatsu-kankou.jp/feature/karatsukunchi/"
+      },
+      {
+        "category": "food",
+        "title": "呼子活魷魚刺身",
+        "text": "到唐津市呼子町的海舟品嚐活魷魚刺身，留意透明魷魚肉的爽脆與甜味。魷魚腳可選鹽烤或天婦羅，品種隨季節而變。",
+        "sourceLabel": "佐賀縣官方觀光網站・唐津與呼子行程",
+        "url": "https://www.asobo-saga.jp/courses/detail/037cb201-de48-4156-9b3d-41386cca8c02"
+      },
+      {
+        "category": "craft",
+        "title": "有田窯磚牆",
+        "text": "沿有田町泉山大銀杏至有田陶磁美術館的後街散步。窯磚牆以廢棄耐火磚及窯具混合紅土砌成，可近看陶瓷產業留下的材料。",
+        "sourceLabel": "有田觀光協會・窯磚牆後街",
+        "url": "https://www.arita.jp/spot/post_20.html"
+      },
+      {
+        "category": "castle",
+        "title": "佐賀城本丸歷史館",
+        "text": "佐賀市城跡上的歷史館復原了部分本丸御殿。走進長榻榻米廊道與大廣間，再看幕末佐賀藩科學技術的展覽。",
+        "sourceLabel": "佐賀縣立佐賀城本丸歷史館・設施介紹",
+        "url": "https://saga-museum.jp/sagajou/facility/"
+      }
+    ]
+  },
+  "42": {
+    "code": "42",
+    "checkedOn": "2026-12-09",
+    "reading": "ながさきけん",
+    "capital": "長崎市",
+    "access": {
+      "text": "從長崎機場乘往豪斯登堡／佐世保／佐佐方向的巴士，在佐世保巴士中心下車，即到佐世保站旁的市中心。前往平戶可在此轉乘往平戶棧橋的巴士。",
+      "sourceLabel": "長崎縣觀光聯盟・長崎機場交通指南",
+      "url": "https://www.discover-nagasaki.com/en/featured-topics/airport"
+    },
+    "items": [
+      {
+        "category": "festival",
+        "title": "長崎宮日節",
+        "text": "長崎市通常每年十月舉行諏訪神社秋祭。奉納表演融入舞龍及荷蘭船等異國元素，可留意諏訪神社與中央公園等場地。",
+        "sourceLabel": "長崎縣觀光聯盟・長崎宮日節",
+        "url": "https://www.discover-nagasaki.com/zh-TW/events_multilingual/60489"
+      },
+      {
+        "category": "food",
+        "title": "長崎什錦麵",
+        "text": "到長崎市新地中華街北門前的京華園品嘗什錦麵。雞骨與豬骨湯底帶魚介鮮味，配上豆芽等豐富材料，口味略甜。",
+        "sourceLabel": "長崎市官方觀光網站・什錦麵名店",
+        "url": "https://www.at-nagasaki.jp/feature/natsu_champon"
+      },
+      {
+        "category": "history",
+        "title": "出島和蘭商館跡",
+        "text": "長崎市出島曾是江戶時代對荷蘭貿易的窗口。如今可走進復原建築，查看商館長住居的宴會場景與當時生活展示。",
+        "sourceLabel": "長崎市官方觀光網站・出島指南",
+        "url": "https://www.at-nagasaki.jp/feature/dejima"
+      },
+      {
+        "category": "craft",
+        "title": "波佐見町陶藝館",
+        "text": "到波佐見町陶藝館認識波佐見燒，二樓可看傳統飯碗與出口用陶瓷瓶。一樓設陶器商店，亦提供彩繪及拉坯體驗。",
+        "sourceLabel": "長崎縣觀光聯盟・波佐見町陶藝館",
+        "url": "https://www.discover-nagasaki.com/en/sightseeing/467"
+      }
+    ]
+  },
+  "43": {
+    "code": "43",
+    "checkedOn": "2026-12-09",
+    "reading": "くまもとけん",
+    "capital": "熊本市",
+    "access": {
+      "text": "從阿蘇熊本機場搭空港利木津巴士，可到熊本市的熊本櫻町巴士總站或熊本站前，方便以市中心作旅遊起點。",
+      "sourceLabel": "九州產交巴士｜機場利木津巴士",
+      "url": "https://www.sankobus.jp/bus/ap-limousine/"
+    },
+    "items": [
+      {
+        "category": "festival",
+        "title": "山鹿燈籠祭",
+        "text": "山鹿市夏季的燈籠祭，以千人燈籠舞為焦點。浴衣舞者頭頂金燈籠，隨「よへほ節」緩緩起舞。",
+        "sourceLabel": "山鹿市觀光課｜山鹿燈籠祭",
+        "url": "https://yamaga-tanbou.jp/about/toromatsuri/"
+      },
+      {
+        "category": "food",
+        "title": "馬肉刺身",
+        "text": "在熊本市的馬肉專門店或居酒屋品嚐馬肉刺身，可留意不同部位的口感；馬肉也常入火鍋或製成壽司。",
+        "sourceLabel": "熊本市官方旅遊指南｜地方美食",
+        "url": "https://kumamoto-guide.jp/en/foods/"
+      },
+      {
+        "category": "walk",
+        "title": "水前寺成趣園",
+        "text": "在熊本市中央區沿池塘散步，欣賞阿蘇泉水滋養的回遊式庭園。對岸有形似富士山的築山，園內亦可賞茶室。",
+        "sourceLabel": "熊本市官方旅遊指南｜水前寺成趣園",
+        "url": "https://kumamoto-guide.jp/tw/spots/detail/75"
+      },
+      {
+        "category": "craft",
+        "title": "山鹿和紙燈籠",
+        "text": "到山鹿燈籠民藝館或大宮神社燈籠殿看精巧紙藝。燈籠只用和紙與少量糨糊製作，連柱子和窗格也做成中空。",
+        "sourceLabel": "山鹿市觀光課｜山鹿燈籠工藝",
+        "url": "https://yamaga-tanbou.jp/about/toromatsuri/"
+      }
+    ]
+  },
+  "44": {
+    "code": "44",
+    "checkedOn": "2026-12-09",
+    "reading": "おおいたけん",
+    "capital": "大分市",
+    "access": {
+      "text": "從大分空港搭機場巴士，可到別府北濱、JR別府站前或JR大分站前。前往由布院可選湯布院線，在JR由布院站前下車。",
+      "sourceLabel": "大分空港・巴士交通指南",
+      "url": "https://www.oita-airport.jp/access/bus.html"
+    },
+    "items": [
+      {
+        "category": "walk",
+        "title": "別府海地獄",
+        "text": "到別府市海地獄看鈷藍色的高溫泉池，池色來自溶於泉水的硫酸鐵。園內另有利用溫泉熱栽培的熱帶睡蓮與足湯。",
+        "sourceLabel": "別府地獄組合・海地獄",
+        "url": "https://www.beppu-jigoku.com/umi/index.html"
+      },
+      {
+        "category": "food",
+        "title": "鐵輪地獄蒸",
+        "text": "到別府市地獄蒸工房鐵輪，體驗以溫泉蒸氣蒸熟海鮮與蔬菜。食材放入蒸籠再送入蒸釜，是當地沿用的烹調方式。",
+        "sourceLabel": "大分縣觀光協會・地獄蒸料理體驗",
+        "url": "https://oita-tourism.com/en/stories/jigokumushi"
+      },
+      {
+        "category": "festival",
+        "title": "日田祇園祭",
+        "text": "日田市通常每年七月舉行祇園祭，彩飾山鉾伴着笛聲與太鼓巡行街道。夜間山鉾點亮提燈，可留意各町不同的裝飾。",
+        "sourceLabel": "大分縣觀光協會・日田祇園祭",
+        "url": "https://oita-tourism.com/en/events/detail_1100.html"
+      },
+      {
+        "category": "history",
+        "title": "臼杵石佛",
+        "text": "到臼杵市深田看刻於岩壁上的國寶石佛，據推定雕於平安後期至鎌倉時代。古園石佛群的大日如來是代表作品。",
+        "sourceLabel": "臼杵市觀光協會・臼杵石佛",
+        "url": "https://www.usuki-kanko.com/english"
+      },
+      {
+        "category": "walk",
+        "title": "杵築城下町",
+        "text": "在杵築市沿酢屋之坂與鹽屋之坂散步，看高台武家屋敷與谷地商人街的布局。大原邸可留意茅草屋頂及庭園。",
+        "sourceLabel": "大分縣觀光協會・杵築城下町",
+        "url": "https://oita-tourism.com/en/attractions/detail_1051.html"
+      }
+    ]
+  },
+  "45": {
+    "code": "45",
+    "checkedOn": "2026-12-09",
+    "reading": "みやざきけん",
+    "capital": "宮崎市",
+    "access": {
+      "text": "抵達宮崎機場後，可從宮崎空港站乘搭宮崎空港線及日豐本線列車前往宮崎站，進入宮崎市中心。",
+      "sourceLabel": "宮崎機場：鐵路交通",
+      "url": "https://www.miyazaki-airport.co.jp/access/train"
+    },
+    "items": [
+      {
+        "category": "festival",
+        "title": "高千穗神樂",
+        "text": "高千穗町的夜神樂季節通常為每年十一月下旬至翌年二月。高千穗神社神樂殿另有全年展演，選演四段日本神話舞蹈。",
+        "sourceLabel": "宮崎縣觀光協會：高千穗神樂",
+        "url": "https://www.kanko-miyazaki.jp/event/1172"
+      },
+      {
+        "category": "walk",
+        "title": "青島與鬼之洗衣板",
+        "text": "到宮崎市青島步行遊島，留意環繞海岸的波狀奇岩「鬼之洗衣板」。島內有茂密亞熱帶植物，中央是青島神社。",
+        "sourceLabel": "宮崎縣觀光協會：青島",
+        "url": "https://www.kanko-miyazaki.jp/spot/1206"
+      },
+      {
+        "category": "food",
+        "title": "延岡南蠻雞",
+        "text": "到發源地延岡市吃南蠻雞，炸雞浸入甜醋，帶出酸甜滋味。「直ちゃん」保留甜醋風味，「おぐら」則以塔塔醬版本聞名。",
+        "sourceLabel": "宮崎縣觀光協會：宮崎美食",
+        "url": "https://www.kanko-miyazaki.jp/en/highlights/gourmet"
+      },
+      {
+        "category": "walk",
+        "title": "鵜戶神宮",
+        "text": "日南市鵜戶神宮的朱紅本殿位於海岬洞窟內，參道可望日向灘。也可體驗向龜石凹穴投擲「運玉」的祈願神事。",
+        "sourceLabel": "宮崎縣觀光協會：鵜戶神宮",
+        "url": "https://www.kanko-miyazaki.jp/spot/1003"
+      }
+    ]
+  },
+  "46": {
+    "code": "46",
+    "checkedOn": "2026-12-09",
+    "reading": "かごしまけん",
+    "capital": "鹿兒島市",
+    "access": {
+      "text": "由鹿兒島機場搭巴士到 JR 鹿兒島中央站，再乘列車到 JR 指宿站。前往砂浴會館「砂樂」，可在指宿站轉乘巴士。",
+      "sourceLabel": "日本政府觀光局・指宿天然砂浴",
+      "url": "https://www.japan.travel/en/japans-local-treasures/ibusuki-hot-steam-sand-baths-2022/"
+    },
+    "items": [
+      {
+        "category": "walk",
+        "title": "櫻島熔岩公園足湯",
+        "text": "鹿兒島市櫻島港旁的海濱公園，有約百米長的天然溫泉足湯。可一邊泡腳，一邊望錦江灣與背後的活火山櫻島。",
+        "sourceLabel": "鹿兒島市觀光導覽・熔岩公園足湯",
+        "url": "https://www.kagoshima-yokanavi.jp/spot/10022"
+      },
+      {
+        "category": "food",
+        "title": "黑豚涮涮鍋",
+        "text": "到鹿兒島市中央站西口的壽庵等店品嚐黑豚涮涮鍋。五花肉帶脂香與甘味，里肌則可留意較紮實的肉質。",
+        "sourceLabel": "鹿兒島市觀光導覽・鹿兒島肉料理",
+        "url": "https://www.kagoshima-yokanavi.jp/article/gourmet"
+      },
+      {
+        "category": "festival",
+        "title": "小原祭",
+        "text": "通常每年十一月，鹿兒島市天文館的大街化作小原祭舞台。看各隊穿華麗服裝群舞，也可留意女性太鼓隊的演出。",
+        "sourceLabel": "鹿兒島市觀光導覽・小原祭",
+        "url": "https://www.kagoshima-yokanavi.jp/article/ohara-fes"
+      },
+      {
+        "category": "season",
+        "title": "指宿砂浴",
+        "text": "冬天可到指宿市砂浴會館「砂樂」，穿浴衣讓工作人員覆上溫熱沙粒。海灘的沙由地下溫泉加熱，可伴着浪聲體驗。",
+        "sourceLabel": "日本政府觀光局・指宿天然砂浴",
+        "url": "https://www.japan.travel/en/japans-local-treasures/ibusuki-hot-steam-sand-baths-2022/"
+      },
+      {
+        "category": "craft",
+        "title": "薩摩切子工房",
+        "text": "鹿兒島市仙巖園的島津薩摩切子工房，可近看職人吹製與切割水晶玻璃。旁邊的展示商店可欣賞完成品。",
+        "sourceLabel": "仙巖園・島津薩摩切子工房",
+        "url": "https://www.senganen.jp/en/shimadzu-satsuma-kiriko-glassworks-2/"
+      }
+    ]
+  },
+  "47": {
+    "code": "47",
+    "checkedOn": "2026-12-09",
+    "reading": "おきなわけん",
+    "capital": "那霸市",
+    "access": {
+      "text": "從那霸機場的那霸機場站搭乘 Yui Rail 單軌電車，可直達那霸市首里站，前往首里地區。",
+      "sourceLabel": "那霸機場旅客航廈：單軌電車交通",
+      "url": "https://www.naha-airport.co.jp/en/access/monorail/"
+    },
+    "items": [
+      {
+        "category": "festival",
+        "title": "那霸大拔河祭",
+        "text": "通常每年十月在那霸市舉行，拔河場地在久茂地交叉路口。巨型繩索讓眾人合力拔河，國際通另有傳統表演與旗幟遊行。",
+        "sourceLabel": "沖繩觀光會議局：那霸大拔河祭",
+        "url": "https://visitokinawajapan.com/zh-hant/discover/events/naha-tug-of-war-festival/"
+      },
+      {
+        "category": "food",
+        "title": "琉球泡泡茶",
+        "text": "到那霸市壺屋陶器街的 BUKU-BUKU 茶屋，試喝頂著芳香泡沫的琉球茶。茶點以沖繩陶器盛載，也可嚐甜豆甜品。",
+        "sourceLabel": "沖繩觀光會議局：認識那霸",
+        "url": "https://visitokinawajapan.com/travel-inspiration/get-to-know-naha/"
+      },
+      {
+        "category": "castle",
+        "title": "今歸仁城跡",
+        "text": "到今歸仁村看北山王曾掌控的城郭遺址，沒有天守可登。蜿蜒城牆以未經加工的石塊堆砌，留意古生代石灰岩的質感。",
+        "sourceLabel": "沖繩觀光會議局：今歸仁城跡",
+        "url": "https://visitokinawajapan.com/discover/world-heritage-top/nakijin-castle-ruins/"
+      },
+      {
+        "category": "craft",
+        "title": "壺屋陶器街",
+        "text": "沿那霸市壺屋的石板陶器街散步，逛售賣沖繩陶器的店舖。BUKU-BUKU 茶屋旁的藝廊也可看琉球玻璃與紅型染作品。",
+        "sourceLabel": "沖繩觀光會議局：認識那霸",
+        "url": "https://visitokinawajapan.com/travel-inspiration/get-to-know-naha/"
+      },
+      {
+        "category": "walk",
+        "title": "識名園",
+        "text": "那霸市識名園是琉球王家最大的別邸，昔日用於休養及接待外國使節。沿心字形池塘漫步，留意池中小島上的涼亭。",
+        "sourceLabel": "沖繩觀光會議局：認識那霸",
+        "url": "https://visitokinawajapan.com/travel-inspiration/get-to-know-naha/"
+      }
+    ]
+  }
+}

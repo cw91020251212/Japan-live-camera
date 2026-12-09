@@ -8,6 +8,7 @@ import { getPrefectureSights } from './prefecture-sights';
 import { getLocalTourism } from './prefecture-tourism';
 import { PREFECTURE_PROFILES } from './prefecture-profiles.generated';
 import { createExtraPhoto, getExtraPhotos } from './extra-photos';
+import { createLocalGuide } from './local-guide';
 import './prefecture-page.css';
 
 const CHAPTER_NAMES: Record<string, string> = { north: '北海道・東北', kanto: '關東', chubu: '中部', kansai: '關西', chugoku: '中國', shikoku: '四國', kyushu: '九州・沖繩' };
@@ -71,8 +72,11 @@ export function mountPrefecture(root: HTMLElement, catalog: Catalog, pref: Prefe
   // profile inputs retain their own photography semantics and never inherit
   // unrelated catalogue imagery (including isolated mock-profile views).
   const canonicalProfile = PREFECTURE_PROFILES[pref.code];
-  const extraPhotos = canonicalProfile && profile?.sourceName === canonicalProfile.sourceName
-    && externalUrl(profile.sourceUrl) === externalUrl(canonicalProfile.sourceUrl) ? getExtraPhotos(pref.code) : [];
+  const canonicalSource = externalUrl(canonicalProfile?.sourceUrl);
+  const isCanonicalProfile = Boolean(canonicalProfile && canonicalSource
+    && profile?.sourceName === canonicalProfile.sourceName
+    && externalUrl(profile.sourceUrl) === canonicalSource);
+  const extraPhotos = isCanonicalProfile ? getExtraPhotos(pref.code) : [];
   const suppliedSights = getPrefectureSights(pref.code);
   const sights = (Array.isArray(suppliedSights) ? suppliedSights : []).filter(sight => sight && externalUrl(sight.url) && text(sight.name) && text(sight.description) && text(sight.sourceName)).slice(0, 2);
   const localTourism = getLocalTourism(pref.code);
@@ -255,6 +259,24 @@ export function mountPrefecture(root: HTMLElement, catalog: Catalog, pref: Prefe
     if (text(resource.provider)) door.append(element('p', 'pf-resource-provider', resource.provider));
     if (text(resource.note)) door.append(element('p', 'pf-resource-note', resource.note));
     page.append(door);
+  }
+  // Preserve the original guide/sight links. New citations can point to their
+  // existing destinations rather than duplicate the same external source.
+  if (isCanonicalProfile) {
+    const existingSources = new Map<string, string>();
+    let index = 0;
+    for (const link of Array.from(page.querySelectorAll<HTMLAnchorElement>('a[target="_blank"]'))) {
+      // Attribution may be collapsed; prefer the always-visible guide/sights.
+      if (link.closest('details') || existingSources.has(link.href)) continue;
+      if (!link.id) link.id = `pf-existing-source-${pref.code}-${index++}`;
+      existingSources.set(link.href, `#${link.id}`);
+    }
+    const localGuide = createLocalGuide(pref, existingSources);
+    if (localGuide) {
+      const gallery = page.querySelector('.pf-extra-gallery');
+      if (gallery) hero.after(gallery, localGuide);
+      else hero.after(localGuide);
+    }
   }
   root.replaceChildren(page);
 }
