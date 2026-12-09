@@ -28,7 +28,7 @@ const compactHeader=mapPage||placePage;
 const mapLabel=route.kind==='prefecture-map'?(route.pref?.zh??'都道府縣地圖'):route.kind==='map'?(route.pref?.zh??(REGIONS.find(r=>r.id===route.region)?.label||'全國地圖')):'';
 const placeLabel=route.kind==='place'?route.pref.zh:'';
 const indexHref=route.kind==='prefecture-map'?backToDirectory(route.pref,params):route.kind==='place'||(route.kind==='map'&&route.pref)?backToDirectory(route.pref!,params):'/';
-const byline='作者：<bdi lang="en" dir="ltr">Wong wai</bdi>';
+const byline='資料整理：<bdi lang="en" dir="ltr">Wong wai</bdi>';
 const siteFooter=`<footer class="site-foot edition-foot" aria-label="網站資訊"><div class="edition-foot-inner">
   <div class="edition-signature"><strong class="edition-name">日本在望</strong><p class="edition-byline">${byline}</p></div>
   <div class="edition-sources"><small>本站整理公開鏡頭，不儲存直播影像。</small><button type="button" class="sources-trigger" aria-haspopup="dialog">資料與出處</button></div>
@@ -59,7 +59,7 @@ ${mapPage?'':siteFooter}
 <details class="guide-privacy"><summary>私隱與播放器載入</summary><p>本站整理公開鏡頭，不儲存直播影像。影片及相片由原站提供。</p><p>瀏覽 YouTube 鏡頭時，瀏覽器會向 YouTube 取得影片封面。只有按「開啟播放器」才載入站內播放器；沒有封面仍可到原站觀看。</p></details>
 <details class="guide-memory"><summary>這部裝置的紀錄</summary></details>
 <details class="guide-sources"><summary>鏡頭資料與攝影出處</summary><p><a href="/photo-credits.html">所有照片的來源與授權</a></p><p>本目錄沿用 Japan-live-camera 整理的<a href="https://github.com/w16y/opendata-livecamera-jp" target="_blank" rel="noopener noreferrer">日本公開鏡頭資料</a>。沒有座標的官方網站另列於各地方。數目來自目錄，非在線狀態。</p></details>
-${mapPage?`<p class="edition-map-byline">網站${byline}</p>`:''}</div></dialog>`;
+${mapPage?`<p class="edition-map-byline">${byline}</p>`:''}</div></dialog>`;
 
 const menu=document.querySelector<HTMLButtonElement>('.home-menu-trigger,.map-menu-trigger')!;
 const header=document.querySelector<HTMLElement>('.site-header')!;

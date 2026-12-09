@@ -29,4 +29,4 @@ body :where(a,button,input,summary,select):focus-visible{outline:3px solid var(-
 .photo-credit-page a{text-decoration:underline;text-underline-offset:.15em}
 
 .photo-credit-page .credit-colophon { border-top: 2px solid #344955; margin-top: 1.3rem; padding-top: .6rem; color: #344955; }
-.photo-credit-page .credit-colophon p { font-size: .9rem; }
+.photo-credit-page .credit-colophon p { font-size: .7rem; font-weight: 400; color: #626b70; }
