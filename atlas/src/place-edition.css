@@ -161,3 +161,16 @@ html[data-reading-size='xl'] .pf-page .pf-local-guide,
 html[data-reading-size='xl'] .pf-page .lg-fact {
   grid-template-columns: minmax(0, 1fr);
 }
+
+/* Exact search destinations remain in the reading flow, with no animation or overlay. */
+.pf-page [data-travel-target] {
+  scroll-margin-block-start: calc(var(--site-header-height, 5rem) + 1rem);
+}
+.pf-page [data-travel-target]:target {
+  background-color: #eee9dd;
+  box-shadow: inset 3px 0 0 var(--pf-rule);
+}
+.pf-page [data-travel-target]:focus-visible {
+  outline: 2px solid var(--pf-green);
+  outline-offset: .25rem;
+}

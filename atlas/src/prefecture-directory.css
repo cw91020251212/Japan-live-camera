@@ -58,3 +58,5 @@
   html[data-reading-size='xl'] .home-main .prefecture-search input { flex-basis: 100%; width: 100%; }
   html[data-reading-size='xl'] .home-main .prefecture-search button { width: 100%; }
 }
+
+.home-main .directory-text-search:not([hidden]) { display: inline-flex; align-items: center; min-height: 44px; margin-inline-start: .6rem; font-size: .85rem; color: var(--home-accent); text-decoration: underline; text-underline-offset: .15em; }

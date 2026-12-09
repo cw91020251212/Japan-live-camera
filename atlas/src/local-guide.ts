@@ -2,6 +2,8 @@ import type { Prefecture } from './regions';
 import { getLocalGuide, type LocalGuide } from './local-guide-data';
 import { createPronunciationPlayer, stopPronunciationWithin } from './pronunciation-player';
 import { getTermPronunciation } from './pronunciation-terms';
+import { travelAnchor } from './travel-anchor';
+import { markTravelTarget } from './travel-target';
 import './local-guide.css';
 
 const REGION_NAMES: Record<string, string> = {
@@ -49,6 +51,8 @@ function categoryName(category: string): string {
 }
 function renderItem(code: string, item: Item, source: (label: string, url: string) => HTMLAnchorElement): HTMLElement {
   const entry = node('article', 'lg-item');
+  markTravelTarget(entry, travelAnchor('guide', item.title));
+  entry.setAttribute('aria-label', clean(item.title));
   entry.append(node('h3', 'lg-item-title', clean(item.title)), node('p', 'lg-item-text', clean(item.text)));
   const pronunciation = getTermPronunciation(code, clean(item.title));
   if (pronunciation && /^term-[a-z0-9-]+$(?![\s\S])/.test(pronunciation.id)) {
@@ -149,14 +153,15 @@ export function renderLocalGuide(pref: Prefecture, guide: LocalGuide, existingSo
   const factsHeading = node('h2', 'lg-title', '地方小檔案');
   factsHeading.id = 'lg-facts-title';
   const definition = node('dl', 'lg-fact-list');
-  const fact = (label: string, value: string): HTMLElement => {
+  const fact = (label: string, value: string, targetId?: string): HTMLElement => {
     const row = node('div', 'lg-fact');
+    if (targetId) markTravelTarget(row, targetId);
     row.append(node('dt', 'lg-fact-label', label), node('dd', 'lg-fact-value', value));
     definition.append(row);
     return row.querySelector('dd')!;
   };
   if (clean(guide.reading)) {
-    const name = fact('日文讀音', `${pref.ja}・${clean(guide.reading)}`);
+    const name = fact('日文讀音', `${pref.ja}・${clean(guide.reading)}`, 'travel-reading');
     name.textContent = '';
     const japanese = node('span', 'lg-pref-japanese', `${pref.ja}・${clean(guide.reading)}`);
     japanese.lang = 'ja';
@@ -175,7 +180,7 @@ export function renderLocalGuide(pref: Prefecture, guide: LocalGuide, existingSo
     }
   }
   if (Object.hasOwn(REGION_NAMES, pref.regionId)) fact('所在地方', REGION_NAMES[pref.regionId]);
-  if (clean(guide.capital)) fact('行政中心', clean(guide.capital)).append(' ', source('縣廳地址表', 'https://www.j-lis.go.jp/spd/code-address/todouhuken/cms_16914188.html'));
+  if (clean(guide.capital)) fact('行政中心', clean(guide.capital), 'travel-capital').append(' ', source('縣廳地址表', 'https://www.j-lis.go.jp/spd/code-address/todouhuken/cms_16914188.html'));
   const population = guide.population;
   const populationUrl = localGuideHttpsUrl(population?.url);
   if (population && Number.isSafeInteger(population.persons) && population.persons >= 0
@@ -189,6 +194,7 @@ export function renderLocalGuide(pref: Prefecture, guide: LocalGuide, existingSo
   if (access && clean(access.text) && clean(access.sourceLabel) && accessUrl) {
     if (!facts.childElementCount) facts.append(factsHeading);
     const arrival = node('div', 'lg-arrival');
+    markTravelTarget(arrival, 'travel-access');
     arrival.append(node('h3', 'lg-arrival-title', '如何抵達'), node('p', 'lg-arrival-text', clean(access.text)), source(clean(access.sourceLabel), accessUrl));
     facts.append(arrival);
   }

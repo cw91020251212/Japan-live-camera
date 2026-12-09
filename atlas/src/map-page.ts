@@ -1,3 +1,4 @@
+import { homeContentSearchHref } from "./travel-anchor";
 import L from "leaflet";
 import { officialWatchUrl, prefersOfficialYoutube, youtubeChoice } from "./youtube-preference";
 import { createYoutubePoster } from "./youtube-poster";
@@ -812,7 +813,15 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
         });
         results.append(more);
       }
-    } else results.append(el("p", "ma-empty", "沒有符合的鏡頭。試試清除搜尋或調整上方篩選。"));
+    } else {
+      const empty = el("p", "ma-empty", "沒有符合的鏡頭。試試清除搜尋或調整上方篩選。");
+      if (query.trim()) {
+        const more = el("a", "ma-content-search", "改搜全站旅遊內文");
+        more.href = homeContentSearchHref(query);
+        empty.append(" ", more);
+      }
+      results.append(empty);
+    }
     results.append(el("h3", "ma-list-heading", "官方入口 · 不標示位置"));
     results.append(el("p", "ma-disclaimer", pref
       ? "只列本縣可用官方網站；入口不是鏡頭，不標示位置。"

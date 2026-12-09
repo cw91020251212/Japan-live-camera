@@ -9,6 +9,8 @@ import { getLocalTourism } from './prefecture-tourism';
 import { PREFECTURE_PROFILES } from './prefecture-profiles.generated';
 import { createExtraPhoto, getExtraPhotos } from './extra-photos';
 import { createLocalGuide } from './local-guide';
+import { travelAnchor } from './travel-anchor';
+import { bindTravelTargets, markTravelTarget } from './travel-target';
 import './prefecture-page.css';
 import './place-edition.css';
 
@@ -109,7 +111,7 @@ export function mountPrefecture(root: HTMLElement, catalog: Catalog, pref: Prefe
   const hero = element('header', 'pf-hero pf-hero-text');
   const copy = element('div', 'pf-hero-copy');
   const title = element('h1', 'pf-title', pref.zh);
-  title.id = 'pf-title';
+  markTravelTarget(title, 'pf-title');
   copy.append(title);
   const shortcuts = element('nav', 'pf-shortcuts');
   shortcuts.setAttribute('aria-label', '本縣頁面內容');
@@ -132,8 +134,21 @@ export function mountPrefecture(root: HTMLElement, catalog: Catalog, pref: Prefe
   cameraShortcut.append(jumpCameras);
   shortcuts.append(cameraShortcut);
   copy.append(shortcuts);
-  if (source && text(profile?.intro)) copy.append(element('p', 'pf-intro', text(profile.intro)));
+  if (source && text(profile?.intro)) {
+    const intro = element('p', 'pf-intro', text(profile.intro));
+    markTravelTarget(intro, 'travel-intro');
+    copy.append(intro);
+  }
   hero.append(copy);
+  function keepPhotoText(caption: HTMLElement | null, insert: (note: HTMLElement) => void) {
+    if (!caption) return;
+    const hadFocus = caption === document.activeElement;
+    const note = element('figure', 'pf-photo-text-only');
+    caption.prepend(element('small', 'pf-photo-status', '相片未能顯示 · '));
+    note.append(caption);
+    insert(note);
+    if (hadFocus) caption.focus({ preventScroll: true });
+  }
   const photo = profile?.photo;
   const imageUrl = photo && text(photo.alt) && text(photo.credit) && externalUrl(photo.creditUrl) ? photoUrl(photo.url) : null;
   if (photo && imageUrl) {
@@ -145,13 +160,17 @@ export function mountPrefecture(root: HTMLElement, catalog: Catalog, pref: Prefe
     image.decoding = 'async';
     image.referrerPolicy = 'no-referrer';
     const caption = element('figcaption', 'pf-photo-credit');
+    markTravelTarget(caption, 'travel-photo-main');
     const credits = element('details', 'pf-attribution');
     credits.append(element('summary', '', '出處'), uniqueExternalLink(photo.credit, externalUrl(photo.creditUrl)!, 'pf-credit pf-external') ?? element('span', 'pf-credit', photo.credit));
     caption.append(element('span', 'pf-caption-place', photo.alt), credits);
     const license = 'licenseUrl' in photo && typeof photo.licenseUrl === 'string' ? externalUrl(photo.licenseUrl) : null;
     if (license) credits.append(' · ', uniqueExternalLink('授權', license, 'pf-license pf-external') ?? element('span', 'pf-license', '授權'));
     figure.append(image, caption);
-    image.addEventListener('error', () => { figure.remove(); hero.classList.add('pf-hero-text'); }, { once: true });
+    image.addEventListener('error', () => {
+      keepPhotoText(caption, note => copy.append(note));
+      figure.remove(); hero.classList.add('pf-hero-text');
+    }, { once: true });
     hero.append(figure);
   }
   // Keep .pf-photo-image exclusive to the pre-existing credited hero photo.
@@ -160,8 +179,11 @@ export function mountPrefecture(root: HTMLElement, catalog: Catalog, pref: Prefe
   if (leadPhoto) {
     hero.classList.remove('pf-hero-text');
     const lead = createExtraPhoto(leadPhoto);
+    const caption = lead.querySelector('figcaption');
+    if (caption) markTravelTarget(caption, travelAnchor('photo', leadPhoto.caption));
     lead.classList.add('pf-extra-lead');
     lead.querySelector('img')!.addEventListener('error', () => {
+      keepPhotoText(caption, note => copy.append(note));
       lead.remove();
       hero.classList.add('pf-hero-text');
     }, { once: true });
@@ -195,6 +217,8 @@ export function mountPrefecture(root: HTMLElement, catalog: Catalog, pref: Prefe
     const sightsList = element('div', 'pf-sights-list');
     for (const sight of sights) {
       const entry = element('article', 'pf-sight');
+      markTravelTarget(entry, travelAnchor('sight', sight.name));
+      entry.setAttribute('aria-label', sight.name);
       const name = element('h3','pf-sight-name');
       const official = uniqueExternalLink(sight.name, externalUrl(sight.url)!, 'pf-sight-source pf-external');
       official?.setAttribute('aria-label', `${sight.name}・${sight.sourceName}官方介紹（新分頁）`);
@@ -216,7 +240,10 @@ export function mountPrefecture(root: HTMLElement, catalog: Catalog, pref: Prefe
       // Never repeat an image already serving as the original hero.
       if (extraPhoto.url === imageUrl) continue;
       const figure = createExtraPhoto(extraPhoto);
+      const caption = figure.querySelector('figcaption');
+      if (caption) markTravelTarget(caption, travelAnchor('photo', extraPhoto.caption));
       figure.querySelector('img')!.addEventListener('error', () => {
+        keepPhotoText(caption, note => gallery.before(note));
         figure.remove();
         if (!grid.childElementCount) gallery.remove();
       }, { once: true });
@@ -280,4 +307,5 @@ export function mountPrefecture(root: HTMLElement, catalog: Catalog, pref: Prefe
     }
   }
   root.replaceChildren(page);
+  bindTravelTargets(root, page);
 }

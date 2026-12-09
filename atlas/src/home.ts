@@ -4,15 +4,15 @@ import {mountFeaturedCovers} from './featured-covers';
 import {mountPrefectureDirectory} from './prefecture-directory';
 import {PREFECTURES} from './regions';
 import {lastMap,rememberedCameraKey} from './memory';
-import {officialWatchUrl,prefersOfficialYoutube} from './youtube-preference';
-import {createYoutubePoster} from './youtube-poster';
+import {mountHomeSearch} from './home-search';
 import type { Catalog } from './catalog';
 import { regionCounts } from './select';
-import { icon,escapeHtml as esc, mapHref, search, displayName, kindLabel } from './ui';
+import { icon,escapeHtml as esc, displayName } from './ui';
 
 import {mountStreetGallery} from './street-gallery';
 import {seasonalPhotos} from './seasonal-photos';
 import './home-edition.css';
+import './home-search.css';
 
 export function mountHome(root:HTMLElement,catalog:Catalog){
  const counts=regionCounts(catalog.cameras,catalog.doors);
@@ -43,37 +43,17 @@ export function mountHome(root:HTMLElement,catalog:Catalog){
   </section>
   <div class="hero-inner"><div class="home-editorial-intro"><div class="hero-kicker">日本街景圖鑑</div>
    <div class="search-title-row"><h1 id="hero-title"><span class="wide-title">探索日本街景<span>。</span></span><span class="compact-title">想看哪裡？</span></h1></div>
-   <p class="hero-intro">從北海道到沖繩，看看今天的日本街頭。</p>
-   <nav class="home-start" aria-label="從地圖找鏡頭"><a class="home-map-entry" href="/map/all" aria-label="LIVE CAM 全國鏡頭地圖">${icon('video',24)}<span class="live-cam-label" lang="en">LIVE CAM</span><span>全國鏡頭地圖</span></a></nav>
-   </div><div class="home-camera-search"><label class="search-label" for="spot">搜尋鏡頭</label>
-   <form class="spot-search" role="search">${icon('search',24)}<input type="search" id="spot" aria-label="搜尋全國鏡頭" aria-controls="home-search-results" aria-expanded="false" aria-describedby="search-hint" placeholder="搜尋地名或鏡頭" autocomplete="off"><button type="submit">搜尋 ${icon('right',20)}</button></form>
-   <p id="search-hint" class="search-hint">可輸入地名、都道府縣或鏡頭名稱。</p>
-   </div>
-   <div id="home-search-results" class="result-box" role="region" aria-label="搜尋結果" hidden></div>
-  </div></div></section>
- <div class="directory-mount"></div>`;
- mountPrefectureDirectory(root.querySelector<HTMLElement>('.directory-mount')!);
- const input=root.querySelector<HTMLInputElement>('#spot')!, results=root.querySelector<HTMLElement>('.result-box')!;
- let shown=8;
- const closeResults=(focus=false)=>{results.hidden=true;input.setAttribute('aria-expanded','false');if(focus)input.focus();};
- function drawResults(showAll=false){const query=input.value.trim(); if(!query&&!showAll){closeResults();return;}const matches=search(catalog.cameras,query);results.hidden=false;input.setAttribute('aria-expanded','true');
- const visible=matches.slice(0,shown);
- results.innerHTML=`<div class="result-head"><strong>${query?'搜尋結果':'全國鏡頭'}</strong><span role="status">${matches.length} 個鏡頭</span><button type="button" aria-label="關閉搜尋結果" class="close-result">${icon('x',22)}<span>關閉</span></button></div>${matches.length?`<div class="match-list">${visible.map(c=>{const watch=c.kind==='video'&&prefersOfficialYoutube()?(officialWatchUrl(c.embedUrl)??officialWatchUrl(c.pageUrl)):null;return `<div class="match-row"><a href="${esc(mapHref(c))}"><span class="match-icon">${icon('pin',22)}</span><div class="match-label"><strong>${esc(displayName(c))}</strong><small>${esc(c.prefectureZh)} · ${kindLabel(c)}</small></div>${icon('right',20)}</a>${watch?`<a class="match-youtube" target="_blank" rel="noopener noreferrer" aria-label="在 YouTube 觀看 ${esc(displayName(c))}" href="${esc(watch)}">YouTube ↗</a>`:''}</div>`}).join('')}</div>${matches.length>shown?'<button type="button" class="more-matches">顯示更多結果</button>':''}`:'<div class="no-result" role="status">找不到相符鏡頭。可改用縣名或較短的地名，例如「東京」。</div>'}`;
- results.querySelectorAll<HTMLElement>('.match-row').forEach((row,index)=>{
-  const camera=visible[index];
-  if(camera.kind!=='video')return;
-  const poster=createYoutubePoster(camera,'list');
-  if(!poster)return;
-  poster.classList.add('match-poster');
-  row.querySelector('.match-icon')!.replaceWith(poster);
-  row.querySelector('a')!.classList.add('has-poster');
- });
- results.querySelector('.close-result')?.addEventListener('click',()=>closeResults(true));results.querySelector('.more-matches')?.addEventListener('click',()=>{const previous=shown;shown+=10;drawResults(true);results.querySelectorAll<HTMLElement>('.match-row > a:first-child')[previous]?.focus();});
- }
- input.addEventListener('input',()=>{shown=8;drawResults()});root.querySelector('form')!.addEventListener('submit',e=>{e.preventDefault();drawResults(true);(results.querySelector<HTMLElement>('.match-list a')??results.querySelector<HTMLElement>('.close-result'))?.focus()});
- input.addEventListener('keydown',e=>{if(e.key==='ArrowDown'&&!results.hidden){e.preventDefault();results.querySelector<HTMLElement>('.match-list a')?.focus()}});
- document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!results.hidden)closeResults(true)});
- document.addEventListener('pointerdown',e=>{if(!results.hidden&&!(e.target as Element).closest('.hero-wrap'))closeResults();});
+	   <p class="hero-intro">從北海道到沖繩，看看今天的日本街頭。</p>
+	   <nav class="home-start" aria-label="從地圖找鏡頭"><a class="home-map-entry" href="/map/all" aria-label="LIVE CAM 全國鏡頭地圖">${icon('video',24)}<span class="live-cam-label" lang="en">LIVE CAM</span><span>全國鏡頭地圖</span></a></nav>
+	   </div><div class="home-camera-search"><label class="search-label" for="spot">搜尋鏡頭與旅遊內文</label>
+	   <form class="spot-search" role="search">${icon('search',24)}<input type="search" id="spot" aria-label="搜尋全國鏡頭與旅遊內文" aria-controls="home-search-results" aria-expanded="false" aria-describedby="search-hint" placeholder="搜尋地名、鏡頭或旅遊內文" autocomplete="off"><button type="submit">搜尋 ${icon('right',20)}</button></form>
+	   <p id="search-hint" class="search-hint">輸入地名、鏡頭名稱或旅遊關鍵字；也搜尋地方介紹的標題與內文。</p>
+	   </div>
+	   <div id="home-search-results" class="result-box" role="region" aria-label="搜尋結果" hidden></div>
+	  </div></div></section>
+	 <div class="directory-mount"></div>`;
+	 mountPrefectureDirectory(root.querySelector<HTMLElement>('.directory-mount')!);
+ mountHomeSearch(root,catalog);
  const resume=document.createElement('div');resume.className='resume-last';root.querySelector('.directory-mount')!.after(resume);
  const refreshResume=()=>{const last=lastMap();resume.replaceChildren();resume.hidden=!last;if(!last)return;
  const prefecture=PREFECTURES.find(p=>p.code===last.prefCode&&(last.region==='all'||p.regionId===last.region));

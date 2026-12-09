@@ -1,3 +1,4 @@
+import {homeContentSearchHref} from './travel-anchor';
 import './prefecture-directory.css';
 import {PREFECTURES} from './regions';
 import {escapeHtml as esc, icon} from './ui';
@@ -41,7 +42,7 @@ export function mountPrefectureDirectory(container:HTMLElement){
     <div class="directory-intro"><h2 id="regions">選都道府縣</h2><a class="directory-atlas-link" href="/prefecture-map" aria-label="從地圖選都道府縣">從地圖選</a></div>
     <div class="directory-controls"><label class="chapter-picker"><span class="directory-sr-only">地方篇章</span><select aria-label="直接跳至地方篇章">${CHAPTERS.map(c=>`<option value="${c.id}">${c.label}</option>`).join('')}</select></label>
     <details class="directory-search-disclosure"><summary>找縣名</summary><form class="prefecture-search" role="search" aria-label="搜尋都道府縣"><label for="prefecture-query">搜尋全 47 縣</label><div>${icon('search',20)}<input id="prefecture-query" type="search" placeholder="縣名，例如東京、沖繩" autocomplete="off" aria-controls="prefecture-list"><button type="submit">搜尋</button></div></form></details></div>
-    <div class="chapter-content"><h3 class="directory-sr-only" tabindex="-1"></h3><ul id="prefecture-list" class="prefecture-list"></ul><button type="button" class="directory-clear" hidden>返回地方篇章</button></div>
+    <div class="chapter-content"><h3 class="directory-sr-only" tabindex="-1"></h3><ul id="prefecture-list" class="prefecture-list"></ul><button type="button" class="directory-clear" hidden>返回地方篇章</button><a class="directory-text-search" hidden>改搜旅遊內文</a></div>
     <div class="chapter-navigation"><p class="directory-status" role="status" aria-live="polite" aria-atomic="true"></p><div><button type="button" data-chapter-prev aria-label="上一地方篇章">${icon('prev',18)} 上一篇</button><button type="button" data-chapter-next aria-label="下一地方篇章">下一篇 ${icon('next',18)}</button></div></div>
   </section>`;
   const select=container.querySelector<HTMLSelectElement>('select')!;
@@ -61,6 +62,10 @@ export function mountPrefectureDirectory(container:HTMLElement){
     prev.disabled=index===0;next.disabled=index===CHAPTERS.length-1;
     list.innerHTML=matches.map(p=>`<li><a href="/places/${p.code}?${esc(new URLSearchParams({area,...(query.trim()?{find:query}: {})}).toString())}"><span class="prefecture-name"><strong>${esc(p.zh)}</strong></span>${icon('right',20)}</a></li>`).join('');
     if(!matches.length)list.innerHTML='<li class="directory-empty">找不到相符縣名。試試「東京」或「沖繩」。</li>';
+    const textSearch=container.querySelector<HTMLAnchorElement>('.directory-text-search')!;
+    textSearch.hidden=!!matches.length || !query.trim();
+    if(textSearch.hidden) textSearch.removeAttribute('href');
+    else textSearch.href=homeContentSearchHref(query);
     clear.hidden=!query.trim();
     container.querySelector('.prefecture-directory')!.classList.toggle('is-searching',!!query.trim());
     container.querySelector<HTMLAnchorElement>('.directory-atlas-link')!.href=prefectureAtlasHref(undefined,new URLSearchParams({area,find:query}));
@@ -71,7 +76,7 @@ export function mountPrefectureDirectory(container:HTMLElement){
     url.hash='regions';
     if(url.href!==location.href)history.pushState(null,'',url);
     render();if(focus){
-      const target=list.querySelector<HTMLElement>('a')??clear;
+      const target=list.querySelector<HTMLElement>('a')??container.querySelector<HTMLElement>('.directory-text-search:not([hidden])')??clear;
       target.focus({preventScroll:true});
       const rect=target.getBoundingClientRect();
       // Only reveal the new first row if it is outside the viewport; never jump to the footer.

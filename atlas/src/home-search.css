@@ -1,0 +1,65 @@
+/* Unified homepage search. Type inherits all three root reading sizes;
+   results remain in document flow below the photograph and main search. */
+.home-main .result-box[hidden],
+.home-main .camera-search-group[hidden],
+.home-main .travel-search-group[hidden] { display: none !important; }
+.home-main .search-group-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .5rem;
+  margin: 0;
+  padding: .55rem .8rem;
+  border-bottom: 1px solid var(--home-border);
+  font: 650 1rem/1.6 var(--serif);
+  color: var(--home-accent);
+}
+.home-main .search-group-title > span { font-size: .9rem; font-weight: 400; font-family: inherit; color: var(--home-muted); }
+.home-main .travel-search-group { border-top: 1px solid var(--home-border); }
+.home-main .travel-prefecture { padding: .45rem .8rem 0; }
+.home-main .travel-prefecture h3 {
+  margin: 0;
+  font-size: .9rem;
+  font-weight: 600;
+  color: var(--home-muted);
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.home-main .travel-prefecture ul { list-style: none; margin: 0; padding: 0; }
+.home-main .travel-match { border-bottom: 1px solid var(--home-border); }
+.home-main .travel-match a {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .2rem .5rem;
+  min-height: 2.75rem;
+  padding: .6rem 0;
+  color: #252b25;
+  font-size: 1rem;
+  line-height: 1.65;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.home-main .travel-match a:hover { background: #faf6ed; }
+.home-main .travel-match strong { font-size: 1rem; font-weight: 650; }
+.home-main .travel-match-kind { color: var(--home-accent); font-size: .85rem; }
+.home-main .travel-snippet { flex-basis: 100%; color: var(--home-muted); font-size: .95rem; }
+.home-main .hero .travel-search-note { margin: 0; padding: .65rem .8rem; font-size: .95rem; }
+.home-main :is(.more-travel-matches, .retry-travel-search) {
+  display: block;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: .6rem .8rem;
+  border: 0;
+  background: transparent;
+  color: var(--home-accent);
+  font-size: 1rem;
+  line-height: 1.6;
+  text-align: center;
+  cursor: pointer;
+}
+.home-main :is(.more-travel-matches, .retry-travel-search):hover { background: #faf6ed; }
+@media (max-width: 480px) {
+  .home-main .result-head { align-items: baseline; }
+  .home-main .result-head [role='status'] { flex-basis: 100%; overflow-wrap: anywhere; }
+}
