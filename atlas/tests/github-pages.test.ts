@@ -97,6 +97,20 @@ describe('portable GitHub Pages release', () => {
     expect(location.hash).toBe('#main');
     document.body.innerHTML = '';
   });
+  it('installs as a standalone app under the atlas base without changing identity or scope', () => {
+    const root = 'https://cw91020251212.github.io/Japan-live-camera/atlas/';
+    const manifestUrl = new URL('site.webmanifest', root);
+    const manifest = JSON.parse(readFileSync('public/site.webmanifest','utf8'));
+    expect(manifest.display).toBe('standalone');
+    expect(manifest.short_name).toBe('日本在望');
+    for (const key of ['id', 'start_url', 'scope']) expect(new URL(manifest[key], manifestUrl).href).toBe(root);
+    for (const size of [192, 512]) {
+      const icon = manifest.icons.find((x: {sizes:string}) => x.sizes === `${size}x${size}`);
+      expect(new URL(icon.src, manifestUrl).href).toBe(`${root}icons/fuji-${size}.png`);
+      const png = readFileSync(`public/${icon.src}`);
+      expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([size,size]);
+    }
+  });
   it('keeps workflow manual-only and builds a Pages artifact with gated deployment', () => {
     const workflow = readFileSync('.github/workflows/github-pages.yml','utf8');
     expect(workflow).toContain('workflow_dispatch:');
