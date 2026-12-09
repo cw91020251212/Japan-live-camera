@@ -7,7 +7,7 @@ import {PUBLIC_SITE_URL} from '../src/public-site';
 import {appPathname} from '../src/pages-path';
 import {resolveAtlasRoute} from '../src/place-route';
 import {scopePagesSource} from '../scripts/pages-plugin';
-import {bindSiteShare, publicShareUrl, shareButtonMarkup} from '../src/share-site';
+import {bindSiteShare, publicShareUrl, registerShareCameraIds, shareButtonMarkup} from '../src/share-site';
 
 const shareUrl = (path: string) => publicShareUrl(new URL(path, PUBLIC_SITE_URL));
 const settle = async () => { await Promise.resolve(); await Promise.resolve(); };
@@ -15,6 +15,7 @@ let trigger: HTMLButtonElement;
 let clipboard: ReturnType<typeof vi.fn>;
 beforeEach(() => {
   document.body.innerHTML = shareButtonMarkup;
+  registerShareCameraIds(['live-1', 'tokyo_1']);
   trigger = document.querySelector<HTMLButtonElement>('.share-trigger')!;
   document.title = '東京都・景點與鏡頭｜街觀日本';
   history.replaceState(null, '', '/places/13');
@@ -54,6 +55,15 @@ describe('clean public share URLs', () => {
     expect(shareUrl('places/99?token=secret')).toBe(PUBLIC_SITE_URL);
     expect(shareUrl('map/kanto?pref=20')).toBe(PUBLIC_SITE_URL);
   });
+  it('keeps only known catalogue camera IDs, including Japanese text and coordinates', () => {
+    const id = '35.689568,139.691717:東京 ライブ Tokyo Live - YouTube';
+    registerShareCameraIds([id]);
+    const query = new URLSearchParams({pref: '13', camera: id});
+    expect(new URL(shareUrl('map/kanto?' + query)).searchParams.get('camera')).toBe(id);
+    expect(shareUrl('map/kanto?pref=13&camera=private-secret')).toBe(PUBLIC_SITE_URL + 'map/kanto?pref=13');
+    registerShareCameraIds([]);
+    expect(shareUrl('map/kanto?' + query)).toBe(PUBLIC_SITE_URL + 'map/kanto?pref=13');
+  });
   it('still resolves homepage and nested paths after the real Pages literal transform', () => {
     const source = scopePagesSource(readFileSync('src/share-site.ts', 'utf8'), 'share-site.ts', new URL(PUBLIC_SITE_URL).pathname, readdirSync('public'));
     const exports: Record<string, any> = {};
@@ -65,6 +75,7 @@ describe('clean public share URLs', () => {
       throw new Error(path);
     };
     runInNewContext(compiled, {exports, require, URL});
+    exports.registerShareCameraIds(['live-1']);
     expect(exports.publicShareUrl(new URL(PUBLIC_SITE_URL))).toBe(PUBLIC_SITE_URL);
     expect(exports.publicShareUrl(new URL(PUBLIC_SITE_URL + 'map/kanto?pref=13&camera=live-1#main')))
       .toBe(PUBLIC_SITE_URL + 'map/kanto?pref=13&camera=live-1#main');

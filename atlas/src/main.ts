@@ -5,7 +5,7 @@ import './map-header.css';
 import './explore-priority.css';
 import './live-cam.css';
 import './share-site.css';
-import {bindSiteShare,shareButtonMarkup} from './share-site';
+import {bindSiteShare,registerShareCameraIds,shareButtonMarkup} from './share-site';
 import {getGalleryPreferences} from './memory';
 import {bindMemoryControls} from './memory-controls';
 import {bindReadingSize} from './reading-size';
@@ -131,6 +131,7 @@ async function run(){
     }
     const response=await fetch('/catalog.json');if(!response.ok)throw Error('catalog');
     const catalog=await response.json() as Catalog;
+    registerShareCameraIds(catalog.cameras.map(camera=>camera.id));
     if(route.kind==='map'){
       document.title=`${mapLabel==='全國地圖'?'全國':mapLabel}・LIVE CAM 鏡頭地圖｜街觀日本`;
       const {mountMap}=await import('./map-page');mountMap(root,catalog,route.region,params.get('camera'),route.pref);

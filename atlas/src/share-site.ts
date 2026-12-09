@@ -2,6 +2,12 @@ import {PUBLIC_SITE_URL} from './public-site';
 import {appPathname} from './pages-path';
 import {resolveAtlasRoute} from './place-route';
 
+let catalogueCameraIds: ReadonlySet<string> = new Set();
+/** Reuse the catalogue main.ts already fetched; no extra request or click-time delay. */
+export function registerShareCameraIds(ids: Iterable<string>): void {
+  catalogueCameraIds = new Set(ids);
+}
+
 /** Never expose a preview origin, arbitrary query strings, or unrelated Pages paths. */
 export function publicShareUrl(current: URL = new URL(window.location.href)): string {
   const site = new URL(PUBLIC_SITE_URL);
@@ -20,7 +26,7 @@ export function publicShareUrl(current: URL = new URL(window.location.href)): st
   if ((route.kind === 'map' || route.kind === 'prefecture-map') && route.pref) shared.searchParams.set('pref', route.pref.code);
   // Camera IDs are public catalogue identifiers; never retain free-text q/find searches.
   const camera = current.searchParams.get('camera');
-  if (route.kind === 'map' && camera && /^[A-Za-z0-9_-]{1,160}$/.test(camera)) shared.searchParams.set('camera', camera);
+  if (route.kind === 'map' && camera && catalogueCameraIds.has(camera)) shared.searchParams.set('camera', camera);
   const area = current.searchParams.get('area');
   if (area && ['north', 'kanto', 'chubu', 'kansai', 'chugoku', 'shikoku', 'kyushu'].includes(area)) shared.searchParams.set('area', area);
   if (['#regions', '#main'].includes(current.hash)) shared.hash = current.hash;
