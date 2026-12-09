@@ -113,3 +113,6 @@ html[data-reading-size='xl'] .pf-page :is(.pf-original-list, .pf-sights-list) { 
   .pf-page .pf-extra-lead .pf-extra-caption { padding-inline: 0; }
 }
 html[data-reading-size='xl'] .pf-page .pf-extra-grid { grid-template-columns: minmax(0, 1fr); }
+
+.pf-page .pf-destination-index { margin-top: 1rem; }
+.pf-page .pf-destination-link { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; }

@@ -19,6 +19,20 @@
         "area": "central"
       },
       {
+        "category": "walk",
+        "title": "札幌大通公園：由電視塔步行到玫瑰園",
+        "text": "札幌大通公園由東向西延伸約 1.5 公里。從西一丁目的札幌電視塔向西走，西八丁目有野口勇設計的黑色滑梯雕塑。再走到西十二丁目，中央水道穿過下沉式玫瑰園，適合在花季作為散步的終點。",
+        "sourceLabel": "札幌市公園綠化協會・大通公園導覽",
+        "url": "https://odori-park.jp/en/",
+        "extraSource": {
+          "sourceLabel": "大通公園管理事務所・西十二丁目花園",
+          "url": "https://odori-park.jp/guide/guide_detail01/"
+        },
+        "area": "central",
+        "destination": true,
+        "checkedOn": "2026-12-10"
+      },
+      {
         "category": "food",
         "title": "成吉思汗烤羊肉",
         "text": "在札幌市的專門店品嘗北海道鄉土料理，以中央隆起的專用鍋烤羊肉與蔬菜。可留意先醃醬汁或烤後蘸醬的差別。",
@@ -104,6 +118,294 @@
         "url": "https://www.goko.go.jp/elevated_wooden_path.html",
         "area": "east",
         "checkedOn": "2026-12-10"
+      },
+      {
+        "category": "craft",
+        "title": "江別市陶藝藝術中心",
+        "text": "江別市西野幌的陶藝藝術中心以磚瓦與陶器為主題，展示江別製磚歷史及北海道現代陶藝作品。館方亦舉辦製作盤子、小碗或馬克杯的陶藝體驗；參加前須查詢舉辦日期及預約方式。",
+        "sourceLabel": "江別觀光協會｜江別市セラミックアートセンター",
+        "url": "https://www.ebetsu-kanko.jp/archives/sightseeing/123.html",
+        "checkedOn": "2026-12-10",
+        "destination": true,
+        "area": "central"
+      },
+      {
+        "category": "castle",
+        "title": "白老仙台藩陣屋跡",
+        "text": "白老町的仙台藩陣屋是幕末北方警備據點，史跡公園保留土壘，並復元詰御門，可沿遺構辨認防禦配置。園內資料館展示陣屋繪圖、武具等約三百件史料，補足只看空地難以理解的駐防生活。",
+        "sourceLabel": "北海道觀光機構 HOKKAIDO LOVE!｜史跡白老仙台藩陣屋跡",
+        "url": "https://www.visit-hokkaido.jp/spot/detail_10425.html",
+        "checkedOn": "2026-12-10",
+        "destination": true,
+        "area": "central"
+      },
+      {
+        "category": "walk",
+        "title": "神威岬：Charenka小徑",
+        "text": "積丹町神威岬的Charenka小徑從停車場延伸至岬端，約七百七十米，沿途有高低起伏，兩側可望見積丹藍海水與斷崖。岬端視野約達三百度；入口閘門會按季節及天候調整，出發前應核對通行資訊。",
+        "sourceLabel": "北海道觀光機構 HOKKAIDO LOVE!｜神威岬",
+        "url": "https://www.visit-hokkaido.jp/spot/detail_10342.html",
+        "checkedOn": "2026-12-10",
+        "destination": true,
+        "area": "central"
+      },
+      {
+        "category": "walk",
+        "title": "大湯沼川天然足湯",
+        "text": "登別市溫泉町的大湯沼川天然足湯，以流經原生林的溫泉溪水作足浴，水源來自大湯沼。沿溪木製平台可坐下浸足，近看流水並聞到硫黃氣味；冬季遊步道可能封閉，須先確認通行狀況。",
+        "sourceLabel": "北海道觀光機構 HOKKAIDO LOVE!｜大湯沼川天然足湯",
+        "url": "https://www.visit-hokkaido.jp/spot/detail_11428.html",
+        "checkedOn": "2026-12-10",
+        "destination": true,
+        "area": "central"
+      },
+      {
+        "category": "walk",
+        "title": "三笠野外博物館步道",
+        "text": "三笠市野外博物館利用舊森林鐵道，從市立博物館東側起步，全長約一點二公里，可看直立地層及隔欄觀察明治期採煤的狸掘跡。覆道前一步跨過相差五千萬年的地層界線；積雪或大雨時可能封閉，勿越欄採石。",
+        "sourceLabel": "三笠市立博物館｜野外博物館",
+        "url": "https://www.city.mikasa.hokkaido.jp/museum/detail/00001422.html",
+        "checkedOn": "2026-12-10",
+        "destination": true,
+        "area": "central"
+      },
+      {
+        "category": "castle",
+        "title": "松前城（福山城）",
+        "text": "松前町的松前城於1854年建成，原為防備外國船隻的海防據點。沿石垣可看見倖免於火災、列為重要文化財的本丸御門；今日天守則是1960年重建，資料館介紹松前藩與北方警備的歷史。資料館每年12月11日至翌年4月9日冬休。",
+        "sourceLabel": "北海道觀光機構 HOKKAIDO LOVE!｜福山城（松前城）",
+        "url": "https://www.visit-hokkaido.jp/spot/detail_10159.html",
+        "checkedOn": "2026-12-10",
+        "destination": true,
+        "area": "south",
+        "extraSource": {
+          "sourceLabel": "北海道數位博物館・開館日期",
+          "url": "https://hokkaido-digital-museum.jp/zh-tw/facility/matsumae-castle-museum/"
+        }
+      },
+      {
+        "category": "craft",
+        "title": "八雲町木彫熊資料館",
+        "text": "八雲町是北海道木彫熊的發祥地，資料館展示北海道第一號木彫熊，以及八雲和其他地區約二百件作品。可比較不同作品的雕刻造型，再到相鄰郷土資料館看八雲燒陶器，認識當地不止一種工藝。",
+        "sourceLabel": "八雲町政府｜八雲町郷土資料館・木彫り熊資料館",
+        "url": "https://www.town.yakumo.lg.jp/html-contents/ainuhistory/jpn/ainu/guide/072.html",
+        "checkedOn": "2026-12-10",
+        "destination": true,
+        "area": "south"
+      },
+      {
+        "category": "history",
+        "title": "舊中村家住宅",
+        "text": "江差町古街道旁的舊中村家住宅，是鯡魚漁業與北前船貿易留下的商家建築。主屋與倉庫等四棟由通道串連，可留意越前石基座和粗大樑柱，再看漁業資料與生活器具，理解昔日店住合一的布局。",
+        "sourceLabel": "北海道觀光機構 HOKKAIDO LOVE!｜旧中村家住宅",
+        "url": "https://www.visit-hokkaido.jp/spot/detail_10312.html",
+        "checkedOn": "2026-12-10",
+        "destination": true,
+        "area": "south"
+      },
+      {
+        "category": "walk",
+        "title": "惠山展望台步道",
+        "text": "函館市惠山仍有噴氣活動，可由海拔約三百米的火口原停車場，循惠山展望台路線散步。沿途看赤褐色火山斜面與白色噴氣，展望台可望太平洋，晴天還能辨認對岸下北半島；出發前須確認火山與步道公告。",
+        "sourceLabel": "北海道觀光機構 HOKKAIDO LOVE!｜恵山",
+        "url": "https://www.visit-hokkaido.jp/spot/detail_10096.html",
+        "checkedOn": "2026-12-10",
+        "destination": true,
+        "area": "south"
+      },
+      {
+        "category": "walk",
+        "title": "滝瀨海岸 Shirafura 展望公園",
+        "text": "乙部町滝瀨海岸的Shirafura，是高約二十米、延伸約五百米的白色斷崖，源自海底輕石地層隆起。可從展望公園的園路走到觀景平台，俯看白崖與海岸線；另有斜坡及階梯通往海邊，遇風浪宜留在高處觀景。",
+        "sourceLabel": "乙部町政府｜滝瀬海岸「シラフラ」",
+        "url": "https://www.town.otobe.lg.jp/section/sangyou/diu5g10000000dsp.html",
+        "checkedOn": "2026-12-10",
+        "destination": true,
+        "area": "south"
+      },
+      {
+        "category": "craft",
+        "title": "旭川設計中心",
+        "text": "旭川市的旭川設計中心匯集約三十家廠商的家具與木工小物，可試坐椅子，比較木紋、觸感和造型。館內另有紡織品與工藝展示，ADC實作工房則提供木杯墊、木匙等製作體驗。",
+        "sourceLabel": "北海道觀光機構 HOKKAIDO LOVE!｜旭川デザインセンター",
+        "url": "https://www.visit-hokkaido.jp/spot/detail_13181.html",
+        "checkedOn": "2026-12-10",
+        "destination": true,
+        "area": "north"
+      },
+      {
+        "category": "history",
+        "title": "舊花田家番屋",
+        "text": "小平町鬼鹿的舊花田家番屋約建於明治三十八年，是國指定重要文化財，曾容納逾二百名鯡魚漁工。木材取自當地大椴山林，經海運送抵；巨木梁柱與漁具展示，呈現鯡魚漁業興盛時的生活規模。",
+        "sourceLabel": "北海道觀光機構 HOKKAIDO LOVE!｜旧花田家番屋",
+        "url": "https://www.visit-hokkaido.jp/spot/detail_10529.html",
+        "checkedOn": "2026-12-10",
+        "destination": true,
+        "area": "north"
+      },
+      {
+        "category": "season",
+        "title": "富田農場",
+        "text": "中富良野町的富田農場保留自一九五八年開始栽培的傳統薰衣草田，沿丘坡賞花時可把紫色花田與遠山一同入鏡。不同品種大致於六月下旬至八月上旬接續開花，園內亦介紹薰衣草蒸餾與香草加工。",
+        "sourceLabel": "北海道觀光機構 HOKKAIDO LOVE!｜ファーム富田",
+        "url": "https://www.visit-hokkaido.jp/spot/detail_10174.html",
+        "checkedOn": "2026-12-10",
+        "destination": true,
+        "area": "north"
+      },
+      {
+        "category": "walk",
+        "title": "桃岩展望台",
+        "text": "禮文町的桃岩展望台可俯看桃子形巨岩與海上的貓岩，周圍高山植物群落已列為國家天然紀念物。通往元地燈台方向的步道兼看花與海岸地形；山徑受天氣影響，出發前須核對官方通行資訊。",
+        "sourceLabel": "北海道觀光機構 HOKKAIDO LOVE!｜Momoiwa Observatory",
+        "url": "https://www.visit-hokkaido.jp/en/spot/detail_10386.html",
+        "checkedOn": "2026-12-10",
+        "destination": true,
+        "area": "north"
+      },
+      {
+        "category": "walk",
+        "title": "佐呂別濕原中心環狀木道",
+        "text": "豐富町的佐呂別濕原中心設有一周約一公里的木道，適合沿指定路線觀察泥炭濕地，晴天還可遠望利尻山。初夏可留意蝦夷萱草與棉花草，濕原由古湖泊逐漸演變的地貌，也為散步增添觀察線索。",
+        "sourceLabel": "北海道觀光機構 HOKKAIDO LOVE!｜サロベツ湿原・サロベツ湿原センター",
+        "url": "https://www.visit-hokkaido.jp/spot/detail_10385.html",
+        "checkedOn": "2026-12-10",
+        "destination": true,
+        "area": "north"
+      },
+      {
+        "category": "craft",
+        "title": "阿寒湖阿伊努文化傳承創造館 Onne cise",
+        "text": "釧路市阿寒湖溫泉的 Onne cise 集中展示阿伊努祭具、傳統衣飾與木雕，並陳列當代在地工藝作品。入口有各民藝店的展示，可對照不同創作者的風格；口琴製作、刺繡或木雕體驗須另查方案。",
+        "sourceLabel": "阿寒阿伊努工藝協同組合｜アイヌ文化伝承創造館 オンネチセ",
+        "url": "https://www.akanainu.jp/onnecise/",
+        "checkedOn": "2026-12-10",
+        "destination": true,
+        "area": "east"
+      },
+      {
+        "category": "castle",
+        "title": "ヲンネモトチャシ跡（溫根元砦跡）",
+        "text": "根室市溫根元灣西岸的岬角上，保留以壕溝分隔、頂部有兩處平面的阿伊努砦跡，屬根室半島砦跡群。這類遺址兼有祭祀與瞭望等用途，並非日式天守；見學須使用指定停車場，勿進入漁港作業區或私有地。",
+        "sourceLabel": "根室市觀光協會｜ヲンネモトチャシ跡",
+        "url": "https://nemuro-kankou.com/spot/spot3111/",
+        "checkedOn": "2026-12-10",
+        "destination": true,
+        "area": "east"
+      },
+      {
+        "category": "season",
+        "title": "東藻琴芝櫻公園",
+        "text": "大空町東藻琴的芝櫻公園以約十公頃花坡為主景，五月可見紅、白、紫色小花鋪滿緩丘。沿園路登高可俯瞰花坡，途中留意山津見神社的粉紅鳥居；出發前宜查公園公布的開花情報。",
+        "sourceLabel": "北海道觀光機構 HOKKAIDO LOVE!｜ひがしもこと芝桜公園・ひがしもこと芝桜まつり",
+        "url": "https://www.visit-hokkaido.jp/spot/detail_11171.html",
+        "checkedOn": "2026-12-10",
+        "destination": true,
+        "area": "east"
+      },
+      {
+        "category": "walk",
+        "title": "野付半島トドワラ木道",
+        "text": "別海町野付半島可由自然中心沿散策路與木道前往トドワラ，觀察海水侵蝕後枯死的冷杉林地。侵蝕仍持續改變景觀，沿途亦適合留意野鳥與季節花草；夏天也宜備防風長袖，並留在步道上。",
+        "sourceLabel": "別海町役場｜別海十景：トドワラ",
+        "url": "https://betsukai.jp/kanko/kanko_spot/keikan_spot/10kei/todowara/",
+        "checkedOn": "2026-12-10",
+        "destination": true,
+        "area": "east"
+      },
+      {
+        "category": "history",
+        "title": "タウシュベツ川橋梁",
+        "text": "上士幌町糠平湖中的タウシュベツ川橋梁於一九三七年建成，全長約一百三十米，是舊國鐵士幌線的混凝土拱橋。橋身隨湖水位浮現或淹沒，並非每次都看得到；若想近距離觀察，宜先向當地查詢導覽安排。",
+        "sourceLabel": "北海道觀光機構 HOKKAIDO LOVE!｜旧国鉄士幌線コンクリートアーチ橋梁群",
+        "url": "https://www.visit-hokkaido.jp/spot/detail_10178.html",
+        "checkedOn": "2026-12-10",
+        "destination": true,
+        "area": "east"
+      },
+      {
+        "category": "athlete",
+        "title": "髙木美帆：幕別町的速度滑冰金牌",
+        "text": "髙木美帆生於十勝幕別町，五歲開始速度滑冰，童年也接觸游泳、足球與田徑。她在2022年北京冬奧女子1000米以1分13秒19奪金並刷新當時奧運紀錄，同屆另獲三面銀牌。",
+        "sourceLabel": "幕別町官方網站",
+        "url": "https://www.town.makubetsu.lg.jp/kyouiku/sports/olympian/12380.html",
+        "checkedOn": "2026-12-10",
+        "detail": "速度滑冰運動員",
+        "extraSource": {
+          "sourceLabel": "髙木美帆官方履歷",
+          "url": "https://miho-takagi.com/profile/"
+        },
+        "area": "east"
+      },
+      {
+        "category": "people",
+        "title": "三浦綾子：旭川的口述筆記書齋",
+        "text": "《冰點》作者三浦綾子在旭川出生、成長，後來因手痛改由丈夫光世代筆，以口述方式創作。旭川的三浦綾子記念文学館分館移設復原兩人的「口述筆記の書斎」，由書桌、書籍到榻榻米與燈具均用實物重現，可細看夫妻合作寫作的空間。",
+        "sourceLabel": "三浦綾子記念文学館：書齋展示與人物生平",
+        "url": "https://www.hyouten.com/none/7415.html",
+        "checkedOn": "2026-12-10",
+        "detail": "小說家",
+        "extraSource": {
+          "sourceLabel": "延伸閱讀・hyouten.com",
+          "url": "https://www.hyouten.com/miura"
+        },
+        "area": "north"
+      },
+      {
+        "category": "mascot",
+        "title": "キュンちゃん：戴鹿頭套的北海道觀光角色",
+        "text": "キュンちゃん是北海道觀光機構用來宣傳全道旅遊魅力的觀光PR角色。牠其實是圓耳、小眼睛的蝦夷鼠兔，為掩飾膽小而戴上蝦夷鹿頭套；名字取自令人心動的「キュン」，各地換裝版本也屬同一角色。",
+        "sourceLabel": "北海道觀光機構「キュンちゃんの部屋」",
+        "url": "https://www.visit-hokkaido.jp/kyuns-room/",
+        "checkedOn": "2026-12-10",
+        "detail": "全道觀光推廣",
+        "extraSource": {
+          "sourceLabel": "北海道政府文化振興課",
+          "url": "https://www.pref.hokkaido.lg.jp/ks/bns/jomon/kyun.html"
+        },
+        "area": "statewide"
+      },
+      {
+        "category": "walk",
+        "title": "函館山：搭纜車看兩面海的夜景",
+        "text": "從函館元町山麓搭纜車，約三分鐘便到海拔334米的函館山頂。黃昏先在展望台找出市街兩側的海岸線，再看街燈沿狹長的陸地亮起。纜車會因定期檢修停駛，出發前可查營運公告。",
+        "sourceLabel": "北海道觀光機構・函館山纜車",
+        "url": "https://www.visit-hokkaido.jp/en/spot/detail_10094.html",
+        "checkedOn": "2026-12-10",
+        "extraSource": {
+          "sourceLabel": "函館山纜車・營運資訊",
+          "url": "https://334.co.jp/en/"
+        },
+        "area": "south",
+        "destination": true
+      },
+      {
+        "category": "season",
+        "title": "旭川市旭山動物園",
+        "text": "在旭山動物園的海豹館，遊人可站在圓柱形水槽旁，看海豹從眼前向上游。園內的「行動展示」讓遊人看到動物平日怎樣活動；冬季積雪時還有機會看到企鵝散步，日期以園方當季公告為準。",
+        "sourceLabel": "北海道觀光機構・旭山動物園",
+        "url": "https://www.visit-hokkaido.jp/en/spot/detail_10043.html",
+        "checkedOn": "2026-12-10",
+        "extraSource": {
+          "sourceLabel": "旭川市旭山動物園・園方公告",
+          "url": "https://www.city.asahikawa.hokkaido.jp/asahiyamazoo/"
+        },
+        "area": "north",
+        "destination": true
+      },
+      {
+        "category": "season",
+        "title": "網走流冰：極光號破冰船",
+        "text": "冬季從道之驛「流冰街道網走」登船，到鄂霍次克海尋流冰。遇上冰層時，可到展望甲板聽船身推碎冰塊的聲音，也可留在有暖氣的船艙隔窗觀察。流冰的位置會變，航班亦會因天氣取消。",
+        "sourceLabel": "北海道觀光機構・網走流冰觀光船",
+        "url": "https://www.visit-hokkaido.jp/tw/spot/detail_10045.html",
+        "checkedOn": "2026-12-10",
+        "extraSource": {
+          "sourceLabel": "道東觀光開發・極光號航班",
+          "url": "https://www.ms-aurora.com/abashiri/"
+        },
+        "area": "east",
+        "destination": true
       }
     ],
     "areas": [
@@ -179,6 +481,72 @@
         "text": "弘前市的櫻花祭通常在四月下旬至五月上旬舉行。到弘前公園賞櫻，花落時可留意外濠水面鋪滿花瓣的花筏。",
         "sourceLabel": "青森縣官方觀光網：弘前公園與弘前城",
         "url": "https://aomori-tourism.com/spot/detail_205.html"
+      },
+      {
+        "category": "craft",
+        "title": "津輕傳承工藝館",
+        "text": "黑石市的津輕傳承工藝館集中介紹津輕塗、津輕刺繡與裂織，可觀看職人示範，細看漆器、針線與織物的製作技法。館內亦設工藝品販售區，逛完可到引入落合溫泉泉水的足湯歇腳。",
+        "sourceLabel": "青森縣官方觀光資訊 Amazing AOMORI｜津軽伝承工芸館",
+        "url": "https://aomori-tourism.com/spot/detail_261.html",
+        "checkedOn": "2026-12-10",
+        "destination": true
+      },
+      {
+        "category": "castle",
+        "title": "三內丸山遺跡",
+        "text": "青森市的三內丸山遺跡保存大型繩文聚落，豎穴住居、柱建築、墓葬與道路呈現有規劃的生活空間。可配合繩文時遊館約一千七百件出土物，查看板狀土偶與編織小袋，認識史前居民的工藝與遠方交流。",
+        "sourceLabel": "北海道・北東北繩文遺跡群世界遺產官方網站｜Sannai Maruyama Site",
+        "url": "https://jomon-japan.jp/en/learn/jomon-sites/sannai-maruyama",
+        "checkedOn": "2026-12-10",
+        "destination": true
+      },
+      {
+        "category": "history",
+        "title": "青函連絡船紀念船八甲田丸",
+        "text": "青森市港邊的八甲田丸以黃色船身保存青函連絡船的航運記憶，船內用立體模型重現昭和三十年代的青森站前。沿參觀動線可看運送鐵路車輛的甲板、實物郵政車與機艙，了解隧道通車前的人貨渡海方式。",
+        "sourceLabel": "青森縣官方觀光資訊 Amazing AOMORI｜青函連絡船メモリアルシップ八甲田丸",
+        "url": "https://aomori-tourism.com/spot/detail_3.html",
+        "checkedOn": "2026-12-10",
+        "destination": true
+      },
+      {
+        "category": "athlete",
+        "title": "福士加代子：從青森求學到四屆奧運",
+        "text": "青森縣出身的長跑選手福士加代子，曾在板柳中學及五所川原工業高中求學。她從雅典至里約連續出戰四屆奧運，並在2013年莫斯科世界田徑錦標賽女子馬拉松奪得銅牌。",
+        "sourceLabel": "日本陸上競技連盟｜福士加代子選手履歷",
+        "url": "https://www.jaaf.or.jp/athletes/profile/kayoko_fukushi/",
+        "checkedOn": "2026-12-10",
+        "detail": "田徑／女子長跑、馬拉松",
+        "extraSource": {
+          "sourceLabel": "日本奧林匹克委員會（JOC）",
+          "url": "https://joc.or.jp/athletes/kayokofukushi/index.html"
+        }
+      },
+      {
+        "category": "people",
+        "title": "北畠八穂：祖母的故事化成童話",
+        "text": "女性兒童文學作家北畠八穂出生於青森市莨町，童年在古館聽祖母說故事的回憶，成為《耳のそこのさかな》的創作源頭。青森縣立圖書館二樓的近代文學館把她列為常設展示作家，以圖書、原稿等資料介紹作品與生涯。",
+        "sourceLabel": "青森縣近代文學館｜北畠八穂生平與作品資料",
+        "url": "https://www.plib.pref.aomori.lg.jp/bungakukan/uploads/b38e70804728b8fed941f3a822247736.pdf",
+        "checkedOn": "2026-12-10",
+        "detail": "兒童文學作家、詩人",
+        "extraSource": {
+          "sourceLabel": "延伸閱讀・plib.pref.aomori.lg.jp",
+          "url": "https://www.plib.pref.aomori.lg.jp/bungakukan/exhibition/permanent-exhibition/en/"
+        }
+      },
+      {
+        "category": "mascot",
+        "title": "いくべぇ：戴蘋果花帽的青森觀光角色",
+        "text": "いくべぇ是青森縣觀光國際交流機構管理的縣級觀光吉祥物，用來介紹青森旅遊魅力。設定是旅行後愛上青森、留下來的妖精；圓滾滾的外形配上蘋果花帽，身後還有山毛櫸葉形尾巴，辨認時不妨留意這兩個細節。",
+        "sourceLabel": "青森縣觀光國際交流機構｜あおもり觀光吉祥物使用要綱",
+        "url": "https://www.aomori-kanko.or.jp/img/pdf/character03.pdf",
+        "checkedOn": "2026-12-10",
+        "detail": "青森縣觀光推廣",
+        "extraSource": {
+          "sourceLabel": "延伸閱讀・aomori-tourism.com",
+          "url": "https://aomori-tourism.com/blog/2010/06/9159.html"
+        }
       }
     ]
   },
@@ -220,6 +588,82 @@
         "text": "盛岡市南仙北的岩鑄鐵器館可近距離看南部鐵器製造，留意澆鑄與漆着色工序。展示與賣店也能比較傳統及現代款式。",
         "sourceLabel": "岩鑄官方網站・岩鑄鐵器館",
         "url": "https://iwachu.co.jp/pages/about-tekkikan"
+      },
+      {
+        "category": "season",
+        "title": "御在所園地",
+        "text": "八幡平市的御在所園地以御在所沼、赤沼周邊濕原為看點，春至秋可觀察不同季節的濕生與高山植物。沿木道尋找日光黃菅等花卉，也可留意赤沼因氧化鐵而變化的湖色，因此有「五色沼」之稱。",
+        "sourceLabel": "岩手縣觀光協會・いわての旅〈御在所園地〉",
+        "url": "https://iwatetabi.jp/spots/5557/",
+        "checkedOn": "2026-12-10",
+        "destination": true
+      },
+      {
+        "category": "castle",
+        "title": "盛岡城跡公園（岩手公園）",
+        "text": "盛岡市內丸的盛岡城跡，是南部藩主居城遺址，城池於1633年完成，利用舊北上川與中津川匯流處的丘陵築成。如今可沿保存的石垣與池畔查看城址地形，春櫻和秋葉則為石牆添上不同色彩。",
+        "sourceLabel": "岩手縣觀光協會・いわての旅〈盛岡城跡公園（岩手公園）〉",
+        "url": "https://iwatetabi.jp/spots/5300/",
+        "checkedOn": "2026-12-10",
+        "destination": true
+      },
+      {
+        "category": "walk",
+        "title": "北山崎展望台散步路線",
+        "text": "田野畑村北山崎可從停車場沿無階差路段走到第一展望台，眺望延伸約八公里、最高約二百米的海岸斷崖。體力足夠可再循階梯往第二展望台近看岩壁，或往第三展望台走入林間；回程須預留爬升體力。",
+        "sourceLabel": "田野畑村官方觀光資訊〈北山崎（北山崎展望台）〉",
+        "url": "https://www.vill.tanohata.iwate.jp/kankou/see/kitayamazaki.html",
+        "checkedOn": "2026-12-10",
+        "destination": true
+      },
+      {
+        "category": "athlete",
+        "title": "岩渕麗楽：一關出身的單板滑雪選手",
+        "text": "岩渕麗楽出身岩手縣一關市，出戰平昌冬奧時仍在一關學院高校就讀。她四歲開始玩單板滑雪，2023年在X Games大跳台賽完成三周翻轉動作，摘下金牌。",
+        "sourceLabel": "全日本滑雪聯盟SSBA官方選手介紹",
+        "url": "https://jpn-sbssba.jp/athlete/1543/",
+        "checkedOn": "2026-12-10",
+        "detail": "單板滑雪（坡面障礙技巧、大跳台）",
+        "extraSource": {
+          "sourceLabel": "日本奧委會（JOC）",
+          "url": "https://www.joc.or.jp/games/olympic/pyeongchang/sports/snowboard/team/iwabuchireira.html"
+        }
+      },
+      {
+        "category": "people",
+        "title": "深沢紅子：中津川畔看野花水彩",
+        "text": "畫家深沢紅子出生於盛岡，畢業於盛岡高等女學校，戰後亦在當地教授美術。紺屋町中津川畔的「深沢紅子 野の花美術館」設於倉庫風格建築，按季節更換她的油畫與野花水彩。",
+        "sourceLabel": "岩手縣觀光協會「いわての旅」",
+        "url": "https://iwatetabi.jp/spots/5621/",
+        "checkedOn": "2026-12-10",
+        "detail": "畫家",
+        "extraSource": {
+          "sourceLabel": "盛岡市官方略歷",
+          "url": "https://www.city.morioka.iwate.jp/kanko_sports_bunka/geijutsu/internet_bijutsukan/kennai/fukazawakouko/1003366.html"
+        }
+      },
+      {
+        "category": "mascot",
+        "title": "わんこきょうだい：漆碗裡的岩手五兄弟",
+        "text": "「わんこきょうだい」是岩手縣的官方宣傳角色組，由縣內的觀光推廣協議會用來支援各地觀光。主角「そばっち」結合碗子蕎麥麵與岩手漆器；另四位以雜穀、豆腐、毛豆餅及海膽丼為題，介紹不同區域的特色。",
+        "sourceLabel": "岩手縣政府",
+        "url": "https://www.pref.iwate.jp/sangyoukoyou/kankou/kyougikai/index.html",
+        "checkedOn": "2026-12-10",
+        "detail": "岩手縣觀光推廣組合",
+        "extraSource": {
+          "sourceLabel": "岩手縣觀光協會角色介紹",
+          "url": "https://iwatetabi.jp/wanko/introduction"
+        }
+      },
+      {
+        "category": "athlete",
+        "title": "大谷翔平：在奧州市跟球星「握手」",
+        "text": "水澤江刺站的南岩手交流廣場展示大谷翔平的簽名。到奧州市傳統產業會館，還可握一握用南部鐵器工藝鑄造的黃銅手像。原模取自大谷翔平本人的立體掃描，可把自己的手掌與他的手比一比。",
+        "sourceLabel": "奧州市・大谷翔平相關展示",
+        "url": "https://www.city.oshu.iwate.jp/ohtani/knowabout/9600.html",
+        "checkedOn": "2026-12-10",
+        "detail": "棒球",
+        "destination": true
       }
     ]
   },
@@ -268,6 +712,69 @@
         "text": "到大崎市鳴子溫泉的菅原屋，體驗木芥子人偶彩繪，也可親手車削木製身體。工匠會替完成的人偶上保護蠟，體驗須預約。",
         "sourceLabel": "宮城縣官方觀光網：木芥子工坊體驗",
         "url": "https://visitmiyagi.com/feature/kokeshi-doll-workshops/"
+      },
+      {
+        "category": "season",
+        "title": "伊豆沼與內沼",
+        "text": "跨越栗原市與登米市的伊豆沼、內沼，是列入拉姆薩公約的淡水濕地。夏季上午可賞蓮花，冬季則適合沿堤岸觀察大天鵝與雁群；清晨群鳥伴隨鳴聲飛離水面的景象尤其值得早起守候。",
+        "sourceLabel": "栗原市觀光物產協會｜伊豆沼・内沼",
+        "url": "https://visit-kurihara.travel/spots/16",
+        "checkedOn": "2026-12-10",
+        "destination": true
+      },
+      {
+        "category": "history",
+        "title": "登米市教育資料館",
+        "text": "登米市登米町的教育資料館，保存了明治二十一年建成、一直使用至昭和四十八年的小學校舍。中庭四周的木造廊道與白色陽台呈現當年的洋風設計，重現教室及雙人課桌、風琴等展品則讓學校生活的變遷有了具體模樣。",
+        "sourceLabel": "登米市政府｜教育資料館",
+        "url": "https://www.city.tome.miyagi.jp/kanko/tourism/see/rekishi/kyouikushiryokan.html",
+        "checkedOn": "2026-12-10",
+        "destination": true
+      },
+      {
+        "category": "walk",
+        "title": "宮城Olle氣仙沼・唐桑路線",
+        "text": "氣仙沼市的唐桑路線從唐桑半島遊客中心走至半造，全程約十公里，串起御崎岬、津波石與漁村生活道路。途中可看層層堆疊的岩壁及高十六米的折石；分岔後可選沿海自然步道，或經食堂與商店的支線。",
+        "sourceLabel": "宮城縣觀光戰略課・宮城Olle官方網站｜気仙沼・唐桑コース",
+        "url": "https://www.miyagiolle.jp/course/kesennuma/",
+        "checkedOn": "2026-12-10",
+        "destination": true
+      },
+      {
+        "category": "athlete",
+        "title": "荒川靜香與羽生結弦：仙台花滑紀念碑",
+        "text": "荒川靜香在東京出生、仙台長大，於2006年都靈冬奧奪得女子單人花式滑冰金牌。仙台地鐵國際中心站前並排豎立她和羽生結弦的玻璃紀念碑，底座設計取材自五色沼。兩人的手印也在這裏，可把手掌放上去比一比。",
+        "sourceLabel": "仙台觀光國際協會｜花式滑冰紀念碑",
+        "url": "https://www.sentabi.jp/spots/55",
+        "checkedOn": "2026-12-10",
+        "detail": "花式滑冰 · 荒川静香",
+        "extraSource": {
+          "sourceLabel": "荒川静香官方履歷",
+          "url": "https://shizuka-arakawa.com/english/profile/"
+        },
+        "destination": true
+      },
+      {
+        "category": "people",
+        "title": "土井晚翠：晩翠草堂的詩人日常",
+        "text": "《荒城之月》作詞者土井晚翠出生於仙台北鍛冶町，是詩人兼英國文學學者。大町的晩翠草堂將他晚年居所保存並免費開放，展示愛用的床、照片及書畫；庭園還有他的銅像，讓文字之外的生活面貌更具體。",
+        "sourceLabel": "宮城縣觀光聯盟｜晩翠草堂",
+        "url": "https://www.miyagi-kankou.or.jp/theme/detail.php?id=16405",
+        "checkedOn": "2026-12-10",
+        "detail": "詩人、英國文學學者 · 土井晩翠",
+        "extraSource": {
+          "sourceLabel": "仙台市設施介紹",
+          "url": "https://www.city.sendai.jp/sesakukoho/kurashi/shisetsu/kokyo/bunka/bunka-tenji/1518.html"
+        }
+      },
+      {
+        "category": "mascot",
+        "title": "むすび丸：戴武將兜飾的飯糰臉",
+        "text": "むすび丸是仙台・宮城觀光宣傳角色，由仙台・宮城觀光活動推進協議會事務局用來推廣宮城縣觀光。飯糰臉象徵當地稻米，頭上配伊達政宗的兜飾；甲冑、祭典、運動等造型都是同一角色的不同版本。",
+        "sourceLabel": "宮城縣政府｜仙台・宮城観光PRキャラクター「むすび丸」",
+        "url": "https://www.pref.miyagi.jp/site/sendaimiyagicp/musubimaru.html",
+        "checkedOn": "2026-12-10",
+        "detail": "仙台・宮城觀光宣傳"
       }
     ]
   },
@@ -316,6 +823,68 @@
         "text": "通常每年8月在大仙市大曲的雄物川河畔舉行。全國花火師在此競技，除了各自作品，也可留意結合音樂與光影的大會花火。",
         "sourceLabel": "秋田縣官方觀光網站｜全國花火競技大會",
         "url": "https://akita-fun.jp/spots/48"
+      },
+      {
+        "category": "season",
+        "title": "中島台・獅子鼻濕原",
+        "text": "仁賀保市鳥海山麓的獅子鼻濕原有湧水、異形山毛櫸與球狀苔蘚「鳥海毬藻」，可沿整備步道觀察。樹齡約三百年的巨木「あがりこ大王」是重點，秋季還能看山毛櫸紅葉鋪展林間。",
+        "sourceLabel": "秋田縣觀光連盟・秋田縣官方觀光網站〈中島台・獅子ヶ鼻湿原〉",
+        "url": "https://akita-fun.jp/spots/168",
+        "checkedOn": "2026-12-10",
+        "destination": true
+      },
+      {
+        "category": "craft",
+        "title": "Wappa Building 曲木器製作體驗",
+        "text": "大館市御成町的 Wappa Building 設有曲木器藝廊與商店，展示以秋田杉薄板彎製的傳統工藝。預約後可在職人協助下製作圓形便當盒或麵包盤，再到館內咖啡店品嘗季節甜點。",
+        "sourceLabel": "秋田縣觀光連盟・秋田縣官方觀光網站〈わっぱビルヂング（曲げわっぱ製作体験）〉",
+        "url": "https://akita-fun.jp/spots/23",
+        "checkedOn": "2026-12-10",
+        "destination": true
+      },
+      {
+        "category": "castle",
+        "title": "千秋公園久保田城跡",
+        "text": "秋田市千秋公園位於久保田城舊址，保留十八世紀的御物頭御番所，另有復原的御隅櫓與表門。沿園路比較舊建築與復原城郭，春季還可觀賞以染井吉野櫻為主的約七百株櫻花。",
+        "sourceLabel": "東北夢之櫻街道推進協議會〈No.72 Senshu Park〉",
+        "url": "https://www.tohoku-sakurakaido.jp/en/sakuratourism/view/72",
+        "checkedOn": "2026-12-10",
+        "destination": true
+      },
+      {
+        "category": "athlete",
+        "title": "江畑幸子：秋田走出的女排銅牌手",
+        "text": "秋田市出身的江畑幸子，在縣內聖霊女子短期大學付屬高校求學，畢業後加入日立女排。她以主力攻手身份助日本在2012年倫敦奧運奪銅，結束女排28年的奧運獎牌空窗，並獲秋田縣頒授縣民榮譽章。",
+        "sourceLabel": "秋田縣政府：江畑幸子縣民榮譽章授予資料",
+        "url": "https://www.pref.akita.lg.jp/pages/archive/6485",
+        "checkedOn": "2026-12-10",
+        "detail": "女子排球",
+        "extraSource": {
+          "sourceLabel": "日本奧林匹克委員會（JOC）",
+          "url": "https://www.joc.or.jp/news/005568.html"
+        }
+      },
+      {
+        "category": "people",
+        "title": "勝平得之：木版畫裏的秋田日常",
+        "text": "木版畫家勝平得之生於秋田市鐵砲町，邊幫家中造紙邊自學繪畫、雕刻與印刷。在赤れんが郷土館新館三樓的勝平得之記念館，可看以秋田自然與民俗為題的彩色版畫，以及製作工具和工序介紹；作品定期輪換。",
+        "sourceLabel": "秋田市立赤れんが郷土館：勝平得之記念館介紹",
+        "url": "https://www.city.akita.lg.jp/kanko/kanrenshisetsu/1003617/1009785/1002320.html",
+        "checkedOn": "2026-12-10",
+        "detail": "木版畫家"
+      },
+      {
+        "category": "mascot",
+        "title": "んだッチ：秋田的生剝鬼小機械人",
+        "text": "「んだッチ」是秋田縣政府用來宣傳全縣魅力的官方角色，設定為從近未來而來的生剝鬼造型小機械人。它的職銜是「あきたPRキャプテン」，喜歡秋田方言，明明是機械人卻十分貪吃，這份反差也是辨識特色。",
+        "sourceLabel": "秋田縣政府：んだッチ自己介紹",
+        "url": "https://www.pref.akita.lg.jp/pages/archive/33524",
+        "checkedOn": "2026-12-10",
+        "detail": "秋田縣宣傳隊長",
+        "extraSource": {
+          "sourceLabel": "延伸閱讀・pref.akita.lg.jp",
+          "url": "https://www.pref.akita.lg.jp/pages/archive/10212"
+        }
       }
     ]
   },
@@ -357,6 +926,68 @@
         "text": "到山形市山寺立石寺，沿石階參拜松尾芭蕉留下蟬聲名句的古寺。五大堂可俯瞰山間田園，往奧之院共有一千零十五級石階。",
         "sourceLabel": "山形縣官方觀光網｜山寺寶珠山立石寺",
         "url": "https://yamagatakanko.com/attractions/detail_2352.html"
+      },
+      {
+        "category": "craft",
+        "title": "七右衛門窯",
+        "text": "山形市平清水的七右衛門窯傳承平清水燒，陶藝教室以不用電動轆轤的手捏方式製作茶碗、杯子或盤子。可在職員指導下塑形並選擇釉色，作品交由窯方乾燥、修整及燒製，完成後取件或郵寄；體驗宜先預約。",
+        "sourceLabel": "七右エ門窯官方網站〈陶芸教室〉",
+        "url": "https://sitiemon.com/pottery/",
+        "checkedOn": "2026-12-10",
+        "destination": true
+      },
+      {
+        "category": "castle",
+        "title": "山形城跡・霞城公園",
+        "text": "山形市的霞城公園利用山形城本丸與二之丸遺址整建，城跡已列為日本國家史跡。可沿仍存的二之丸護城河、土壘與石垣辨認平城格局，再看復原的東大手門，分辨歷史遺構與後來的復原工程。",
+        "sourceLabel": "山形市政府〈霞城公園（国指定史跡山形城跡）について〉",
+        "url": "https://www.city.yamagata-yamagata.lg.jp/kurashi/koen/1006541/1006545/1015528.html",
+        "checkedOn": "2026-12-10",
+        "destination": true
+      },
+      {
+        "category": "walk",
+        "title": "銀山溫泉街・白銀橋散步",
+        "text": "在尾花澤市銀山溫泉，可由入口的白銀橋沿銀山川步行，欣賞兩岸湯屋並走到溫泉街中段的大湯。白銀橋旁有「ねまる座」休憩空間，入口河畔另設和樂足湯，適合把短程散步與泡腳安排在一起。",
+        "sourceLabel": "銀山溫泉官方網站〈散策〉",
+        "url": "https://www.ginzanonsen.jp/ginzan/walk.html",
+        "checkedOn": "2026-12-10",
+        "destination": true
+      },
+      {
+        "category": "athlete",
+        "title": "大神雄子：從山形走向世界籃壇",
+        "text": "山形縣出生的大神雄子，早年在うめばち迷你籃球隊及山形第一中學打球，之後到縣外升學。她曾出戰雅典奧運，2010年成為女子世界錦標賽得分王，2023年獲選FIBA名人堂。",
+        "sourceLabel": "日本籃球協會：大神雄子FIBA名人堂入選公告",
+        "url": "https://www.japanbasketball.jp/release/69015",
+        "checkedOn": "2026-12-10",
+        "detail": "女子籃球",
+        "extraSource": {
+          "sourceLabel": "日本奧林匹克委員會選手資料",
+          "url": "https://www.joc.or.jp/games/olympic/athens/sports/basketball/team/ogayuko.html"
+        }
+      },
+      {
+        "category": "people",
+        "title": "斎藤茂吉：在金瓶看短歌家的居室",
+        "text": "斎藤茂吉在上山市金瓶出生及成長，14歲才赴東京求學，後來兼走短歌與精神醫學兩條路。當地的斎藤茂吉記念館公開復原的晚年居室，另有常設展及短歌歷史介紹，可從生活空間理解他的創作。",
+        "sourceLabel": "公益財團法人斎藤茂吉記念館：館內指南及茂吉略年譜",
+        "url": "https://www.mokichi.or.jp/floorguide/",
+        "checkedOn": "2026-12-10",
+        "detail": "短歌歌人、精神科醫師",
+        "extraSource": {
+          "sourceLabel": "延伸閱讀・mokichi.or.jp",
+          "url": "https://www.mokichi.or.jp/about-mokichi/rough-anniversary/"
+        }
+      },
+      {
+        "category": "mascot",
+        "title": "きてけろくん：側臉就是山形縣",
+        "text": "きてけろくん現任「山形県おもてなし局長」，縣方透過活動及社交平台，用它宣傳山形。它的側臉輪廓就是山形縣地圖，戴着櫻桃胸針草帽，手提印有「ペロリン」標誌、裝滿山形美食的旅行袋。",
+        "sourceLabel": "山形縣觀光資訊網站「やまがたへの旅」：きてけろくん官方介紹",
+        "url": "https://yamagatakanko.com/business/topics/detail_651.html",
+        "checkedOn": "2026-12-10",
+        "detail": "山形縣觀光迎賓角色"
       }
     ]
   },
@@ -398,6 +1029,72 @@
         "text": "到福島市土湯溫泉看木芥子，辨認頭頂黑色蛇眼圈紋與紅色髮飾。溫泉街亦可體驗彩繪，沿途有足湯可歇腳。",
         "sourceLabel": "福島縣觀光物產交流協會初訪指南",
         "url": "https://www.tif.ne.jp/jp/welcome.html"
+      },
+      {
+        "category": "season",
+        "title": "花見山公園",
+        "text": "福島市渡利的花見山由花木農家長年開墾而成，春季可見梅、櫻花、連翹與花桃交錯盛開。沿步道登上山頂，能把花海與吾妻連峰一同收入視野；周邊仍有生產用花木田，散策時不要踏入。",
+        "sourceLabel": "福島市觀光會議協會・花見山公園",
+        "url": "https://www.f-kankou.jp/spot/nature/1660",
+        "checkedOn": "2026-12-10",
+        "destination": true
+      },
+      {
+        "category": "history",
+        "title": "白河關跡",
+        "text": "白河市旗宿的白河關跡，曾是奈良至平安時代管理人員與物資往來的邊界關口，後來成為和歌名所。現地可尋古關蹟碑、中世居館的土壘與空堀，並看樹齡推定約八百年的「從二位之杉」。",
+        "sourceLabel": "白河市政府・ここからみちのく「白河関跡」（国指定史跡）",
+        "url": "https://www.city.shirakawa.fukushima.jp/page/page001743.html",
+        "checkedOn": "2026-12-10",
+        "destination": true
+      },
+      {
+        "category": "walk",
+        "title": "五色沼自然探勝路",
+        "text": "北鹽原村的五色沼自然探勝路串連柳沼、青沼與毘沙門沼等湖沼，單程約四公里，步行約一個半小時。沿途可比較藍綠水色；兩端皆有巴士站，方便安排單程步行，但雨後泥濘與碎石路段須留意腳下。",
+        "sourceLabel": "裏磐梯觀光協會・五色沼湖沼群（五色沼自然探勝路）",
+        "url": "https://www.urabandai-inf.com/?page_id=141",
+        "checkedOn": "2026-12-10",
+        "destination": true
+      },
+      {
+        "category": "athlete",
+        "title": "大堀彩：從富岡高校走上奧運球場",
+        "text": "羽毛球選手大堀彩在福島縣出生，畢業於縣立富岡高等學校。她在2024年巴黎奧運女子單打打入八強，官方最終成績列為第五名。",
+        "sourceLabel": "日本奧林匹克委員會（JOC）選手簡歷及巴黎奧運成績",
+        "url": "https://www.joc.or.jp/games/asia/2018/japan/badminton/team/ohoriaya.html",
+        "checkedOn": "2026-12-10",
+        "detail": "羽毛球",
+        "extraSource": {
+          "sourceLabel": "日本奧林匹克委員會（JOC）",
+          "url": "https://www.joc.or.jp/games/olympic/paris/sports/badminton/team/ohoriaya.html"
+        }
+      },
+      {
+        "category": "people",
+        "title": "宮本百合子：開成山的小說碑",
+        "text": "作家宮本百合子在東京出生、成長，童年每年到郡山開成山探望祖母，將眼前貧困農民的生活寫成〈貧しき人々の群〉。郡山市開成一丁目的紀念碑刻有這篇作品的一節，可讀到她文學起點留下的文字。",
+        "sourceLabel": "郡山市觀光協會",
+        "url": "https://www.kanko-koriyama.gr.jp/tourism/detail7-1-394.html",
+        "checkedOn": "2026-12-10",
+        "detail": "小說家",
+        "extraSource": {
+          "sourceLabel": "こおりやま文学の森資料館",
+          "url": "https://www.bunka-manabi.or.jp/bungakunomori/event/exhibition/000265.html"
+        }
+      },
+      {
+        "category": "mascot",
+        "title": "キビタン：福島復興的黃色小鳥",
+        "text": "キビタン是福島縣政府用來宣傳全縣魅力與現況的復興象徵角色。名字經公開徵集決定，造型取材自縣鳥「キビタキ」，黃色身體和圓溜溜的眼睛是辨識點，官方亦製作キビタン體操與舞蹈。",
+        "sourceLabel": "福島縣政府「キビタンの部屋」",
+        "url": "https://www.pref.fukushima.lg.jp/site/kibitanroom/kibitan-shokai.html",
+        "checkedOn": "2026-12-10",
+        "detail": "福島縣復興象徵",
+        "extraSource": {
+          "sourceLabel": "延伸閱讀・pref.fukushima.lg.jp",
+          "url": "https://www.pref.fukushima.lg.jp/site/kibitanroom/"
+        }
       }
     ]
   },
@@ -446,6 +1143,64 @@
         "text": "笠間市的笠間工藝之丘設有陶藝常設展與人間國寶作品展示室，也可參加笠間燒創作體驗，從器物認識當地陶藝。",
         "sourceLabel": "茨城縣影視委員會・笠間工藝之丘",
         "url": "https://www.ibarakiguide.jp/ibaraki-fc/location.php?mode=detail&code=186&page=52"
+      },
+      {
+        "category": "castle",
+        "title": "弘道館",
+        "text": "水戶市的弘道館是1841年開設的藩校，課程涵蓋學問、武藝乃至醫學與天文。可看正庁的試驗空間與建學碑拓本；重要文化財正門的柱上，還留有1868年戰鬥造成的彈痕。",
+        "sourceLabel": "茨城縣政府・觀光いばらき〈弘道館〉",
+        "url": "https://www.ibarakiguide.jp/spot.php?mode=detail&code=648",
+        "checkedOn": "2026-12-10",
+        "destination": true
+      },
+      {
+        "category": "history",
+        "title": "鹿島神宮要石",
+        "text": "鹿嶋市鹿島神宮境內的要石，相傳深入地下，壓住引發地震的鯰魚頭；這是地方傳說，並非地質解釋。沿巨木覆蓋的奧參道前往探看，也可走到昔日供參拜者潔身的御手洗池，欣賞清澈湧水。",
+        "sourceLabel": "鹿島神宮〈境内案内〉",
+        "url": "https://kashimajingu.jp/guidance/%e5%a2%83%e5%86%85%e6%a1%88%e5%86%85/",
+        "checkedOn": "2026-12-10",
+        "destination": true
+      },
+      {
+        "category": "walk",
+        "title": "真壁老街",
+        "text": "櫻川市真壁仍保存約四百年前形成的街道格局，適合步行細看商家的店舖式倉房、土藏與門樓。這裡曾是木綿流通與地方物產集散中心，三百餘棟歷史建築呈現江戶末期至昭和前期不同的街屋樣貌。",
+        "sourceLabel": "櫻川市觀光協會〈真壁の町並み〉",
+        "url": "https://www.kankou-sakuragawa.jp/page/page000141.html",
+        "checkedOn": "2026-12-10",
+        "destination": true
+      },
+      {
+        "category": "athlete",
+        "title": "畑岡奈紗：笠間小學起步的高球冠軍",
+        "text": "畑岡奈紗出身笠間市，在市立岩間第二小學的社團接觸入門高爾夫「スナッグゴルフ」。2016年，她以17歲之齡成為日本女子公開賽史上最年輕、首位業餘冠軍，隨後轉為職業球手。",
+        "sourceLabel": "日本高爾夫巡迴賽機構（JGTO）",
+        "url": "https://www.jgto.org/news/22270",
+        "checkedOn": "2026-12-10",
+        "detail": "高爾夫球"
+      },
+      {
+        "category": "people",
+        "title": "長塚節：看《土》的執筆室復原",
+        "text": "歌人兼小說家長塚節生於今日常總市國生，以《土》描寫貧苦農民生活。常總市地域交流中心展示其執筆所用學校圖書室的復原空間，留意粗樸書桌；六樓數位展示室另以聲音與影像呈現七首短歌。",
+        "sourceLabel": "常總市官方網站｜地域交流中心館內案內",
+        "url": "https://www.city.joso.lg.jp/kurashi_gyousei/kurashi/shisetsu_koukyou/facility/tiikikoryu/koryucenter_6f.html",
+        "checkedOn": "2026-12-10",
+        "detail": "歌人、小說家"
+      },
+      {
+        "category": "mascot",
+        "title": "ふれあちゃん：以縣花玫瑰傳遞文化交流",
+        "text": "ふれあちゃん以茨城縣花玫瑰為造型主題，重視人與文化的交流。原為2014年全國高中綜合文化祭茨城大會角色，2015年起由縣教育委員會及縣高中文化聯盟沿用；教育廣報的同名問答欄目也由她介紹縣內知識。",
+        "sourceLabel": "茨城縣教育委員會｜ふれあちゃん官方介紹",
+        "url": "https://kyoiku.pref.ibaraki.jp/about/public-relations/furea/",
+        "checkedOn": "2026-12-10",
+        "detail": "茨城縣教育委員會及高中文化聯盟",
+        "extraSource": {
+          "sourceLabel": "延伸閱讀・kyoiku.pref.ibaraki.jp",
+          "url": "https://kyoiku.pref.ibaraki.jp/about/public-relations/kyoiku-ibaraki/oshiete/"
+        }
       }
     ]
   },
@@ -487,6 +1242,72 @@
         "text": "足利市的足利花卉公園，藤花通常於四月中旬至五月中旬開放。大藤棚與八十米白藤隧道是賞花重點。",
         "sourceLabel": "足利花卉公園・藤花物語",
         "url": "https://www.ashikaga.co.jp/season/season03.html"
+      },
+      {
+        "category": "castle",
+        "title": "烏山城跡",
+        "text": "那須烏山市的烏山城跡位於八高山，杉林間仍留有空堀、土壘及本丸周邊石垣。可由八雲神社北側沿遊步道登山，辨認山城曲輪與防禦地形；部分路段有泥濘及崩塌痕跡，散策須留意腳下。",
+        "sourceLabel": "那須烏山市觀光協會｜烏山城跡（國指定史跡）",
+        "url": "https://www.nasukarasuyama.com/watch/%E7%83%8F%E5%B1%B1%E5%9F%8E%E8%B7%A1/",
+        "checkedOn": "2026-12-10",
+        "destination": true
+      },
+      {
+        "category": "history",
+        "title": "大谷資料館",
+        "text": "宇都宮市的大谷資料館以大正至昭和年間開鑿的地下採石場為核心，巨大石壁仍保留手工採掘的鎬痕。沿階梯深入坑道，可從石柱與採掘面的尺度理解大谷石產業；地下空間即使夏天也偏冷，宜備薄外套。",
+        "sourceLabel": "宇都宮觀光會議協會・宇都宮觀光導航｜大谷資料館",
+        "url": "https://www.utsunomiya-cvb.org/spot/detail_10001.html",
+        "checkedOn": "2026-12-10",
+        "destination": true
+      },
+      {
+        "category": "walk",
+        "title": "巴波川藏之街散步",
+        "text": "由栃木市的栃木站步行至塚田歷史傳說館外，再沿巴波川散步，可看見延伸約一百二十米的黑色圍牆與白壁土藏。這一帶曾靠舟運經營木材買賣，川岸倉庫把昔日與江戶交易的商都歷史留在街景中。",
+        "sourceLabel": "栃木市觀光協會｜藏之街散策地圖（kura_nonbiri）",
+        "url": "https://www.tochigi-kankou.or.jp/assets/data/kura_nonbiri.pdf",
+        "checkedOn": "2026-12-10",
+        "destination": true
+      },
+      {
+        "category": "athlete",
+        "title": "清水咲子：紀念泳池的奧運足跡",
+        "text": "大田原市出身的清水咲子，在2016年里約奧運女子400米個人混合泳取得第八名。北野上的いきいきプール以「清水咲子記念プール」為副名，館內應援專區展示她捐贈的紀念品及新聞報道，泳池亦於學校授課以外時段開放市民使用。",
+        "sourceLabel": "大田原市溫水泳池指定管理者：設施介紹",
+        "url": "https://ohtawara-pool.com/ikiiki/iki_facility",
+        "checkedOn": "2026-12-10",
+        "detail": "競泳／女子個人混合泳",
+        "extraSource": {
+          "sourceLabel": "大田原市官方市報",
+          "url": "https://www.city.ohtawara.tochigi.jp/docs/2018022800018/file_contents/NO-1248_26.pdf"
+        }
+      },
+      {
+        "category": "people",
+        "title": "吉屋信子：栃木少女時代與文學館",
+        "text": "吉屋信子出生於新潟，隨父親調職遷到栃木町，在這裏度過少女時代，並從栃木高等女學校畢業。入舟町的栃木市立文學館二樓設有她與山本有三、柴田トヨ的文學常設展；一樓還介紹館舍前身、舊栃木町役場的歷史與結構。",
+        "sourceLabel": "栃木市立文學館：常設展示",
+        "url": "https://www.city.tochigi.lg.jp/site/museum-tclm/47846.html",
+        "checkedOn": "2026-12-10",
+        "detail": "作家",
+        "extraSource": {
+          "sourceLabel": "栃木縣政府：吉屋信子人物介紹",
+          "url": "https://www.pref.tochigi.lg.jp/c05/intro/tochigiken/hakken/jinbutsu2_10.html"
+        }
+      },
+      {
+        "category": "mascot",
+        "title": "とちまるくん：栃木的元氣笑容部長",
+        "text": "とちまるくん是栃木縣政府廣報課使用的全縣官方吉祥物，負責向全國介紹縣內特色與美食、傳遞元氣和笑容。角色設定誕生於縣廳前的七葉樹，擅長專屬體操及跑步；2024年升任「栃木県元気ニコニコ部長」，已不只是當年體育活動的限定角色。",
+        "sourceLabel": "栃木縣政府：とちまるくん",
+        "url": "https://www.pref.tochigi.lg.jp/c05/intro/tochigiken/hakken/45_tochimaru.html",
+        "checkedOn": "2026-12-10",
+        "detail": "栃木縣宣傳角色",
+        "extraSource": {
+          "sourceLabel": "角色官方網站：プロフィール",
+          "url": "https://www.tochimarukun.jp/profile/"
+        }
       }
     ]
   },
@@ -535,6 +1356,72 @@
         "text": "在高崎市挑選手繪達摩，留意以鶴作眉、龜作鬍鬚的長壽圖案。傳統上先畫左眼許願，願望實現後再補右眼。",
         "sourceLabel": "群馬縣官方觀光指南｜高崎達摩",
         "url": "https://www.visit-gunma.jp/en/spots/takasaki-daruma/"
+      },
+      {
+        "category": "season",
+        "title": "吹割瀑布",
+        "text": "沼田市利根町的吹割瀑布高約七米、寬約三十米，水流落入片品溪谷的岩盤裂隙。春季融雪令水勢更壯觀，秋季則有紅葉襯托；可沿遊步道及吊橋從不同角度觀瀑，冬季須留意封閉資訊。",
+        "sourceLabel": "群馬縣官方觀光指南｜Fukiware no Taki Falls",
+        "url": "https://www.visit-gunma.jp/en/spots/fukiware-no-taki-falls/",
+        "checkedOn": "2026-12-10",
+        "destination": true
+      },
+      {
+        "category": "castle",
+        "title": "岩櫃城跡",
+        "text": "東吾妻町的岩櫃城跡位於岩櫃山中腹，岩峰南面約二百米的斷崖曾構成天然防禦。從平澤登山口前往本丸遺址，可觀察山城與險峻地形的關係；這處連結吾妻與上田方向街道的據點已列為國指定史跡。",
+        "sourceLabel": "群馬縣、群馬縣觀光物產國際協會｜國指定史跡「岩櫃城跡」",
+        "url": "https://gunma-kanko.jp/spots/37",
+        "checkedOn": "2026-12-10",
+        "destination": true
+      },
+      {
+        "category": "walk",
+        "title": "桐生新町重要傳統建造物群保存地區",
+        "text": "在桐生市沿本町一、二丁目散步，再轉入有鄰館旁的酒屋小路，可看見町屋、土藏與鋸齒屋頂工廠。街區保留建町初期的地塊劃分，呈現絲織業留下的城市格局；不少建築仍有人生活，勿擅入私有敷地。",
+        "sourceLabel": "桐生市政府｜桐生新町傳統建造物群保存地區概要",
+        "url": "https://www.city.kiryu.lg.jp/kankou/spot/denken/about/1003081.html",
+        "checkedOn": "2026-12-10",
+        "destination": true
+      },
+      {
+        "category": "athlete",
+        "title": "上野由岐子：高崎站的金色郵筒",
+        "text": "壘球投手上野由岐子來自福岡，2015年加入ビックカメラ高崎，與群馬的淵源是球隊而非出生地。JR高崎站西口設有紀念她東京2020奧運金牌的金色郵筒，將原本的街頭郵筒變成可公開觀看的運動紀念點。",
+        "sourceLabel": "內閣官房：ゴールドポストプロジェクト",
+        "url": "https://www.cas.go.jp/jp/seisakukaigi/tokyo2020_suishin_honbu/gold_post_project/index.html",
+        "checkedOn": "2026-12-10",
+        "detail": "壘球",
+        "extraSource": {
+          "sourceLabel": "延伸閱讀・jsl-women.com",
+          "url": "https://jsl-women.com/softball2022/wowcollection/y_ueno.html"
+        }
+      },
+      {
+        "category": "people",
+        "title": "星野富弘：草木湖畔的詩畫世界",
+        "text": "星野富弘生於東村，即今日みどり市東町，曾在群馬大學修讀體育；受傷後，他開始用口銜筆寫詩作畫。草木湖畔的富弘美術館以圓形展室展示作品，房間之間的小庭院還種有詩畫中出現的野花草木。",
+        "sourceLabel": "みどり市立富弘美術館：施設概要、星野富弘プロフィール",
+        "url": "https://www.city.midori.gunma.jp/tomihiro/1004715/1003456.html",
+        "checkedOn": "2026-12-10",
+        "detail": "詩畫作家",
+        "extraSource": {
+          "sourceLabel": "延伸閱讀・city.midori.gunma.jp",
+          "url": "https://www.city.midori.gunma.jp/tomihiro/1004717/1003446.html"
+        }
+      },
+      {
+        "category": "mascot",
+        "title": "ぐんまちゃん：群馬縣宣傳部長",
+        "text": "ぐんまちゃん是群馬縣政府使用的全縣官方吉祥物，兼任「群馬県宣伝部長」，透過活動與社交平台介紹縣內美食、自然及溫泉。官方造型有橙黃色身體、白色大嘴和棕色額毛，設定換算成人類約七歲，生日是2月22日。",
+        "sourceLabel": "群馬縣ぐんまちゃん官方網站：プロフィール",
+        "url": "https://gunmachan-official.jp/profile/",
+        "checkedOn": "2026-12-10",
+        "detail": "群馬縣宣傳部長",
+        "extraSource": {
+          "sourceLabel": "延伸閱讀・gunmachan-official.jp",
+          "url": "https://gunmachan-official.jp/language/en/"
+        }
       }
     ]
   },
@@ -583,6 +1470,77 @@
         "text": "長瀞町的岩疊距長瀞站步行約五分鐘，可沿荒川欣賞岩石地景。秋季看溪谷紅葉，也可乘船從河上觀看兩岸景色。",
         "sourceLabel": "埼玉縣物產觀光協會：長瀞溪谷與岩疊",
         "url": "https://chocotabi-saitama.jp/spot/34447/"
+      },
+      {
+        "category": "season",
+        "title": "巾着田曼珠沙華公園",
+        "text": "日高市的巾着田由高麗川蜿蜒環抱，河曲圍出的平地形似束口袋。秋季曼珠沙華在林間連成紅色花毯，其他季節亦有油菜花、波斯菊等花景，可沿河邊步行賞花。",
+        "sourceLabel": "埼玉縣物產觀光協會・埼玉觀光情報〈巾着田曼珠沙華公園〉",
+        "url": "https://saitama-supportdesk.com/ja/spots/post-22221/",
+        "checkedOn": "2026-12-10",
+        "destination": true
+      },
+      {
+        "category": "history",
+        "title": "所澤航空紀念公園",
+        "text": "所澤市的航空紀念公園建於日本首座飛行場舊址，保留了航空發祥地的歷史脈絡。戶外展示國產旅客機YS-11與C-46運輸機實機，可把觀察機身構造與芝生廣場、日本庭園散步排在一起。",
+        "sourceLabel": "埼玉縣物產觀光協會〈所沢航空記念公園：芝生広場〉",
+        "url": "https://chocotabi-saitama.jp/business/location/509/",
+        "checkedOn": "2026-12-10",
+        "destination": true
+      },
+      {
+        "category": "castle",
+        "title": "埼玉古墳群",
+        "text": "行田市埼玉地區保存九座大型古墳，這處國家特別史跡也是埼玉縣名的發祥地。可在公園比較不同墳丘的形狀，再到縣立史跡博物館看稻荷山古墳出土的國寶金錯銘鐵劍，串起古代地方支配的線索。",
+        "sourceLabel": "行田市觀光協會〈埼玉古墳群（国指定特別史跡）〉",
+        "url": "https://www.gyoda-kankoukyoukai.jp/spot/671",
+        "checkedOn": "2026-12-10",
+        "destination": true
+      },
+      {
+        "category": "craft",
+        "title": "小川町和紙體驗學習中心",
+        "text": "小川町的中心設於1936年建成的和紙研究設施，館內展示和紙作品，保留老作業室的風貌。預約體驗可用本地楮製作和紙，從原料處理、手工抄紙到鐵板乾燥，逐步認識紙張成形的工序。",
+        "sourceLabel": "小川町政府〈小川町和紙体験学習センター〉",
+        "url": "https://www.town.ogawa.saitama.jp/gyosei/sosiki/11/15/2/67.html",
+        "checkedOn": "2026-12-10",
+        "destination": true
+      },
+      {
+        "category": "athlete",
+        "title": "新井千鶴：寄居町的金色郵筒",
+        "text": "柔道選手新井千鶴來自寄居町，曾就讀當地男衾中學，並奪得東京2020奧運女子70公斤級金牌。寄居町役場北口前的紀念郵筒特地塗成金色，把她的奧運成就留在家鄉街頭。",
+        "sourceLabel": "內閣官房：ゴールドポストプロジェクト",
+        "url": "https://www.cas.go.jp/jp/seisakukaigi/tokyo2020_suishin_honbu/gold_post_project/index.html",
+        "checkedOn": "2026-12-10",
+        "detail": "柔道（女子70公斤級）",
+        "extraSource": {
+          "sourceLabel": "寄居町：新井千鶴引退公告",
+          "url": "https://www.town.yorii.saitama.jp/soshiki/22/araitizuru-townmayorcomment.html"
+        }
+      },
+      {
+        "category": "people",
+        "title": "荻野吟子：熊谷的女性行醫先驅",
+        "text": "荻野吟子於1851年出生在今熊谷市俵瀬，1885年通過醫術開業試驗，成為日本首位公許女性醫師。熊谷市立荻野吟子記念館仿照她生家的長屋門建造，館內以年表和資料呈現她突破女性行醫限制的一生。",
+        "sourceLabel": "熊谷市：熊谷市立荻野吟子記念館",
+        "url": "https://www.city.kumagaya.lg.jp/shisetsu/bunka/oginoginkokinenkan2.html",
+        "checkedOn": "2026-12-10",
+        "detail": "醫師、歷史人物"
+      },
+      {
+        "category": "mascot",
+        "title": "コバトン＆さいたまっち：埼玉縣吉祥物拍檔",
+        "text": "コバトン與さいたまっち都是埼玉縣政府用來宣傳縣內魅力的官方吉祥物。前者以縣民之鳥「シラコバト」為造型原型，名字結合鳥名與接力棒；後者於2014年加入，圓碌碌的眼睛和肚上的橫間是辨識重點。",
+        "sourceLabel": "埼玉縣：コバトン誕生秘話、さいたまっち誕生秘話",
+        "url": "https://www.pref.saitama.lg.jp/a0301/kobaton/tanjo.html",
+        "checkedOn": "2026-12-10",
+        "detail": "埼玉縣吉祥物組合",
+        "extraSource": {
+          "sourceLabel": "延伸閱讀・pref.saitama.lg.jp",
+          "url": "https://www.pref.saitama.lg.jp/a0301/kobaton/saitamatch-b.html"
+        }
       }
     ]
   },
@@ -617,6 +1575,81 @@
         "text": "從富津市金谷出發登鋸山，可沿步道近看昔日採石留下的垂直岩壁。東京灣展望台能俯瞰海岸，山上亦有日本寺石佛。",
         "sourceLabel": "千葉縣觀光物產協會・鋸山步道指南",
         "url": "https://www.visitchiba.jp/things/mt-nokogiri-hiking-trail-guide/"
+      },
+      {
+        "category": "season",
+        "title": "長谷山本土寺",
+        "text": "松戶市的本土寺以初夏繡球花與花菖蒲聞名，沿境內散策道可看花叢與五重塔相映。秋季則有山紅葉、大盃與秋山紅三種楓樹染色，配合回廊形成與夏日截然不同的景觀。",
+        "sourceLabel": "千葉縣觀光物產協會・ちば觀光ナビ〈長谷山 本土寺〉",
+        "url": "https://maruchiba.jp/spot/detail_10041.html",
+        "checkedOn": "2026-12-10",
+        "destination": true
+      },
+      {
+        "category": "craft",
+        "title": "千葉縣立房總之村",
+        "text": "榮町的房總之村重現房總商家街道與茅葺農家，透過工藝、農事及烹調體驗介紹昔日生活。蠟燭店設有裝飾紀念蠟燭的手作活動，也介紹傳統製作方法；各項體驗依當日安排選擇。",
+        "sourceLabel": "千葉縣觀光物產協會・Visit Chiba〈Boso no Mura | Travel to a day in the life of Japan’s past〉",
+        "url": "https://www.visitchiba.jp/things/boso-no-mura/",
+        "checkedOn": "2026-12-10",
+        "destination": true
+      },
+      {
+        "category": "castle",
+        "title": "城山公園與館山城跡",
+        "text": "館山市的城山公園位於戰國時代里見氏的居城遺址，登上丘陵可眺望館山灣。山頂現今的館山城設有《南總里見八犬傳》資料展示，亦可串連山腰的市立博物館本館，了解城跡周邊的歷史與民俗。",
+        "sourceLabel": "千葉縣觀光物產協會・ちば觀光ナビ〈城山公園（館山城）〉",
+        "url": "https://maruchiba.jp/spot/detail_10428.html",
+        "checkedOn": "2026-12-10",
+        "destination": true
+      },
+      {
+        "category": "history",
+        "title": "千葉市立加曾利貝塚博物館",
+        "text": "千葉市若葉區的加曾利貝塚由南北兩座大型貝塚組成，輪廓如相連的八字。可沿貝層斷面觀覽設施與復原繩文聚落認識古人生活，再看博物館出土的土器、石器及保存良好的魚獸骨，追索當地飲食與環境。",
+        "sourceLabel": "千葉縣觀光物產協會・ちば觀光ナビ〈千葉市立加曽利貝塚博物館〔千葉市〕〉",
+        "url": "https://maruchiba.jp/spot/detail_10101.html",
+        "checkedOn": "2026-12-10",
+        "destination": true
+      },
+      {
+        "category": "athlete",
+        "title": "須﨑優衣：松戶走出的摔跤金牌選手",
+        "text": "女子摔跤選手須﨑優衣出身千葉縣松戶市，曾就讀市立六實中學。她在東京2020奧運奪得女子50公斤級金牌，其後獲松戶市頒發市民榮譽獎。",
+        "sourceLabel": "日本奧林匹克委員會（JOC）",
+        "url": "https://www.joc.or.jp/news/014090.html",
+        "checkedOn": "2026-12-10",
+        "detail": "女子摔跤",
+        "extraSource": {
+          "sourceLabel": "千葉縣政府",
+          "url": "https://www.pref.chiba.lg.jp/kyousupo/paris2024/sennshushoukai/paris2024-oly.html"
+        }
+      },
+      {
+        "category": "people",
+        "title": "鈴木真砂女：鴨川的手寫俳句與句碑",
+        "text": "俳人鈴木真砂女出生於鴨川老旅館「吉田屋」，即鴨川グランドホテル的前身。酒店地下一樓的免費紀念館展示她的手寫俳句、慣用筆具與俳句手帳，入口前還可讀到刻有「初凪やもののこほらぬ国に住み」的句碑。",
+        "sourceLabel": "鈴木真砂女ミュージアム／鴨川グランドホテル",
+        "url": "https://www.kgh.ne.jp/04/activity/hotel/museum.html",
+        "checkedOn": "2026-12-10",
+        "detail": "俳人",
+        "extraSource": {
+          "sourceLabel": "現代俳句協會",
+          "url": "https://gendaihaiku.gr.jp/page-20141/"
+        }
+      },
+      {
+        "category": "mascot",
+        "title": "チーバくん：側身就是千葉縣地圖",
+        "text": "チーバくん自2011年起擔任千葉縣官方吉祥物，由縣政府用於活動、傳單及海報，宣傳全縣。這隻紅色的「不可思議生物」側身輪廓就是千葉縣地圖；設定中，面對未知事物時湧起的勇氣與熱情，會令身體發出紅光。",
+        "sourceLabel": "千葉縣政府「チーバくんの紹介」「チーバくんのプロフィール」",
+        "url": "https://www.pref.chiba.lg.jp/kouhou/kids/chi-bakun/shoukai.html",
+        "checkedOn": "2026-12-10",
+        "detail": "千葉縣吉祥物",
+        "extraSource": {
+          "sourceLabel": "延伸閱讀・pref.chiba.lg.jp",
+          "url": "https://www.pref.chiba.lg.jp/kouhou/miryoku/chi-ba-kun/profile.html"
+        }
       }
     ]
   },
@@ -665,6 +1698,68 @@
         "text": "八王子市高尾山有難度不同的步道，也可搭纜車到半山再步行。途中參訪藥王院，留意寺內長鼻紅臉的天狗像。",
         "sourceLabel": "東京觀光財團：高尾山及周邊指南",
         "url": "https://www.gotokyo.org/en/destinations/outlying-area/mt-takao-and-around/index.html"
+      },
+      {
+        "category": "season",
+        "title": "國營昭和紀念公園",
+        "text": "立川市的國營昭和紀念公園，春季可看櫻花與鬱金香，夏季有繡球花和向日葵，秋季則換上波斯菊與金黃銀杏。園內另有日本庭園及自行車道，可依花況安排賞花散步，或租單車遊覽廣闊園區。",
+        "sourceLabel": "國營昭和紀念公園官方網站｜User guide",
+        "url": "https://www.showakinen-koen.jp/guide-english/",
+        "checkedOn": "2026-12-10",
+        "destination": true
+      },
+      {
+        "category": "craft",
+        "title": "墨田江戶切子館",
+        "text": "墨田區太平的墨田江戶切子館，提供在自選玻璃杯上雕刻傳統切子花紋的工藝體驗。這項玻璃加工技術源自江戶時代，旅客可親手製作自己的杯子；館址距錦糸町站北口步行約六分鐘。",
+        "sourceLabel": "東京觀光財團 GO TOKYO｜江戶切子體驗・墨田江戶切子館",
+        "url": "https://www.gotokyo.org/tc/workshop/sd016/index.html",
+        "checkedOn": "2026-12-10",
+        "destination": true
+      },
+      {
+        "category": "castle",
+        "title": "八王子城跡",
+        "text": "八王子市的八王子城跡是國家史跡，保留戰國山城依地形配置的遺構。沿整備步道走到御主殿跡，可看石垣、虎口與古道；復原工程盡量沿用發掘確認的石材，呈現當年的居館入口與通行方式。",
+        "sourceLabel": "八王子市政府｜八王子城跡",
+        "url": "https://www.city.hachioji.tokyo.jp/kurashi/kyoiku/005/bunkazaikanrenshisetsu/p005201.html",
+        "checkedOn": "2026-12-10",
+        "destination": true
+      },
+      {
+        "category": "athlete",
+        "title": "池江璃花子：江戶川出身的泳手",
+        "text": "池江璃花子在江戶川區出生、成長，曾就讀小岩第四中學，專攻自由式與蝶式。她在2018年亞運奪得六金；江東區的東京アクアティクスセンター，則是她於2021年日本選手權賽奪四冠的賽場。",
+        "sourceLabel": "江戶川區體育振興課：池江璃花子選手介紹",
+        "url": "https://www.city.edogawa.tokyo.jp/e028/sports/sports/athlete/rikako_ikee.html",
+        "checkedOn": "2026-12-10",
+        "detail": "競泳（自由式、蝶式）",
+        "extraSource": {
+          "sourceLabel": "延伸閱讀・sports-tokyo-info.metro.tokyo.lg.jp",
+          "url": "https://www.sports-tokyo-info.metro.tokyo.lg.jp/paris2024-tokyo-athlete/interview/1367/"
+        }
+      },
+      {
+        "category": "people",
+        "title": "樋口一葉：從手稿看竜泉歲月",
+        "text": "樋口一葉曾在台東區下谷龍泉寺町生活，經營日用品兼糖果小店。竜泉的一葉記念館收藏並展示《たけくらべ》親筆未定稿、店舖進貨帳，以及昔日街景和舊居模型，讓小說創作與她的生計並排呈現。",
+        "sourceLabel": "台東區觀光課：一葉記念館",
+        "url": "https://t-navi.city.taito.lg.jp/spot/1060",
+        "checkedOn": "2026-12-10",
+        "detail": "小說家",
+        "extraSource": {
+          "sourceLabel": "台東區立一葉記念館藏品介紹",
+          "url": "https://www.taitogeibun.net/ichiyo/kannai/collection/"
+        }
+      },
+      {
+        "category": "mascot",
+        "title": "ゆりーと：東京都的體育推廣大使",
+        "text": "ゆりーと以東京都的都民之鳥「ゆりかもめ」（紅嘴鷗）為造型原型，最初為スポーツ祭東京2013應援而誕生。賽事結束後，東京都繼續以它擔任「スポーツ推進大使」，推廣全都體育運動。",
+        "sourceLabel": "東京都體育推進本部：東京都スポーツ推進大使ゆりーと",
+        "url": "https://www.sports-tokyo-info.metro.tokyo.lg.jp/seisaku/yurito/index.html",
+        "checkedOn": "2026-12-10",
+        "detail": "東京都體育推廣大使"
       }
     ]
   },
@@ -706,6 +1801,72 @@
         "text": "小田原市的天守是1960年以鋼筋混凝土復建，外觀參照江戶時代模型與圖紙。館內介紹北條氏歷史，頂層可眺望相模灣。",
         "sourceLabel": "小田原市｜小田原城天守閣",
         "url": "https://odawaracastle.com/castlepark/tennsyukaku/"
+      },
+      {
+        "category": "season",
+        "title": "吾妻山公園",
+        "text": "二宮町的吾妻山公園以新春早開的油菜花聞名，黃色花田可與富士山同框。沿階梯及山徑登上山頂展望台，還能眺望箱根、丹澤與相模灣；春天另有櫻花可賞。",
+        "sourceLabel": "湘南二宮觀光協會｜吾妻山公園",
+        "url": "https://shonan-ninomiya-kankou.com/sightseeing/spot/%e5%90%be%e5%a6%bb%e5%b1%b1%e5%85%ac%e5%9c%92/",
+        "checkedOn": "2026-12-10",
+        "destination": true
+      },
+      {
+        "category": "history",
+        "title": "川崎市立日本民家園",
+        "text": "川崎市生田綠地內的日本民家園，移築保存了民家、水車小屋與歌舞伎舞台等二十五件文化財建築。先在本館認識民家構造，再沿園路看石造道標及屋內生活用具，追溯昔日村落的日常。",
+        "sourceLabel": "神奈川縣觀光協會・觀光かながわNOW｜川崎市立日本民家園【川崎市】",
+        "url": "https://www.kanagawa-kankou.or.jp/spot/80",
+        "checkedOn": "2026-12-10",
+        "destination": true
+      },
+      {
+        "category": "walk",
+        "title": "城島（城ヶ島）南岸步道",
+        "text": "三浦市城島的南岸步道沿崎嶇海崖延伸，可邊走邊看太平洋浪花與馬背洞門的奇岩。走到島西側，晴天還能隔着相模灣望見富士山；前往島上可從三崎口站乘搭城島方向巴士。",
+        "sourceLabel": "神奈川縣官方觀光網站 Visit Kanagawa｜Jogashima",
+        "url": "https://visitkanagawa.jp/destination/jogashima/36",
+        "checkedOn": "2026-12-10",
+        "destination": true
+      },
+      {
+        "category": "athlete",
+        "title": "杉山愛：茅崎成長的網球名將",
+        "text": "杉山愛出生於神奈川縣，幼年在茅崎市生活，出生地與成長地的淵源要分開看。她曾連續出戰62屆大滿貫賽事，登上女子雙打世界排名第一，並於2009年獲茅崎市民榮譽獎。",
+        "sourceLabel": "茅崎市：茅ヶ崎市民栄誉賞",
+        "url": "https://www.city.chigasaki.kanagawa.jp/profile/1007338.html",
+        "checkedOn": "2026-12-10",
+        "detail": "網球",
+        "extraSource": {
+          "sourceLabel": "日本奧委會：杉山愛選手資料",
+          "url": "https://www.joc.or.jp/games/olympic/beijing/sports/tennis/team/sugiyamaai.html"
+        }
+      },
+      {
+        "category": "people",
+        "title": "吉屋信子：鎌倉書齋與親筆原稿",
+        "text": "作家吉屋信子66歲時移居鎌倉長谷，在這裏執筆至晚年；故居現為市立紀念館。春秋一般公開時，可看保留原貌的書齋、寢室及親筆原稿，北向書齋的窗映着藤棚；建築由吉田五十八設計。",
+        "sourceLabel": "鎌倉市觀光協會：吉屋信子記念館",
+        "url": "https://www.trip-kamakura.com/facility/detail.php?id=94",
+        "checkedOn": "2026-12-10",
+        "detail": "作家",
+        "extraSource": {
+          "sourceLabel": "鎌倉市：紀念館一般公開",
+          "url": "https://www.city.kamakura.kanagawa.jp/gakusyuc/yoshiya-koukai.html"
+        }
+      },
+      {
+        "category": "mascot",
+        "title": "かながわキンタロウ：神奈川縣宣傳角色",
+        "text": "かながわキンタロウ是神奈川縣政府的官方宣傳角色，負責介紹縣內活動與新動向。設定中他從南足柄山區來到縣廳，平日只穿一件肚兜，擅長騎熊；生日3月19日亦是神奈川縣誕生日。",
+        "sourceLabel": "神奈川縣：県PRキャラクターかながわキンタロウ官方網站及角色介紹",
+        "url": "https://www.pref.kanagawa.jp/osirase/1197/kintaro/index.html",
+        "checkedOn": "2026-12-10",
+        "detail": "神奈川縣宣傳角色",
+        "extraSource": {
+          "sourceLabel": "延伸閱讀・pref.kanagawa.jp",
+          "url": "https://www.pref.kanagawa.jp/docs/ie2/chara/01kintaro.html"
+        }
       }
     ]
   },
@@ -747,6 +1908,72 @@
         "text": "彌彥村的彌彥神社位於彌彥山麓，可在老杉與古櫸環繞的境內散步。現有社殿於1916年重建。",
         "sourceLabel": "彌彥觀光協會・彌彥神社",
         "url": "https://www.e-yahiko.com/spot/yahikojinnja/"
+      },
+      {
+        "category": "season",
+        "title": "美人林",
+        "text": "十日町市松之山的美人林約佔三公頃，細直的山毛櫸在大正末期伐採後一同萌芽，形成整齊林相。春看殘雪間的新葉，秋看黃橙色樹冠；冬季可用雪鞋散策，入林勿傷植物並帶走垃圾。",
+        "sourceLabel": "新潟縣觀光協會・にいがた観光ナビ〈美人林〉",
+        "url": "https://niigata-kankou.or.jp/spot/detail_10084.html",
+        "checkedOn": "2026-12-10",
+        "destination": true
+      },
+      {
+        "category": "craft",
+        "title": "燕市產業史料館",
+        "text": "燕市產業史料館以影像梳理當地自江戶時代延續約四百年的金屬加工史，並展示煙管收藏與世界各地的湯匙。體驗工房可用金鎚敲出鎚目紋，或製作小酒杯，把看展延伸成親手成形的工藝體驗。",
+        "sourceLabel": "新潟縣觀光協會・にいがた観光ナビ〈燕市産業史料館〉",
+        "url": "https://niigata-kankou.or.jp/spot/detail_9852.html",
+        "checkedOn": "2026-12-10",
+        "destination": true
+      },
+      {
+        "category": "castle",
+        "title": "新發田城與城址公園",
+        "text": "新發田市的新發田城保留江戶時代的表門與舊二之丸隅櫓，兩者均列為國家重要文化財。從護城河外細看白黑相間的海鼠壁，以及復原三階櫓丁字形屋頂上的三隻鯱；三階櫓位於自衛隊用地，不開放入內。",
+        "sourceLabel": "新潟縣觀光協會・にいがた観光ナビ〈新発田城・新発田城址公園〉",
+        "url": "https://niigata-kankou.or.jp/spot/detail_10246.html",
+        "checkedOn": "2026-12-10",
+        "destination": true
+      },
+      {
+        "category": "athlete",
+        "title": "冨田せな：妙高求學的單板滑雪銅牌得主",
+        "text": "冨田せな曾就讀妙高市立妙高小學，這是她與新潟縣可核實的求學淵源。她在2022年北京冬奧奪得女子單板滑雪半管銅牌，成為首位登上此項奧運頒獎台的日本女將；同年亦首次贏得冬季X Games冠軍。",
+        "sourceLabel": "日本奧林匹克委員會（JOC）",
+        "url": "https://www.joc.or.jp/news/014760.html",
+        "checkedOn": "2026-12-10",
+        "detail": "單板滑雪／女子半管",
+        "extraSource": {
+          "sourceLabel": "妙高市立妙高小學",
+          "url": "https://myoko.schoolweb.ne.jp/15020007/weblog/134477397"
+        }
+      },
+      {
+        "category": "people",
+        "title": "良寬：出雲崎紀念館的墨跡與歌碑",
+        "text": "詩僧良寬（良寛）於1758年生於出雲崎的山本家。町內良寬紀念館展示他的墨跡、遺物與文獻，館舍由建築師谷口吉郎設計。北側丘上另有良寬歌碑，可把紙上的筆跡與戶外的詩歌一起細看。",
+        "sourceLabel": "出雲崎町政府：良寛記念館",
+        "url": "https://www.town.izumozaki.niigata.jp/kanko/spot/kinenkan.html",
+        "checkedOn": "2026-12-10",
+        "detail": "禪僧／詩人／書法家",
+        "extraSource": {
+          "sourceLabel": "延伸閱讀・pref.niigata.lg.jp",
+          "url": "https://www.pref.niigata.lg.jp/sec/nagaoka_kikaku/1356811832538.html"
+        }
+      },
+      {
+        "category": "mascot",
+        "title": "トッキッキ：新潟縣的朱鷺宣傳拍檔",
+        "text": "トッキッキ是男孩「とっぴー」與女孩「きっぴー」的組合，由新潟縣政府用作全縣宣傳，官方職銜是「新潟県宣伝課長」。兩位以縣鳥朱鷺為原型，圓滾身體配上紅色心形臉。雖為2009年國體而誕生，現已不限於賽事用途。",
+        "sourceLabel": "新潟縣政府：トッキッキのプロフィール、トッキッキの部屋",
+        "url": "https://www.pref.niigata.lg.jp/sec/kouhou/1269817328839.html",
+        "checkedOn": "2026-12-10",
+        "detail": "新潟縣宣傳課長組合 · トッキッキ（とっぴー・きっぴー）",
+        "extraSource": {
+          "sourceLabel": "延伸閱讀・pref.niigata.lg.jp",
+          "url": "https://www.pref.niigata.lg.jp/sec/kouhou/tokkikki.html"
+        }
       }
     ]
   },
@@ -795,6 +2022,68 @@
         "text": "南礪市五箇山的相倉與菅沼保留茅葺合掌家屋，至今仍有人居住。到聚落資料館看養蠶與製硝歷史，勿闖入民宅。",
         "sourceLabel": "富山縣觀光推進機構・五箇山合掌聚落",
         "url": "https://www.info-toyama.com/stories/gokayama"
+      },
+      {
+        "category": "castle",
+        "title": "瑞龍寺",
+        "text": "高岡市瑞龍寺的山門、佛殿與法堂均列為國寶，三座建築沿中軸排列，從山門前可望見正中的佛殿。沿回廊細看禪堂與大庫裏，並留意佛殿的鉛瓦屋頂，可讀出江戶時代禪宗寺院的布局與建築工法。",
+        "sourceLabel": "富山縣官方觀光網站／とやま觀光推進機構：国宝「瑞龍寺」を訪ねる（高岡市）",
+        "url": "https://www.info-toyama.com/stories/zuiryuji",
+        "checkedOn": "2026-12-10",
+        "destination": true
+      },
+      {
+        "category": "walk",
+        "title": "岩瀨大町通散步",
+        "text": "富山市岩瀨曾是北前船往來的港町，可從岩瀨運河會館取得地圖，再步行至舊北國街道的大町通。沿途看土藏與廻船問屋建築，也可走進利用老屋開設的畫廊、咖啡店，觀察港町街景如何延續至今。",
+        "sourceLabel": "富山市觀光協會：岩瀬のまちなみ／岩瀬観光",
+        "url": "https://www.toyamashi-kankoukyoukai.jp/spot/iwasenomachimami/",
+        "checkedOn": "2026-12-10",
+        "destination": true
+      },
+      {
+        "category": "food",
+        "title": "冰見漁港場外市場「冰見番屋街」",
+        "text": "冰見市北大町的番屋街集中呈現地方食材，除了漁港鮮魚，也能品嚐冰見烏冬與冰見牛。逛鮮魚及加工食品攤位後，可到展望廣場望向富山灣；天氣晴朗時，海的另一端可見立山連峰。",
+        "sourceLabel": "富山縣官方觀光網站／とやま觀光推進機構：氷見漁港場外市場「ひみ番屋街」／氷見温泉郷「総湯」",
+        "url": "https://www.info-toyama.com/attractions/21006",
+        "checkedOn": "2026-12-10",
+        "destination": true
+      },
+      {
+        "category": "athlete",
+        "title": "田知本遥：小杉求學的柔道金牌選手",
+        "text": "田知本遥曾就讀射水市的小杉小學、小杉中學及小杉高校，這些校園串起她在富山的求學足跡。她奪得2016年里約奧運女子柔道70公斤級金牌，其後獲頒射水市首個市民榮譽獎。",
+        "sourceLabel": "射水市《廣報射水》2016年10月號",
+        "url": "https://www.city.imizu.toyama.jp/appupload/EDIT/055/055360.pdf",
+        "checkedOn": "2026-12-10",
+        "detail": "柔道",
+        "extraSource": {
+          "sourceLabel": "日本奧林匹克委員會（JOC）",
+          "url": "https://www.joc.or.jp/news/008123.html"
+        }
+      },
+      {
+        "category": "people",
+        "title": "篁牛人：安養坊的渇筆水墨世界",
+        "text": "水墨畫家篁牛人出生於今日富山市石坂，安養坊的篁牛人記念美術館建於他曾居住的地點。他的「渇筆」把墨擦入麻紙、減少暈染；館方介紹的兩面襖畫《竹林虎》，是認識這種獨特筆法的具體作品。",
+        "sourceLabel": "富山市篁牛人記念美術館・人物簡介及作品介紹",
+        "url": "https://www.city.toyama.toyama.jp/etc/minzokumingei/takamura/takamura_profile.html",
+        "checkedOn": "2026-12-10",
+        "detail": "水墨畫家",
+        "extraSource": {
+          "sourceLabel": "延伸閱讀・city.toyama.toyama.jp",
+          "url": "https://www.city.toyama.toyama.jp/etc/minzokumingei/takamura/takamura_sakuhin.html"
+        }
+      },
+      {
+        "category": "mascot",
+        "title": "きときと君：富山方言命名的縣級吉祥物",
+        "text": "富山縣政府以「元気とやまマスコット きときと君」推廣全縣觀光、體育及兒童體能活動。名字中的「きときと」是富山方言，意思是新鮮、充滿活力；它原為2010年體育康樂祭誕生，2011年獲知事任命延續服務。",
+        "sourceLabel": "富山縣政府廣報課・きときと君介紹",
+        "url": "https://www.pref.toyama.jp/1021/kensei/kouhou/public/kitokitokun.html",
+        "checkedOn": "2026-12-10",
+        "detail": "富山縣觀光與體育推廣"
       }
     ]
   },
@@ -836,6 +2125,68 @@
         "text": "到加賀市大聖寺的石川縣九谷燒美術館，欣賞從古九谷起的彩繪瓷器。青手、色繪五彩與赤繪金襴分置不同展示空間。",
         "sourceLabel": "石川縣觀光連盟：九谷燒美術館",
         "url": "https://www.hot-ishikawa.jp/spot/detail_4601.html"
+      },
+      {
+        "category": "castle",
+        "title": "金澤城公園",
+        "text": "金澤市的金澤城公園是加賀藩舊居城，石川門、三十間長屋與鶴丸倉庫均列為國家重要文化財。可比較園內不同砌法的石垣，再看以傳統工法復原的菱櫓與五十間長屋，分辨保存古建築與復原工程。",
+        "sourceLabel": "石川縣觀光連盟｜金沢城公園",
+        "url": "https://www.hot-ishikawa.jp/spot/detail_5036.html",
+        "checkedOn": "2026-12-10",
+        "destination": true
+      },
+      {
+        "category": "history",
+        "title": "石川縣立歷史博物館",
+        "text": "金澤市的石川縣立歷史博物館利用舊陸軍兵器庫紅磚建築再生，館舍本身也是國家重要文化財。展覽從史前製玉、古代東亞交流講到一向一揆與參勤交代，配合實物、立體模型及大型影像閱讀地方史。",
+        "sourceLabel": "石川縣觀光連盟｜石川県立歴史博物館（いしかわ赤レンガミュージアム）",
+        "url": "https://www.hot-ishikawa.jp/spot/detail_4644.html",
+        "checkedOn": "2026-12-10",
+        "destination": true
+      },
+      {
+        "category": "walk",
+        "title": "鶴仙溪遊步道",
+        "text": "加賀市山中溫泉的鶴仙溪沿大聖寺川延伸，從蟋蟀橋至黑谷橋約一點三公里，溪邊設有遊步道。沿線可比較全檜木蟋蟀橋與Ｓ形綾取橋的造型，秋季則以溪谷紅葉為散步重點。",
+        "sourceLabel": "加賀市觀光資訊中心 KAGA旅・まちネット｜鶴仙渓",
+        "url": "https://www.tabimati.net/spot/detail_184.html",
+        "checkedOn": "2026-12-10",
+        "destination": true
+      },
+      {
+        "category": "athlete",
+        "title": "川井梨紗子：津幡站前的金色郵筒",
+        "text": "津幡町出身的川井梨紗子，在東京2020奧運奪得女子自由式摔跤57公斤級金牌。IR石川鐵道津幡站前的金色郵筒，是為表揚她而設的第23號「ゴールドポスト」，把奧運成就留在家鄉街頭。",
+        "sourceLabel": "內閣官房・ゴールドポストプロジェクト",
+        "url": "https://www.cas.go.jp/jp/seisakukaigi/tokyo2020_suishin_honbu/gold_post_project/index.html",
+        "checkedOn": "2026-12-10",
+        "detail": "女子自由式摔跤",
+        "extraSource": {
+          "sourceLabel": "日本奧林匹克委員會",
+          "url": "https://www.joc.or.jp/news/014105.html"
+        }
+      },
+      {
+        "category": "people",
+        "title": "中谷宇吉郎：在雪的科學館觀察冰晶",
+        "text": "中谷宇吉郎出身於加賀市片山津，首次製成人工雪結晶的研究則在北海道大學完成。家鄉的「中谷宇吉郎 雪の科学館」有冰晶與過冷水實驗，示範用肥皂膜捕捉六角冰晶；還可透過螢幕觀察人工雪結晶生長。",
+        "sourceLabel": "中谷宇吉郎 雪の科学館・實驗實演",
+        "url": "https://yukinokagakukan.kagashi-ss.com/facility/program/",
+        "checkedOn": "2026-12-10",
+        "detail": "物理學家、科學隨筆作家",
+        "extraSource": {
+          "sourceLabel": "人物介紹",
+          "url": "https://yukinokagakukan.kagashi-ss.com/profile/"
+        }
+      },
+      {
+        "category": "mascot",
+        "title": "ひゃくまんさん：把石川工藝穿上身",
+        "text": "「ひゃくまんさん」是石川縣政府用來宣傳全縣觀光魅力的官方吉祥物，以吉祥玩具「加賀八幡起上り」為原型。全身施以金澤金箔，鬍子採用輪島塗，花紋配上九谷五彩；身上還畫有白山及能登祭典的キリコ燈籠。",
+        "sourceLabel": "石川縣政府・ひゃくまんさん介紹",
+        "url": "https://www.pref.ishikawa.lg.jp/yukyaku/hyakumansan/index.html",
+        "checkedOn": "2026-12-10",
+        "detail": "石川縣觀光推廣"
       }
     ]
   },
@@ -870,6 +2221,77 @@
         "text": "坂井市丸岡城是日本現存十二天守之一，外觀兩層、內部三層。天守正進行大型修理，官方預計至2027年11月，出發前留意參觀公告。",
         "sourceLabel": "福井縣觀光聯盟・丸岡城",
         "url": "https://www.fuku-e.com/spot/detail_1018.html"
+      },
+      {
+        "category": "season",
+        "title": "越前岬水仙園",
+        "text": "越前町的越前岬水仙園以臨海花田與日本海展望景色見長，盛開時水仙鋪滿約六公頃坡地。例年十二月下旬至二月可賞花，亦可到「水仙之館」看相關展示；出發前宜確認當季花況。",
+        "sourceLabel": "越前町觀光聯盟・越前岬水仙ランド",
+        "url": "https://www.town-echizen.jp/spot/spot01Detail.php?id=274",
+        "checkedOn": "2026-12-10",
+        "destination": true
+      },
+      {
+        "category": "craft",
+        "title": "越前和紙之里・Papyrus館",
+        "text": "越前市新在家町的Papyrus館提供手工紙漉製體驗，可製作屬於自己的彩色和紙。周邊同屬越前和紙之里，還能結合紙文化博物館的製紙歷史展示與工藝館的職人技術觀摩，認識紙張如何成形。",
+        "sourceLabel": "福井縣觀光聯盟・Papyrus House",
+        "url": "https://www.fuku-e.com/en/attractions/detail_2032.html",
+        "checkedOn": "2026-12-10",
+        "destination": true
+      },
+      {
+        "category": "history",
+        "title": "熊川宿",
+        "text": "若狹町熊川宿在一五八九年成為宿場，沿約一點一公里的若狹街道，平入與妻入町家交錯排列。走到下之町與中之町之間的「曲折」路段，可對照昔日街道布局，了解十八世紀後半大量鯖魚運往京都的交通史。",
+        "sourceLabel": "若狹町政府・熊川宿 歷史",
+        "url": "https://www.town.fukui-wakasa.lg.jp/soshiki/kankoumatizukurika/gyomuannai/1/3/3224.html",
+        "checkedOn": "2026-12-10",
+        "destination": true
+      },
+      {
+        "category": "walk",
+        "title": "氣比松原遊步道",
+        "text": "敦賀市松島町的氣比松原可沿整備好的遊步道穿行赤松、黑松林，再到海岸看白砂與敦賀灣。松原海岸長約一公里，官方介紹有約十五至四十分鐘的步行選擇，適合按行程長短安排一段林海散步。",
+        "sourceLabel": "港都敦賀觀光協會・気比の松原",
+        "url": "https://tsuruga-kanko.jp/spot/nature/kehi-pine-park/",
+        "checkedOn": "2026-12-10",
+        "destination": true
+      },
+      {
+        "category": "athlete",
+        "title": "山口茜：勝山走出的羽毛球世界冠軍",
+        "text": "山口茜出身福井縣勝山市，並於縣立勝山高校求學，與這座城市有明確的家鄉及母校淵源。她曾三度奪得世界羽毛球錦標賽女子單打冠軍，福井縣亦以這項成就作為授予縣榮譽賞的理由。",
+        "sourceLabel": "福井縣政府：縣榮譽賞授予資料及福井縣相關奧運選手介紹",
+        "url": "https://www.pref.fukui.lg.jp/doc/kouho/kaiken/kaiken20251008_d/fil/eiyosyou.pdf",
+        "checkedOn": "2026-12-10",
+        "detail": "羽毛球女子單打運動員",
+        "extraSource": {
+          "sourceLabel": "延伸閱讀・pref.fukui.lg.jp",
+          "url": "https://www.pref.fukui.lg.jp/doc/013710/fukuikennyukariorinnpikku.html"
+        }
+      },
+      {
+        "category": "people",
+        "title": "山川登美子：小濱紀念館的短歌手稿",
+        "text": "明治時代歌人山川登美子出身小濱，以《恋衣》等作品為人認識。小濱市的山川登美子記念館由其舊居改設，館內展示她生前使用的物品與短歌手稿；建於1907年的屋舍仍保留武家宅邸的痕跡，亦是國家登錄有形文化財。",
+        "sourceLabel": "小濱市政府：山川登美子記念館",
+        "url": "https://www1.city.obama.fukui.jp/kanko-bunka/kanko/meshoto/327.html",
+        "checkedOn": "2026-12-10",
+        "detail": "歌人"
+      },
+      {
+        "category": "mascot",
+        "title": "はぴりゅう與Dinoはぴねす：福井恐龍應援組",
+        "text": "福井縣政府使用「はぴりゅう」與「Dinoはぴねす」這組恐龍角色，宣傳全縣並支持縣民交流活動，不只服務昔日國體賽事。領隊はぴりゅう的名字結合「はぴねす」（幸福）與「きょうりゅう」（恐龍），口頭禪是「はぴっ！」。",
+        "sourceLabel": "福井縣政府及角色官方網站：吉祥物介紹、プロフィール",
+        "url": "https://www.pref.fukui.lg.jp/doc/013710/happy-ryu/happy-ryu.html",
+        "checkedOn": "2026-12-10",
+        "detail": "福井縣吉祥物及其組合 · はぴりゅうと、Dinoはぴねす",
+        "extraSource": {
+          "sourceLabel": "延伸閱讀・happy-ryu-fukui.com",
+          "url": "https://happy-ryu-fukui.com/profile/"
+        }
       }
     ]
   },
@@ -918,6 +2340,68 @@
         "text": "甲府市武田神社建於躑躅崎館遺址，曾是武田信虎、信玄與勝賴三代施政之地。神社祭祀武田信玄，可從甲府站乘巴士前往。",
         "sourceLabel": "山梨觀光推進機構・武田信玄歷史路線",
         "url": "https://www.yamanashi-kankou.jp/course/study/013.html"
+      },
+      {
+        "category": "season",
+        "title": "明野向日葵花田",
+        "text": "北杜市明野的向日葵花田以南阿爾卑斯、八岳與富士山為背景，夏季可拍下大片金黃花海與山稜同框的景色。花田是明野向日葵節的主場，出發前宜查當年的活動與開花資訊。",
+        "sourceLabel": "北杜市觀光協會｜明野のひまわり畑",
+        "url": "https://www.hokuto-kanko.jp/spot/akeno_sunflower/",
+        "checkedOn": "2026-12-10",
+        "destination": true
+      },
+      {
+        "category": "castle",
+        "title": "甲府城跡・舞鶴城公園",
+        "text": "甲府市的舞鶴城公園保留了十六世紀末甲府城的一部分，可沿石垣觀察城郭布局，並欣賞稻荷櫓的外觀。登上天守台能環視甲府盆地，天氣晴朗時還可望見富士山與南阿爾卑斯。",
+        "sourceLabel": "山梨觀光推進機構・富士之國山梨觀光網｜舞鶴城公園",
+        "url": "https://www.yamanashi-kankou.jp/kankou/spot/p2_4404.html",
+        "checkedOn": "2026-12-10",
+        "destination": true
+      },
+      {
+        "category": "food",
+        "title": "勝沼葡萄之丘地下葡萄酒窖",
+        "text": "甲州市勝沼的葡萄之丘設有地下酒窖，集中陳列市方推薦的多款葡萄酒。成年旅客可購買專用試飲器逐款比較，找到喜歡的風味後再選購；駕駛者則不提供試飲器，宜安排公共交通前往。",
+        "sourceLabel": "甲州市勝沼葡萄之丘官方網站｜観る・地下ワインカーヴ",
+        "url": "https://budounooka.com/see.html",
+        "checkedOn": "2026-12-10",
+        "destination": true
+      },
+      {
+        "category": "athlete",
+        "title": "平野美宇：中央市成長的乒乓球世界冠軍",
+        "text": "平野美宇在山梨縣中央市成長，後來赴東京發展乒乓球事業。她在2016年以16歲之齡奪女子世界盃冠軍，成為該賽事首位非中國選手冠軍；2024年再獲巴黎奧運女子團體銀牌，中央市亦頒予市民榮譽獎。",
+        "sourceLabel": "中央市政府：名譽市民・市民榮譽獎",
+        "url": "https://www.city.chuo.yamanashi.jp/introduction/chuuoushi/10000.html",
+        "checkedOn": "2026-12-10",
+        "detail": "乒乓球",
+        "extraSource": {
+          "sourceLabel": "延伸閱讀・city.chuo.yamanashi.jp",
+          "url": "https://www.city.chuo.yamanashi.jp/parenting/kosodateinterview/2541.html"
+        }
+      },
+      {
+        "category": "people",
+        "title": "樋口一葉：慈雲寺的文學碑",
+        "text": "樋口一葉本人從未到過塩山，這裏卻是她父母生長的故鄉，也是小說《ゆく雲》中主角的故鄉中萩原所在地。甲州市慈雲寺境內入口可看一葉文學碑，碑文由幸田露伴撰寫，並列有森鷗外、與謝野晶子等文人的名字。",
+        "sourceLabel": "甲州市觀光協會：一葉之里歷史路線",
+        "url": "https://www.koshu-kankou.jp/soshiki/1/ichiyou.html",
+        "checkedOn": "2026-12-10",
+        "detail": "小說家"
+      },
+      {
+        "category": "mascot",
+        "title": "武田菱丸：戴武田菱頭盔的觀光隊長",
+        "text": "武田菱丸是山梨觀光推進機構用來宣傳全縣魅力的角色，官方職銜為「富士の国やまなし観光キャラバン隊長」。認他可看武田菱紋頭盔、富士山肚兜，以及手上的「風林火山」軍配；角色介紹還把熱鬧信玄公祭列為他的嗜好。",
+        "sourceLabel": "山梨縣官方觀光網",
+        "url": "https://www.yamanashi-kankou.jp/kankou/event/takeda-hishimaru.html",
+        "checkedOn": "2026-12-10",
+        "detail": "山梨縣觀光推進機構",
+        "extraSource": {
+          "sourceLabel": "山梨觀光推進機構：武田菱丸",
+          "url": "https://www.yamanashi-kankou.jp/kankou/event/hishimaru_illustration.html"
+        }
       }
     ]
   },
@@ -966,6 +2450,68 @@
         "text": "長野市善光寺的戒壇巡禮穿過瑠璃壇下方全黑的迴廊。參拜者摸索「極樂之鎖」，是與秘佛本尊結緣的宗教儀式。",
         "sourceLabel": "善光寺官方網站內內陣介紹",
         "url": "https://www.zenkoji.jp/about/nainaijin/"
+      },
+      {
+        "category": "season",
+        "title": "霧之峰高原",
+        "text": "諏訪市的霧之峰高原起伏平緩，晴天可遠望八岳、富士山與日本阿爾卑斯山。初夏有蓮華躑躅，盛夏換上日光黃菅與松蟲草；可先到自然保護中心了解當季花況，再選擇草原步道。",
+        "sourceLabel": "諏訪市官方網站〈霧ヶ峰の概要〉",
+        "url": "https://www.city.suwa.lg.jp/site/enjoy/36685.html",
+        "checkedOn": "2026-12-10",
+        "destination": true
+      },
+      {
+        "category": "craft",
+        "title": "木曾漆器館",
+        "text": "鹽尻市木曾平澤的木曾漆器館，以製作工具、作品與資料介紹當地漆器的製作工程。館藏包含獲指定為重要有形民俗文化財的木曾塗用具與製品，觀展時可留意硯箱、文箱等器物的裝飾細節。",
+        "sourceLabel": "鹽尻市官方網站〈木曽漆器館〉",
+        "url": "https://www.city.shiojiri.lg.jp/soshiki/75/3803.html",
+        "checkedOn": "2026-12-10",
+        "destination": true
+      },
+      {
+        "category": "walk",
+        "title": "妻籠宿",
+        "text": "南木曾町的妻籠宿保留約一公里長的宿場街道，可從北端高札場沿街走到寺下地區。沿途看旅籠的出梁構造與密排直格子，再留意木造妻籠郵便局旁的黑色郵筒，串起江戶宿場與近代郵政的風景。",
+        "sourceLabel": "長野縣官方觀光網站 Go! NAGANO〈中山道の宿場町「妻籠宿」を巡る おすすめスポットや楽しみ方、アクセス情報など総まとめ〉",
+        "url": "https://www.go-nagano.net/tradition-and-culture/id21649",
+        "checkedOn": "2026-12-10",
+        "destination": true
+      },
+      {
+        "category": "athlete",
+        "title": "小平奈緒：茅野的冠軍冰場",
+        "text": "小平奈緒出身茅野市豐平，曾奪2018年平昌冬奧女子500米金牌及1000米銀牌。她幼年練習的茅野市國際滑冰中心，現名「NAO ice OVAL」以表揚其功績；冬季一般開放時可在這座冰場滑冰。",
+        "sourceLabel": "茅野市｜小平奈緒選手プロフィール、冰場愛稱由來",
+        "url": "https://www.city.chino.lg.jp/site/2022pekin/kodaira-senshu-profile.html",
+        "checkedOn": "2026-12-10",
+        "detail": "速度滑冰",
+        "extraSource": {
+          "sourceLabel": "延伸閱讀・city.chino.lg.jp",
+          "url": "https://www.city.chino.lg.jp/soshiki/sportskenkou/71.html"
+        }
+      },
+      {
+        "category": "people",
+        "title": "いわさきちひろ：安曇野的水彩童年",
+        "text": "繪本畫家いわさきちひろ自幼多次到訪松川村，父母戰後亦在村內務農，她留下不少當地風景素描。安曇野ちひろ美術館展示其代表作、早期素描與水彩，可從畫中細看這片土地如何連繫她的創作；展品會定期更換。",
+        "sourceLabel": "松川村｜安曇野ちひろ美術館",
+        "url": "https://www.vill.matsukawa.nagano.jp/tourism/?content=257",
+        "checkedOn": "2026-12-10",
+        "detail": "繪本畫家"
+      },
+      {
+        "category": "mascot",
+        "title": "アルクマ：揹背囊的信州熊",
+        "text": "アルクマ是長野縣政府用來宣傳全縣魅力、推動地方振興的PR角色，由觀光誘客課管理。這隻怕冷又愛旅行的熊總戴着頭套、揹着背囊；蘋果頭套是辨識點，亦有蕎麥、雷鳥等造型，把信州特色變成換裝主題。",
+        "sourceLabel": "アルクマ官方網站｜プロフィール",
+        "url": "https://arukuma.jp/about",
+        "checkedOn": "2026-12-10",
+        "detail": "長野縣宣傳角色",
+        "extraSource": {
+          "sourceLabel": "長野縣觀光誘客課",
+          "url": "https://www.pref.nagano.lg.jp/kankoshin/arukumashinsei.html"
+        }
       }
     ]
   },
@@ -1007,6 +2553,77 @@
         "text": "美濃市板取川畔的美濃和紙之里會館設有和紙展覽，可預約以真正造紙工具體驗手抄紙，認識延續千年的工藝。",
         "sourceLabel": "岐阜縣觀光聯盟・美濃和紙專題",
         "url": "https://www.kankou-gifu.jp/article/detail_6.html"
+      },
+      {
+        "category": "season",
+        "title": "付知峽",
+        "text": "中津川市付知峽的清流被稱為「青川」，春有新綠、夏可觀瀑納涼，秋則見紅葉映水。沿約860米遊步道可看觀音滝與不動滝；冬季景色較清靜，但出發前須確認道路結冰情況。",
+        "sourceLabel": "岐阜縣觀光聯盟｜岐阜の旅ガイド〈付知峡〉",
+        "url": "https://www.kankou-gifu.jp/spot/detail_5700.html",
+        "checkedOn": "2026-12-10",
+        "destination": true
+      },
+      {
+        "category": "castle",
+        "title": "岩村城跡",
+        "text": "惠那市岩村城跡位於標高713米的城山，沿陡峭石板登城道可觀察山城的防禦地形。本丸北東側的「六段壁」層層疊起，城內還留有多處水井，呈現山上城郭儲水與加固石垣的工夫。",
+        "sourceLabel": "岐阜縣觀光聯盟｜岐阜の旅ガイド〈岩村城跡〉",
+        "url": "https://www.kankou-gifu.jp/spot/detail_1344.html",
+        "checkedOn": "2026-12-10",
+        "destination": true
+      },
+      {
+        "category": "history",
+        "title": "岐阜關原古戰場記念館",
+        "text": "關原町的岐阜關原古戰場記念館，以地面影像俯瞰1600年關原之戰，方便理解兩軍部署與戰局。劇場加入風、振動及聲光效果，另有古戰場相關館藏，可把地圖上的交戰過程與歷史文物對照。",
+        "sourceLabel": "岐阜縣觀光聯盟｜岐阜の旅ガイド〈岐阜関ケ原古戦場記念館〉",
+        "url": "https://www.kankou-gifu.jp/spot/detail_7168.html",
+        "checkedOn": "2026-12-10",
+        "destination": true
+      },
+      {
+        "category": "walk",
+        "title": "馬籠宿",
+        "text": "中津川市馬籠宿沿石板坡道展開，可從下方仰望兩旁街屋，再沿街步行至見晴台眺望恵那山。途中有水路帶動的水車，亦可停下品嚐五平餅，比較不同店家的調味。",
+        "sourceLabel": "岐阜縣觀光聯盟｜岐阜の旅ガイド〈馬籠宿〉",
+        "url": "https://www.kankou-gifu.jp/spot/detail_1363.html",
+        "checkedOn": "2026-12-10",
+        "destination": true
+      },
+      {
+        "category": "athlete",
+        "title": "高橋尚子：長良川畔的金牌足印",
+        "text": "高橋尚子在縣立岐阜商業高中時，曾沿長良川河川敷練跑；她奪得2000年悉尼奧運女子馬拉松金牌後，這段路獲整備為「高橋尚子ロード」。長良橋下游起點有她的足型與跑鞋紀念物，沿線可望長良川與金華山。",
+        "sourceLabel": "岐阜市官方網站｜高橋尚子ロード",
+        "url": "https://www.city.gifu.lg.jp/kankoubunka/kankou/1013050/1005149/1017450/1017457/1020326.html",
+        "checkedOn": "2026-12-10",
+        "detail": "田徑・女子馬拉松"
+      },
+      {
+        "category": "people",
+        "title": "加藤栄三：從素描看日本畫的形成",
+        "text": "日本畫家加藤栄三出生於岐阜市美殿町，曾長期以長良川鵜飼為創作題材。岐阜公園內的「加藤栄三・東一記念美術館」以土藏風建築收藏兄弟作品，第一展示室按主題輪換素描與完成畫，可對照落筆構思與成品。",
+        "sourceLabel": "加藤栄三・東一記念美術館｜美術館概要",
+        "url": "https://www.rekihaku.gifu.gifu.jp/katoukinen/guide/outline/",
+        "checkedOn": "2026-12-10",
+        "detail": "日本畫家",
+        "extraSource": {
+          "sourceLabel": "延伸閱讀・rekihaku.gifu.gifu.jp",
+          "url": "https://www.rekihaku.gifu.gifu.jp/katoukinen/eizou/"
+        }
+      },
+      {
+        "category": "mascot",
+        "title": "ミナモ：住在清流水面的妖精",
+        "text": "ミナモ是岐阜縣政府用來傳達全縣魅力的官方吉祥物，名字呼應日語「水面」。設定中牠住在閃亮的河面上，頭部藍黃相間的條紋很易認：水藍色代表岐阜的潔淨河流，黃色則象徵太陽與大家的笑容。",
+        "sourceLabel": "岐阜縣官方網站｜ミナモ設計指南",
+        "url": "https://www.pref.gifu.lg.jp/uploaded/attachment/476570.pdf",
+        "checkedOn": "2026-12-10",
+        "detail": "岐阜縣吉祥物",
+        "extraSource": {
+          "sourceLabel": "延伸閱讀・pref.gifu.lg.jp",
+          "url": "https://www.pref.gifu.lg.jp/page/9687.html"
+        }
       }
     ]
   },
@@ -1048,6 +2665,68 @@
         "text": "島田市金谷的茶之都博物館介紹茶的產業、歷史與文化。可參加茶飲比較、抹茶研磨或茶道體驗。",
         "sourceLabel": "島田市觀光協會・富士之國茶之都博物館",
         "url": "https://shimada-ta.jp/tourist/fujinokuni-tea-museum/"
+      },
+      {
+        "category": "season",
+        "title": "河津川沿岸河津櫻",
+        "text": "河津町的河津川沿岸約四公里種有八百株河津櫻，花朵比染井吉野櫻大，呈濃粉紅色。例年二月上旬至三月上旬可沿河賞花，笹原公園附近的菜花路段還能同時看到黃色菜花與頭頂櫻枝。",
+        "sourceLabel": "靜岡縣觀光協會 Hello Navi｜靜岡縣早開櫻花名所九選：河津川沿岸",
+        "url": "https://hellonavi.jp/feature/hayazaki-sakura",
+        "checkedOn": "2026-12-10",
+        "destination": true
+      },
+      {
+        "category": "craft",
+        "title": "駿府工房匠宿",
+        "text": "靜岡市丸子的匠宿集中駿河竹千筋細工、和染、木工及陶藝工房，可挑選手作體驗。竹千筋細工以纖細竹篾構成柔美曲線；不參加體驗，也可到館內畫廊細看工藝品，體驗宜事先預約。",
+        "sourceLabel": "靜岡縣觀光協會 Hello Navi｜駿府の工房 匠宿",
+        "url": "https://hellonavi.jp/spot/1380",
+        "checkedOn": "2026-12-10",
+        "destination": true
+      },
+      {
+        "category": "castle",
+        "title": "掛川城御殿",
+        "text": "掛川市的掛川城御殿於一八六一年重建，是保存至今的江戶時代城郭御殿，列為國家重要文化財。七棟書院造建築分成約二十間房，從接見用的御書院到辦理藩政的役所，可細看不同用途的空間安排。",
+        "sourceLabel": "掛川城公園管理事務所｜掛川城御殿",
+        "url": "https://kakegawajo.com/goten/",
+        "checkedOn": "2026-12-10",
+        "destination": true
+      },
+      {
+        "category": "athlete",
+        "title": "伊藤美誠：磐田卓球場的奧運足跡",
+        "text": "磐田市出身的伊藤美誠，在東京2020奧運取得混雙金牌、女團銀牌及女單銅牌。磐田卓球場「ラリーナ」入口大堂設有她與水谷隼的相關物品展示區，場內亦常設12張乒乓球枱，呈現家鄉的乒乓球文化。",
+        "sourceLabel": "磐田市官方：磐田卓球場（ラリーナ）",
+        "url": "https://www.city.iwata.shizuoka.jp/shisetsu_guide/sporte_midokoro/takkyu/1005157.html",
+        "checkedOn": "2026-12-10",
+        "detail": "乒乓球運動員",
+        "extraSource": {
+          "sourceLabel": "JOC：伊藤美誠東京2020成績",
+          "url": "https://www.joc.or.jp/games/olympic/tokyo/sports/tabletennis/team/itomima.html"
+        }
+      },
+      {
+        "category": "people",
+        "title": "佐藤陽子：熱海創作之家的演奏禮服",
+        "text": "小提琴家佐藤陽子自1982年12月起，與池田滿壽夫在熱海共同生活及創作。舊居已捐予市政府，作為「池田満寿夫・佐藤陽子 創作の家」開放參觀，展出她演奏時使用的禮服與樂譜。",
+        "sourceLabel": "熱海市官方：池田満寿夫・佐藤陽子 創作の家施設概要及施設案內",
+        "url": "https://www.city.atami.lg.jp/kanko/kankoshisetsu/1001839/1001847/1001848.html",
+        "checkedOn": "2026-12-10",
+        "detail": "小提琴家",
+        "extraSource": {
+          "sourceLabel": "延伸閱讀・city.atami.lg.jp",
+          "url": "https://www.city.atami.lg.jp/shisetsu/bunka/1002036/1002046.html"
+        }
+      },
+      {
+        "category": "mascot",
+        "title": "ふじっぴー：富士山與駿河灣的藍色化身",
+        "text": "「ふじっぴー」是靜岡縣政府用來宣傳縣內魅力及縣政資訊的形象角色，雖源自2003年體育大會，賽後已轉為全縣角色。外形取材自富士山，藍色身體代表駿河灣，翹起的臀部則模仿「しずおか」首字「し」。",
+        "sourceLabel": "靜岡縣官方：静岡県イメージキャラクター「ふじっぴー」のページ",
+        "url": "https://www.pref.shizuoka.jp/kensei/information/fujippi/1005206.html",
+        "checkedOn": "2026-12-10",
+        "detail": "靜岡縣形象角色"
       }
     ]
   },
@@ -1096,6 +2775,68 @@
         "text": "犬山市內山的明治村是野外博物館，移築保存明治時代建築。沿園區步行，近看近代建築的不同面貌。",
         "sourceLabel": "愛知縣官方觀光網｜犬山市歷史文化特集",
         "url": "https://aichinow.pref.aichi.jp/features/detail/173/"
+      },
+      {
+        "category": "season",
+        "title": "香嵐溪",
+        "text": "豐田市足助町的香嵐溪沿巴川展開，秋天約四千棵樹木轉紅染黃，倒映在溪面。春季也值得到訪，三月下旬至四月上旬可見大片淡紫色豬牙花群落，賞花與賞楓是兩種不同的山谷風景。",
+        "sourceLabel": "愛知縣官方觀光網站 Aichi Now｜香嵐渓",
+        "url": "https://aichinow.pref.aichi.jp/spots/detail/1021/",
+        "checkedOn": "2026-12-10",
+        "destination": true
+      },
+      {
+        "category": "walk",
+        "title": "常滑陶瓷散步道",
+        "text": "常滑市的陶瓷散步道以陶磁器會館為起點，初訪可選約一點六公里的Ａ路線。沿途經過土管坂與登窯，坂道兩側以陶製排水管和燒酎瓶築牆，路面還嵌入製管剩下的陶環防滑，窯業痕跡就在腳邊。",
+        "sourceLabel": "常滑市觀光協會 VISIT TOKONAME｜Pottery Footpath",
+        "url": "https://www.tokoname-kankou.net/en/spot/detail/1/",
+        "checkedOn": "2026-12-10",
+        "destination": true
+      },
+      {
+        "category": "history",
+        "title": "半田運河",
+        "text": "半田市中村町一帶的半田運河，曾將當地釀造的酒與醋運往江戶，沿岸黑壁釀造倉庫仍勾勒出海運城鎮的輪廓。散步時可細看倉庫外牆：有些木板由舊酒桶材料再用而成，還留着桶箍的痕跡。",
+        "sourceLabel": "半田市觀光協會・半田市觀光指南｜蔵のまちのエリア（半田運河）",
+        "url": "https://www.handa-kankou.com/spot/kura/",
+        "checkedOn": "2026-12-10",
+        "destination": true
+      },
+      {
+        "category": "athlete",
+        "title": "伊調馨：愛知求學與金牌手印公園",
+        "text": "摔跤名將伊調馨出生於青森八戶，後到愛知的中京女子大學附屬高中求學，於2004至2016年連奪四屆奧運金牌。大府市共和站東側的「ゴールドポケットパーク」，展示金牌選手與教練的手印、簽名及戰績。",
+        "sourceLabel": "IOC Olympic Channel",
+        "url": "https://www.olympics.com/ja/news/%E4%BC%8A%E8%AA%BF%E9%A6%A8-%E5%89%8D%E4%BA%BA%E6%9C%AA%E5%88%B0%E3%81%AE%E3%82%AA%E3%83%AA%E3%83%B3%E3%83%92%E3%83%83%E3%82%AF5%E9%80%A3%E8%A6%87%E3%82%92%E7%9B%AE%E6%8C%87%E3%81%9B%E3%82%8B%E5%94%AF%E4%B8%80%E7%84%A1%E4%BA%8C%E3%81%AE%E3%82%A2%E3%82%B9%E3%83%AA-%E3%83%88",
+        "checkedOn": "2026-12-10",
+        "detail": "女子自由式摔跤",
+        "extraSource": {
+          "sourceLabel": "大府市觀光協會",
+          "url": "https://obu-kankou.gr.jp/recommendations/play/play-other/post-612"
+        }
+      },
+      {
+        "category": "people",
+        "title": "三岸節子：生家遺址上的鋸齒屋頂美術館",
+        "text": "洋畫家三岸節子出生於今日一宮市的小信中島，市立紀念美術館建於她的生家遺址。鋸齒形屋頂呼應當地織物工場，土藏展示室陳列她的珍愛物品；庭園水道則取意自她風景畫中的威尼斯運河。館方因照明工程於2026年11月9日至2027年3月31日休館。",
+        "sourceLabel": "一宮市三岸節子記念美術館",
+        "url": "https://s-migishi.com/information.html",
+        "checkedOn": "2026-12-10",
+        "detail": "洋畫家",
+        "extraSource": {
+          "sourceLabel": "三岸節子紀念美術館・休館公告",
+          "url": "https://s-migishi.com/"
+        }
+      },
+      {
+        "category": "mascot",
+        "title": "ひでっち：愛知觀光的換裝角色",
+        "text": "ひでっち是愛知縣官方觀光宣傳角色，由縣方用於「こってり愛知de首都圏」觀光推廣。它愛玩角色扮演，官方頁可見忍者、招財貓與髮髻裝扮；喜愛的食物包括味噌煮烏冬及鰻魚，帶出愛知飲食特色。",
+        "sourceLabel": "愛知縣官方觀光推廣網站「こってり愛知de首都圏」",
+        "url": "https://aichinow.pref.aichi.jp/kotteri/profile/index.html",
+        "checkedOn": "2026-12-10",
+        "detail": "愛知縣面向首都圈的觀光推廣"
       }
     ]
   },
@@ -1137,6 +2878,64 @@
         "text": "伊賀市上野公園的三層天守是昭和時期建造的模擬天守。可留意約三十米高的內堀石垣，並入內欣賞著名畫家的天井畫。",
         "sourceLabel": "津市觀光協會｜伊賀上野城",
         "url": "https://tsukanko.jp/spot/s925/"
+      },
+      {
+        "category": "season",
+        "title": "赤目四十八瀑布",
+        "text": "名張市的赤目四十八瀑布沿森林溪谷分布，可循河邊步道欣賞千手瀑布及落差約三十米的布曳瀑布。春季有櫻花、夏季滿谷青綠，秋季紅葉映襯流水；冬季若遇嚴寒可能形成冰瀑，但步道須注意濕滑。",
+        "sourceLabel": "日本政府觀光局（JNTO）｜Akame 48 Waterfalls",
+        "url": "https://www.japan.travel/en/spot/1215/",
+        "checkedOn": "2026-12-10",
+        "destination": true
+      },
+      {
+        "category": "craft",
+        "title": "萬古之里會館",
+        "text": "四日市市陶榮町的萬古之里會館，一樓展示萬古燒的歷史與製品，可認識這項三重傳統陶器。陶藝工房提供須預約的彩繪及製陶體驗，二樓「うつわ亭」則陳列產地器皿，適合比較不同造型與用途。",
+        "sourceLabel": "三重縣觀光聯盟・觀光三重｜ばんこの里会館",
+        "url": "https://www.kankomie.or.jp/spot/3130",
+        "checkedOn": "2026-12-10",
+        "destination": true
+      },
+      {
+        "category": "walk",
+        "title": "熊野古道馬越峠路線",
+        "text": "從紀北町鷲毛巴士站越過馬越峠，步行至尾鷲市縣尾鷲廳舍巴士站，路線約四點五公里。沿途約兩公里石疊道穿過檜木林與蕨叢，可看夜泣地藏及一里塚遺跡；雨後石面濕滑，宜穿防滑鞋。",
+        "sourceLabel": "紀北町觀光協會｜世界遺産熊野古道「馬越峠」を満喫♪",
+        "url": "https://kihoku-kanko.com/feature/16086/",
+        "checkedOn": "2026-12-10",
+        "destination": true
+      },
+      {
+        "category": "athlete",
+        "title": "野口みずき：伊勢金牌訓練路",
+        "text": "野口みずき在三重縣立宇治山田商業高校求學時，曾沿伊勢市這段路線訓練，其後奪得2004年雅典奧運女子馬拉松金牌。如今可步行走過以她命名的「野口みずき金メダルロード」，沿途看紀念奪金的顯彰碑。",
+        "sourceLabel": "伊勢市官方網站｜野口みずき金メダルロード",
+        "url": "https://www.city.ise.mie.jp/kyouiku/sports/shisetsu/baseball/1001831.html",
+        "checkedOn": "2026-12-10",
+        "detail": "田徑／女子馬拉松"
+      },
+      {
+        "category": "people",
+        "title": "本居宣長：松阪鈴屋與親筆稿",
+        "text": "江戶時代國學者本居宣長出生於松阪，也在當地行醫及研究古典。松坂城跡內的紀念館公開移築舊宅「鈴屋」，名字來自他喜愛的鈴聲；館內按季更換展品，透過《古事記傳》親筆稿看他的研究痕跡。",
+        "sourceLabel": "三重縣文化振興課｜本居宣長記念館體驗報告",
+        "url": "https://www.pref.mie.lg.jp/BUNKA/HP/m0054400264.htm",
+        "checkedOn": "2026-12-10",
+        "detail": "國學者／醫師",
+        "extraSource": {
+          "sourceLabel": "延伸閱讀・norinagakinenkan.com",
+          "url": "https://www.norinagakinenkan.com/pages/220/"
+        }
+      },
+      {
+        "category": "mascot",
+        "title": "とこまる：伊勢龍蝦體育應援角色",
+        "text": "とこまる以三重品牌伊勢龍蝦為造型，是個活力十足的男孩。它原為三重とこわか國體及障礙者體育大會而生，現由縣政府體育推進課用作「みえスポーツ応援マスコット」，宣傳縣內體育消息，並提供插圖及人偶服申請使用。",
+        "sourceLabel": "三重縣體育推進課｜みえスポーツ応援マスコット「とこまる」",
+        "url": "https://www.pref.mie.lg.jp/SPORTS/HP/m0011300154.htm",
+        "checkedOn": "2026-12-10",
+        "detail": "三重縣體育應援"
       }
     ]
   },
@@ -1178,6 +2977,68 @@
         "text": "到甲賀市信樂町的縣立陶藝之森，看陶藝美術館及大型戶外作品。信樂產業展示館設有信樂燒商店與藝廊，可挑選陶器。",
         "sourceLabel": "琵琶湖觀光局・滋賀縣立陶藝之森",
         "url": "https://www.biwako-visitors.jp/spot/detail/706/"
+      },
+      {
+        "category": "season",
+        "title": "海津大崎",
+        "text": "高島市牧野町的海津大崎，約八百株染井吉野櫻沿琵琶湖岸綿延四公里，例年四月上旬至中旬開花。除了春日賞櫻，也可沿「近江湖之邊之道」散步，細看波浪侵蝕形成的岩礁與逼近湖面的斷崖。",
+        "sourceLabel": "琵琶湖觀光局｜滋賀縣官方觀光網站〈海津大崎〉",
+        "url": "https://www.biwako-visitors.jp/spot/detail/869/",
+        "checkedOn": "2026-12-10",
+        "destination": true
+      },
+      {
+        "category": "castle",
+        "title": "安土城跡",
+        "text": "近江八幡市的安土城跡位於安土山，列為日本國家特別史跡，城樓雖已燒失，仍留下大片石垣。沿大手道登山，可辨認家臣宅邸遺址，並查看本丸與天主跡的礎石，以及黑金門跡附近的雄偉石牆。",
+        "sourceLabel": "琵琶湖觀光局｜滋賀縣官方觀光網站〈安土城跡〉",
+        "url": "https://www.biwako-visitors.jp/spot/detail/831/",
+        "checkedOn": "2026-12-10",
+        "destination": true
+      },
+      {
+        "category": "history",
+        "title": "草津宿本陣",
+        "text": "草津市的草津宿本陣，見證東海道與中山道在此分岔、匯合的宿場歷史，曾供大名與公家休泊。現存建築規模居全國本陣前列，書院、玄關與庭院保留接待貴客的格局，並留有記錄住宿者的「大福帳」。",
+        "sourceLabel": "草津市觀光物產協會｜〈國指定史跡 草津宿本陣〉；琵琶湖觀光局同名景點頁補充建築資料",
+        "url": "https://kanko-kusatsu.com/spot/kusatsujyukuhonjin",
+        "checkedOn": "2026-12-10",
+        "destination": true
+      },
+      {
+        "category": "athlete",
+        "title": "大橋悠依：彥根站前的金色郵筒",
+        "text": "彥根市出身的泳手大橋悠依，在東京奧運奪得女子200米及400米個人混合泳兩面金牌。JR彥根站西口迴旋處設有紀念她的金色郵筒，把奧運成就留在家鄉街頭，是可公開到訪的紀念點。",
+        "sourceLabel": "內閣官房",
+        "url": "https://www.cas.go.jp/jp/seisakukaigi/tokyo2020_suishin_honbu/gold_post_project/index.html",
+        "checkedOn": "2026-12-10",
+        "detail": "競泳（個人混合泳）",
+        "extraSource": {
+          "sourceLabel": "彥根市",
+          "url": "https://www.city.hikone.lg.jp/kakuka/kanko_bunka/2/kankoutaisiitiran/30047.html"
+        }
+      },
+      {
+        "category": "people",
+        "title": "小倉遊亀：大津女畫家的日常題材",
+        "text": "大津市出身的日本畫家小倉遊亀，擅長描繪家人、孩子，以及花卉、蔬果與器皿。大津的滋賀縣立美術館設有「小倉遊亀コーナー」，從館藏輪換展出作品；館方收藏始於她親自捐贈的20件畫作。",
+        "sourceLabel": "滋賀縣立美術館",
+        "url": "https://www.shigamuseum.jp/exhibitions/13627/",
+        "checkedOn": "2026-12-10",
+        "detail": "日本畫家"
+      },
+      {
+        "category": "mascot",
+        "title": "うぉーたん與鯰魚伙伴：滋賀縣官方角色",
+        "text": "滋賀縣政府以うぉーたん、キャッフィー及チャッフィー作全縣形象宣傳，後兩者亦推廣體育。うぉーたん是水滴頭的琵琶湖水精靈，兩位伙伴則以湖中特有的ビワコオオナマズ為原型；チャッフィー於2026年度加入縣級角色行列。",
+        "sourceLabel": "滋賀縣政府知事公室廣報課",
+        "url": "https://www.pref.shiga.lg.jp/ab00/9924.html",
+        "checkedOn": "2026-12-10",
+        "detail": "滋賀縣形象角色組合 · うぉーたん・キャッフィー・チャッフィー",
+        "extraSource": {
+          "sourceLabel": "延伸閱讀・pref.shiga.lg.jp",
+          "url": "https://www.pref.shiga.lg.jp/ab00/press-release/24129.html"
+        }
       }
     ]
   },
@@ -1233,6 +3094,68 @@
         "text": "與謝野町的縮緬街道保留傳統老屋、工廠與店面。沿街步行，可認識當地延續約300年的和服絲織品生產文化。",
         "sourceLabel": "京都府官方旅遊網站：海之京都景點與行程",
         "url": "https://www.kyototourism.org/zh-hant/column/10030/"
+      },
+      {
+        "category": "season",
+        "title": "琉璃溪自然公園",
+        "text": "南丹市園部町的琉璃溪由河流切割高原而成，約四公里溪谷串起鳴瀑、雙龍淵與玉走盤等景觀。春季可看山杜鵑，秋季則有紅葉映入深潭；沿溪賞景時，也值得停下聽瀑布與急流的水聲。",
+        "sourceLabel": "京都府政府｜京都府立るり渓自然公園",
+        "url": "https://www.pref.kyoto.jp/shizen-koen/rur.html",
+        "checkedOn": "2026-12-10",
+        "destination": true
+      },
+      {
+        "category": "history",
+        "title": "郡是博物苑",
+        "text": "綾部市的郡是博物苑將大正時代的繭倉改為展示空間，保留當地紡織產業的歷史線索。循創業蔵、現代蔵、未來蔵三座展館，可追看企業發展與纖維技術的演變，從產業角度認識這座城鎮。",
+        "sourceLabel": "綾部市觀光協會｜グンゼ博物苑",
+        "url": "https://www.ayabe-kankou.net/spot/gunze-hakubutuen/",
+        "checkedOn": "2026-12-10",
+        "destination": true
+      },
+      {
+        "category": "castle",
+        "title": "勝龍寺城公園",
+        "text": "長岡京市的勝龍寺城公園保留北門石垣、土壘與部分護城河遺跡，可沿園內步道辨認舊城輪廓。外觀似天守的管理棟是整備公園時新建，二樓展示城郭圖紙、圖解年表與出土文物，適合對照遺構閱讀。",
+        "sourceLabel": "日本觀光廳｜Shoryuji Castle Park（勝龍寺城公園）",
+        "url": "https://www.mlit.go.jp/tagengo-db/en/R5-00192.html",
+        "checkedOn": "2026-12-10",
+        "destination": true
+      },
+      {
+        "category": "athlete",
+        "title": "奧野史子：京都游泳的雙銅印記",
+        "text": "奧野史子出生於京都市，1992年巴塞隆拿奧運花樣游泳單人及雙人項目各奪銅牌。京都踏水會的官方沿革亦記下她的成績，讓讀者認識這間培育奧運選手的京都游泳機構。",
+        "sourceLabel": "公益財團法人京都踏水會：沿革",
+        "url": "https://www.kyoto-tohsuikai.jp/about/history/",
+        "checkedOn": "2026-12-10",
+        "detail": "花樣游泳（現稱藝術游泳） · 奥野史子",
+        "extraSource": {
+          "sourceLabel": "京都市政府：人物簡介",
+          "url": "https://www.city.kyoto.lg.jp/hokenfukushi/cmsfiles/contents/0000197/197194/sityoukisyakaikennsiryou.pdf"
+        }
+      },
+      {
+        "category": "people",
+        "title": "上村松園：畫中新娘與母親",
+        "text": "上村松園出生於京都市，曾在京都府畫學校求學。京都市京セラ美術館收藏她1899年的《人生の花》，畫中低頭的新娘與領路的母親，以黑色振袖和細膩神情說出出嫁心事。這幅畫按展期輪換，出發前可查當期展覽。",
+        "sourceLabel": "京都市京セラ美術館：館藏《人生の花》",
+        "url": "https://kyotocity-kyocera.museum/100_selections/027",
+        "checkedOn": "2026-12-10",
+        "detail": "日本畫家"
+      },
+      {
+        "category": "mascot",
+        "title": "まゆまろ：京都府的圓眼廣報監",
+        "text": "まゆまろ是京都府政府用來宣傳全府魅力的角色，正式職銜為「京都府広報監」。一雙圓碌碌的大眼是官方列明的辨識點；設定年齡約二千歲，最喜歡飯糰與宇治茶。",
+        "sourceLabel": "京都府：まゆまろ介紹",
+        "url": "https://www.pref.kyoto.jp/kodomo/1345167456721.html",
+        "checkedOn": "2026-12-10",
+        "detail": "京都府廣報監",
+        "extraSource": {
+          "sourceLabel": "京都府廣報課管理的角色官方網站",
+          "url": "https://mayumaro.jp/"
+        }
       }
     ]
   },
@@ -1281,6 +3204,72 @@
         "text": "到堺市堺傳匠館看廚刀的歷史與製造工序，留意以刀具材料製成的吊燈。館內亦展示注染工藝，一樓可選購堺刃物。",
         "sourceLabel": "大阪觀光局｜堺傳匠館",
         "url": "https://osaka-info.jp/spot/sakai-traditional-crafts-museum/"
+      },
+      {
+        "category": "history",
+        "title": "大阪府立狹山池博物館",
+        "text": "大阪狹山市的狹山池博物館，以池堤及出土文物講述約一千四百年的灌溉與治水歷史。館內移築展示巨大的池堤，並保存曾將池水送往農田的木製導水管，可細看古代土木技術。",
+        "sourceLabel": "大阪觀光局｜Osaka Prefectural Sayamaike Museum",
+        "url": "https://osaka-info.jp/en/spot/sayamaike-museum/",
+        "checkedOn": "2026-12-10",
+        "destination": true
+      },
+      {
+        "category": "walk",
+        "title": "富田林寺內町城之門筋",
+        "text": "從富田林市的近鐵富田林站步行約十分鐘，可沿城之門筋走訪寺內町，再轉往西南側的舊杉山家住宅外觀。街區保留中世紀末的整齊路網與傳統町家，散步時可留意土牆及壕溝遺跡。",
+        "sourceLabel": "大阪觀光局｜富田林寺內町",
+        "url": "https://osaka-info.jp/spot/tondabayashi-jinaimachi/",
+        "checkedOn": "2026-12-10",
+        "destination": true
+      },
+      {
+        "category": "castle",
+        "title": "岸和田城",
+        "text": "岸和田市的岸和田城曾是大阪城南方的防禦據點，今日仍留有近世的石垣與護城河。現有天守於一九五四年重建，不宜誤認為原存古建築；天守前的八陣之庭則以石組呈現獨特庭園布局。",
+        "sourceLabel": "大阪觀光局｜岸和田城",
+        "url": "https://osaka-info.jp/spot/kishiwada-castle/",
+        "checkedOn": "2026-12-10",
+        "destination": true
+      },
+      {
+        "category": "athlete",
+        "title": "寺川綾：近畿大學的背泳雙銅校友",
+        "text": "大阪府出生的競泳選手寺川綾，曾就讀近畿大學，與大阪既有出生地淵源，也有求學關聯。她在2012年倫敦奧運取得女子100米背泳及4×100米混合泳接力兩面銅牌，個人賽與團體賽都有佳績。",
+        "sourceLabel": "日本奧林匹克委員會（JOC）選手資料及奧運成績",
+        "url": "https://www.joc.or.jp/games/olympic/london/sports/swimming/team/terakawaaya.html",
+        "checkedOn": "2026-12-10",
+        "detail": "競泳／背泳",
+        "extraSource": {
+          "sourceLabel": "日本奧林匹克委員會（JOC）",
+          "url": "https://www.joc.or.jp/athletes/ayaterakawa/index.html"
+        }
+      },
+      {
+        "category": "people",
+        "title": "田辺聖子：母校裡的作家書房",
+        "text": "東大阪市的田辺聖子文學館設於其母校大阪樟蔭女子大學小阪校區。館內重現作家書房，並展示作品與愛藏品；常設展亦有《おらんだ遠眼鏡》的親筆原稿複製品，可細看她的創作筆跡。",
+        "sourceLabel": "東大阪市",
+        "url": "https://www.city.higashiosaka.lg.jp/0000003411.html",
+        "checkedOn": "2026-12-10",
+        "detail": "小說家／隨筆作家",
+        "extraSource": {
+          "sourceLabel": "大阪樟蔭女子大學田辺聖子文學館",
+          "url": "https://bungakukan.osaka-shoin.ac.jp/news/20260402.php"
+        }
+      },
+      {
+        "category": "mascot",
+        "title": "もずやん：大阪府的百舌鳥宣傳員",
+        "text": "もずやん是大阪府政府的全府宣傳角色，職銜為「大阪府広報担当副知事」，負責向世界介紹大阪。造型以府鳥百舌鳥「もず」為原型，設定永遠13歲、最愛章魚燒，也兼任大阪產食品及大阪製品的宣傳角色。",
+        "sourceLabel": "大阪府政府",
+        "url": "https://www.pref.osaka.lg.jp/o070050/koho/character2/mozuyan_profile.html",
+        "checkedOn": "2026-12-10",
+        "detail": "大阪府廣報擔當副知事",
+        "extraSource": {
+          "sourceLabel": "日本ご当地キャラクター協會",
+          "url": "https://gotouchi-chara.jp/chara/mozuyan/"
+        }
       }
     ]
   },
@@ -1315,6 +3304,77 @@
         "text": "豐岡市城崎溫泉的大谿川兩岸散布日式旅館，可穿浴衣沿河散步。鎮內七座公共浴場是特色，也有可歇腳的足湯。",
         "sourceLabel": "日本政府觀光局・城崎溫泉",
         "url": "https://www.japan.travel/en/spot/2005/"
+      },
+      {
+        "category": "season",
+        "title": "砥峰高原",
+        "text": "神河町的砥峰高原春夏滿坡新綠，秋天則由大片芒草染成金黃，可沿木道觀察草浪隨風起伏。自然交流館的展望露台適合遠眺高原；冬季因積雪封路，出發前須確認道路資訊。",
+        "sourceLabel": "兵庫縣・兵庫觀光本部｜砥峰高原",
+        "url": "https://www.hyogo-tourism.jp/spot/detail_1090.html",
+        "checkedOn": "2026-12-10",
+        "destination": true
+      },
+      {
+        "category": "craft",
+        "title": "丹波傳統工藝公園・立杭陶之鄉",
+        "text": "丹波篠山市今田町的立杭陶之鄉介紹日本六古窯之一的丹波燒，展示其由中世至近世的發展。可在「窯元橫丁」比較不同窯元的器物與選購作品，也能參加陶藝教室，親手嘗試成形。",
+        "sourceLabel": "丹波篠山市官方觀光網站｜丹波伝統工芸公園 立杭陶の郷",
+        "url": "https://tourism.sasayama.jp/suenosato/",
+        "checkedOn": "2026-12-10",
+        "destination": true
+      },
+      {
+        "category": "castle",
+        "title": "赤穗城跡",
+        "text": "赤穗市的赤穗城跡是江戶時代建造的海岸平城，採罕見的變形輪郭式布局。本丸內以復原的御殿平面呈現房間配置，可登天守台俯看城內與市景；本丸及二之丸庭園均獲指定為國家名勝。",
+        "sourceLabel": "赤穗觀光協會｜赤穂城跡",
+        "url": "https://ako-kankou.jp/sightseeing/ako-castle.html",
+        "checkedOn": "2026-12-10",
+        "destination": true
+      },
+      {
+        "category": "history",
+        "title": "史跡生野銀山",
+        "text": "朝來市生野町的生野銀山曾是幕府直轄礦山，約一公里觀光坑道保留江戶時代的鑿刻手掘痕跡。沿途可對照明治以後的採礦作業重現，並觀看昔日升降機的巨大捲揚滾筒，了解礦業技術的轉變。",
+        "sourceLabel": "朝來市政府｜史跡 生野銀山",
+        "url": "https://www.city.asago.hyogo.jp/soshiki/24/1119.html",
+        "checkedOn": "2026-12-10",
+        "destination": true
+      },
+      {
+        "category": "athlete",
+        "title": "田中希実：小野出發的中長跑選手",
+        "text": "田中希実的兵庫淵源包括就讀小野市的小野南中學，再升讀縣內西脇工業高中。她在東京2020奧運女子1500米預賽及準決賽接連刷新日本紀錄，決賽以3分59秒95取得第八名，小野市官網亦記錄這項成就。",
+        "sourceLabel": "小野市教育委員會・體育振興課",
+        "url": "https://www.city.ono.hyogo.jp/soshikikarasagasu/kyoikuiinkai_kyoikukanribu_sportsshinkoka/gyomuannai/osirase/10835.html",
+        "checkedOn": "2026-12-10",
+        "detail": "田徑・中長跑",
+        "extraSource": {
+          "sourceLabel": "延伸閱讀・jaaf.or.jp",
+          "url": "https://www.jaaf.or.jp/athletes/profile/nozomi_tanaka/"
+        }
+      },
+      {
+        "category": "people",
+        "title": "手塚治虫：寶塚的漫畫展示膠囊",
+        "text": "手塚治虫出生於大阪府豐中市，五歲遷到寶塚，在當地度過少年時代。寶塚市立手塚治虫紀念館以《火之鳥・未來篇》的生命維持裝置為靈感，設置40個展示膠囊，陳列相關物品與作品資料，從少年歲月追溯到漫畫家出道。",
+        "sourceLabel": "手塚治虫官方網站・紀念館常設展介紹",
+        "url": "https://tezukaosamu.net/jp/museum/permanent01_01.html",
+        "checkedOn": "2026-12-10",
+        "detail": "漫畫家・動畫創作者",
+        "extraSource": {
+          "sourceLabel": "延伸閱讀・city.takarazuka.hyogo.jp",
+          "url": "https://www.city.takarazuka.hyogo.jp/citypromotion/monokotoba/7000042/7000045/7000168.html"
+        }
+      },
+      {
+        "category": "mascot",
+        "title": "はばタン：兵庫復興的不死鳥",
+        "text": "はばタン是兵庫縣政府用來宣傳縣政、縣立設施及活動的全縣官方吉祥物。牠黃色的外形常被誤認為小雞，其實是不死鳥，象徵兵庫從阪神・淡路大震災中復興、重新振翅；自2007年4月起由體育大會角色轉為縣政宣傳角色。",
+        "sourceLabel": "兵庫縣政府・「はばタン」のプロフィール",
+        "url": "https://web.pref.hyogo.lg.jp/kk03/habatan_pro.html",
+        "checkedOn": "2026-12-10",
+        "detail": "兵庫縣宣傳角色"
       }
     ]
   },
@@ -1363,6 +3423,68 @@
         "text": "奈良市奈良町保留窄巷與商人町家，部分改為咖啡店和小店。到百年町家「奈良町熱鬧之家」可看昔日生活空間。",
         "sourceLabel": "日本政府觀光局・奈良町",
         "url": "https://www.japan.travel/en/spot/2001/"
+      },
+      {
+        "category": "craft",
+        "title": "高山竹林園",
+        "text": "生駒市高山竹林園的資料館展示茶筅、茶道具與竹編針，介紹高山地區延續至今的竹製品產業。可按實演安排觀看茶筅削穗與編線工序，再到園內辨認金明竹、龜甲竹等約五十種標本竹。",
+        "sourceLabel": "奈良縣政府・工藝體驗奈良〈生駒市高山竹林園〉",
+        "url": "https://www.pref.nara.lg.jp/kougei-taiken/1043.html",
+        "checkedOn": "2026-12-10",
+        "destination": true
+      },
+      {
+        "category": "castle",
+        "title": "郡山城跡",
+        "text": "大和郡山市的郡山城跡保留城郭格局，重建的追手門與修整的天守台可對照昔日防禦空間。天守台展望設施能眺望市街、藥師寺與若草山，城內柳澤文庫則以地方史資料及展覽補充城跡的歷史。",
+        "sourceLabel": "奈良縣觀光局・官方觀光網站「なら旅ネット」〈郡山城跡〉",
+        "url": "https://yamatoji.nara-kankou.or.jp/03history/07castle/02west_area/koriyamajoseki/",
+        "checkedOn": "2026-12-10",
+        "destination": true
+      },
+      {
+        "category": "season",
+        "title": "御手洗溪谷",
+        "text": "天川村北角的御手洗溪谷以巨岩、大小瀑布和清流構成景觀，沿溪步道的吊橋可俯看瀑布。春天看新綠、夏天賞溪畔杜鵑，秋季則以紅葉為主；山路狹窄且停車位有限，宜穿適合步行的鞋遊覽。",
+        "sourceLabel": "天川村公所・官方觀光頁〈みたらい渓谷〉",
+        "url": "https://www.vill.tenkawa.nara.jp/tourism/spot/5159/",
+        "checkedOn": "2026-12-10",
+        "destination": true
+      },
+      {
+        "category": "athlete",
+        "title": "高橋礼華：橿原走出的羽毛球金牌",
+        "text": "高橋礼華來自橿原市白橿町，小學就讀白橿南小學，中學才赴宮城升學，奈良是她童年求學的地方。她與松友美佐紀組成「タカマツペア」，在2016年里約奧運奪得女子雙打金牌，為日本羽毛球拿下首面奧運金牌。",
+        "sourceLabel": "橿原市政府｜高橋礼華介紹及運動大使任命紀錄",
+        "url": "https://www.city.kashihara.nara.jp/soshiki/1047/gyomu/1/2/1/5/13203.html",
+        "checkedOn": "2026-12-10",
+        "detail": "羽毛球女子雙打"
+      },
+      {
+        "category": "people",
+        "title": "上村松園：松伯美術館的美人畫與下絵",
+        "text": "上村松園出生於京都，1945年遷居奈良平城，晚年仍專注作畫，並成為首位獲文化勳章的女性。奈良市登美丘的松伯美術館收藏她與子孫三代作品，按展期更換展品；寫生、下絵及畫材也是看點，可從草稿了解日本畫的製作過程。",
+        "sourceLabel": "奈良縣觀光協會｜松伯美術館",
+        "url": "https://yamatoji.nara-kankou.or.jp/04public/01art/01north_area/shohakubijutsukan/",
+        "checkedOn": "2026-12-10",
+        "detail": "日本畫家",
+        "extraSource": {
+          "sourceLabel": "東京文化財研究所｜上村松園年譜",
+          "url": "https://www.tobunken.go.jp/materials/bukko/8636.html"
+        }
+      },
+      {
+        "category": "mascot",
+        "title": "せんとくん：長鹿角的奈良縣吉祥物",
+        "text": "頭長鹿角的童子「せんとくん」，是奈良縣政府用來宣傳全縣魅力的官方吉祥物。它2008年為平城遷都1300年祭宣傳而誕生，2011年轉任縣職員，不再只是祭典限定角色；官方設定的特技是跳舞，喜歡吃「奈良的美食」。",
+        "sourceLabel": "奈良縣政府｜せんとくん圖案使用及官方簡介",
+        "url": "https://www.pref.nara.lg.jp/n109/23495.html",
+        "checkedOn": "2026-12-10",
+        "detail": "奈良縣吉祥物",
+        "extraSource": {
+          "sourceLabel": "延伸閱讀・pref.nara.lg.jp",
+          "url": "https://www.pref.nara.lg.jp/n109/36906.html"
+        }
       }
     ]
   },
@@ -1411,6 +3533,68 @@
         "text": "和歌山市的天守在戰火中焚毀，現為戰後復建，館內展示武具與甲冑。岡口門則是少數保存至今的原有建築。",
         "sourceLabel": "日本政府觀光局・和歌山城",
         "url": "https://www.japan.travel/en/spot/957/"
+      },
+      {
+        "category": "season",
+        "title": "生石高原",
+        "text": "紀美野町的生石高原春夏鋪展綠色草原，秋季則以大片芒草穗為看點。沿指定步道走向生石峰山頂，可眺望淡路島與四國；這片草原靠定期割草及山燒維持，並非任其自然生長。",
+        "sourceLabel": "和歌山縣政府｜生石高原県立自然公園",
+        "url": "https://www.pref.wakayama.lg.jp/prefg/032000/032500/park/area/03_oishi/index.html",
+        "checkedOn": "2026-12-10",
+        "destination": true
+      },
+      {
+        "category": "craft",
+        "title": "紀州漆器傳統產業會館（Uruwashi館）",
+        "text": "海南市船尾的紀州漆器傳統產業會館設有漆器展示及販售區，可細看托盤、重箱等日用器物，也能比較超大型漆器的尺度。館內另有製作工序介紹與蒔繪體驗，想動手裝飾漆器須先預約。",
+        "sourceLabel": "海南市觀光協會・海南觀光導航｜紀州漆器伝統産業会館（うるわし館）",
+        "url": "https://www.kainankanko.com/highlight/kuroe/%E3%81%86%E3%82%8B%E3%82%8F%E3%81%97%E9%A4%A8%EF%BC%88%E7%B4%80%E5%B7%9E%E6%BC%86%E5%99%A8%E4%BC%9D%E7%B5%B1%E7%94%A3%E6%A5%AD%E4%BC%9A%E9%A4%A8%EF%BC%89.html",
+        "checkedOn": "2026-12-10",
+        "destination": true
+      },
+      {
+        "category": "walk",
+        "title": "湯淺傳統建造物群保存地區散步",
+        "text": "在湯淺町，可從JR湯淺站沿道町通走到立石道標，再經鍛冶町通前往北町通。沿途可看醬油釀造町家的格子與蟲籠窗，最後走到大仙堀，石砌水岸與醬油藏仍留着昔日裝卸貨物的痕跡。",
+        "sourceLabel": "湯淺町觀光協會｜醸造の香り漂う 伝統的建造物群保存地区",
+        "url": "https://www.yuasa-kankokyokai.com/article/1172/",
+        "checkedOn": "2026-12-10",
+        "destination": true
+      },
+      {
+        "category": "athlete",
+        "title": "田中理恵：和歌山培育的體操名將",
+        "text": "田中理恵在和歌山労災病院出生，於和歌山市的紀伊小學、紀伊中學及和歌山北高中求學，小一開始練體操。她在2010年世界體操錦標賽成為首位獲浪琴優雅獎的日本女選手，2012年倫敦奧運女子個人全能列第16名。",
+        "sourceLabel": "和歌山縣體育課｜スポーツ偉人伝 田中 理恵",
+        "url": "https://www.pref.wakayama.lg.jp/prefg/022600/sportsijinden/d00216882.html",
+        "checkedOn": "2026-12-10",
+        "detail": "女子競技體操"
+      },
+      {
+        "category": "people",
+        "title": "有吉佐和子：走進復原書齋",
+        "text": "和歌山市出身的作家有吉佐和子，以《紀ノ川》等作品書寫紀州女性的人生。市立有吉佐和子紀念館把她東京的邸宅移築復原，二樓書齋展出實際使用的書桌與椅子，八疊和室重現兼作寢室的寫作空間。",
+        "sourceLabel": "和歌山縣觀光連盟｜有吉佐和子記念館",
+        "url": "https://www.wakayama-kanko.or.jp/spots/detail_3841.html",
+        "checkedOn": "2026-12-10",
+        "detail": "小說家",
+        "extraSource": {
+          "sourceLabel": "市立紀念館官方網站",
+          "url": "https://www.ariyoshi-sawako.jp/"
+        }
+      },
+      {
+        "category": "mascot",
+        "title": "きいちゃん：身帶綠色W的紀州犬",
+        "text": "きいちゃん是和歌山縣政府廣報課使用的縣級宣傳角色，負責介紹縣內魅力與資訊。牠以紀州犬為造型，身上的綠色標記結合和歌山的英文字首W與豐富綠意；名字則取自「紀の国」「紀伊国」及「紀州犬」的「き」。",
+        "sourceLabel": "和歌山縣廣報課｜きいちゃん官方簡介及2026年活動實績",
+        "url": "https://www.pref.wakayama.lg.jp/prefg/000200/wakayamaprcharacter/kiichan_profile.html",
+        "checkedOn": "2026-12-10",
+        "detail": "和歌山縣宣傳角色",
+        "extraSource": {
+          "sourceLabel": "延伸閱讀・pref.wakayama.lg.jp",
+          "url": "https://www.pref.wakayama.lg.jp/prefg/000200/d00222375.html"
+        }
       }
     ]
   },
@@ -1452,6 +3636,81 @@
         "text": "沿倉吉市玉川散步，看看江戶與明治時期留下的白壁倉庫、紅色石州瓦及石橋。舊倉庫與町家也改作商店和咖啡店。",
         "sourceLabel": "倉吉觀光 MICE 協會｜白壁土藏群",
         "url": "https://www.kurayoshi-kankou.jp/kurayoshi_area/shirakabedozogun/"
+      },
+      {
+        "category": "season",
+        "title": "芦津溪谷",
+        "text": "智頭町的芦津溪谷位於千代川源流域，自然林間可看春季新綠、夏日溪流與秋季紅葉。沿三瀧水壩周邊約1.3公里路線散步，秋天可欣賞映在湖面的紅葉；溪谷另有沿崖壁與森林延伸的自然步道。",
+        "sourceLabel": "智頭町觀光協會暮らし屋｜芦津渓谷",
+        "url": "https://chizukankou-kurashiya.jp/highlight/nature/ashizu/",
+        "checkedOn": "2026-12-10",
+        "destination": true
+      },
+      {
+        "category": "craft",
+        "title": "青谷和紙工房（あおや和紙工房）",
+        "text": "鳥取市青谷町的青谷和紙工房，以當地傳承的因州和紙為主題，設有常設及企劃展示室。除了看和紙作品，也可參加手工抄紙體驗，認識紙張製作；館內另設商店，方便挑選和紙製品。",
+        "sourceLabel": "鳥取市政府｜鳥取市あおや和紙工房のご案内",
+        "url": "https://www.city.tottori.lg.jp/page/5151.html",
+        "checkedOn": "2026-12-10",
+        "destination": true
+      },
+      {
+        "category": "castle",
+        "title": "鳥取城跡",
+        "text": "鳥取市久松山麓的鳥取城跡，保留鳥取藩居城的石垣群，可沿擬寶珠橋、中之御門的大手登城路探索。天球丸下復原的球面「卷石垣」尤其少見，原為防止背後石垣崩塌而建，可近看弧面堆砌的結構。",
+        "sourceLabel": "鳥取市觀光協會｜鳥取城跡「日本（ひのもと）にかくれなき名山」に築かれた城",
+        "url": "https://www.torican.jp/tottori-jouseki",
+        "checkedOn": "2026-12-10",
+        "destination": true
+      },
+      {
+        "category": "walk",
+        "title": "浦富海岸自然探勝路",
+        "text": "岩美町的浦富海岸自然探勝路，從網代港通往城原海岸，全長約3公里。沿途可近看透明海水中的島嶼，海岸視角隨步道起伏變換；官方估算單程約一個半小時，宜預留體力應付上下坡。",
+        "sourceLabel": "岩美町政府｜浦富海岸自然探勝路",
+        "url": "https://www.iwami.gr.jp/2473.htm",
+        "checkedOn": "2026-12-10",
+        "destination": true
+      },
+      {
+        "category": "athlete",
+        "title": "入江聖奈：米子金色郵筒",
+        "text": "米子市出身的入江聖奈，在東京2020奧運奪得女子拳擊羽量級金牌，成為日本女子拳擊首位奧運金牌得主。米子市役所本廳舍東側入口前設有紀念金色郵筒，附上她的姓名及競賽項目銘牌，是具體可看的家鄉印記。",
+        "sourceLabel": "米子市役所：市役所にゴールドポストが設置されました",
+        "url": "https://www.city.yonago.lg.jp/36914.htm",
+        "checkedOn": "2026-12-10",
+        "detail": "拳擊（女子羽量級）",
+        "extraSource": {
+          "sourceLabel": "延伸閱讀・pref.tottori.lg.jp",
+          "url": "https://www.pref.tottori.lg.jp/299411.htm"
+        }
+      },
+      {
+        "category": "people",
+        "title": "尾崎翠：岩井溫泉的文學小館",
+        "text": "作家尾崎翠於1896年在岩美町岩井溫泉出生，代表作是《第7官界彷徨》。花屋旅館內的「ゆかむりギャラリー」設有尾崎翠資料館，免費介紹她的文學、生涯及町內相關地點，把溫泉街與這位女作家的故事連起來。",
+        "sourceLabel": "鳥取市觀光官方網站：尾崎翠資料館 ゆかむりギャラリー",
+        "url": "https://www.torican.jp/spot/detail_1447.html",
+        "checkedOn": "2026-12-10",
+        "detail": "作家",
+        "extraSource": {
+          "sourceLabel": "延伸閱讀・iwamikanko.org",
+          "url": "https://www.iwamikanko.org/sightseeing/323/"
+        }
+      },
+      {
+        "category": "mascot",
+        "title": "トリピー：二十世紀梨化身",
+        "text": "鳥取縣政府以「トリピー」作全縣宣傳吉祥物，造型取材自特產二十世紀梨。它原為1997年「山陰・夢みなと博覧会」而生，展會後繼續代表鳥取；另有環保、閱讀及防災等版本。",
+        "sourceLabel": "鳥取縣政府：トリピー大図鑑",
+        "url": "https://www.pref.tottori.lg.jp/toripictorial/",
+        "checkedOn": "2026-12-10",
+        "detail": "鳥取縣宣傳角色",
+        "extraSource": {
+          "sourceLabel": "延伸閱讀・yumeminatotower.gr.jp",
+          "url": "https://www.yumeminatotower.gr.jp/shop-restaurant/toripi/"
+        }
       }
     ]
   },
@@ -1500,6 +3759,72 @@
         "text": "沿松江城北側護城河走鹽見繩手，欣賞老松與城下町建築。途中可到武家屋敷，或順訪小泉八雲紀念館與舊居。",
         "sourceLabel": "島根縣官方觀光網｜松江與出雲路線",
         "url": "https://www.kankou-shimane.com/en/modelcourses/9639"
+      },
+      {
+        "category": "season",
+        "title": "三瓶山",
+        "text": "大田市一帶的三瓶山由多座山峰環抱火口遺跡「室之內」，山坡分布山毛櫸林，山麓則是平緩高原。可到西之原草原野餐、看放牧牛群，或以北之原的三瓶自然館為起點認識山區生態。",
+        "sourceLabel": "島根縣官方觀光資訊「しまね観光ナビ」｜国立公園三瓶山",
+        "url": "https://www.kankou-shimane.com/destination/20287",
+        "checkedOn": "2026-12-10",
+        "destination": true
+      },
+      {
+        "category": "craft",
+        "title": "石州和紙會館",
+        "text": "濱田市三隅町的石州和紙會館設於三隅中央公園內，是傳承製紙技術與培育後繼者的據點。展示室可比較、選購當地和紙，也有紙漉體驗場，讓旅客親手接觸石州和紙的製造工序。",
+        "sourceLabel": "島根縣官方觀光資訊「しまね観光ナビ」｜石州和紙会館",
+        "url": "https://www.kankou-shimane.com/destination/21238",
+        "checkedOn": "2026-12-10",
+        "destination": true
+      },
+      {
+        "category": "castle",
+        "title": "月山富田城跡",
+        "text": "安來市廣瀨町的月山富田城跡是國指定史跡，曾為戰國大名尼子氏的據點。登城時可辨認以月山本丸為中心、沿丘陵向飯梨川伸展的多重曲輪，理解山城如何利用地形配置防禦。",
+        "sourceLabel": "島根縣官方觀光資訊「しまね観光ナビ」｜月山富田城跡",
+        "url": "https://www.kankou-shimane.com/destination/20377",
+        "checkedOn": "2026-12-10",
+        "destination": true
+      },
+      {
+        "category": "athlete",
+        "title": "渡利璃穏：松江走出的摔角金牌",
+        "text": "松江市出身的女子摔角選手渡利璃穏，小一開始練習，中三已在全國大賽奪冠。她其後赴愛知升讀高中及大學，2014年獲仁川亞運金牌，再代表日本出戰2016年里約奧運。",
+        "sourceLabel": "島根縣政府：渡利璃穏亞運金牌",
+        "url": "https://www.pref.shimane.lg.jp/admin/seisaku/koho/kouhou_others/blog_cms/2014/10/24.html",
+        "checkedOn": "2026-12-10",
+        "detail": "女子摔角",
+        "extraSource": {
+          "sourceLabel": "JOC：里約奧運選手資料",
+          "url": "https://www.joc.or.jp/games/olympic/riodejaneiro/sports/wrestling/team/wataririo.html"
+        }
+      },
+      {
+        "category": "people",
+        "title": "小泉八雲：在松江聽五篇山陰怪談",
+        "text": "希臘出生的作家小泉八雲，1890年到松江任英語教師，並在此生活。松江的小泉八雲記念館以遺愛品介紹其生涯，「再話」角落可聽佐野史郎朗讀、山本恭司配樂的五篇山陰怪談。",
+        "sourceLabel": "小泉八雲記念館：展示介紹及官方生平",
+        "url": "https://www.hearn-museum-matsue.jp/about.html",
+        "checkedOn": "2026-12-10",
+        "detail": "作家、英語教師",
+        "extraSource": {
+          "sourceLabel": "延伸閱讀・hearn-museum-matsue.jp",
+          "url": "https://www.hearn-museum-matsue.jp/hearn.html"
+        }
+      },
+      {
+        "category": "mascot",
+        "title": "しまねっこ：縣廳的黃色小屋",
+        "text": "「しまねっこ」是島根縣觀光連盟用來宣傳全縣旅遊的官方角色，以黃色作形象色。縣廳的「しまねっこのお家」展示19市町村主題書本及「しまねっこ号」模型，把縣內特色藏進小屋。",
+        "sourceLabel": "しまねっこ官方網站：小屋展示及角色設計使用規定",
+        "url": "https://www.kankou-shimane.com/shimanekko/topics/4604/",
+        "checkedOn": "2026-12-10",
+        "detail": "島根縣觀光角色",
+        "extraSource": {
+          "sourceLabel": "延伸閱讀・kankou-shimane.com",
+          "url": "https://www.kankou-shimane.com/shimanekko/design/"
+        }
       }
     ]
   },
@@ -1541,6 +3866,68 @@
         "text": "到倉敷市兒島逛牛仔褲街，挑選本地製作的牛仔服飾。當地小型工房延續傳統機器與染色技術，可留意各店的布料特色。",
         "sourceLabel": "日本政府觀光局｜倉敷",
         "url": "https://www.japan.travel/en/destinations/chugoku/okayama/kurashiki/"
+      },
+      {
+        "category": "season",
+        "title": "神庭瀑布",
+        "text": "真庭市的神庭瀑布高約110米、寬約20米，水流越過峭壁，中央突出的黑色岩石因形似逆流而上的鯉魚而稱為「鯉岩」。沿途還有細水如簷前雨滴的玉垂瀑布，初夏可看溪谷新綠，秋天則換成紅葉。",
+        "sourceLabel": "一般社團法人真庭觀光局｜真庭觀光WEB〈神庭の滝〉",
+        "url": "https://www.maniwa.or.jp/web/?c=spot-2&pk=2",
+        "checkedOn": "2026-12-10",
+        "destination": true
+      },
+      {
+        "category": "castle",
+        "title": "津山城（鶴山公園）",
+        "text": "津山市的津山城於1616年建成，明治時期建築遭拆除，如今可沿高聳石垣辨認城郭層次。備中櫓於2005年復原，是與石垣對照欣賞的重點；春季約千株櫻花綻放，城跡也成為賞花地點。",
+        "sourceLabel": "公益社團法人岡山縣觀光聯盟｜岡山觀光WEB〈津山城（鶴山公園）〉",
+        "url": "https://www.okayama-kanko.jp/spot/detail_10439.html",
+        "checkedOn": "2026-12-10",
+        "destination": true
+      },
+      {
+        "category": "history",
+        "title": "舊閑谷學校",
+        "text": "備前市的舊閑谷學校創立於1670年，是為庶民設立的公立學校，見證岡山藩的教育史。參觀重點包括列為國寶的入母屋造講堂及其備前燒屋瓦，還可留意周邊聖廟等重要文化財，了解儒學教育留下的建築配置。",
+        "sourceLabel": "公益社團法人岡山縣觀光聯盟｜岡山觀光WEB〈旧閑谷学校〉",
+        "url": "https://www.okayama-kanko.jp/spot/detail_11002.html",
+        "checkedOn": "2026-12-10",
+        "destination": true
+      },
+      {
+        "category": "athlete",
+        "title": "有森裕子：奧運衝刺的銅像",
+        "text": "岡山市出身的馬拉松選手有森裕子，曾奪巴塞隆拿奧運銀牌及亞特蘭大奧運銅牌。岡山縣綜合運動場陸上競技場前的銅像，重現她與對手激烈競逐的一刻；名字上方刻有西班牙語打氣聲「animo」。",
+        "sourceLabel": "岡山市官方觀光資訊",
+        "url": "https://okayama-kanko.net/sightseeing/special/3443/",
+        "checkedOn": "2026-12-10",
+        "detail": "田徑／女子馬拉松",
+        "extraSource": {
+          "sourceLabel": "岡山市政府",
+          "url": "https://www.city.okayama.jp/shisei/0000074075.html"
+        }
+      },
+      {
+        "category": "people",
+        "title": "竹久夢二：茅屋與復原畫室",
+        "text": "詩人畫家竹久夢二在瀨戶內市邑久町出生，並在茅葺生家度過少年歲月。現為「夢二生家記念館」，可看少年時代的房間及日本畫、素描；旁邊的「少年山荘」則復原他晚年在東京自設的畫室兼住宅。",
+        "sourceLabel": "瀨戶內市觀光協會",
+        "url": "https://www.okayama-kanko.jp/setouchi/spot/detail_11183.html",
+        "checkedOn": "2026-12-10",
+        "detail": "詩人／畫家／設計師",
+        "extraSource": {
+          "sourceLabel": "夢二郷土美術館",
+          "url": "https://yumeji-art-museum.com/category/birthplace-memorial-musuem/"
+        }
+      },
+      {
+        "category": "mascot",
+        "title": "ももっち・うらっち：桃太郎與鬼女孩",
+        "text": "ももっち與うらっち是岡山縣政府用來宣傳全縣魅力及縣政資訊的吉祥物組合。前者由桃太郎造型改編，後者是以鬼為原型的女孩，名字來自當地「温羅」傳說；犬、猴、雉造型的伙伴也一起參與縣的宣傳。",
+        "sourceLabel": "岡山縣總合政策局公聽廣報課・角色官方網站",
+        "url": "https://miryoku-harenokuni-okayama.jp/momo-ura/profile.html",
+        "checkedOn": "2026-12-10",
+        "detail": "岡山縣吉祥物組合"
       }
     ]
   },
@@ -1575,6 +3962,73 @@
         "text": "到熊野町留意職人逐支手製的熊野筆，製筆傳統已有約一百八十年。除了書法毛筆，亦可認識延伸出的畫筆與化妝掃。",
         "sourceLabel": "廣島縣官方觀光網：熊野筆",
         "url": "https://dive-hiroshima.com/explore/386/"
+      },
+      {
+        "category": "season",
+        "title": "帝釋峽神龍湖",
+        "text": "神龍湖橫跨庄原市東城町與神石高原町，石灰岩峭壁環抱湖面，春季新綠與秋季紅葉映在水中。可沿湖畔欣賞紅黃交錯的樹林，或乘遊覽船從水面看峽谷；神龍橋與櫻橋亦是國家登錄有形文化財。",
+        "sourceLabel": "庄原觀光推進機構・庄原觀光導航〈神龍湖〉",
+        "url": "https://www.shobara-info.com/2945",
+        "checkedOn": "2026-12-10",
+        "destination": true
+      },
+      {
+        "category": "castle",
+        "title": "福山城公園",
+        "text": "福山市的福山城公園就在JR福山站北側，出站便能近看石垣與伏見櫓，連新幹線月台也望得到天守。城堡在築城四百周年整修後，復原了罕見的鐵板包覆外觀；沿園內步道繞行，可細看城郭與周邊文化設施的布局。",
+        "sourceLabel": "廣島縣觀光聯盟・Dive! Hiroshima〈Fukuyama Castle Park〉",
+        "url": "https://dive-hiroshima.com/en/explore/178/",
+        "checkedOn": "2026-12-10",
+        "destination": true
+      },
+      {
+        "category": "history",
+        "title": "大久野島戰爭遺跡",
+        "text": "竹原市大久野島曾是舊日本陸軍秘密製造毒氣的基地，島上仍留有貯藏庫、砲台與發電所遺跡。可先到毒氣資料館了解製造及受害歷史，再從外側觀看第二棧橋附近的發電所殘壁；建築內部禁止進入。",
+        "sourceLabel": "竹原市觀光協會・竹原觀光網站〈大久野島戦争遺構〉",
+        "url": "https://www.takeharakankou.jp/beginner/war-heritage-site-ohkunoshima/",
+        "checkedOn": "2026-12-10",
+        "destination": true
+      },
+      {
+        "category": "walk",
+        "title": "尾道古寺巡遊路線",
+        "text": "尾道市的古寺巡遊路線由車站附近的持光寺延伸至海龍寺，約兩公里石板小路串起寺社與山手街景。沿途有石柱指示下一站，可逐段走訪天寧寺、西國寺與淨土寺；若細看寺院與街巷，宜預留約三小時。",
+        "sourceLabel": "尾道觀光協會・尾道觀光導航〈古寺めぐりコース〉",
+        "url": "https://www.ononavi.jp/spots/detail.html?detail_id=416",
+        "checkedOn": "2026-12-10",
+        "destination": true
+      },
+      {
+        "category": "athlete",
+        "title": "金藤理絵：庄原走出的蛙泳金牌",
+        "text": "金藤理絵出身於庄原市山內町，2008年北京奧運女子200米蛙泳獲第七名，2016年里約奧運同項目奪金。她亦擔任庄原市體育大使，透過游泳教室指導當地兒童與學生，延續與故鄉的運動連結。",
+        "sourceLabel": "庄原市：金藤理絵體育大使及比賽成績",
+        "url": "https://www.city.shobara.hiroshima.jp/main/education/sports/post_1106.html",
+        "checkedOn": "2026-12-10",
+        "detail": "游泳／女子蛙泳"
+      },
+      {
+        "category": "people",
+        "title": "林芙美子：千光寺山的《放浪記》文學碑",
+        "text": "林芙美子出生於福岡，1916年定居尾道，並在尾道市立高等女學校求學時向報刊投稿。千光寺山的「文学のこみち」把《放浪記》中重見尾道海景的段落刻在天然石上，可細讀她筆下的紅塔、船塢與歸鄉心情。",
+        "sourceLabel": "尾道市：文学のこみち",
+        "url": "https://www.city.onomichi.hiroshima.jp/site/onomichikanko/1239.html",
+        "checkedOn": "2026-12-10",
+        "detail": "小說家",
+        "extraSource": {
+          "sourceLabel": "新宿區立圖書館：林芙美子生平",
+          "url": "https://www.library.shinjuku.tokyo.jp/database/jinbutuyukari/060/post46.html"
+        }
+      },
+      {
+        "category": "mascot",
+        "title": "ひろしま清盛：穿越時空的縣級觀光角色",
+        "text": "「ひろしま清盛」原為大河劇《平清盛》的廣島縣宣傳企劃而誕生，現由縣政府用作全縣觀光推廣角色，使用與借用由廣島縣觀光連盟受理。辨識設定是18歲、於2011年跨越時空再來的青年，喜歡紅葉饅頭與瀨戶內海遊船。",
+        "sourceLabel": "廣島縣觀光課：ひろしま清盛使用及角色簡介",
+        "url": "https://www.pref.hiroshima.lg.jp/soshiki/78/charalogo.html",
+        "checkedOn": "2026-12-10",
+        "detail": "廣島縣觀光推廣"
       }
     ]
   },
@@ -1616,6 +4070,72 @@
         "text": "萩市城下町保留武士宅邸、土牆與舊街道格局，適合步行細看。可到菊屋家住宅，了解昔日富商生活與町屋建築。",
         "sourceLabel": "萩市觀光協會：萩城下町",
         "url": "https://www.hagishi.com/en/locations/castle_town/"
+      },
+      {
+        "category": "season",
+        "title": "秋吉台",
+        "text": "美祢市的秋吉台是石灰岩受雨水侵蝕形成的喀斯特台地，白色岩塊散布於遼闊草原。沿自然觀察路散步，夏季可看綠野，秋季則有芒草與草紅葉，並可尋找龍膽等草原花卉。",
+        "sourceLabel": "山口縣觀光聯盟｜秋吉台",
+        "url": "https://yamaguchi-tourism.jp/spot/detail_14537.html",
+        "checkedOn": "2026-12-10",
+        "destination": true
+      },
+      {
+        "category": "craft",
+        "title": "山口故鄉傳承綜合中心",
+        "text": "山口市的傳承中心保存整修了明治時代的釀酒屋，展示大內塗與山口萩燒。在「匠館」可觀看大內塗製作示範，也能預約製作漆筷；庭院另有以酒桶改成的茶室，可連同老建築細看。",
+        "sourceLabel": "山口觀光會議協會｜山口ふるさと伝承総合センター",
+        "url": "https://yamaguchi-city.jp/details/aa_densyo.html",
+        "checkedOn": "2026-12-10",
+        "destination": true
+      },
+      {
+        "category": "castle",
+        "title": "岩國城",
+        "text": "岩國市山頂的岩國城曾因幕府「一國一城令」遭拆除，現今所見白壁天守為重建建築。從城內展望台俯瞰錦川、城下町與錦帶橋，晴日還能望見瀨戶內海島嶼及宮島，適合從高處認識城鎮布局。",
+        "sourceLabel": "山口縣觀光聯盟｜岩国城",
+        "url": "https://yamaguchi-tourism.jp/spot/detail_11341.html",
+        "checkedOn": "2026-12-10",
+        "destination": true
+      },
+      {
+        "category": "athlete",
+        "title": "石川佳純：湯田溫泉的簽名看板",
+        "text": "石川佳純出身山口市平川，小一開始打乒乓球，讀完平川小學才赴大阪升學磨練。她連續三屆奧運奪牌；湯田溫泉的觀光設施「狐の足あと」設有簽名等身大看板，可看她如何以家鄉大使身份介紹山口。",
+        "sourceLabel": "湯田溫泉觀光回遊據點設施「狐の足あと」",
+        "url": "https://www.yuda-onsen.jp/topic/%E5%B1%B1%E5%8F%A3%E5%B8%82%E8%A6%B3%E5%85%89%E3%83%97%E3%83%AD%E3%83%A2%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E3%81%AB%E7%9F%B3%E5%B7%9D%E4%BD%B3%E7%B4%94%E3%81%95%E3%82%93%E3%81%8C%E8%B5%B7%E7%94%A8/",
+        "checkedOn": "2026-12-10",
+        "detail": "乒乓球",
+        "extraSource": {
+          "sourceLabel": "山口市政府",
+          "url": "https://www.city.yamaguchi.lg.jp/site/topics/141074.html"
+        }
+      },
+      {
+        "category": "people",
+        "title": "金子美鈴：仙崎書店裏的詩世界",
+        "text": "童謠詩人金子美鈴（日文原名金子みすゞ）在長門市仙崎出生、成長，紀念館建於她童年生活的金子文英堂書店舊址。館內復原書店與庭院，常設展可看遺稿集複製品和和服布片，再以聲光走進她的詩世界。",
+        "sourceLabel": "長門市觀光會展協會",
+        "url": "https://nanavi.jp/sightseeing/misuzukinenkan/",
+        "checkedOn": "2026-12-10",
+        "detail": "童謠詩人 · 金子みすゞ（金子美鈴）",
+        "extraSource": {
+          "sourceLabel": "長門市政府",
+          "url": "https://www.city.nagato.yamaguchi.jp/site/kanko/2200.html"
+        }
+      },
+      {
+        "category": "mascot",
+        "title": "ちょるる：把「山口」放在頭上",
+        "text": "ちょるる是山口縣政府的「山口県PR本部長」，負責宣傳全縣魅力，不只代表昔日國體。頭部化作「山」、臉部化作「口」，名字來自山口方言句尾的「ちょる」；綠、紅、橙三色分別傳達自然、歷史與美食。",
+        "sourceLabel": "山口縣政府",
+        "url": "https://choruru.jp/profile",
+        "checkedOn": "2026-12-10",
+        "detail": "山口縣宣傳本部長",
+        "extraSource": {
+          "sourceLabel": "ちょるる官方網站（縣觀光推廣推進室）",
+          "url": "https://www.pref.yamaguchi.lg.jp/soshiki/21/13760.html"
+        }
       }
     ]
   },
@@ -1664,6 +4184,81 @@
         "text": "鳴門市的鳴門海峽可觀察潮汐形成的漩渦，春秋大潮時尤其壯觀。出發前先查潮汐表，平潮時看不到漩渦。",
         "sourceLabel": "鳴門市官方旅遊站：鳴門漩渦",
         "url": "https://naruto-tourism.jp/en/spot/14864"
+      },
+      {
+        "category": "castle",
+        "title": "德島城跡",
+        "text": "德島市的德島城跡位於德島中央公園內，城山曾是阿波藩的政治據點。沿公園步行可看復原的鷲之門及改建為木橋的數奇屋橋，並可搭配德島城博物館了解城郭與城下町的歷史。",
+        "sourceLabel": "德島縣觀光協會・阿波ナビ〈徳島城跡〉",
+        "url": "https://www.awanavi.jp/archives/spot/2829",
+        "checkedOn": "2026-12-10",
+        "destination": true
+      },
+      {
+        "category": "history",
+        "title": "鳴門市德國館",
+        "text": "鳴門市大麻町的德國館，展示第一次世界大戰期間板東俘虜收容所內德國士兵的生活與地方交流。從製菓、西洋蔬菜栽培到音樂活動的史料，可了解戰俘如何將技術與文化帶進當地社區。",
+        "sourceLabel": "德島縣觀光協會・阿波ナビ〈鳴門市ドイツ館〉",
+        "url": "https://www.awanavi.jp/archives/spot/2889",
+        "checkedOn": "2026-12-10",
+        "destination": true
+      },
+      {
+        "category": "walk",
+        "title": "脇町卯建街道",
+        "text": "在美馬市脇町南町通散步，可細看白壁土藏、格子門與屋側突出的卯建防火袖牆。這條藉吉野川水運興起的藍染商人街，列為重要傳統建造物群保存地區，瓦頂與家紋鬼瓦也留下昔日商家的財力印記。",
+        "sourceLabel": "德島縣觀光協會・阿波ナビ〈脇町うだつの町並み〉",
+        "url": "https://www.awanavi.jp/archives/spot/19082",
+        "checkedOn": "2026-12-10",
+        "destination": true
+      },
+      {
+        "category": "season",
+        "title": "阿波土柱",
+        "text": "阿波市阿波町的阿波土柱，是砂礫堆積層經長年風雨侵蝕形成的柱狀與尖塔狀地形。可從正面展望台觀察列為國家天然紀念物的波濤嶽，細看土壁上如簾幕般的褶紋，辨認不同柱體的輪廓。",
+        "sourceLabel": "德島縣觀光協會・阿波ナビ〈阿波の土柱〉",
+        "url": "https://www.awanavi.jp/archives/spot/19024",
+        "checkedOn": "2026-12-10",
+        "destination": true
+      },
+      {
+        "category": "athlete",
+        "title": "市橋有里：鳴門出身的馬拉松銀牌選手",
+        "text": "市橋有里出身於德島縣鳴門市，是跑出世界賽成績的女子馬拉松選手。她曾奪世界田徑錦標賽塞維利亞站銀牌，亦代表日本出戰2000年悉尼奧運女子馬拉松。",
+        "sourceLabel": "日本奧林匹克委員會（JOC）選手資料",
+        "url": "https://www.joc.or.jp/games/olympic/sydney/sports/athletics/team/ichihashiari.html",
+        "checkedOn": "2026-12-10",
+        "detail": "田徑／女子馬拉松",
+        "extraSource": {
+          "sourceLabel": "德島縣選舉管理委員會官方刊物",
+          "url": "https://www.pref.tokushima.lg.jp/file/attachment/112830.pdf"
+        }
+      },
+      {
+        "category": "people",
+        "title": "瀬戸内寂聴：文學館內重現寂庵書齋",
+        "text": "德島市出身的作家瀬戸内寂聴，完成過《源氏物語》的現代日語譯本。德島縣立文學書道館三樓設有她的記念室，重現京都嵯峨野「寂庵」書齋，室外另設日本庭園，沿展示細看她的人生與文學。",
+        "sourceLabel": "德島縣立文學書道館：設施指南及文學者介紹",
+        "url": "https://www.bungakushodo.jp/guide.html",
+        "checkedOn": "2026-12-10",
+        "detail": "作家／僧侶",
+        "extraSource": {
+          "sourceLabel": "延伸閱讀・bungakushodo.jp",
+          "url": "https://www.bungakushodo.jp/introduction.html"
+        }
+      },
+      {
+        "category": "mascot",
+        "title": "すだちくん：德島酸橘化身的笑臉",
+        "text": "すだちくん是德島縣官方吉祥物，原型是縣內特產酸橘「すだち」，招牌辨識點是親切笑臉。它由1993年東四國國體的縣代表角色延續至今，供縣方宣傳德島形象，也在阿波舞及物產展等場合擔任氣氛推手。",
+        "sourceLabel": "すだちくん官方網站：角色介紹",
+        "url": "https://sudachikun.jp/introduction.html",
+        "checkedOn": "2026-12-10",
+        "detail": "德島縣吉祥物",
+        "extraSource": {
+          "sourceLabel": "德島縣政府：官方角色身分介紹",
+          "url": "https://www.pref.tokushima.lg.jp/sp/ippannokata/kurashi/chihososei/7218075/"
+        }
       }
     ]
   },
@@ -1698,6 +4293,73 @@
         "text": "丸龜市通常每年五月在丸龜城舉行城祭，城區有多種活動。可一併走訪城內觀光案內所，看看當地傳統團扇。",
         "sourceLabel": "香川縣觀光協會｜丸龜城與城祭",
         "url": "https://www.my-kagawa.jp/en/see-and-do/10084"
+      },
+      {
+        "category": "season",
+        "title": "寒霞溪",
+        "text": "小豆島町的寒霞溪以風雨侵蝕形成的奇岩與直立岩壁聞名，可乘纜車從峽谷間觀看地形。春有新綠、夏見濃綠、秋賞紅葉，冬季亦可能出現雪景；登山步道則能近看岩石與自生植物。",
+        "sourceLabel": "香川縣觀光協會｜寒霞渓",
+        "url": "https://www.my-kagawa.jp/point/219/",
+        "checkedOn": "2026-12-10",
+        "destination": true
+      },
+      {
+        "category": "craft",
+        "title": "丸龜團扇博物館",
+        "text": "丸龜市中津町的丸龜團扇博物館展示各式團扇與歷史資料，實演區介紹職人的製作技法及工序。想親手製作，可預約選紙與貼製體驗，把這項日本指定傳統工藝做成可帶走的紀念品。",
+        "sourceLabel": "香川縣觀光協會｜【ものづくり体験】丸亀うちわミュージアム",
+        "url": "https://www.my-kagawa.jp/point/110/",
+        "checkedOn": "2026-12-10",
+        "destination": true
+      },
+      {
+        "category": "history",
+        "title": "鹽飽勤番所跡",
+        "text": "丸龜市本島町的鹽飽勤番所跡，曾由四名年寄輪流處理政務，統理鹽飽諸島的六百五十名船方。土牆與長屋門圍起本館和朱印藏，館內展示朱印狀、海路圖等史料，可了解島群的航海與自治歷史。",
+        "sourceLabel": "香川縣觀光協會｜塩飽勤番所跡",
+        "url": "https://www.my-kagawa.jp/point/112/",
+        "checkedOn": "2026-12-10",
+        "destination": true
+      },
+      {
+        "category": "walk",
+        "title": "天使之路",
+        "text": "土庄町的天使之路是隨潮汐浮現的砂道，宜先查潮汐表，再沿露出的沙洲散步。可登弁天島的約束之丘展望台俯瞰海景；中余島屬私有地，大余島為專用營地，不可擅自進入。",
+        "sourceLabel": "土庄町商工觀光課｜エンジェルロード",
+        "url": "https://www.town.tonosho.kagawa.jp/gyosei/soshiki/shoko/4/3/172.html",
+        "checkedOn": "2026-12-10",
+        "destination": true
+      },
+      {
+        "category": "athlete",
+        "title": "前田美優：香川走出的乒乓球混雙冠軍",
+        "text": "香川縣出身的前田美優以左手持拍、節奏明快的進攻見長，曾於2016及2017年連奪全日本乒乓球錦標賽混合雙打冠軍。她的中學在大阪、高中在福岡。",
+        "sourceLabel": "日本T聯賽｜前田美優球員介紹（2020–2021賽季）",
+        "url": "https://tleague.jp/player/detail.php?player=30013&year=2020",
+        "checkedOn": "2026-12-10",
+        "detail": "乒乓球"
+      },
+      {
+        "category": "people",
+        "title": "壺井栄：小豆島看《二十四の瞳》原稿",
+        "text": "作家壺井栄生於小豆島坂手村，曾在島上讀書及任職，後來才赴東京。田浦的壺井栄文學館藏有《二十四の瞳》原稿、初版本與她用過的鋼筆，還重現夫妻在東京居所的圍爐房間。",
+        "sourceLabel": "二十四の瞳電影村｜壺井栄文學館",
+        "url": "https://www.24hitomi.or.jp/tuboisakae/",
+        "checkedOn": "2026-12-10",
+        "detail": "作家"
+      },
+      {
+        "category": "mascot",
+        "title": "親切な青鬼くん：香川迎客的溫柔青鬼",
+        "text": "親切な青鬼くん是香川全縣觀光迎客的官方角色，由「わがかがわ観光推進協議会」用於宣傳與活動。它以童話《泣いた赤鬼》中幫助朋友的青鬼為原型，設定是被讚岐待客之心打動而留下，縣內車站與景點亦有紀念像。",
+        "sourceLabel": "香川縣觀光協會｜親切な青鬼くん介紹",
+        "url": "https://www.my-kagawa.jp/aooni/feature/top/aooni",
+        "checkedOn": "2026-12-10",
+        "detail": "香川縣觀光迎賓角色",
+        "extraSource": {
+          "sourceLabel": "延伸閱讀・pref.kagawa.lg.jp",
+          "url": "https://www.pref.kagawa.lg.jp/kocho/shokai/character.html"
+        }
       }
     ]
   },
@@ -1739,6 +4401,72 @@
         "text": "到今治市的今治毛巾本店與 LAB，可選購品牌認證毛巾。館內以吸水性五秒規則展示品質，也有毛巾織造體驗與織機示範。",
         "sourceLabel": "愛媛縣官方觀光網・今治毛巾本店與 LAB",
         "url": "https://www.iyokannet.jp/spot/2643"
+      },
+      {
+        "category": "season",
+        "title": "面河溪",
+        "text": "久萬高原町的面河溪位於石鎚山麓，是國家指定名勝，溪水清澈得能從步道看見河底。沿本流路線可欣賞五色河原、紅葉高原與虎瀑布；十一月上旬是賞紅葉的熱門時節，也可選擇沿鐵砲川的幽靜步道。",
+        "sourceLabel": "愛媛縣官方觀光網站 Visit Ehime Japan｜Omogo Gorge (Omogokei)",
+        "url": "https://www.visitehimejapan.com/en/things-to-do/spots/0024/",
+        "checkedOn": "2026-12-10",
+        "destination": true
+      },
+      {
+        "category": "history",
+        "title": "別子礦山公園（マイントピア別子）",
+        "text": "新居濱市的別子礦山公園利用別子銅山最後的採礦本部舊址，讓旅客從實地認識礦業歷史。園內重現日本首條山岳礦山專用鐵道，設有觀光坑道；隔岸還可眺望列為登錄有形文化財的舊端出場水力發電所。",
+        "sourceLabel": "愛媛縣官方觀光網站「いよ観ネット」｜道の駅 マイントピア別子",
+        "url": "https://www.iyokannet.jp/spot/1710",
+        "checkedOn": "2026-12-10",
+        "destination": true
+      },
+      {
+        "category": "walk",
+        "title": "八日市・護國街區",
+        "text": "內子町的八日市・護國街區適合沿約六百米長的街道慢走，兩旁保留木蠟產業興盛時期的町家與豪商宅邸。細看可發現地元泥土製成的淡黃色土牆，與白灰泥形成對比；街上亦有咖啡店和工藝品店可順路停留。",
+        "sourceLabel": "內子町觀光協會｜八日市・護国の町並み",
+        "url": "https://www.we-love-uchiko.jp/spot/preservation_district/",
+        "checkedOn": "2026-12-10",
+        "destination": true
+      },
+      {
+        "category": "athlete",
+        "title": "土佐礼子：從松山跑向世界賽",
+        "text": "馬拉松選手土佐礼子出生於松山市，在松山商業高校開始練田徑，讀松山大學時贏得愛媛馬拉松。她於2001年世界錦標賽奪銀、2007年大阪世界田徑賽奪銅，亦在2004年雅典奧運跑入第五名。",
+        "sourceLabel": "西條市政府：土佐礼子履歷",
+        "url": "https://www.city.saijo.ehime.jp/soshiki/sportskenko/uchinuki08.html",
+        "checkedOn": "2026-12-10",
+        "detail": "田徑／女子馬拉松",
+        "extraSource": {
+          "sourceLabel": "日本奧林匹克委員會",
+          "url": "https://www.joc.or.jp/games/olympic/beijing/sports/athletics/team/tosareiko.html"
+        }
+      },
+      {
+        "category": "people",
+        "title": "高畠華宵：東溫的大正插畫世界",
+        "text": "宇和島市出身的高畠華宵，是大正時代的插畫家；東溫市的「高畠華宵大正ロマン館」以主題展及特別展介紹他的作品與時代資料。館舍外觀像玫瑰花心，入內可從插畫與畫家的珍貴愛用品認識大正浪漫美學。",
+        "sourceLabel": "東溫市政府",
+        "url": "https://www.city.toon.ehime.jp/soshiki/13/1657.html",
+        "checkedOn": "2026-12-10",
+        "detail": "插畫家",
+        "extraSource": {
+          "sourceLabel": "愛媛縣觀光物產協會「いよ觀ネット」",
+          "url": "https://www.iyokannet.jp/spot/400"
+        }
+      },
+      {
+        "category": "mascot",
+        "title": "みきゃん：愛媛的蜜柑狗狗",
+        "text": "みきゃん是愛媛縣政府用來宣傳全縣形象的吉祥物，官方繁中稱為「蜜柑狗狗」。名字結合日文蜜柑的「み」與幼犬叫聲「きゃん」；心形鼻子和蜜柑花形尾巴，是認出這位「愛顔PR特命副知事」的標記。",
+        "sourceLabel": "愛媛縣政府「みきゃんのかんづめ」日文及繁中官方介紹",
+        "url": "https://www.pref.ehime.jp/site/mican/16895.html",
+        "checkedOn": "2026-12-10",
+        "detail": "愛媛縣形象角色",
+        "extraSource": {
+          "sourceLabel": "延伸閱讀・pref.ehime.jp",
+          "url": "https://www.pref.ehime.jp/site/mican/16899.html"
+        }
       }
     ]
   },
@@ -1787,6 +4515,72 @@
         "text": "到高知市桂濱沿海岸步道散步，可看面向太平洋的坂本龍馬像。走上龍王岬展望台，俯瞰沙灘與海面；階梯較陡。",
         "sourceLabel": "高知縣觀光推廣委員會・桂濱散策指南",
         "url": "https://doppuri.kochi-tabi.jp/article/article.html?id=19"
+      },
+      {
+        "category": "season",
+        "title": "別府峽",
+        "text": "香美市物部町的別府峽以秋季紅葉聞名，紅、金色葉片襯出溪谷的白色石灰岩。沿林間步道尋訪瀑布與岩景，可近看山林與溪流交織的景色；其他季節也能欣賞峽谷風光。",
+        "sourceLabel": "高知縣觀光協會・Befu Gorge",
+        "url": "https://visitkochijapan.com/en/see-and-do/10054",
+        "checkedOn": "2026-12-10",
+        "destination": true
+      },
+      {
+        "category": "craft",
+        "title": "伊野町紙博物館",
+        "text": "伊野町紙博物館展示土佐和紙的歷史文化、植物原料與製紙工具，並設手漉示範區。可在指導員協助下，用簀桁從紙漿槽汲起紙料，製作明信片或色紙；館內商店亦有手漉和紙及日用紙品。",
+        "sourceLabel": "伊野町觀光協會・いの町紙の博物館",
+        "url": "https://www.inofan.jp/spot/experience/n479/",
+        "checkedOn": "2026-12-10",
+        "destination": true
+      },
+      {
+        "category": "history",
+        "title": "吉良川街區",
+        "text": "室戶市吉良川因備長炭產業繁盛而形成街區，白壁、水切瓦與石牆留存昔日商業聚落的面貌。這裡已列為重要傳統建造物群保存地區；散步時可到由舊民宅改建的街區館，查閱地方歷史與建築資料。",
+        "sourceLabel": "室戶市政府・吉良川のまちなみ",
+        "url": "https://www.city.muroto.kochi.jp/pages/page0333.php",
+        "checkedOn": "2026-12-10",
+        "destination": true
+      },
+      {
+        "category": "athlete",
+        "title": "櫻井つぐみ：香南市走出的摔跤金牌",
+        "text": "櫻井つぐみ出身香南市，三歲加入父親創立的高知レスリングクラブ，後來就讀高知南高校。她在2024年巴黎奧運女子自由式摔跤57公斤級奪金；這段高知求學與訓練經歷，是理解她走上世界舞台的地方線索。",
+        "sourceLabel": "香南市官方移住定住網站：櫻井つぐみ訪問",
+        "url": "https://www.city.kochi-konan.lg.jp/sumuzu/more/news/10765.html",
+        "checkedOn": "2026-12-10",
+        "detail": "女子自由式摔跤",
+        "extraSource": {
+          "sourceLabel": "延伸閱讀・pref.kochi.lg.jp",
+          "url": "https://www.pref.kochi.lg.jp/doc/2024061300099/"
+        }
+      },
+      {
+        "category": "people",
+        "title": "宮尾登美子：手稿與和服中的女性人生",
+        "text": "宮尾登美子生於高知市，以《櫂》等小說描寫土佐花街與女性人生。高知縣立文學館的「宮尾文学の世界」展室展示創作筆記、書信等親筆資料，以及她愛用的和服與珊瑚小物，展品隨主題更換。",
+        "sourceLabel": "高知縣立文學館：宮尾登美子介紹",
+        "url": "https://www.kochi-bungaku.com/miyaotomiko/",
+        "checkedOn": "2026-12-10",
+        "detail": "小說家",
+        "extraSource": {
+          "sourceLabel": "延伸閱讀・kochi-bungaku.com",
+          "url": "https://www.kochi-bungaku.com/about/sitemap/"
+        }
+      },
+      {
+        "category": "mascot",
+        "title": "くろしおくん：黑潮海浪化身",
+        "text": "くろしおくん是高知縣的官方形象角色，由縣廣報廣聽課管理，用來宣傳全縣魅力。造型取材自高知近海的黑潮海浪，設定卻是不擅游泳的貪吃男孩；自1997年開始活動。",
+        "sourceLabel": "高知縣：くろしおくん官方角色介紹",
+        "url": "https://www.pref.kochi.lg.jp/kuroshiokun/",
+        "checkedOn": "2026-12-10",
+        "detail": "高知縣形象角色",
+        "extraSource": {
+          "sourceLabel": "延伸閱讀・pref.kochi.lg.jp",
+          "url": "https://www.pref.kochi.lg.jp/kuroshiokun/use.html"
+        }
       }
     ]
   },
@@ -1828,6 +4622,68 @@
         "text": "北九州市小倉城的現今天守於1959年重建。城內展示小倉歷史，可到五樓眺望市街，留意唐造式外觀。",
         "sourceLabel": "福岡縣官方觀光站・小倉城",
         "url": "https://www.crossroadfukuoka.jp/spot/13192"
+      },
+      {
+        "category": "season",
+        "title": "葛籠梯田",
+        "text": "浮羽市新川葛籠的山坡上，約三百塊梯田層層相疊，獲選日本梯田百選。田植前可看水面映照山景，秋季則有金黃稻穗；九月中下旬田埂上的紅色彼岸花，是另一種鮮明的季節風景。",
+        "sourceLabel": "福岡縣觀光聯盟「クロスロードふくおか」｜つづら棚田（うきは市）",
+        "url": "https://www.crossroadfukuoka.jp/spot/12776",
+        "checkedOn": "2026-12-10",
+        "destination": true
+      },
+      {
+        "category": "craft",
+        "title": "小石原燒傳統產業會館",
+        "text": "東峰村的小石原燒傳統產業會館，展示小石原燒與擁有逾四百年歷史的高取燒代表作品，並介紹製陶方法與沿革。想親手試做，可選拉坯、彩繪或小石原燒傳統的「飛鉋」技法體驗。",
+        "sourceLabel": "福岡縣東峰村觀光資訊網站｜小石原焼伝統産業会館",
+        "url": "https://toho-info.com/spots/detail/fb860498-4979-4123-820a-15329a4ac478",
+        "checkedOn": "2026-12-10",
+        "destination": true
+      },
+      {
+        "category": "history",
+        "title": "大宰府政廳跡",
+        "text": "太宰府市觀世音寺的大宰府政廳跡，曾是奈良、平安時代九州政治與外交的行政中心。現場保留建築礎石，可沿遺址辨認往日布局；預先下載「西之都」應用程式，還能以虛擬實境對照約一千三百年前的政廳。",
+        "sourceLabel": "太宰府市政府文化財課｜大宰府政庁跡",
+        "url": "https://www.city.dazaifu.lg.jp/site/bunkazai/33684.html",
+        "checkedOn": "2026-12-10",
+        "destination": true
+      },
+      {
+        "category": "athlete",
+        "title": "谷亮子：從福岡柔道教室到奧運金牌",
+        "text": "谷亮子小學二年級在東福岡柔道教室開始練習，就讀福岡市立城香中學時，已於1990年贏得福岡國際女子柔道選手權大會。她其後在2000年悉尼及2004年雅典奧運連奪金牌，這段求學與訓練經歷正是她的福岡淵源。",
+        "sourceLabel": "福岡市｜名譽市民・谷亮子",
+        "url": "https://www.city.fukuoka.lg.jp/shicho/hisho/shisei/007.html",
+        "checkedOn": "2026-12-10",
+        "detail": "柔道"
+      },
+      {
+        "category": "people",
+        "title": "長谷川町子：磯野廣場的漫畫足跡",
+        "text": "漫畫家長谷川町子在福岡度過幼年及戰中戰後歲月，約1945年散步百道海岸時，構思了《サザエさん》人物的名字。早良區西新的磯野廣場可看發想地紀念碑，以及為她誕生百周年設置的サザエ、カツオ、ワカメ三座銅像。",
+        "sourceLabel": "福岡市早良區｜早良區與サザエさん、銅像介紹",
+        "url": "https://www.city.fukuoka.lg.jp/sawaraku/sawaraku-tamatebako/kankou/sazaesan/sawaraku_to_sazaesan.html",
+        "checkedOn": "2026-12-10",
+        "detail": "漫畫家",
+        "extraSource": {
+          "sourceLabel": "延伸閱讀・city.fukuoka.lg.jp",
+          "url": "https://www.city.fukuoka.lg.jp/sawaraku/sawaraku-tamatebako/kankou/sazaesan/shoukai-map/sazae-katsuo-wakame.html"
+        }
+      },
+      {
+        "category": "mascot",
+        "title": "エコトン：拉麵碗裏的福岡縣吉祥物",
+        "text": "エコトン是福岡縣官方吉祥物，亦獲任命為縣廣報部長；縣地球暖化防止活動推進中心會借出其布偶裝，用於環保教育。牠的碗以福岡豚骨拉麵為靈感，印有「ECO」標誌，尾巴則是鳴門卷，將地方飲食與環保主題連起來。",
+        "sourceLabel": "福岡縣地球暖化防止活動推進中心｜活動支援",
+        "url": "https://www.ecofukuoka.jp/center/5630.html",
+        "checkedOn": "2026-12-10",
+        "detail": "福岡縣廣報部長及環保宣傳",
+        "extraSource": {
+          "sourceLabel": "日本駐墨西哥大使館｜角色介紹",
+          "url": "https://www.mx.emb-japan.go.jp/itprtop_ja/00_000848.html"
+        }
       }
     ]
   },
@@ -1869,6 +4725,81 @@
         "text": "佐賀市城跡上的歷史館復原了部分本丸御殿。走進長榻榻米廊道與大廣間，再看幕末佐賀藩科學技術的展覽。",
         "sourceLabel": "佐賀縣立佐賀城本丸歷史館・設施介紹",
         "url": "https://saga-museum.jp/sagajou/facility/"
+      },
+      {
+        "category": "season",
+        "title": "御船山樂園",
+        "text": "武雄市的御船山樂園以山麓庭園與斷崖相襯，春天可看約二千株櫻花及二十萬株杜鵑。秋季則沿杜鵑谷與池畔賞楓，古老大楓樹和隔水展開的紅葉是不同觀賞角度的重點。",
+        "sourceLabel": "佐賀縣觀光聯盟・あそぼーさが〈御船山楽園〉",
+        "url": "https://www.asobo-saga.jp/spots/detail/a9685299-7bc0-4634-88be-2af700f4b54e",
+        "checkedOn": "2026-12-10",
+        "destination": true
+      },
+      {
+        "category": "walk",
+        "title": "虹之松原",
+        "text": "唐津市的虹之松原沿唐津灣延伸約四點五公里，原是為防風、防潮而種植的松林，現列為國家特別名勝。可由虹之松原站下車步入林間，依觀光協會提供的松原地圖散步，近看沿海成片的松樹。",
+        "sourceLabel": "唐津觀光協會〈虹の松原〉",
+        "url": "https://www.karatsu-kankou.jp/spots/detail/1/",
+        "checkedOn": "2026-12-10",
+        "destination": true
+      },
+      {
+        "category": "history",
+        "title": "肥前濱宿",
+        "text": "鹿島市的肥前濱宿曾兼具港町與宿場功能，地下水及稻米帶動釀酒業，留下大型酒藏與白壁土藏。沿酒藏通看昔日接替人馬的「繼場」，再到濱川南側比較茅葺町家，可讀出商業街與港町不同的生活面貌。",
+        "sourceLabel": "鹿島市政府〈肥前浜宿（ひぜんはましゅく）〉",
+        "url": "https://www.city.saga-kashima.lg.jp/main/324.html",
+        "checkedOn": "2026-12-10",
+        "destination": true
+      },
+      {
+        "category": "history",
+        "title": "大魚神社海中鳥居",
+        "text": "太良町榮町的有明海中立有三座鳥居，現地傳說指一名被留在沖之島的代官獲大魚救回，遂建神社謝恩。從岸邊看鳥居隨潮位露出或浸入海中，出發前宜查潮汐；旁邊海中道路是漁業作業通道，勿妨礙作業。",
+        "sourceLabel": "太良町觀光協會〈大魚神社の海中鳥居・海中道路〉",
+        "url": "https://tara-kankou.jp/spot/post-18.html",
+        "checkedOn": "2026-12-10",
+        "destination": true
+      },
+      {
+        "category": "athlete",
+        "title": "濱田真由：佐賀的跆拳道世界冠軍",
+        "text": "濱田真由出生於佐賀縣，曾就讀縣立高志館高校，亦與佐賀市西與賀有地方淵源。這位女子57公斤級跆拳道選手在2015年世界錦標賽奪冠，並代表日本參加東京奧運。",
+        "sourceLabel": "佐賀市「つながるさがし」西與賀公民館",
+        "url": "https://www.tsunasaga.jp/nishiyoka/2021/08/post-511.html",
+        "checkedOn": "2026-12-10",
+        "detail": "跆拳道",
+        "extraSource": {
+          "sourceLabel": "日本奧林匹克委員會（JOC）",
+          "url": "https://www.joc.or.jp/games/olympic/london/sports/taekwondo/team/hamadamayu.html"
+        }
+      },
+      {
+        "category": "people",
+        "title": "中林梧竹：小城紀念館看書法與遺物",
+        "text": "佐賀出生的書法家中林梧竹曾赴清朝學書，作品涵蓋篆、隸、楷、行、草各體。小城市桜城館二樓的紀念館展示他的書法與遺物，亦免費派發介紹市內24處相關地點的「梧竹マップ」。",
+        "sourceLabel": "小城市政府",
+        "url": "https://www.city.ogi.lg.jp/main/4985.html",
+        "checkedOn": "2026-12-10",
+        "detail": "書法家",
+        "extraSource": {
+          "sourceLabel": "小城市立中林梧竹紀念館",
+          "url": "https://ogi.city.gochiku.jp/main/2.html"
+        }
+      },
+      {
+        "category": "mascot",
+        "title": "壺侍・壺にゃん：有田燒壺裏的觀光搭檔",
+        "text": "佐賀縣觀光連盟以「壺侍」在國內外活動宣傳全縣觀光，搭檔「壺にゃん」是他的貓朋友。壺侍的辨識點是鬍子、武士髮髻與有田燒壺；設定中兩位因鑽進壺裏，從古代穿越到現代。",
+        "sourceLabel": "佐賀縣官方觀光網站「あそぼーさが」",
+        "url": "https://www.asobo-saga.jp/articles/detail/58ebfd45-8e7b-4976-989c-9376e3f4f615",
+        "checkedOn": "2026-12-10",
+        "detail": "佐賀縣觀光推廣搭檔",
+        "extraSource": {
+          "sourceLabel": "延伸閱讀・asobo-saga.jp",
+          "url": "https://www.asobo-saga.jp/tsubosamurai-room/"
+        }
       }
     ]
   },
@@ -1910,6 +4841,72 @@
         "text": "到波佐見町陶藝館認識波佐見燒，二樓可看傳統飯碗與出口用陶瓷瓶。一樓設陶器商店，亦提供彩繪及拉坯體驗。",
         "sourceLabel": "長崎縣觀光聯盟・波佐見町陶藝館",
         "url": "https://www.discover-nagasaki.com/en/sightseeing/467"
+      },
+      {
+        "category": "season",
+        "title": "仁田峠",
+        "text": "雲仙市的仁田峠隨季節換上春日深山霧島杜鵑、夏季綠意、秋葉與冬日霧冰。可從峠口乘纜車往妙見岳方向，俯瞰山谷，並辨認由九十年代火山活動形成的平成新山。",
+        "sourceLabel": "長崎縣觀光聯盟／長崎縣・Discover Nagasaki〈Nita Pass〉",
+        "url": "https://www.discover-nagasaki.com/en/sightseeing/528",
+        "checkedOn": "2026-12-10",
+        "destination": true
+      },
+      {
+        "category": "castle",
+        "title": "島原城",
+        "text": "島原市的島原城始建於十七世紀，今日五層天守為一九六四年重建，並非現存古天守。城內以基督徒史料為主，展示南蠻貿易、傳教與禁教時代，以及島原之亂的相關資料。",
+        "sourceLabel": "長崎縣觀光聯盟／長崎縣・ながさき旅ネット〈島原城〉",
+        "url": "https://www.nagasaki-tabinet.com/guide/298",
+        "checkedOn": "2026-12-10",
+        "destination": true
+      },
+      {
+        "category": "walk",
+        "title": "寺院與教會相映的風景",
+        "text": "在平戶市從海岸通沿石板坡道上行，可看見平戶聖方濟沙勿略紀念教會的綠色尖塔與十字架。正宗寺、光明寺及瑞雲寺的瓦頂在下方交疊，散步時可尋找教堂與寺院同框的角度。",
+        "sourceLabel": "長崎縣觀光聯盟／長崎縣・ながさき旅ネット〈寺院と教会の見える風景〉",
+        "url": "https://www.nagasaki-tabinet.com/guide/358",
+        "checkedOn": "2026-12-10",
+        "destination": true
+      },
+      {
+        "category": "athlete",
+        "title": "山口美咲：長崎出生的自由泳女將",
+        "text": "山口美咲出生於長崎縣，是以自由泳接力登上奧運舞台的女將。2016年里約奧運，她與內田美希、池江璃花子及松本彌生合力游入女子4×100米自由泳接力決賽，以3分37秒78取得第八名。",
+        "sourceLabel": "日本奧林匹克委員會（JOC）選手介紹及賽果",
+        "url": "https://www.joc.or.jp/games/olympic/riodejaneiro/sports/swimming/team/yamaguchimisaki.html",
+        "checkedOn": "2026-12-10",
+        "detail": "競泳／自由泳接力",
+        "extraSource": {
+          "sourceLabel": "日本奧林匹克委員會（JOC）",
+          "url": "https://www.joc.or.jp/games/olympic/riodejaneiro/sports/swimming/result/0806.html"
+        }
+      },
+      {
+        "category": "people",
+        "title": "楠本イネ：女醫師的長崎足跡",
+        "text": "女醫師楠本イネ曾在長崎師從龐培學習西洋醫學，後來回到銅座町開業。晧台寺楠本家墓地設有「シーボルトゆかりの人たちの顕彰碑」，記錄家族故事；シーボルト記念館常設展「子孫と顕彰」亦介紹她。",
+        "sourceLabel": "長崎市官方觀光網站",
+        "url": "https://www.at-nagasaki.jp/feature/Siebold_006_02",
+        "checkedOn": "2026-12-10",
+        "detail": "醫師／西洋產科醫學先驅",
+        "extraSource": {
+          "sourceLabel": "長崎市文化財課",
+          "url": "https://www.city.nagasaki.lg.jp/page/2468.html"
+        }
+      },
+      {
+        "category": "mascot",
+        "title": "がんばくん・らんばちゃん：長崎鴛鴦拍檔",
+        "text": "がんばくん與らんばちゃん是長崎縣政府用來宣傳全縣、為地方打氣的官方角色，兩位都以縣鳥鴛鴦為原型。設定上是一對青梅竹馬的少年少女：がんばくん愛做「がんばらんば体操」，らんばちゃん則喜歡遊覽長崎教堂。",
+        "sourceLabel": "長崎縣政府廣報課：角色簡介及設計使用規範",
+        "url": "https://www.pref.nagasaki.jp/bunrui/kenseijoho/koho/johohashin/ganba-ranba/profile_/body.html",
+        "checkedOn": "2026-12-10",
+        "detail": "長崎縣宣傳角色組合",
+        "extraSource": {
+          "sourceLabel": "延伸閱讀・pref.nagasaki.jp",
+          "url": "https://www.pref.nagasaki.jp/bunrui/kenseijoho/koho/johohashin/ganba-ranba/design/"
+        }
       }
     ]
   },
@@ -1951,6 +4948,72 @@
         "text": "到山鹿燈籠民藝館或大宮神社燈籠殿看精巧紙藝。燈籠只用和紙與少量糨糊製作，連柱子和窗格也做成中空。",
         "sourceLabel": "山鹿市觀光課｜山鹿燈籠工藝",
         "url": "https://yamaga-tanbou.jp/about/toromatsuri/"
+      },
+      {
+        "category": "season",
+        "title": "菊池溪谷",
+        "text": "菊池市的菊池溪谷由阿蘇外輪山的溪水匯成，步道沿途可看黎明瀑布與湛藍的龍之淵。夏季紅葉瀨有濃密苔蘚與樹蔭，秋季兩岸楓葉轉紅橙色，可沿溪比較不同季節的森林色彩。",
+        "sourceLabel": "菊池溪谷官方網站〈Kikuchi Gorge〉",
+        "url": "https://kikuchikeikoku.com/kikuchi-gorge/",
+        "checkedOn": "2026-12-10",
+        "destination": true
+      },
+      {
+        "category": "castle",
+        "title": "鞠智城",
+        "text": "山鹿市菊鹿町的鞠智城，是大和朝廷於七世紀後半興建的山城，遺址延伸至菊池市。園區發現米倉、兵舍等六十七棟建築遺跡，可沿城跡散步，再到溫故創生館了解古代防衛與糧食儲備。",
+        "sourceLabel": "熊本縣觀光連盟・官方熊本縣觀光網站〈鞠智城〉",
+        "url": "https://kumamoto.guide/spots/detail/11136",
+        "checkedOn": "2026-12-10",
+        "destination": true
+      },
+      {
+        "category": "history",
+        "title": "三角西港",
+        "text": "宇城市三角町的三角西港於一八八七年完成，石砌碼頭、水路與橋樑至今仍大致保存原貌。沿岸步行可觀察明治時代的港灣布局，並看昔日處理貨運的舊高田回漕店，了解港口貿易留下的街景。",
+        "sourceLabel": "宇城市觀光網站 Uki trip〈三角西港〉",
+        "url": "https://ukitrip.city.uki.kumamoto.jp/sashiyori/785/",
+        "checkedOn": "2026-12-10",
+        "destination": true
+      },
+      {
+        "category": "athlete",
+        "title": "古賀紗理那：大津町的排球起點",
+        "text": "古賀紗理那在熊本縣大津町接觸排球，加入大津ジュニアバレー，小學與中學時期在此持續訓練。這位女子排球選手其後協助日本隊奪得2013年U23世界錦標賽銅牌，並於2017年亞洲錦標賽贏得金牌。",
+        "sourceLabel": "大津町《廣報おおづ》2019年2月號",
+        "url": "https://www.town.ozu.kumamoto.jp/uploaded/attachment/7437.pdf",
+        "checkedOn": "2026-12-10",
+        "detail": "女子排球",
+        "extraSource": {
+          "sourceLabel": "國際排球聯合會",
+          "url": "https://www.fivb.com/player-of-the-week-sarina-koga/"
+        }
+      },
+      {
+        "category": "people",
+        "title": "石牟礼道子：《苦海浄土》親筆稿",
+        "text": "作家石牟礼道子出生於天草，在水俣成長，以《苦海浄土》留下水俣病相關的文學作品。水俣市袋的水俣病歷史考證館展示她的親筆原稿，館內亦有昔日漁具與船曳網漁模型，可對照作品所關注的海邊生活。",
+        "sourceLabel": "水俣病歷史考證館",
+        "url": "https://www.minamatadiseasemuseum-jp.net/2",
+        "checkedOn": "2026-12-10",
+        "detail": "作家",
+        "extraSource": {
+          "sourceLabel": "熊本縣立圖書館・くまもと文學歷史館",
+          "url": "https://www2.library.pref.kumamoto.jp/bunreki/cat3/cat3/cat6"
+        }
+      },
+      {
+        "category": "mascot",
+        "title": "熊本熊（くまモン）：紅面頰的熊本宣傳員",
+        "text": "くまモン是熊本縣政府用來宣傳全縣魅力的官方角色，職銜為「営業部長兼しあわせ部長」，向各地介紹熊本美食與自然。黑色大身軀配上紅面頰是辨識標記；官方設定不靠說話，而以手勢和全身動作表達情緒。",
+        "sourceLabel": "熊本縣政府",
+        "url": "https://kumamon-land.jp/looks/detail/baeb47b0-2112-43c3-a282-9a7df62dc2ca",
+        "checkedOn": "2026-12-10",
+        "detail": "熊本縣宣傳角色",
+        "extraSource": {
+          "sourceLabel": "くまモンランド官方網站（縣くまモン課）",
+          "url": "https://www.pref.kumamoto.jp/site/saiyou/7483.html"
+        }
       }
     ]
   },
@@ -1999,6 +5062,68 @@
         "text": "在杵築市沿酢屋之坂與鹽屋之坂散步，看高台武家屋敷與谷地商人街的布局。大原邸可留意茅草屋頂及庭園。",
         "sourceLabel": "大分縣觀光協會・杵築城下町",
         "url": "https://oita-tourism.com/en/attractions/detail_1051.html"
+      },
+      {
+        "category": "season",
+        "title": "原尻瀑布",
+        "text": "豐後大野市的原尻瀑布突然出現在田園之間，寬約120公尺、落差約20公尺，水流沿阿蘇火山火砕流冷卻形成的岩盤傾瀉。走到瀑布前方吊橋可正面看全景，也能觀察岩壁的柱狀節理。",
+        "sourceLabel": "公益社團法人 Tourism Oita（ツーリズムおおいた）｜原尻の滝～祖母・傾・大崩ユネスコエコパークの見どころ～",
+        "url": "https://www.visit-oita.jp/spots/detail/9164",
+        "checkedOn": "2026-12-10",
+        "destination": true
+      },
+      {
+        "category": "craft",
+        "title": "小鹿田燒之里",
+        "text": "日田市源榮町皿山的小鹿田燒之里，仍以溪水驅動唐臼搗碎陶土，再用柴火登窯燒製日常器皿。沿聚落探訪窯戶，可留意傳統製陶景觀；唐臼敲擊聲更入選「日本音風景百選」。",
+        "sourceLabel": "公益社團法人 Tourism Oita（ツーリズムおおいた）｜小鹿田焼の里（おんたやき）",
+        "url": "https://www.visit-oita.jp/spots/detail/4665",
+        "checkedOn": "2026-12-10",
+        "destination": true
+      },
+      {
+        "category": "castle",
+        "title": "岡城跡",
+        "text": "竹田市的岡城跡以河川作天然護城壕，保存石垣及役所、家老屋敷遺址。可沿大手門或近戶門的陡峭城道登上本丸，串連二之丸、三之丸，並從高處眺望祖母山、九重連山與阿蘇山。",
+        "sourceLabel": "公益社團法人 Tourism Oita（ツーリズムおおいた）｜祖母・傾・大崩ユネスコエコパークの見どころ～岡城跡～",
+        "url": "https://www.visit-oita.jp/spots/detail/9162",
+        "checkedOn": "2026-12-10",
+        "destination": true
+      },
+      {
+        "category": "athlete",
+        "title": "江村美咲：大分市的佩劍奧運獎牌得主",
+        "text": "大分市出身的江村美咲主攻擊劍佩劍，於巴黎2024奧運奪得女子團體銅牌。她亦取得2024–25賽季世界排名年度第一，大分市透過運動合宿計劃，支持她與日本佩劍隊回鄉訓練。",
+        "sourceLabel": "大分市官方合宿資料",
+        "url": "https://www.city.oita.oita.jp/o023/bunkasports/sportscommission/fencingsabre2026press.html",
+        "checkedOn": "2026-12-10",
+        "detail": "擊劍（女子佩劍）",
+        "extraSource": {
+          "sourceLabel": "日本奧林匹克委員會選手成績",
+          "url": "https://www.joc.or.jp/games/olympic/paris/sports/fencing/team/emuramisaki.html"
+        }
+      },
+      {
+        "category": "people",
+        "title": "野上弥生子：臼杵的少女書房",
+        "text": "作家野上弥生子1885年生於臼杵，在當地度過童年，14歲才赴東京求學。臼杵的野上弥生子文学記念館由出生老家的部分建築改建，復原少女時代的書房，並展出逾200件遺物與著作，可從生活用品讀進她的文學世界。",
+        "sourceLabel": "大分縣官方觀光網站",
+        "url": "https://www.visit-oita.jp/spots/detail/4637",
+        "checkedOn": "2026-12-10",
+        "detail": "小說家",
+        "extraSource": {
+          "sourceLabel": "臼杵市觀光協會",
+          "url": "https://www.usuki-kanko.com/sightseeing/%E9%87%8E%E4%B8%8A%E5%BC%A5%E7%94%9F%E5%AD%90%E6%96%87%E5%AD%A6%E8%A8%98%E5%BF%B5%E9%A4%A8"
+        }
+      },
+      {
+        "category": "mascot",
+        "title": "めじろん：大分縣的應援團鳥",
+        "text": "めじろん由大分縣政府用於縣內外宣傳，官方職銜是「大分県応援団\"鳥\"」，也為居民活動與兒童成長打氣。牠有黃綠色羽毛、白色眼圈和手製頭帶。",
+        "sourceLabel": "大分縣政府・めじろん官方個人檔案",
+        "url": "https://www.pref.oita.jp/site/mejiron/profile.html",
+        "checkedOn": "2026-12-10",
+        "detail": "大分縣應援角色"
       }
     ]
   },
@@ -2040,6 +5165,81 @@
         "text": "日南市鵜戶神宮的朱紅本殿位於海岬洞窟內，參道可望日向灘。也可體驗向龜石凹穴投擲「運玉」的祈願神事。",
         "sourceLabel": "宮崎縣觀光協會：鵜戶神宮",
         "url": "https://www.kanko-miyazaki.jp/spot/1003"
+      },
+      {
+        "category": "season",
+        "title": "生駒高原",
+        "text": "小林市的生駒高原以霧島連山為背景，花田之外還可俯瞰西諸盆地的田園。春季有加州罌粟與冰島罌粟，六月看繡球花，秋季則換上紅色掃帚草與大片波斯菊，可沿園內觀景點散步拍照。",
+        "sourceLabel": "宮崎縣觀光協會・宮崎縣官方觀光網站〈生駒高原〉",
+        "url": "https://www.kanko-miyazaki.jp/spot/1025",
+        "checkedOn": "2026-12-10",
+        "destination": true
+      },
+      {
+        "category": "craft",
+        "title": "綾國際工藝城",
+        "text": "綾町的綾國際工藝城集中展示販售當地工房的染織、陶藝、玻璃、鑄金與木工作品，適合比較不同材質的手工技法。館內另有織布、陶藝及染色工作坊，由職人協助初學者製作，可按官方安排選擇體驗。",
+        "sourceLabel": "宮崎縣觀光協會・宮崎縣官方觀光網站〈綾国際クラフトの城・綾城〉",
+        "url": "https://www.kanko-miyazaki.jp/spot/1066",
+        "checkedOn": "2026-12-10",
+        "destination": true
+      },
+      {
+        "category": "castle",
+        "title": "西都原古墳群",
+        "text": "西都市的西都原古墳群在廣闊台地上分布三百多座古墳，散步時可觀察古代墓塚的形制與排列。具代表性的「鬼之窟」是設有橫穴式石室的圓墳，亦可搭配園區內的西都原考古博物館，認識古代日向的生活。",
+        "sourceLabel": "宮崎縣觀光協會・宮崎縣官方觀光網站〈西都原古墳群〉",
+        "url": "https://www.kanko-miyazaki.jp/spot/1016",
+        "checkedOn": "2026-12-10",
+        "destination": true
+      },
+      {
+        "category": "history",
+        "title": "天岩戶神社",
+        "text": "高千穗町的天岩戶神社祭祀《古事記》《日本書紀》神話中天照大神藏身的岩洞，東、西本宮分立岩戶川兩岸。從西本宮沿河步行約十分鐘可到天安河原，這裡相傳是眾神商議如何讓世界重見光明的地方。",
+        "sourceLabel": "宮崎縣觀光協會・宮崎縣官方觀光網站〈天岩戸神社〉",
+        "url": "https://www.kanko-miyazaki.jp/spot/1013",
+        "checkedOn": "2026-12-10",
+        "destination": true
+      },
+      {
+        "category": "athlete",
+        "title": "大山志保：大淀川畔的高爾夫起點",
+        "text": "生於宮崎市的大山志保，十歲開始打高爾夫，少年時隨父親到大淀川河川敷球場練習，中學畢業後才赴熊本求學。她於2005年在家鄉宮崎贏得理光盃，這片河畔球道記下了她走向職業賽場的起點。",
+        "sourceLabel": "宮崎縣季刊誌《Jaja》大山志保訪談",
+        "url": "https://www.pref.miyazaki.lg.jp/contents/org/honbu/hisho/jaja/10_donge.html",
+        "checkedOn": "2026-12-10",
+        "detail": "女子高爾夫球",
+        "extraSource": {
+          "sourceLabel": "日本女子職業高爾夫協會",
+          "url": "https://www.lpga.or.jp/members/info/1000541"
+        }
+      },
+      {
+        "category": "people",
+        "title": "瑛九：縣立美術館的《田園B》",
+        "text": "前衛藝術家瑛九生於宮崎市，本名杉田秀夫，曾就讀宮崎中學，十四歲才赴東京學畫。宮崎縣立美術館收藏他的《田園B》，畫面以幻想般發光的圓點構成；同一作品亦化作縣立藝術劇場的舞台緞帳，讓繪畫走進劇場空間。",
+        "sourceLabel": "宮崎縣立圖書館〈瑛九さんのヒミツ〉",
+        "url": "https://www2.lib.pref.miyazaki.lg.jp/07_history/030/020/index.html",
+        "checkedOn": "2026-12-10",
+        "detail": "前衛美術家、畫家、攝影家及版畫家",
+        "extraSource": {
+          "sourceLabel": "宮崎縣《Jaja》人物介紹",
+          "url": "https://www.pref.miyazaki.lg.jp/contents/org/honbu/hisho/jaja/11_senjin.html"
+        }
+      },
+      {
+        "category": "mascot",
+        "title": "みやざき犬：戴特產頭套的三犬組",
+        "text": "宮崎縣政府觀光推進課以「みやざき犬」三犬組宣傳全縣，牠們是縣的官方象徵角色。ひぃくん戴日向夏柑橘、むぅちゃん戴縣樹菲尼克斯棕櫚、かぁくん戴地雞頭套，分別把特產、南國景色與鄉土味道穿在頭上。",
+        "sourceLabel": "宮崎縣「みやざき犬」官方網站角色介紹",
+        "url": "https://ouendan.kanko-miyazaki.jp/profile/",
+        "checkedOn": "2026-12-10",
+        "detail": "宮崎縣象徵角色組合 · みやざき犬（ひぃくん・むぅちゃん・かぁくん）",
+        "extraSource": {
+          "sourceLabel": "宮崎縣觀光推進課",
+          "url": "https://www.pref.miyazaki.lg.jp/kanko-suishin/kanko/miryoku/20161210154134.html"
+        }
       }
     ]
   },
@@ -2088,6 +5288,68 @@
         "text": "鹿兒島市仙巖園的島津薩摩切子工房，可近看職人吹製與切割水晶玻璃。旁邊的展示商店可欣賞完成品。",
         "sourceLabel": "仙巖園・島津薩摩切子工房",
         "url": "https://www.senganen.jp/en/shimadzu-satsuma-kiriko-glassworks-2/"
+      },
+      {
+        "category": "castle",
+        "title": "鹿兒島城（鶴丸城）御樓門",
+        "text": "鹿兒島市城山町的鶴丸城由背後山城與山麓居館構成，正面御樓門在火災燒失後於2020年重建。可從門前細看大型城門與石垣，入夜亮燈又呈現不同輪廓。",
+        "sourceLabel": "鹿兒島縣觀光連盟｜鹿児島城（鶴丸城）御楼門",
+        "url": "https://www.kagoshima-kankou.com/guide/12332",
+        "checkedOn": "2026-12-10",
+        "destination": true
+      },
+      {
+        "category": "history",
+        "title": "上野原繩文之森",
+        "text": "霧島市的上野原繩文之森保存早期定居集落遺跡，展示出土土器、石器與重現生活的模型。可對照復原豎穴住居及遺跡保存館內原狀保留的集落痕跡，了解南九州繩文人的居住方式。",
+        "sourceLabel": "鹿兒島縣觀光連盟｜上野原縄文の森",
+        "url": "https://www.kagoshima-kankou.com/guide/10074",
+        "checkedOn": "2026-12-10",
+        "destination": true
+      },
+      {
+        "category": "season",
+        "title": "曾木瀑布公園",
+        "text": "伊佐市的曾木瀑布寬約210米、高約12米，川內川水流越過突起奇岩，形成寬闊瀑面。春天有櫻花與杜鵑點綴，夏季水量較多，秋天則可看銀杏與紅葉襯托急流。",
+        "sourceLabel": "鹿兒島縣觀光連盟｜曽木の滝公園",
+        "url": "https://www.kagoshima-kankou.com/guide/10942",
+        "checkedOn": "2026-12-10",
+        "destination": true
+      },
+      {
+        "category": "athlete",
+        "title": "新鍋理沙：從霧島走上奧運排球場",
+        "text": "新鍋理沙來自霧島市福山町，小一在牧之原小學開始打排球，後於國分南中學求學。她以出色防守與靈巧進攻見長，代表日本奪得2012年倫敦奧運女排銅牌，助球隊相隔28年再獲奧運獎牌。",
+        "sourceLabel": "霧島市《広報霧島》2020年10月號，第9頁",
+        "url": "https://www.city-kirishima.jp/parapara/kouhou/202010/HTML/index9.html",
+        "checkedOn": "2026-12-10",
+        "detail": "女子排球",
+        "extraSource": {
+          "sourceLabel": "日本奧林匹克委員會（JOC）",
+          "url": "https://www.joc.or.jp/news/012541.html"
+        }
+      },
+      {
+        "category": "people",
+        "title": "林芙美子：古里公園的文學碑",
+        "text": "《放浪記》作者林芙美子的母親來自櫻島，她本人亦曾在鹿兒島市生活。櫻島古里公園設有兩座銅像與文學碑，碑上刻着她那句感嘆花命短暫、人生多苦的日文名句，可近看文字與雕像。",
+        "sourceLabel": "鹿兒島市官方觀光網站：林芙美子文学碑・古里公園",
+        "url": "https://www.kagoshima-yokanavi.jp/spot/10058",
+        "checkedOn": "2026-12-10",
+        "detail": "小說家"
+      },
+      {
+        "category": "mascot",
+        "title": "ぐりぶーファミリー：鹿兒島的黑豚宣傳家族",
+        "text": "ぐりぶーファミリー是鹿兒島縣政府的官方宣傳角色組，包含ぐりぶー、さくら與孩子們，用來推廣全縣魅力。主角ぐりぶー以「かごしま黒豚」和豐富自然為造型意象，縣方亦提供家族的觀光版圖案。",
+        "sourceLabel": "鹿兒島縣：かごしまPRキャラクター「ぐりぶーファミリー」の使用について",
+        "url": "https://www.pref.kagoshima.jp/af08/kankou/greboo.html",
+        "checkedOn": "2026-12-10",
+        "detail": "鹿兒島縣宣傳角色家族",
+        "extraSource": {
+          "sourceLabel": "延伸閱讀・pref.kagoshima.jp",
+          "url": "https://www.pref.kagoshima.jp/kids/greboo/index.html"
+        }
       }
     ]
   },
@@ -2136,6 +5398,86 @@
         "text": "那霸市識名園是琉球王家最大的別邸，昔日用於休養及接待外國使節。沿心字形池塘漫步，留意池中小島上的涼亭。",
         "sourceLabel": "沖繩觀光會議局：認識那霸",
         "url": "https://visitokinawajapan.com/travel-inspiration/get-to-know-naha/"
+      },
+      {
+        "category": "season",
+        "title": "東村村民之森杜鵑園",
+        "text": "東村村民之森的杜鵑園以三月花景見長，五萬多株杜鵑沿山坡與綠籬綻放，交織紅、粉紅、紫及白色。可沿園內步道賞花，近看不同花色，再看整片坡地的層次；花期通常配合東村杜鵑祭。",
+        "sourceLabel": "沖繩觀光會議局 VISIT OKINAWA JAPAN｜Higashi Village Azalea Festival",
+        "url": "https://visitokinawajapan.com/discover/events/higashi-village-azalea-festival/",
+        "checkedOn": "2026-12-10",
+        "destination": true
+      },
+      {
+        "category": "history",
+        "title": "沖繩縣平和祈念資料館",
+        "text": "糸滿市摩文仁的沖繩縣平和祈念資料館，以居民視角呈現沖繩戰。常設展分為走向戰爭、戰場與戰後等五個主題，透過實物、照片及倖存者證言文字與影像，讓訪客從平民經歷理解戰爭。",
+        "sourceLabel": "沖繩縣平和祈念財團｜沖縄県平和祈念資料館",
+        "url": "https://heiwa-irei-okinawa.jp/facility/heiwakinenshiryokan/",
+        "checkedOn": "2026-12-10",
+        "destination": true
+      },
+      {
+        "category": "walk",
+        "title": "竹富島聚落至西棧橋散步路線",
+        "text": "竹富町竹富島可從聚落的白砂小路出發，沿途看赤瓦民家、珊瑚石牆與居民每天掃整的街道，再步行至西棧橋。橋身伸向海面，白天可眺望西表島；若安排黃昏散步，須先確認回程船班。",
+        "sourceLabel": "竹富町觀光協會｜島旅モデルコース 竹富島",
+        "url": "https://painusima.com/modelcourse_taketomi/",
+        "checkedOn": "2026-12-10",
+        "destination": true
+      },
+      {
+        "category": "athlete",
+        "title": "宮里藍：東村紀念館的高球足跡",
+        "text": "宮里藍在沖繩東村就讀小學及中學，2005年與北田瑠衣搭檔奪得首屆女子高爾夫世界盃冠軍。東村文化・スポーツ記念館設宮里三兄妹專區，可看球具、資料與童年影像，館內還有推桿果嶺。",
+        "sourceLabel": "東村文化・スポーツ記念館｜記念館のご案内、宮里藍",
+        "url": "https://higashi-memorial.okinawa/info.html",
+        "checkedOn": "2026-12-10",
+        "detail": "高爾夫球運動員",
+        "extraSource": {
+          "sourceLabel": "延伸閱讀・higashi-memorial.okinawa",
+          "url": "https://higashi-memorial.okinawa/miyazato-ai.html"
+        }
+      },
+      {
+        "category": "people",
+        "title": "宮良瑛子：旭ヶ丘公園的母子像",
+        "text": "畫家宮良瑛子生於福岡，1971年移居沖繩，以女性視角描繪戰爭與和平。那霸旭ヶ丘公園、對馬丸紀念館旁的《海鳴りの像》出自她手：母親抱着孩子的造型，悼念戰時遇難船舶的犧牲者。",
+        "sourceLabel": "公益財團法人對馬丸紀念會｜對馬丸紀念館介紹",
+        "url": "https://www.tsushimamaru.or.jp/about.php",
+        "checkedOn": "2026-12-10",
+        "detail": "畫家、雕塑創作者",
+        "extraSource": {
+          "sourceLabel": "丸木美術館｜宮良瑛子生涯",
+          "url": "https://marukigallery.jp/post-2380/"
+        }
+      },
+      {
+        "category": "mascot",
+        "title": "花笠マハエ・マハ朗：沖繩觀光拍檔",
+        "text": "花笠マハエ與マハ朗是沖繩觀光會議局使用的沖繩觀光宣傳大使，在海內外活動及迎賓場合推廣全縣。マハエ之名來自春末吹來、被視為帶來幸福的「真南風」；マハ朗則設定為從夏威夷來到沖繩的伙伴。",
+        "sourceLabel": "沖繩觀光コンベンションビューロー｜花笠マハエ・マハ朗",
+        "url": "https://www.ocvb.or.jp/activities/mahae",
+        "checkedOn": "2026-12-10",
+        "detail": "沖繩觀光會議局觀光宣傳大使組合",
+        "extraSource": {
+          "sourceLabel": "靜岡縣政府｜花笠マハエ名稱由來",
+          "url": "https://www.pref.shizuoka.jp/kensei/introduction/bukyokucho/1002058/1045967/1055325.html"
+        }
+      },
+      {
+        "category": "athlete",
+        "title": "具志堅用高：石垣港的拳王銅像",
+        "text": "石垣港離島客運碼頭的銅像紀念前世界拳擊協會（WBA）輕蠅量級冠軍具志堅用高。雕塑原型由田畑功創作，於2013年設置。具志堅本人也到港口出席揭幕禮；今天在碼頭候船，仍可到像前合照。",
+        "sourceLabel": "竹中銅器・具志堅用高銅像",
+        "url": "https://www.takenakadouki.com/types/whole-body/%E5%85%B7%E5%BF%97%E5%A0%85%E7%94%A8%E9%AB%98%E9%8A%85%E5%83%8F/",
+        "checkedOn": "2026-12-10",
+        "detail": "拳擊",
+        "destination": true,
+        "extraSource": {
+          "sourceLabel": "八重山觀光渡輪・碼頭銅像",
+          "url": "https://yaeyama.co.jp/news/detail.php?id=156"
+        }
       }
     ]
   }

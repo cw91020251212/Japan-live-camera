@@ -74,7 +74,7 @@ describe('local guide visitor UI', () => {
     const details = Array.from(root.querySelectorAll<HTMLDetailsElement>('details'));
     expect(details).toHaveLength(8);
     expect(details.every(detail => !detail.open && detail.querySelector('.lg-item'))).toBe(true);
-    expect(details.map(detail => detail.querySelector('.lg-category-label')?.textContent)).toEqual(['祭典（1）', '四季（1）', '飲食（1）', '工藝（1）', '城郭（1）', '歷史（1）', '人物（1）', '散步（1）']);
+    expect(details.map(detail => detail.querySelector('.lg-category-label')?.textContent)).toEqual(['祭典（1）', '四季（1）', '飲食（1）', '工藝（1）', '城郭古蹟（1）', '歷史（1）', '人物（1）', '散步（1）']);
     const first = details[0];
     const summary = first.querySelector('summary')!;
     expect(root.querySelector(`#${summary.getAttribute('aria-controls')}`)).toBe(first.querySelector('.lg-category-items'));

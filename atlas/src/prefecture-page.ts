@@ -302,6 +302,21 @@ export function mountPrefecture(root: HTMLElement, catalog: Catalog, pref: Prefe
     }
     const localGuide = createLocalGuide(pref, existingSources);
     if (localGuide) {
+      const locations = localGuide.querySelectorAll<HTMLElement>('[data-destination="true"]');
+      const sightsSection = page.querySelector('.pf-sights');
+      if (locations.length && sightsSection) {
+        const nav = element('nav', 'pf-destination-index');
+        nav.setAttribute('aria-label', '更多景點');
+        nav.append(element('h3', 'pf-tourism-title', '更多景點 · 點選看本頁介紹'));
+        const links = element('ul', 'pf-tourism-links');
+        for (const place of Array.from(locations)) {
+          const li = element('li', 'pf-tourism-item');
+          const link = element('a', 'pf-destination-link', place.getAttribute('aria-label') ?? '');
+          link.href = `#${place.id}`;
+          li.append(link); links.append(li);
+        }
+        nav.append(links); sightsSection.append(nav);
+      }
       const gallery = page.querySelector('.pf-extra-gallery');
       if (gallery) gallery.after(localGuide);
       else hero.after(localGuide);

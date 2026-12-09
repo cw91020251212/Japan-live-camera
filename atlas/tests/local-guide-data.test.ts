@@ -4,7 +4,7 @@ import { PREFECTURES } from '../src/regions';
 import { getLocalGuide } from '../src/local-guide-data';
 
 const readData = (filename: string) => JSON.parse(readFileSync(new URL('../data/' + filename, import.meta.url), 'utf8'));
-const allowed = new Set(['festival','season','food','craft','castle','history','people','walk']);
+const allowed = new Set(['festival','season','food','craft','castle','history','people','athlete','mascot','walk']);
 const publicSource = (record: {url: string; sourceLabel: string}) => {
   const link = new URL(record.url);
   expect(link.protocol).toBe('https:');
@@ -40,6 +40,7 @@ describe('published local travel guides', () => {
     publicSource(card.population); publicSource(card.access);
     expect(card.access.text.length).toBeGreaterThan(8);
     expect(card.items.length).toBeGreaterThanOrEqual(3);
+    expect(new Set(card.items.map(i=>i.category))).toEqual(allowed);
     expect(new Set(card.items.map(i=>i.title)).size).toBe(card.items.length);
     expect(new Set(card.items.slice(0,3).map(i=>i.category)).size).toBeGreaterThanOrEqual(2);
     for (const item of card.items) {
@@ -48,6 +49,7 @@ describe('published local travel guides', () => {
       expect(item.text.trim().length).toBeGreaterThan(8);
       expect(item.text).not.toMatch(/待查|待補|TODO|Lorem ipsum/i);
       publicSource(item);
+      if (item.extraSource) publicSource(item.extraSource);
     }
   });
 });

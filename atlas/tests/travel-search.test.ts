@@ -65,6 +65,12 @@ describe('travel search over rendered prefecture content', () => {
     }
   });
 
+  it('finds mascots and athletes in all 47 prefectures', () => {
+    for (const term of ['吉祥物', '運動員', '运动员']) {
+      expect(new Set(searchTravel(term).map(hit => hit.code)).size).toBe(47);
+    }
+  });
+
   it('finds body-only local references with the matched source sentence', () => {
     const item = getLocalGuide('04')!.items.find(item => item.text.includes('伊達政宗'))!;
     expect(item.title).not.toContain('伊達政宗');

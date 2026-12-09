@@ -1,3 +1,4 @@
+import { categoryName } from './local-guide-categories';
 import type { Prefecture } from './regions';
 import { getLocalGuide, type LocalGuide } from './local-guide-data';
 import { createPronunciationPlayer, stopPronunciationWithin } from './pronunciation-player';
@@ -9,10 +10,6 @@ import './local-guide.css';
 const REGION_NAMES: Record<string, string> = {
   hokkaido: '北海道地方', tohoku: '東北地方', kanto: '關東地方', chubu: '中部地方',
   kansai: '近畿・關西地方', chugoku: '中國地方', shikoku: '四國地方', kyushu: '九州・沖繩地方',
-};
-const CATEGORY_NAMES: Record<string, string> = {
-  highlight: '地方特色', highlights: '地方特色', festival: '祭典', season: '四季', seasonal: '四季',
-  food: '飲食', craft: '工藝', castle: '城郭', history: '歷史', people: '人物', walk: '散步',
 };
 type Item = LocalGuide['items'][number];
 
@@ -45,15 +42,13 @@ function citation(label: string, url: string, reference?: string): HTMLAnchorEle
   }
   return link;
 }
-function categoryName(category: string): string {
-  const key = clean(category);
-  return Object.hasOwn(CATEGORY_NAMES, key) ? CATEGORY_NAMES[key] : key;
-}
 function renderItem(code: string, item: Item, source: (label: string, url: string) => HTMLAnchorElement): HTMLElement {
   const entry = node('article', 'lg-item');
   markTravelTarget(entry, travelAnchor('guide', item.title));
   entry.setAttribute('aria-label', clean(item.title));
   entry.append(node('h3', 'lg-item-title', clean(item.title)), node('p', 'lg-item-text', clean(item.text)));
+  if (item.destination) entry.dataset.destination = 'true';
+  if (clean(item.detail)) entry.append(node('p', 'lg-item-detail', `${categoryName(item.category)} · ${clean(item.detail)}`));
   const pronunciation = getTermPronunciation(code, clean(item.title));
   if (pronunciation && /^term-[a-z0-9-]+$(?![\s\S])/.test(pronunciation.id)) {
     const player = createPronunciationPlayer(pronunciation);
@@ -69,6 +64,11 @@ function renderItem(code: string, item: Item, source: (label: string, url: strin
   }
   const credit = node('p', 'lg-item-source');
   credit.append(source(clean(item.sourceLabel), localGuideHttpsUrl(item.url)!));
+  const extra = item.extraSource;
+  const extraUrl = localGuideHttpsUrl(extra?.url);
+  if (extraUrl && extraUrl !== localGuideHttpsUrl(item.url) && clean(extra?.sourceLabel)) {
+    credit.append(' · ', source(clean(extra?.sourceLabel), extraUrl));
+  }
   entry.append(credit);
   return entry;
 }
@@ -108,14 +108,20 @@ export function renderLocalGuide(pref: Prefecture, guide: LocalGuide, existingSo
     const heading = node('h2', 'lg-title', regional ? `${pref.zh}分區遊` : '先認識這裡');
     heading.id = 'lg-highlights-title';
     highlights.append(heading);
-    if (!regional) {
+    if (regional) {
+      const wide = items.filter(item => item.area === 'statewide');
+      if (wide.length) {
+        highlights.append(node('h3', 'lg-title', '全道代表'));
+        wide.forEach(item => highlights.append(renderItem(pref.code, item, source)));
+      }
+    } else {
       const list = node('div', 'lg-highlight-list');
       items.slice(0, 3).forEach(item => list.append(renderItem(pref.code, item, source)));
       highlights.append(list);
     }
     const categories = new Map<string, Item[]>();
     if (regional) for (const area of areas) categories.set(area.title, []);
-    for (const item of regional ? items : items.slice(3)) {
+    for (const item of regional ? items.filter(item => item.area !== 'statewide') : items.slice(3)) {
       const label = regional ? (byArea.get(item.area ?? '')?.title ?? '其他地方故事') : categoryName(item.category);
       const group = categories.get(label) ?? [];
       group.push(item);

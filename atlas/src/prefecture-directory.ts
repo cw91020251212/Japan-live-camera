@@ -43,6 +43,7 @@ export function mountPrefectureDirectory(container:HTMLElement){
     <div class="directory-controls"><label class="chapter-picker"><span class="directory-sr-only">地方篇章</span><select aria-label="直接跳至地方篇章">${CHAPTERS.map(c=>`<option value="${c.id}">${c.label}</option>`).join('')}</select></label>
     <details class="directory-search-disclosure"><summary>找縣名</summary><form class="prefecture-search" role="search" aria-label="搜尋都道府縣"><label for="prefecture-query">搜尋全 47 縣</label><div>${icon('search',20)}<input id="prefecture-query" type="search" placeholder="縣名，例如東京、沖繩" autocomplete="off" aria-controls="prefecture-list"><button type="submit">搜尋</button></div></form></details></div>
     <div class="chapter-content"><h3 class="directory-sr-only" tabindex="-1"></h3><ul id="prefecture-list" class="prefecture-list"></ul><button type="button" class="directory-clear" hidden>返回地方篇章</button><a class="directory-text-search" hidden>改搜旅遊內文</a></div>
+    <nav aria-label="全國地方主題" class="directory-themes"><span>全國主題</span> <a href="${esc(homeContentSearchHref('吉祥物'))}">47 都道府縣吉祥物</a> <a href="${esc(homeContentSearchHref('運動員'))}">各地運動員</a></nav>
     <div class="chapter-navigation"><p class="directory-status" role="status" aria-live="polite" aria-atomic="true"></p><div><button type="button" data-chapter-prev aria-label="上一地方篇章">${icon('prev',18)} 上一篇</button><button type="button" data-chapter-next aria-label="下一地方篇章">下一篇 ${icon('next',18)}</button></div></div>
   </section>`;
   const select=container.querySelector<HTMLSelectElement>('select')!;

@@ -4,7 +4,7 @@ import populationJson from '../data/prefecture-population.json?raw';
 export type GuideSource = { sourceLabel: string; url: string };
 export type GuideAccess = GuideSource & { text: string };
 export type GuideArea = GuideAccess & { id: string; title: string };
-export type GuideItem = GuideAccess & { category: string; title: string; area?: string };
+export type GuideItem = GuideAccess & { category: string; title: string; area?: string; destination?: boolean; detail?: string; extraSource?: GuideSource };
 export type GuideCard = {
   code: string; reading: string; capital: string; access: GuideAccess; items: GuideItem[];
   areas?: GuideArea[];

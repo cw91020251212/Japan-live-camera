@@ -4,6 +4,7 @@ import { getLocalGuide } from '../src/local-guide-data';
 import { renderLocalGuide } from '../src/local-guide';
 import { PREFECTURES } from '../src/regions';
 import { searchTravel } from '../src/travel-search';
+import { mountPrefecture } from '../src/prefecture-page';
 import { bindTravelTargets } from '../src/travel-target';
 import { travelAnchor } from '../src/travel-anchor';
 
@@ -27,6 +28,16 @@ describe('Hokkaido regional visitor guide', () => {
     const ids = Array.from(view.querySelectorAll('[id]'), el => el.id);
     expect(new Set(ids).size).toBe(ids.length);
     expect(view.querySelectorAll('.lg-item')).toHaveLength(guide.items.length);
+  });
+  it('links to Odori Park itself, separately from the snow festival, from the sights directory', () => {
+    const root = document.createElement('main'); document.body.append(root);
+    mountPrefecture(root, { cameras: [], doors: [] }, pref);
+    const link = Array.from(root.querySelectorAll<HTMLAnchorElement>('.pf-destination-link')).find(a => a.textContent?.includes('大通公園'))!;
+    const article = document.getElementById(link.hash.slice(1))!;
+    expect(article.matches('article.lg-item')).toBe(true);
+    expect(article.querySelector('h3')!.textContent).toContain('大通公園');
+    expect(article.closest('details')!.querySelector('summary')!.textContent).toContain('道央');
+    expect(searchTravel('大通公園').some(hit => hit.anchor === article.id && hit.match === 'title')).toBe(true);
   });
   it.each(['central','south','north','east'])('can open the exact regional travel passage or a landmark: %s', id => {
     const area = guide.areas!.find(a => a.id === id)!;

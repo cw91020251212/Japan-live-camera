@@ -1,3 +1,4 @@
+import { categoryName } from './local-guide-categories';
 import { PREFECTURES } from './regions';
 import { getPrefectureProfile } from './prefecture-profiles';
 import { getPrefectureSights } from './prefecture-sights';
@@ -41,7 +42,7 @@ const VARIANT_GROUPS = `
 榮栄荣 應応应 壓压 雲云 霧雾 兩两 數数 幾几 盡尽 舊旧 碼码 纜缆 髮髪
 賣売卖 買买 縮缩 綠緑绿 紅红 蓋盖 終终 熱热 情 帶带 怪 恆恒 無无
 寶宝 囲圍围 夢梦 雜雑杂 眞真 裏里 畫画 晝昼 隻只 蠟蜡 導导 轉転转
-實実实 藏蔵 滿満满 廢廃废 淨浄净 聽听 處処处 壽寿 懷怀 裝装 極极
+實実实 藏蔵 滿満满 廢廃废 淨浄净 聽听 處処处 壽寿 懷怀 裝装 極极 員员 戶戸户 澀渋涩 賽赛
 `;
 const variants = new Map<string, string>();
 for (const group of VARIANT_GROUPS.trim().split(/\s+/u)) {
@@ -126,7 +127,7 @@ function materialize(): Locality[] {
         const readings = pronunciation && /^term-[a-z0-9-]+$(?![\s\S])/u.test(pronunciation.id)
           && clean(pronunciation.ja) && clean(pronunciation.kana)
           ? [`${pronunciation.ja}・${pronunciation.kana}`, clean(pronunciation.zhGloss)] : [];
-        add(clean(item.title), travelAnchor('guide', item.title), [item.text, ...readings]);
+        add(clean(item.title), travelAnchor('guide', item.title), [item.text, ...readings, ...(clean(item.detail) ? [`${categoryName(item.category)} · ${item.detail}`] : [])]);
       }
       if (clean(guide.capital)) add(`${pref.zh}・行政中心`, 'travel-capital', [guide.capital], '行政中心');
       if (clean(guide.reading)) add(`${pref.zh}・日文讀音`, 'travel-reading', [`${pref.ja}・${guide.reading.trim()}`], '日文讀音');

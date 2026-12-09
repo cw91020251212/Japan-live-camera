@@ -161,7 +161,7 @@ export function mountHomeSearch(root: HTMLElement, catalog: Catalog,
     if (!query && !showAll) { closeResults(); return; }
     cameraMatches = search(catalog.cameras, query);
     travelHits = [];
-    travelShown = 8;
+    travelShown = query === '吉祥物' ? Number.POSITIVE_INFINITY : 8;
     travelState = query ? 'loading' : 'idle';
     results.hidden = false;
     input.setAttribute('aria-expanded', 'true');
