@@ -1,0 +1,32 @@
+.pronunciation-player {
+  display: inline;
+  font-family: inherit;
+  font-size: .875rem;
+  line-height: 1.6;
+  vertical-align: middle;
+}
+.pronunciation-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .25rem;
+  min-width: 44px;
+  min-height: 44px;
+  padding: .25rem .4rem;
+  margin: 0 .15rem;
+  border: 1px solid transparent;
+  border-radius: .3rem;
+  background: transparent;
+  color: #294b3d;
+  font: inherit;
+  vertical-align: middle;
+  cursor: pointer;
+}
+.pronunciation-button svg { flex: 0 0 18px; }
+.pronunciation-button:hover { background: #e5ebe0; border-color: #bdc5b8; }
+.pronunciation-button:focus-visible { outline: 3px solid #145c80; outline-offset: 3px; }
+.pronunciation-button[data-state='playing'] { background: #e5ebe0; border-color: #73866e; }
+.pronunciation-indicator { font-size: .8rem; white-space: nowrap; }
+.pronunciation-feedback { color: #4e5c52; overflow-wrap: anywhere; }
+.pronunciation-feedback:empty { display: none; }
+.lg-term-reading { margin-top: .15rem; font-size: .9rem; color: #4e5c52; }

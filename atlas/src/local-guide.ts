@@ -1,5 +1,7 @@
 import type { Prefecture } from './regions';
 import { getLocalGuide, type LocalGuide } from './local-guide-data';
+import { createPronunciationPlayer, stopPronunciationWithin } from './pronunciation-player';
+import { getTermPronunciation } from './pronunciation-terms';
 import './local-guide.css';
 
 const REGION_NAMES: Record<string, string> = {
@@ -45,9 +47,22 @@ function categoryName(category: string): string {
   const key = clean(category);
   return Object.hasOwn(CATEGORY_NAMES, key) ? CATEGORY_NAMES[key] : key;
 }
-function renderItem(item: Item, source: (label: string, url: string) => HTMLAnchorElement): HTMLElement {
+function renderItem(code: string, item: Item, source: (label: string, url: string) => HTMLAnchorElement): HTMLElement {
   const entry = node('article', 'lg-item');
   entry.append(node('h3', 'lg-item-title', clean(item.title)), node('p', 'lg-item-text', clean(item.text)));
+  const pronunciation = getTermPronunciation(code, clean(item.title));
+  if (pronunciation && /^term-[a-z0-9-]+$(?![\s\S])/.test(pronunciation.id)) {
+    const player = createPronunciationPlayer(pronunciation);
+    if (player) {
+      const reading = node('div', 'lg-term-reading');
+      reading.lang = 'zh-Hant';
+      const japanese = node('span', 'lg-term-japanese', `${pronunciation.ja}・${pronunciation.kana}`);
+      japanese.lang = 'ja';
+      reading.append('日文：', japanese, ' ', player);
+      if (clean(pronunciation.zhGloss)) reading.append(' ', node('span', 'lg-term-gloss', clean(pronunciation.zhGloss)));
+      entry.append(reading);
+    }
+  }
   const credit = node('p', 'lg-item-source');
   credit.append(source(clean(item.sourceLabel), localGuideHttpsUrl(item.url)!));
   entry.append(credit);
@@ -87,7 +102,7 @@ export function renderLocalGuide(pref: Prefecture, guide: LocalGuide, existingSo
     highlights.append(heading);
     const list = node('div', 'lg-highlight-list');
     // Source order is the editorial priority: the first three never hide in details.
-    items.slice(0, 3).forEach(item => list.append(renderItem(item, source)));
+    items.slice(0, 3).forEach(item => list.append(renderItem(pref.code, item, source)));
     highlights.append(list);
     const categories = new Map<string, Item[]>();
     for (const item of items.slice(3)) {
@@ -114,11 +129,12 @@ export function renderLocalGuide(pref: Prefecture, guide: LocalGuide, existingSo
         const body = node('div', 'lg-category-items');
         body.id = `lg-category-${pref.code}-${index++}`;
         summary.setAttribute('aria-controls', body.id);
-        group.forEach(item => body.append(renderItem(item, (label, url) => source(label, url, false))));
+        group.forEach(item => body.append(renderItem(pref.code, item, (label, url) => source(label, url, false))));
         details.append(summary, body);
         details.addEventListener('toggle', () => {
           action.textContent = details.open ? '收合' : '展開';
           status.textContent = details.open ? `已展開${label}，${group.length} 則內容。` : `已收合${label}。`;
+          if (!details.open) stopPronunciationWithin(details);
         });
         more.append(details);
       }
@@ -141,10 +157,22 @@ export function renderLocalGuide(pref: Prefecture, guide: LocalGuide, existingSo
   };
   if (clean(guide.reading)) {
     const name = fact('日文讀音', `${pref.ja}・${clean(guide.reading)}`);
-    name.lang = 'ja';
+    name.textContent = '';
+    const japanese = node('span', 'lg-pref-japanese', `${pref.ja}・${clean(guide.reading)}`);
+    japanese.lang = 'ja';
+    name.append(japanese);
+    const player = createPronunciationPlayer({ id: `pref-${pref.code}`, ja: pref.ja, kana: clean(guide.reading) });
+    if (player) name.append(' ', player);
     const link = source('總務省・地名表', 'https://www.soumu.go.jp/denshijiti/code.html');
     link.lang = 'zh-Hant';
     name.append(' ', link);
+    if (player) {
+      const credits = node('a', 'lg-source', '語音出處');
+      credits.href = `${import.meta.env.BASE_URL}audio/ja/credits.html`;
+      credits.lang = 'zh-Hant';
+      name.append(' ・ ', credits);
+      name.append(' ・ ', node('small', 'lg-pronunciation-disclosure', '日語合成語音'));
+    }
   }
   if (Object.hasOwn(REGION_NAMES, pref.regionId)) fact('所在地方', REGION_NAMES[pref.regionId]);
   if (clean(guide.capital)) fact('行政中心', clean(guide.capital)).append(' ', source('縣廳地址表', 'https://www.j-lis.go.jp/spd/code-address/todouhuken/cms_16914188.html'));

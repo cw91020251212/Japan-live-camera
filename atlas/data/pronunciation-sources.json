@@ -1,0 +1,461 @@
+{
+  "pref-01": {
+    "ja": "北海道",
+    "kana": "ほっかいどう",
+    "kind": "synthetic",
+    "voice": "東京日語教學聲線（AI 合成）",
+    "voiceId": "ja-jp-tutor-3",
+    "locale": "ja-JP",
+    "nameSource": "https://www.soumu.go.jp/denshijiti/code.html"
+  },
+  "pref-02": {
+    "ja": "青森県",
+    "kana": "あおもりけん",
+    "kind": "synthetic",
+    "voice": "東京日語教學聲線（AI 合成）",
+    "voiceId": "ja-jp-tutor-3",
+    "locale": "ja-JP",
+    "nameSource": "https://www.soumu.go.jp/denshijiti/code.html"
+  },
+  "pref-03": {
+    "ja": "岩手県",
+    "kana": "いわてけん",
+    "kind": "synthetic",
+    "voice": "東京日語教學聲線（AI 合成）",
+    "voiceId": "ja-jp-tutor-3",
+    "locale": "ja-JP",
+    "nameSource": "https://www.soumu.go.jp/denshijiti/code.html"
+  },
+  "pref-04": {
+    "ja": "宮城県",
+    "kana": "みやぎけん",
+    "kind": "synthetic",
+    "voice": "東京日語教學聲線（AI 合成）",
+    "voiceId": "ja-jp-tutor-3",
+    "locale": "ja-JP",
+    "nameSource": "https://www.soumu.go.jp/denshijiti/code.html"
+  },
+  "pref-05": {
+    "ja": "秋田県",
+    "kana": "あきたけん",
+    "kind": "synthetic",
+    "voice": "東京日語教學聲線（AI 合成）",
+    "voiceId": "ja-jp-tutor-3",
+    "locale": "ja-JP",
+    "nameSource": "https://www.soumu.go.jp/denshijiti/code.html"
+  },
+  "pref-06": {
+    "ja": "山形県",
+    "kana": "やまがたけん",
+    "kind": "synthetic",
+    "voice": "東京日語教學聲線（AI 合成）",
+    "voiceId": "ja-jp-tutor-3",
+    "locale": "ja-JP",
+    "nameSource": "https://www.soumu.go.jp/denshijiti/code.html"
+  },
+  "pref-07": {
+    "ja": "福島県",
+    "kana": "ふくしまけん",
+    "kind": "synthetic",
+    "voice": "東京日語教學聲線（AI 合成）",
+    "voiceId": "ja-jp-tutor-3",
+    "locale": "ja-JP",
+    "nameSource": "https://www.soumu.go.jp/denshijiti/code.html"
+  },
+  "pref-08": {
+    "ja": "茨城県",
+    "kana": "いばらきけん",
+    "kind": "synthetic",
+    "voice": "東京日語教學聲線（AI 合成）",
+    "voiceId": "ja-jp-tutor-3",
+    "locale": "ja-JP",
+    "nameSource": "https://www.soumu.go.jp/denshijiti/code.html"
+  },
+  "pref-09": {
+    "ja": "栃木県",
+    "kana": "とちぎけん",
+    "kind": "synthetic",
+    "voice": "東京日語教學聲線（AI 合成）",
+    "voiceId": "ja-jp-tutor-3",
+    "locale": "ja-JP",
+    "nameSource": "https://www.soumu.go.jp/denshijiti/code.html"
+  },
+  "pref-10": {
+    "ja": "群馬県",
+    "kana": "ぐんまけん",
+    "kind": "synthetic",
+    "voice": "東京日語教學聲線（AI 合成）",
+    "voiceId": "ja-jp-tutor-3",
+    "locale": "ja-JP",
+    "nameSource": "https://www.soumu.go.jp/denshijiti/code.html"
+  },
+  "pref-11": {
+    "ja": "埼玉県",
+    "kana": "さいたまけん",
+    "kind": "synthetic",
+    "voice": "東京日語教學聲線（AI 合成）",
+    "voiceId": "ja-jp-tutor-3",
+    "locale": "ja-JP",
+    "nameSource": "https://www.soumu.go.jp/denshijiti/code.html"
+  },
+  "pref-12": {
+    "ja": "千葉県",
+    "kana": "ちばけん",
+    "kind": "synthetic",
+    "voice": "東京日語教學聲線（AI 合成）",
+    "voiceId": "ja-jp-tutor-3",
+    "locale": "ja-JP",
+    "nameSource": "https://www.soumu.go.jp/denshijiti/code.html"
+  },
+  "pref-13": {
+    "ja": "東京都",
+    "kana": "とうきょうと",
+    "kind": "synthetic",
+    "voice": "東京日語教學聲線（AI 合成）",
+    "voiceId": "ja-jp-tutor-3",
+    "locale": "ja-JP",
+    "nameSource": "https://www.soumu.go.jp/denshijiti/code.html"
+  },
+  "pref-14": {
+    "ja": "神奈川県",
+    "kana": "かながわけん",
+    "kind": "synthetic",
+    "voice": "東京日語教學聲線（AI 合成）",
+    "voiceId": "ja-jp-tutor-3",
+    "locale": "ja-JP",
+    "nameSource": "https://www.soumu.go.jp/denshijiti/code.html"
+  },
+  "pref-15": {
+    "ja": "新潟県",
+    "kana": "にいがたけん",
+    "kind": "synthetic",
+    "voice": "東京日語教學聲線（AI 合成）",
+    "voiceId": "ja-jp-tutor-3",
+    "locale": "ja-JP",
+    "nameSource": "https://www.soumu.go.jp/denshijiti/code.html"
+  },
+  "pref-16": {
+    "ja": "富山県",
+    "kana": "とやまけん",
+    "kind": "synthetic",
+    "voice": "東京日語教學聲線（AI 合成）",
+    "voiceId": "ja-jp-tutor-3",
+    "locale": "ja-JP",
+    "nameSource": "https://www.soumu.go.jp/denshijiti/code.html"
+  },
+  "pref-17": {
+    "ja": "石川県",
+    "kana": "いしかわけん",
+    "kind": "synthetic",
+    "voice": "東京日語教學聲線（AI 合成）",
+    "voiceId": "ja-jp-tutor-3",
+    "locale": "ja-JP",
+    "nameSource": "https://www.soumu.go.jp/denshijiti/code.html"
+  },
+  "pref-18": {
+    "ja": "福井県",
+    "kana": "ふくいけん",
+    "kind": "synthetic",
+    "voice": "東京日語教學聲線（AI 合成）",
+    "voiceId": "ja-jp-tutor-3",
+    "locale": "ja-JP",
+    "nameSource": "https://www.soumu.go.jp/denshijiti/code.html"
+  },
+  "pref-19": {
+    "ja": "山梨県",
+    "kana": "やまなしけん",
+    "kind": "synthetic",
+    "voice": "東京日語教學聲線（AI 合成）",
+    "voiceId": "ja-jp-tutor-3",
+    "locale": "ja-JP",
+    "nameSource": "https://www.soumu.go.jp/denshijiti/code.html"
+  },
+  "pref-20": {
+    "ja": "長野県",
+    "kana": "ながのけん",
+    "kind": "synthetic",
+    "voice": "東京日語教學聲線（AI 合成）",
+    "voiceId": "ja-jp-tutor-3",
+    "locale": "ja-JP",
+    "nameSource": "https://www.soumu.go.jp/denshijiti/code.html"
+  },
+  "pref-21": {
+    "ja": "岐阜県",
+    "kana": "ぎふけん",
+    "kind": "synthetic",
+    "voice": "東京日語教學聲線（AI 合成）",
+    "voiceId": "ja-jp-tutor-3",
+    "locale": "ja-JP",
+    "nameSource": "https://www.soumu.go.jp/denshijiti/code.html"
+  },
+  "pref-22": {
+    "ja": "静岡県",
+    "kana": "しずおかけん",
+    "kind": "synthetic",
+    "voice": "東京日語教學聲線（AI 合成）",
+    "voiceId": "ja-jp-tutor-3",
+    "locale": "ja-JP",
+    "nameSource": "https://www.soumu.go.jp/denshijiti/code.html"
+  },
+  "pref-23": {
+    "ja": "愛知県",
+    "kana": "あいちけん",
+    "kind": "synthetic",
+    "voice": "東京日語教學聲線（AI 合成）",
+    "voiceId": "ja-jp-tutor-3",
+    "locale": "ja-JP",
+    "nameSource": "https://www.soumu.go.jp/denshijiti/code.html"
+  },
+  "pref-24": {
+    "ja": "三重県",
+    "kana": "みえけん",
+    "kind": "synthetic",
+    "voice": "東京日語教學聲線（AI 合成）",
+    "voiceId": "ja-jp-tutor-3",
+    "locale": "ja-JP",
+    "nameSource": "https://www.soumu.go.jp/denshijiti/code.html"
+  },
+  "pref-25": {
+    "ja": "滋賀県",
+    "kana": "しがけん",
+    "kind": "synthetic",
+    "voice": "東京日語教學聲線（AI 合成）",
+    "voiceId": "ja-jp-tutor-3",
+    "locale": "ja-JP",
+    "nameSource": "https://www.soumu.go.jp/denshijiti/code.html"
+  },
+  "pref-26": {
+    "ja": "京都府",
+    "kana": "きょうとふ",
+    "kind": "synthetic",
+    "voice": "東京日語教學聲線（AI 合成）",
+    "voiceId": "ja-jp-tutor-3",
+    "locale": "ja-JP",
+    "nameSource": "https://www.soumu.go.jp/denshijiti/code.html"
+  },
+  "pref-27": {
+    "ja": "大阪府",
+    "kana": "おおさかふ",
+    "kind": "synthetic",
+    "voice": "東京日語教學聲線（AI 合成）",
+    "voiceId": "ja-jp-tutor-3",
+    "locale": "ja-JP",
+    "nameSource": "https://www.soumu.go.jp/denshijiti/code.html"
+  },
+  "pref-28": {
+    "ja": "兵庫県",
+    "kana": "ひょうごけん",
+    "kind": "synthetic",
+    "voice": "東京日語教學聲線（AI 合成）",
+    "voiceId": "ja-jp-tutor-3",
+    "locale": "ja-JP",
+    "nameSource": "https://www.soumu.go.jp/denshijiti/code.html"
+  },
+  "pref-29": {
+    "ja": "奈良県",
+    "kana": "ならけん",
+    "kind": "synthetic",
+    "voice": "東京日語教學聲線（AI 合成）",
+    "voiceId": "ja-jp-tutor-3",
+    "locale": "ja-JP",
+    "nameSource": "https://www.soumu.go.jp/denshijiti/code.html"
+  },
+  "pref-30": {
+    "ja": "和歌山県",
+    "kana": "わかやまけん",
+    "kind": "synthetic",
+    "voice": "東京日語教學聲線（AI 合成）",
+    "voiceId": "ja-jp-tutor-3",
+    "locale": "ja-JP",
+    "nameSource": "https://www.soumu.go.jp/denshijiti/code.html"
+  },
+  "pref-31": {
+    "ja": "鳥取県",
+    "kana": "とっとりけん",
+    "kind": "synthetic",
+    "voice": "東京日語教學聲線（AI 合成）",
+    "voiceId": "ja-jp-tutor-3",
+    "locale": "ja-JP",
+    "nameSource": "https://www.soumu.go.jp/denshijiti/code.html"
+  },
+  "pref-32": {
+    "ja": "島根県",
+    "kana": "しまねけん",
+    "kind": "synthetic",
+    "voice": "東京日語教學聲線（AI 合成）",
+    "voiceId": "ja-jp-tutor-3",
+    "locale": "ja-JP",
+    "nameSource": "https://www.soumu.go.jp/denshijiti/code.html"
+  },
+  "pref-33": {
+    "ja": "岡山県",
+    "kana": "おかやまけん",
+    "kind": "synthetic",
+    "voice": "東京日語教學聲線（AI 合成）",
+    "voiceId": "ja-jp-tutor-3",
+    "locale": "ja-JP",
+    "nameSource": "https://www.soumu.go.jp/denshijiti/code.html"
+  },
+  "pref-34": {
+    "ja": "広島県",
+    "kana": "ひろしまけん",
+    "kind": "synthetic",
+    "voice": "東京日語教學聲線（AI 合成）",
+    "voiceId": "ja-jp-tutor-3",
+    "locale": "ja-JP",
+    "nameSource": "https://www.soumu.go.jp/denshijiti/code.html"
+  },
+  "pref-35": {
+    "ja": "山口県",
+    "kana": "やまぐちけん",
+    "kind": "synthetic",
+    "voice": "東京日語教學聲線（AI 合成）",
+    "voiceId": "ja-jp-tutor-3",
+    "locale": "ja-JP",
+    "nameSource": "https://www.soumu.go.jp/denshijiti/code.html"
+  },
+  "pref-36": {
+    "ja": "徳島県",
+    "kana": "とくしまけん",
+    "kind": "synthetic",
+    "voice": "東京日語教學聲線（AI 合成）",
+    "voiceId": "ja-jp-tutor-3",
+    "locale": "ja-JP",
+    "nameSource": "https://www.soumu.go.jp/denshijiti/code.html"
+  },
+  "pref-37": {
+    "ja": "香川県",
+    "kana": "かがわけん",
+    "kind": "synthetic",
+    "voice": "東京日語教學聲線（AI 合成）",
+    "voiceId": "ja-jp-tutor-3",
+    "locale": "ja-JP",
+    "nameSource": "https://www.soumu.go.jp/denshijiti/code.html"
+  },
+  "pref-38": {
+    "ja": "愛媛県",
+    "kana": "えひめけん",
+    "kind": "synthetic",
+    "voice": "東京日語教學聲線（AI 合成）",
+    "voiceId": "ja-jp-tutor-3",
+    "locale": "ja-JP",
+    "nameSource": "https://www.soumu.go.jp/denshijiti/code.html"
+  },
+  "pref-39": {
+    "ja": "高知県",
+    "kana": "こうちけん",
+    "kind": "synthetic",
+    "voice": "東京日語教學聲線（AI 合成）",
+    "voiceId": "ja-jp-tutor-3",
+    "locale": "ja-JP",
+    "nameSource": "https://www.soumu.go.jp/denshijiti/code.html"
+  },
+  "pref-40": {
+    "ja": "福岡県",
+    "kana": "ふくおかけん",
+    "kind": "synthetic",
+    "voice": "東京日語教學聲線（AI 合成）",
+    "voiceId": "ja-jp-tutor-3",
+    "locale": "ja-JP",
+    "nameSource": "https://www.soumu.go.jp/denshijiti/code.html"
+  },
+  "pref-41": {
+    "ja": "佐賀県",
+    "kana": "さがけん",
+    "kind": "synthetic",
+    "voice": "東京日語教學聲線（AI 合成）",
+    "voiceId": "ja-jp-tutor-3",
+    "locale": "ja-JP",
+    "nameSource": "https://www.soumu.go.jp/denshijiti/code.html"
+  },
+  "pref-42": {
+    "ja": "長崎県",
+    "kana": "ながさきけん",
+    "kind": "synthetic",
+    "voice": "東京日語教學聲線（AI 合成）",
+    "voiceId": "ja-jp-tutor-3",
+    "locale": "ja-JP",
+    "nameSource": "https://www.soumu.go.jp/denshijiti/code.html"
+  },
+  "pref-43": {
+    "ja": "熊本県",
+    "kana": "くまもとけん",
+    "kind": "synthetic",
+    "voice": "東京日語教學聲線（AI 合成）",
+    "voiceId": "ja-jp-tutor-3",
+    "locale": "ja-JP",
+    "nameSource": "https://www.soumu.go.jp/denshijiti/code.html"
+  },
+  "pref-44": {
+    "ja": "大分県",
+    "kana": "おおいたけん",
+    "kind": "synthetic",
+    "voice": "東京日語教學聲線（AI 合成）",
+    "voiceId": "ja-jp-tutor-3",
+    "locale": "ja-JP",
+    "nameSource": "https://www.soumu.go.jp/denshijiti/code.html"
+  },
+  "pref-45": {
+    "ja": "宮崎県",
+    "kana": "みやざきけん",
+    "kind": "synthetic",
+    "voice": "東京日語教學聲線（AI 合成）",
+    "voiceId": "ja-jp-tutor-3",
+    "locale": "ja-JP",
+    "nameSource": "https://www.soumu.go.jp/denshijiti/code.html"
+  },
+  "pref-46": {
+    "ja": "鹿児島県",
+    "kana": "かごしまけん",
+    "kind": "synthetic",
+    "voice": "東京日語教學聲線（AI 合成）",
+    "voiceId": "ja-jp-tutor-3",
+    "locale": "ja-JP",
+    "nameSource": "https://www.soumu.go.jp/denshijiti/code.html"
+  },
+  "pref-47": {
+    "ja": "沖縄県",
+    "kana": "おきなわけん",
+    "kind": "synthetic",
+    "voice": "東京日語教學聲線（AI 合成）",
+    "voiceId": "ja-jp-tutor-3",
+    "locale": "ja-JP",
+    "nameSource": "https://www.soumu.go.jp/denshijiti/code.html"
+  },
+  "term-jingisukan": {
+    "ja": "ジンギスカン",
+    "kana": "じんぎすかん",
+    "kind": "synthetic",
+    "voice": "東京日語教學聲線（AI 合成）",
+    "voiceId": "ja-jp-tutor-3",
+    "locale": "ja-JP",
+    "nameSource": "https://www.visit-hokkaido.jp/gourmet/jingisukan"
+  },
+  "term-monjayaki": {
+    "ja": "もんじゃ焼き",
+    "kana": "もんじゃやき",
+    "kind": "synthetic",
+    "voice": "東京日語教學聲線（AI 合成）",
+    "voiceId": "ja-jp-tutor-3",
+    "locale": "ja-JP",
+    "nameSource": "https://www.gotokyo.org/jp/spot/85/index.html"
+  },
+  "term-arimatsu-narumi-shibori": {
+    "ja": "有松・鳴海絞",
+    "kana": "ありまつ・なるみしぼり",
+    "kind": "synthetic",
+    "voice": "東京日語教學聲線（AI 合成）",
+    "voiceId": "ja-jp-tutor-3",
+    "locale": "ja-JP",
+    "nameSource": "https://kougeihin.jp/craft/0204/"
+  },
+  "term-gion-matsuri": {
+    "ja": "祇園祭",
+    "kana": "ぎおんまつり",
+    "kind": "synthetic",
+    "voice": "東京日語教學聲線（AI 合成）",
+    "voiceId": "ja-jp-tutor-3",
+    "locale": "ja-JP",
+    "nameSource": "https://ja.kyoto.travel/event/major/gion/"
+  }
+}

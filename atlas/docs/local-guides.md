@@ -17,6 +17,14 @@
 
 日文讀音依[總務省全國地方公共團體代碼](https://www.soumu.go.jp/denshijiti/code.html)表內縣名假名轉寫為平假名。行政所在地採 [J-LIS 都道府縣廳地址表](https://www.j-lis.go.jp/spd/code-address/todouhuken/cms_16914188.html)的市或區，顯示繁體中文名稱。例如東京都都廳在新宿區；埼玉縣廳所在地的日文市名為「さいたま市」。
 
+## 新增或更換日語音檔
+
+縣頁的喇叭播放同站 `public/audio/ja/` 裡的 MP3，不會開啟咪高峰，也不依賴訪客的日語語音包。縣名用 `pref-01` 至 `pref-47`，讀完整行政名稱，例如「京都府」，不要換成只有「京都」的錄音。第一版以東京日語教學聲線合成；名稱來源連結是文字資料，不是錄音供應者。
+
+地方名物可按需要加入。先在 [`pronunciation-terms.json`](../data/pronunciation-terms.json) 填縣代碼、對應的中文條目標題、日文原名、平假名、固定的 `term-…` 識別碼及名稱來源。音檔只讀所標示的日文；例如「月島文字燒街」條目介紹的「もんじゃ焼き」是菜名，不是街名。
+
+把 MP3 存成 `<識別碼>.mp3`，核對詞首詞尾及檔名，再在 [`pronunciation-sources.json`](../data/pronunciation-sources.json) 記錄聲音類型與出處。使用真人錄音前須核實完整詞語、再發佈權、原檔網址、作者和授權條款；若有剪接或其他改動，須在出處頁交代。執行 `node scripts/build-pronunciation-credits.mjs` 重新產生公開出處頁，連同音檔及資料表一併提交。若改用真人錄音，亦須更新縣頁的語音提示。
+
 ## 檢查及發佈
 
 在 GitHub 儲存庫的 `atlas/` 執行 `npm ci`、`npm test`，再執行下列巢狀路徑檢查：
