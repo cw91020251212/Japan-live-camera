@@ -29,19 +29,21 @@ disclosure?.addEventListener('toggle', async () => {
       import('./regions'), import('./prefecture-profiles'), import('./extra-photos'),
     ]);
     const items = document.createDocumentFragment();
-    function add(place: string, title: string, author: string, source: string, licenseText: string, license?: string) {
+    function add(place: string, title: string, author: string, source: string, licenseText: string, license?: string, attributionNote?: string, originalTitle?: string) {
       const li = document.createElement('li');
       const location = document.createElement('strong');
       location.textContent = place;
       li.append(location, ` — ${title}，`, makeLink(author, source));
+      if (originalTitle) li.append(` · 原作：${originalTitle}`);
       if (license) li.append(' · ', makeLink(licenseText, license));
+      if (attributionNote) li.append(` · ${attributionNote}`);
       items.append(li);
     }
     for (const pref of PREFECTURES) {
       const photo = getPrefectureProfile(pref.code).photo;
       if (photo) add(pref.zh, photo.alt, photo.credit, photo.creditUrl, '授權條款', photo.licenseUrl);
       for (const extra of getExtraPhotos(pref.code)) {
-        add(pref.zh, extra.caption, extra.author, extra.sourceUrl, extra.license, extra.licenseUrl);
+        add(pref.zh, extra.caption, extra.author, extra.sourceUrl, extra.license, extra.licenseUrl, extra.attributionNote, extra.originalTitle);
       }
     }
     list.replaceChildren(items);

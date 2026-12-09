@@ -1,0 +1,38 @@
+/* Preserve the editorial layout and native text selection. Controls are siblings. */
+.pf-page .cantonese-paragraph { cursor: pointer; }
+.pf-page .cantonese-paragraph[data-cantonese-state='playing'] {
+  background: #e6eee5;
+  outline: 2px solid var(--pf-green, #294b3d);
+  outline-offset: 3px;
+}
+.pf-page .cantonese-player { display: block; max-width: 100%; margin: .2rem 0 .45rem; }
+.pf-page .cantonese-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  max-width: 100%;
+  padding: .35rem .65rem;
+  border: 1px solid var(--pf-green, #294b3d);
+  border-radius: .2rem;
+  background: transparent;
+  color: var(--pf-green, #294b3d);
+  font: inherit;
+  font-size: .9rem;
+  line-height: 1.5;
+  cursor: pointer;
+}
+.pf-page .cantonese-button[data-state='playing'] { background: #294b3d; color: #fff; }
+.pf-page .cantonese-button:focus-visible { outline: 3px solid #145c80; outline-offset: 3px; }
+.pf-page .cantonese-feedback {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+@media (max-width: 760px) {
+  .pf-page .cantonese-player { margin-bottom: .5rem; }
+}

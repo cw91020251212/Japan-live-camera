@@ -2,6 +2,7 @@ import { categoryName } from './local-guide-categories';
 import type { Prefecture } from './regions';
 import { getLocalGuide, type LocalGuide } from './local-guide-data';
 import { createPronunciationPlayer, stopPronunciationWithin } from './pronunciation-player';
+import { bindCantoneseParagraphs, stopCantoneseWithin } from './cantonese-player';
 import { getTermPronunciation } from './pronunciation-terms';
 import { travelAnchor } from './travel-anchor';
 import { markTravelTarget } from './travel-target';
@@ -158,6 +159,7 @@ export function renderLocalGuide(pref: Prefecture, guide: LocalGuide, existingSo
           action.textContent = details.open ? '收合' : '展開';
           status.textContent = details.open ? `已展開${label}，${group.length} 則內容。` : `已收合${label}。`;
           if (!details.open) stopPronunciationWithin(details);
+          if (!details.open) stopCantoneseWithin(details);
         });
         more.append(details);
       }
@@ -218,6 +220,7 @@ export function renderLocalGuide(pref: Prefecture, guide: LocalGuide, existingSo
     facts.append(arrival);
   }
   if (facts.childElementCount) wrapper.append(facts);
+  bindCantoneseParagraphs(wrapper);
   return wrapper.childElementCount ? wrapper : null;
 }
 

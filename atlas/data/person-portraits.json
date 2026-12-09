@@ -1,0 +1,529 @@
+{
+  "01": {
+    "髙木美帆：幕別町的速度滑冰金牌": {
+      "subject": "髙木美帆",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:2013_WSDC_Sochi_-_Miho_Takagi_(cropped).jpg",
+      "photoUrl": "/photos/extra-01-085e9adb1ab9.webp"
+    },
+    "三浦綾子：旭川的口述筆記書齋": {
+      "subject": "三浦綾子",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Miura_Ayako.jpg"
+    }
+  },
+  "02": {
+    "福士加代子：從青森求學到四屆奧運": {
+      "subject": "福士加代子",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kayoko_Fukushi.jpg",
+      "photoUrl": "/photos/extra-02-df018ce4f06a.webp"
+    },
+    "北畠八穂：祖母的故事化成童話": {
+      "subject": "北畠八穂",
+      "photoUrl": "/photos/extra-02-8c3b7e08d3b4.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kitabatake_Yao.JPG"
+    }
+  },
+  "03": {
+    "岩渕麗楽：一關出身的單板滑雪選手": {
+      "subject": "岩渕麗楽"
+    },
+    "深沢紅子：中津川畔看野花水彩": {
+      "subject": "深沢紅子"
+    },
+    "大谷翔平：在奧州市跟球星「握手」": {
+      "subject": "大谷翔平",
+      "photoUrl": "/photos/extra-03-91a36ac64aff.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Shohei_Ohtani_and_Rahm_Emanuel_20230303_01.jpg"
+    }
+  },
+  "04": {
+    "荒川靜香與羽生結弦：仙台花滑紀念碑": {
+      "subject": "荒川靜香",
+      "otherSubjects": [
+        {
+          "subject": "羽生結弦",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hanyu_-_2018_Olympics_(cropped).jpg",
+          "photoUrl": "/photos/extra-04-e092dbb61211.webp"
+        }
+      ],
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Arakawa_2009_Festa_On_Ice.JPG",
+      "photoUrl": "/photos/extra-04-2f89e5ab03a9.webp"
+    },
+    "土井晚翠：晩翠草堂的詩人日常": {
+      "subject": "土井晚翠",
+      "photoUrl": "/photos/extra-04-f9a5a4840ead.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bansui_Doi_by_Ken_Domon.jpg"
+    }
+  },
+  "05": {
+    "江畑幸子：秋田走出的女排銅牌手": {
+      "subject": "江畑幸子",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yukiko_Ebata.jpg",
+      "photoUrl": "/photos/extra-05-a2a20f8cea78.webp"
+    },
+    "勝平得之：木版畫裏的秋田日常": {
+      "subject": "勝平得之"
+    }
+  },
+  "06": {
+    "大神雄子：從山形走向世界籃壇": {
+      "subject": "大神雄子",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ohga_yuko.jpg",
+      "photoUrl": "/photos/extra-06-01df6b70194c.webp"
+    },
+    "斎藤茂吉：在金瓶看短歌家的居室": {
+      "subject": "斎藤茂吉",
+      "photoUrl": "/photos/extra-06-d212027f8d62.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sait%C5%8D_Mokichi_photographed_by_Shigeru_Tamura.jpg"
+    }
+  },
+  "07": {
+    "大堀彩：從富岡高校走上奧運球場": {
+      "subject": "大堀彩",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aya_Ohori_2024.png",
+      "photoUrl": "/photos/extra-07-4afa3695c7aa.webp"
+    },
+    "宮本百合子：開成山的小說碑": {
+      "subject": "宮本百合子",
+      "photoUrl": "/photos/extra-07-36236163af5b.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yuriko_Miyamoto_photographed_by_Shigeru_Tamura.jpg"
+    }
+  },
+  "08": {
+    "畑岡奈紗：笠間小學起步的高球冠軍": {
+      "subject": "畑岡奈紗",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:2022_Dana_Open_LPGA_Tournament_-_Nasa_Hataoka_(52768389642).jpg",
+      "photoUrl": "/photos/extra-08-313c862dd208.webp"
+    },
+    "長塚節：看《土》的執筆室復原": {
+      "subject": "長塚節",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Takashinagatsuka44.jpg"
+    }
+  },
+  "09": {
+    "清水咲子：紀念泳池的奧運足跡": {
+      "subject": "清水咲子"
+    },
+    "吉屋信子：栃木少女時代與文學館": {
+      "subject": "吉屋信子",
+      "sourceUrl": "https://www.ndl.go.jp/portrait/datas/6236",
+      "photoUrl": "/photos/extra-09-d2e4f1fdde0f.webp"
+    }
+  },
+  "10": {
+    "上野由岐子：高崎站的金色郵筒": {
+      "subject": "上野由岐子",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yukiko_Ueno.jpg",
+      "photoUrl": "/photos/extra-10-b5b1ecda2158.webp"
+    },
+    "星野富弘：草木湖畔的詩畫世界": {
+      "subject": "星野富弘"
+    }
+  },
+  "11": {
+    "新井千鶴：寄居町的金色郵筒": {
+      "subject": "新井千鶴"
+    },
+    "荻野吟子：熊谷的女性行醫先驅": {
+      "subject": "荻野吟子",
+      "photoUrl": "/photos/extra-11-e8626f828755.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ogino_Ginko.jpg"
+    }
+  },
+  "12": {
+    "須﨑優衣：松戶走出的摔跤金牌選手": {
+      "subject": "須﨑優衣",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yui_Susaki_at_the_Asian_Championships_2026_in_Bishkek_(KGZ).jpg",
+      "photoUrl": "/photos/extra-12-ee6969ef29c8.webp"
+    },
+    "鈴木真砂女：鴨川的手寫俳句與句碑": {
+      "subject": "鈴木真砂女"
+    }
+  },
+  "13": {
+    "葛飾北齋的畫室": {
+      "subject": "葛飾北齋"
+    },
+    "池江璃花子：江戶川出身的泳手": {
+      "subject": "池江璃花子",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rikako_Ikee_20230408a.jpg",
+      "photoUrl": "/photos/extra-13-fa4a9ce1f534.webp"
+    },
+    "樋口一葉：從手稿看竜泉歲月": {
+      "subject": "樋口一葉",
+      "sourceUrl": "https://www.ndl.go.jp/portrait/datas/315"
+    }
+  },
+  "14": {
+    "杉山愛：茅崎成長的網球名將": {
+      "subject": "杉山愛",
+      "photoUrl": "/photos/extra-14-5430eda113d5.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Daniela_Hantuchova_with_Ai_Sugyiama_at_Roland_Garros_2006.jpg"
+    },
+    "吉屋信子：鎌倉書齋與親筆原稿": {
+      "subject": "吉屋信子",
+      "sourceUrl": "https://www.ndl.go.jp/portrait/datas/6236",
+      "photoUrl": "/photos/extra-14-d2e4f1fdde0f.webp"
+    }
+  },
+  "15": {
+    "冨田せな：妙高求學的單板滑雪銅牌得主": {
+      "subject": "冨田せな"
+    },
+    "良寬：出雲崎紀念館的墨跡與歌碑": {
+      "subject": "良寬"
+    }
+  },
+  "16": {
+    "田知本遥：小杉求學的柔道金牌選手": {
+      "subject": "田知本遥"
+    },
+    "篁牛人：安養坊的渇筆水墨世界": {
+      "subject": "篁牛人"
+    }
+  },
+  "17": {
+    "川井梨紗子：津幡站前的金色郵筒": {
+      "subject": "川井梨紗子",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Risako_Kawai_(JAP)_2022.jpg",
+      "photoUrl": "/photos/extra-17-d4275899df4d.webp"
+    },
+    "中谷宇吉郎：在雪的科學館觀察冰晶": {
+      "subject": "中谷宇吉郎",
+      "sourceUrl": "https://www.ndl.go.jp/portrait/datas/6471"
+    }
+  },
+  "18": {
+    "山口茜：勝山走出的羽毛球世界冠軍": {
+      "subject": "山口茜",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Akane_Yamaguchi.jpg",
+      "photoUrl": "/photos/extra-18-0e26bc7bd33e.webp"
+    },
+    "山川登美子：小濱紀念館的短歌手稿": {
+      "subject": "山川登美子",
+      "photoUrl": "/photos/extra-18-bcfde2bf03b6.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tomiko_Yamakawa.jpg"
+    }
+  },
+  "19": {
+    "平野美宇：中央市成長的乒乓球世界冠軍": {
+      "subject": "平野美宇",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:ITTF_World_Tour_2017_German_Open_Hirano_Miu_02.jpg",
+      "photoUrl": "/photos/extra-19-e5d4d23d3062.webp"
+    },
+    "樋口一葉：慈雲寺的文學碑": {
+      "subject": "樋口一葉",
+      "sourceUrl": "https://www.ndl.go.jp/portrait/datas/315"
+    }
+  },
+  "20": {
+    "小平奈緒：茅野的冠軍冰場": {
+      "subject": "小平奈緒",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Nao_Kodaira_PyeongChang_2018.jpg",
+      "photoUrl": "/photos/extra-20-1e3075a0853e.webp"
+    },
+    "いわさきちひろ：安曇野的水彩童年": {
+      "subject": "いわさきちひろ",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Shinkan-Tenbo-1966-12-15-1.jpg"
+    }
+  },
+  "21": {
+    "高橋尚子：長良川畔的金牌足印": {
+      "subject": "高橋尚子",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Takahashi_Naoko_Nagoya_Womens_Marathon_2008.jpg",
+      "photoUrl": "/photos/extra-21-69bffd09cc78.webp"
+    },
+    "加藤栄三：從素描看日本畫的形成": {
+      "subject": "加藤栄三"
+    }
+  },
+  "22": {
+    "伊藤美誠：磐田卓球場的奧運足跡": {
+      "subject": "伊藤美誠",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:ITTF_World_Tour_2017_German_Open_Ito_Mima_05.jpg",
+      "photoUrl": "/photos/extra-22-f9738692664f.webp"
+    },
+    "佐藤陽子：熱海創作之家的演奏禮服": {
+      "subject": "佐藤陽子"
+    }
+  },
+  "23": {
+    "伊調馨：愛知求學與金牌手印公園": {
+      "subject": "伊調馨",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kaori_Icho_20161020.jpg",
+      "photoUrl": "/photos/extra-23-e0c4cf2edeac.webp"
+    },
+    "三岸節子：生家遺址上的鋸齒屋頂美術館": {
+      "subject": "三岸節子"
+    }
+  },
+  "24": {
+    "野口みずき：伊勢金牌訓練路": {
+      "subject": "野口みずき"
+    },
+    "本居宣長：松阪鈴屋與親筆稿": {
+      "subject": "本居宣長"
+    }
+  },
+  "25": {
+    "大橋悠依：彥根站前的金色郵筒": {
+      "subject": "大橋悠依",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yui_Ohashi_(JAP).jpg",
+      "photoUrl": "/photos/extra-25-99acb4065f8b.webp"
+    },
+    "小倉遊亀：大津女畫家的日常題材": {
+      "subject": "小倉遊亀",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ogura_Yuki.JPG",
+      "photoUrl": "/photos/extra-25-4c8487da5df5.webp"
+    }
+  },
+  "26": {
+    "奧野史子：京都游泳的雙銅印記": {
+      "subject": "奧野史子",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fumiko_Okuno_portrait(2009).jpg",
+      "photoUrl": "/photos/extra-26-8a508f8e1f86.webp"
+    },
+    "上村松園：畫中新娘與母親": {
+      "subject": "上村松園",
+      "sourceUrl": "https://www.ndl.go.jp/portrait/datas/4126"
+    }
+  },
+  "27": {
+    "寺川綾：近畿大學的背泳雙銅校友": {
+      "subject": "寺川綾"
+    },
+    "田辺聖子：母校裡的作家書房": {
+      "subject": "田辺聖子",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Seiko_Tanabe1966.jpg"
+    }
+  },
+  "28": {
+    "田中希実：小野出發的中長跑選手": {
+      "subject": "田中希実",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:WKBO3436_5000m_W_heats_Nozomi_Tanaka.jpg",
+      "photoUrl": "/photos/extra-28-2cb360d25568.webp"
+    },
+    "手塚治虫：寶塚的漫畫展示膠囊": {
+      "subject": "手塚治虫",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Osamu_Tezuka_1951_Scan10008-2.JPG"
+    }
+  },
+  "29": {
+    "高橋礼華：橿原走出的羽毛球金牌": {
+      "subject": "高橋礼華",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yonex_IFB_2013_-_Quarterfinal_-_Tian_Qing_-_Zhao_Yunlei_vs_Misaki_Matsutomo_-_Ayaka_Takahashi_23.jpg",
+      "photoUrl": "/photos/extra-29-10f223ea759e.webp"
+    },
+    "上村松園：松伯美術館的美人畫與下絵": {
+      "subject": "上村松園",
+      "sourceUrl": "https://www.ndl.go.jp/portrait/datas/4126"
+    }
+  },
+  "30": {
+    "田中理恵：和歌山培育的體操名將": {
+      "subject": "田中理恵",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rie_Tanaka_2010.jpg",
+      "photoUrl": "/photos/extra-30-6721f92afc30.webp"
+    },
+    "有吉佐和子：走進復原書齋": {
+      "subject": "有吉佐和子",
+      "sourceUrl": "https://www.ndl.go.jp/portrait/datas/4108"
+    }
+  },
+  "31": {
+    "水木茂與《鬼太郎》": {
+      "subject": "水木茂",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Shigeru_Mizuki_at_age_18.jpg"
+    },
+    "入江聖奈：米子金色郵筒": {
+      "subject": "入江聖奈"
+    },
+    "尾崎翠：岩井溫泉的文學小館": {
+      "subject": "尾崎翠",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Midori-Osaki-1.jpg"
+    }
+  },
+  "32": {
+    "渡利璃穏：松江走出的摔角金牌": {
+      "subject": "渡利璃穏"
+    },
+    "小泉八雲：在松江聽五篇山陰怪談": {
+      "subject": "小泉八雲",
+      "photoUrl": "/photos/extra-32-6d5a6db6624c.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lafcadio_hearn.jpg"
+    }
+  },
+  "33": {
+    "有森裕子：奧運衝刺的銅像": {
+      "subject": "有森裕子",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yuko_Arimori_20081108.jpg",
+      "photoUrl": "/photos/extra-33-5f7b0d1a4772.webp"
+    },
+    "竹久夢二：茅屋與復原畫室": {
+      "subject": "竹久夢二",
+      "sourceUrl": "https://www.ndl.go.jp/portrait/datas/6346"
+    }
+  },
+  "34": {
+    "金藤理絵：庄原走出的蛙泳金牌": {
+      "subject": "金藤理絵",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kazan_2015_-_50m_breast_W_Heat_5_RIE_KANETO.JPG",
+      "photoUrl": "/photos/extra-34-de4f6a65cc54.webp"
+    },
+    "林芙美子：千光寺山的《放浪記》文學碑": {
+      "subject": "林芙美子",
+      "sourceUrl": "https://www.ndl.go.jp/portrait/datas/6187"
+    }
+  },
+  "35": {
+    "石川佳純：湯田溫泉的簽名看板": {
+      "subject": "石川佳純",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kasumi_Ishikawa_WTTC_2016_1_(cropped).jpg",
+      "photoUrl": "/photos/extra-35-206cdf70cc4c.webp"
+    },
+    "金子美鈴：仙崎書店裏的詩世界": {
+      "subject": "金子美鈴",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kaneko_Misuzu.jpg"
+    }
+  },
+  "36": {
+    "市橋有里：鳴門出身的馬拉松銀牌選手": {
+      "subject": "市橋有里",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ari_Ichihashi_Women%27s_Marathon_Sydney_Olympics_2000_042812.jpg",
+      "photoUrl": "/photos/extra-36-95d1f8650bd4.webp"
+    },
+    "瀬戸内寂聴：文學館內重現寂庵書齋": {
+      "subject": "瀬戸内寂聴",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Setouchi_Jakucho.png",
+      "photoUrl": "/photos/extra-36-2fbbf61540ea.webp"
+    }
+  },
+  "37": {
+    "前田美優：香川走出的乒乓球混雙冠軍": {
+      "subject": "前田美優",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Miyu_Maeda_ATTC2017_(cropped).jpg",
+      "photoUrl": "/photos/extra-37-1db5eb7eb934.webp"
+    },
+    "壺井栄：小豆島看《二十四の瞳》原稿": {
+      "subject": "壺井栄",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sakae_Tsuboi_02.jpg",
+      "photoUrl": "/photos/extra-37-47fb37bdc439.webp"
+    }
+  },
+  "38": {
+    "土佐礼子：從松山跑向世界賽": {
+      "subject": "土佐礼子",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Osaka07_D9M_Tosa_postrace.jpg",
+      "photoUrl": "/photos/extra-38-20d16a1b3a33.webp"
+    },
+    "高畠華宵：東溫的大正插畫世界": {
+      "subject": "高畠華宵",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Takabatake_Kasho.JPG",
+      "photoUrl": "/photos/extra-38-45b1160581d9.webp"
+    }
+  },
+  "39": {
+    "坂本龍馬寫給姐姐的信": {
+      "subject": "坂本龍馬",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sakamoto_Ryoma.jpg",
+      "photoUrl": "/photos/extra-39-3d71dcedfde5.webp"
+    },
+    "櫻井つぐみ：香南市走出的摔跤金牌": {
+      "subject": "櫻井つぐみ",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tsugumi_Sakurai_2.JPG",
+      "photoUrl": "/photos/extra-39-38216e820205.webp"
+    },
+    "宮尾登美子：手稿與和服中的女性人生": {
+      "subject": "宮尾登美子",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E5%AE%AE%E5%B0%BE%E7%99%BB%E7%BE%8E%E5%AD%90.jpg",
+      "photoUrl": "/photos/extra-39-811b2ca7b03a.webp"
+    }
+  },
+  "40": {
+    "谷亮子：從福岡柔道教室到奧運金牌": {
+      "subject": "谷亮子",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ryoko_Tani.jpg",
+      "photoUrl": "/photos/extra-40-e0a21b0702d5.webp"
+    },
+    "長谷川町子：磯野廣場的漫畫足跡": {
+      "subject": "長谷川町子",
+      "photoUrl": "/photos/extra-40-fa228df45eb4.webp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hasegawa-Machiko-1.jpg"
+    }
+  },
+  "41": {
+    "濱田真由：佐賀的跆拳道世界冠軍": {
+      "subject": "濱田真由"
+    },
+    "中林梧竹：小城紀念館看書法與遺物": {
+      "subject": "中林梧竹",
+      "photoUrl": "/photos/extra-41-a3b49002f06a.webp",
+      "sourceUrl": "https://www.ndl.go.jp/portrait/datas/6407"
+    }
+  },
+  "42": {
+    "山口美咲：長崎出生的自由泳女將": {
+      "subject": "山口美咲"
+    },
+    "楠本イネ：女醫師的長崎足跡": {
+      "subject": "楠本イネ",
+      "sourceUrl": "https://www.ndl.go.jp/portrait/datas/6229"
+    }
+  },
+  "43": {
+    "古賀紗理那：大津町的排球起點": {
+      "subject": "古賀紗理那",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sarina_Koga_Japan_Volleyball_team.jpg",
+      "photoUrl": "/photos/extra-43-c2b182e86c6d.webp"
+    },
+    "石牟礼道子：《苦海浄土》親筆稿": {
+      "subject": "石牟礼道子",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Michiko_Ishimure.jpg"
+    }
+  },
+  "44": {
+    "江村美咲：大分市的佩劍奧運獎牌得主": {
+      "subject": "江村美咲",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Misaki_Emura_victory_ceremony_of_the_women%27s_team_sabre_event_at_Paris_2024_(cropped).png",
+      "photoUrl": "/photos/extra-44-a90f5846829e.webp"
+    },
+    "野上弥生子：臼杵的少女書房": {
+      "subject": "野上弥生子",
+      "sourceUrl": "https://www.ndl.go.jp/portrait/datas/6197",
+      "photoUrl": "/photos/extra-44-68aaaa863035.webp"
+    }
+  },
+  "45": {
+    "大山志保：大淀川畔的高爾夫起點": {
+      "subject": "大山志保"
+    },
+    "瑛九：縣立美術館的《田園B》": {
+      "subject": "瑛九"
+    }
+  },
+  "46": {
+    "新鍋理沙：從霧島走上奧運排球場": {
+      "subject": "新鍋理沙",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:FIVB_%E3%83%AF%E3%83%BC%E3%83%AB%E3%83%89%E3%82%AB%E3%83%83%E3%83%972011_%E6%96%B0%E9%8D%8B%E7%90%86%E6%B2%99.jpg",
+      "photoUrl": "/photos/extra-46-a6ebc2782f37.webp"
+    },
+    "林芙美子：古里公園的文學碑": {
+      "subject": "林芙美子",
+      "sourceUrl": "https://www.ndl.go.jp/portrait/datas/6187"
+    }
+  },
+  "47": {
+    "宮里藍：東村紀念館的高球足跡": {
+      "subject": "宮里藍",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:2007_LPGA_Championship_-_Ai_Miyazato_(1).jpg",
+      "photoUrl": "/photos/extra-47-20009bd0050e.webp"
+    },
+    "宮良瑛子：旭ヶ丘公園的母子像": {
+      "subject": "宮良瑛子"
+    },
+    "具志堅用高：石垣港的拳王銅像": {
+      "subject": "具志堅用高",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Y%C5%8Dk%C5%8D_Gushiken,_Mar._2003.jpg",
+      "photoUrl": "/photos/extra-47-e4e25a8732e5.webp"
+    }
+  }
+}
