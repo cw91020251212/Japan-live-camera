@@ -97,13 +97,16 @@ describe('portable GitHub Pages release', () => {
     expect(location.hash).toBe('#main');
     document.body.innerHTML = '';
   });
-  it('installs as a standalone app under the atlas base without changing identity or scope', () => {
+  it('installs as a standalone app under the atlas base with a site-specific identity and scope', () => {
     const root = 'https://cw91020251212.github.io/Japan-live-camera/atlas/';
     const manifestUrl = new URL('site.webmanifest', root);
     const manifest = JSON.parse(readFileSync('public/site.webmanifest','utf8'));
     expect(manifest.display).toBe('standalone');
     expect(manifest.short_name).toBe('日本在望');
-    for (const key of ['id', 'start_url', 'scope']) expect(new URL(manifest[key], manifestUrl).href).toBe(root);
+    for (const key of ['start_url', 'scope']) expect(new URL(manifest[key], manifestUrl).href).toBe(root);
+    const start = new URL(manifest.start_url, manifestUrl);
+    // The manifest spec resolves an explicit id against the origin, NOT the manifest folder.
+    expect(manifest.id ? new URL(manifest.id, start.origin).href : start.href).toBe(root);
     for (const size of [192, 512]) {
       const icon = manifest.icons.find((x: {sizes:string}) => x.sizes === `${size}x${size}`);
       expect(new URL(icon.src, manifestUrl).href).toBe(`${root}icons/fuji-${size}.png`);

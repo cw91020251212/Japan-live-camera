@@ -102,4 +102,4 @@ Pages 建置會依既有資料產生 `prefecture-map/index.html`、各區域的 
 
 ### Android Chrome 安裝與捷徑
 
-`public/site.webmanifest` 的 `display` 應為 `standalone`。先前的 `browser` 只指定分頁顯示，不符合 Chrome 的 PWA 安裝推廣條件。`id`、`start_url`、`scope` 保持 `./`，讓 App 從本站子目錄開啟，不接管舊鏡頭站。原 192 及 512 像素富士山圖示保留。此改動不提供離線直播，也不需要攔截或快取影片。部署後用瀏覽器的安裝診斷查正式網址，另由用戶在 Android Chrome 選單驗證實機安裝。參考：[Chrome 安裝條件](https://web.dev/articles/install-criteria)、[Chrome 選單安裝與 service worker](https://developer.chrome.com/blog/update-install-criteria)。
+`public/site.webmanifest` 的 `display` 應為 `standalone`。先前的 `browser` 只指定分頁顯示，不符合 Chrome 的 PWA 安裝推廣條件。`start_url`、`scope` 保持 `./`，讓 App 從本站子目錄開啟。略去 `id`，讓瀏覽器以完整起始網址識別本站。不可將 `id` 設為 `./`：它相對於網域根目錄解析，會和同一帳戶其他站點共用身份（[manifest ID 規則](https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Manifest/Reference/id)）。原 192 及 512 像素富士山圖示保留。此改動不提供離線直播，也不需要攔截或快取影片。部署後用瀏覽器的安裝診斷查正式網址，另由用戶在 Android Chrome 選單驗證實機安裝。參考：[Chrome 安裝條件](https://web.dev/articles/install-criteria)、[Chrome 選單安裝與 service worker](https://developer.chrome.com/blog/update-install-criteria)。
