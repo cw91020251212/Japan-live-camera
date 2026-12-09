@@ -42,7 +42,10 @@ export function scopePagesSource(code: string, filename: string, base: string, r
       const parent = node.parent;
       const separator = ts.isCallExpression(parent) && ts.isPropertyAccessExpression(parent.expression)
         && ['split', 'join', 'startsWith', 'endsWith', 'includes'].includes(parent.expression.name.text);
-      if (!separator) body = scope(body);
+      // A slash after ${...} is a continuation, not a new root-relative URL.
+      // Rewriting it broke external thumbnail URLs and the gallery's 01/14 counter.
+      const continuation = ts.isTemplateMiddle(node) || ts.isTemplateTail(node);
+      if (!separator && !continuation) body = scope(body);
       body = attributes(body).replace(/url\((['"]?)(\/[^'"\s)]*)/g,
         (_all, quote: string, path: string) => `url(${quote}${scope(path)}`);
       const replacement = lead + body + tail;

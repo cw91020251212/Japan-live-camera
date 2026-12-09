@@ -53,6 +53,19 @@ describe('portable GitHub Pages release', () => {
     expect(scope("const href='/map/all';", '/map/')).toContain("'/map/map/all'");
     expect(scope("const photo='/photos/extra-FOO.webp';", '/photos/')).toContain("'/photos/photos/extra-FOO.webp'");
   });
+  it('rewrites the start of a local template URL, never a slash after interpolation', () => {
+    const source = [
+      'const id="r74OyneNmg8", size="mqdefault", count=14;',
+      '[`https://i.ytimg.com/vi/${id}/${size}.jpg`, `https://cdn.test/${id}/photos/${size}`,',
+      '`/photos/${id}/${size}.webp`, `${1}/${count}`, `<span>${id}</span><img src="/photos/${size}.webp">`];',
+    ].join('\n');
+    for (const base of ['/', '/repo/', '/Japan-live-camera/atlas/']) {
+      expect(Array.from(runInNewContext(scope(source, base)))).toEqual([
+        'https://i.ytimg.com/vi/r74OyneNmg8/mqdefault.jpg', 'https://cdn.test/r74OyneNmg8/photos/mqdefault',
+        `${base}photos/r74OyneNmg8/mqdefault.webp`, '1/14', `<span>r74OyneNmg8</span><img src="${base}photos/mqdefault.webp">`,
+      ]);
+    }
+  });
   it('covers current app URL boundaries without editing components', () => {
     for (const file of ['main.ts','home.ts','map-page.ts','memory-controls.ts','live-boundary.ts','seasonal-photos.ts','directory-context.ts']) {
       const result = scope(readFileSync(`src/${file}`, 'utf8'));

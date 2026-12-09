@@ -91,3 +91,9 @@ Pages 建置會依既有資料產生 `prefecture-map/index.html`、各區域的 
 官網原圖 `public/share/fuji-v1.jpg`、圖示 `public/icons/` 和 `public/site.webmanifest` 一併由 GitHub Pages 提供。更換圖像內容建議改檔名並同步修改標籤和測試，以免沿用社交服務的舊快取。請用公開網址而非儲存庫或預覽網址測試；在 WhatsApp 把連結貼到訊息欄，等候預覽，不必送出。
 
 技術對照：[Meta：WhatsApp 連結預覽](https://developers.facebook.com/documentation/business-messaging/whatsapp/link-previews)、[Apple：主畫面書籤圖示](https://developer.apple.com/library/archive/documentation/AppleApplications/Reference/SafariWebContent/ConfiguringWebApplications/ConfiguringWebApplications.html)。
+
+### YouTube 封面在預覽正常、正式站卻顯示「暫無封面」
+
+建置器只可為本地網址的**開頭**加上 Pages 子目錄。不要把模板字串插值後的 `/` 認作新網址：`https://i.ytimg.com/vi/${id}/${size}.jpg` 兩個參數之間永遠只有 `/`。舊版曾在這裏插入 `/Japan-live-camera/atlas/`，令可用封面回傳 404。這也會令手機相簿的 `01/14` 混入目錄名。
+
+除了 `verify:pages` 檢查本地檔案，部署後請開正式首頁，捲到「幾個街頭片刻」。在瀏覽器 Network 看三張封面的實際網址，再點其中一張進入鏡頭詳情；確認縮圖及詳情圖均能解碼（`naturalWidth > 120`），不要只檢查檔案存在。若某張影片的兩種官方封面本身都無法取得，應保留「暫無封面」，不要用其他景點的相冒充該鏡頭。
