@@ -1,0 +1,80 @@
+/* Final home-body corner layer. Shared tokens are defined by the app shell.
+   Keep editorial rules, layout, reading-size scaling and image framing intact. */
+.home-main .hero .hero-scene {
+  border-radius: var(--atlas-radius-panel);
+  overflow: visible;
+}
+/* Only the photographic surface clips its fading layer, never caption focus. */
+.home-main .hero .hero-picture {
+  border-radius: var(--atlas-radius-panel) var(--atlas-radius-panel) 0 0;
+  overflow: hidden;
+}
+.home-main .hero .hero-caption {
+  border-radius: 0 0 var(--atlas-radius-panel) var(--atlas-radius-panel);
+}
+
+.home-main .hero .spot-search,
+.home-main .prefecture-directory .prefecture-search > div,
+.home-main .prefecture-directory .chapter-picker select {
+  border-radius: var(--atlas-radius-control);
+}
+.home-main .hero .spot-search :is(input, button),
+.home-main .prefecture-directory .prefecture-search :is(input, button) {
+  border-radius: var(--atlas-radius-inner);
+}
+.home-main .hero-caption :is(.gallery-tools, .gallery-summary) :is(button, select),
+.home-main .hero-inner .home-start .home-map-entry,
+.home-main .prefecture-directory :is(.directory-clear, .chapter-navigation button, .directory-search-disclosure summary, .directory-atlas-link, .directory-text-search) {
+  border-radius: var(--atlas-radius-control);
+}
+
+.home-main .hero-inner .result-box {
+  border-radius: var(--atlas-radius-panel);
+  overflow: visible;
+}
+.home-main .result-box .result-head {
+  border-radius: var(--atlas-radius-panel) var(--atlas-radius-panel) 0 0;
+}
+.home-main .result-box :is(.close-result, .match-row > a.match-youtube) {
+  border-radius: var(--atlas-radius-control);
+}
+.home-main .result-box :is(.match-row > a:first-child, .travel-match a) {
+  border-radius: var(--atlas-radius-inner);
+}
+/* Row divider borders belong to their wrappers; rounding the hover surface
+   must not turn text-first list rules into little outlined cards. */
+.home-main .prefecture-directory .prefecture-list a {
+  border-radius: var(--atlas-radius-inner) var(--atlas-radius-inner) 0 0;
+}
+.home-main .result-box :is(.more-matches, .more-travel-matches, .retry-travel-search) {
+  border-radius: var(--atlas-radius-control);
+}
+.home-main .result-box .match-poster {
+  border-radius: var(--atlas-radius-inner);
+}
+
+/* The link keeps its outside focus ring. Clip just the noninteractive poster,
+   and keep the poster/caption seam square instead of rounding each as a card. */
+.home-main .featured-covers .featured-cover-grid a {
+  border-radius: var(--atlas-radius-panel);
+  overflow: visible;
+}
+.home-main .featured-covers .featured-cover-grid .yt-poster-list {
+  border-radius: var(--atlas-radius-panel) var(--atlas-radius-panel) 0 0;
+}
+.home-main .featured-covers .featured-caption {
+  border-radius: 0 0 var(--atlas-radius-panel) var(--atlas-radius-panel);
+}
+.home-main .resume-last a {
+  border-radius: var(--atlas-radius-panel);
+}
+
+/* In the existing phone layout the poster sits to the left of the caption. */
+@media (max-width: 650px) {
+  .home-main .featured-covers .featured-cover-grid .yt-poster-list {
+    border-radius: var(--atlas-radius-panel) 0 0 var(--atlas-radius-panel);
+  }
+  .home-main .featured-covers .featured-caption {
+    border-radius: 0 var(--atlas-radius-panel) var(--atlas-radius-panel) 0;
+  }
+}

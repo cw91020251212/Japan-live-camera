@@ -1,6 +1,8 @@
 import './style.css';
 import './reading.css';
 import './explore-priority.css';
+import './interface-corners.css';
+import './photo-credits-corners.css';
 import { bindReadingSize } from './reading-size';
 
 const control = document.querySelector<HTMLButtonElement>('.reading-trigger');

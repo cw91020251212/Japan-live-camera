@@ -1,0 +1,52 @@
+/* Shared geometry for framed UI only. Keep native radio circles, map geometry,
+   typography, horizontal rules and the full-width header/footer unchanged. */
+:root {
+  --atlas-radius-inner: 6px;
+  --atlas-radius-control: 8px;
+  --atlas-radius-panel: 12px;
+}
+
+.skip-link,
+.site-header .brand,
+.site-header nav a,
+.site-header :is(.reading-trigger, .share-trigger, .guide-trigger, .home-menu-trigger, .map-menu-trigger),
+.site-foot .sources-trigger,
+.guide :is(summary, button),
+.guide .memory-controls .clear-choice button,
+.reading-inner :is(button, fieldset label),
+.share-dialog :is(button, .share-whatsapp, .share-url),
+.error-block :is(a, button) {
+  border-radius: var(--atlas-radius-control);
+}
+
+dialog:is(.guide, .reading-dialog, .share-dialog),
+.guide .memory-controls,
+.reading-inner .reading-example,
+.error-block {
+  border-radius: var(--atlas-radius-panel);
+}
+
+.guide .clear-prompt { border-radius: var(--atlas-radius-inner); }
+/* Only the existing dark, filled actions get the contrasting text shadow. */
+.reading-inner .reading-done,
+.guide .guide-memory .clear-confirm,
+.home-main :is(.spot-search, .prefecture-search) button,
+.pf-page .pf-map-link,
+.ma-map-page :is(.ma-primary-watch:not(.ma-link-unavailable), .ma-load-media, .ma-filter[aria-pressed='true'], .ma-label-toggle[aria-pressed='true']) {
+  color: #fff;
+  text-shadow: 0 1px 1px rgb(20 27 26 / 55%);
+}
+@media (forced-colors: active) {
+  .reading-inner .reading-done, .guide .guide-memory .clear-confirm,
+  .home-main :is(.spot-search, .prefecture-search) button, .pf-page .pf-map-link,
+  .ma-map-page :is(.ma-primary-watch, .ma-load-media, .ma-filter, .ma-label-toggle) { text-shadow: none; }
+}
+
+/* On small screens the existing nav is a floating panel. Its top corners
+   are visible as well as its bottom corners; no overflow clipping needed. */
+@media (max-width: 760px) {
+  .site-header.home-site-header .nav-row { border-radius: var(--atlas-radius-panel); }
+}
+@media (max-width: 768px) {
+  .site-header.map-site-header .nav-row { border-radius: var(--atlas-radius-panel); }
+}

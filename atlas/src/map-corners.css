@@ -1,0 +1,53 @@
+/* Shared by both lazy map routes. Component-qualified scopes keep these
+   radius-only rules ahead of base styles even when the other route loads later.
+   Map canvases, SVG geography, tiles, marker silhouettes and hitboxes are untouched. */
+.ma-map-page :is(.ma-map-controls, .ma-map-dock, .ma-map-alert) :is(button, input, select, summary),
+.ma-map-page .ma-tools-content .ma-region-label,
+.ma-map-page .ma-map-dock .ma-primary-watch,
+.ma-map-page .ma-map-dock .ma-yt-direct,
+.ma-map-page .ma-map-dock .ma-map-list-direct {
+  border-radius: var(--atlas-radius-control);
+}
+
+.ma-map-page .ma-map-controls,
+.ma-map-page .ma-map-dock,
+.ma-map-page .ma-map-controls .ma-tools-content,
+.ma-map-page .ma-map-dock :is(.ma-search-drawer, .ma-camera-card, .ma-panel-host[open]),
+.ma-map-page .ma-map-dock :is(.ma-media-consent, .ma-media-box, .ma-map-poster-action),
+.ma-map-page .ma-map-stage .ma-map-alert,
+.ma-map-page .ma-map-dock > aside.ma-prefecture-empty {
+  border-radius: var(--atlas-radius-panel);
+}
+
+.ma-map-page .ma-map-controls .ma-map-cue,
+.ma-map-page .ma-map-dock .ma-map-poster > :first-child,
+.ma-map-page .ma-map-dock .ma-map-poster-label,
+.ma-map-page .ma-map-canvas :is(.leaflet-tooltip, .leaflet-control-attribution) {
+  border-radius: var(--atlas-radius-inner);
+}
+
+/* These are the existing 28px faces inside independent 32px zoom targets.
+   Keep the transparent bar's geometry and overflow unchanged. */
+.ma-map-page .ma-map-stage .ma-map-canvas .leaflet-control-zoom.leaflet-bar a,
+.ma-map-page .ma-map-stage .ma-map-canvas .leaflet-control-zoom.leaflet-bar a::before {
+  border-radius: var(--atlas-radius-control);
+}
+
+/* Never round the edge-to-edge fullscreen sheet or SVG itself. */
+.pa-atlas .pa-sheet:not(.is-fullscreen),
+.pa-atlas .pa-sheet .pa-picker .pa-picker-panel,
+.pa-atlas .pa-foot {
+  border-radius: var(--atlas-radius-panel);
+}
+
+.pa-atlas .pa-sheet .pa-toolbar .pa-picker .pa-picker-toggle,
+.pa-atlas .pa-sheet .pa-actions button,
+.pa-atlas .pa-heading .pa-directory,
+.pa-atlas .pa-foot :is(.pa-back, .pa-locate, summary),
+.pa-atlas .pa-foot .pa-view select {
+  border-radius: var(--atlas-radius-control);
+}
+
+.pa-atlas .pa-sheet .pa-picker .pa-picker-option {
+  border-radius: var(--atlas-radius-inner);
+}

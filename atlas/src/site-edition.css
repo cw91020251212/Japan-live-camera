@@ -4,6 +4,9 @@
   border-bottom-color: #c7c7be;
 }
 .site-header .brand b { color: #203749; }
+@media (min-width: 761px) {
+  .site-header .brand b { font-size: 1.36rem; }
+}
 
 .site-foot.edition-foot {
   display: block;

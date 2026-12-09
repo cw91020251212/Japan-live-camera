@@ -6,6 +6,7 @@ import './explore-priority.css';
 import './live-cam.css';
 import './share-site.css';
 import './site-edition.css';
+import './interface-corners.css';
 import {bindSiteShare,registerShareCameraIds,shareButtonMarkup} from './share-site';
 import {getGalleryPreferences} from './memory';
 import {bindMemoryControls} from './memory-controls';

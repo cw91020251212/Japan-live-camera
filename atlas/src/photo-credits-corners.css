@@ -1,0 +1,17 @@
+/* Credits is a separate entry point; fallback radii match the app tokens.
+   Source lists and section dividers stay open rather than becoming cards. */
+.photo-credit-page :is(a, button, summary) {
+  border-radius: var(--atlas-radius-control, 8px);
+}
+.photo-credit-page .reading-dialog {
+  border-radius: var(--atlas-radius-panel, 12px);
+}
+.photo-credit-page .reading-inner fieldset label {
+  border-radius: var(--atlas-radius-control, 8px);
+}
+.photo-credit-page .reading-example {
+  border-radius: var(--atlas-radius-inner, 6px);
+}
+.photo-credit-page :is(section, h2)[id]:is(:target, :focus-visible) {
+  border-radius: var(--atlas-radius-inner, 6px);
+}

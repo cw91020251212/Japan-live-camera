@@ -1,0 +1,11 @@
+/* Independently served credits: use app tokens when supplied, local fallbacks otherwise. */
+.audio-credit-page a {
+  border-radius: var(--atlas-radius-control, 8px);
+}
+.audio-credit-page a:focus-visible {
+  outline-offset: 3px;
+}
+/* Round only the focused destination, not every source row's divider. */
+.audio-credit-page li:is(:target, :focus-visible) {
+  border-radius: var(--atlas-radius-inner, 6px);
+}

@@ -1,0 +1,33 @@
+/* Last locality layer: round existing media/control edges, not editorial rules.
+   Keep containers overflow-visible so captions and keyboard outlines stay intact. */
+.pf-page {
+  border-radius: var(--atlas-radius-panel, 12px);
+}
+.pf-page .pf-shortcuts .pf-map-link,
+.pf-page :is(a, button, summary) {
+  border-radius: var(--atlas-radius-control, 8px);
+}
+
+.pf-page .pf-photo {
+  border-radius: var(--atlas-radius-panel, 12px);
+}
+.pf-page .pf-photo-image {
+  border-radius: var(--atlas-radius-panel, 12px) var(--atlas-radius-panel, 12px) 0 0;
+}
+.pf-page .pf-photo-credit {
+  border-radius: 0 0 var(--atlas-radius-panel, 12px) var(--atlas-radius-panel, 12px);
+}
+.pf-page .pf-extra-image {
+  border-radius: var(--atlas-radius-panel, 12px);
+}
+
+/* Open text columns/details keep their straight section dividers. Only the
+   temporary search background or keyboard outline acquires an inner corner. */
+.pf-page [data-travel-target]:is(:target, :focus-visible) {
+  border-radius: var(--atlas-radius-inner, 6px);
+}
+
+/* A failed locality load has controls but no article to scope them beneath. */
+.place-main .error-block :is(a, button) {
+  border-radius: var(--atlas-radius-control, 8px);
+}

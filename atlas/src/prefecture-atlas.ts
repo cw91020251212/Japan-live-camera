@@ -7,6 +7,7 @@ import {bindAtlasViewport, type AtlasView} from './atlas-viewport';
 import {bindPrefecturePicker} from './atlas-pref-picker';
 import {bindAtlasFullscreen} from './atlas-fullscreen';
 import {escapeHtml as esc, icon} from './ui';
+import './map-corners.css';
 
 // Scope is 'all', 'free', a two-digit prefecture code, or a region ID.
 type Bounds = [number,number,number,number];

@@ -23,8 +23,8 @@
   }
   .site-header.map-site-header .brand img { width: 26px; height: 26px; }
   .site-header.map-site-header .brand b {
-    font-size: .8rem;
-    font-weight: 600;
+    font-size: 1rem;
+    font-weight: 700;
     line-height: 1.25;
     letter-spacing: .025em;
     white-space: nowrap;

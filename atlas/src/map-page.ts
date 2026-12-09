@@ -24,6 +24,7 @@ import { mountCameraBasemap } from "./camera-basemap";
 import { addLiveBoundary, fetchLiveBoundary, liveBoundaryBounds } from "./live-boundary";
 import { getPrefectureResource } from "./prefecture-resources";
 import { mapRouteHref, singleRegionPrefecture } from "./place-route";
+import "./map-corners.css";
 
 /** Geographic prefecture vectors and catalog cameras use the same real-world
  * coordinates at every zoom. No raster tiles, road or railway network, geocoding,
