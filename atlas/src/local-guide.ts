@@ -2,11 +2,12 @@ import mascotSourceImages from '../data/mascot-source-images.json';
 import { categoryName } from './local-guide-categories';
 import type { Prefecture } from './regions';
 import { getLocalGuide, type LocalGuide } from './local-guide-data';
-import { createPronunciationPlayer, stopPronunciationWithin } from './pronunciation-player';
-import { getTermPronunciation } from './pronunciation-terms';
+import { createPronunciationPlayer, createTermPronunciationLine, stopPronunciationWithin } from './pronunciation-player';
+import { getTermPronunciations } from './pronunciation-terms';
 import { travelAnchor } from './travel-anchor';
 import { markTravelTarget } from './travel-target';
 import { appendGuideArticlePhoto } from './article-photos';
+import { appendOfficialGuideMedia } from './official-guide-media';
 import './local-guide.css';
 
 const REGION_NAMES: Record<string, string> = {
@@ -49,22 +50,13 @@ function renderItem(code: string, item: Item, source: (label: string, url: strin
   markTravelTarget(entry, travelAnchor('guide', item.title));
   entry.setAttribute('aria-label', clean(item.title));
   entry.append(node('h3', 'lg-item-title', clean(item.title)), node('p', 'lg-item-text', clean(item.text)));
+  const readings = getTermPronunciations(code, clean(item.title))
+    .map(sample => createTermPronunciationLine(sample, clean(item.title)))
+    .filter((reading): reading is HTMLElement => reading !== null);
+  entry.querySelector('h3')!.after(...readings);
   appendGuideArticlePhoto(entry, code, clean(item.title), item.category);
   if (item.destination) entry.dataset.destination = 'true';
   if (clean(item.detail)) entry.append(node('p', 'lg-item-detail', `${categoryName(item.category)} · ${clean(item.detail)}`));
-  const pronunciation = getTermPronunciation(code, clean(item.title));
-  if (pronunciation && /^term-[a-z0-9-]+$(?![\s\S])/.test(pronunciation.id)) {
-    const player = createPronunciationPlayer(pronunciation);
-    if (player) {
-      const reading = node('div', 'lg-term-reading');
-      reading.lang = 'zh-Hant';
-      const japanese = node('span', 'lg-term-japanese', `${pronunciation.ja}・${pronunciation.kana}`);
-      japanese.lang = 'ja';
-      reading.append('日文：', japanese, ' ', player);
-      if (clean(pronunciation.zhGloss)) reading.append(' ', node('span', 'lg-term-gloss', clean(pronunciation.zhGloss)));
-      entry.append(reading);
-    }
-  }
   const credit = node('p', 'lg-item-source');
   credit.append(source(clean(item.sourceLabel), localGuideHttpsUrl(item.url)!));
   const extra = item.extraSource;
@@ -73,6 +65,7 @@ function renderItem(code: string, item: Item, source: (label: string, url: strin
     credit.append(' · ', source(clean(extra?.sourceLabel), extraUrl));
   }
   if (item.category === 'mascot') {
+    appendOfficialGuideMedia(entry, code, clean(item.title), item.category);
     const imagePage = localGuideHttpsUrl((mascotSourceImages as Record<string, string>)[code]);
     if (imagePage && imagePage !== extraUrl && imagePage !== localGuideHttpsUrl(item.url)) {
       credit.append(' · ', citation('看官方角色圖片', imagePage));
@@ -138,18 +131,19 @@ export function renderLocalGuide(pref: Prefecture, guide: LocalGuide, existingSo
     }
     if (categories.size) {
       const more = node('div', 'lg-more');
-      const hint = node('p', 'lg-more-hint', regional ? '先選一區，看看區內景點和交通。跨區路程長，排行程前可先比較車程。' : '更多地方故事，點選類別展開。');
       const status = node('p', 'lg-feedback');
       status.setAttribute('role', 'status');
       status.setAttribute('aria-live', 'polite');
       status.setAttribute('aria-atomic', 'true');
-      more.append(hint);
+      if (regional) more.append(node('p', 'lg-more-hint', '跨區路程長，排行程前可先比較車程。'));
       let index = 0;
       for (const [label, group] of categories) {
         const area = areas.find(area => area.title === label);
         const details = node('details', 'lg-category');
+        details.open = true;
+        let lastOpen = details.open;
         const summary = node('summary', 'lg-summary');
-        const action = node('span', 'lg-toggle-hint', '展開');
+        const action = node('span', 'lg-toggle-hint', '收合');
         action.setAttribute('aria-hidden', 'true');
         summary.append(node('span', 'lg-category-label', area ? label : `${label}（${group.length}）`), action);
         const body = node('div', 'lg-category-items');
@@ -165,6 +159,9 @@ export function renderLocalGuide(pref: Prefecture, guide: LocalGuide, existingSo
         details.append(summary, body);
         details.addEventListener('toggle', () => {
           action.textContent = details.open ? '收合' : '展開';
+          // Native details queues an initial toggle; do not announce every chapter on load.
+          if (details.open === lastOpen) return;
+          lastOpen = details.open;
           status.textContent = details.open ? `已展開${label}，${group.length} 則內容。` : `已收合${label}。`;
           if (!details.open) stopPronunciationWithin(details);
         });

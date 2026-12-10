@@ -10,6 +10,8 @@ export type ArticlePhoto = {
   kind: 'guide' | 'sight';
   title: string;
   photo: PhotoCreditDescriptor & { media?: 'photo' | 'illustration' };
+  /** Independently reviewed physical place in a people story, never a portrait. */
+  context?: { place: string; sourceUrl: string };
   rights: {
     basis: 'open' | 'attribution' | 'official';
     evidence: string;
@@ -22,7 +24,7 @@ export type ArticlePhoto = {
   };
 };
 
-const guides = JSON.parse(guidesJson) as Record<string, { code: string; items: { title: string; category: string }[] }>;
+const guides = JSON.parse(guidesJson) as Record<string, { code: string; items: { title: string; category: string; url: string; extraSource?: { url: string } }[] }>;
 const sights = JSON.parse(sightsJson) as Record<string, { name: string }[]>;
 // Do not re-import an existing original under a different article filename.
 const existingOriginals = new Set<string>();
@@ -86,11 +88,21 @@ export function normalizeArticlePhotos(input: unknown): ArticlePhoto[] {
   const urls = new Set<string>();
   const originals = new Set<string>();
   for (const item of input) {
-    if (!object(item) || !keys(item, ['code', 'kind', 'title', 'photo', 'rights'])
+    if (!object(item) || !keys(item, ['code', 'kind', 'title', 'photo', 'rights', 'context'])
       || !text(item.code) || !/^(?:0[1-9]|[1-3][0-9]|4[0-7])$/.test(item.code)
       || (item.kind !== 'guide' && item.kind !== 'sight') || !text(item.title)) continue;
     const targetCategory = category(item.code, item.kind, item.title);
-    if (!targetCategory || targetCategory === 'people' || targetCategory === 'athlete') continue;
+    if (!targetCategory) continue;
+    const personStory = targetCategory === 'people' || targetCategory === 'athlete';
+    let context: ArticlePhoto['context'];
+    if (personStory || item.context !== undefined) {
+      const venue = item.context;
+      const guide = guides[item.code]?.items.find(entry => entry.title === item.title);
+      if (!personStory || item.kind !== 'guide' || !object(venue) || !keys(venue, ['place', 'sourceUrl']) || !text(venue.place)) continue;
+      const sourceUrl = https(venue.sourceUrl);
+      if (!sourceUrl || !guide || ![guide.url, guide.extraSource?.url].some(url => https(url) === sourceUrl)) continue;
+      context = { place: venue.place.trim(), sourceUrl };
+    }
     const p = item.photo;
     const r = item.rights;
     if (!object(p) || !object(r)
@@ -100,6 +112,7 @@ export function normalizeArticlePhotos(input: unknown): ArticlePhoto[] {
       || !['caption', 'alt', 'author', 'license'].every(key => text(p[key]))
       || !['width', 'height'].every(key => typeof p[key] === 'number' && Number.isSafeInteger(p[key]) && (p[key] as number) > 0)
       || !['open', 'attribution', 'official'].includes(r.basis as string) || !text(r.evidence)) continue;
+    if (context && (!(p.caption as string).includes(context.place) || !(p.alt as string).includes(context.place) || p.media === 'illustration')) continue;
     if (['attributionNote', 'originalTitle'].some(key => p[key] !== undefined && !text(p[key]))
       || p.media !== undefined && !['photo', 'illustration'].includes(p.media as string)
       || r.creditLine !== undefined && !text(r.creditLine)
@@ -120,6 +133,7 @@ export function normalizeArticlePhotos(input: unknown): ArticlePhoto[] {
     targets.add(target); urls.add(p.url); originals.add(sourceUrl);
     result.push({
       code: item.code, kind: item.kind, title: item.title,
+      ...(context ? { context } : {}),
       photo: { url: p.url, caption: (p.caption as string).trim(), alt: (p.alt as string).trim(),
         author: (p.author as string).trim(), sourceUrl, license: p.license as string, licenseUrl,
         width: p.width as number, height: p.height as number,
@@ -136,7 +150,7 @@ export function normalizeArticlePhotos(input: unknown): ArticlePhoto[] {
 }
 const photos = normalizeArticlePhotos(JSON.parse(articleJson));
 export function getArticlePhotos(code: string): ArticlePhoto[] {
-  return photos.filter(item => item.code === code).map(item => ({ ...item, photo: { ...item.photo }, rights: { ...item.rights } }));
+  return photos.filter(item => item.code === code).map(item => ({ ...item, photo: { ...item.photo }, rights: { ...item.rights }, ...(item.context ? { context: { ...item.context } } : {}) }));
 }
 function link(label: string, url: string): HTMLAnchorElement {
   const a = document.createElement('a');

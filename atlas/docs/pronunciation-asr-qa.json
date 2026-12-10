@@ -1,0 +1,204 @@
+{
+  "batches": [
+    {
+      "batch": "batch-00",
+      "text": "陶芸、さっぽろ雪まつり、せんべい汁、津軽塗、青森ねぶた祭、わんこそば、南部鉄器、盛岡さんさ踊り、牛タン、鳴子こけし、仙台七夕まつり、きりたんぽ鍋、大館曲げわっぱ、秋田竿燈まつり、芋煮",
+      "duration": 30.8,
+      "asrLanguageLabel": "jpn"
+    },
+    {
+      "batch": "batch-01",
+      "text": "平清水焼、山形花笠まつり、喜多方ラーメン、土湯こけし、相馬のまおい、あんこう鍋、笠間焼、水戸の梅まつり、宇都宮餃子、益子焼、鹿沼秋祭り、水沢うどん、高崎だるま、高崎まつり、うなぎの蒲焼き",
+      "duration": 33.96,
+      "asrLanguageLabel": "jpn"
+    },
+    {
+      "batch": "batch-02",
+      "text": "盆栽、秩父夜祭り、なめろう、房総の村、佐原の大祭、江戸切子、三社祭、マグロ、箱根寄木細工、湘南平塚七夕祭り、へぎそば、燕市産業資料館、長岡まつり大花火大会、富山湾ずし、鈴。",
+      "duration": 27.92,
+      "asrLanguageLabel": "jpn"
+    },
+    {
+      "batch": "batch-03",
+      "text": "おわら風の盆、治部煮、九谷焼、金沢百万石祭り、越前ガニ、越前和紙、三国祭、ほうとう、甲州印伝、河口湖湖上祭、戸隠そば、木曽漆器、諏訪湖祭湖上花火大会、飛騨牛、美濃和紙",
+      "duration": 29.2,
+      "asrLanguageLabel": "jpn"
+    },
+    {
+      "batch": "batch-04",
+      "text": "高山祭り、桜えび、駿河竹千筋細工、浜松祭り、ひつまぶし、犬山祭り、松阪牛、四日市番子焼き、桑名しど里祭り、近江牛、信楽焼、大津祭り、宇治茶、丹後ちりめん、たこ焼き。",
+      "duration": 23.2,
+      "asrLanguageLabel": "jpn"
+    },
+    {
+      "batch": "batch-05",
+      "text": "堺うちわもの、天神祭、明石焼き、丹波立食い焼き、灘のけんか祭り、柿の葉寿司、茶せん、若草山焼き、和歌山ラーメン、紀州漆器、那智のおおぎ祭り、松葉ガニ、因州和紙、鳥取しゃんしゃん祭り、出雲そば",
+      "duration": 28.56,
+      "asrLanguageLabel": "jpn"
+    },
+    {
+      "batch": "batch-06",
+      "text": "石州和紙、石見神楽、ばらずし、ジーンズ、裏茶、お好み焼き、熊野筆、広島フラワーフェスティバル、服、大内塗、山口七夕提灯祭り、徳島ラーメン、藍染、阿波踊り、讃岐うどん。",
+      "duration": 25,
+      "asrLanguageLabel": "jpn"
+    },
+    {
+      "batch": "batch-07",
+      "text": "丸亀うちわ、丸亀お城祭り、宇和島鯛めし、今治タオル、新居浜太鼓祭り、カツオのたたき、土佐和紙、よさこい祭り、屋台、小石原焼、博多祇園山笠、イカの活き造り、有田焼、唐津くんち、ちゃんぽん、チーズ、ちくわ",
+      "duration": 31.64,
+      "asrLanguageLabel": "jpn"
+    },
+    {
+      "batch": "batch-08",
+      "text": "波佐見焼。長崎くんち。馬刺し。山鹿灯籠。山鹿灯籠祭り。地獄蒸し。小鹿田焼。日田祇園祭り。チキン南蛮。綾国際クラフトの城。高千穂神楽。黒豚しゃぶしゃぶ。薩摩切子。おはら祭り。ぶくぶく茶。",
+      "duration": 44.76,
+      "asrLanguageLabel": "jpn"
+    },
+    {
+      "batch": "batch-09",
+      "text": "つぼやき、那覇大綱引き、きゅんちゃん、いくべえ、わんこ兄弟、むすび丸、んだっち、きてけろくん、きびたん、フレアちゃん、とちまるくん、ぐんまちゃん、コバトン、さいたまっち、チーバくん",
+      "duration": 28.72,
+      "asrLanguageLabel": "jpn"
+    },
+    {
+      "batch": "batch-10",
+      "text": "ゆりいと、金川金太郎、とっきっき、きときと君、百万さん、はぴりゅう、竹田ひしまる、あるくま、みなも、ふじっぴー、ひでっち、とこまる、うおーたん、まゆまろ、もずやん",
+      "duration": 23.8,
+      "asrLanguageLabel": "jpn"
+    },
+    {
+      "batch": "batch-11",
+      "text": "はばたん、せんとくん、きーちゃん、とりぴー、しまねっこ、ももっち、うらっち、広島清盛、ちょるる、すだちくん、親切な青鬼くん、みきゃん、くろしおくん、えことん、壺侍",
+      "duration": 24.6,
+      "asrLanguageLabel": "jpn"
+    },
+    {
+      "batch": "batch-12",
+      "text": "つぼにゃん、がんばくん、らんばちゃん、くまもん、めじろん、ひーくん、むーちゃん、かーくん、ぐりぶーファミリー、花笠まはえ、まはろー、付知峡、郡上おどり。",
+      "duration": 21.12,
+      "asrLanguageLabel": "jpn"
+    },
+    {
+      "batch": "batch-13",
+      "text": "ラーメン、味噌、醤油、塩、麺、豚骨、スープ、餃子、うどん、そば、天ぷら、牛肉、羊肉、豚肉、刺身。",
+      "duration": 27.92,
+      "asrLanguageLabel": "jpn"
+    },
+    {
+      "batch": "batch-14",
+      "text": "寿司、海鮮、野菜、卵、ご飯、鍋、炭火、蒲焼き、アンコウ、煎餅、海苔、生姜、茶、抹茶、煎茶。",
+      "duration": 18.56,
+      "asrLanguageLabel": "zho"
+    },
+    {
+      "batch": "batch-15",
+      "text": "玉露、酒、ワイン、こんにゃく、カツオ、イカ、エビ、カニ、タイ、うなぎ、タコ、牡蠣、酢、陶器、磁器。",
+      "duration": 18,
+      "asrLanguageLabel": "jpn"
+    },
+    {
+      "batch": "batch-16",
+      "text": "漆器、和紙、木彫り、木工、織物、絞り、筆、竹、ガラス、切子、絵付け、ろくろ、手すき、香炉、はがき。",
+      "duration": 30.96,
+      "asrLanguageLabel": "jpn"
+    },
+    {
+      "batch": "batch-17",
+      "text": "祭り、花火、太鼓、提灯、神楽、踊り、山車、神社、城、天守、石垣、庭園、桜、紅葉、新緑。",
+      "duration": 23.68,
+      "asrLanguageLabel": "jpn"
+    },
+    {
+      "batch": "batch-18",
+      "text": "温泉、渓谷、滝、川、湖、海、島、橋、博物館、資料館、美術館、工房、足湯、遊歩道、散歩。",
+      "duration": 22.4,
+      "asrLanguageLabel": "jpn"
+    },
+    {
+      "batch": "batch-19",
+      "text": "雪。郷土料理。すき焼き。しゃぶしゃぶ",
+      "duration": 7.2,
+      "asrLanguageLabel": "zho"
+    }
+  ],
+  "representativeExportedClips": {
+    "ids": [
+      "term-d4c69a8b18bc",
+      "term-18e341b54f52",
+      "term-fc8615d5407f",
+      "term-3c3ab1b1f30f",
+      "term-c81423dc483f",
+      "term-2faba455e81a",
+      "term-9d51fa8bdab4",
+      "term-9f544a82509e",
+      "term-25f133600c7f",
+      "term-2c23d5d99e59",
+      "term-e9a00858d6bb",
+      "term-85e9e2618673",
+      "term-b39a9bb35661",
+      "term-b9162f1cb4a4",
+      "term-8d2237ece668"
+    ],
+    "expectedJapanese": [
+      "ラーメン",
+      "喜多方ラーメン",
+      "徳島ラーメン",
+      "和歌山ラーメン",
+      "美濃和紙",
+      "付知峡",
+      "郡上おどり",
+      "飛騨牛",
+      "富山湾鮨",
+      "堺打刃物",
+      "楮",
+      "壺屋焼",
+      "ちゃんぽん",
+      "くまモン",
+      "むすび丸"
+    ]
+  },
+  "representativeTranscript": {
+    "duration": 44.413,
+    "language": "jpn",
+    "segments": [
+      {
+        "start": 0.36,
+        "end": 10.38,
+        "text": "ラーメン。喜多方ラーメン。徳島ラーメン。和歌山ラー"
+      },
+      {
+        "start": 10.38,
+        "end": 21.38,
+        "text": "メン。美濃和紙。付知峡。郡上踊り。飛"
+      },
+      {
+        "start": 21.38,
+        "end": 34.24,
+        "text": "騨牛。富山湾ずし。境内刃物。香象。壺"
+      },
+      {
+        "start": 34.24,
+        "end": 42.56,
+        "text": "屋焼。ちゃんぽん。くまモン。むすび丸。"
+      }
+    ],
+    "full_text": "ラーメン。喜多方ラーメン。徳島ラーメン。和歌山ラーメン。美濃和紙。付知峡。郡上踊り。飛騨牛。富山湾ずし。境内刃物。香象。壺屋焼。ちゃんぽん。くまモン。むすび丸。"
+  },
+  "focusedCraftRegenerationTranscript": {
+    "duration": 6.24,
+    "language": "eng",
+    "segments": [
+      {
+        "start": 0.28,
+        "end": 5.88,
+        "text": "堺打刃物、コウゾ、壺屋焼"
+      }
+    ],
+    "full_text": "堺打刃物、コウゾ、壺屋焼"
+  },
+  "nativeHumanReview": false,
+  "limitations": [
+    "ASR substitutes kanji or near-homophones for some short words. It does not independently verify pitch accent.",
+    "No native-human listening review performed."
+  ]
+}

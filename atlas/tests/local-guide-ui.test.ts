@@ -69,21 +69,46 @@ describe('local guide visitor UI', () => {
     expect(facts.querySelector<HTMLAnchorElement>('a[href="https://example.jp/access"]')?.rel).toContain('noopener');
   });
 
-  it('collapses only remaining nonempty categories and supplies native toggle feedback', () => {
+  it('opens remaining nonempty categories by default and supplies native toggle feedback', () => {
     render();
     const details = Array.from(root.querySelectorAll<HTMLDetailsElement>('details'));
     expect(details).toHaveLength(8);
-    expect(details.every(detail => !detail.open && detail.querySelector('.lg-item'))).toBe(true);
+    expect(details.every(detail => detail.open && detail.querySelector('.lg-item'))).toBe(true);
     expect(details.map(detail => detail.querySelector('.lg-category-label')?.textContent)).toEqual(['祭典（1）', '四季（1）', '飲食（1）', '工藝（1）', '城郭古蹟（1）', '歷史（1）', '人物（1）', '散步（1）']);
     const first = details[0];
     const summary = first.querySelector('summary')!;
     expect(root.querySelector(`#${summary.getAttribute('aria-controls')}`)).toBe(first.querySelector('.lg-category-items'));
+    expect(summary.textContent).toContain('收合');
+    expect(root.querySelector('[role="status"]')?.textContent).toBe('');
+    first.open = false; first.dispatchEvent(new Event('toggle'));
+    expect(summary.textContent).toContain('展開');
     first.open = true; first.dispatchEvent(new Event('toggle'));
     expect(summary.textContent).toContain('收合');
     expect(root.querySelector('[role="status"]')?.textContent).toBe('已展開祭典，1 則內容。');
     first.open = false; first.dispatchEvent(new Event('toggle'));
     expect(summary.textContent).toContain('展開');
     expect(root.querySelector('[role="status"]')?.textContent).toBe('已收合祭典。');
+  });
+
+  it('keeps initial native toggle events silent and preserves a clicked closed chapter during scroll', async () => {
+    render();
+    const chapters = Array.from(root.querySelectorAll<HTMLDetailsElement>('details.lg-category'));
+    expect(root.querySelector('.lg-more-hint')).toBeNull();
+    await new Promise(resolve => setTimeout(resolve, 20));
+    expect(root.querySelector('[role="status"]')?.textContent).toBe('');
+    chapters.forEach(chapter => chapter.dispatchEvent(new Event('toggle')));
+    expect(root.querySelector('[role="status"]')?.textContent).toBe('');
+    const chapter = chapters[0];
+    chapter.querySelector('summary')!.click();
+    await vi.waitFor(() => expect(chapter.querySelector('.lg-toggle-hint')?.textContent).toBe('展開'));
+    expect(chapter.open).toBe(false);
+    window.dispatchEvent(new Event('scroll'));
+    window.dispatchEvent(new Event('resize'));
+    expect(chapter.open).toBe(false);
+    expect(chapters.slice(1).every(detail => detail.open)).toBe(true);
+    chapter.querySelector('summary')!.click();
+    await vi.waitFor(() => expect(chapter.querySelector('.lg-toggle-hint')?.textContent).toBe('收合'));
+    expect(chapter.open).toBe(true);
   });
 
   it('does not duplicate highlights and omits empty disclosure headings', () => {

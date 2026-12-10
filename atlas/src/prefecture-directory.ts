@@ -3,6 +3,7 @@ import './prefecture-directory.css';
 import {PREFECTURES} from './regions';
 import {escapeHtml as esc, icon} from './ui';
 import {directoryContext, prefectureAtlasHref} from './directory-context';
+import {createJapaneseReading, createPronunciationPlayer, getPrefecturePronunciation, stopPronunciationWithin} from './pronunciation-player';
 
 export const CHAPTERS = [
   {id:'north', label:'北海道・東北', regions:['hokkaido','tohoku'], note:'從北海道出發，沿東北一路向南。'},
@@ -60,7 +61,16 @@ export function mountPrefectureDirectory(container:HTMLElement){
     container.querySelector('.directory-status')!.textContent=query.trim()?`「${query}」：${matches.length} 個都道府縣`:`第 ${index+1} / 7 篇 · ${matches.length} 個都道府縣`;
     container.querySelector<HTMLDetailsElement>('details')!.open=!!query.trim();
     prev.disabled=index===0;next.disabled=index===CHAPTERS.length-1;
-    list.innerHTML=matches.map(p=>`<li><a href="/places/${p.code}?${esc(new URLSearchParams({area,...(query.trim()?{find:query}: {})}).toString())}"><span class="prefecture-name"><strong>${esc(p.zh)}</strong></span>${icon('right',20)}</a></li>`).join('');
+    stopPronunciationWithin(list);
+    list.innerHTML=matches.map(p=>`<li><a href="/places/${p.code}?${esc(new URLSearchParams({area,...(query.trim()?{find:query}: {})}).toString())}"><span class="prefecture-name"><strong>${esc(p.zh)}</strong></span></a><span class="prefecture-chevron" aria-hidden="true">${icon('right',20)}</span></li>`).join('');
+    matches.forEach((p,index)=>{
+      const row=list.children[index] as HTMLElement;
+      const sample=getPrefecturePronunciation(p.code);
+      if(!sample)return;
+      row.querySelector('.prefecture-name')!.append(createJapaneseReading(sample,p.zh));
+      const player=createPronunciationPlayer(sample);
+      if(player){player.classList.add('pronunciation-compact');row.querySelector('.prefecture-chevron')!.before(player);}
+    });
     if(!matches.length)list.innerHTML='<li class="directory-empty">找不到相符縣名。試試「東京」或「沖繩」。</li>';
     const textSearch=container.querySelector<HTMLAnchorElement>('.directory-text-search')!;
     textSearch.hidden=!!matches.length || !query.trim();

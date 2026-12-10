@@ -162,7 +162,7 @@ export function bindGuideInlinePhotos(page: HTMLElement, code: string, photos: r
     for (const entry of entries) {
       if (personEntries.has(entry)) { create(entry); continue; }
       if (!open(entry)) {
-        mounted.get(entry)?.remove(); mounted.delete(entry);
+        // Native disclosure hides mounted content; retain it rather than remounting on every toggle.
         pending.delete(entry); observer?.unobserve(entry);
       } else if (!mounted.has(entry)) {
         pending.add(entry); observer?.observe(entry);

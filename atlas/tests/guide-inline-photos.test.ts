@@ -67,7 +67,7 @@ beforeEach(() => {
 afterEach(() => { dispose?.(); dispose = undefined; bindTravelTargets(root, null); root.remove(); vi.unstubAllGlobals(); vi.restoreAllMocks(); });
 
 describe('progressive reading photos', () => {
-  it('keeps nonpeople scenery canonical and creates progressive reading copies only while expanded', () => {
+  it('keeps nonpeople scenery canonical and mounts progressive reading copies once when expanded', () => {
     const shots = [photo('人物故事', 1), photo('人物故事', 2)];
     const entry = setup(shots, true, '人物故事', 'walk');
     dispose = bindGuideInlinePhotos(page, '13', shots, {});
@@ -86,10 +86,12 @@ describe('progressive reading photos', () => {
     expect(figure.querySelector('a.pf-extra-license')?.getAttribute('href')).toBe(shots[0].licenseUrl);
     expect(figure.querySelector('img')!.height).toBe(900);
     unique();
+    const block = entry.querySelector('.lg-inline-photos');
     toggle(entry, false);
-    expect(entry.querySelector('.lg-inline-photos')).toBeNull();
-    expect(page.querySelectorAll('img')).toHaveLength(2);
+    expect(entry.querySelector('.lg-inline-photos')).toBe(block);
+    expect(page.querySelectorAll('img')).toHaveLength(4);
     toggle(entry, true); visible(entry);
+    expect(entry.querySelector('.lg-inline-photos')).toBe(block);
     expect(entry.querySelectorAll('img')).toHaveLength(2); unique();
   });
 
@@ -209,6 +211,36 @@ describe('progressive reading photos', () => {
     dispose(); dispose = bindGuideInlinePhotos(page, '13', shots);
     expect(page.querySelectorAll('img')).toHaveLength(1);
     expect(entry.contains(canonical)).toBe(true);
+    unique();
+  });
+
+  it('mounts an already-open legacy image once on measured scroll, never while unseen or manually closed', async () => {
+    vi.stubGlobal('IntersectionObserver', undefined);
+    const shots = [photo('地方特色', 1)];
+    const entry = setup(shots, true, '地方特色', 'walk');
+    entry.closest('details')!.open = true;
+    const rect = vi.spyOn(entry, 'getBoundingClientRect');
+    rect.mockReturnValue({ width: 600, height: 300, top: 4000, bottom: 4300 } as DOMRect);
+    dispose = bindGuideInlinePhotos(page, '13', shots);
+    await new Promise(resolve => setTimeout(resolve, 50));
+    expect(entry.querySelector('img')).toBeNull();
+    toggle(entry, false);
+    rect.mockReturnValue({ width: 600, height: 300, top: 100, bottom: 400 } as DOMRect);
+    window.dispatchEvent(new Event('scroll'));
+    await new Promise(resolve => setTimeout(resolve, 50));
+    expect(entry.closest('details')!.open).toBe(false);
+    expect(entry.querySelector('img')).toBeNull();
+    toggle(entry, true);
+    await vi.waitFor(() => expect(entry.querySelector('img')).not.toBeNull());
+    const image = entry.querySelector('img');
+    toggle(entry, false);
+    window.dispatchEvent(new Event('scroll'));
+    expect(entry.closest('details')!.open).toBe(false);
+    toggle(entry, true);
+    window.dispatchEvent(new Event('scroll'));
+    await new Promise(resolve => setTimeout(resolve, 50));
+    expect(entry.querySelectorAll('img')).toHaveLength(1);
+    expect(entry.querySelector('img')).toBe(image);
     unique();
   });
 

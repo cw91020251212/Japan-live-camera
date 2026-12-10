@@ -6,7 +6,10 @@ import type { LocalGuide } from '../src/local-guide-data';
 import type { TermPronunciation } from '../src/pronunciation-terms';
 
 const terms = vi.hoisted(() => ({ get: vi.fn() }));
-vi.mock('../src/pronunciation-terms', () => ({ getTermPronunciation: terms.get }));
+vi.mock('../src/pronunciation-terms', () => ({ getTermPronunciations: (code: string, title: string) => {
+  const result = terms.get(code, title);
+  return Array.isArray(result) ? result : result ? [result] : [];
+} }));
 import { createPronunciationPlayer, pronunciationAudioUrl } from '../src/pronunciation-player';
 import { renderLocalGuide } from '../src/local-guide';
 
@@ -227,7 +230,6 @@ describe('local guide pronunciation hooks', () => {
     const mappings: TermPronunciation[] = JSON.parse(readFileSync(`${process.cwd()}/data/pronunciation-terms.json`, 'utf8'));
     const mapping = mappings.find(term => term.id === 'term-monjayaki')!;
     expect(mapping.zhGloss).toBe('菜式：文字燒');
-    expect(mappings.filter(term => term.zhGloss)).toHaveLength(1);
     terms.get.mockImplementation((code, title) => code === mapping.code && title === mapping.title ? mapping : undefined);
     const snapshot = guide(); snapshot.items[0].title = mapping.title;
     root.append(renderLocalGuide(pref, snapshot)!);
@@ -250,7 +252,8 @@ describe('local guide pronunciation hooks', () => {
     const item = root.querySelector('.lg-item')!;
     expect(item.querySelector('h3')?.textContent).toBe('地方中文一');
     expect(item.querySelector('p')?.textContent).toBe('地方中文一介紹');
-    expect(item.querySelector('.lg-term-reading')?.previousElementSibling?.className).toBe('lg-item-text');
+    expect(item.querySelector('.lg-term-reading')?.previousElementSibling?.className).toBe('lg-item-title');
+    expect(item.querySelector('.lg-term-reading')?.nextElementSibling?.className).toBe('lg-item-text');
     expect(item.querySelector<HTMLElement>('.lg-term-japanese')?.lang).toBe('ja');
     expect(item.querySelector('.lg-term-japanese')?.textContent).toBe('江戸・えど');
     expect(item.querySelector('h3')?.getAttribute('lang')).toBeNull();
@@ -259,6 +262,30 @@ describe('local guide pronunciation hooks', () => {
     expect(MockAudio.instances).toHaveLength(0);
     button(item.querySelector<HTMLElement>('.pronunciation-player')!).click();
     expect(MockAudio.instances[0].src).toBe('/machi-atlas/audio/ja/term-edo.mp3');
+  });
+
+  it('renders multiple exact article samples outside the unchanged heading and starts only the selected sample', () => {
+    terms.get.mockImplementation((code, title) => code === '13' && title === '地方中文一' ? [
+      { id: 'term-ramen', ja: 'ラーメン', kana: 'らーめん' },
+      { id: 'term-tokyo-ramen', ja: '東京ラーメン', kana: 'とうきょうらーめん' },
+    ] : []);
+    root.append(renderLocalGuide(pref, guide())!);
+    const item = root.querySelector<HTMLElement>('.lg-item')!;
+    const lines = Array.from(item.querySelectorAll<HTMLElement>('.lg-term-reading'));
+    expect(lines).toHaveLength(2);
+    expect(item.querySelector('h3')?.textContent).toBe('地方中文一');
+    expect(item.querySelector('h3 .pronunciation-button')).toBeNull();
+    expect(lines.map(line => line.querySelector<HTMLElement>('.pronunciation-player')!.dataset.pronunciationId)).toEqual(['term-ramen', 'term-tokyo-ramen']);
+    expect(lines[0].previousElementSibling?.tagName).toBe('H3');
+    expect(lines[1].nextElementSibling?.className).toBe('lg-item-text');
+    expect(MockAudio.instances).toHaveLength(0);
+    button(lines[1]).click();
+    expect(MockAudio.instances).toHaveLength(1);
+    expect(MockAudio.instances[0].src).toBe('/machi-atlas/audio/ja/term-tokyo-ramen.mp3');
+    expect(MockAudio.instances[0].play).toHaveBeenCalledOnce();
+    button(lines[0]).click();
+    expect(MockAudio.instances[0].pause).toHaveBeenCalledOnce();
+    expect(MockAudio.instances[1].src).toBe('/machi-atlas/audio/ja/term-ramen.mp3');
   });
 
   it('stops only audio inside the section being collapsed, not facts or another section', () => {

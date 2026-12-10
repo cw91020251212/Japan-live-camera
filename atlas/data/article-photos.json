@@ -1819,5 +1819,3329 @@
       "evidence": "Original researcher explicitly documented this exact CC0 alternative in /tmp/atlas-illustrate/results/19/entries.json; complete original File HTML /tmp/atlas-illustrate/results/19/fujiq-source.html, revision 1304221881. File identifies Fuji-Q Highland and Priscilla Du Preez; original source https://unsplash.com/photos/FOsina4f7qM; explicit Unsplash pre-2017-06-05 CC0 dedication. EXIF DateTimeOriginal 2014-07-05; 2016-06-12 is source metadata date, not claimed as capture date. Browser fetched unmodified JPEG 4288×2848, 5505820 bytes, SHA-1 4479a9bd940122ce89bfe7d0cb5d248b9bb3ba4f exactly matches cached File metadata. Original byte extraction evidence: /home/ubuntu/console_outputs/exec_result_2026-12-09_23-51-43_457.txt. Visually confirmed exact Takabisha coaster, not unrelated park or retired ride.",
       "termsUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
     }
+  },
+  {
+    "code": "01",
+    "kind": "guide",
+    "title": "江別市陶藝藝術中心",
+    "photo": {
+      "url": "/photos/article-01-0196d233d17f.webp",
+      "caption": "江別市陶藝藝術中心的磚造館舍與入口廣場。",
+      "alt": "紅磚色館舍中央有尖頂塔樓，入口前設陶藝藝術中心石牌。",
+      "author": "禁樹なずな",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ebetsu_City_Ceramic_Art_Center.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 900,
+      "height": 596,
+      "originalTitle": "Ebetsu City Ceramic Art Center.jpg",
+      "attributionNote": "保留全幅；縮小並轉為 WebP，未裁切。"
+    },
+    "rights": {
+      "basis": "attribution",
+      "evidence": "2024年10月26日攝影；來源頁載明作者自行拍攝與CC BY-SA 4.0，須署名、附授權及修改說明；若改作相片須同授權。透過圖片搜尋取得同一Wikimedia正式960px縮圖，非第三方裝飾圖，原始File頁已核對。",
+      "termsUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+  },
+  {
+    "code": "01",
+    "kind": "guide",
+    "title": "舊花田家番屋",
+    "photo": {
+      "url": "/photos/article-01-543461e1cae7.webp",
+      "caption": "舊花田家番屋的木造外觀，門前掛有鯉魚旗。",
+      "alt": "道路對側的舊花田家番屋，寬大屋頂前排列鯉魚旗。",
+      "author": "Ippukucho",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:HanadakeBanya.JPG",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "width": 900,
+      "height": 675,
+      "originalTitle": "HanadakeBanya.JPG",
+      "attributionNote": "保留全幅；縮小並轉為 WebP，未裁切。"
+    },
+    "rights": {
+      "basis": "attribution",
+      "evidence": "2015年4月29日攝影；作者Ippukucho自行拍攝，原始File頁授權CC BY 3.0，需署名、授權連結及修改說明。正確辨認木造雙層番屋，非新建道之驛館舍；由圖片搜尋取得同一Wikimedia正式960px縮圖。",
+      "termsUrl": "https://creativecommons.org/licenses/by/3.0/"
+    }
+  },
+  {
+    "code": "01",
+    "kind": "sight",
+    "title": "五稜郭塔",
+    "photo": {
+      "url": "/photos/article-01-85c6a320a5c8.webp",
+      "caption": "從五稜郭公園望向五稜郭塔。",
+      "alt": "公園樹木之間可見五稜郭塔的白色塔身與觀景層。",
+      "author": "whity（whitefield_d；EXIF: daisuke shirono）",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Goryokaku_Tower_-_Sep_27%2C_2022.jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "width": 900,
+      "height": 600,
+      "originalTitle": "Goryokaku Tower - Sep 27, 2022.jpg",
+      "attributionNote": "保留全幅；縮小並轉為 WebP，未裁切。"
+    },
+    "rights": {
+      "basis": "attribution",
+      "evidence": "原始Commons頁連至作者Flickr照片52703817557，標示whity及CC BY 2.0；Flickr授權經FlickreviewR於2023年6月10日核對。直接從原始頁記載的staticflickr原檔URL下載，回傳1024×683可解碼實檔。需署名、授權及修改說明。另有官方配布替代 goryokaku-official.jpg 及其detail/metadata，可依同一觀光WEB條款使用。",
+      "termsUrl": "https://creativecommons.org/licenses/by/2.0/"
+    }
+  },
+  {
+    "code": "03",
+    "kind": "guide",
+    "title": "盛岡三颯舞",
+    "photo": {
+      "url": "/photos/article-03-8deefc598824.webp",
+      "caption": "盛岡三颯舞的舞者抱着太鼓列隊表演。",
+      "alt": "穿黃橙色浴衣的三颯舞舞者在街道上抱着紅色太鼓。",
+      "author": "Ümit Yaldiz",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sansa_Odori_2.JPG",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "width": 500,
+      "height": 522,
+      "originalTitle": "File:Sansa_Odori_2.JPG",
+      "attributionNote": "轉為 WebP，未裁切。"
+    },
+    "rights": {
+      "basis": "attribution",
+      "evidence": "已開啟該原始File頁核對主題、作者及資產授權；不是Commons結構化資料的CC0。",
+      "termsUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+    }
+  },
+  {
+    "code": "03",
+    "kind": "guide",
+    "title": "北山崎展望台散步路線",
+    "photo": {
+      "url": "/photos/article-03-0b59ba952819.webp",
+      "caption": "北山崎的海岸斷崖與岩島（2007年）。",
+      "alt": "覆有綠樹的北山崎斷崖與海中的岩島。",
+      "author": "Junpei Satoh",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kitayamasaki.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "width": 737,
+      "height": 550,
+      "originalTitle": "File:Kitayamasaki.jpg",
+      "attributionNote": "轉為 WebP，未裁切。"
+    },
+    "rights": {
+      "basis": "attribution",
+      "evidence": "已開啟該原始File頁核對主題、作者及資產授權；不是Commons結構化資料的CC0。",
+      "termsUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+    }
+  },
+  {
+    "code": "03",
+    "kind": "sight",
+    "title": "龍泉洞",
+    "photo": {
+      "url": "/photos/article-03-f89b41b97379.webp",
+      "caption": "龍泉洞的地下湖與洞內岩壁（2003年）。",
+      "alt": "燈光下呈藍綠色的龍泉洞地下湖，周圍是岩壁。",
+      "author": "Ans (Ans~jawiki)",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ryusendo2.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "width": 640,
+      "height": 480,
+      "originalTitle": "File:Ryusendo2.jpg",
+      "attributionNote": "轉為 WebP，未裁切。"
+    },
+    "rights": {
+      "basis": "attribution",
+      "evidence": "已開啟該原始File頁核對主題、作者及資產授權；不是Commons結構化資料的CC0。",
+      "termsUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+    }
+  },
+  {
+    "code": "03",
+    "kind": "sight",
+    "title": "淨土之濱",
+    "photo": {
+      "url": "/photos/article-03-9e7fdb688f08.webp",
+      "caption": "淨土之濱的白色卵石海岸與岩壁（2020年）。",
+      "alt": "白色卵石海灘旁的淨土之濱岩壁與松樹。",
+      "author": "Raita Futo",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jodogahama_Beach_(51971050948).jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "width": 900,
+      "height": 600,
+      "originalTitle": "File:Jodogahama_Beach_(51971050948).jpg",
+      "attributionNote": "保留全幅；縮小並轉為 WebP，未裁切。"
+    },
+    "rights": {
+      "basis": "attribution",
+      "evidence": "已開啟該原始File頁核對主題、作者及資產授權；不是Commons結構化資料的CC0。",
+      "termsUrl": "https://creativecommons.org/licenses/by/2.0/"
+    }
+  },
+  {
+    "code": "05",
+    "kind": "guide",
+    "title": "大曲花火競技大會",
+    "photo": {
+      "url": "/photos/article-05-878348df6153.webp",
+      "caption": "2014年大曲全國花火競技大會的大會花火。",
+      "alt": "大曲花火競技大會夜空中綻放的煙火。",
+      "author": "KANSEI（河田 貫成）",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E5%A4%A7%E4%BC%9A%E6%8F%90%E4%BE%9B%E8%8A%B1%E7%81%AB%EF%BC%882014%EF%BC%89.JPG",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 900,
+      "height": 600,
+      "originalTitle": "大会提供花火（2014）.JPG",
+      "attributionNote": "保留全幅；縮小並轉為 WebP，未裁切。"
+    },
+    "rights": {
+      "basis": "attribution",
+      "evidence": "原始File頁明列2014-08-23、Own work、作者KANSEI、CC BY-SA 4.0。已下載原始5184×3456 JPEG並可解碼。須署名、附授權連結、標示修改；改作採相同或相容授權。",
+      "termsUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+  },
+  {
+    "code": "05",
+    "kind": "guide",
+    "title": "中島台・獅子鼻濕原",
+    "photo": {
+      "url": "/photos/article-05-a8ec1b422673.webp",
+      "caption": "中島台森林中的山毛櫸巨木「あがりこ大王」（2016年）。",
+      "alt": "中島台あがりこ大王粗大而分岔的樹幹，周圍有木棧道。",
+      "author": "8-Forest",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Agariko-daiou_001.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 900,
+      "height": 506,
+      "originalTitle": "Agariko-daiou 001.jpg",
+      "attributionNote": "保留全幅；縮小並轉為 WebP，未裁切。"
+    },
+    "rights": {
+      "basis": "attribution",
+      "evidence": "原始File頁具名標明主體，拍攝日2016-09-03，Own work，作者8-Forest、CC BY-SA 4.0。下載File頁列出的1280px官方JPEG縮圖並可解碼，已目視確認。需署名、授權連結、標示修改；改作採相同或相容授權。",
+      "termsUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+  },
+  {
+    "code": "05",
+    "kind": "guide",
+    "title": "Wappa Building 曲木器製作體驗",
+    "photo": {
+      "url": "/photos/article-05-b50f7797f134.webp",
+      "caption": "大館市的 Wappa Building 外觀（2018年）。",
+      "alt": "大館 Wappa Building 白色館舍外牆及「わっぱビルヂング」招牌。",
+      "author": "掬茶",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Wappa_Building.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 900,
+      "height": 506,
+      "originalTitle": "Wappa Building.jpg",
+      "attributionNote": "保留全幅；縮小並轉為 WebP，未裁切。"
+    },
+    "rights": {
+      "basis": "attribution",
+      "evidence": "原始File頁具名標明主體，拍攝日2018-10-21，Own work，作者掬茶、CC BY-SA 4.0。下載File頁列出的1280px官方JPEG縮圖並可解碼，已目視確認。需署名、授權連結、標示修改；改作採相同或相容授權。",
+      "termsUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+  },
+  {
+    "code": "05",
+    "kind": "guide",
+    "title": "千秋公園久保田城跡",
+    "photo": {
+      "url": "/photos/article-05-2874824524e5.webp",
+      "caption": "千秋公園內復原的久保田城御隅櫓（2018年）。",
+      "alt": "綠樹環繞久保田城御隅櫓，白牆上層有紅色欄杆。",
+      "author": "掬茶",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Osumi-Yagura_of_Kubota-Castle_20180520.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 900,
+      "height": 675,
+      "originalTitle": "Osumi-Yagura of Kubota-Castle 20180520.jpg",
+      "attributionNote": "保留全幅；縮小並轉為 WebP，未裁切。"
+    },
+    "rights": {
+      "basis": "attribution",
+      "evidence": "原始File頁具名標明主體，拍攝日2018-05-20，Own work，作者掬茶、CC BY-SA 4.0。下載File頁列出的1280px官方JPEG縮圖並可解碼，已目視確認。需署名、授權連結、標示修改；改作採相同或相容授權。",
+      "termsUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+  },
+  {
+    "code": "05",
+    "kind": "sight",
+    "title": "抱返溪谷",
+    "photo": {
+      "url": "/photos/article-05-5e825b0ce5bc.webp",
+      "caption": "從神之岩橋望向抱返溪谷的秋色（2020年11月）。",
+      "alt": "抱返溪谷河床與兩岸紅黃相間的秋葉。",
+      "author": "掬茶",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:View_of_Dakigaeri_Gorge_from_Kami-no-iwahashi_Bridge.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 900,
+      "height": 510,
+      "originalTitle": "View of Dakigaeri Gorge from Kami-no-iwahashi Bridge.jpg",
+      "attributionNote": "保留全幅；縮小並轉為 WebP，未裁切。"
+    },
+    "rights": {
+      "basis": "attribution",
+      "evidence": "原始File頁具名標明主體，拍攝日2020-11-01，Own work，作者掬茶、CC BY-SA 4.0。下載File頁列出的1280px官方JPEG縮圖並可解碼，已目視確認。需署名、授權連結、標示修改；改作採相同或相容授權。",
+      "termsUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+  },
+  {
+    "code": "07",
+    "kind": "guide",
+    "title": "土湯木芥子",
+    "photo": {
+      "url": "/photos/article-07-54786607f5aa.webp",
+      "caption": "土湯系木芥子實物，攝於大阪國立民族學博物館（2013年）。",
+      "alt": "展示櫃中排列多件土湯系木芥子，可見圓頭黑色圈紋及紅色髮飾。",
+      "author": "Yanajin33",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:National_Museum_of_Ethnology,_Osaka_-_Kokeshi_dolls_%28Tsuchiyu_type%29.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "width": 900,
+      "height": 675,
+      "originalTitle": "National Museum of Ethnology, Osaka - Kokeshi dolls (Tsuchiyu type).jpg",
+      "attributionNote": "保留全幅；縮小並轉為 WebP，未裁切。"
+    },
+    "rights": {
+      "basis": "attribution",
+      "evidence": "原始File頁描述『国立民族学博物館（大阪） こけし（土湯系）』，2013-11-15，Own work，作者Yanajin33；攝影者以CC BY-SA 3.0釋出。可商業重用及修改，須署名、授權鏈結、變更聲明，改作圖像同授權。4128×3096原檔已解碼及目視，保留完整展示櫃。證據：kokeshi-source.html。所攝為傳統土湯系木芥子工藝，非當代吉祥物；不以攝影授權推論任何角色商標授權。",
+      "termsUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+    }
+  },
+  {
+    "code": "07",
+    "kind": "guide",
+    "title": "花見山公園",
+    "photo": {
+      "url": "/photos/article-07-89b57ce2213f.webp",
+      "caption": "福島市花見山公園的春季花景（2010年4月18日攝）。",
+      "alt": "花見山山坡上盛開粉白色花木，山腳有黃色花叢和散步遊客。",
+      "author": "BehBeh（日本語Wikipedia）",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:20100418%E8%8A%B1%E8%A6%8B%E5%B1%B1%E5%85%AC%E5%9C%92%E5%85%A8%E6%99%AF.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "width": 900,
+      "height": 599,
+      "originalTitle": "20100418花見山公園全景.jpg",
+      "attributionNote": "保留全幅；縮小並轉為 WebP，未裁切。"
+    },
+    "rights": {
+      "basis": "attribution",
+      "evidence": "原始File頁：花見山公園全景，2010年4月18日撮影，Self-photographed，BehBeh；CC BY-SA 3.0與GFDL擇一，選CC BY-SA 3.0。須署名、授權鏈結及變更聲明，改作圖像同授權。2560×1704原檔已解碼及目視。證據：hanamiyama-source.html。",
+      "termsUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+    }
+  },
+  {
+    "code": "07",
+    "kind": "guide",
+    "title": "白河關跡",
+    "photo": {
+      "url": "/photos/article-07-73626cb5b50b.webp",
+      "caption": "白河關跡的古關蹟碑（2007年7月16日攝）。",
+      "alt": "刻有古關蹟三字的石碑立在石欄內，四周為樹林和石燈籠。",
+      "author": "Dogpochi",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Shirakawa-no-Seki_monument.jpg",
+      "license": "CC BY 2.5",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.5/",
+      "width": 900,
+      "height": 673,
+      "originalTitle": "Shirakawa-no-Seki monument.jpg",
+      "attributionNote": "保留全幅；縮小並轉為 WebP，未裁切。"
+    },
+    "rights": {
+      "basis": "attribution",
+      "evidence": "原始File頁：『白河の関 古関蹟』，2007-07-16，Own work，Dogpochi。CC BY 2.5、CC BY-SA 3.0及GFDL擇一，選CC BY 2.5；須署名、授權鏈結及變更聲明。2288×1712原檔已解碼及目視，碑文及石欄與描述相符。證據：shirakawa-source.html；完整鏈結另經原File頁?uselang=en確認。",
+      "termsUrl": "https://creativecommons.org/licenses/by/2.5/"
+    }
+  },
+  {
+    "code": "07",
+    "kind": "sight",
+    "title": "大內宿",
+    "photo": {
+      "url": "/photos/article-07-54cb4c8be727.webp",
+      "caption": "福島縣下鄉町大內宿的茅草屋頂街道（2017年11月11日攝）。",
+      "alt": "大內宿街道兩旁排列茅草屋頂房舍，路邊有水溝和木橋，遊客撐傘散步。",
+      "author": "Σ64",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ouchi-juku,_Fukushima_01.jpg",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "width": 900,
+      "height": 600,
+      "originalTitle": "Ouchi-juku, Fukushima 01.jpg",
+      "attributionNote": "保留全幅；縮小並轉為 WebP，未裁切。"
+    },
+    "rights": {
+      "basis": "attribution",
+      "evidence": "原始File頁：大内宿，福島県南会津郡下郷町，2017-11-11，Own work，Σ64；GFDL及CC BY 4.0擇一，選CC BY 4.0。須署名、授權鏈結及變更聲明。3888×2592原檔已解碼及目視，茅屋、水溝、街道皆清楚。證據：ouchi-source.html。",
+      "termsUrl": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  },
+  {
+    "code": "08",
+    "kind": "guide",
+    "title": "北茨城鮟鱇鍋",
+    "photo": {
+      "url": "/photos/article-08-7dea90b4bb3d.webp",
+      "caption": "北茨城市五浦天心丸的鮟鱇鍋「どぶ汁」（2007年2月）。",
+      "alt": "陶鍋內的鮟鱇鍋，湯中可見魚肉、蔥和海藻。",
+      "author": "hirotomo (Flickr: travelstar)",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dobu-jiru_by_hirotomo_in_Kitaibaraki,_Ibaraki.jpg",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "width": 900,
+      "height": 675,
+      "originalTitle": "Dobu-jiru by hirotomo in Kitaibaraki, Ibaraki.jpg",
+      "attributionNote": "保留全幅；縮小並轉為 WebP，未裁切。"
+    },
+    "rights": {
+      "basis": "attribution",
+      "evidence": "Original File page explicitly identifies the dish as どぶ汁, a fisherman's anglerfish nabe at 天心丸 in 大津町五浦, 北茨城市. Photographer hirotomo; date 11 February 2007. Flickr original https://www.flickr.com/photos/travelstar/386803736/ could not be extracted, but Commons records FlickreviewR's 3 May 2007 confirmation of CC BY-SA 2.0. Source HTML saved as dobu-source.html. Deed permits commercial sharing/adaptation with attribution and ShareAlike for adaptations. Downloaded actual 1280×960 JPEG from original File page; PIL decoded and image visually inspected. No watermark. Suggested credit: Dobu-jiru by hirotomo in Kitaibaraki, Ibaraki.jpg — hirotomo / CC BY-SA 2.0, via Wikimedia Commons; disclose any edits.",
+      "termsUrl": "https://creativecommons.org/licenses/by-sa/2.0/"
+    }
+  },
+  {
+    "code": "08",
+    "kind": "sight",
+    "title": "筑波宇宙中心",
+    "photo": {
+      "url": "/photos/article-08-85645ca1cf7e.webp",
+      "caption": "筑波宇宙中心戶外展示的H-II火箭與後方辦公大樓（2008年4月）。",
+      "alt": "筑波宇宙中心的H-II火箭橫放在展示架上，後方大樓外牆有JAXA標誌。",
+      "author": "Tnk3a",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tsukuba_Space_Center-01.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "width": 900,
+      "height": 675,
+      "originalTitle": "Tsukuba Space Center-01.jpg",
+      "attributionNote": "保留全幅；縮小並轉為 WebP，未裁切。"
+    },
+    "rights": {
+      "basis": "attribution",
+      "evidence": "Original File page identifies H-II rocket and headquarters at Tsukuba Space Center, author Tnk3a, own photograph, EXIF 12 April 2008. Offers GFDL, CC BY-SA 2.1 Japan and CC BY-SA 3.0 Unported; select CC BY-SA 3.0. Saved tsukuba-source.html. Downloaded exact original 1600×1200 JPEG, decoded with PIL and visually confirmed. Outdoor technical rocket exhibit, not Tsukuba Expo Center's similarly named replica. Deed permits commercial sharing/adaptation with attribution and ShareAlike for adaptations. Suggested credit: Tsukuba Space Center-01.jpg — Tnk3a / CC BY-SA 3.0, via Wikimedia Commons; disclose any edits. Also verified interior candidate https://commons.wikimedia.org/wiki/File:JAXA_Tsukuba_Space_Center_Exhibition_1.jpg by Polimerek, CC BY-SA 3.0, 24 October 2012, but primary downloaded candidate is the outdoor rocket photograph.",
+      "termsUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+    }
+  },
+  {
+    "code": "09",
+    "kind": "guide",
+    "title": "益子陶器市",
+    "photo": {
+      "url": "/photos/article-09-980f8f0e0cf4.webp",
+      "caption": "2023年春季益子陶器市，益子燒窯元共販中心前排列的販售帳篷。",
+      "alt": "益子陶器市的白色販售帳篷與逛市集的人群。",
+      "author": "FukuroWaraw",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:2023%E5%B9%B4%EF%BC%88%E4%BB%A4%E5%92%8C5%E5%B9%B4%EF%BC%89%E6%98%A5%E3%81%AE%E7%9B%8A%E5%AD%90%E9%99%B6%E5%99%A8%E5%B8%82%E3%80%8C%E7%9B%8A%E5%AD%90%E7%84%BC%E7%AA%AF%E5%85%83%E5%85%B1%E8%B2%A9%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC%E3%80%8D%E3%80%82.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 900,
+      "height": 537,
+      "originalTitle": "2023年（令和5年）春の益子陶器市「益子焼窯元共販センター」。.jpg",
+      "attributionNote": "保留全幅；縮小並轉為 WebP，未裁切。"
+    },
+    "rights": {
+      "basis": "attribution",
+      "evidence": "原始File頁描述2023年春季益子陶器市共販中心前的銷售帳篷，作者FukuroWaraw、Own work、CC BY-SA 4.0。2003×1196原始JPEG已下載、解碼並目視核對；未更改原圖。發布須署名並連結授權；改作須採相同或相容授權。證據保存於mashiko-file.html及mashiko-file.txt。另查益子町六頁官方圖庫及其自由使用條款，未以陶藝或町景替代陶器市；ましこラボ陶器市圖庫有精確照片，但完整素材頁需登入，未把僅有『フリー写真』字樣視為充分使用授權。",
+      "termsUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+  },
+  {
+    "code": "09",
+    "kind": "guide",
+    "title": "鹿沼秋祭",
+    "photo": {
+      "url": "/photos/article-09-b43b5eaad4a3.webp",
+      "caption": "鹿沼秋祭的雕刻山車進入今宮神社，2015年10月10日攝。",
+      "alt": "鹿沼秋祭隊伍與雕刻山車從石鳥居下進入今宮神社。",
+      "author": "Shikanuma",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kanumaimamiyayatai.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 596,
+      "height": 900,
+      "originalTitle": "Kanumaimamiyayatai.jpg",
+      "attributionNote": "保留全幅；縮小並轉為 WebP，未裁切。"
+    },
+    "rights": {
+      "basis": "attribution",
+      "evidence": "原始File頁描述『鹿沼今宮神社祭の屋台行事繰り込み』，作者Shikanuma、Own work、CC BY-SA 4.0；EXIF作者/著作權欄為KAORU。日期2015-10-10。3264×4928 JPEG下載、解碼並目視核對。發布署名Shikanuma，連結CC BY-SA 4.0，標明如有裁切等改動；改作採相同或相容授權。證據kanuma-file.html及kanuma-file.txt。",
+      "termsUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+  },
+  {
+    "code": "09",
+    "kind": "guide",
+    "title": "足利花卉公園藤花",
+    "photo": {
+      "url": "/photos/article-09-b838891833d8.webp",
+      "caption": "足利花卉公園夜間點燈的藤棚，2018年4月29日攝。",
+      "alt": "足利花卉公園藤棚垂下成串紫色藤花，夜間燈光照亮花穗。",
+      "author": "Σ64",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ashikaga_Flower_Park_01.jpg",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "width": 900,
+      "height": 600,
+      "originalTitle": "Ashikaga Flower Park 01.jpg",
+      "attributionNote": "保留全幅；縮小並轉為 WebP，未裁切。"
+    },
+    "rights": {
+      "basis": "attribution",
+      "evidence": "原始File頁日英描述均確認足利花卉公園藤棚；作者Σ64、Own work、拍攝日2018-04-29；攝影者提供CC BY 3.0與GFDL雙授權，可選CC BY 3.0。3794×2530原始JPEG已下載、解碼並目視核對。發布须署名Σ64、連結CC BY 3.0並說明改動，不暗示作者背書。證據ashikaga-file.html及ashikaga-file.txt。",
+      "termsUrl": "https://creativecommons.org/licenses/by/3.0/"
+    }
+  },
+  {
+    "code": "10",
+    "kind": "guide",
+    "title": "水澤烏冬",
+    "photo": {
+      "url": "/photos/article-10-a7a513f3f780.webp",
+      "caption": "渋川市伊香保町清水屋的水澤烏冬，2009年8月攝。",
+      "alt": "木製托盤上的水澤烏冬，配上海苔絲及蘸汁。",
+      "author": "Tomo（Flickr 帳號 azzuriceo；現顯示名稱 shishamo72）",
+      "sourceUrl": "https://www.flickr.com/photos/azzuriceo/3873378863/",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/deed.en",
+      "width": 900,
+      "height": 675,
+      "originalTitle": "P8303112 / File:Mizusawa Udon, Shimizuya, Ikaho - Aug 30, 2009.jpg",
+      "attributionNote": "保留全幅；縮小並轉為 WebP，未裁切。"
+    },
+    "rights": {
+      "basis": "attribution",
+      "evidence": "原作者 Flickr 頁直接顯示 CC BY 2.0，頁面 JSON-LD 將此正式 1024×768 圖片 contentUrl 與作者 Tomo、license=https://creativecommons.org/licenses/by/2.0/ 一併列出；原始頁已保存為 flickr-udon.html。Commons 原檔頁 https://commons.wikimedia.org/wiki/File:Mizusawa_Udon,_Shimizuya,_Ikaho_-_Aug_30,_2009.jpg 明確描述清水屋、群馬縣渋川市伊香保町水沢，日期2009-08-30，攝影者Tomo；2023-12-18 FlickreviewR 2確認CC BY 2.0。Commons原圖為2560×1920，本檔為原作者頁實際提供的小尺寸照片，並非臆造網址。需標示作者、來源與授權連結，若修改須說明修改。已解碼並視覺確認烏冬及蘸汁，無浮水印。 已核對CC BY 2.0正式deed：允許商業分享及改作；須保留原作標題等已提供的署名資訊，不得添加授權禁止的額外限制。",
+      "termsUrl": "https://creativecommons.org/licenses/by/2.0/deed.en"
+    }
+  },
+  {
+    "code": "11",
+    "kind": "sight",
+    "title": "鐵道博物館",
+    "photo": {
+      "url": "/photos/article-11-dcf2a28c9b49.webp",
+      "caption": "埼玉市鐵道博物館的車輛展示大廳與蒸汽機車（2008年6月）。",
+      "alt": "從二樓俯看鐵道博物館，多款歷史列車圍繞中央轉車台展示。",
+      "author": "kanegen",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Railway_Museum_20080614.jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "width": 900,
+      "height": 598,
+      "originalTitle": "The Railway Museum 20080614.jpg",
+      "attributionNote": "保留全幅；縮小並轉為 WebP，未裁切。"
+    },
+    "rights": {
+      "basis": "attribution",
+      "evidence": "railway-commons.html 原始File頁明確描述埼玉鐵道博物館；2008-06-14拍攝；作者kanegen、原Flickr頁 https://www.flickr.com/photos/kanegen/2577899950/。Commons載有2008-11-30可信任審核者確認當時Flickr為CC BY2.0，授權已保存。原Flickr現404，仍可依已授予的不可撤銷CC授權及Commons歷史審核使用。960×638官方縮圖已解碼、目視館內歷史列車及中央蒸汽機車；無浮水印。須署名kanegen、附來源及CC BY2.0，標示編輯。",
+      "termsUrl": "https://creativecommons.org/licenses/by/2.0/"
+    }
+  },
+  {
+    "code": "12",
+    "kind": "guide",
+    "title": "鋸山採石遺跡",
+    "photo": {
+      "url": "/photos/article-12-3251077325de.webp",
+      "caption": "從鋸山纜車望見山頂站下方的採石遺跡（2011年6月）。",
+      "alt": "鋸山採石遺跡的直立岩壁與階梯狀切口，四周覆有綠色植被。",
+      "author": "Tu-ka-pon",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Remains_of_Nokogiri_Yama_quarry.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "width": 900,
+      "height": 675,
+      "originalTitle": "Remains of Nokogiri Yama quarry.jpg",
+      "attributionNote": "保留全幅；縮小並轉為 WebP，未裁切。"
+    },
+    "rights": {
+      "basis": "attribution",
+      "evidence": "原始File頁Summary：View from Nokogiriyama Ropeway; 鋸山採石場跡，2011-06-05，Own work，Tu-ka-pon；Licensing明示CC BY-SA 3.0。原頁版本oldid=1273515943。已讀授權deed，允許商業公開分享，必須署名、附來源和授權連結；改作遵守相同方式分享。原始圖片https://upload.wikimedia.org/wikipedia/commons/f/f4/Remains_of_Nokogiri_Yama_quarry.jpg。下載的是原頁明列的1280px官方版本，已解碼及目視確認。",
+      "termsUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+    }
+  },
+  {
+    "code": "12",
+    "kind": "guide",
+    "title": "長谷山本土寺",
+    "photo": {
+      "url": "/photos/article-12-1f2c234db088.webp",
+      "caption": "松戶市本土寺的五重塔與繡球花（2010年6月）。",
+      "alt": "本土寺五重塔立於綠樹之間，前景開滿粉紅與藍紫色繡球花。",
+      "author": "京浜にけ",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Matsudo_Hondo_Temple_Pagoda_and_Hydrangea.JPG",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "width": 900,
+      "height": 675,
+      "originalTitle": "Matsudo Hondo Temple Pagoda and Hydrangea.JPG",
+      "attributionNote": "保留全幅；縮小並轉為 WebP，未裁切。"
+    },
+    "rights": {
+      "basis": "attribution",
+      "evidence": "原始File頁Summary：本土寺の五重の塔と紫陽花（松戸市平賀），2010-06-17，Own work，京浜にけ；Licensing可選GFDL或CC BY-SA 3.0，本候選選後者。oldid=1117436984。已讀3.0 deed，允許商業使用，需署名、原標題及授權連結，改作遵守SA。原始圖片https://upload.wikimedia.org/wikipedia/commons/b/b1/Matsudo_Hondo_Temple_Pagoda_and_Hydrangea.JPG。已解碼及目視確認。另主動查東京デート原作者圖庫與https://www.tokyo-date.net/about/，其授權允許各媒體包括web、商用、免通知及加工，禁止直接熱連結和素材再散布；原始下載01.jpg實為參道攤販，並非本篇花與塔主體，未選作替代。",
+      "termsUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+    }
+  },
+  {
+    "code": "12",
+    "kind": "guide",
+    "title": "千葉市立加曾利貝塚博物館",
+    "photo": {
+      "url": "/photos/article-12-56610b97c764.webp",
+      "caption": "加曾利貝塚的復原繩文住居（2019年5月）。",
+      "alt": "加曾利貝塚草地上的兩座茅葺復原繩文住居，背後為樹林。",
+      "author": "Xser21",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kasori_Shell_Midden_Dugouts.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 900,
+      "height": 665,
+      "originalTitle": "Kasori Shell Midden Dugouts.jpg",
+      "attributionNote": "保留全幅；縮小並轉為 WebP，未裁切。"
+    },
+    "rights": {
+      "basis": "attribution",
+      "evidence": "原始File頁Summary：縄文時代の復元建物，2019-05-10，Own work，Author Xser21；Licensing明示CC BY-SA 4.0。oldid=1288541224。上傳歷史使用者Archiroid21與Summary作者不同，依作品作者欄保留Xser21。已讀4.0 deed：可商業使用，需署名、授權／來源連結、標示修改，改作遵守SA。原始圖片https://upload.wikimedia.org/wikipedia/commons/3/3e/Kasori_Shell_Midden_Dugouts.jpg。原頁Kasori Shell Midden分類和其他wiki使用確認地點，已解碼、目視檢查。",
+      "termsUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+  },
+  {
+    "code": "15",
+    "kind": "guide",
+    "title": "長岡大花火",
+    "photo": {
+      "url": "/photos/article-15-03295b145a89.webp",
+      "caption": "長岡花火在夜空中綻放（2016年8月2日）。",
+      "alt": "長岡花火的數朵粉紅與白色煙花照亮夜空。",
+      "author": "神威・みーちゃん",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E9%95%B7%E5%B2%A1%E8%8A%B1%E7%81%AB-2.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 900,
+      "height": 675,
+      "originalTitle": "長岡花火-2.jpg",
+      "attributionNote": "保留全幅；縮小並轉為 WebP，未裁切。"
+    },
+    "rights": {
+      "basis": "attribution",
+      "evidence": "原始File頁具名Own work，作者神威・みーちゃん，拍攝日2016-08-02，明示CC BY-SA 4.0。須署名、連結授權及標示修改；修改圖片須依相同或相容授權發布。原圖網址https://upload.wikimedia.org/wikipedia/commons/7/76/%E9%95%B7%E5%B2%A1%E8%8A%B1%E7%81%AB-2.jpg；原圖主機429，已下載File頁實際刊載的官方960px版本，JPEG解碼及目視通過。原始證據保存為nagaoka-source.html。",
+      "termsUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+  },
+  {
+    "code": "15",
+    "kind": "guide",
+    "title": "美人林",
+    "photo": {
+      "url": "/photos/article-15-6cb6c40f786d.webp",
+      "caption": "美人林的山毛櫸與殘雪倒映在水面上（2020年3月）。",
+      "alt": "十日町美人林的細直山毛櫸立於積雪間，樹幹倒映在池水中。",
+      "author": "Yasuyuki_Kawano",
+      "sourceUrl": "https://search.find47.jp/ja/i/SWtLh",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "width": 900,
+      "height": 600,
+      "originalTitle": "美人林 / Find47 Niigata-Bijinbayashi-m.jpg",
+      "attributionNote": "保留全幅；縮小並轉為 WebP，未裁切。"
+    },
+    "rights": {
+      "basis": "attribution",
+      "evidence": "已開啟原始FIND/47具名頁：美人林、新潟縣、Yasuyuki_Kawano，拍攝2020-03-07 13:10:36。https://find47.jp/ja/terms 明示照片均CC BY 4.0、任何人可複製公眾傳送與商用；要求『美人林、©Yasuyuki_Kawano、CC BY 4.0』並於改作時標示修改。Commons原始File頁https://commons.wikimedia.org/wiki/File:Find47_Niigata-Bijinbayashi-m.jpg亦核對同一作者、來源與授權。原圖https://upload.wikimedia.org/wikipedia/commons/4/47/Find47_Niigata-Bijinbayashi-m.jpg主機429；已下載該頁刊載官方960px版本並解碼目視通過。證據：bijinbayashi-source.html、find47-rights.html。",
+      "termsUrl": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  },
+  {
+    "code": "15",
+    "kind": "guide",
+    "title": "燕市產業史料館",
+    "photo": {
+      "url": "/photos/article-15-83c3c5e8d6d3.webp",
+      "caption": "燕市產業史料館的入口與玻璃外牆（2022年3月）。",
+      "alt": "燕市產業史料館入口前的階梯和斜道，後方為玻璃外牆。",
+      "author": "Drph17",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tsubame_Industrial_Materials_Museum_Mar2022-001.jpg",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "width": 900,
+      "height": 599,
+      "originalTitle": "Tsubame Industrial Materials Museum Mar2022-001.jpg",
+      "attributionNote": "保留全幅；縮小並轉為 WebP，未裁切。"
+    },
+    "rights": {
+      "basis": "attribution",
+      "evidence": "原始File頁確認燕市産業史料館、2022年3月、Own work、Drph17及CC BY 4.0。須署名、連結授權與標示修改。原圖https://upload.wikimedia.org/wikipedia/commons/6/6d/Tsubame_Industrial_Materials_Museum_Mar2022-001.jpg主機429；已下載原頁實際刊載官方960px版本。JPEG解碼通過，目視可見館名及精確建物。證據tsubame-source.html。",
+      "termsUrl": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  },
+  {
+    "code": "15",
+    "kind": "guide",
+    "title": "新發田城與城址公園",
+    "photo": {
+      "url": "/photos/article-15-d6a6c84f7398.webp",
+      "caption": "新發田城的護城河、石垣與舊二之丸隅櫓（2020年5月）。",
+      "alt": "新發田城白牆黑瓦的二之丸隅櫓立於石垣上，前方為護城河。",
+      "author": "Drph17",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Shibata_Castle_001_May2020.jpg",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "width": 900,
+      "height": 675,
+      "originalTitle": "Shibata Castle 001 May2020.jpg",
+      "attributionNote": "保留全幅；縮小並轉為 WebP，未裁切。"
+    },
+    "rights": {
+      "basis": "attribution",
+      "evidence": "原始File頁說明『新発田城の堀、石垣と二の丸隅櫓（2020年5月）』，Own work、Drph17、CC BY 4.0。須署名、連結授權與標示修改。原圖https://upload.wikimedia.org/wikipedia/commons/e/eb/Shibata_Castle_001_May2020.jpg主機429；已下載原頁官方960px版，解碼及目視通過。證據shibata-source.html。另開啟https://publicdomainq.net/shibata-castle-0062374/核對公開素材，但未具名原攝影者，未採其不明作者照片。",
+      "termsUrl": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  },
+  {
+    "code": "15",
+    "kind": "guide",
+    "title": "良寬：出雲崎紀念館的墨跡與歌碑",
+    "photo": {
+      "url": "/photos/article-15-27fe9f740a59.webp",
+      "caption": "出雲崎町良寬紀念館的館舍與庭院（2025年6月）。",
+      "alt": "出雲崎町良寬紀念館低矮館舍前的草地、踏石與樹木。",
+      "author": "Suikotei",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ryokan_Memorial_Museum.jpg",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "width": 900,
+      "height": 676,
+      "originalTitle": "Ryokan Memorial Museum.jpg",
+      "attributionNote": "保留全幅；縮小並轉為 WebP，未裁切。"
+    },
+    "rights": {
+      "basis": "attribution",
+      "evidence": "原始File頁確認『良寛記念館（出雲崎町大字米田字十二社ノ上）』、2025-06-28、Own work、Suikotei、CC BY 4.0。已開啟正文官方來源https://www.town.izumozaki.niigata.jp/kanko/spot/kinenkan.html，確認館名及谷口吉郎設計。署名、連結授權及標示修改為必要条件。原圖https://upload.wikimedia.org/wikipedia/commons/2/21/Ryokan_Memorial_Museum.jpg主機429；原始File頁刊載960px版已下載、解碼及目視通過。證據ryokan-source.html。",
+      "termsUrl": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "context": {
+      "place": "良寬紀念館",
+      "sourceUrl": "https://www.town.izumozaki.niigata.jp/kanko/spot/kinenkan.html"
+    }
+  },
+  {
+    "code": "16",
+    "kind": "guide",
+    "title": "立山室堂雪壁",
+    "photo": {
+      "url": "/photos/article-16-d77918539887.webp",
+      "caption": "立山室堂雪之大谷的雪壁與步行遊客（2008年5月）。",
+      "alt": "立山雪之大谷道路兩側的高聳雪壁，遊客沿道路旁步行。",
+      "author": "663highland",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:080504_Tateyama_otani-road_Tateyama_Japan01s3.jpg",
+      "license": "CC BY 2.5",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.5/",
+      "width": 900,
+      "height": 599,
+      "originalTitle": "080504 Tateyama otani-road Tateyama Japan01s3.jpg",
+      "attributionNote": "保留全幅；縮小並轉為 WebP，未裁切。"
+    },
+    "rights": {
+      "basis": "attribution",
+      "evidence": "原始 File 頁：Own work；2008-05-04；作者 663highland；可選 CC BY 2.5、CC BY-SA 3.0 或 GFDL。本次選 CC BY 2.5。正式1280px圖由圖像搜尋工具取回，已解碼與目視確認，未裁切。另核實 Uryah 的 20090503yukinoohtani02.JPG 為 CC BY-SA，並非舊候選記錄的 CC BY。",
+      "termsUrl": "https://creativecommons.org/licenses/by/2.5/"
+    }
+  },
+  {
+    "code": "16",
+    "kind": "guide",
+    "title": "冰見漁港場外市場「冰見番屋街」",
+    "photo": {
+      "url": "/photos/article-16-acd42bde968a.webp",
+      "caption": "冰見番屋街的建築群與前方廣場（2013年4月）。",
+      "alt": "冰見番屋街低矮的市場建築群，前方有停車區與鋪石廣場。",
+      "author": "アラツク",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Michinoeki_Himi2013.JPG",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 900,
+      "height": 307,
+      "originalTitle": "Michinoeki Himi2013.JPG",
+      "attributionNote": "保留全幅；縮小並轉為 WebP，未裁切。"
+    },
+    "rights": {
+      "basis": "attribution",
+      "evidence": "原始 File 頁識別道の駅氷見；2013-04-29；Own work；作者アラツク；明列可選 CC BY-SA 4.0/3.0/2.5/2.0/1.0 及 GFDL。分类地點為北大町25-5、官方網址 himi-banya.jp；目視市場招牌及建築相符。已直接下載正式960px檔、Pillow解碼與目視確認。",
+      "termsUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+  },
+  {
+    "code": "16",
+    "kind": "sight",
+    "title": "黑部峽谷",
+    "photo": {
+      "url": "/photos/article-16-a047608eaf93.webp",
+      "caption": "黑部峽谷的河流、紅色鐵道橋與秋季山林（2019年11月）。",
+      "alt": "黑部峽谷碧綠河道上方的紅色鐵道橋，兩岸山林呈現黃紅秋色。",
+      "author": "Luka Peternel (Path-x21)",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kurobe-Gorge-railway-bridges-2019-Luka-Peternel.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 900,
+      "height": 600,
+      "originalTitle": "Kurobe-Gorge-railway-bridges-2019-Luka-Peternel.jpg",
+      "attributionNote": "保留全幅；縮小並轉為 WebP，未裁切。"
+    },
+    "rights": {
+      "basis": "attribution",
+      "evidence": "原始 File 頁明言 View of Kurobe Gorge and railway bridges in autumn；2019-11-13；Own work；作者 Luka Peternel / Path-x21；CC BY-SA 4.0。已直接下載正式960px檔、Pillow解碼及目視確認峽谷、橋與秋色。",
+      "termsUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+  },
+  {
+    "code": "16",
+    "kind": "sight",
+    "title": "高岡古城公園",
+    "photo": {
+      "url": "/photos/article-16-8bf9d55dbad5.webp",
+      "caption": "高岡古城公園的水邊涼亭與櫻花（2005年4月）。",
+      "alt": "高岡古城公園水邊的涼亭，岸旁櫻花盛開。",
+      "author": "kahusi (Kahusi)",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Prunus_sp_in_Takaoka_Kojo_Park_09.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 900,
+      "height": 675,
+      "originalTitle": "Prunus sp in Takaoka Kojo Park 09.jpg",
+      "attributionNote": "保留全幅；縮小並轉為 WebP，未裁切。"
+    },
+    "rights": {
+      "basis": "attribution",
+      "evidence": "原始 File 頁識別高岡古城公園櫻花；2005-04-13；Own work；作者 kahusi。完整繁體中文 File 頁明列可選 CC BY-SA 4.0/3.0/2.5/2.0/1.0 及 GFDL，本次選4.0。正式1280px圖由圖像搜尋工具取回，已解碼與目視確認公園水邊場景。另備同作者13號步道圖，但優先選水邊9號圖。",
+      "termsUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+  },
+  {
+    "code": "17",
+    "kind": "guide",
+    "title": "金澤百萬石祭",
+    "photo": {
+      "url": "/photos/article-17-8d9516dea373.webp",
+      "caption": "金澤百萬石祭的街頭遊行表演，2007年6月2日攝。",
+      "alt": "百萬石祭中身穿紅色制服的表演者揮旗行進，觀眾坐在道路兩旁。",
+      "author": "Danko Georgiev",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hyakumangoku_Matsuri_1.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/deed.en",
+      "width": 700,
+      "height": 525,
+      "originalTitle": "Hyakumangoku Matsuri 1.jpg",
+      "attributionNote": "轉為 WebP，未裁切。"
+    },
+    "rights": {
+      "basis": "attribution",
+      "evidence": "原始 File 頁明載 photo taken by Danko Georgiev；照片授權區為 GFDL，並經授權遷移提供 CC BY-SA 3.0 Unported。已保存 festival.html，可選 CC BY-SA 3.0，須署名、附授權連結及標示修改；改作須同授權。EXIF 日期為2007-06-02。原始 JPEG 700×525 可解碼，已視覺確認為遊行表演，不冒稱前田利家本人或主行列特定段落。",
+      "termsUrl": "https://creativecommons.org/licenses/by-sa/3.0/deed.en"
+    }
+  },
+  {
+    "code": "17",
+    "kind": "guide",
+    "title": "治部煮",
+    "photo": {
+      "url": "/photos/article-17-8d3f1cdf50b0.webp",
+      "caption": "金澤市料亭旅館淺田屋的治部煮，2015年3月13日攝。",
+      "alt": "黑色碗中盛有治部煮，肉片與蔬菜浸在濃稠湯汁中，上面放有山葵。",
+      "author": "Asacyan",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jibuni_01.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.en",
+      "width": 900,
+      "height": 552,
+      "originalTitle": "Jibuni 01.jpg",
+      "attributionNote": "保留全幅；縮小並轉為 WebP，未裁切。"
+    },
+    "rights": {
+      "basis": "attribution",
+      "evidence": "原始 File 頁日文說明明載治部煮（金沢市・料亭旅館 浅田屋）、2015年3月13日撮影，作者 Asacyan、Own work、CC BY-SA 4.0。jibuni.html 保存完整證據。須署名、授權連結、修改說明，改作同授權。原始 JPEG 1411×866 可解碼且已視覺確認。作者說明這是實拍4K影片截圖，並非生成圖片。",
+      "termsUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.en"
+    }
+  },
+  {
+    "code": "17",
+    "kind": "sight",
+    "title": "東山東茶屋街",
+    "photo": {
+      "url": "/photos/article-17-f1e11f49799e.webp",
+      "caption": "金澤東茶屋街的木造茶屋與石板街道，2013年8月7日攝。",
+      "alt": "東茶屋街兩旁排列木造格子窗茶屋，遊客沿石板路散步。",
+      "author": "金沢市（影像EXIF攝影者：K.Mitani）",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Higashi_chaya_gai003.jpg",
+      "license": "CC BY 2.1",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.1/jp/deed.en",
+      "width": 900,
+      "height": 600,
+      "originalTitle": "Higashi chaya gai003.jpg",
+      "attributionNote": "保留全幅；縮小並轉為 WebP，未裁切。"
+    },
+    "rights": {
+      "basis": "attribution",
+      "evidence": "原始 File 頁明載ひがし茶屋街、2013-08-07、作者金沢市，来源為金澤市Open Image Data，具體圖片授權CC BY 2.1 Japan。已保存 higashi.html，其中 EXIF Author 及相機擁有人為K.Mitani，故完整保留作者層次，不把上傳者Banku誤作摄影者。原始 JPEG 3861×2574 可解碼且已視覺確認為東茶屋街，不是市內其他茶屋區。須署名、附授權連結並標示修改；沒有NC/ND限制。",
+      "termsUrl": "https://creativecommons.org/licenses/by/2.1/jp/deed.en"
+    }
+  },
+  {
+    "code": "18",
+    "kind": "guide",
+    "title": "三國祭",
+    "photo": {
+      "url": "/photos/article-18-1351493d7845.webp",
+      "caption": "三國祭的武者人偶山車在三國神社前集合，攝於2022年5月20日。",
+      "alt": "多座高大的武者人偶山車並列，前方聚集參觀三國祭的人群。",
+      "author": "藤谷良秀(Fujitani Yoshihide)",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mikuni_festival_2022.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 900,
+      "height": 600,
+      "originalTitle": "Mikuni festival 2022.jpg",
+      "attributionNote": "保留全幅；縮小並轉為 WebP，未裁切。"
+    },
+    "rights": {
+      "basis": "attribution",
+      "evidence": "原File頁描述「三国神社前に勢ぞろいした山車」，日期2022-05-20，Source Own work，Author 藤谷良秀(Fujitani Yoshihide)，攝影者自授CC BY-SA 4.0。保存mikuni-source.html；原始5120×3413 JPEG已解碼及目視核對。使用須署名、連結授權、說明修改；改作圖片須同授權。",
+      "termsUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+  },
+  {
+    "code": "18",
+    "kind": "guide",
+    "title": "熊川宿",
+    "photo": {
+      "url": "/photos/article-18-654bb898e4f9.webp",
+      "caption": "熊川宿上之町的傳統町家與街道，攝於2008年10月。",
+      "alt": "熊川宿街道兩旁排列瓦頂木造町家，路旁可見石砌水道。",
+      "author": "663highland",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kumagawa-juku01bs4592.jpg",
+      "license": "CC BY 2.5",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.5/",
+      "width": 900,
+      "height": 599,
+      "originalTitle": "Kumagawa-juku01bs4592.jpg",
+      "attributionNote": "保留全幅；縮小並轉為 WebP，未裁切。"
+    },
+    "rights": {
+      "basis": "attribution",
+      "evidence": "原File頁描述熊川宿、福井若狹町，拍攝日期2008-10-04，663highland自作。頁面提供GFDL、CC BY-SA 3.0和CC BY 2.5，並明示You may select the license of your choice；選CC BY 2.5。原頁分類Kamincho, Kumagawa-juku與Streets in Fukui prefecture。保存kumagawa-source.html，原4592×3056 JPEG解碼及目視核對。",
+      "termsUrl": "https://creativecommons.org/licenses/by/2.5/"
+    }
+  },
+  {
+    "code": "18",
+    "kind": "guide",
+    "title": "氣比松原遊步道",
+    "photo": {
+      "url": "/photos/article-18-fc8717b5cedd.webp",
+      "caption": "氣比松原林間的步行路徑，攝於2015年2月。",
+      "alt": "敦賀氣比松原的松樹林中，一條土面步行路徑延伸至遠處。",
+      "author": "663highland",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:150228_Kehi-matsubara_Tsuruga_Fukui_prefecture_Japan03o.JPG",
+      "license": "CC BY 2.5",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.5/",
+      "width": 900,
+      "height": 600,
+      "originalTitle": "150228 Kehi-matsubara Tsuruga Fukui prefecture Japan03o.JPG",
+      "attributionNote": "保留全幅；縮小並轉為 WebP，未裁切。"
+    },
+    "rights": {
+      "basis": "attribution",
+      "evidence": "原File頁確指氣比松原（福井敦賀），2015-02-28，Own work，663highland；多重授權中可選CC BY 2.5，另有CC BY-SA 3.0及GFDL。保存kehi-source.html。原檔受429限制，改取得原頁所列960×640官方縮圖，成功解碼與目視確認林間路徑。",
+      "termsUrl": "https://creativecommons.org/licenses/by/2.5/"
+    }
+  },
+  {
+    "code": "18",
+    "kind": "sight",
+    "title": "福井縣立恐龍博物館",
+    "photo": {
+      "url": "/photos/article-18-0fde286ca220.webp",
+      "caption": "福井縣立恐龍博物館增建更新後的館舍外觀，攝於2023年12月。",
+      "alt": "福井縣立恐龍博物館的玻璃入口與銀色蛋形館舍，前方廣場地面濕潤。",
+      "author": "Totti",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fukui_Prefectural_Dinosaur_Museum_20231217.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 900,
+      "height": 675,
+      "originalTitle": "Fukui Prefectural Dinosaur Museum 20231217.jpg",
+      "attributionNote": "保留全幅；縮小並轉為 WebP，未裁切。"
+    },
+    "rights": {
+      "basis": "attribution",
+      "evidence": "原File頁描述「増築リニューアル後の福井県立恐竜博物館」，日期2023-12-17，Own work，Totti；自授CC BY-SA 4.0。保存dinosaur-main-source.html。960×720原頁官方縮圖已解碼並目視確認銀色蛋形館舍與入口，沒有把模型或城址冒稱館舍。署名、連結授權、標示修改，改作圖片同授權。官方fuku-e照片庫自己的博物館圖片須另申請的條款已核對，不把它當此作者自攝建築外觀照片的授權來源。",
+      "termsUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+  },
+  {
+    "code": "19",
+    "kind": "guide",
+    "title": "甲州印傳博物館",
+    "photo": {
+      "url": "/photos/article-19-91553e65623b.webp",
+      "caption": "甲府印傳博物館的入口標示，2019年3月攝。",
+      "alt": "黑色入口牆面上的印傳屋及印傳博物館文字標示。",
+      "author": "JGDfgdfgf1",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E5%8D%B0%E5%82%B3%E5%8D%9A%E7%89%A9%E9%A4%A8_-_%E5%85%A5%E5%8F%A3%E7%9C%8B%E6%9D%BF.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 250,
+      "height": 141,
+      "originalTitle": "印傳博物館 - 入口看板.jpg",
+      "attributionNote": "轉為 WebP，未裁切。"
+    },
+    "rights": {
+      "basis": "attribution",
+      "evidence": "原File頁標示甲府市印傳博物館入口看板、2019-03-02、Own work、JGDfgdfgf1、CC BY-SA 4.0。實際影像已檢視：僅館名和店名標示，並非館藏工藝品複製。應標作者、授權連結及修改情況，改作維持相同授權。原檔網址為 https://upload.wikimedia.org/wikipedia/commons/8/81/%E5%8D%B0%E5%82%B3%E5%8D%9A%E7%89%A9%E9%A4%A8_-_%E5%85%A5%E5%8F%A3%E7%9C%8B%E6%9D%BF.jpg 。",
+      "termsUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+  },
+  {
+    "code": "19",
+    "kind": "guide",
+    "title": "明野向日葵花田",
+    "photo": {
+      "url": "/photos/article-19-5772905286f2.webp",
+      "caption": "北杜市明野的向日葵花田，2010年8月攝。",
+      "alt": "北杜市明野成片盛開的向日葵，遠處為雲霧中的山稜。",
+      "author": "さかおり",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Akeno_village_sunflower_field.JPG",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "width": 330,
+      "height": 247,
+      "originalTitle": "Akeno village sunflower field.JPG",
+      "attributionNote": "轉為 WebP，未裁切。"
+    },
+    "rights": {
+      "basis": "attribution",
+      "evidence": "原File頁明示『山梨県北杜市明野地区ひまわり畑』、2010-08-01、Own work、さかおり、可選CC BY-SA 3.0。檢視真實照片確認花田與山稜；不是茨城縣同名花田。需標作者、授權連結及修改情況，改作維持相同授權。原檔 https://upload.wikimedia.org/wikipedia/commons/7/73/Akeno_village_sunflower_field.JPG 。另新搜並核對 https://commons.wikimedia.org/wiki/File:%E6%98%8E%E9%87%8E%E3%81%B2%E3%81%BE%E3%82%8F%E3%82%8A%E7%95%91_02.jpg ，作者くろふね、2018-08-18、CC BY-SA 4.0，可作較新替代但未取得原檔。",
+      "termsUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+    }
+  },
+  {
+    "code": "20",
+    "kind": "guide",
+    "title": "戶隱蕎麥麵",
+    "photo": {
+      "url": "/photos/article-20-7176d9327f38.webp",
+      "caption": "竹盤上的戶隱蕎麥麵，旁邊放有蘸汁與蔥花（2006年5月）。",
+      "alt": "分束盛在竹盤上的戶隱蕎麥麵與蘸汁器皿。",
+      "author": "shibainu",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Togakushi_soba_by_shibainu_in_Nagano.jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/deed.en",
+      "width": 900,
+      "height": 675,
+      "originalTitle": "Togakushi soba by shibainu in Nagano.jpg / 戸隠そば",
+      "attributionNote": "保留全幅；縮小並轉為 WebP，未裁切。"
+    },
+    "rights": {
+      "basis": "attribution",
+      "evidence": "已開啟原始Commons File頁及攝影者Flickr頁 https://www.flickr.com/photos/shibainu/145884702/ 。兩者明示CC BY 2.0；Flickr標題為戸隠そば，拍攝日期2006-05-04，Commons說明為長野市戶隱蕎麥麵，並有2008年Flickr授權覆核。1280×960官方縮圖已下載、解碼並目視。File頁證據保存在soba-file.html。刊登時保留shibainu署名、來源與授權連結，標示任何修改。",
+      "termsUrl": "https://creativecommons.org/licenses/by/2.0/deed.en"
+    }
+  },
+  {
+    "code": "20",
+    "kind": "guide",
+    "title": "諏訪湖祭湖上花火",
+    "photo": {
+      "url": "/photos/article-20-bf6a86245341.webp",
+      "caption": "諏訪湖祭湖上花火大會的煙火與湖面倒影（2008年8月15日）。",
+      "alt": "諏訪湖上方綻放的多組煙火，湖面映出紅黃色光。",
+      "author": "信州高原青馬写真クラブ",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Suwa-ko_firework_20080815_02.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/deed.en",
+      "width": 900,
+      "height": 675,
+      "originalTitle": "Suwa-ko firework 20080815 02.jpg",
+      "attributionNote": "保留全幅；縮小並轉為 WebP，未裁切。"
+    },
+    "rights": {
+      "basis": "attribution",
+      "evidence": "原始File頁明確描述諏訪湖祭湖上花火大会，日期2008-08-15，Own work，作者及所要求署名均為信州高原青馬写真クラブ。授權選項包括CC BY-SA 3.0及GFDL，選用CC BY-SA 3.0。1280×960官方縮圖已下載、解碼並目視；原頁保存於suwa-file.html。須署名、連結授權並標示修改；改作圖片依相同或相容授權釋出。",
+      "termsUrl": "https://creativecommons.org/licenses/by-sa/3.0/deed.en"
+    }
+  },
+  {
+    "code": "20",
+    "kind": "guide",
+    "title": "霧之峰高原",
+    "photo": {
+      "url": "/photos/article-20-b9cbe37f748a.webp",
+      "caption": "八月的霧之峰高原草地與步行遊客（2011年8月）。",
+      "alt": "霧之峰綠色草原在藍天白雲下起伏，遠處有人沿步道行走。",
+      "author": "motoGP",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kirigamine_Plateau_-August_2011_a.jpg",
+      "license": "CC BY 2.1",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.1/jp/deed.en",
+      "width": 864,
+      "height": 648,
+      "originalTitle": "Kirigamine Plateau -August 2011 a.jpg",
+      "attributionNote": "轉為 WebP，未裁切。"
+    },
+    "rights": {
+      "basis": "attribution",
+      "evidence": "已開啟原始File頁，日英說明為8月の霧ヶ峰高原／Kirigamine Plateau in August，作者motoGP from Japan，CC BY 2.1 Japan。2013-08-27由Yasu覆核livedoor PICS的該授權。EXIF日期2011-08-14。864×648原檔已下載、解碼並目視，確為草原及步行遊客。原頁保存在kirigamine-file.html。須署名、連結授權並標示修改。",
+      "termsUrl": "https://creativecommons.org/licenses/by/2.1/jp/deed.en"
+    }
+  },
+  {
+    "code": "21",
+    "kind": "guide",
+    "title": "郡上舞",
+    "photo": {
+      "url": "/photos/article-21-42441510cc59.webp",
+      "caption": "郡上八幡的郡上舞，參加者在夜間圍繞樂台跳舞（2008年8月31日）。",
+      "alt": "郡上舞參加者穿着浴衣，圍繞亮燈的木造樂台共舞。",
+      "author": "tsuda",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gujo_odori_Yagura.jpg",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "width": 900,
+      "height": 675,
+      "originalTitle": "Gujo odori Yagura.jpg / Gujo odori",
+      "attributionNote": "保留全幅；縮小並轉為 WebP，未裁切。"
+    },
+    "rights": {
+      "basis": "attribution",
+      "evidence": "已開啟Commons原始File頁及Flickr原作者頁 https://www.flickr.com/photos/tsuda/2816477379/ ，Flickr全部尺寸頁 https://www.flickr.com/photos/tsuda/2816477379/sizes/o/ 明示作者tsuda、Attribution Share Alike 2.0，所有尺寸可按Creative Commons下載。Commons記錄2013-08-12完成Flickr授權核對；日本維基原檔鏡像提供同一照片原圖 https://upload.wikimedia.org/wikipedia/commons/a/aa/Gujo_odori_Yagura.jpg 。下載2048×1536 JPEG並完整解碼和視覺檢視。署名須包含作者、作品及授權連結；若裁切或改色須標明變更並對修改圖遵守相同授權。File有一般肖像權提醒；圖片是公開祭典群眾場景，限旅遊編輯介紹，不作人物代言。",
+      "termsUrl": "https://creativecommons.org/licenses/by-sa/2.0/"
+    }
+  },
+  {
+    "code": "21",
+    "kind": "guide",
+    "title": "美濃和紙",
+    "photo": {
+      "url": "/photos/article-21-a8680dfc1307.webp",
+      "caption": "美濃和紙あかりアート館把紙張逐張照亮，可以看見各種纖維和紋理。",
+      "alt": "美濃和紙樣本並排透光展示，紙面有深淺不同的紋理。",
+      "author": "Asturio Cantabrio",
+      "originalTitle": "Mino Washi Akari Art Hall ac (2).jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mino_Washi_Akari_Art_Hall_ac_(2).jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 900,
+      "height": 598,
+      "attributionNote": "全幅轉為網站用圖，未裁切；沿用原作授權。"
+    },
+    "rights": {
+      "basis": "attribution",
+      "evidence": "Original photographer Asturio Cantabrio authorizes reuse under CC by-sa/4.0. Exact work, description and licence verified at https://commons.wikimedia.org/wiki/File:Mino_Washi_Akari_Art_Hall_ac_(2).jpg; published copy retains the full original composition and same licence.",
+      "termsUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+  },
+  {
+    "code": "21",
+    "kind": "guide",
+    "title": "付知峽",
+    "photo": {
+      "url": "/photos/article-21-bfacdaf8e0ae.webp",
+      "caption": "付知峽清流與兩岸秋色（2020年11月9日）。",
+      "alt": "從高處俯看付知峽，碧綠溪水穿過岩石，兩岸樹葉轉為紅黃。",
+      "author": "Nakatsugawa_city",
+      "sourceUrl": "https://find47.jp/en/i/DGJhF",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "width": 601,
+      "height": 900,
+      "originalTitle": "Tsukechi Gorge",
+      "attributionNote": "保留全幅；縮小並轉為 WebP，未裁切。"
+    },
+    "rights": {
+      "basis": "attribution",
+      "evidence": "原擁有人作品頁FIND47 NO.00004869標題Tsukechi Gorge、Gifu、署名Nakatsugawa_city、拍攝日2020-11-09，頁面提供m.jpg作1920×2877下載。已保存作品HTML find47-source.html及完整英文、日文條款 find47-terms.html / find47-terms-ja.html。 https://find47.jp/ja/terms.html 第1條允許任何人複製、公眾傳送、改作及商用，第2條授權CC BY 4.0，需標示作品名與作者並連到授權；改作需說明。第9條禁止軍事、非法、損害名譽等目的；本中立旅遊介紹符合用途。不需申請或帳戶。原始下載已完整解碼及視覺核對。建議署名：Tsukechi Gorge, ©Nakatsugawa_city, CC BY 4.0。",
+      "termsUrl": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  },
+  {
+    "code": "21",
+    "kind": "sight",
+    "title": "白川鄉",
+    "photo": {
+      "url": "/photos/article-21-e33c4553a5ea.webp",
+      "caption": "冬日傍晚的白川鄉荻町合掌村落（2006年1月9日）。",
+      "alt": "從高處俯瞰覆雪的荻町合掌村落，陡斜屋頂下亮起燈光。",
+      "author": "tsuda",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Shirakawa-go_001.jpg",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "width": 900,
+      "height": 675,
+      "originalTitle": "Shirakawa-go 001.jpg / Shirakawago Ogimachi view 060109 #2",
+      "attributionNote": "保留全幅；縮小並轉為 WebP，未裁切。"
+    },
+    "rights": {
+      "basis": "attribution",
+      "evidence": "已開啟Commons原始File頁，明示Ogimachi Gassho Village、2006-01-09、tsuda、CC BY-SA 2.0，2011-12-07 Flickr授權核對。原作者 https://www.flickr.com/photos/tsuda/84401660/sizes/o/ 現行頁亦明示CC BY-SA 2.0及全部尺寸允許下載，提供本assetUrl。完整2048×1536原始JPEG已下载解碼，視覺檢視為荻町合掌村落。Commons原圖 https://upload.wikimedia.org/wikipedia/commons/a/ac/Shirakawa-go_001.jpg 。須署名作品、tsuda及授權連結；修改需標明並按相同授權提供修改图。",
+      "termsUrl": "https://creativecommons.org/licenses/by-sa/2.0/"
+    }
+  },
+  {
+    "code": "21",
+    "kind": "sight",
+    "title": "莫內之池",
+    "photo": {
+      "url": "/photos/article-21-6b0b70a3d073.webp",
+      "caption": "關市莫內之池的錦鯉與水中植物（2022年12月9日）。",
+      "alt": "莫內之池的清澈水面映着樹木，紅白錦鯉游過水中植物與浮葉。",
+      "author": "Nakai_Chan",
+      "sourceUrl": "https://find47.jp/en/i/HWfbj",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "width": 900,
+      "height": 600,
+      "originalTitle": "Monet's pond",
+      "attributionNote": "保留全幅；縮小並轉為 WebP，未裁切。"
+    },
+    "rights": {
+      "basis": "attribution",
+      "evidence": "已開啟原作品頁FIND47 NO.00004614，標題Monet's pond、Gifu、作者Nakai_Chan，拍攝日2022-12-09，地點35.6516733,136.821458為關市莫內之池。原頁列出s.jpg正式下載1280×853，並提供m/l/xl其他尺寸。實際下載s.jpg 523136 bytes，Pillow完整解碼且視覺檢視有真實錦鯉、池底植物和浮葉。已保存monet-source.html及條款find47-terms.html / find47-terms-ja.html。日文主版本 https://find47.jp/ja/terms.html 第1、2條明確允許任何人旅遊用途、複製、公眾傳送、改作及商用，授權CC BY 4.0，署名作品與作者並連到授權，改作需說明；第9條禁止軍事、非法、損害名譽等目的，本指南中立觀光介紹符合。不需申請或帳戶。建議署名：Monet's pond, ©Nakai_Chan, CC BY 4.0。",
+      "termsUrl": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  },
+  {
+    "code": "22",
+    "kind": "guide",
+    "title": "濱松祭",
+    "photo": {
+      "url": "/photos/article-22-713d5b55ea10.webp",
+      "caption": "濱松祭參加者合力搬運大型風箏。",
+      "alt": "穿祭典外衣的參加者在草地上搬運大型風箏。",
+      "author": "Jfr0595",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hamamatsu_festival_1.JPG",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/deed.zh-hant",
+      "width": 900,
+      "height": 675,
+      "originalTitle": "File:Hamamatsu festival 1.JPG",
+      "attributionNote": "保留全幅；縮小並轉為 WebP，未裁切。"
+    },
+    "rights": {
+      "basis": "attribution",
+      "evidence": "已讀原始File頁，核對描述、原作者及逐檔授權。來源HTML保留於/tmp/atlas-illustrate/results/22/festival-source.html。已下載原頁明列960px縮圖，Pillow完整解碼並目視核對。 另查官方圖庫https://hamamatsu-daisuki.net/photo/gallery/hamamatsumatsuri/與https://hamamatsu-daisuki.net/photo/kiyaku/：容許個人或商用觀光內容，要求「写真提供：浜松・浜名湖ツーリズムビューロー」署名及上線後提供URL；此結果選用無需聯絡的已核實CC BY-SA實景。",
+      "termsUrl": "https://creativecommons.org/licenses/by-sa/3.0/deed.zh-hant"
+    }
+  },
+  {
+    "code": "22",
+    "kind": "guide",
+    "title": "由比櫻花蝦",
+    "photo": {
+      "url": "/photos/article-22-e9f94b6ad39d.webp",
+      "caption": "由比「浜のかきあげや」供應的櫻花蝦炸餅丼。",
+      "alt": "紅碗白飯上放著金黃色的櫻花蝦炸餅。",
+      "author": "Miyuki Meinaka",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sakura_Shrimp_Kakiage_Donburi.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hant",
+      "width": 900,
+      "height": 675,
+      "originalTitle": "File:Sakura Shrimp Kakiage Donburi.jpg",
+      "attributionNote": "保留全幅；縮小並轉為 WebP，未裁切。"
+    },
+    "rights": {
+      "basis": "attribution",
+      "evidence": "已讀原始File頁，核對描述、原作者及逐檔授權。來源HTML保留於/tmp/atlas-illustrate/results/22/shrimp-source.html。已下載原頁明列960px縮圖，Pillow完整解碼並目視核對。",
+      "termsUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hant"
+    }
+  },
+  {
+    "code": "22",
+    "kind": "guide",
+    "title": "茶之都博物館",
+    "photo": {
+      "url": "/photos/article-22-a2fb3eaa8fda.webp",
+      "caption": "島田市茶之都博物館外觀，攝於2019年。",
+      "alt": "茶之都博物館入口與木格柵外牆。",
+      "author": "Asturio Cantabrio",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tea_Museum%2C_Shizuoka_ac_%281%29.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hant",
+      "width": 900,
+      "height": 598,
+      "originalTitle": "File:Tea Museum, Shizuoka ac (1).jpg",
+      "attributionNote": "保留全幅；縮小並轉為 WebP，未裁切。"
+    },
+    "rights": {
+      "basis": "attribution",
+      "evidence": "已讀原始File頁，核對描述、原作者及逐檔授權。來源HTML保留於/tmp/atlas-illustrate/results/22/tea-source.html。已下載原頁明列960px縮圖，Pillow完整解碼並目視核對。",
+      "termsUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hant"
+    }
+  },
+  {
+    "code": "22",
+    "kind": "guide",
+    "title": "河津川沿岸河津櫻",
+    "photo": {
+      "url": "/photos/article-22-ec8cb0f5cb3e.webp",
+      "caption": "河津川沿岸的河津櫻與黃色菜花，攝於2012年。",
+      "alt": "遊客沿河岸步道欣賞粉紅河津櫻及黃色菜花。",
+      "author": "Koichi Shibata",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kawazu_River_-_panoramio.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/deed.zh-hant",
+      "width": 900,
+      "height": 675,
+      "originalTitle": "File:Kawazu River - panoramio.jpg",
+      "attributionNote": "保留全幅；縮小並轉為 WebP，未裁切。"
+    },
+    "rights": {
+      "basis": "attribution",
+      "evidence": "已讀原始File頁，核對描述、原作者及逐檔授權。來源HTML保留於/tmp/atlas-illustrate/results/22/kawazu-source.html。已下載原頁明列960px縮圖，Pillow完整解碼並目視核對。 另查河津町官方Open Data照片集https://opendata.pref.shizuoka.jp/dataset/9795.html，明文自由使用且標CC BY；尚未下載65.6MB照片集或逐張核對河岸，不代替此已核實原圖。",
+      "termsUrl": "https://creativecommons.org/licenses/by-sa/3.0/deed.zh-hant"
+    }
+  },
+  {
+    "code": "22",
+    "kind": "guide",
+    "title": "駿府工房匠宿",
+    "photo": {
+      "url": "/photos/article-22-183771827408.webp",
+      "caption": "匠宿內陳列的駿河竹千筋細工花器。",
+      "alt": "兩件以細竹篾構成的深色花器陳列在匠宿展台。",
+      "author": "なまけもの人間",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Suruga_Bamboo_Craft_03_%EF%BC%88%E9%A7%BF%E6%B2%B3%E7%AB%B9%E5%8D%83%E7%AD%8B%E7%B4%B0%E5%B7%A5%EF%BC%89.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hant",
+      "width": 900,
+      "height": 666,
+      "originalTitle": "File:Suruga Bamboo Craft 03 （駿河竹千筋細工）.jpg",
+      "attributionNote": "保留全幅；縮小並轉為 WebP，未裁切。"
+    },
+    "rights": {
+      "basis": "attribution",
+      "evidence": "已讀原始File頁，核對描述、原作者及逐檔授權。來源HTML保留於/tmp/atlas-illustrate/results/22/craft-source.html。已下載原頁明列960px縮圖，Pillow完整解碼並目視核對。 原頁精確描述「左右ともに花器。静岡県静岡市の『匠宿』にて」，位置34.953578,138.333083，2025-07-05攝。畫面為可使用的竹製花器工藝品，非別府竹工藝或匠宿外泛景。",
+      "termsUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hant"
+    }
+  },
+  {
+    "code": "22",
+    "kind": "guide",
+    "title": "掛川城御殿",
+    "photo": {
+      "url": "/photos/article-22-99fda3349795.webp",
+      "caption": "掛川城御殿的木造廊緣與屋瓦。",
+      "alt": "掛川城御殿的長廊、木柱與白色牆面。",
+      "author": "Monado",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kakegawa_castle_goten_3.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/deed.zh-hant",
+      "width": 900,
+      "height": 603,
+      "originalTitle": "File:Kakegawa castle goten 3.jpg",
+      "attributionNote": "保留全幅；縮小並轉為 WebP，未裁切。"
+    },
+    "rights": {
+      "basis": "attribution",
+      "evidence": "已讀原始File頁，核對描述、原作者及逐檔授權。來源HTML保留於/tmp/atlas-illustrate/results/22/goten-source.html。已下載原頁明列960px縮圖，Pillow完整解碼並目視核對。",
+      "termsUrl": "https://creativecommons.org/licenses/by-sa/3.0/deed.zh-hant"
+    }
+  },
+  {
+    "code": "22",
+    "kind": "sight",
+    "title": "航空自衛隊濱松宣傳館",
+    "photo": {
+      "url": "/photos/article-22-5f69ef4dd819.webp",
+      "caption": "航空自衛隊濱松宣傳館的飛機與直升機展示，攝於2010年。",
+      "alt": "展示廳內停放多架飛機與黃色救難直升機。",
+      "author": "Jnn",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:HamamatsuAirPark9535.jpg",
+      "license": "CC BY 2.1",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.1/jp/deed.en",
+      "width": 900,
+      "height": 675,
+      "originalTitle": "File:HamamatsuAirPark9535.jpg",
+      "attributionNote": "保留全幅；縮小並轉為 WebP，未裁切。"
+    },
+    "rights": {
+      "basis": "attribution",
+      "evidence": "已讀原始File頁，核對描述、原作者及逐檔授權。來源HTML保留於/tmp/atlas-illustrate/results/22/airpark-source.html。已下載原頁明列960px縮圖，Pillow完整解碼並目視核對。",
+      "termsUrl": "https://creativecommons.org/licenses/by/2.1/jp/deed.en"
+    }
+  },
+  {
+    "code": "23",
+    "kind": "guide",
+    "title": "犬山祭",
+    "photo": {
+      "url": "/photos/article-23-dfd778c8d8d8.webp",
+      "caption": "犬山祭的車山聚集，攝於2016年4月2日。",
+      "alt": "犬山祭多層車山與聚集的觀眾。",
+      "author": "Bariston",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Inuyamamatsuri.JPG",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 900,
+      "height": 600,
+      "originalTitle": "Inuyamamatsuri.JPG",
+      "attributionNote": "保留全幅；縮小並轉為 WebP，未裁切。"
+    },
+    "rights": {
+      "basis": "attribution",
+      "evidence": "原始檔說明「１３輛の山車が揃う」，Own work，作者 Bariston，CC BY-SA 4.0。 本次保存原檔頁證據：/tmp/atlas-illustrate/results/23/festival-source.html",
+      "termsUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+  },
+  {
+    "code": "23",
+    "kind": "guide",
+    "title": "鰻魚飯三吃",
+    "photo": {
+      "url": "/photos/article-23-b29a455712b9.webp",
+      "caption": "鰻魚飯三吃套餐，攝於2005年。",
+      "alt": "木桶盛裝的鰻魚飯，旁有茶壺與分食小碗。",
+      "author": "Joi（Joi Ito）",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hitsumabushi_by_Joi.jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "width": 640,
+      "height": 480,
+      "originalTitle": "Hitsumabushi_by_Joi.jpg",
+      "attributionNote": "轉為 WebP，未裁切。"
+    },
+    "rights": {
+      "basis": "attribution",
+      "evidence": "原始檔明確標示 Hitsumabushi, a Nagoya cuisine，作者 Joi，2005-02-26；2007-10-04 Flickr 授權審核確認 CC BY 2.0。原作者頁 https://www.flickr.com/photos/joi/5442652/ 無法提取，但 Commons 保留 Flickr 原始授權審核。 本次保存原檔頁證據：/tmp/atlas-illustrate/results/23/food-source.html",
+      "termsUrl": "https://creativecommons.org/licenses/by/2.0/"
+    }
+  },
+  {
+    "code": "23",
+    "kind": "guide",
+    "title": "有松鳴海絞染",
+    "photo": {
+      "url": "/photos/article-23-ef759a0ca9fe.webp",
+      "caption": "名古屋市綠區的有松・鳴海絞會館，攝於2009年。",
+      "alt": "有松・鳴海絞會館的白牆與瓦簷入口。",
+      "author": "Tomio344456",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Arimatsu-Narumi_Shibori_Kaikan%2C_Midori_Ward_Nagoya_2009.JPG",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "width": 900,
+      "height": 675,
+      "originalTitle": "Arimatsu-Narumi_Shibori_Kaikan,_Midori_Ward_Nagoya_2009.JPG",
+      "attributionNote": "保留全幅；縮小並轉為 WebP，未裁切。"
+    },
+    "rights": {
+      "basis": "attribution",
+      "evidence": "原始檔說明有松・鳴海絞会館（名古屋市緑区、2009年），Own work，作者 Tomio344456，CC BY-SA 3.0。 本次保存原檔頁證據：/tmp/atlas-illustrate/results/23/craft-source.html",
+      "termsUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+    }
+  },
+  {
+    "code": "23",
+    "kind": "guide",
+    "title": "常滑陶瓷散步道",
+    "photo": {
+      "url": "/photos/article-23-a918d95449e2.webp",
+      "caption": "常滑陶瓷散步道上的窯業建築，攝於2015年。",
+      "alt": "常滑陶瓷散步道旁的磚造煙囪與窯業建築。",
+      "author": "Bariston",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yakimonosanpomichi3.JPG",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 900,
+      "height": 600,
+      "originalTitle": "Yakimonosanpomichi3.JPG",
+      "attributionNote": "保留全幅；縮小並轉為 WebP，未裁切。"
+    },
+    "rights": {
+      "basis": "attribution",
+      "evidence": "原始檔說明「やきもの散歩道」，Own work，作者 Bariston，2015-07-12，CC BY-SA 4.0；分類為 Yakimono-sanpomichi 與 Tokoname kilns。 本次保存原檔頁證據：/tmp/atlas-illustrate/results/23/walk-source.html",
+      "termsUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+  },
+  {
+    "code": "23",
+    "kind": "guide",
+    "title": "半田運河",
+    "photo": {
+      "url": "/photos/article-23-db0e3df950a0.webp",
+      "caption": "半田運河沿岸的 Mizkan 倉庫，攝於2015年。",
+      "alt": "半田運河水面與對岸黑壁倉庫。",
+      "author": "Bariston",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Handaunga.JPG",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 900,
+      "height": 600,
+      "originalTitle": "Handaunga.JPG",
+      "attributionNote": "保留全幅；縮小並轉為 WebP，未裁切。"
+    },
+    "rights": {
+      "basis": "attribution",
+      "evidence": "原始檔說明「半田運河のミツカン倉庫」，Own work，作者 Bariston，2015-10-18，CC BY-SA 4.0。 本次保存原檔頁證據：/tmp/atlas-illustrate/results/23/canal-source.html",
+      "termsUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+  },
+  {
+    "code": "23",
+    "kind": "guide",
+    "title": "三岸節子：生家遺址上的鋸齒屋頂美術館",
+    "photo": {
+      "url": "/photos/article-23-e8060499af5e.webp",
+      "caption": "一宮市三岸節子紀念美術館的鋸齒形屋頂，攝於2018年。",
+      "alt": "三岸節子紀念美術館的紅磚外牆、鋸齒形屋頂與入口。",
+      "author": "Asturio Cantabrio",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ichinomiya_City_Memorial_Art_Museum_of_Setsuko_Migishi_ac.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 900,
+      "height": 598,
+      "originalTitle": "Ichinomiya_City_Memorial_Art_Museum_of_Setsuko_Migishi_ac.jpg",
+      "attributionNote": "保留全幅；縮小並轉為 WebP，未裁切。"
+    },
+    "rights": {
+      "basis": "attribution",
+      "evidence": "原始檔說明「愛知県一宮市の三岸節子記念美術館」，Own work，作者 Asturio Cantabrio，2018年7月，CC BY-SA 4.0。這是文中具名紀念館的實景，非三岸節子肖像；展覽海報僅為建築景觀中的附帶細節，不取其畫作作獨立素材。 本次保存原檔頁證據：/tmp/atlas-illustrate/results/23/museum-source.html",
+      "termsUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "context": {
+      "place": "三岸節子紀念美術館",
+      "sourceUrl": "https://s-migishi.com/information.html"
+    }
+  },
+  {
+    "code": "23",
+    "kind": "sight",
+    "title": "磁浮鐵道館",
+    "photo": {
+      "url": "/photos/article-23-f2f0cd159291.webp",
+      "caption": "名古屋磁浮鐵道館外觀，攝於2017年。",
+      "alt": "磁浮鐵道館斜面屋頂與館前步道。",
+      "author": "KKPCW（Kyu3）",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:SCMaglev_and_Railway_Park_-_3.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 900,
+      "height": 559,
+      "originalTitle": "SCMaglev_and_Railway_Park_-_3.jpg",
+      "attributionNote": "保留全幅；縮小並轉為 WebP，未裁切。"
+    },
+    "rights": {
+      "basis": "attribution",
+      "evidence": "原始檔說明名古屋市港區リニア鉄道館全景，Own work，作者 KKPCW（Kyu3），2017-07-08，CC BY-SA 4.0。照片為館外，不冒稱為展廳或磁浮列車。 本次保存原檔頁證據：/tmp/atlas-illustrate/results/23/rail-source.html",
+      "termsUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+  },
+  {
+    "code": "24",
+    "kind": "guide",
+    "title": "松阪牛壽喜燒",
+    "photo": {
+      "url": "/photos/article-24-9b7c6c8e2805.webp",
+      "caption": "松阪市魚町的牛銀本店外觀（2015年）。",
+      "alt": "牛銀本店的木造店面、瓦屋頂與店名招牌。",
+      "author": "もんじゃ",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gyugin.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 900,
+      "height": 675,
+      "originalTitle": "Gyugin.jpg",
+      "attributionNote": "保留全幅；縮小並轉為 WebP，未裁切。"
+    },
+    "rights": {
+      "basis": "attribution",
+      "evidence": "原File頁的Description明列『牛銀本店外観』，2015-10-11攝影，Own work，作者もんじゃ，CC BY-SA 4.0。已保存gyugin-source.html及cc-by-sa-4-deed.html；原始3648×2736 JPEG已解碼並視覺核對。發布須署名、連結授權及註明修改；改作照片需同授權。",
+      "termsUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+  },
+  {
+    "code": "24",
+    "kind": "guide",
+    "title": "桑名石取祭",
+    "photo": {
+      "url": "/photos/article-24-cb704a55dafb.webp",
+      "caption": "桑名石取祭的祭車與參與者（2004年）。",
+      "alt": "掛有多層提燈及大太鼓的石取祭祭車，周圍聚集祭典參與者。",
+      "author": "Outside147",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:IshidoriMatsuri.JPG",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "width": 900,
+      "height": 675,
+      "originalTitle": "IshidoriMatsuri.JPG",
+      "attributionNote": "保留全幅；縮小並轉為 WebP，未裁切。"
+    },
+    "rights": {
+      "basis": "attribution",
+      "evidence": "原File頁說明『三重県桑名市に伝わる石取祭』，作者Outside147，2004-08-01，Self-published work。提供多重授權，本候選選擇頁面列出的CC BY-SA 3.0。ishidori-source.html、cc-by-sa-3-deed.html已保存；來源頁列出的960×720官方縮圖已解碼並核對祭車及太鼓。",
+      "termsUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+    }
+  },
+  {
+    "code": "24",
+    "kind": "guide",
+    "title": "熊野古道馬越峠路線",
+    "photo": {
+      "url": "/photos/article-24-611256ca3d71.webp",
+      "caption": "熊野古道馬越峠路線的林間石疊道（2015年）。",
+      "alt": "馬越峠路線的石疊步道穿過高大的樹木與林間蕨叢。",
+      "author": "Alpsdake",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kumano_Kodo_%28Magose_pass_route%29.JPG",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 900,
+      "height": 600,
+      "originalTitle": "Kumano Kodo (Magose pass route).JPG",
+      "attributionNote": "保留全幅；縮小並轉為 WebP，未裁切。"
+    },
+    "rights": {
+      "basis": "attribution",
+      "evidence": "原File頁明列『熊野古道伊勢路の馬越峠ルート、三重県尾鷲市』，2015-03-10，Own work，作者Alpsdake，CC BY-SA 4.0。已保存magose-source.html及授權deed；來源頁官方960×640縮圖已解碼及視覺確認石疊林道。",
+      "termsUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+  },
+  {
+    "code": "24",
+    "kind": "guide",
+    "title": "野口みずき：伊勢金牌訓練路",
+    "photo": {
+      "url": "/photos/article-24-66b3d97b9ca8.webp",
+      "caption": "伊勢市「野口みずき金メダルロード」的顯彰紀念碑（2014年）。",
+      "alt": "伊勢市「野口みずき金メダルロード」路旁的雙片石碑，右側設有紀念牌。",
+      "author": "Miyuki Meinaka",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:NOGUCHI_Mizuki_Road_of_Gold_Medal.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 900,
+      "height": 675,
+      "originalTitle": "NOGUCHI Mizuki Road of Gold Medal.jpg",
+      "attributionNote": "保留全幅；縮小並轉為 WebP，未裁切。"
+    },
+    "rights": {
+      "basis": "attribution",
+      "evidence": "原File頁明列伊勢市倉田山公園『野口みずき金メダルロード』碑，2014-08-11，Own work，Miyuki Meinaka，CC BY-SA 4.0。伊勢市原文官方頁https://www.city.ise.mie.jp/kyouiku/sports/shisetsu/baseball/1001831.html確認路線沿高中時期訓練路設置並有此顯彰碑。noguchi-road-source.html已保存，960×720官方縮圖已解碼及核對碑名。圖片為戶外永久紀念碑的整體實景，不提取其中嵌入的運動照片作肖像再用。",
+      "termsUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "context": {
+      "place": "金メダルロード",
+      "sourceUrl": "https://www.city.ise.mie.jp/kyouiku/sports/shisetsu/baseball/1001831.html"
+    }
+  },
+  {
+    "code": "24",
+    "kind": "sight",
+    "title": "伊賀流忍者博物館",
+    "photo": {
+      "url": "/photos/article-24-ab2045b3e00e.webp",
+      "caption": "伊賀流忍者博物館的入口與周邊建築（2013年）。",
+      "alt": "林木間的伊賀流忍者博物館入口，前方可見館名石牌。",
+      "author": "z tanuki",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ninja_MUSEUM_of_Igaryu_,_%E4%BC%8A%E8%B3%80%E6%B5%81%E5%BF%8D%E8%80%85%E5%8D%9A%E7%89%A9%E9%A4%A8_-_panoramio_%281%29.jpg",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "width": 900,
+      "height": 251,
+      "originalTitle": "Ninja MUSEUM of Igaryu , 伊賀流忍者博物館 - panoramio (1).jpg",
+      "attributionNote": "保留全幅；縮小並轉為 WebP，未裁切。"
+    },
+    "rights": {
+      "basis": "attribution",
+      "evidence": "原File頁具名伊賀流忍者博物館，2013-10-06，z tanuki，CC BY 3.0；來源Panoramio原照片97339902，Commons於2017-03-16確認原站授權。保存ninja-wide-source.html及cc-by-3-deed.html；960×268官方縮圖已解碼並核對館名石牌與入口。原頁提供3221×900原圖，確切原URL另存ninja-wide-asset-url.txt。官方https://www.iganinja.jp/確認博物館地址伊賀市上野丸之内117。",
+      "termsUrl": "https://creativecommons.org/licenses/by/3.0/"
+    }
+  },
+  {
+    "code": "25",
+    "kind": "guide",
+    "title": "大津祭",
+    "photo": {
+      "url": "/photos/article-25-33db09208fa4.webp",
+      "caption": "大津祭的源氏山曳山與京阪電車行經大津街頭，2009年10月11日攝。",
+      "alt": "裝飾華麗的源氏山曳山在大津街頭巡行，旁邊有京阪電車及祭典參與者。",
+      "author": "Sunen",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Keihan800_with_OtsuMatsuri.JPG",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/deed.en",
+      "width": 900,
+      "height": 675,
+      "originalTitle": "Keihan800 with OtsuMatsuri.JPG",
+      "attributionNote": "保留全幅；縮小並轉為 WebP，未裁切。"
+    },
+    "rights": {
+      "basis": "attribution",
+      "evidence": "原始 File 頁列出作者 Sunen、自行攝影、2009-10-11，並由著作權人提供 GFDL 或 CC BY 3.0，自由選擇；本候選選 CC BY 3.0。描述明確為大津祭源氏山曳山，非其他同名祭典。下載的是原始 File 頁列出的官方 960px 縮圖；Pillow 解碼為 960×720，已目視確認。證據另存 verified-evidence.json。刊登需署名 Sunen、提供授權連結，若裁切或修改須註明。",
+      "termsUrl": "https://creativecommons.org/licenses/by/3.0/deed.en"
+    }
+  },
+  {
+    "code": "25",
+    "kind": "sight",
+    "title": "甲賀之里忍術村",
+    "photo": {
+      "url": "/photos/article-25-967c4880b3e6.webp",
+      "caption": "甲賀之里忍術村內穿著忍者服的體驗者，2010年11月28日攝。",
+      "alt": "四位穿黑色忍者服的體驗者在甲賀之里忍術村合照，手持手裏劍與道具刀。",
+      "author": "go.biwako",
+      "sourceUrl": "https://www.flickr.com/photos/gobiwako/6311369538/",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/deed.en",
+      "width": 900,
+      "height": 505,
+      "originalTitle": "Become a Ninjutsu expert at the Ninja’s hometown – Koka Ninja Village",
+      "attributionNote": "保留全幅；縮小並轉為 WebP，未裁切。"
+    },
+    "rights": {
+      "basis": "attribution",
+      "evidence": "Flickr所有者頁明列相同標題、作者go.biwako、2010-11-28拍攝及CC BY-SA 2.0授權，來源明確指甲賀忍術體驗營。Commons原始檔案頁 https://commons.wikimedia.org/wiki/File:Become_a_Ninjutsu_expert_at_the_Ninja%E2%80%99s_hometown_%E2%80%93_Koka_Ninja_Village.jpg 記錄FlickreviewR於2013-07-10核准CC BY-SA 2.0，並列出此staticflickr原始圖片端點。下載回應為能完整解碼的1023×574 JPEG，已目視確認四名穿忍者服的體驗者；不是甲賀流忍術屋敷或市區景色。所有者頁完整HTML已保存為ninja-owner.html。刊登需署名go.biwako及附授權連結，若修改須註明並按相同或相容授權發布圖片衍生物。",
+      "termsUrl": "https://creativecommons.org/licenses/by-sa/2.0/deed.en"
+    }
+  },
+  {
+    "code": "26",
+    "kind": "guide",
+    "title": "郡是博物苑",
+    "photo": {
+      "url": "/photos/article-26-009d0f3778a7.webp",
+      "caption": "綾部市郡是博物苑的倉舍外觀，攝於2007年7月。",
+      "alt": "郡是博物苑的白牆木造倉舍沿道路排列，前方種有修剪過的松樹。",
+      "author": "663highland",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gunze_museum02s3200.jpg",
+      "license": "CC BY 2.5",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.5/",
+      "width": 900,
+      "height": 603,
+      "originalTitle": "File:Gunze museum02s3200.jpg",
+      "attributionNote": "保留全幅；縮小並轉為 WebP，未裁切。"
+    },
+    "rights": {
+      "basis": "attribution",
+      "evidence": "原始 File 頁（?uselang=en）確認描述 Gunze Museum in Ayabe, Kyoto prefecture, Japan；來源 Own work；作者 663highland；拍攝日 2007-07-29。逐檔條款同時提供 GFDL、CC BY-SA 3.0 及 CC BY 2.5，明言可自行選擇；本候選採 CC BY 2.5。必須署名、連結授權並說明改動。原圖 https://upload.wikimedia.org/wikipedia/commons/c/cf/Gunze_museum02s3200.jpg 。此 1280px 官方縮圖由搜尋工具實際下載後複製入指定目錄，已解碼及目視檢查。關鍵原頁證據保存在 verified-evidence.txt。",
+      "termsUrl": "https://creativecommons.org/licenses/by/2.5/"
+    }
+  },
+  {
+    "code": "27",
+    "kind": "guide",
+    "title": "道頓堀章魚燒",
+    "photo": {
+      "url": "/photos/article-27-d9d6502df139.webp",
+      "caption": "2012年，道頓堀粉食博物館的入口與章魚造型招牌。",
+      "alt": "粉食博物館入口上方的大型章魚招牌，下方是章魚燒販售櫃台。",
+      "author": "GoToVan",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Doutonbori,_Osaka_%286798027507%29.jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "width": 600,
+      "height": 900,
+      "originalTitle": "Doutonbori, Osaka",
+      "attributionNote": "保留全幅；縮小並轉為 WebP，未裁切。"
+    },
+    "rights": {
+      "basis": "attribution",
+      "evidence": "File頁確認作者GoToVan、2012-01-24及CC BY 2.0；FlickreviewR已確認原Flickr授權。原Flickr：https://www.flickr.com/photos/gotovan/6798027507/。已保存konamon-source.html；官方縮圖可解碼，960×1440，目視可讀コナモンミュージアム店名。",
+      "termsUrl": "https://creativecommons.org/licenses/by/2.0/"
+    }
+  },
+  {
+    "code": "27",
+    "kind": "guide",
+    "title": "堺傳匠館刃物",
+    "photo": {
+      "url": "/photos/article-27-e79503a84ef6.webp",
+      "caption": "2008年，堺傳匠館前身堺刃物傳統產業會館的外觀。",
+      "alt": "白牆瓦頂的堺刃物傳統產業會館，正面招牌與入口。",
+      "author": "KENPEI",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sakai_HAMONO_Museum.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "width": 900,
+      "height": 675,
+      "originalTitle": "Sakai HAMONO Museum.jpg",
+      "attributionNote": "保留全幅；縮小並轉為 WebP，未裁切。"
+    },
+    "rights": {
+      "basis": "attribution",
+      "evidence": "File頁明載KENPEI自攝，2008-07-21，提供GFDL及多版本CC BY-SA，可選3.0；sakai-old-source.html已保存。960×720縮圖已解碼和目視檢查。官方https://www.sakai-tcb.or.jp/spot/detail/407確認堺傳統產業會館改名堺傳匠館。 另查堺觀光協會官方照片庫，使用要綱第2條要求逐次使用申請，第3條限定一申請一次，未提出申請；條款保存於sakai-photo-terms.txt，源https://www.sakai-tcb.or.jp/photo/及其官方app.js。",
+      "termsUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+    }
+  },
+  {
+    "code": "27",
+    "kind": "sight",
+    "title": "海遊館",
+    "photo": {
+      "url": "/photos/article-27-664a6016e19d.webp",
+      "caption": "2010年，海遊館水槽中的鯨鯊與魚群。",
+      "alt": "海遊館的鯨鯊游過魚群，後方可見潛水員。",
+      "author": "KimonBerlin / Kimon Berlin；色彩調整：Togabi",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Osaka_Aquarium_Kaiyukan_%285262933558%29.jpg",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "width": 900,
+      "height": 678,
+      "originalTitle": "Whale shark",
+      "attributionNote": "保留全幅；縮小並轉為 WebP，未裁切。"
+    },
+    "rights": {
+      "basis": "attribution",
+      "evidence": "File頁明載KimonBerlin、2010-11-22、自Flickr https://www.flickr.com/photos/kimon/5262933558/，FlickreviewR確認CC BY-SA 2.0。現行版本2018-10-13由Togabi調色。kaiyukan-source.html已保存；960×723可解碼，目視確認鯨鯊、魚群和館內潛水員。",
+      "termsUrl": "https://creativecommons.org/licenses/by-sa/2.0/"
+    }
+  },
+  {
+    "code": "28",
+    "kind": "guide",
+    "title": "灘之打鬥祭",
+    "photo": {
+      "url": "/photos/article-28-1b8dd05efc77.webp",
+      "caption": "灘之打鬥祭的祭典屋台與參加者（2011年攝）。",
+      "alt": "灘之打鬥祭現場，三台金色裝飾屋台由穿不同顏色服裝的參加者抬起。",
+      "author": "lensonjapan",
+      "sourceUrl": "https://www.flickr.com/photos/lensonjapan/8680068834/",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/deed.en",
+      "width": 900,
+      "height": 600,
+      "originalTitle": "About to fight (Nada-no Kenka Matsuri in Himeji)",
+      "attributionNote": "保留全幅；縮小並轉為 WebP，未裁切。"
+    },
+    "rights": {
+      "basis": "attribution",
+      "evidence": "原攝影者Flickr頁明示CC BY 2.0、拍攝日期2011-10-16及灘祭名稱。Commons File:2011_Nada_no_Kenka_matsuri.jpg亦由FlickreviewR 2於2018-09-08核對CC BY 2.0。原頁og:image指向此1024×683官方較小檔，已下載解碼及目視。發表時標示lensonjapan、來源、CC BY 2.0連結及改動。",
+      "termsUrl": "https://creativecommons.org/licenses/by/2.0/deed.en"
+    }
+  },
+  {
+    "code": "29",
+    "kind": "guide",
+    "title": "奈良町町家",
+    "photo": {
+      "url": "/photos/article-29-bbdb6438fbb3.webp",
+      "caption": "2016年11月，奈良町中新屋町的町家街角，右側為奈良町熱鬧之家。",
+      "alt": "奈良町街角的瓦屋與木格子町家，右側門前懸掛奈良町熱鬧之家的招牌。",
+      "author": "奈良市",
+      "sourceUrl": "https://www.city.nara.lg.jp/soshiki/107/129002.html",
+      "license": "CC BY 2.1",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.1/jp/",
+      "width": 900,
+      "height": 598,
+      "originalTitle": "ならまち_元興寺旧境内（中新屋町）",
+      "attributionNote": "保留全幅；縮小並轉為 WebP，未裁切。"
+    },
+    "rights": {
+      "basis": "attribution",
+      "evidence": "官方町並照片頁列明2016年11月、原始ZIP下載與CC BY 2.1 Japan。取得ZIP中的實際原始JPEG，4288×2848，可解碼；已視覺確認右側『奈良町にぎわいの家』招牌，因此不只是全市泛景。naramachi-city.html與naramachi-city.zip保留。另開市開放資料總頁 https://www.city.nara.lg.jp/soshiki/6/9651.html 及利用規約 https://www.city.nara.lg.jp/uploaded/attachment/169004.pdf ：作品需以『ならまち_元興寺旧境内（中新屋町）、奈良市、クリエイティブ・コモンズ・ライセンス 表示2.1』及授權連結署名；修改時標示改變。未見此照片另列第三方權利者或排除條款。",
+      "termsUrl": "https://creativecommons.org/licenses/by/2.1/jp/"
+    }
+  },
+  {
+    "code": "30",
+    "kind": "guide",
+    "title": "生石高原",
+    "photo": {
+      "url": "/photos/article-30-e3c64b724a07.webp",
+      "caption": "春季的生石高原，右側為生石峰山頂。",
+      "alt": "春季生石高原的草地與右側低緩山頂。",
+      "author": "吉田宅浪",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E6%98%A5%E3%81%AE%E7%94%9F%E7%9F%B3%E9%AB%98%E5%8E%9F.png",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "width": 900,
+      "height": 608,
+      "originalTitle": "春の生石高原.png",
+      "attributionNote": "保留全幅；縮小並轉為 WebP，未裁切。"
+    },
+    "rights": {
+      "basis": "attribution",
+      "evidence": "原File頁寫明春の生石高原、右為生石ヶ峰山頂，Own work，作者吉田宅浪，CC BY-SA 3.0。須作者署名、授權連結與修改說明，改作相同或相容授權。下載原頁列出的1280px官方縮圖並解碼目視核對。",
+      "termsUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+    }
+  },
+  {
+    "code": "30",
+    "kind": "guide",
+    "title": "湯淺傳統建造物群保存地區散步",
+    "photo": {
+      "url": "/photos/article-30-fe3e579be16e.webp",
+      "caption": "湯淺町道町的立石道標，2019年8月攝。",
+      "alt": "湯淺散步路線上的立石道標，後方為街角木造建築。",
+      "author": "Suikotei",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tateishi_Dohyo_%28Yuasa%29.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 900,
+      "height": 675,
+      "originalTitle": "Tateishi Dohyo (Yuasa).jpg",
+      "attributionNote": "保留全幅；縮小並轉為 WebP，未裁切。"
+    },
+    "rights": {
+      "basis": "attribution",
+      "evidence": "原File頁確認為道町の立石道標（湯浅町），拍攝2019-08-14，Own work，Suikotei，CC BY-SA 4.0。是原條目明確列出的散步節點，非泛湯淺町風景。已取得1920×1440官方縮圖，解碼並目視確認石碑刻字。署名、授權連結、修改說明及改作SA義務需保留。",
+      "termsUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+  },
+  {
+    "code": "30",
+    "kind": "guide",
+    "title": "有吉佐和子：走進復原書齋",
+    "photo": {
+      "url": "/photos/article-30-222d96a6a4b3.webp",
+      "caption": "和歌山市立有吉佐和子紀念館外觀，2024年9月攝。",
+      "alt": "有吉佐和子紀念館的兩層住宅式建築與庭園。",
+      "author": "663highland",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:240914_Wakayama_City_Ariyoshi_Sawako_Memorial_Museum_Wakayama_Wakayama_pref_Japan01s3.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 900,
+      "height": 600,
+      "originalTitle": "240914 Wakayama City Ariyoshi Sawako Memorial Museum Wakayama Wakayama pref Japan01s3.jpg",
+      "attributionNote": "保留全幅；縮小並轉為 WebP，未裁切。"
+    },
+    "rights": {
+      "basis": "attribution",
+      "evidence": "已打開原File頁，說明為和歌山市立有吉佐和子記念館，Own work，663highland，2024-09-14，CC BY-SA 4.0。已下載1280×853官方縮圖、解碼及目視確認住宅外觀。依要求保留署名授權候選，不因舊CC0-only預設排除。",
+      "termsUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "context": {
+      "place": "有吉佐和子紀念館",
+      "sourceUrl": "https://www.wakayama-kanko.or.jp/spots/detail_3841.html"
+    }
+  },
+  {
+    "code": "30",
+    "kind": "sight",
+    "title": "熊野本宮大社",
+    "photo": {
+      "url": "/photos/article-30-9e4e57317ba0.webp",
+      "caption": "熊野本宮大社的木造社殿，2006年9月攝。",
+      "alt": "熊野本宮大社覆着檜皮屋頂的木造社殿，前方有參拜者。",
+      "author": "Tim Notari",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Inside_the_Kumano_Hongu_Taisha.jpg",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "width": 900,
+      "height": 675,
+      "originalTitle": "Inside the Kumano Hongu Taisha.jpg",
+      "attributionNote": "保留全幅；縮小並轉為 WebP，未裁切。"
+    },
+    "rights": {
+      "basis": "attribution",
+      "evidence": "原File頁描述熊野本宮大社，Tim Notari，2006-09-24，來源https://www.flickr.com/photos/55262442@N00/251202617/，CC BY-SA 2.0。FlickreviewR於2007-10-11確認原Flickr授權。1280×960官方縮圖已解碼目視，確為社殿而非大齋原鳥居。须署名、授權連結及改作SA。",
+      "termsUrl": "https://creativecommons.org/licenses/by-sa/2.0/"
+    }
+  },
+  {
+    "code": "32",
+    "kind": "guide",
+    "title": "石見神樂",
+    "photo": {
+      "url": "/photos/article-32-5ea48ceacb8e.webp",
+      "caption": "石見神代神樂上府社中演出《黑塚》，攝於2006年7月。",
+      "alt": "石見神樂《黑塚》的演出者穿著華麗服裝，其中一人戴著鬼面。",
+      "author": "Pattio",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Iwamikagura3.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "width": 460,
+      "height": 560,
+      "originalTitle": "Iwamikagura3.jpg",
+      "attributionNote": "轉為 WebP，未裁切。"
+    },
+    "rights": {
+      "basis": "attribution",
+      "evidence": "Original File page identifies 石見神楽・黒塚, 石見神代神楽上府社中（島根県浜田市）, July 2006, own work. Author field says 投稿者作成 and original upload history identifies Pattio. CC BY-SA 3.0 is explicitly available as a license choice alongside GFDL and CC BY-SA 1.0. Evidence saved in kagura-source.html. Original 460×560 JPEG decoded and visually inspected; traditional stage performance, not a mascot image. Credit Pattio, link source/deed, indicate alterations; derivative image must retain compatible ShareAlike licensing.",
+      "termsUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+    }
+  },
+  {
+    "code": "32",
+    "kind": "guide",
+    "title": "松江水鄉祭花火",
+    "photo": {
+      "url": "/photos/article-32-783069f651af.webp",
+      "caption": "2017年8月5日的松江水鄉祭，湖上花火照亮宍道湖。",
+      "alt": "松江水鄉祭的大型花火在宍道湖上綻放，湖面映著光芒。",
+      "author": "taka14",
+      "sourceUrl": "https://find47.jp/ja/i/WCr2y",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "width": 900,
+      "height": 600,
+      "originalTitle": "松江水郷祭 大輪 / Shimane-fire works-m.jpg",
+      "attributionNote": "保留全幅；縮小並轉為 WebP，未裁切。"
+    },
+    "rights": {
+      "basis": "attribution",
+      "evidence": "Owner/distribution source FIND/47 names taka14 and title 松江水郷祭 大輪, photographed 2017-08-05 20:39:37. https://find47.jp/ja/terms explicitly permits anyone to reproduce, publicly transmit, adapt and commercially use photos under CC BY 4.0. Section 2.2 requests title, ©taka14, and license link; indicate modification if applicable. Exact Commons File https://commons.wikimedia.org/wiki/File:Shimane-fire_works-m.jpg confirms same source/author/date/deed and supplies original 1920×1280 JPEG. Evidence saved in find47.html, find47-terms.html, suigosai-source.html. Download decoded and visually inspected.",
+      "termsUrl": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  },
+  {
+    "code": "32",
+    "kind": "guide",
+    "title": "鹽見繩手",
+    "photo": {
+      "url": "/photos/article-32-348643d6e859.webp",
+      "caption": "松江鹽見繩手的老松與沿街建築，攝於2015年3月21日。",
+      "alt": "鹽見繩手街道旁有老松，另一側是木造建築與白色圍牆。",
+      "author": "663highland",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:150321_Shiominawate_Matsue_Shimane_pref_Japan01s3.jpg",
+      "license": "CC BY 2.5",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.5/",
+      "width": 900,
+      "height": 600,
+      "originalTitle": "150321 Shiominawate Matsue Shimane pref Japan01s3.jpg",
+      "attributionNote": "保留全幅；縮小並轉為 WebP，未裁切。"
+    },
+    "rights": {
+      "basis": "attribution",
+      "evidence": "Original File identifies At Shiominawate / 塩見縄手 in Matsue, dated 21 March 2015, own work by 663highland. Explicitly offers CC BY 2.5 as a choice (also GFDL/CC BY-SA 3.0); attribution 663highland. Original 6000×4000 JPEG decoded and visually inspected: exact street with pines, moat-side edge and townscape. Evidence saved in shiominawate-source.html. Retain photographer, source and CC BY 2.5 deed; indicate changes.",
+      "termsUrl": "https://creativecommons.org/licenses/by/2.5/"
+    }
+  },
+  {
+    "code": "32",
+    "kind": "guide",
+    "title": "三瓶山",
+    "photo": {
+      "url": "/photos/article-32-d68ae801ca62.webp",
+      "caption": "從女三瓶山望向子三瓶山（右）與孫三瓶山（左），下方可見室之內池，攝於2015年8月14日。",
+      "alt": "三瓶山綠色山坡環繞室之內池，右側是子三瓶山，左側是孫三瓶山。",
+      "author": "メルビル",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sanbe201508.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 900,
+      "height": 674,
+      "originalTitle": "Sanbe201508.jpg",
+      "attributionNote": "保留全幅；縮小並轉為 WebP，未裁切。"
+    },
+    "rights": {
+      "basis": "attribution",
+      "evidence": "Original File description explicitly locates the view from 女三瓶山 toward 子三瓶山（右） and 孫三瓶山（左）, with 室の内池 at lower left. Dated 14 August 2015, own work by メルビル, explicit CC BY-SA 4.0 deed. Evidence saved in sanbe-source.html. Original 3254×2438 JPEG decoded and visually inspected. Source labels tone-mapped HDR photography; it is a real photograph, not AI-generated. Credit photographer/source/deed, indicate modifications, maintain compatible ShareAlike for adaptations.",
+      "termsUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+  },
+  {
+    "code": "32",
+    "kind": "guide",
+    "title": "月山富田城跡",
+    "photo": {
+      "url": "/photos/article-32-c6932f4f38d7.webp",
+      "caption": "月山富田城跡花之壇的復原侍所與後方月山，攝於2006年6月16日。",
+      "alt": "月山富田城跡花之壇的木造復原侍所，後方是覆滿樹木的月山。",
+      "author": "Reggaeman",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gasan_Toda_Castle_01.JPG",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "width": 900,
+      "height": 598,
+      "originalTitle": "Gasan Toda Castle 01.JPG",
+      "attributionNote": "保留全幅；縮小並轉為 WebP，未裁切。"
+    },
+    "rights": {
+      "basis": "attribution",
+      "evidence": "Original File identifies Rebuilt Samuraidokoro in Hana-no-dan and Gassan / 花ノ壇に建つ再建侍所と月山. Own photo by Reggaeman dated 16 June 2006. CC BY-SA 3.0 explicitly available via GFDL migration. Original 3008×2000 JPEG decoded and visually inspected; exact castle site, not a town-wide landscape. Evidence saved in gassan-source.html. Credit Reggaeman, source/deed, indicate changes; adaptations require compatible ShareAlike.",
+      "termsUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+    }
+  },
+  {
+    "code": "32",
+    "kind": "sight",
+    "title": "松江城",
+    "photo": {
+      "url": "/photos/article-32-4cae991c5f91.webp",
+      "caption": "松江城天守的黑色外牆與層疊屋簷，攝於2017年2月8日。",
+      "alt": "松江城天守的黑色木板外牆、白色上層牆面與層疊屋簷。",
+      "author": "redlegsfan21",
+      "sourceUrl": "https://www.flickr.com/photos/redlegsfan21/35676164904/",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "width": 900,
+      "height": 675,
+      "originalTitle": "Matsue Castle / Matsue Castle (35676164904).jpg",
+      "attributionNote": "保留全幅；縮小並轉為 WebP，未裁切。"
+    },
+    "rights": {
+      "basis": "attribution",
+      "evidence": "Original photographer's Flickr page was opened: title Matsue Castle, Matsue Shimane Japan, taken February 8 2017, redlegsfan21, Some rights reserved linking CC BY-SA 2.0. Commons original File https://commons.wikimedia.org/wiki/File:Matsue_Castle_%2835676164904%29.jpg confirms Flickr transfer and FlickreviewR verification of CC BY-SA 2.0 on 13 August 2017. Exact 4000×3000 original JPEG downloaded from File-page asset and visually inspected; clearly the castle keep rather than a generic town image. Evidence saved in matsue-source.html. Credit redlegsfan21, original Flickr/source and deed, indicate modifications; adaptations require compatible ShareAlike.",
+      "termsUrl": "https://creativecommons.org/licenses/by-sa/2.0/"
+    }
+  },
+  {
+    "code": "33",
+    "kind": "guide",
+    "title": "岡山散壽司",
+    "photo": {
+      "url": "/photos/article-33-c95498b5d049.webp",
+      "caption": "岡山站便當「桃太郎祭壽司」，飯面鋪有魚鮮與蔬菜（2004年9月）。",
+      "alt": "桃形便當盒中的岡山祭壽司，飯面鋪有魚片、蝦與蓮藕。",
+      "author": "MK Products",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Momo-tarou_no_matsuri-zushi_1.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/deed.zh_TW",
+      "width": 800,
+      "height": 450,
+      "originalTitle": "Momo-tarou no matsuri-zushi 1.jpg",
+      "attributionNote": "轉為 WebP，未裁切。"
+    },
+    "rights": {
+      "basis": "attribution",
+      "evidence": "原始 File 頁明記岡山站『桃太郎の祭りずし』、攝影者 MK Products、2004/09/12；頁面授權為 CC BY-SA 3.0（另有 GFDL，可選 CC）。原頁存於 sushi-source.html。署名、連結授權並註明修改；修改照片須相同方式分享。原檔已解碼並目視核對。",
+      "termsUrl": "https://creativecommons.org/licenses/by-sa/3.0/deed.zh_TW"
+    }
+  },
+  {
+    "code": "33",
+    "kind": "guide",
+    "title": "兒島牛仔褲街",
+    "photo": {
+      "url": "/photos/article-33-336e429127f4.webp",
+      "caption": "倉敷市兒島牛仔褲街，街道上方懸掛牛仔褲（2021年8月）。",
+      "alt": "兒島牛仔褲街的店舖與行人，牛仔褲橫掛在街道上方。",
+      "author": "Asturio Cantabrio",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kojima_Jeans_Street_2021-08_ac_%281%29.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.zh_TW",
+      "width": 900,
+      "height": 598,
+      "originalTitle": "Kojima Jeans Street 2021-08 ac (1).jpg",
+      "attributionNote": "保留全幅；縮小並轉為 WebP，未裁切。"
+    },
+    "rights": {
+      "basis": "attribution",
+      "evidence": "原 File 頁描述『岡山県倉敷市児島味野にある「児島ジーンズストリート」』；2021年8月、Own work、Asturio Cantabrio、CC BY-SA 4.0。原頁存於 kojima-source.html。實際從官方 Wikimedia 縮圖端點取得960×638照片，已解碼和目視核對；未裁切。署名、連結授權和註明修改，衍生照片相同方式分享。",
+      "termsUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.zh_TW"
+    }
+  },
+  {
+    "code": "33",
+    "kind": "guide",
+    "title": "神庭瀑布",
+    "photo": {
+      "url": "/photos/article-33-95214b7b03b9.webp",
+      "caption": "真庭市神庭瀑布與周圍綠樹（2006年8月）。",
+      "alt": "神庭瀑布的白色水流沿岩壁落下，兩側有茂密綠樹。",
+      "author": "Reggaeman",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kanba_Falls.JPG",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/deed.zh_TW",
+      "width": 500,
+      "height": 753,
+      "originalTitle": "Kanba Falls.JPG",
+      "attributionNote": "轉為 WebP，未裁切。"
+    },
+    "rights": {
+      "basis": "attribution",
+      "evidence": "原 File 頁明記 Kanba Falls／神庭の滝（落差110m）、2006年8月11日、Reggaeman；CC BY-SA 3.0及GFDL，可選CC。原頁存於 kanba-source.html。500×753官方縮圖已解碼並目視核對。署名、連結授權、註明修改；修改照片須相同方式分享。",
+      "termsUrl": "https://creativecommons.org/licenses/by-sa/3.0/deed.zh_TW"
+    }
+  },
+  {
+    "code": "33",
+    "kind": "sight",
+    "title": "備中松山城",
+    "photo": {
+      "url": "/photos/article-33-b4ba0d235e4d.webp",
+      "caption": "從觀景台看雲海中的備中松山城（2021年11月）。",
+      "alt": "備中松山城位於樹木覆蓋的山頂，四周被雲海包圍。",
+      "author": "Jogungagon",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bitchu_Matsuyama_Casle_observatory202111-1.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.zh_TW",
+      "width": 900,
+      "height": 650,
+      "originalTitle": "Bitchu Matsuyama Casle observatory202111-1.jpg",
+      "attributionNote": "保留全幅；縮小並轉為 WebP，未裁切。"
+    },
+    "rights": {
+      "basis": "attribution",
+      "evidence": "原File頁明記『雲海に浮かぶ備中松山城』、2021年11月19日、Own work、Jogungagon、CC BY-SA 4.0；來源頁存於 matsuyama-source.html。當前版本由作者小幅裁切並調整亮度，使用當前原頁列出的960像素官方縮圖，960×693已解碼及目視核對；本次未另改動。署名與授權連結，修改須註明且相同方式分享。",
+      "termsUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.zh_TW"
+    }
+  },
+  {
+    "code": "34",
+    "kind": "guide",
+    "title": "廣島花節",
+    "photo": {
+      "url": "/photos/article-34-8aa76a13c28b.webp",
+      "caption": "廣島花節在平和大通的巡遊與沿街觀眾（2011年5月5日攝）。",
+      "alt": "廣島花節巡遊隊伍沿平和大通前進，街旁掛有活動旗幟並聚集觀眾。",
+      "author": "Taisyo",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hiroshima_FF_2011.JPG",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/deed.en",
+      "width": 900,
+      "height": 675,
+      "originalTitle": "Hiroshima FF 2011.JPG",
+      "attributionNote": "保留全幅；縮小並轉為 WebP，未裁切。"
+    },
+    "rights": {
+      "basis": "attribution",
+      "evidence": "原始File頁記載ひろしまフラワーフェスティバル、2011-05-05、photo taken by Taisyo及作者Taisyo；持權人提供GFDL與CC BY 3.0雙重授權，可選CC BY。須署名、連結授權並說明修改。證據：festival-source.html、festival-source.txt。已下载3648×2736原檔、解碼並目視核對巡遊現場；旗幟與Carp車輛為活動紀錄背景，沒有用角色或商標作為單獨主體。",
+      "termsUrl": "https://creativecommons.org/licenses/by/3.0/deed.en"
+    }
+  },
+  {
+    "code": "34",
+    "kind": "guide",
+    "title": "熊野筆",
+    "photo": {
+      "url": "/photos/article-34-c484f389d46d.webp",
+      "caption": "熊野町「筆之里工房」展示的巨型熊野筆（2013年9月22日攝）。",
+      "alt": "筆之里工房館內懸掛的巨型熊野筆，黑色筆桿上寫有熊野筆與傳統工藝士三慮作。",
+      "author": "Nobuyuki Kondo",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E7%86%8A%E9%87%8E%E7%AD%86_%E4%BC%9D%E7%B5%B1%E5%B7%A5%E8%8A%B8%E5%A3%AB_%E4%B8%89%E6%85%AE_%E4%BD%9C_%289894801595%29.jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/deed.en",
+      "width": 598,
+      "height": 900,
+      "originalTitle": "熊野筆 伝統工芸士 三慮 作 (9894801595).jpg",
+      "attributionNote": "保留全幅；縮小並轉為 WebP，未裁切。"
+    },
+    "rights": {
+      "basis": "attribution",
+      "evidence": "Commons原始File頁將主體定位為筆の里工房，來源為https://www.flickr.com/photos/artprojectteam/9894801595/「世界最大の筆」，作者Nobuyuki Kondo，CC BY 2.0；FlickreviewR於2017-02-04核對當時Flickr授權。館方https://fude.or.jp/jp/kobo/shisetsu/的「世界一の大筆」段落確認此展示品是1994年開館時由傳統工藝士製作的3.7米大筆。這是實體工藝品，非町域風景或一般毛筆替代。證據：brush-source.html、brush-source.txt。已下载4000×6016原檔，解碼並目視核對。",
+      "termsUrl": "https://creativecommons.org/licenses/by/2.0/deed.en"
+    }
+  },
+  {
+    "code": "35",
+    "kind": "sight",
+    "title": "角島大橋",
+    "photo": {
+      "url": "/photos/article-35-0c46be1e4391.webp",
+      "caption": "角島大橋跨越海面，橋線在接近島嶼處彎轉。",
+      "alt": "從岸上俯看角島大橋和海面，橋上有車輛通行。",
+      "author": "Raita Futo",
+      "sourceUrl": "https://transportationhistory.org/2023/11/03/2000-the-debut-of-a-bridge-of-dreams-that-has-become-both-a-vital-link-and-popular-tourist-attraction/",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/deed.en",
+      "width": 900,
+      "height": 637,
+      "originalTitle": "tsunoshima_bridge_panorama_32275932414.jpg（發布者實際檔名）",
+      "attributionNote": "保留全幅；縮小並轉為 WebP，未裁切。"
+    },
+    "rights": {
+      "basis": "attribution",
+      "evidence": "原發布頁對此具體照片明列Photo Credit: Raita Futo及licensed under the Creative Commons Attribution 2.0 Generic license，連作者與deed。從該頁實際img URL下載1400×991檔案，完整解碼並目視確認橋與角島標牌，無水印。原頁bridge-history.html。另核對File:Tsunoshima_Bridge_panorama_%2832275932414%29.jpg，Raita Futo、CC BY 2.0、2017-10-28 Flickr審核，存bridge-panorama.html；該Commons全景15529×3830與發布者圖片比例不同，故不冒稱本下載檔是未裁切Commons原圖，以發布者对實際圖的明示CC署名為依據。先前Flickr32994549311現標all rights reserved，但Commons有2021年CC審核；本行不依賴該資產。",
+      "termsUrl": "https://creativecommons.org/licenses/by/2.0/deed.en"
+    }
+  },
+  {
+    "code": "36",
+    "kind": "guide",
+    "title": "德島拉麵",
+    "photo": {
+      "url": "/photos/article-36-5ca15ee1b050.webp",
+      "caption": "茶色湯頭的德島拉麵，配有肉片、生雞蛋、豆芽和蔥，攝於2008年2月18日。",
+      "alt": "一碗茶色湯頭的德島拉麵，上面有肉片、生雞蛋、豆芽和蔥。",
+      "author": "Banku",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tokushima_Rahmen.JPG",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "width": 900,
+      "height": 675,
+      "originalTitle": "Tokushima Rahmen.JPG",
+      "attributionNote": "保留全幅；縮小並轉為 WebP，未裁切。"
+    },
+    "rights": {
+      "basis": "attribution",
+      "evidence": "原始 File 頁標明日本語描述『徳島ラーメン』、Own work、Banku、2008-02-18，照片採 CC BY-SA 3.0。原始頁存於 ramen-page.html。Creative Commons deed 確認可公開及商業利用，須保留作者、作品名、來源及授權連結；若改作須標明修改並同授權分享。已下載官方 960px 版本，Pillow 解碼及視覺核對成功；無水印。",
+      "termsUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+    }
+  },
+  {
+    "code": "36",
+    "kind": "guide",
+    "title": "藍之館",
+    "photo": {
+      "url": "/photos/article-36-2409510f86f1.webp",
+      "caption": "藍住町歷史館「藍之館」入口，攝於2007年5月4日。",
+      "alt": "藍之館入口外觀，門上寫有藍住町歷史館及藍之館。",
+      "author": "Tamago915",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aizumi_Ai_no_Yakata.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "width": 640,
+      "height": 480,
+      "originalTitle": "Aizumi Ai no Yakata.jpg",
+      "attributionNote": "轉為 WebP，未裁切。"
+    },
+    "rights": {
+      "basis": "attribution",
+      "evidence": "File 原頁描述為 Ai no Yakata (Indigo Dyeing Museum), Aizumi town, Tokushima pref., Japan；作者及攝影者均 Tamago915。頁面提供 GFDL 及 CC BY-SA 3.0、2.5、2.0、1.0 多重授權，明言可選擇其中一種；本次選CC BY-SA 3.0。原始頁存於 ai-page.html。EXIF 攝影時間2007-05-04 09:55。640×480原檔已下載、解碼並目視確認館名，無水印。須署名、保留來源及授權，改作須同授權。",
+      "termsUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+    }
+  },
+  {
+    "code": "36",
+    "kind": "sight",
+    "title": "大步危與小步危",
+    "photo": {
+      "url": "/photos/article-36-247f2c06cfef.webp",
+      "caption": "三好市大步危峽的吉野川與裸露岩層，攝於2010年8月28日。",
+      "alt": "大步危峽內的吉野川流過淺色岩壁，兩岸有綠樹。",
+      "author": "京浜にけ",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tokushima_Miyoshi_Yoshino_River_Of_Oboke_Gorge_1.JPG",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "width": 900,
+      "height": 675,
+      "originalTitle": "Tokushima Miyoshi Yoshino River Of Oboke Gorge 1.JPG",
+      "attributionNote": "保留全幅；縮小並轉為 WebP，未裁切。"
+    },
+    "rights": {
+      "basis": "attribution",
+      "evidence": "實際開啟原 File 頁，描述明確為徳島縣三好市吉野川的大歩危峡；日期2010-08-28，Own work（投稿者撮影），作者京浜にけ。原HTML的授權區連到CC BY-SA 3.0 Unported，可署名公開使用，改作同授權。頁面存於 oboke-page.html。下載的是原頁實際列出的官方960px照片；已解碼及目視確認岩層與峽谷河流，無水印。",
+      "termsUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+    }
+  },
+  {
+    "code": "37",
+    "kind": "guide",
+    "title": "丸龜城",
+    "photo": {
+      "url": "/photos/article-37-5d6ada2d1f03.webp",
+      "caption": "丸龜城的三層木造天守（2010年9月攝）。",
+      "alt": "丸龜城白牆天守，前方有松樹、步道及解說牌。",
+      "author": "Motokoka",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Marugame_Castle_01.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 900,
+      "height": 600,
+      "originalTitle": "Marugame Castle 01.jpg",
+      "attributionNote": "保留全幅；縮小並轉為 WebP，未裁切。"
+    },
+    "rights": {
+      "basis": "attribution",
+      "evidence": "Original File page states Own work, author Motokoka, photographed 24 September 2010, and explicit CC BY-SA 4.0 in Licensing. Attribution, license link, and changes disclosure required; adaptations must use same/compatible license. Source HTML saved as castle.html. Downloaded source-listed 1280px Wikimedia rendition because original download returned HTTP 429; decoded and visually inspected. Additional publication-ready official candidate: https://www.my-kagawa.jp/photo/10000205 ; actual original downloaded from https://www.my-kagawa.jp/photo/download/10000205/cb7cee5f86fc5d652d07d527135e0fb1e3e7faef to /tmp/atlas-illustrate/results/37/castle-official.jpg (2067×1648), inspected as castle hill, stone walls and keep amid spring blossoms. Its asset-specific terms permit broad introduction of Kagawa tourism without application or media/government credentials; forbid image resale, image merchandise, paid-product advertising and material-library distribution; minimal editorial crop allowed. Credit suggested: 提供：（公社）香川県観光協会. Evidence castle-official.html.",
+      "termsUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+  },
+  {
+    "code": "37",
+    "kind": "guide",
+    "title": "丸龜城祭",
+    "photo": {
+      "url": "/photos/article-37-6b87847da0fb.webp",
+      "caption": "2012年5月3日丸龜城祭當天，從本丸俯望有帳篷與人潮的祭典廣場。",
+      "alt": "從丸龜城本丸看城下祭典會場，樹間有攤棚和聚集的人群，遠方是市區與海岸。",
+      "author": "Flow in edgewise",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Marugame_Castle_Festival.JPG",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "width": 900,
+      "height": 204,
+      "originalTitle": "Marugame Castle Festival.JPG",
+      "attributionNote": "保留全幅；縮小並轉為 WebP，未裁切。"
+    },
+    "rights": {
+      "basis": "attribution",
+      "evidence": "Original File description specifically identifies Marugame Castle Festival day, 3 May 2012, camera at Honmaru facing Ai-no-hiroba and Shimin-hiroba; Own work by Flow in edgewise; Licensing explicitly CC BY-SA 3.0. Source saved festival.html. Actual source-listed 1280×290 Wikimedia rendition decoded and inspected: event tents and crowds visible in foreground, not an arbitrary town panorama. An additional closer event photograph by 俊, taken 3 May 2005, is https://commons.wikimedia.org/wiki/File:%E3%81%8A%E5%9F%8E%E7%A5%AD%E3%82%8A.JPG (CC BY-SA 3.0, https://creativecommons.org/licenses/by-sa/3.0/), saved festival-close.html; actual 330px rendition saved /tmp/atlas-illustrate/results/37/festival-close.jpg and inspected as procession carrying a decorated platform. Its direct original is https://upload.wikimedia.org/wikipedia/commons/c/c5/%E3%81%8A%E5%9F%8E%E7%A5%AD%E3%82%8A.JPG ; original server returned 429. Primary panorama avoids prominent contemporary character decorations and preserves event context. Credit author, link license and disclose alterations; share-alike applies to adaptations.",
+      "termsUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+    }
+  },
+  {
+    "code": "37",
+    "kind": "guide",
+    "title": "鹽飽勤番所跡",
+    "photo": {
+      "url": "/photos/article-37-6913c58ff4c2.webp",
+      "caption": "本島的鹽飽勤番所本館外觀（2007年5月攝）。",
+      "alt": "鹽飽勤番所的瓦頂木造本館，前方是庭院與通往玄關的石道。",
+      "author": "663highland",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Shiwaku-kinbansho03s3200.jpg",
+      "license": "CC BY 2.5",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.5/",
+      "width": 900,
+      "height": 600,
+      "originalTitle": "Shiwaku-kinbansho03s3200.jpg",
+      "attributionNote": "保留全幅；縮小並轉為 WebP，未裁切。"
+    },
+    "rights": {
+      "basis": "attribution",
+      "evidence": "Original File page identifies Shiwaku-kinbansho on Hon-jima, Marugame; Own work; 3 May 2007; author 663highland. Licensing offers GFDL, CC BY-SA 3.0 and CC BY 2.5, explicitly 'You may select the license of your choice.' Selected CC BY 2.5, requiring author attribution, license link and changes disclosure; no share-alike needed under this choice. HTML saved shiwaku.html. Downloaded source-listed 1280×853 rendition, decoded and inspected. Additional ready-official original: https://www.my-kagawa.jp/photo/10001792 ; exact download https://www.my-kagawa.jp/photo/download/10001792/3b607dbff97ead788aa28e6abce6ec9b2507df70 saved /tmp/atlas-illustrate/results/37/shiwaku-official.jpg (3507×2480), decoded and inspected as view through gate toward main building with 塩飽勤番所 sign. Asset-specific official terms saved photo-terms.html permit broad Kagawa tourism introduction without application or credential restrictions, forbid image resale/merchandise, paid-product advertising and image-library distribution, allow minimal editorial crop. Suggested credit 提供：（公社）香川県観光協会. This site is not among two listed facilities requiring separate application.",
+      "termsUrl": "https://creativecommons.org/licenses/by/2.5/"
+    }
+  },
+  {
+    "code": "37",
+    "kind": "sight",
+    "title": "直島",
+    "photo": {
+      "url": "/photos/article-37-88ff71478937.webp",
+      "caption": "直島宮浦港的岸壁與港口設施（2025年11月攝）。",
+      "alt": "直島宮浦港岸邊的海面、碼頭與低矮港口建築。",
+      "author": "ブルーノ・プラス",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Naoshima_miyanoura_port.jpg",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "width": 900,
+      "height": 675,
+      "originalTitle": "Naoshima miyanoura port.jpg",
+      "attributionNote": "保留全幅；縮小並轉為 WebP，未裁切。"
+    },
+    "rights": {
+      "basis": "attribution",
+      "evidence": "Original File description 宮浦港の岸壁; November 2025; Own work; author ブルーノ・プラス. File page explicitly licenses CC BY 4.0 and identifies Port of Miyanoura in Naoshima, not another island's similarly named port. Saved naoshima.html. Actual source-listed 1280×960 Wikimedia rendition downloaded, decoded and inspected. Credit author, source and CC BY 4.0 link; indicate any changes. No prominent standalone outdoor art or mascot is depicted. Architecture is incidental port context; Japanese architecture is eligible for photographic reproduction under Copyright Act Article 46, and photo is not being sold as architecture merchandise.",
+      "termsUrl": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  },
+  {
+    "code": "39",
+    "kind": "guide",
+    "title": "別府峽",
+    "photo": {
+      "url": "/photos/article-39-f2d354bf18bd.webp",
+      "caption": "香美市別府峽的秋色；原照片於2008年11月上傳。",
+      "alt": "別府峽山坡的紅黃秋葉與白色岩壁。",
+      "author": "akiakane",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E3%81%B9%E3%81%B5%E5%B3%A1%E3%81%AE%E7%B4%85%E8%91%89_-_panoramio.jpg",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "width": 456,
+      "height": 900,
+      "originalTitle": "べふ峡の紅葉 - panoramio.jpg",
+      "attributionNote": "保留全幅；縮小並轉為 WebP，未裁切。"
+    },
+    "rights": {
+      "basis": "attribution",
+      "evidence": "原始File頁的描述為『べふ峡の紅葉』，作者akiakane，來源Panoramio photo/15978183。明載CC BY 3.0並於2016-08-30完成原來源授權覆核。原頁日期為原始上傳日2008-11-15，不誤稱確切拍攝日。授權准許分享及修改，要求署名、授權連結及修改說明。已下載原頁列出的500px官方縮圖，解碼及視覺檢查完成。",
+      "termsUrl": "https://creativecommons.org/licenses/by/3.0/"
+    }
+  },
+  {
+    "code": "39",
+    "kind": "guide",
+    "title": "伊野町紙博物館",
+    "photo": {
+      "url": "/photos/article-39-248e05afd820.webp",
+      "caption": "伊野町紙博物館外觀，攝於2014年4月。",
+      "alt": "伊野町紙博物館的瓦屋頂、石砌外牆與入口。",
+      "author": "Oyazo",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E3%81%84%E3%81%AE%E7%94%BA%E7%B4%99%E3%81%AE%E5%8D%9A%E7%89%A9%E9%A4%A8.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "width": 900,
+      "height": 600,
+      "originalTitle": "いの町紙の博物館.jpg",
+      "attributionNote": "保留全幅；縮小並轉為 WebP，未裁切。"
+    },
+    "rights": {
+      "basis": "attribution",
+      "evidence": "原始File頁描述『高知県いの町紙の博物館』，拍攝日期2014-04-02，Oyazo自攝；權利人明確發布CC BY-SA 3.0。要求署名、授權連結與修改說明，改作使用相同或相容授權。已下載原頁960px官方縮圖，解碼及視覺檢查完成。",
+      "termsUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+    }
+  },
+  {
+    "code": "39",
+    "kind": "guide",
+    "title": "吉良川街區",
+    "photo": {
+      "url": "/photos/article-39-e70ade1ad660.webp",
+      "caption": "吉良川街區館的木造館舍與石牆，攝於2024年8月。",
+      "alt": "吉良川街區館入口與『まちなみ館』招牌，前方有石牆。",
+      "author": "Asturio Cantabrio",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kiragawa_Information_Center_Machinamikan_ac.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 900,
+      "height": 600,
+      "originalTitle": "Kiragawa Information Center Machinamikan ac.jpg",
+      "attributionNote": "保留全幅；縮小並轉為 WebP，未裁切。"
+    },
+    "rights": {
+      "basis": "attribution",
+      "evidence": "原始File頁描述明確指定室戶市吉良川町甲2200的『吉良川まちなみ館』，日期2024年8月，Asturio Cantabrio自攝並以CC BY-SA 4.0發布。要求署名、授權連結與修改說明，改作使用相同或相容授權。已下載原頁960px官方縮圖，解碼及視覺核對招牌、建築完成。",
+      "termsUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+  },
+  {
+    "code": "39",
+    "kind": "sight",
+    "title": "四萬十川",
+    "photo": {
+      "url": "/photos/article-39-816d37cada12.webp",
+      "caption": "四萬十川與無欄杆的岩間沈下橋，攝於2008年7月。",
+      "alt": "岩間沈下橋橫跨四萬十川，河岸有白色礫灘，周圍是綠色山林。",
+      "author": "京浜にけ at ja.wikipedia",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Shimanto_River_And_Iwama_Bridge_1.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "width": 900,
+      "height": 675,
+      "originalTitle": "Shimanto River And Iwama Bridge 1.jpg",
+      "attributionNote": "保留全幅；縮小並轉為 WebP，未裁切。"
+    },
+    "rights": {
+      "basis": "attribution",
+      "evidence": "原始File頁明載四萬十市四萬十川與岩間沈下橋，京浜にけ自攝於2008-07-27；CC BY-SA 3.0與GFDL雙授權可擇一，採CC BY-SA 3.0。要求署名、授權連結及修改說明，改作以相同或相容授權发布。已下載2592×1944原檔並完成解碼及目視檢查；橋、河流與景點條目一致。",
+      "termsUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+    }
+  },
+  {
+    "code": "39",
+    "kind": "sight",
+    "title": "足摺岬",
+    "photo": {
+      "url": "/photos/article-39-5ce64443e6a4.webp",
+      "caption": "足摺岬燈塔與太平洋，攝於2010年5月。",
+      "alt": "足摺岬的白色燈塔立在綠色海岬上，下方是岩岸與藍色海面。",
+      "author": "Reggaeman",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ashizuri_Cape_08.JPG",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "width": 603,
+      "height": 900,
+      "originalTitle": "Ashizuri Cape 08.JPG",
+      "attributionNote": "保留全幅；縮小並轉為 WebP，未裁切。"
+    },
+    "rights": {
+      "basis": "attribution",
+      "evidence": "原始File頁描述足摺岬，分類含Ashizurimisaki Lighthouse，Reggaeman自攝於2010-05-08；CC BY-SA 3.0與GFDL双授權可擇一，採CC BY-SA 3.0。要求署名、授權連結及修改說明，改作以相同或相容授權发布。已下載原頁960px官方縮圖，解碼及目視確認海岬與白色燈塔，沒有誤稱攝於天狗鼻展望台。",
+      "termsUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+    }
+  },
+  {
+    "code": "40",
+    "kind": "guide",
+    "title": "福岡屋台",
+    "photo": {
+      "url": "/photos/article-40-d29581f2a0f9.webp",
+      "caption": "傍晚的福岡市長濱屋台街，攝於2010年5月。",
+      "alt": "福岡長濱路旁亮燈的屋台與用餐人群。",
+      "author": "vigorous action",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Nagahamayatai_fukuoka.JPG",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/deed.zh_Hant",
+      "width": 900,
+      "height": 675,
+      "originalTitle": "Nagahamayatai fukuoka.JPG",
+      "attributionNote": "保留全幅；縮小並轉為 WebP，未裁切。"
+    },
+    "rights": {
+      "basis": "attribution",
+      "evidence": "原始 File 頁記載「福岡市 長浜屋台街」、2010-05-15、Own work、vigorous action。可自行選用 CC BY-SA 3.0（另有其他 BY-SA 版本及 GFDL）；須署名、連結授權並註明修改，改作須同授權。已保存 yatai-source.html；原始1600×1200檔解碼及目視確認。",
+      "termsUrl": "https://creativecommons.org/licenses/by-sa/3.0/deed.zh_Hant"
+    }
+  },
+  {
+    "code": "40",
+    "kind": "guide",
+    "title": "葛籠梯田",
+    "photo": {
+      "url": "/photos/article-40-1f98658a3b04.webp",
+      "caption": "浮羽市葛籠梯田的綠色稻田，攝於2008年6月。",
+      "alt": "山坡上沿石砌田埂層層相疊的葛籠梯田。",
+      "author": "gtknj",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tsuzura-tanada,_Ukiha_01.jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/deed.zh_Hant",
+      "width": 900,
+      "height": 598,
+      "originalTitle": "Tsuzura-tanada, Ukiha 01.jpg",
+      "attributionNote": "保留全幅；縮小並轉為 WebP，未裁切。"
+    },
+    "rights": {
+      "basis": "attribution",
+      "evidence": "原始 File 頁明確記載福岡県うきは市浮羽町新川葛篭棚田、2008-06-29、作者 gtknj；原作者 Flickr 來源 https://www.flickr.com/photos/ogachin/2620698018/。Commons 2011-10-14 FlickreviewR 確認 CC BY 2.0。需署名、附授權連結並標示修改。tsuzura-source.html 已保存。官方 File 頁提供的960×638縮圖解碼及目視確認。",
+      "termsUrl": "https://creativecommons.org/licenses/by/2.0/deed.zh_Hant"
+    }
+  },
+  {
+    "code": "40",
+    "kind": "guide",
+    "title": "小石原燒傳統產業會館",
+    "photo": {
+      "url": "/photos/article-40-41f26d581388.webp",
+      "caption": "東峰村小石原燒傳統產業會館外觀，攝於2013年11月。",
+      "alt": "小石原燒傳統產業會館的瓦屋頂建築與入口前庭。",
+      "author": "STA3816",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Traditional_Industry_Hall_of_Koishiwara_Pottery.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/deed.zh_Hant",
+      "width": 900,
+      "height": 487,
+      "originalTitle": "Traditional Industry Hall of Koishiwara Pottery.jpg",
+      "attributionNote": "保留全幅；縮小並轉為 WebP，未裁切。"
+    },
+    "rights": {
+      "basis": "attribution",
+      "evidence": "原始 File 頁明確記載「小石原焼伝統産業会館、福岡県東峰村」、2013-11-13、Own work、STA3816。CC BY-SA 3.0；須署名、授權連結及修改說明，改作須相同或相容授權。koishiwara-source.html 已保存。官方 File 頁提供的960×519縮圖解碼及目視確認，並非一般陶器或道之驛替代。",
+      "termsUrl": "https://creativecommons.org/licenses/by-sa/3.0/deed.zh_Hant"
+    }
+  },
+  {
+    "code": "41",
+    "kind": "guide",
+    "title": "有田窯磚牆",
+    "photo": {
+      "url": "/photos/article-41-f0a61a7a56f5.webp",
+      "caption": "有田町上幸平後街的窯磚牆。",
+      "alt": "狹窄街道旁以耐火磚砌成的窯磚牆，牆頂覆有瓦片。",
+      "author": "Pekachu",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:High_Tonbai-bei_brick_wall_street_Kamikohira.JPG",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hant",
+      "width": 900,
+      "height": 675,
+      "originalTitle": "High Tonbai-bei brick wall street Kamikohira.JPG",
+      "attributionNote": "保留全幅；縮小並轉為 WebP，未裁切。"
+    },
+    "rights": {
+      "basis": "attribution",
+      "evidence": "已開啟原始 File 頁：主題、作者與授權逐項核對，照片已下載、完整解碼並目視確認。/tmp/atlas-illustrate/results/41/arita-source.html；作者允許重製及修改（含商業使用），需標示作者、作品標題、來源及授權連結，說明修改；衍生圖片須依相同或相容授權分享。下載為原頁列出的960px官方縮圖，未裁切或調色。",
+      "termsUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hant"
+    }
+  },
+  {
+    "code": "41",
+    "kind": "guide",
+    "title": "佐賀城本丸歷史館",
+    "photo": {
+      "url": "/photos/article-41-119c541c3fc7.webp",
+      "caption": "佐賀城本丸歷史館的復原御殿外觀。",
+      "alt": "佐賀城本丸歷史館的木造建築與灰色瓦屋頂，前方是開闊庭院。",
+      "author": "そらみみ",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Saga_Castle_History_Museum_20171112-1.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hant",
+      "width": 900,
+      "height": 675,
+      "originalTitle": "Saga Castle History Museum 20171112-1.jpg",
+      "attributionNote": "保留全幅；縮小並轉為 WebP，未裁切。"
+    },
+    "rights": {
+      "basis": "attribution",
+      "evidence": "已開啟原始 File 頁：主題、作者與授權逐項核對，照片已下載、完整解碼並目視確認。/tmp/atlas-illustrate/results/41/castle-source.html；作者允許重製及修改（含商業使用），需標示作者、作品標題、來源及授權連結，說明修改；衍生圖片須依相同或相容授權分享。下載為原頁列出的960px官方縮圖，未裁切或調色。",
+      "termsUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hant"
+    }
+  },
+  {
+    "code": "41",
+    "kind": "guide",
+    "title": "御船山樂園",
+    "photo": {
+      "url": "/photos/article-41-ea608b580319.webp",
+      "caption": "御船山樂園的杜鵑谷與山崖；照片攝於2015年11月。",
+      "alt": "成片修剪成圓形的杜鵑灌木，後方是御船山的岩壁。",
+      "author": "STA3816",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mifuneyama-rakuen_02.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hant",
+      "width": 900,
+      "height": 675,
+      "originalTitle": "Mifuneyama-rakuen 02.jpg",
+      "attributionNote": "保留全幅；縮小並轉為 WebP，未裁切。"
+    },
+    "rights": {
+      "basis": "attribution",
+      "evidence": "已開啟原始 File 頁：主題、作者與授權逐項核對，照片已下載、完整解碼並目視確認。/tmp/atlas-illustrate/results/41/mifune-source.html；作者允許重製及修改（含商業使用），需標示作者、作品標題、來源及授權連結，說明修改；衍生圖片須依相同或相容授權分享。下載為原頁列出的960px官方縮圖，未裁切或調色。",
+      "termsUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hant"
+    }
+  },
+  {
+    "code": "41",
+    "kind": "guide",
+    "title": "虹之松原",
+    "photo": {
+      "url": "/photos/article-41-b302a4ceccdf.webp",
+      "caption": "虹之松原林間的松樹。",
+      "alt": "陽光穿過虹之松原的松樹，地面覆有青草。",
+      "author": "そらみみ (Soramimi)",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Niji_Pine_Grove_1.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hant",
+      "width": 900,
+      "height": 675,
+      "originalTitle": "Niji Pine Grove 1.jpg",
+      "attributionNote": "保留全幅；縮小並轉為 WebP，未裁切。"
+    },
+    "rights": {
+      "basis": "attribution",
+      "evidence": "已開啟原始 File 頁：主題、作者與授權逐項核對，照片已下載、完整解碼並目視確認。/tmp/atlas-illustrate/results/41/niji-source.html；作者允許重製及修改（含商業使用），需標示作者、作品標題、來源及授權連結，說明修改；衍生圖片須依相同或相容授權分享。下載為原頁列出的960px官方縮圖，未裁切或調色。",
+      "termsUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hant"
+    }
+  },
+  {
+    "code": "41",
+    "kind": "guide",
+    "title": "肥前濱宿",
+    "photo": {
+      "url": "/photos/article-41-af2ae71ed4ec.webp",
+      "caption": "肥前濱宿南舟津相連的茅葺民家。",
+      "alt": "肥前濱宿狹窄街道旁的茅葺屋頂與土牆民家。",
+      "author": "isoyan",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hamasyuku_kashima_saga_japan.JPG",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/deed.zh-hant",
+      "width": 900,
+      "height": 598,
+      "originalTitle": "Hamasyuku kashima saga japan.JPG",
+      "attributionNote": "保留全幅；縮小並轉為 WebP，未裁切。"
+    },
+    "rights": {
+      "basis": "attribution",
+      "evidence": "已開啟原始 File 頁：主題、作者與授權逐項核對，照片已下載、完整解碼並目視確認。/tmp/atlas-illustrate/results/41/hama-source.html；作者允許重製及修改（含商業使用），需標示作者、作品標題、來源及授權連結，說明修改；衍生圖片須依相同或相容授權分享。下載為原頁列出的960px官方縮圖，未裁切或調色。",
+      "termsUrl": "https://creativecommons.org/licenses/by-sa/3.0/deed.zh-hant"
+    }
+  },
+  {
+    "code": "41",
+    "kind": "guide",
+    "title": "大魚神社海中鳥居",
+    "photo": {
+      "url": "/photos/article-41-f9bbe519be4c.webp",
+      "caption": "退潮時的大魚神社海中鳥居。",
+      "alt": "三座紅色鳥居依序立在退潮後露出的岸邊，遠處可見有明海。",
+      "author": "Pekachu",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kaich%C5%AB_Torii_of_%C5%8Chuo_Shrine_at_sunset_from_forward.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hant",
+      "width": 900,
+      "height": 675,
+      "originalTitle": "Kaichū Torii of Ōhuo Shrine at sunset from forward.jpg",
+      "attributionNote": "保留全幅；縮小並轉為 WebP，未裁切。"
+    },
+    "rights": {
+      "basis": "attribution",
+      "evidence": "已開啟原始 File 頁：主題、作者與授權逐項核對，照片已下載、完整解碼並目視確認。/tmp/atlas-illustrate/results/41/torii-source.html；作者允許重製及修改（含商業使用），需標示作者、作品標題、來源及授權連結，說明修改；衍生圖片須依相同或相容授權分享。下載為原頁列出的960px官方縮圖，未裁切或調色。",
+      "termsUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hant"
+    }
+  },
+  {
+    "code": "41",
+    "kind": "sight",
+    "title": "吉野里歷史公園",
+    "photo": {
+      "url": "/photos/article-41-c3500c1fd20b.webp",
+      "caption": "吉野里歷史公園「倉與市」區的復原建築。",
+      "alt": "吉野里歷史公園內多座茅草屋頂木造建築，其中倉庫架高於地面。",
+      "author": "そらみみ",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Warehouse_and_Market_area_in_Yoshinogari_Historical_Park_5.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hant",
+      "width": 900,
+      "height": 675,
+      "originalTitle": "Warehouse and Market area in Yoshinogari Historical Park 5.jpg",
+      "attributionNote": "保留全幅；縮小並轉為 WebP，未裁切。"
+    },
+    "rights": {
+      "basis": "attribution",
+      "evidence": "已開啟原始 File 頁：主題、作者與授權逐項核對，照片已下載、完整解碼並目視確認。/tmp/atlas-illustrate/results/41/yoshino-source.html；作者允許重製及修改（含商業使用），需標示作者、作品標題、來源及授權連結，說明修改；衍生圖片須依相同或相容授權分享。下載為原頁列出的960px官方縮圖，未裁切或調色。",
+      "termsUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hant"
+    }
+  },
+  {
+    "code": "41",
+    "kind": "sight",
+    "title": "大川內山",
+    "photo": {
+      "url": "/photos/article-41-64ea7f66c4ee.webp",
+      "caption": "大川內山窯鄉的街道與磚砌煙囪。",
+      "alt": "石鋪街道沿窯鄉向山間延伸，一旁立有寫著「青山窯」的磚砌煙囪。",
+      "author": "STA3816",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Okawachiyama.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/deed.zh-hant",
+      "width": 698,
+      "height": 900,
+      "originalTitle": "Okawachiyama.jpg",
+      "attributionNote": "保留全幅；縮小並轉為 WebP，未裁切。"
+    },
+    "rights": {
+      "basis": "attribution",
+      "evidence": "已開啟原始 File 頁：主題、作者與授權逐項核對，照片已下載、完整解碼並目視確認。/tmp/atlas-illustrate/results/41/okawa-source.html；作者允許重製及修改（含商業使用），需標示作者、作品標題、來源及授權連結，說明修改；衍生圖片須依相同或相容授權分享。下載為原頁列出的960px官方縮圖，未裁切或調色。",
+      "termsUrl": "https://creativecommons.org/licenses/by-sa/3.0/deed.zh-hant"
+    }
+  },
+  {
+    "code": "42",
+    "kind": "guide",
+    "title": "長崎宮日節",
+    "photo": {
+      "url": "/photos/article-42-7e0078145957.webp",
+      "caption": "長崎宮日節的舞龍表演（2012年）。",
+      "alt": "舞龍隊員在街上舉起長龍。",
+      "author": "Marine-Blue",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jaodori_of_Nagasaki_Kunchi.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.zh_TW",
+      "width": 250,
+      "height": 187,
+      "originalTitle": "Jaodori of Nagasaki Kunchi.jpg",
+      "attributionNote": "轉為 WebP，未裁切。"
+    },
+    "rights": {
+      "basis": "attribution",
+      "evidence": "原File頁確認為作者自攝長崎くんち龍踊り，拍攝於2012-10-09；作者Marine-Blue明示CC BY-SA 4.0，可複製及改作，須署名、連結授權並註明修改；改作須相同或相容授權。已下載及目視確認Wikimedia實際250×187縮圖。",
+      "termsUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.zh_TW"
+    }
+  },
+  {
+    "code": "42",
+    "kind": "guide",
+    "title": "波佐見町陶藝館",
+    "photo": {
+      "url": "/photos/article-42-8b8e44e9209f.webp",
+      "caption": "波佐見町陶藝館內的陶器商店。",
+      "alt": "陶藝館商店的木架上陳列飯碗、杯子及其他陶器。",
+      "author": "波佐見町（資料集建立者：総務課電算情報係；未另列攝影者）",
+      "sourceUrl": "https://data.bodik.jp/dataset/423238_99/resource/c239381a-2354-4090-bfd4-331c862ae925",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+      "width": 900,
+      "height": 900,
+      "originalTitle": "陶芸の館１（波佐見町）",
+      "attributionNote": "保留全幅；縮小並轉為 WebP，未裁切。"
+    },
+    "rights": {
+      "basis": "attribution",
+      "evidence": "個別資源名稱與說明明確標示陶芸の館，JPEG個別授權CC BY 4.0。資料集由波佐見町提供；https://odcs.bodik.jp/423238/tos/ 第1條允許複製、公眾傳送及改作並採CC BY 4.0。第2條保留第三者權利。下載1080×1080原檔並目視確認為陶藝館陶器商店全景，商品為場景的一部分，沒有單獨擷取器物設計。",
+      "termsUrl": "https://creativecommons.org/licenses/by/4.0/deed.ja"
+    }
+  },
+  {
+    "code": "42",
+    "kind": "sight",
+    "title": "長崎原爆資料館",
+    "photo": {
+      "url": "/photos/article-42-9a17fa935698.webp",
+      "caption": "長崎原爆資料館的建築與入口（2010年）。",
+      "alt": "長崎原爆資料館的白色入口立面與上方紅磚建築。",
+      "author": "Yoshio Kohara",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E9%95%B7%E5%B4%8E%E5%8E%9F%E7%88%86%E8%B3%87%E6%96%99%E9%A4%A8_-_panoramio.jpg",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/deed.en",
+      "width": 900,
+      "height": 616,
+      "originalTitle": "長崎原爆資料館 - panoramio.jpg",
+      "attributionNote": "保留全幅；縮小並轉為 WebP，未裁切。"
+    },
+    "rights": {
+      "basis": "attribution",
+      "evidence": "原File頁明確描述長崎原爆資料館、2010-03-21，作者Yoshio Kohara，CC BY 3.0；2016-11-06 Panoramio upload bot核對原站授權。需署名、連结授權及註明變更。已從搜尋下載該File頁實際列出的1280×876 Wikimedia縮圖，目視可讀資料館名稱且確為建築入口。",
+      "termsUrl": "https://creativecommons.org/licenses/by/3.0/deed.en"
+    }
+  },
+  {
+    "code": "42",
+    "kind": "sight",
+    "title": "端島（軍艦島）",
+    "photo": {
+      "url": "/photos/article-42-f33f2a9ef6e1.webp",
+      "caption": "從船上望向端島的廢棄樓房與海堤（2010年）。",
+      "alt": "端島的密集廢棄樓房位於海堤後方，前景是海面。",
+      "author": "Jordy Meow",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gunkanjima.jpg",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/deed.en",
+      "width": 900,
+      "height": 600,
+      "originalTitle": "Gunkanjima.jpg",
+      "attributionNote": "保留全幅；縮小並轉為 WebP，未裁切。"
+    },
+    "rights": {
+      "basis": "attribution",
+      "evidence": "原File頁描述Hashima Island／Gunkanjima，從船上由西方拍攝，日期2010-11-28，自攝作者Jordy Meow，CC BY 3.0，可複製與改作，須署名、授權連結及註明變更。已下载原頁列出的1280×853 Wikimedia縮圖並解碼、目視確認完整島嶼及廢棄樓房，不是模型或其他小島。",
+      "termsUrl": "https://creativecommons.org/licenses/by/3.0/deed.en"
+    }
+  },
+  {
+    "code": "43",
+    "kind": "sight",
+    "title": "黑川溫泉",
+    "photo": {
+      "url": "/photos/article-43-83e3a236928f.webp",
+      "caption": "黑川溫泉街的旅館、橋梁與步行遊客（2010年11月）。",
+      "alt": "黑川溫泉街的木造旅館與橋梁，遊客沿街行走。",
+      "author": "hiroooooki；トトト遮蔽一名女性的臉部",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kurokawa_Onsen_-%E6%B8%A9%E6%B3%89%E8%A1%97.jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/deed.en",
+      "width": 900,
+      "height": 602,
+      "originalTitle": "Kurokawa Onsen -温泉街.jpg；Flickr原名：黒川・湯布院温泉032",
+      "attributionNote": "保留全幅；縮小並轉為 WebP，未裁切。"
+    },
+    "rights": {
+      "basis": "attribution",
+      "evidence": "原始Flickr頁 https://www.flickr.com/photos/hiroooooki/5476592724/ 同時確認作者hiroooooki、拍攝2010年11月6日及CC BY 2.0；Commons原始File頁記錄トトト遮蔽女性面部，並有Leoboudv於2011年4月25日的Flickr授權審查。1024×685原始JPEG成功下載、解碼、目視確認具體溫泉街，沒有浮水印或AI內容。保存 kurokawa-file.html。署名須保留攝影者與修改者，附CC BY 2.0連結及註明既有遮臉修改／任何新增改動。另已核對並下載官方免申請備案： https://kumamoto.guide/photos/detail/316 ，原題『黒川温泉1(南小国町)』，圖檔 https://kumamoto.guide/files/baa5e4c5-ad6f-445c-a544-afa4a9175017_l.jpg 保存為 official-316.jpg，顯示綠樹與岩石間露天浴池，可依同一免申請觀光宣傳條款使用，建議署名©熊本県観光連盟。",
+      "termsUrl": "https://creativecommons.org/licenses/by/2.0/deed.en"
+    }
+  },
+  {
+    "code": "47",
+    "kind": "guide",
+    "title": "壺屋陶器街",
+    "photo": {
+      "url": "/photos/article-47-1d8c2596265c.webp",
+      "caption": "那霸壺屋陶器街的石板路與陶器店，2011年4月10日攝。",
+      "alt": "壺屋陶器街的彎曲石板路，兩旁店舖陳列陶器，店前種有盆栽。",
+      "author": "663highland",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Naha_Tsuboya04n4272.jpg",
+      "license": "CC BY 2.5",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.5/",
+      "width": 900,
+      "height": 599,
+      "originalTitle": "Naha Tsuboya04n4272.jpg",
+      "attributionNote": "保留全幅；縮小並轉為 WebP，未裁切。"
+    },
+    "rights": {
+      "basis": "attribution",
+      "evidence": "原始File頁列663highland的Own work，日期2011-04-10；明列CC BY 2.5並准選擇授權，亦另列GFDL與CC BY-SA 3.0。完整原頁存Naha_Tsuboya04n4272.jpg.html，授權摘要存cc-by25.html。官方960px縮圖透過相同Wikimedia主機的DNS尾點取得，成功解碼與目視；實際是街面與陶器店，未採用先前風獅爺階梯特寫。",
+      "termsUrl": "https://creativecommons.org/licenses/by/2.5/"
+    }
+  },
+  {
+    "code": "47",
+    "kind": "guide",
+    "title": "東村村民之森杜鵑園",
+    "photo": {
+      "url": "/photos/article-47-b80cc7227d03.webp",
+      "caption": "東村村民之森杜鵑園的花坡，2024年3月20日攝。",
+      "alt": "刻有村民の森的石頭後方，山坡盛開粉紅、紅色和白色杜鵑。",
+      "author": "Kugel~commonswiki",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sonmin-no-mori_Azalea_Park_202403_01.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 900,
+      "height": 600,
+      "originalTitle": "Sonmin-no-mori Azalea Park 202403 01.jpg",
+      "attributionNote": "保留全幅；縮小並轉為 WebP，未裁切。"
+    },
+    "rights": {
+      "basis": "attribution",
+      "evidence": "File原頁明確記載東村村民の森つつじ園、Own work、作者與CC BY-SA 4.0。960px官方縮圖下載使用同主機DNS尾點upload.wikimedia.org.；已解碼目視。",
+      "termsUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+  },
+  {
+    "code": "47",
+    "kind": "sight",
+    "title": "沖繩美麗海水族館",
+    "photo": {
+      "url": "/photos/article-47-e8f42b9b41f1.webp",
+      "caption": "沖繩美麗海水族館「黑潮之海」水槽，2012年11月26日攝。",
+      "alt": "觀眾站在黑潮之海的大型觀景窗前，鯨鯊與魟魚在水槽內游動。",
+      "author": "Jordy Meow",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Okinawa_Aquarium.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "width": 900,
+      "height": 600,
+      "originalTitle": "Okinawa Aquarium.jpg",
+      "attributionNote": "保留全幅；縮小並轉為 WebP，未裁切。"
+    },
+    "rights": {
+      "basis": "attribution",
+      "evidence": "原始File頁說明Kuroshio Sea主水槽、Own work、Jordy Meow與CC BY-SA 3.0；1280px官方縮圖經同主機DNS尾點下載，已解碼目視。",
+      "termsUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+    }
+  },
+  {
+    "code": "47",
+    "kind": "sight",
+    "title": "首里城",
+    "photo": {
+      "url": "/photos/article-47-d9a549c0c100.webp",
+      "caption": "首里城守禮門，2017年9月3日攝。",
+      "alt": "紅色柱樑和重簷赤瓦的守禮門，兩旁有石牆與綠樹，遊客在門前停留。",
+      "author": "Alankang",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Shureimon,_2017-09-03.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 900,
+      "height": 506,
+      "originalTitle": "Shureimon, 2017-09-03.jpg",
+      "attributionNote": "保留全幅；縮小並轉為 WebP，未裁切。"
+    },
+    "rights": {
+      "basis": "attribution",
+      "evidence": "原始File說明明列日本琉球首里城守禮門，2017-09-03、Own work、Alankang與CC BY-SA 4.0。存shureimon2017-source.html與cc-bysa40.html。官方960px縮圖經相同Wikimedia主機的DNS尾點下載，成功解碼並目視。",
+      "termsUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+  },
+  {
+    "code": "11",
+    "kind": "guide",
+    "title": "新井千鶴：寄居町的金色郵筒",
+    "photo": {
+      "url": "/photos/article-11-ee88a9340e04.webp",
+      "caption": "寄居町役場北口前紀念新井千鶴奧運金牌的金色郵筒。",
+      "alt": "寄居町役場北口前的金色郵筒有雙投入口，正面附新井千鶴的紀念牌，後方可見寄居町標誌。",
+      "author": "内閣官房東京オリンピック競技大会・東京パラリンピック競技大会推進本部事務局",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:GOLD_POST_47.jpg",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "width": 500,
+      "height": 667,
+      "originalTitle": "GOLD POST 47.jpg",
+      "attributionNote": "轉為 WebP，未裁切。"
+    },
+    "rights": {
+      "basis": "attribution",
+      "evidence": "goldpost-commons.html 原始File頁列明：ゴールドポスト第4号、新井千鶴（柔道女子70kg級）、2021-10-28設置、寄居町役場北口前；作者為內閣官房原事務局，授權GJSTU2.0且CC BY4.0相容。官方計畫頁 https://www.cas.go.jp/jp/seisakukaigi/tokyo2020_suishin_honbu/gold_post_project/index.html 亦逐項確認第4號同址。500×667官方縮圖已解碼及目視。依File頁署名要求記載「首相官邸ホームページ」及來源、CC BY4.0連結，若編輯須標示。",
+      "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "creditLine": "出典：首相官邸ホームページ（ゴールドポストプロジェクト）"
+    },
+    "context": {
+      "place": "金色郵筒",
+      "sourceUrl": "https://www.cas.go.jp/jp/seisakukaigi/tokyo2020_suishin_honbu/gold_post_project/index.html"
+    }
+  },
+  {
+    "code": "01",
+    "kind": "guide",
+    "title": "三笠野外博物館步道",
+    "photo": {
+      "url": "/photos/article-01-b3423a55e6d2.webp",
+      "caption": "北海道三笠野外博物館步道上的舊幾春別炭礦錦立坑櫓。",
+      "alt": "野外博物館步道沿線，鏽紅色錦立坑鋼架矗立在林木與竹草之間。",
+      "author": "北海道空知綜合振興局地域創生部地域政策課（官方發布者；個別攝影者未列）",
+      "originalTitle": "北炭幾春別炭鉱錦立坑櫓（mi_001.jpg）",
+      "sourceUrl": "https://www.sorachi.pref.hokkaido.lg.jp/ts/tss/yama/resource/mi_001.html",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "width": 450,
+      "height": 293,
+      "attributionNote": "全幅轉為網站用圖，未裁切；沿用原作授權。"
+    },
+    "rights": {
+      "basis": "attribution",
+      "evidence": "精確照片頁明載立坑櫓位於三笠市立博物館『野外博物館』森林鐵道跡步道沿線，並在本文末直接放置 cc-by 圖示，連至同一 sorachi.pref.hokkaido.lg.jp 域名的網站政策。政策明列文章、照片、插圖及影像，原則全部頁面開放資料，除特別記載外採 CC BY 4.0。此照片頁無第三方攝影署名或另行限制。政策保留第三方權利例外；畫面僅為實際歷史礦業鋼架及植物，無人物或吉祥物。原始 JPEG 下載 HTTP 200，44,446 bytes，Pillow 完整解碼為 450×293；read 已核對實際像素，非截圖或放大重製。可在獨立靜態 GitHub Pages 自行提供圖片，亦可附授權及來源納入公開 Git；無注册或申請要求。可見署名使用『照片：北海道空知綜合振興局，CC BY 4.0』並連結來源與授權；如裁切或修改須標明。既有三笠市立博物館照片仍未授權，不採。另找到独立南空知 FREE PHOTO 精確步道原照，但其自訂條款限定可日語聯絡的使用者且非開放授權，不納入公開 Git。",
+      "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "creditLine": "照片：北海道空知綜合振興局"
+    }
+  },
+  {
+    "code": "01",
+    "kind": "guide",
+    "title": "野付半島トドワラ木道",
+    "photo": {
+      "url": "/photos/article-01-2fe3b4011591.webp",
+      "caption": "野付半島トドワラ的木棧道穿過草地與倒木（2005年10月）。",
+      "alt": "木道從右前方彎向遠方，遊人在上面行走；兩旁是草地與灰白倒木，後方可見海面。",
+      "author": "yuukokukirei",
+      "originalTitle": "野付半島 - panoramio (1).jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E9%87%8E%E4%BB%98%E5%8D%8A%E5%B3%B6_-_panoramio_%281%29.jpg",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "width": 900,
+      "height": 675,
+      "attributionNote": "全幅轉為網站用圖，未裁切；沿用原作授權。"
+    },
+    "rights": {
+      "basis": "attribution",
+      "evidence": "Commons來源頁明載攝影者yuukokukirei、2005年10月10日、CC BY 3.0；Panoramio upload bot於2016年11月29日確認原站授權，原始Panoramio照片54878572。相機座標43.584930 N、145.333757 E位於トドワラ散策區；實際照片清楚呈現彎曲架高木道、遊人、倒木及海岸，而非ナラワラ或一般野付半島遠景。CC BY允許複製、公開再配布、商用及改作，因此可放入公開Git並由獨立靜態GitHub Pages自行提供圖片，無須註冊或申請。需在可見圖說保留攝影者、來源及CC BY 3.0授權連結，並標明格式轉存；本caption已提供署名文字，網站須將來源及授權做成連結。透過browser_save_image從正式upload.wikimedia.org原圖圖片元素下載並轉存，非視窗截圖；PNG與WebP均為2048×1536，Pillow完整解碼成功，已以read核對WebP實際像素。照片未含角色或獨立藝術作品；遊人屬風景中的背影與遠景，不作肖像或代言用途。",
+      "termsUrl": "https://creativecommons.org/licenses/by/3.0/"
+    }
+  },
+  {
+    "code": "06",
+    "kind": "guide",
+    "title": "日本第一芋煮會",
+    "photo": {
+      "url": "/photos/article-06-893f7ac82384.webp",
+      "caption": "2015年山形市「日本第一芋煮會」，遊客圍着巨鍋，鍋旁停有挖掘機和起重機。",
+      "alt": "山形市日本第一芋煮會的戶外會場，遊客聚集在白色帳篷前，中央可見巨鍋旁的工作人員、黃色挖掘機與綠色起重機，遠處是橋梁和山丘。",
+      "author": "U-D.I.E.",
+      "originalTitle": "2015年 日本一の芋煮会.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:2015%E5%B9%B4_%E6%97%A5%E6%9C%AC%E4%B8%80%E3%81%AE%E8%8A%8B%E7%85%AE%E4%BC%9A.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 900,
+      "height": 675,
+      "attributionNote": "全幅轉為網站用圖，未裁切；沿用原作授權。"
+    },
+    "rights": {
+      "basis": "attribution",
+      "evidence": "2026-12-10重新讀取原始Commons逐檔授權頁，頁面描述：『2015年9月20日開催の、日本一の芋煮会の会場の様子です。』Source為Own work，Author為U-D.I.E.。著作權人明確以CC BY-SA 4.0發布，允許複製、散布及改作，要求署名、授權連結與修改說明；改作須採相同或相容授權。原檔本次直接下載HTTP 200，JPEG完整解碼為3264×2448 RGB並以read目視核對：活動招牌、巨鍋作業區、挖掘機、起重機與會場人潮均符合指定活動。SHA-1為9ba66952352c148efbf79ba4c3cc0ff663413399，與來源頁記載原檔雜湊完全一致；非截圖或網頁預覽。來源固定版本oldid=1056828573。此為活動實景，無需另採吉祥物素材；招牌與品牌標記僅為現場附帶內容，未將角色抽出作主題。",
+      "termsUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+  },
+  {
+    "code": "14",
+    "kind": "guide",
+    "title": "三崎鮪魚料理",
+    "photo": {
+      "url": "/photos/article-14-96ae7df06277.webp",
+      "caption": "三崎港魚市場食堂的鮪魚漬丼，飯面放上醃漬魚片和中腹肉（2020年）。",
+      "alt": "黑色碗中的鮪魚漬丼近景，粉紅色鮪魚片旁有紫蘇葉、白蘿蔔絲、蔥花、芥末與玉子燒。",
+      "author": "Osumi Akari",
+      "originalTitle": "Dukedon of Tuna in Misaki port dining room.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dukedon_of_Tuna_in_Misaki_port_dining_room.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 900,
+      "height": 600,
+      "attributionNote": "全幅轉為網站用圖，未裁切；沿用原作授權。"
+    },
+    "rights": {
+      "basis": "attribution",
+      "evidence": "2026-12-10重新開啟Commons原始File頁，Description明列「魚市場食堂」で提供されているマグロの漬け丼。上部に中トロ、下部にマグロの漬けが載せられている；Date為8 August 2020；Source為Own work；Author為Osumi Akari。Licensing由著作權人明示CC BY-SA 4.0。此次由Commons直接原檔網址下載成功（HTTP 200），不是第三方鏡像或搜尋縮圖。Pillow完整解碼為JPEG 6000×4000，檔案7471646 bytes，SHA-1 dcb1c3f04c1f01c975343b8db8028f9f9ee42011，與File頁公開checksum及尺寸完全相符。已以read開啟原檔視覺確認鮪魚丼與配菜。另核對https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hant，允許任何媒介及任何目的之重製、散布（包含商業用途），無申請或註冊要求；須姓名標示、授權連結、標明變更，改作同授權，且不可增加額外限制。畫面無人物或吉祥物，無另需角色授權之內容。",
+      "termsUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+  },
+  {
+    "code": "28",
+    "kind": "guide",
+    "title": "丹波傳統工藝公園・立杭陶之鄉",
+    "photo": {
+      "url": "/photos/article-28-9be9c7b75f2c.webp",
+      "caption": "山林環繞的丹波傳統工藝公園・立杭陶之鄉（2014年）。",
+      "alt": "立杭陶之鄉的灰色屋頂建築坐落在綠色山林前，園區階梯通往前方道路，路旁可見陶之鄉招牌。",
+      "author": "663highland",
+      "originalTitle": "140510 Tamba Traditional Art Craft Park Sue no Sato Sasayama Hyogo pref Japan02s3.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:140510_Tamba_Traditional_Art_Craft_Park_Sue_no_Sato_Sasayama_Hyogo_pref_Japan02s3.jpg",
+      "license": "CC BY 2.5",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.5/",
+      "width": 900,
+      "height": 600,
+      "attributionNote": "全幅轉為網站用圖，未裁切；沿用原作授權。"
+    },
+    "rights": {
+      "basis": "attribution",
+      "evidence": "2026-12-10重新讀取Commons原始File頁：描述明確為丹波伝統工芸公園・立杭陶の郷，拍攝日期2014-05-10，Source為Own work，著作權人663highland。頁面授權可任選GFDL、CC BY-SA 3.0或CC BY 2.5；本案選CC BY 2.5，允許複製、散布與改作。原頁列出完整原檔5310×3540、18.76 MB。日文Wikipedia正文立杭陶の郷亦使用同名園區主圖。終端HTTP取得403，但以瀏覽器對精確upload.wikimedia.org原始JPEG網址fetch取得HTTP 200、image/jpeg、19668773 bytes，直接下載至Downloads，再複製到本研究目錄；不是螢幕截圖、鏡像或搜尋縮圖。Pillow完整解碼確認JPEG 5310×3540，read目視確認園區建築、綠色山林、入口階梯與陶之鄉招牌。發表時須可見標示『攝影：663highland／Wikimedia Commons，CC BY 2.5』並連結sourceUrl及licenseUrl；本檔原始下載未修改，後續如裁切或縮放需註明。照片沒有吉祥物或以現代陶藝作品為主体。",
+      "termsUrl": "https://creativecommons.org/licenses/by/2.5/"
+    }
+  },
+  {
+    "code": "29",
+    "kind": "guide",
+    "title": "若草山燒山",
+    "photo": {
+      "url": "/photos/article-29-0e68bcd19424.webp",
+      "caption": "若草山燒山當晚，煙火與山火映亮朱雀門後方的天空（2009年）。",
+      "alt": "夜色中的若草山坡燃起大片橙色火光，彩色煙火在上空綻放，右下方是燈光照亮的平城宮朱雀門。",
+      "author": "名古屋太郎",
+      "originalTitle": "090124 wakakusa yamayaki.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:090124_wakakusa_yamayaki.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "width": 900,
+      "height": 637,
+      "attributionNote": "全幅轉為網站用圖，未裁切；沿用原作授權。"
+    },
+    "rights": {
+      "basis": "attribution",
+      "evidence": "2026-12-10重新開啟原始Commons檔案頁，確認作者名古屋太郎自行拍攝，日期2009-01-24，主題明列若草山山燒與平城宮朱雀門；著作權人授予CC BY-SA 3.0等多項授權並准許自行選擇。此處選用CC BY-SA 3.0，可複製、公開再散布及修改，無須註冊、申請或限定官方網站，因此可放入公開Git儲存庫並由獨立GitHub Pages自行提供圖片。須附作者、來源及授權連結，修改時標示修改；衍生圖片須使用相同或相容授權。精確可見署名建議：『攝影：名古屋太郎／090124 wakakusa yamayaki.jpg／Wikimedia Commons／CC BY-SA 3.0；原圖未修改。』將作品名連結sourceUrl、CC BY-SA 3.0連結licenseUrl。如後續裁切或調色，將『原圖未修改』換成實際修改說明。未含吉祥物或可辨識人物。原始來源全文保存於同目錄wakakusa-source.md。原圖HTTP 200下載7464437 bytes；Pillow完整解碼為3659×2589 RGB JPEG，SHA-1為5991157fa5448cbcd68821403994b8e10d99c4b2，與Commons原檔校驗值完全一致。已以read直接視覺核對原始照片中的燃燒山坡、煙火及右下朱雀門。",
+      "termsUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+    }
+  },
+  {
+    "code": "29",
+    "kind": "guide",
+    "title": "御手洗溪谷",
+    "photo": {
+      "url": "/photos/article-29-b6e9970730b8.webp",
+      "caption": "御手洗溪谷的清溪流過巨石，兩岸已染上秋色（2018年11月）。",
+      "alt": "御手洗溪谷的清澈溪水穿過灰色巨石，兩岸樹木呈現紅、黃與綠色秋葉，右側山壁沿線可見步道。",
+      "author": "coniferconifer",
+      "originalTitle": "Mitarai canyon",
+      "sourceUrl": "https://www.flickr.com/photos/conifer/32099793128/",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "width": 675,
+      "height": 900,
+      "attributionNote": "全幅轉為網站用圖，未裁切；沿用原作授權。"
+    },
+    "rights": {
+      "basis": "attribution",
+      "evidence": "重新查核原作者 Flickr 頁及 https://www.flickr.com/photos/conifer/32099793128/sizes/l/ ：作者 coniferconifer，題名 Mitarai canyon，拍攝日 2018-11-04；頁面明確連結 CC BY 2.0，尺寸頁明示所有尺寸均可依 Creative Commons 授權下載。由 Flickr 自身 farm5.staticflickr.com 的正式 Large 1024 圖檔直接下載 JPEG，370274 bytes，完整解碼為768×1024，已用影像讀取視覺確認溪流、巨石、秋葉與山壁步道，非截圖或插畫。SHA-256：1974284a0b3a952d526259bf01072947fb80327fddb23abc7c6ca652347ca674。作者原尺寸頁雖列3024×4032，但其 _o.jpg 入口實際回傳相同768×1024內容，故本條目僅宣稱已取得正式1024尺寸，不冒稱4032原圖。原始作者頁、原尺寸頁與授權頁HTML保存在此目錄。CC BY 2.0允許商用、複製與公開再散布，可在不註冊、不申請的獨立靜態GitHub Pages自有圖檔及公開Git儲存庫使用。須保留作品題名、作者、來源連結和授權連結，不暗示作者背書；如修改則標明。建議可見署名：『Mitarai canyon — coniferconifer／Flickr，CC BY 2.0；未修改』，作品題名連結sourceUrl，CC BY 2.0連結licenseUrl。若裁切或調色，將『未修改』改為實際修改說明。無吉祥物或可辨識人物主體，不涉及角色權利。",
+      "termsUrl": "https://creativecommons.org/licenses/by/2.0/"
+    }
+  },
+  {
+    "code": "31",
+    "kind": "guide",
+    "title": "境港松葉蟹",
+    "photo": {
+      "url": "/photos/article-31-1b8adf7cdbed.webp",
+      "caption": "三隻松葉蟹腹部朝上，細長的蟹腳交疊，腳上繫有藍色標籤。",
+      "alt": "三隻松葉蟹腹部朝上放在白色容器中，長蟹腳相互交疊，部分蟹腳附有藍色標籤。",
+      "author": "ketou-daisuki",
+      "originalTitle": "松葉ガニ",
+      "sourceUrl": "https://www.flickr.com/photos/28764853@N00/2059858034/",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "width": 900,
+      "height": 602,
+      "attributionNote": "全幅轉為網站用圖，未裁切；沿用原作授權。"
+    },
+    "rights": {
+      "basis": "attribution",
+      "evidence": "原攝影者Flickr頁明示題名「松葉ガニ」、ketou-daisuki、2007-11-23拍攝與CC BY-SA 2.0；https://www.flickr.com/photos/28764853@N00/2059858034/sizes/o/ 明示Original 3872×2592，所有尺寸可依Creative Commons下載。Commons交叉核對頁 https://commons.wikimedia.org/wiki/File:%E6%9D%BE%E8%91%89%E3%82%AC%E3%83%8B_%282059858034%29.jpg 記錄2025-11-27 FlickreviewR 2確認CC BY-SA 2.0。原始下载入口本次成功，實際2,599,022 bytes，JPEG解碼3872×2592，SHA-1 8bbeffc0975b4efd25e1c81a3b4f6cc4f1be32b4，與Commons原檔校驗值一致；已read視覺確認三隻完整松葉蟹實物。此開放授權允許未註冊的獨立靜態GitHub Pages自有檔案服務與公開Git再散布，須顯示作者、來源、CC BY-SA 2.0連結；未修改原圖，後續若裁切或改色應標明修改，改作圖同授權。沒有吉祥物或藝術角色。",
+      "termsUrl": "https://creativecommons.org/licenses/by-sa/2.0/"
+    }
+  },
+  {
+    "code": "31",
+    "kind": "guide",
+    "title": "入江聖奈：米子金色郵筒",
+    "photo": {
+      "url": "/photos/article-31-31c04498fb16.webp",
+      "caption": "米子市役所前紀念拳擊金牌選手入江聖奈的金色郵筒。",
+      "alt": "金色郵筒的正面有兩個投遞口，銀色紀念銘牌刻有入江聖奈的姓名。",
+      "author": "内閣官房東京オリンピック競技大会・東京パラリンピック競技大会推進本部事務局（指定署名：首相官邸ホームページ）",
+      "originalTitle": "GOLD POST 79.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:GOLD_POST_79.jpg",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "width": 660,
+      "height": 880,
+      "attributionNote": "全幅轉為網站用圖，未裁切；沿用原作授權。"
+    },
+    "rights": {
+      "basis": "attribution",
+      "evidence": "2026-12-10重新讀取Commons原始File頁：明示第79號、入江聖奈、2022-03-29設置、米子市役所前，作者為內閣官房東京奧運／帕運推進本部事務局。授權欄明列CC BY 4.0，指定Attribution為首相官邸ホームページ，允許複製、散布及改作。官邸現行https://www.kantei.go.jp/jp/terms.html採PDL1.0，要求來源及加工說明，沒有全部排除照片；原有Commons CC BY授權可用於獨立未註冊的靜態GitHub Pages自存圖片及公開Git再散布，不需申請。可見署名須保留『出典：首相官邸ホームページ／内閣官房，CC BY 4.0；原圖未修改』，並連結File來源及CC BY 4.0許可。下載最初403回應明確要求設定User-Agent；加入識別User-Agent後原始upload URL成功200，下載181597 bytes。Pillow完整解碼JPEG為660×880，read工具視覺檢視確認是金色雙投入口郵筒，銀色銘牌可辨入江聖奈。此為實用郵筒實景，沒有吉祥物或人物肖像；紀念銘牌中的計畫與奧運標誌屬現場附帶呈現，不作獨立標誌素材或暗示官方背書。官房舊企劃URL的fetch仍提供第79號介紹，但直接HTTP及瀏覽器現時404，因此未將其當作可下載原圖來源。獨立替代頁https://www.lazuda.com/news/archives/3165提供精確現地照片但All Rights Reserved；https://machi-collection.com/spot_collection/318明禁照片無斷轉載，均未採用。",
+      "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "creditLine": "照片出處：首相官邸ホームページ／内閣官房"
+    },
+    "context": {
+      "place": "金色郵筒",
+      "sourceUrl": "https://www.city.yonago.lg.jp/36914.htm"
+    }
+  },
+  {
+    "code": "35",
+    "kind": "guide",
+    "title": "金子美鈴：仙崎書店裏的詩世界",
+    "photo": {
+      "url": "/photos/article-35-e6c42ca49699.webp",
+      "caption": "仙崎的金子美鈴紀念館，門面重現金子文英堂書店（2006年）。",
+      "alt": "金子美鈴紀念館的臨街外觀，白牆與木格窗下掛有「金子文英堂」招牌，入口前擺放花盆。",
+      "author": "Bsx",
+      "originalTitle": "Misuzu-museum.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Misuzu-museum.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "width": 640,
+      "height": 480,
+      "attributionNote": "全幅轉為網站用圖，未裁切；沿用原作授權。"
+    },
+    "rights": {
+      "basis": "attribution",
+      "evidence": "Commons精確檔案頁標示日本語『金子みすゞ 記念館 本人撮影』、Source: Own work、Author: Bsx，授權CC BY-SA 3.0 Unported，另有GFDL可選。本交付採CC授權。原始檔640×480、89,794 bytes，檔案歷史2006-03-20上傳；EXIF拍攝時間2006-03-17 14:30:01、FUJIFILM FinePix A500。從Commons原圖URL透過瀏覽器fetch取得HTTP 200原始JPEG位元組，以FileReader傳回並原樣base64解碼保存，非截圖、非畫布轉存、非重編碼。Pillow完整解碼640×480，read目視確認金子文英堂招牌及紀念館門面，SHA-256 a0df545ea257f8cdb5e6eac9a243ff6a7ecc9a8d3c86517c9abb340698e6e841。下載證據保存於download-evidence.json。日文維基金子みすゞ記事使用同圖，圖說『生家跡に建てられた金子みすゞ記念館』；實際記事縮圖URL為https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Misuzu-museum.jpg/250px-Misuzu-museum.jpg?utm_source=ja.wikipedia.org&utm_campaign=parser&utm_content=thumbnail。CC deed明示任何媒介重製散布及商業使用，無註冊或申請要求，可將原始照片納入公開Git及獨立GitHub Pages自有圖片服務。必須保留可見署名『照片：Bsx／Wikimedia Commons，CC BY-SA 3.0；未修改。』，將Wikimedia Commons連至sourceUrl、CC BY-SA 3.0連至licenseUrl；修改圖片須標示改動並以相同或相容授權散布。此照片沒有吉祥物、人物肖像或獨立展示的現代藝術作品，為日本建築外觀場景。官方https://kaneko-misuzu.jp/於2026年仍公告館舍開放及館長專欄，證明此為現行文化展示場所；不取用該站禁止轉載的肖像。",
+      "termsUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+    },
+    "context": {
+      "place": "金子美鈴紀念館",
+      "sourceUrl": "https://nanavi.jp/sightseeing/misuzukinenkan/"
+    }
+  },
+  {
+    "code": "38",
+    "kind": "sight",
+    "title": "大洲城",
+    "photo": {
+      "url": "/photos/article-38-40b7220da04a.webp",
+      "caption": "櫻花盛開時的大洲城，從石垣下可以望見天守和高欄櫓。",
+      "alt": "藍天下，大洲城白牆黑瓦的天守與右側高欄櫓矗立在石垣上，前方櫻花盛開。",
+      "author": "As6673",
+      "originalTitle": "Ozu- castle1.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ozu-_castle1.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "width": 900,
+      "height": 675,
+      "attributionNote": "全幅轉為網站用圖，未裁切；沿用原作授權。"
+    },
+    "rights": {
+      "basis": "attribution",
+      "evidence": "Commons 精確檔案頁標示日本語說明『大洲城』、Source『Own work』、Author『As6673』，由權利人以 CC BY-SA 3.0 Unported 釋出；檔案歷史為2009年4月6日上傳，EXIF拍攝時間2009年4月5日。英語大洲城文章 https://en.wikipedia.org/wiki/%C5%8Czu_Castle 以本圖為首圖，說明為主天守與高欄櫓；文章實際呈現 URL 是 https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Ozu-_castle1.jpg/250px-Ozu-_castle1.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail 。原始 upload URL 在瀏覽器可直接讀取；透過瀏覽器 fetch 取得原始 JPEG 位元組，再以 base64 解碼保存，未截圖或重編碼。下載檔725611 bytes，Pillow完整解碼為2048×1536 JPEG，read目視核對為同一大洲城天守、高欄櫓、石垣及櫻花。CC官方授權頁 https://creativecommons.org/licenses/by-sa/3.0/deed.en 明示可在任何媒介或格式複製再散布，包括商業用途；須署名、附授權連結，衍生作品以相同或相容授權散布。因此可放入公開Git並由無需註冊的獨立GitHub Pages自架。可見署名使用caption完整文字，並將圖名連結sourceUrl、CC BY-SA 3.0連結licenseUrl。若日後裁切或加工，須更新修改註記並保留同授權。照片為建築外觀，無角色或可辨識人物。",
+      "termsUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+    }
+  },
+  {
+    "code": "10",
+    "kind": "guide",
+    "title": "星野富弘：草木湖畔的詩畫世界",
+    "photo": {
+      "url": "/photos/article-10-0c3209145ee2.webp",
+      "caption": "草木湖畔的富弘美術館，館內收藏星野富弘的詩畫（2015年）。",
+      "alt": "群山環繞的富弘美術館，正面低矮的建築與廣場相連。",
+      "author": "Qurren",
+      "originalTitle": "Tomihiro Art Museum 1.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tomihiro_Art_Museum_1.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "width": 900,
+      "height": 506,
+      "attributionNote": "全幅轉為網站用圖，未裁切；沿用原作授權。"
+    },
+    "rights": {
+      "basis": "attribution",
+      "evidence": "Original photographer Qurren authorizes reuse under CC by-sa/3.0. Exact work, description and licence verified at https://commons.wikimedia.org/wiki/File:Tomihiro_Art_Museum_1.jpg; published copy retains the full original composition and same licence.",
+      "termsUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+    },
+    "context": {
+      "place": "富弘美術館",
+      "sourceUrl": "https://www.city.midori.gunma.jp/tomihiro/1004715/1003456.html"
+    }
+  },
+  {
+    "code": "39",
+    "kind": "guide",
+    "title": "稻草炙燒鰹魚",
+    "photo": {
+      "url": "/photos/article-39-6d63e84b18a7.webp",
+      "caption": "稻草火竄起，廚師在火上炙燒鰹魚。這張技法照片攝於大阪市一間料理店。",
+      "alt": "在料理店的爐前，廚師以竄高的稻草火炙燒鰹魚。",
+      "author": "Aos.1905",
+      "originalTitle": "Roasting bonito over straw fire for Katsuo no tataki.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Roasting_bonito_over_straw_fire_for_Katsuo_no_tataki.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 675,
+      "height": 900,
+      "attributionNote": "全幅轉為網站用圖，未裁切；沿用原作授權。"
+    },
+    "rights": {
+      "basis": "attribution",
+      "evidence": "Original photographer Aos.1905 authorizes reuse under CC by-sa/4.0. Exact work, description and licence verified at https://commons.wikimedia.org/wiki/File:Roasting_bonito_over_straw_fire_for_Katsuo_no_tataki.jpg; published copy retains the full original composition and same licence.",
+      "termsUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+  },
+  {
+    "code": "14",
+    "kind": "guide",
+    "title": "吾妻山公園",
+    "photo": {
+      "url": "/photos/article-14-ba025e81a88c.webp",
+      "caption": "二宮町吾妻山公園的登山石階（2024年2月）。",
+      "alt": "行人沿吾妻山公園山坡上的梯級往上走，中間有一列扶手。",
+      "author": "Nesnad",
+      "originalTitle": "Azumayama park - Ninomiya - 2024 Feb 11 various 02 10 35 394000.jpeg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Azumayama_park_-_Ninomiya_-_2024_Feb_11_various_02_10_35_394000.jpeg",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "width": 900,
+      "height": 675,
+      "attributionNote": "全幅轉為網站用圖，未裁切；沿用原作授權。"
+    },
+    "rights": {
+      "basis": "attribution",
+      "evidence": "Original photographer Nesnad authorizes reuse under CC by/4.0. Exact work, description and licence verified at https://commons.wikimedia.org/wiki/File:Azumayama_park_-_Ninomiya_-_2024_Feb_11_various_02_10_35_394000.jpeg; published copy retains the full original composition and same licence.",
+      "termsUrl": "https://creativecommons.org/licenses/by/4.0/"
+    }
   }
 ]

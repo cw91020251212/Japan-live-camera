@@ -5,6 +5,7 @@ import type { Camera } from '../src/classify';
 import type { Catalog } from '../src/catalog';
 import type { Prefecture } from '../src/regions';
 import { PREFECTURES } from '../src/regions';
+import { OFFICIAL_GUIDE_MEDIA } from '../src/official-guide-media';
 
 const sources = vi.hoisted(() => ({ profile: vi.fn(), resource: vi.fn(), sights: vi.fn(), tourism: vi.fn() }));
 vi.mock('../src/prefecture-profiles', () => ({ getPrefectureProfile: sources.profile }));
@@ -76,7 +77,9 @@ describe('prefecture tourism page with one scoped camera destination', () => {
     expect(shortcuts[0].getAttribute('aria-label')).toContain(pref.zh);
     expect(shortcuts[1].getAttribute('href')).toBe('#pf-sights-title');
     expect(root.querySelector('.pf-cameras, .pf-camera-list, .pf-camera-poster, .pf-map-section, .pf-more, [data-camera-id]')).toBeNull();
-    expect(root.querySelector('iframe, video')).toBeNull();
+    expect(root.querySelector('video, iframe:not(.lg-official-media-player)')).toBeNull();
+    expect(Array.from(root.querySelectorAll('iframe'), frame => [frame.getAttribute('src'), frame.closest('.lg-item')?.getAttribute('aria-label')]))
+      .toEqual(OFFICIAL_GUIDE_MEDIA.filter(media => media.code === pref.code).map(media => [media.embedUrl, media.articleTitle]));
   });
 
   it('renders supplied tourism photography alongside one camera action for all 47 prefectures', () => {

@@ -25,6 +25,8 @@ import { addLiveBoundary, fetchLiveBoundary, liveBoundaryBounds } from "./live-b
 import { getPrefectureResource } from "./prefecture-resources";
 import { mapRouteHref, singleRegionPrefecture } from "./place-route";
 import "./map-corners.css";
+import { clusterCameras, isNearbyCameraGroup } from "./map-cluster";
+import { createClusterYoutubePreview } from "./map-cluster-preview";
 
 /** Geographic prefecture vectors and catalog cameras use the same real-world
  * coordinates at every zoom. No raster tiles, road or railway network, geocoding,
@@ -291,7 +293,10 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
   // A native top-layer sheet keeps the list inside even a short embedded Preview.
   // https://developer.mozilla.org/en-US/docs/Web/API/HTMLDialogElement/showModal
   const sheet = el("dialog", "ma-panel-host");
-  dock.append(drawer, card, sheet);
+  const groupPanel = el("section", "ma-cluster-panel");
+  groupPanel.hidden = true;
+  groupPanel.setAttribute("aria-label", "本組鏡頭與預覽");
+  dock.append(drawer, card, groupPanel, sheet);
   mapStage.append(mapElement, mapAlert);
   page.append(controls, mapStage, dock);
   root.replaceChildren(page);
@@ -315,7 +320,9 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
   let drawerReturn: HTMLElement = listToggle;
   const markers = new Map<string, L.Marker>();
   let resultLimit = 80;
-  const allCameras = catalog.cameras.filter((camera) => isMappableCamera(camera)
+  let groupMembers: Camera[] = [];
+  let groupReturn: { opener: HTMLElement; center: L.LatLng; zoom: number; x: number; y: number } | null = null;
+  const allCameras = clusterCameras(catalog.cameras, catalog.cameras.map(camera => camera.id)).filter((camera) => isMappableCamera(camera)
     && (region === "all" || camera.regionId === region)
     && (!pref || (camera.prefectureJa === pref.ja && camera.regionId === pref.regionId)));
   const resource = pref && !allCameras.length ? getPrefectureResource(pref.code) : undefined;
@@ -385,8 +392,8 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
   }
   function showSmallSheet(panel: HTMLElement):boolean {
     if (!window.matchMedia?.("(max-width: 760px)").matches || typeof sheet.showModal !== "function")return false;
-    sheet.setAttribute("aria-label", panel === drawer ? "大字鏡頭清單" : "鏡頭資料");
-    if (!sheet.open) {sheet.append(drawer, card);sheet.showModal();}
+    sheet.setAttribute("aria-label", panel === drawer ? "大字鏡頭清單" : panel === groupPanel ? "本組鏡頭與預覽" : "鏡頭資料");
+    if (!sheet.open) {sheet.append(drawer, card, groupPanel);sheet.showModal();}
     sheet.scrollTop = 0;
     return true;
   }
@@ -395,6 +402,7 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
     sheet.close();
     dock.insertBefore(drawer,sheet);
     dock.insertBefore(card,sheet);
+    dock.insertBefore(groupPanel,sheet);
   }
   function reveal(element: HTMLElement, panel?: HTMLElement): void {
     if (panel && showSmallSheet(panel)) {cancelAnimationFrame(revealFrame);element.focus({preventScroll:true});return;}
@@ -410,7 +418,104 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
       });
     } else element.scrollIntoView?.({ block: "nearest", inline: "nearest", behavior: "instant" });
   }
+  function closeGroup(restore = true): void {
+    if (groupPanel.hidden) return;
+    const previous = groupReturn, first = groupMembers[0];
+    groupPanel.querySelectorAll('img').forEach(image => image.removeAttribute('src'));
+    groupPanel.replaceChildren();
+    groupPanel.hidden = true;
+    groupMembers = [];
+    groupReturn = null;
+    closeSmallSheet();
+    cancelAnimationFrame(revealFrame);
+    sizePage();
+    if (restore && previous && map) {
+      map.setView(previous.center, previous.zoom, { animate: false });
+      const marker = first && markers.get(first.id);
+      const parent = marker && cluster?.getVisibleParent(marker);
+      const target = previous.opener.isConnected ? previous.opener : parent?.getElement() ?? mapElement;
+      target.tabIndex = 0;
+      target.focus({ preventScroll: true });
+      window.scrollTo?.(previous.x, previous.y);
+    }
+    scheduleSize();
+  }
+  function openGroup(cameras: Camera[], opener?: HTMLElement): void {
+    if (!map || cameras.length < 2) return;
+    closeGroup(false);
+    groupReturn = { opener: opener ?? mapElement, center: map.getCenter(), zoom: map.getZoom(), x: window.scrollX, y: window.scrollY };
+    selected = null;
+    updateUrl(null);
+    rememberSelection(null);
+    for (const marker of markers.values()) marker.getElement()?.classList.remove('ma-marker-selected');
+    stopMedia();
+    card.hidden = true;
+    drawer.hidden = true;
+    results.replaceChildren();
+    listToggle.setAttribute('aria-expanded', 'false');
+    closeTools();
+    groupMembers = cameras;
+    groupPanel.hidden = false;
+    const header = el('div', 'ma-cluster-header');
+    const title = el('h2', 'ma-cluster-title', `本組 ${cameras.length} 個鏡頭`);
+    title.tabIndex = -1;
+    const close = button('返回地圖', 'ma-text-button');
+    close.addEventListener('click', () => closeGroup());
+    header.append(title, close);
+    const note = el('p', 'ma-cluster-note', '預覽圖，不是連續直播；在原站可看直播。載入圖片會向來源傳送 IP。');
+    const list = el('ol', 'ma-cluster-list');
+    const pendingImages: (() => void)[] = [];
+    for (const camera of cameras) {
+      const row = el('li', 'ma-cluster-row');
+      row.dataset.cameraId = camera.id;
+      const name = el('h3', 'ma-cluster-name', camera.name);
+      name.tabIndex = 0;
+      row.append(name, el('p', 'ma-cluster-place', `${camera.place} · ${camera.provider.trim() || '來源機構未標示'}`));
+      const poster = createClusterYoutubePreview(camera);
+      const media = mediaFor(camera);
+      if (poster) row.append(poster);
+      else if (media?.kind === 'image') {
+        const page = safeExternalUrl(camera.pageUrl);
+        const mode = sourceMode(new URL(page ?? media.url).hostname);
+        const status = el('p', 'ma-cluster-preview-note', mode === 'official' ? '已選擇原站觀看；本組不載入此來源圖片。' : '來源圖片待載入');
+        const load = () => {
+          const image = el('img', 'ma-cluster-source-image');
+          image.alt = `${camera.name}：來源圖片`;
+          image.loading = 'lazy'; image.decoding = 'async'; image.referrerPolicy = 'no-referrer';
+          image.addEventListener('load', () => { status.textContent = '本次載入的來源圖片 · 拍攝時間與更新狀態以原站為準'; });
+          image.addEventListener('error', () => { image.hidden = true; status.textContent = '來源圖片未能載入；請用原站連結觀看。'; });
+          image.src = media.url;
+          row.insertBefore(image, status);
+          status.textContent = '正在載入來源圖片…';
+        };
+        row.append(status);
+        if (mode === 'image') load();
+        else if (mode !== 'official') pendingImages.push(load);
+      } else row.append(el('p', 'ma-cluster-preview-note', '此來源未提供可嵌入預覽；原站連結不是預覽圖片。'));
+      row.append(externalLink('在原站觀看', officialWatchUrl(camera.embedUrl) ?? camera.pageUrl));
+      list.append(row);
+    }
+    groupPanel.append(header, note);
+    if (pendingImages.length) {
+      const loadAll = button(`載入本組來源圖片（${pendingImages.length} 個）`, 'ma-button ma-cluster-load-images');
+      loadAll.addEventListener('click', () => { pendingImages.forEach(load => load()); loadAll.remove(); });
+      groupPanel.append(loadAll);
+    }
+    groupPanel.append(list);
+    groupPanel.scrollTop = 0;
+    reveal(title, groupPanel);
+    scheduleSize();
+  }
+  groupPanel.addEventListener('keydown', event => {
+    if (event.key === 'Escape') { event.preventDefault(); closeGroup(); }
+    if (!['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(event.key) || !(event.target instanceof HTMLElement) || !event.target.matches('.ma-cluster-name')) return;
+    const names = Array.from(groupPanel.querySelectorAll<HTMLElement>('.ma-cluster-name'));
+    const index = names.indexOf(event.target);
+    const next = event.key === 'Home' ? 0 : event.key === 'End' ? names.length - 1 : Math.max(0, Math.min(names.length - 1, index + (event.key === 'ArrowDown' ? 1 : -1)));
+    event.preventDefault(); names[next]?.focus();
+  });
   function openDrawer(open: boolean, focus = false, opener?: HTMLElement): void {
+    if (open) closeGroup(false);
     if (open && opener) drawerReturn = opener;
     drawer.hidden = !open;
     if (open) card.hidden = true;
@@ -469,6 +574,7 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
   }
   function selectCamera(camera: Camera, locate = true, syncUrl = true): void {
     if (!alive || !visibleCameras.some((item) => item.id === camera.id)) return;
+    closeGroup(false);
     selected = camera;
     if (syncUrl) updateUrl(camera.id);
     rememberSelection(camera.id);
@@ -486,14 +592,11 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
       const marker = markers.get(camera.id);
       if (marker) {
         const activeMap = map;
-        const activeCluster = cluster;
         // Stay anchored to the source, not the centroid of a nearby cluster.
         // At this scale reveal its existing group in place; a delayed zoomToBounds
         // would pull the map back after the visitor has started moving elsewhere.
         sizePage();
         activeMap.setView([camera.latitude, camera.longitude], Math.max(activeMap.getZoom(), 14), { animate: false });
-        const showing = activeCluster.getVisibleParent(marker);
-        if (showing instanceof L.MarkerCluster) showing.spiderfy();
         marker.getElement()?.classList.add("ma-marker-selected");
         scheduleSize();
       }
@@ -853,6 +956,7 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
 
   function refresh(): void {
     if (!alive) return;
+    closeGroup(false);
     visibleCameras = allCameras.filter((camera) => (category === "all" || camera.category === category) && (!imagesOnly || mediaFor(camera) !== null));
     visibleDoors = pref ? allDoors : allDoors.filter((door) => category === "all" || door.category === category);
     for (const [key, item] of categoryButtons) item.setAttribute("aria-pressed", String(category === key));
@@ -871,6 +975,7 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
         const marker = L.marker([camera.latitude, camera.longitude], {
           icon: markerIcon(camera), title: `${camera.place} — ${camera.name}`, alt: camera.name, keyboard: true, riseOnHover: true,
         });
+        (marker as L.Marker & { cameraId: string }).cameraId = camera.id;
         const tooltip = el("span", "", `${camera.place} · ${kindNames[camera.kind]}`);
         marker.bindTooltip(tooltip, { direction: "top", offset: [0, -9] });
         marker.on("click", () => selectCamera(camera, false));
@@ -906,7 +1011,8 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
   });
   sheet.addEventListener("cancel", event=>{
     event.preventDefault();
-    if (!drawer.hidden) {openDrawer(false);reveal(drawerReturn);} else clearSelection();
+    if (!groupPanel.hidden) closeGroup();
+    else if (!drawer.hidden) {openDrawer(false);reveal(drawerReturn);} else clearSelection();
   });
   const runSearch = () => {
     clearTimeout(searchTimer);
@@ -947,12 +1053,36 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
     L.control.zoom({ position: "topleft", zoomInTitle: "放大地圖", zoomOutTitle: "縮小地圖" }).addTo(map);
     map.attributionControl.addAttribution('<a href="https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N03-2019.html" target="_blank" rel="noopener noreferrer" aria-label="簡圖圖資：日本國土交通省行政區域資料，加工製作">圖資：國土交通省</a>');
     cluster = L.markerClusterGroup({
-      maxClusterRadius: 48, spiderfyOnMaxZoom: true, showCoverageOnHover: false,
-      zoomToBoundsOnClick: true, removeOutsideVisibleBounds: true, animate: false,
-      spiderfyDistanceMultiplier: 1.8,
-      iconCreateFunction: (group: L.MarkerCluster) => L.divIcon({
+      maxClusterRadius: 48, spiderfyOnMaxZoom: false, showCoverageOnHover: false,
+      zoomToBoundsOnClick: false, removeOutsideVisibleBounds: true, animate: false,
+      iconCreateFunction: (group: L.MarkerCluster) => {
+        group.options.title = `本組 ${group.getChildCount()} 個鏡頭：查看預覽或放大位置`;
+        return L.divIcon({
         className: "ma-cluster-marker", html: `<span>${group.getChildCount()}</span>`, iconSize: [48, 48], iconAnchor: [24, 24],
-      }),
+        });
+      },
+    });
+    const activateCluster = (event: L.LeafletEvent & { layer: L.MarkerCluster; originalEvent?: KeyboardEvent }) => {
+      if (event.type === 'clusterkeypress' && event.originalEvent?.key !== 'Enter') return;
+      const ids = event.layer.getAllChildMarkers().map((marker: L.Marker) => (marker as L.Marker & { cameraId?: string }).cameraId ?? '');
+      const members = clusterCameras(visibleCameras, ids);
+      if (isNearbyCameraGroup(members, (a, b) => L.latLng(a.latitude, a.longitude).distanceTo([b.latitude, b.longitude]))) {
+        event.originalEvent?.preventDefault();
+        openGroup(members, event.layer.getElement());
+      } else if (map) {
+        // Plugin zoomToBounds can zoom around a weighted centroid, pushing an
+        // entire subgroup off a narrow map. Fit every member and its 48px target.
+        const bounds = event.layer.getBounds(), padding = L.point(32, 32);
+        if (map.getBoundsZoom(bounds, false, padding.multiplyBy(2)) <= map.getZoom()) {
+          openGroup(members, event.layer.getElement());
+        } else map.fitBounds(bounds, { padding, animate: false });
+      }
+    };
+    cluster.on('clusterclick clusterkeypress', activateCluster);
+    mapElement.addEventListener('keydown', event => {
+      if (event.key === ' ' && event.target instanceof HTMLElement && event.target.matches('.ma-cluster-marker')) {
+        event.preventDefault(); event.target.click();
+      }
     });
     cluster.addTo(map);
     fitArea();
@@ -1030,6 +1160,7 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
     window.removeEventListener("atlas-reading-change", scheduleSize);
     window.removeEventListener("resize", scheduleSize);
     window.visualViewport?.removeEventListener("resize", scheduleSize);
+    closeGroup(false);
     stopMedia();
     stopCameraDetail?.();
     basemap?.destroy(); basemap = null;

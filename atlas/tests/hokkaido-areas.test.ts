@@ -19,7 +19,7 @@ describe('Hokkaido regional visitor guide', () => {
     expect(categories).toHaveLength(4);
     for (const [i, area] of guide.areas!.entries()) {
       const section = categories[i];
-      expect(section.open).toBe(false);
+      expect(section.open).toBe(true);
       expect(section.querySelector('summary')!.textContent).toContain(area.title);
       expect(section.querySelector('.lg-area-intro a')!.getAttribute('href')).toBe(area.url);
       const assigned = guide.items.filter(item => item.area === area.id);
@@ -49,6 +49,8 @@ describe('Hokkaido regional visitor guide', () => {
     for (const anchor of [areaTarget, travelAnchor('guide', item.title)]) {
       history.replaceState({}, '', '/places/01/#' + anchor);
       const view = renderLocalGuide(pref, guide)!; document.body.replaceChildren(view);
+      // Exercise a manually collapsed guide, not the default-open reading view.
+      view.querySelectorAll<HTMLDetailsElement>('details.lg-category').forEach(details => { details.open = false; });
       const dispose = bindTravelTargets(document.body, view);
       expect(view.querySelectorAll('details.lg-category[open]')).toHaveLength(1);
       expect(view.querySelector(`#travel-area-${id}`)!.closest<HTMLDetailsElement>('details.lg-category')!.open).toBe(true);

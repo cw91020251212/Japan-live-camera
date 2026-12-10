@@ -8,6 +8,7 @@ import { getExtraPhotos } from '../src/extra-photos';
 import { getLocalGuide } from '../src/local-guide-data';
 import sightPhotos from '../data/sight-photos.json';
 import articlePhotos from '../data/article-photos.json';
+import { OFFICIAL_GUIDE_MEDIA } from '../src/official-guide-media';
 
 const css = readFileSync(`${process.cwd()}/src/place-edition.css`, 'utf8');
 const pageCss = readFileSync(`${process.cwd()}/src/prefecture-page.css`, 'utf8');
@@ -74,14 +75,28 @@ describe('prefecture reading edition content and semantics', () => {
           expect(figure.closest(expected.kind === 'guide' ? '.lg-item' : '.pf-sight')?.getAttribute('aria-label')).toBe(expected.title);
           if (article) {
             const item = guide.items.find(item => item.title === expected.title)!;
-            expect(['people', 'athlete']).not.toContain(item.category);
-            expect(figure.previousElementSibling).toBe(article.querySelector('.lg-item-text'));
+            if (['people', 'athlete'].includes(item.category)) {
+              expect(expected.context).toBeDefined();
+              expect([item.url, item.extraSource?.url]).toContain(expected.context!.sourceUrl);
+              expect(expected.photo.caption).toContain(expected.context!.place);
+              expect(expected.photo.alt).toContain(expected.context!.place);
+              expect(expected.photo).not.toHaveProperty('role');
+            } else expect(expected).not.toHaveProperty('context');
+            const previous = figure.previousElementSibling!;
+            if (previous.matches('.lg-inline-photos')) {
+              expect(expected.context).toBeDefined();
+              expect(previous.previousElementSibling).toBe(article.querySelector('.lg-item-text'));
+              expect(previous.querySelector('a.lg-portrait-source, figure')).not.toBeNull();
+            } else expect(previous).toBe(article.querySelector('.lg-item-text'));
           } else expect(figure.previousElementSibling?.className).toBe('pf-sight-description');
         } else if (article) {
           const item = guide.items.find(item => item.title === article.getAttribute('aria-label'))!;
           expect(['people', 'athlete']).toContain(item.category);
           expect(article.querySelectorAll('.lg-item-text')).toHaveLength(1);
-          expect(article.querySelectorAll('figure')).toHaveLength(new Set(extraPhotos.filter(photo => photo.guideTitle === item.title).map(photo => photo.url)).size);
+          expect(article.querySelectorAll('figure')).toHaveLength(new Set([
+            ...extraPhotos.filter(photo => photo.guideTitle === item.title).map(photo => photo.url),
+            ...expectedArticles.filter(photo => photo.kind === 'guide' && photo.title === item.title).map(photo => photo.photo.url),
+          ]).size);
           const highlighted = guide.areas?.length ? item.area === 'statewide' : guide.items.indexOf(item) < 3;
           if (highlighted) {
             expect(article.closest('details, [hidden]')).toBeNull();
@@ -97,7 +112,12 @@ describe('prefecture reading edition content and semantics', () => {
       maps[0].focus();
       expect(document.activeElement).toBe(maps[0]);
       expect(page.querySelector<HTMLAnchorElement>('.pf-location-link')?.getAttribute('href')).toBe(`/prefecture-map?pref=${pref.code}&area=kanto&find=%E6%9D%B1%E4%BA%AC`);
-      expect(page.querySelector('iframe, video, canvas')).toBeNull();
+      expect(page.querySelector('video, canvas, iframe:not(.lg-official-media-player)')).toBeNull();
+      const officialMedia = OFFICIAL_GUIDE_MEDIA.filter(media => media.code === pref.code);
+      expect(Array.from(page.querySelectorAll('iframe'), player => player.getAttribute('src'))).toEqual(officialMedia.map(media => media.embedUrl));
+      for (const media of officialMedia) {
+        expect(page.querySelector(`iframe[src="${media.embedUrl}"]`)?.closest('.lg-item')?.getAttribute('aria-label')).toBe(media.articleTitle);
+      }
       page.querySelectorAll<HTMLAnchorElement>('a[target="_blank"]').forEach(link => {
         expect(link.rel).toContain('noopener');
         if (link.closest('.pf-article-rights, .pf-article-character-credit')) {
@@ -108,7 +128,11 @@ describe('prefecture reading edition content and semantics', () => {
       const category = page.querySelector<HTMLDetailsElement>('.lg-category');
       if (category) {
         const summary = category.querySelector('summary')!;
-        expect(category.open).toBe(false);
+        expect(category.open).toBe(true);
+        expect(summary.textContent).toContain('收合');
+        expect(page.querySelector('[role="status"]')?.textContent).toBe('');
+        category.open = false; category.dispatchEvent(new Event('toggle'));
+        expect(summary.textContent).toContain('展開');
         expect(page.querySelector(`#${summary.getAttribute('aria-controls')}`)).toBe(category.querySelector('.lg-category-items'));
         category.open = true;
         category.dispatchEvent(new Event('toggle'));

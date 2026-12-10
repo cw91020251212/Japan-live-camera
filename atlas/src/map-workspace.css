@@ -72,3 +72,35 @@
   .ma-map-page .ma-tools-content { inset-inline: 0; width: auto; max-height: min(calc(100dvh - 104px),26rem); }
   .ma-map-page .ma-map-alert { font-size: .8rem; }
 }
+
+/* One cluster request shows every member, with in-row snapshots, never a spider ring. */
+.ma-map-page .ma-cluster-panel { min-width: 0; max-height: min(55dvh, 36rem); overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; padding: 0 .7rem .7rem; scroll-padding-top: 4.5rem; }
+.ma-map-page .ma-map-dock:has(.ma-cluster-panel:not([hidden])) { max-height: 60dvh; }
+.ma-cluster-header { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: .5rem; padding: .4rem 0; border-bottom: 1px solid var(--ma-line); background: var(--ma-paper); }
+.ma-cluster-header h2 { min-width: 0; font: 600 1.15rem/1.4 var(--serif); overflow-wrap: anywhere; }
+.ma-cluster-header button { flex-shrink: 0; }
+.ma-cluster-note, .ma-cluster-place, .ma-cluster-preview-note { font-size: .85rem; line-height: 1.5; color: var(--ma-muted); overflow-wrap: anywhere; }
+.ma-map-page .ma-cluster-note { padding: .5rem 0; }
+.ma-cluster-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: .7rem; list-style: none; padding: 0; margin: 0; }
+.ma-cluster-row { min-width: 0; border-bottom: 1px solid var(--ma-line); padding: .4rem 0 .7rem; overflow-wrap: anywhere; }
+.ma-map-page .ma-cluster-name { margin: 0 0 .25rem; font-size: 1rem; line-height: 1.5; font-weight: 650; }
+.ma-cluster-name:focus-visible { outline: 3px solid #153fa4; outline-offset: 2px; }
+.ma-cluster-preview { margin-top: .4rem; min-width: 0; }
+.ma-cluster-preview img, .ma-cluster-source-image { display: block; width: 100%; max-width: 32rem; height: auto; border-radius: .3rem; background: #e9ece5; }
+.ma-cluster-row .ma-external { display: inline-flex; align-items: center; min-height: 44px; }
+.ma-panel-host[open] .ma-cluster-panel { max-height: none; overflow: visible; padding-inline: .6rem; }
+@media (min-width: 761px) {
+  /* Float only the cluster preview; the camera map keeps its exact viewport. */
+  .ma-map-page:has(.ma-map-dock > .ma-cluster-panel:not([hidden])) { position: relative; min-height: calc(var(--ma-controls-height) + 240px); }
+  .ma-map-page .ma-map-dock:has(> .ma-cluster-panel:not([hidden])) {
+    position: absolute; z-index: 600; inset: calc(var(--ma-controls-height) + .5rem) .65rem auto auto;
+    width: min(25rem, 43%); max-height: none; border: 1px solid var(--ma-line); border-radius: .45rem;
+    background: var(--ma-paper); box-shadow: 0 .3rem 1rem #21382c26;
+  }
+  .ma-map-page .ma-map-dock > .ma-cluster-panel:not([hidden]) { max-height: calc(var(--ma-available-height, 85dvh) - var(--ma-controls-height) - 1.25rem); }
+}
+@media (max-width: 390px) {
+  .ma-map-page .ma-cluster-panel { padding-inline: .5rem; }
+  .ma-cluster-header { gap: .25rem; }
+  .ma-cluster-header h2 { font-size: 1rem; }
+}

@@ -1,6 +1,45 @@
+import sources from '../data/pronunciation-sources.json';
 import './pronunciation-player.css';
 
 export type Pronunciation = { id: string; ja: string; kana: string };
+
+/** Reuse the validated bundled county metadata without loading the whole guide. */
+export function getPrefecturePronunciation(code: string): Pronunciation | undefined {
+  const id = `pref-${code}`;
+  if (!/^pref-(?:0[1-9]|[1-3][0-9]|4[0-7])$/.test(id)) return undefined;
+  const sample = (sources as Record<string, { ja: string; kana: string }>)[id];
+  return sample ? { id, ja: sample.ja, kana: sample.kana } : undefined;
+}
+
+/** Show useful kana without repeating orthography already printed beside it. */
+export function createJapaneseReading(sample: Pronunciation, displayedName = ''): HTMLSpanElement {
+  const reading = document.createElement('span');
+  reading.className = 'pronunciation-japanese';
+  reading.lang = 'ja';
+  reading.textContent = sample.ja === displayedName || sample.ja === sample.kana
+    ? sample.kana : `${sample.ja}・${sample.kana}`;
+  return reading;
+}
+
+/** One exact county:title term, shared by sight and guide articles. */
+export function createTermPronunciationLine(sample: Pronunciation & { zhGloss?: string }, displayedName: string): HTMLElement | null {
+  if (!/^term-[a-z0-9-]+$(?![\s\S])/.test(sample.id)) return null;
+  const player = createPronunciationPlayer(sample);
+  if (!player) return null;
+  const line = document.createElement('div');
+  line.className = 'lg-term-reading';
+  line.lang = 'zh-Hant';
+  const japanese = createJapaneseReading(sample, displayedName);
+  japanese.classList.add('lg-term-japanese');
+  line.append('日文：', japanese, ' ', player);
+  if (sample.zhGloss?.trim()) {
+    const gloss = document.createElement('span');
+    gloss.className = 'lg-term-gloss';
+    gloss.textContent = sample.zhGloss.trim();
+    line.append(' ', gloss);
+  }
+  return line;
+}
 
 /** Only bundled Japanese samples may be requested; never accept arbitrary URLs. */
 export function pronunciationAudioUrl(id: string): string | null {

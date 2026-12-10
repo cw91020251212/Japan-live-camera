@@ -31,6 +31,7 @@ describe('people photos belong to their real articles, not the open gallery', ()
     const guide = getLocalGuide(code)!;
     const photos = getExtraPhotos(code).filter(photo => guide.items.some(item => ['people', 'athlete'].includes(item.category) && item.title === photo.guideTitle));
     const page = mount(code);
+    expect(Array.from(page.querySelectorAll<HTMLDetailsElement>('details.lg-category')).every(details => details.open)).toBe(true);
     for (const photo of photos) {
       const entry = findTravelTarget(page, `#${travelAnchor('guide', photo.guideTitle!)}`)!;
       const caption = findTravelTarget(page, `#${travelAnchor('photo', photo.caption)}`)!;
@@ -58,6 +59,7 @@ describe('people photos belong to their real articles, not the open gallery', ()
         expect(entry.closest(guide.areas?.length ? '.lg-highlights' : '.lg-highlight-list')).not.toBeNull();
       } else {
         expect(details).not.toBeNull();
+        details!.open = false; details!.dispatchEvent(new Event('toggle'));
         expect(details!.open).toBe(false);
         details!.open = true; details!.dispatchEvent(new Event('toggle'));
         expect(page.querySelectorAll(`img[src="${photo.url}"]`)).toHaveLength(1);
@@ -86,7 +88,7 @@ describe('people photos belong to their real articles, not the open gallery', ()
     expect(page.querySelector('.pf-extra-gallery')?.textContent).not.toContain('高橋尚子');
   });
 
-  it.each(['changed-caption', 'external-only'])('retains the shared retired Gifu photo URL with %s and reopens only the athlete category', mode => {
+  it.each(['changed-caption', 'external-only'])('retains the shared retired Gifu photo URL with %s without closing default-open chapters', mode => {
     const title = '高橋尚子：長良川畔的金牌足印';
     const current = getExtraPhotos('21');
     const personPhoto = current.find(photo => photo.guideTitle === title);
@@ -99,7 +101,7 @@ describe('people photos belong to their real articles, not the open gallery', ()
     expect(findTravelTarget(page, oldHash)).toBe(entry);
     expect(document.activeElement).toBe(entry);
     expect(scroll).toHaveBeenCalledWith({ preventScroll: true }); scroll.mockRestore();
-    expect(Array.from(page.querySelectorAll<HTMLDetailsElement>('.lg-category')).filter(details => details.open)).toEqual([entry.closest('details')]);
+    expect(Array.from(page.querySelectorAll<HTMLDetailsElement>('.lg-category')).every(details => details.open)).toBe(true);
     if (mode === 'external-only') {
       expect(entry.querySelector('img')).toBeNull();
       expect(entry.querySelectorAll('.lg-portrait-source')).toHaveLength(1);

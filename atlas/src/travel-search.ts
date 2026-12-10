@@ -3,7 +3,7 @@ import { PREFECTURES } from './regions';
 import { getPrefectureProfile } from './prefecture-profiles';
 import { getPrefectureSights } from './prefecture-sights';
 import { getLocalGuide } from './local-guide-data';
-import { getTermPronunciation } from './pronunciation-terms';
+import { getTermPronunciations } from './pronunciation-terms';
 import { travelAnchor } from './travel-anchor';
 import { getExtraPhotos } from './extra-photos';
 
@@ -83,6 +83,16 @@ function safeUrl(value: unknown, httpsOnly = false): boolean {
   } catch { return false; }
 }
 
+function pronunciationBodies(code: string, title: string): string[] {
+  return getTermPronunciations(code, title).flatMap(sample => {
+    if (!/^term-[a-z0-9-]+$(?![\s\S])/u.test(sample.id) || !clean(sample.ja) || !clean(sample.kana)) return [];
+    // Mirror the visible reading line, without repeating the article's title.
+    const japanese = sample.ja === title || sample.ja === sample.kana
+      ? sample.kana : `${sample.ja}・${sample.kana}`;
+    return [japanese, clean(sample.zhGloss)];
+  });
+}
+
 let index: Locality[] | undefined;
 function materialize(): Locality[] {
   if (index) return index;
@@ -109,7 +119,8 @@ function materialize(): Locality[] {
     }
     const sights = getPrefectureSights(pref.code).filter(sight => sight && safeUrl(sight.url)
       && clean(sight.name) && clean(sight.description) && clean(sight.sourceName)).slice(0, 2);
-    for (const sight of sights) add(sight.name.trim(), travelAnchor('sight', sight.name), [sight.description]);
+    for (const sight of sights) add(sight.name.trim(), travelAnchor('sight', sight.name),
+      [sight.description, ...pronunciationBodies(pref.code, sight.name)]);
     if (guide?.code === pref.code) {
       const seen = new Set<string>();
       for (const area of guide.areas ?? []) {
@@ -123,10 +134,7 @@ function materialize(): Locality[] {
         const key = `${clean(item.title)}\n${clean(item.text)}`;
         if (seen.has(key)) continue;
         seen.add(key);
-        const pronunciation = getTermPronunciation(pref.code, clean(item.title));
-        const readings = pronunciation && /^term-[a-z0-9-]+$(?![\s\S])/u.test(pronunciation.id)
-          && clean(pronunciation.ja) && clean(pronunciation.kana)
-          ? [`${pronunciation.ja}・${pronunciation.kana}`, clean(pronunciation.zhGloss)] : [];
+        const readings = pronunciationBodies(pref.code, clean(item.title));
         add(clean(item.title), travelAnchor('guide', item.title), [item.text, ...readings, ...(clean(item.detail) ? [`${categoryName(item.category)} · ${item.detail}`] : [])]);
       }
       if (clean(guide.capital)) add(`${pref.zh}・行政中心`, 'travel-capital', [guide.capital], '行政中心');

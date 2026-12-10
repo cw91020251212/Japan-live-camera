@@ -55,7 +55,7 @@ describe('real reviewed article photo data', () => {
       expect(getArticlePhotos(code)).toEqual(photos.filter(item => item.code === code));
     }
     verifyAssets(photos.map(item => item.photo), resolve('public'));
-  });
+  }, 20_000); // Real per-file decoding grows with coverage; remains bounded under parallel suites.
 
   it('detects mismatched dimensions, corrupt bytes, traversal and symlink escapes even when real data is empty', () => {
     const temp = mkdtempSync(join(tmpdir(), 'atlas-article-assets-'));

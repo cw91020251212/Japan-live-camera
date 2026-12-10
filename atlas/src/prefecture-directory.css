@@ -17,11 +17,13 @@
 .home-main .prefecture-search input { flex: 1 1 0; min-width: 0; width: 0; min-height: 44px; background: transparent; border: 0; color: var(--ink); font-size: .9rem; padding: .2rem 0; }
 .home-main .prefecture-search button { min-height: 44px; padding: .25rem .6rem; border: 0; background: #294435; color: #fff; border-radius: .2rem; font-size: .85rem; }
 .home-main .prefecture-list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 1.7rem; }
-.home-main .prefecture-list li { min-width: 0; }
-.home-main .prefecture-list a { display: flex; align-items: center; gap: .65rem; min-height: max(44px, 3.2rem); padding: .55rem .25rem; border-bottom: 1px solid var(--home-border); color: var(--ink); }
+.home-main .prefecture-list li { min-width: 0; display: flex; align-items: center; gap: .5rem; border-bottom: 1px solid var(--home-border); }
+.home-main .prefecture-list a { display: flex; flex: 0 1 auto; min-width: 0; align-items: center; gap: .65rem; min-height: max(44px, 3.2rem); padding: .55rem .25rem; color: var(--ink); }
 .home-main .prefecture-list a:hover { color: var(--home-accent); background: #f1f1e9; }
 .home-main .prefecture-name { flex: 1; min-width: 0; }
 .home-main .prefecture-name strong { font: 600 1.1rem/1.6 var(--serif); overflow-wrap: anywhere; }
+.home-main .prefecture-name .pronunciation-japanese { display: block; color: var(--home-muted); font-size: .8rem; line-height: 1.5; }
+.home-main .prefecture-chevron { display: flex; flex: 0 0 1rem; align-items: center; margin-inline-start: auto; pointer-events: none; }
 .home-main .prefecture-list svg { width: 1rem; }
 .home-main .directory-empty { grid-column: 1 / -1; padding: 1rem 0; font-size: .95rem; }
 .home-main .directory-clear { min-height: 44px; min-width: 44px; margin-top: .6rem; padding: .4rem .65rem; border: 1px solid #879380; border-radius: .3rem; background: #fffefa; color: #294435; font-size: .9rem; }

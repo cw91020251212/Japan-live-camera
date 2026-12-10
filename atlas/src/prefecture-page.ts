@@ -14,6 +14,8 @@ import { travelAnchor } from './travel-anchor';
 import { bindTravelTargets, findTravelTarget, markTravelTarget } from './travel-target';
 import { bindGuideInlinePhotos } from './guide-inline-photos';
 import { createSightPhoto } from './sight-photos';
+import { createJapaneseReading, createPronunciationPlayer, createTermPronunciationLine, getPrefecturePronunciation } from './pronunciation-player';
+import { getTermPronunciations } from './pronunciation-terms';
 import './prefecture-page.css';
 import './place-edition.css';
 import './place-corners.css';
@@ -117,7 +119,17 @@ export function mountPrefecture(root: HTMLElement, catalog: Catalog, pref: Prefe
   const copy = element('div', 'pf-hero-copy');
   const title = element('h1', 'pf-title', pref.zh);
   markTravelTarget(title, 'pf-title');
-  copy.append(title);
+  const titleRow = element('div', 'pf-title-row');
+  titleRow.append(title);
+  const countySample = getPrefecturePronunciation(pref.code);
+  if (countySample) {
+    const player = createPronunciationPlayer(countySample);
+    if (player) { player.classList.add('pronunciation-compact'); titleRow.append(player); }
+    const reading = createJapaneseReading(countySample, pref.zh);
+    reading.classList.add('pf-title-reading');
+    titleRow.append(reading);
+  }
+  copy.append(titleRow);
   const shortcuts = element('nav', 'pf-shortcuts');
   shortcuts.setAttribute('aria-label', '本縣頁面內容');
   const locationLink = element('a', 'pf-jump pf-location-link', '看位置');
@@ -231,6 +243,10 @@ export function mountPrefecture(root: HTMLElement, catalog: Catalog, pref: Prefe
       official?.setAttribute('aria-label', `${sight.name}・${sight.sourceName}官方介紹（新分頁）`);
       name.append(official ?? document.createTextNode(sight.name));
       entry.append(name, element('p','pf-sight-description',sight.description));
+      const readings = getTermPronunciations(pref.code, sight.name)
+        .map(sample => createTermPronunciationLine(sample, sight.name))
+        .filter((reading): reading is HTMLElement => reading !== null);
+      name.after(...readings);
       if (isCanonicalProfile) {
         const heroFigure = hero.querySelector<HTMLElement>('.pf-photo');
         const figure = createSightPhoto(pref.code, sight, allExtraPhotos,

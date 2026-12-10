@@ -30,3 +30,17 @@
 .pronunciation-feedback { color: #4e5c52; overflow-wrap: anywhere; }
 .pronunciation-feedback:empty { display: none; }
 .lg-term-reading { margin-top: .15rem; font-size: .9rem; color: #4e5c52; }
+.pronunciation-japanese { overflow-wrap: anywhere; }
+.lg-term-reading { max-width: 100%; overflow-wrap: anywhere; }
+.pronunciation-compact { display: inline-flex; flex: 0 0 44px; }
+.pronunciation-compact .pronunciation-button { margin: 0; }
+.pronunciation-compact .pronunciation-indicator { display: none; }
+.pronunciation-compact .pronunciation-feedback {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}

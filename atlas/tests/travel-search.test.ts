@@ -7,7 +7,7 @@ import { getPrefectureProfile } from '../src/prefecture-profiles';
 import { getPrefectureSights } from '../src/prefecture-sights';
 import { getLocalGuide } from '../src/local-guide-data';
 import { getExtraPhotos } from '../src/extra-photos';
-import { getTermPronunciation } from '../src/pronunciation-terms';
+import { getTermPronunciations } from '../src/pronunciation-terms';
 
 const target = (hits: TravelHit[], code: string, anchor: string) => hits.find(hit => hit.code === code && hit.anchor === anchor);
 
@@ -124,17 +124,76 @@ describe('travel search over rendered prefecture content', () => {
     expect(searchTravel('ｼﾞﾝｷﾞｽｶﾝ')).toEqual(searchTravel('じんぎすかん'));
   });
 
-  it('indexes only pronunciation forms actually associated with rendered guide items', () => {
+  it('indexes every pronunciation form associated with rendered guide items and sights, preserving source snippets', () => {
     for (const pref of PREFECTURES) {
-      for (const item of getLocalGuide(pref.code)!.items) {
-        const reading = getTermPronunciation(pref.code, item.title);
-        if (!reading) continue;
-        for (const query of [reading.ja, reading.kana]) {
-          const hit = target(searchTravel(`${pref.zh} ${query}`), pref.code, travelAnchor('guide', item.title));
-          expect(hit, query).toBeDefined();
-          if (hit!.match === 'body') expect(hit!.snippet).toContain(query);
+      const articles = [
+        ...getLocalGuide(pref.code)!.items.map(item => ({ title: item.title, text: item.text, kind: 'guide' as const })),
+        ...getPrefectureSights(pref.code).slice(0, 2).map(sight => ({ title: sight.name, text: sight.description, kind: 'sight' as const })),
+      ];
+      for (const article of articles) {
+        const readings = getTermPronunciations(pref.code, article.title);
+        const sources = [article.text, ...readings.flatMap(reading => [
+          reading.ja === article.title || reading.ja === reading.kana ? reading.kana : `${reading.ja}・${reading.kana}`,
+          reading.zhGloss ?? '',
+        ])];
+        for (const reading of readings) {
+          for (const query of [reading.ja, reading.kana]) {
+            const hit = target(searchTravel(`${pref.zh} ${query}`), pref.code, travelAnchor(article.kind, article.title));
+            expect(hit, `${pref.code}:${article.title}:${query}`).toBeDefined();
+            if (hit!.match === 'body') expect(sources.some(source => source.includes(hit!.snippet))).toBe(true);
+          }
         }
       }
+    }
+  });
+
+  it('matches Japanese 温泉 against the original Traditional 溫泉 sentence, not rewritten reading text', () => {
+    const item = getLocalGuide('01')!.items.find(item => item.text.includes('大湯沼川天然足湯'))!;
+    const anchor = travelAnchor('guide', item.title);
+    const hit = target(searchTravel('北海道 温泉'), '01', anchor);
+    expect(hit).toMatchObject({ match: 'body' });
+    expect(hit!.snippet).toContain('溫泉');
+    expect(hit!.snippet).not.toContain('温泉');
+    expect(item.text).toContain(hit!.snippet);
+    expect(target(searchTravel('北海道 溫泉'), '01', anchor)).toEqual(hit);
+  });
+
+  it('indexes both sight teaching words without leaking unassociated/invalid readings or exceeding two sights', async () => {
+    vi.resetModules();
+    const sights = await import('../src/prefecture-sights');
+    const terms = await import('../src/pronunciation-terms');
+    const originalSights = sights.getPrefectureSights;
+    const originalTerms = terms.getTermPronunciations;
+    const first = originalSights('01')[0];
+    const extra = { ...first, name: '函館山', description: '函館市街を見渡す展望地。' };
+    const sightSpy = vi.spyOn(sights, 'getPrefectureSights').mockImplementation(code =>
+      code === '01' ? [...originalSights(code), extra] : originalSights(code));
+    const termSpy = vi.spyOn(terms, 'getTermPronunciations').mockImplementation((code, title) => {
+      const sample = (id: string, ja: string, kana: string, zhGloss?: string) => ({ code, title, id, ja, kana, zhGloss, source: first.url });
+      if (code === '01' && title === first.name) return [
+        sample('term-goryokaku', '五稜郭', 'ごりょうかく'),
+        sample('term-observation-deck', '展望台', 'てんぼうだい', '觀景平台'),
+        sample('invalid-id', '隱藏詞', 'かくしことば'),
+      ];
+      if (code === '01' && title === extra.name) return [sample('term-hakodate-yama', '函館山', 'はこだてやま')];
+      return originalTerms(code, title);
+    });
+    try {
+      const fresh = await import('../src/travel-search');
+      const anchor = travelAnchor('sight', first.name);
+      expect(target(fresh.searchTravel('北海道 ゴリョウカク'), '01', anchor))
+        .toMatchObject({ match: 'body', snippet: '五稜郭・ごりょうかく' });
+      expect(target(fresh.searchTravel('北海道 テンボウダイ'), '01', anchor))
+        .toMatchObject({ match: 'body', snippet: '展望台・てんぼうだい' });
+      expect(target(fresh.searchTravel('北海道 觀景平台'), '01', anchor)?.snippet).toBe('觀景平台');
+      expect(target(fresh.searchTravel('北海道 かくしことば'), '01', anchor)).toBeUndefined();
+      expect(target(fresh.searchTravel('北海道 ジンギスカン'), '01', anchor)).toBeUndefined();
+      expect(target(fresh.searchTravel('北海道 はこだてやま'), '01', travelAnchor('sight', extra.name))).toBeUndefined();
+      expect(fresh.searchTravel(`北海道 ${first.name}`)[0])
+        .toMatchObject({ title: first.name, anchor, match: 'title' });
+    } finally {
+      sightSpy.mockRestore();
+      termSpy.mockRestore();
     }
   });
 

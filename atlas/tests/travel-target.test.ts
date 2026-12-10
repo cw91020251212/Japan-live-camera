@@ -87,14 +87,14 @@ describe('exact travel fragment destinations', () => {
     expect(scroll.mock.instances).toEqual([target, target, target]);
   });
 
-  it('reveals a deep guide result after delayed mounting and opens only its ancestor category', async () => {
+  it('reveals a deep guide result after delayed mounting without closing default-open sibling categories', async () => {
     hash(`#${travelAnchor('guide', sample().items[4].title)}`);
     await Promise.resolve();
     const page = mount();
     const target = findTravelTarget(page, window.location.hash)!;
     const ancestor = target.closest('details')!;
     expect(target.className).toBe('lg-item'); expect(ancestor.open).toBe(true);
-    expect(Array.from(page.querySelectorAll('details.lg-category')).filter(details => (details as HTMLDetailsElement).open)).toEqual([ancestor]);
+    expect(Array.from(page.querySelectorAll<HTMLDetailsElement>('details.lg-category')).every(details => details.open)).toBe(true);
     expect(document.activeElement).toBe(target);
     expect(target.querySelector('h3')?.textContent).toBe(sample().items[4].title);
     expect(target.querySelector('a')?.getAttribute('href')).toBe(sample().items[4].url);
