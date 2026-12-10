@@ -1,0 +1,73 @@
+// @vitest-environment jsdom
+import {describe,it,expect,beforeEach} from 'vitest';
+import {normalizeHeritageData,heritageSitesForPrefecture,filterHeritageSites,heritageCountyHref,heritageMapHref} from '../src/heritage-data';
+import {createHeritageDetails,attachPrefectureHeritage} from '../src/heritage-details';
+import {prefectureByCode} from '../src/regions';
+
+import {fixture} from './fixtures/heritage';
+
+beforeEach(()=>{document.body.innerHTML='';history.replaceState({},'','/heritage/');});
+describe('verified heritage membership and listing metadata',()=>{
+  it('retains multiple county components without inferring neighbouring prefectures',()=>{
+    const data=normalizeHeritageData(fixture);
+    expect(data.sites).toHaveLength(3);
+    expect(heritageSitesForPrefecture(data,'19').map(s=>s.id)).toEqual(['1418']);
+    expect(heritageSitesForPrefecture(data,'22').map(s=>s.id)).toEqual(['1418']);
+    expect(heritageSitesForPrefecture(data,'20')).toEqual([]);
+    expect(heritageCountyHref(data.sites[1],'22')).toBe('/places/22/#world-heritage-1418');
+    expect(heritageMapHref(data.sites[1],'22')).toBe('/heritage/?site=1418&pref=22');
+  });
+  it('deep-links each named component when one site has multiple components in the same county',()=>{
+    const site={...fixture.sites[1],places:[...fixture.sites[1].places,{code:'22',label:'second Shizuoka component',lat:35.1,lon:138.6}]};
+    expect(heritageMapHref(site,'22',site.places[2])).toBe('/heritage/?site=1418&pref=22&place=2');
+    expect(createHeritageDetails(site,'22',true).querySelector('a[href="/heritage/?site=1418&pref=22&place=2"]')).not.toBeNull();
+  });
+  it('rejects malformed sites and coordinates without inventing replacements',()=>{
+    expect(normalizeHeritageData({sites:[{...fixture.sites[0],places:[{code:'99',label:'fake',lat:30,lon:130}]}]}).sites).toEqual([]);
+    for(const patch of [{id:'fake'},{year:1200},{url:'javascript:alert(1)'},{places:[{code:'19',label:'fake',lat:NaN,lon:130}]}]) {
+      expect(normalizeHeritageData({sites:[{...fixture.sites[0],...patch}]}).sites).toEqual([]);
+    }
+    expect(normalizeHeritageData(null)).toEqual({asOf:'',sites:[]});
+  });
+  it('filters types/county and sorts the first listing year in both directions',()=>{
+    expect(filterHeritageSites(fixture,'all','','early').map(s=>s.id)).toEqual(['661','668','1418']);
+    expect(filterHeritageSites(fixture,'all','','late').map(s=>s.id)).toEqual(['1418','661','668']);
+    expect(filterHeritageSites(fixture,'natural','','early').map(s=>s.id)).toEqual(['668']);
+    expect(filterHeritageSites(fixture,'cultural','22','early').map(s=>s.id)).toEqual(['1418']);
+  });
+  it('shows listing year, extensions, criteria and plain rationale separately',()=>{
+    const detail=createHeritageDetails(fixture.sites[2]);
+    expect(detail.textContent).toContain('列入年份：1993');
+    expect(detail.textContent).toContain('擴展年份：2000');
+    expect(detail.textContent).toContain('列入標準：(i)、(iv)');
+    expect(detail.textContent).toContain('測試木造城郭。');
+  });
+  it('shows matched county entries by default and makes reciprocal links exact',()=>{
+    document.body.innerHTML='<main><article class="pf-page"><header class="pf-hero"><nav class="pf-shortcuts"></nav></header><div class="lg-local-guide">Existing mascot</div></article></main>';
+    const root=document.querySelector('main')!;
+    history.replaceState({},'','/places/22/#world-heritage-1418');
+    attachPrefectureHeritage(root,prefectureByCode('22')!,fixture);
+    const entry=root.querySelector<HTMLElement>('#world-heritage-1418')!;
+    expect(entry.closest('details,[hidden]')).toBeNull();
+    expect(entry.textContent).toContain('三保松原');expect(entry.textContent).not.toContain('河口湖');
+    expect(entry.querySelector('a[href="/heritage/?site=1418&pref=22"]')).not.toBeNull();
+    expect(document.activeElement).toBe(entry);
+    expect(root.querySelector('.lg-local-guide')?.textContent).toBe('Existing mascot');
+    attachPrefectureHeritage(root,prefectureByCode('20')!,fixture);
+    expect(root.querySelector('.wh-county')).toBeNull();expect(root.querySelector('.wh-county-shortcut')).toBeNull();
+  });
+  it('renders only the selected property photo with local base and credit; never adds county duplicates',()=>{
+    const photo={url:'/photos/heritage-test.webp',caption:'Selected heritage',alt:'Selected monument',author:'Photographer',license:'CC BY 4.0',sourceUrl:'https://commons.wikimedia.org/wiki/File:Test',licenseUrl:'https://creativecommons.org/licenses/by/4.0/',width:1200,height:800,creditUrl:'https://photo53.com/',creditLine:'Required full title and author',attributionNote:'完整縮小，未裁切。'};
+    const site={...fixture.sites[1],photo};
+    const detail=createHeritageDetails(site);
+    expect(detail.querySelector('img')?.getAttribute('src')).toBe(import.meta.env.BASE_URL+'photos/heritage-test.webp');
+    expect(detail.querySelector('img')?.alt).toBe('Selected monument');
+    expect(detail.querySelector('figcaption')?.textContent).toContain('CC BY 4.0');
+    expect(detail.querySelector('figcaption')?.textContent).toContain('Required full title and author');
+    expect(detail.querySelector('a[href="https://photo53.com/"]')?.textContent).toBe('Required full title and author');
+    expect(detail.querySelector('figcaption')?.textContent).toContain('完整縮小，未裁切。');
+    expect(createHeritageDetails(fixture.sites[0]).querySelector('img')).toBeNull();
+    expect(createHeritageDetails(site,'22',true).querySelector('img')).toBeNull();
+    expect(createHeritageDetails({...site,photo:{...photo,url:'/photos/../secret'}}).querySelector('img')).toBeNull();
+  });
+});

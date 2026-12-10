@@ -1,4 +1,5 @@
 import articleJson from '../data/article-photos.json?raw';
+import intactApprovalsJson from '../data/article-intact-photo-approvals.json?raw';
 import guidesJson from '../data/local-guides.json?raw';
 import sightsJson from '../data/prefecture-sights.json?raw';
 import { createExtraPhoto, type PhotoCreditDescriptor } from './extra-photos';
@@ -21,6 +22,11 @@ export type ArticlePhoto = {
     /** Explicit labelled record: 權利人：…；許可範圍：…；署名：… */
     characterCredit?: string;
     grantVerified?: boolean;
+    /** Individually reviewed complete documentary photo, never a portrait/design grant. */
+    intactPhoto?: true;
+    sourceSha256?: string;
+    sourceImageUrl?: string;
+    useContext?: 'noncommercial-cultural-travel-education';
   };
 };
 
@@ -60,6 +66,39 @@ function https(value: unknown): string | null {
 }
 function keys(value: Record<string, unknown>, allowed: readonly string[]): boolean {
   return Object.keys(value).every(key => allowed.includes(key));
+}
+function signature(value: unknown): string {
+  if (Array.isArray(value)) return `[${value.map(signature).join(',')}]`;
+  if (object(value)) return `{${Object.keys(value).sort().map(key => `${JSON.stringify(key)}:${signature(value[key])}`).join(',')}}`;
+  return JSON.stringify(value);
+}
+const restrictedCodes: Record<string, string> = {
+  '02': 'by-nc-nd', '03': 'by-nc-sa', '10': 'by-nc-nd', '15': 'by-nd', '17': 'by-nd',
+  '26': 'by-nd', '27': 'by-nd', '30': 'by-nd', '32': 'by-nd', '36': 'by-nd', '44': 'by-nc',
+};
+const intactApprovals: unknown = JSON.parse(intactApprovalsJson);
+const approvedIntact = Array.isArray(intactApprovals) ? intactApprovals : [];
+// Caller-supplied flags/hashes do not approve a record. Bind all fields to the
+// separately reviewed import manifest, including sources, pixels and full credits.
+const intactSignatures = new Set(approvedIntact.filter(item => object(item)
+  && approvedIntact.filter(other => object(other) && (other.code === item.code
+    || object(other.photo) && object(item.photo) && (other.photo.sourceUrl === item.photo.sourceUrl || other.photo.url === item.photo.url))).length === 1).map(signature));
+// Populated only from immutable imported rows that passed the exact raw proof.
+// Never register caller input: every normalized field remains bound to that proof.
+const normalizedIntactSignatures = new Set<string>();
+function approvedIntactPhoto(item: Record<string, unknown>, p: Record<string, unknown>, r: Record<string, unknown>): boolean {
+  const license = restrictedCodes[item.code as string];
+  return Boolean(license && item.kind === 'guide' && category(item.code as string, 'guide', item.title as string) === 'mascot'
+    && item.context === undefined && p.media === 'photo' && r.basis === 'attribution' && r.intactPhoto === true
+    && r.grantVerified === undefined && r.useContext === 'noncommercial-cultural-travel-education'
+    && typeof r.sourceSha256 === 'string' && /^[a-f0-9]{64}$/.test(r.sourceSha256) && !/^0{64}$/.test(r.sourceSha256)
+    // Canonical manifest identity, not a browser URL: Pages must not prefix it.
+    && p.url === ['', 'photos', `article-${item.code}-intact-${r.sourceSha256}.jpg`].join('/')
+    && text(p.originalTitle) && text(p.attributionNote) && text(r.creditLine)
+    && https(r.sourceImageUrl)?.startsWith('https://live.staticflickr.com/')
+    && text(p.license) && p.license.includes(`CC ${license.toUpperCase()} 2.0`)
+    && typeof p.licenseUrl === 'string' && new RegExp(`^https://creativecommons\\.org/licenses/${license}/2\\.0/(?:deed\\.en|legalcode\\.en)?$`).test(p.licenseUrl)
+    && r.termsUrl === p.licenseUrl && (intactSignatures.has(signature(item)) || normalizedIntactSignatures.has(signature(item))));
 }
 function characterCredit(value: unknown): value is string {
   return text(value) && /^權利人：[^；\n]+；許可範圍：[^；\n]+；署名：[^；\n]+$/.test(value.trim())
@@ -107,7 +146,7 @@ export function normalizeArticlePhotos(input: unknown): ArticlePhoto[] {
     const r = item.rights;
     if (!object(p) || !object(r)
       || !keys(p, ['url', 'caption', 'alt', 'author', 'sourceUrl', 'license', 'licenseUrl', 'attributionNote', 'originalTitle', 'width', 'height', 'media'])
-      || !keys(r, ['basis', 'evidence', 'termsUrl', 'creditLine', 'characterRightsUrl', 'characterCredit', 'grantVerified'])) continue;
+      || !keys(r, ['basis', 'evidence', 'termsUrl', 'creditLine', 'characterRightsUrl', 'characterCredit', 'grantVerified', 'intactPhoto', 'sourceSha256', 'sourceImageUrl', 'useContext'])) continue;
     if (!text(p.url) || !new RegExp(`^/photos/article-${item.code}-[a-z0-9]+(?:-[a-z0-9]+)*\\.(?:webp|jpg|png)$(?![\\s\\S])`).test(p.url)
       || !['caption', 'alt', 'author', 'license'].every(key => text(p[key]))
       || !['width', 'height'].every(key => typeof p[key] === 'number' && Number.isSafeInteger(p[key]) && (p[key] as number) > 0)
@@ -120,7 +159,9 @@ export function normalizeArticlePhotos(input: unknown): ArticlePhoto[] {
     const sourceUrl = https(p.sourceUrl);
     const licenseUrl = https(p.licenseUrl);
     const termsUrl = https(r.termsUrl);
-    if (!sourceUrl || !licenseUrl || !termsUrl || !pairedLicense(p.license as string, licenseUrl, r.basis as ArticlePhoto['rights']['basis'])) continue;
+    const intact = approvedIntactPhoto(item, p, r);
+    if (['intactPhoto', 'sourceSha256', 'sourceImageUrl', 'useContext'].some(key => r[key] !== undefined) && !intact) continue;
+    if (!sourceUrl || !licenseUrl || !termsUrl || (!intact && !pairedLicense(p.license as string, licenseUrl, r.basis as ArticlePhoto['rights']['basis']))) continue;
     if (p.license !== (p.license as string).trim() || existingOriginals.has(sourceUrl) || existingImages.has(p.url)) continue;
     // Government/Commons hosts are not permission. Official grants need explicit review,
     // a specific permission URL (not an unrelated license link), and the quoted evidence.
@@ -143,18 +184,22 @@ export function normalizeArticlePhotos(input: unknown): ArticlePhoto[] {
       rights: { basis: r.basis as ArticlePhoto['rights']['basis'], evidence: r.evidence.trim(), termsUrl,
         ...(r.creditLine ? { creditLine: (r.creditLine as string).trim() } : {}),
         ...(needsCharacter ? { characterRightsUrl: characterRightsUrl!, characterCredit: (r.characterCredit as string).trim() } : {}),
-        ...(typeof r.grantVerified === 'boolean' ? { grantVerified: r.grantVerified } : {}) },
+        ...(typeof r.grantVerified === 'boolean' ? { grantVerified: r.grantVerified } : {}),
+        ...(intact ? { intactPhoto: true as const, sourceSha256: r.sourceSha256 as string,
+          sourceImageUrl: r.sourceImageUrl as string, useContext: 'noncommercial-cultural-travel-education' as const } : {}) },
     });
   }
   return result;
 }
 const photos = normalizeArticlePhotos(JSON.parse(articleJson));
+photos.filter(item => item.rights.intactPhoto).forEach(item => normalizedIntactSignatures.add(signature(item)));
 export function getArticlePhotos(code: string): ArticlePhoto[] {
   return photos.filter(item => item.code === code).map(item => ({ ...item, photo: { ...item.photo }, rights: { ...item.rights }, ...(item.context ? { context: { ...item.context } } : {}) }));
 }
 function link(label: string, url: string): HTMLAnchorElement {
   const a = document.createElement('a');
   a.textContent = label; a.href = url; a.target = '_blank'; a.rel = 'noopener noreferrer external';
+  a.setAttribute('aria-label', `${label}（新分頁）`);
   return a;
 }
 function appendCreditLine(parent: HTMLElement, item: ArticlePhoto): void {
@@ -173,6 +218,12 @@ export function appendArticleRightsCredits(parent: HTMLElement, item: ArticlePho
   note.append(link('使用條款', rights.termsUrl));
   parent.append(note);
   if (includeCreditLine) appendCreditLine(parent, item);
+  if (rights.intactPhoto) {
+    const scope = document.createElement('p');
+    scope.className = 'pf-article-intact-scope';
+    scope.textContent = '完整照片未修改；本站僅作非商業文化／旅遊教育介紹，不作廣告、商品或代言。攝影授權不等於官方角色設計許可。';
+    parent.append(scope);
+  }
   if (rights.characterRightsUrl && rights.characterCredit) {
     const character = document.createElement('p');
     character.className = 'pf-article-character-credit';
@@ -186,15 +237,36 @@ export function createArticlePhoto(item: ArticlePhoto): HTMLElement {
   figure.dataset.articlePhoto = `${item.code}:${item.kind}:${item.title}`;
   const image = figure.querySelector('img')!;
   image.className = 'lg-inline-image';
+  if (item.rights.intactPhoto) {
+    figure.classList.add('pf-article-intact-photo');
+    image.style.maxWidth = `${item.photo.width}px`;
+    const source = link('', item.photo.sourceUrl);
+    source.className = 'pf-article-intact-source';
+    source.setAttribute('aria-label', `原作：${item.photo.originalTitle}（新分頁）`);
+    image.before(source); source.append(image);
+  }
   if (item.photo.media === 'illustration') {
     figure.querySelector('summary')!.textContent = '圖片出處';
     figure.querySelector('.pf-extra-author')!.textContent = `作者：${item.photo.author}`;
   }
   const caption = figure.querySelector('figcaption')!;
   const disclosure = caption.querySelector('details')!;
-  // Mandatory source credit stays next to the image even while details are closed.
-  appendCreditLine(caption, item);
-  if (item.rights.creditLine) caption.insertBefore(caption.lastElementChild!, disclosure);
+  // Intact photos keep one linked attribution visible; full redundant credit and
+  // use/change explanations remain available in the existing native disclosure.
+  appendCreditLine(item.rights.intactPhoto ? disclosure : caption, item);
+  if (item.rights.creditLine && !item.rights.intactPhoto) caption.insertBefore(caption.lastElementChild!, disclosure);
+  if (item.rights.intactPhoto) {
+    const provenance = document.createElement('p');
+    provenance.className = 'pf-article-intact-provenance';
+    const license = item.photo.license.match(/CC [A-Z-]+ 2\.0/)?.[0] ?? item.photo.license;
+    provenance.append(`攝影：${item.photo.author} · `, link(`原作：${item.photo.originalTitle}`, item.photo.sourceUrl),
+      ' · ', link(license, item.photo.licenseUrl));
+    caption.insertBefore(provenance, disclosure);
+    const label = document.createElement('p');
+    label.className = 'pf-article-intact-label';
+    label.textContent = '完整照片未修改；本站限非商業文化／旅遊教育使用。';
+    disclosure.append(label);
+  }
   appendArticleRightsCredits(disclosure, item, false);
   return figure;
 }

@@ -1,0 +1,52 @@
+.mascot-directory { max-width: 1120px; margin: 1.5rem auto 3rem; color: var(--ink, #25362a); }
+.mascot-heading { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: start; gap: .5rem 1.5rem; }
+.mascot-heading > div { flex: 1 1 24rem; min-width: 0; }
+.mascot-heading h1 { font: 700 clamp(1.65rem, 4vw, 2.4rem)/1.4 var(--serif, serif); margin: .15rem 0 .65rem; }
+.mascot-kicker { margin: 0; color: #516c59; font-size: .85rem; }
+.mascot-heading p, .mascot-coverage { line-height: 1.8; }
+.mascot-heading > a, .mascot-card-links a { display: inline-flex; align-items: center; min-height: 44px; color: #244c38; text-underline-offset: .2em; }
+.mascot-coverage { padding: .75rem 1rem; border-left: 3px solid #849b76; background: #f0f3eb; font-size: .9rem; }
+.mascot-controls { display: flex; flex-wrap: wrap; align-items: end; gap: .65rem; margin: 1.4rem 0 .6rem; }
+.mascot-controls label { display: block; font-size: .85rem; line-height: 1.5; }
+.mascot-controls label:not(.mascot-search-label) { flex: 1 1 8rem; min-width: 0; }
+.mascot-search-label { flex: 3 1 20rem; min-width: 0; }
+.mascot-search-row { display: flex; gap: .4rem; }
+.mascot-controls :is(input,select,button), .mascot-pagination :is(button,select) { min-height: 44px; border: 1px solid #85947c; border-radius: .3rem; padding: .45rem .6rem; color: #25362a; background: #fffefa; font: inherit; }
+.mascot-search-row input { flex: 1 1 0; min-width: 0; width: 0; font-size: 1rem; }
+.mascot-controls select { width: 100%; }
+.mascot-search-row button { color: white; background: #294435; }
+.mascot-note, .mascot-status, .mascot-page-status { color: #536052; font-size: .85rem; line-height: 1.7; }
+.mascot-results-title { margin-bottom: .2rem; font: 700 1.25rem/1.5 var(--serif, serif); }
+.mascot-status { margin-top: .4rem; }
+.mascot-results { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .9rem; list-style: none; padding: 0; }
+.mascot-card { min-width: 0; border: 1px solid #d2dacb; border-radius: .5rem; background: #fffefa; }
+.mascot-card article { padding: 1rem; overflow-wrap: anywhere; }
+.mascot-location { color: #3c6048; font-size: .85rem; margin: 0 0 .6rem; line-height: 1.7; }
+.mascot-scope-label { display: inline-block; border: 1px solid #aebea5; border-radius: .2rem; padding: 0 .3rem; margin-inline-start: .25rem; font-size: .75rem; white-space: nowrap; }
+.mascot-card h3 { margin: 0 0 .4rem; font: 700 1.2rem/1.6 var(--serif, serif); }
+.mascot-kana { font-size: .8rem; color: #536052; margin: .2rem 0; }
+.mascot-summary { font-size: .9rem; line-height: 1.75; margin: .5rem 0; }
+.mascot-card-links { display: flex; flex-wrap: wrap; gap: .25rem .85rem; font-size: .9rem; }
+.mascot-source-label { margin: .35rem 0 0; color: #536052; font-size: .75rem; line-height: 1.6; }
+.mascot-photo { margin: .8rem 0; }
+.mascot-photo img { display: block; width: 100%; height: auto; max-height: 300px; object-fit: contain; background: #f7f8f4; }
+.mascot-photo figcaption { margin-top: .35rem; color: #536052; font-size: .75rem; line-height: 1.7; }
+.mascot-photo figcaption a { color: #244c38; }
+.mascot-pagination { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .65rem; margin: 1.5rem 0; }
+.mascot-pagination label { display: flex; align-items: center; gap: .4rem; font-size: .85rem; }
+.mascot-pagination button:disabled { opacity: .45; cursor: default; }
+.mascot-empty { grid-column: 1 / -1; padding: 1rem 0; }
+.mascot-directory :is(a,button,input,select):focus-visible, .mascot-results-title:focus-visible { outline: 3px solid #145c80; outline-offset: 3px; }
+.home-main .directory-mascot-link { display: inline-flex; align-items: center; min-height: 44px; padding: .2rem .15rem; color: #294435; font-size: .85rem; text-decoration: underline; text-underline-offset: .2em; }
+@media (max-width: 900px) { .mascot-results { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) {
+  .mascot-directory { margin-top: 1rem; }
+  .mascot-results { grid-template-columns: minmax(0, 1fr); }
+  .mascot-search-label { flex-basis: 100%; }
+  .mascot-controls { align-items: stretch; }
+  .mascot-reset { flex: 1 1 100%; }
+  .mascot-card article { padding: .85rem; }
+  .mascot-photo img { max-height: 260px; }
+  .mascot-pagination { justify-content: start; }
+  .mascot-page-status { flex-basis: 100%; order: -1; }
+}

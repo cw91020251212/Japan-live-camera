@@ -1,4 +1,6 @@
 .lg-official-media { width: 100%; min-width: 0; margin: 1rem 0; }
+.lg-official-media-supplement > summary { min-height: 48px; padding-block: .5rem; cursor: pointer; }
+.lg-official-media-supplement > summary:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 .lg-official-media-player { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border: 0; background: #111; }
 .lg-official-media-caption, .lg-official-media-credit { margin: .5rem 0 0; overflow-wrap: anywhere; line-height: 1.6; }
 .lg-official-media-watch { display: inline-flex; align-items: center; min-height: 48px; white-space: normal; }

@@ -2,7 +2,7 @@
 import {beforeEach,afterEach,describe,expect,it,vi} from 'vitest';
 import {PREFECTURES,REGIONS} from '../src/regions';
 import {PREF_GEOMETRY,MAP_FRAME} from '../src/prefecture-geometry';
-import {prepareAtlasLabels} from '../src/atlas-labels';
+import {PREFECTURE_LABELS} from '../src/prefecture-labels';
 import {mountPrefectureAtlas} from '../src/prefecture-atlas';
 
 // Reuse the host so remounting disposes the previous atlas's browser listeners.
@@ -26,8 +26,6 @@ const pick=(code:string)=>{
 };
 const matrix=()=>root.querySelector('.pa-world')!.getAttribute('transform')!.slice(7,-1).split(/\s+/).map(Number);
 const coloured=()=>shapes().filter(s=>fill(s)!=='#fff').map(s=>s.dataset.mapCode);
-const names=PREFECTURES.map(p=>({code:p.code,name:p.code==='01'?p.zh:p.zh.replace(/[都府縣]$/,'')}));
-const labelBudget=prepareAtlasLabels(names,15);
 const areaIds=REGIONS.filter(r=>r.id!=='hokkaido').map(r=>r.id);
 type Bounds=[number,number,number,number];
 function boundsFor(scope:string):Bounds {
@@ -64,11 +62,18 @@ const key=(target:Element,key:string)=>target.dispatchEvent(new KeyboardEvent('k
 const rect=(width:number,height:number)=>({x:0,y:0,left:0,top:0,right:width,bottom:height,width,height,toJSON(){}} as DOMRect);
 
 describe('continuously zoomable prefecture geography',()=>{
-  it('starts with 47 named and navigable real silhouettes, the palette and a conservative label budget',()=>{
+  it('starts with all 47 full names displayed on their navigable real silhouettes',()=>{
     mount();
     expect(shapes().map(s=>s.dataset.mapCode)).toEqual(PREFECTURES.map(p=>p.code));
     expect(new Set(shapes().map(fill)).size).toBeGreaterThanOrEqual(4);
-    expect(visible().length).toBeLessThan(14);
+    expect(visible()).toHaveLength(47);
+    expect(visible().map(t=>t.textContent)).toEqual(PREFECTURES.map(p=>p.zh));
+    for(const t of visible()){
+      const l=PREFECTURE_LABELS[t.dataset.mapCode!];
+      expect(t.closest('.pa-shape-link')?.getAttribute('data-map-code')).toBe(t.dataset.mapCode);
+      expect(Number(t.getAttribute('x'))).toBe(l.x);expect(Number(t.getAttribute('y'))).toBe(l.y);
+      expect(Number(t.getAttribute('font-size'))).toBe(l.font);
+    }
     expect(root.querySelector('.pa-leader,line,polyline,img,iframe,video,canvas,.leaflet-container')).toBeNull();
     for(const s of shapes()){
       expect(s.querySelector('path')!.getAttribute('d')).toBe(PREF_GEOMETRY[s.dataset.mapCode!].d);
@@ -114,11 +119,9 @@ describe('continuously zoomable prefecture geography',()=>{
     expect(location.href).toBe(url);expect(region().value).toBe('');
     expect(panel().hidden).toBe(true);expect(button('.pa-picker-toggle').getAttribute('aria-expanded')).toBe('false');
     for(const a of shapes())expect(a).toBe(anchors.get(a.dataset.mapCode));
-    const [k,,, ,tx,ty]=matrix();
-    const budget=labelBudget({x:-tx/k,y:-ty/k,width:375/k,height:455/k,scale:k});
-    expect(visible().map(t=>t.dataset.mapCode).sort()).toEqual(budget.map(l=>l.code).sort());
-    // A name that cannot fit inside its land remains available on the closed picker.
-    if(!budget.some(l=>l.code===pref.code))expect(root.querySelector<SVGTextElement>(`.pa-name[data-map-code="${pref.code}"]`)!.style.display).toBe('none');
+    // Names stay world-scaled and rendered, even when the camera pans them offscreen.
+    expect(visible()).toHaveLength(47);
+    expect(visible().map(t=>t.textContent).sort()).toEqual(PREFECTURES.map(p=>p.zh).sort());
     const fitted=matrix(),close=zoom();expect(close).toBeGreaterThan(1);
     button('.pa-in').click();expect(zoom()).toBeGreaterThan(close);expect(matrix()).not.toEqual(fitted);
     button('.pa-out').click();expect(zoom()).toBeCloseTo(close,3);expectSelection(pref.code);
@@ -139,7 +142,7 @@ describe('continuously zoomable prefecture geography',()=>{
     expect(root.querySelector('.pa-back')!.textContent).toContain('愛知縣');expect(button('.pa-locate').textContent).toContain('愛知縣');
     button('.pa-reset').click();expectSelection('47');expectFit('all');
     button('.pa-locate').click();expectSelection('23');expectFit('23');
-    expect(visible().map(t=>t.textContent)).toContain('愛知');expect(root.querySelector('line,.pa-leader')).toBeNull();
+    expect(visible().map(t=>t.textContent)).toContain('愛知縣');expect(root.querySelector('line,.pa-leader')).toBeNull();
     const back=new URL(root.querySelector<HTMLAnchorElement>('.pa-back')!.href);
     expect(back.pathname).toBe('/places/23');expect(back.searchParams.get('find')).toBe('爱知');
     for(const a of Array.from(root.querySelectorAll('a')))expect(a.getAttribute('href')).not.toContain('example.com');

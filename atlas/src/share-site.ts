@@ -8,6 +8,14 @@ export function registerShareCameraIds(ids: Iterable<string>): void {
   catalogueCameraIds = new Set(ids);
 }
 
+let heritagePlaces: ReadonlyMap<string, ReadonlySet<string>> = new Map();
+let heritageComponents: ReadonlyMap<string, readonly string[]> = new Map();
+export function registerShareHeritageSites(sites: Iterable<{id:string;places:readonly {code:string}[]}>): void {
+  const rows=Array.from(sites);
+  heritagePlaces = new Map(rows.map(site => [site.id, new Set(site.places.map(place => place.code))]));
+  heritageComponents = new Map(rows.map(site => [site.id, site.places.map(place => place.code)]));
+}
+
 /** Never expose a preview origin, arbitrary query strings, or unrelated Pages paths. */
 export function publicShareUrl(current: URL = new URL(window.location.href)): string {
   const site = new URL(PUBLIC_SITE_URL);
@@ -22,8 +30,23 @@ export function publicShareUrl(current: URL = new URL(window.location.href)): st
   if (route.kind === 'place') parts.push('places', route.pref.code);
   if (route.kind === 'map') parts.push('map', route.region);
   if (route.kind === 'prefecture-map') parts.push('prefecture-map');
+  if (route.kind === 'heritage') parts.push('heritage', '');
+  if (route.kind === 'mascots') parts.push('mascots', '');
   const shared = new URL(parts.join('/'), site);
   if ((route.kind === 'map' || route.kind === 'prefecture-map') && route.pref) shared.searchParams.set('pref', route.pref.code);
+  if (route.kind === 'heritage') {
+    const id = current.searchParams.get('site'), pref = current.searchParams.get('pref');
+    if (id && heritagePlaces.has(id)) {
+      shared.searchParams.set('site', id);
+      if (pref && heritagePlaces.get(id)!.has(pref)) {
+        shared.searchParams.set('pref', pref);
+        const component=current.searchParams.get('place');
+        if(component&&/^\d+$/.test(component)&&heritageComponents.get(id)?.[Number(component)]===pref)shared.searchParams.set('place',component);
+      }
+    }
+  }
+  const heritageFragment = /^#world-heritage-(\d+)$/.exec(current.hash)?.[1];
+  if (route.kind === 'place' && heritageFragment && heritagePlaces.get(heritageFragment)?.has(route.pref.code)) shared.hash = current.hash;
   // Camera IDs are public catalogue identifiers; never retain free-text q/find searches.
   const camera = current.searchParams.get('camera');
   if (route.kind === 'map' && camera && catalogueCameraIds.has(camera)) shared.searchParams.set('camera', camera);

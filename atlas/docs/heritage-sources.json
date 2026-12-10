@@ -1,0 +1,1501 @@
+{
+  "asOf": "2026-12-10",
+  "sources": [
+    {
+      "id": "unesco-data",
+      "url": "https://data.unesco.org/api/explore/v2.1/catalog/datasets/whc001/exports/json/?lang=en&timezone=UTC",
+      "catalogUrl": "https://data.unesco.org/explore/assets/whc001/export/",
+      "license": "CC BY-SA 4.0",
+      "uses": "official English names, inscription years, named component WGS84 coordinates and criterion-specific Outstanding Universal Value text; the simplified criteria_txt/cultural_criteria fields omit vi on multiple records, so not trusted alone"
+    },
+    {
+      "id": "unesco-components",
+      "url": "https://data.unesco.org/api/explore/v2.1/catalog/datasets/whc001/exports/json/?lang=en&timezone=UTC",
+      "license": "CC BY-SA 4.0",
+      "uses": "Sado and Asuka named component factual coordinates; component identifiers retained per pin"
+    },
+    {
+      "id": "mlit-cultural",
+      "url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-A34-v1_2.html",
+      "downloadUrl": "https://nlftp.mlit.go.jp/ksj/gml/data/A34/A34-22/A34-230328_GML.zip",
+      "referenceDate": "2023-03-28",
+      "license": "Dataset metadata labels non-commercial; legacy National Land Information license applies, not blanket PDL1.0",
+      "licenseUrl": "https://nlftp.mlit.go.jp/ksj/other/agreement.html",
+      "originalAuthorities": "Agency for Cultural Affairs nomination dossiers and boundary maps; MLIT digitized with GSI fundamental maps",
+      "uses": "individual factual representative pins inside core component polygons or on core line; no buffer points or geometry republication"
+    },
+    {
+      "id": "mlit-natural",
+      "url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-A28.html",
+      "downloadUrl": "https://nlftp.mlit.go.jp/ksj/gml/data/A28/A28-22/A28-22_GML.zip",
+      "referenceDate": "2021-07",
+      "license": "Dataset metadata labels non-commercial; legacy National Land Information license applies",
+      "licenseUrl": "https://nlftp.mlit.go.jp/ksj/other/agreement_02.html",
+      "originalAuthorities": "Ministry of Environment World Natural Heritage core GIS boundaries and GSI fundamental maps",
+      "uses": "individual factual points inside inscribed core, not buffer zones; no geometry republication"
+    },
+    {
+      "id": "mlit-admin",
+      "url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N03-2025.html",
+      "license": "CC BY 4.0",
+      "referenceDate": "2025-01-01",
+      "uses": "official Aomori/Akita prefecture intersection, never administrative centroids"
+    },
+    {
+      "id": "gsi-geography",
+      "url": "https://mreversegeocoder.gsi.go.jp/reverse-geocoder/LonLatToAddress",
+      "termsUrl": "https://www.gsi.go.jp/kikakuchousei/kikakuchousei40182.html",
+      "uses": "official municipality code lookup; first two digits are prefecture JIS codes; responses retained per pin"
+    }
+  ],
+  "attribution": "UNESCO World Heritage Centre/UNESCO Data; 国土交通省 国土数値情報 世界文化遺産 A34・世界自然遺産 A28・行政区域 N03; 国土地理院. Representative coordinates calculated by this pipeline, not published as government-authored pins. Factual point-only output; source geometry/map files are not deliverables. MLIT non-commercial source-layer restrictions remain recorded; this pipeline does not assert that derived outputs have unrestricted commercial reuse.",
+  "coordinatePolicy": "WGS84 longitude/latitude. MLIT cultural/admin JGD2011 EPSG:6668 and natural JGD2000 EPSG:4612 transformed using pyproj to EPSG:4326. Interior representative_point, not centroid. Each cultural pin municipal-prefecture verified by official GSI lookup; natural pins validated by official island/core geography, Shirakami by actual prefecture intersection. Pins represent named inscribed components or parts, not whole prefectures/cities.",
+  "extensionPolicy": "No extensions array is emitted without a verified significant boundary extension. UNESCO bulk secondary_dates are not taken as extension dates. Verified 2010 Iwami, 2016 Kii and 2023 Mozu-Furuichi changes are minor modifications and appear only in inscriptionNote.",
+  "pins": [
+    {
+      "id": "660",
+      "place": {
+        "code": "29",
+        "label": "法隆寺",
+        "lat": 34.6128627,
+        "lon": 135.734575
+      },
+      "source": "mlit-cultural",
+      "component": {
+        "mlitComponentName": "法隆寺",
+        "featureIds": [
+          1
+        ]
+      },
+      "extra": {
+        "method": "representative_point of inscribed core polygon, transformed JGD2011 to WGS84; no buffer-zone polygon used",
+        "gsiMunicipalLookup": {
+          "muniCd": "29344",
+          "lv01Nm": "法隆寺山内"
+        },
+        "gsiLookupUrl": "https://mreversegeocoder.gsi.go.jp/reverse-geocoder/LonLatToAddress?lat=34.6128627&lon=135.734575"
+      }
+    },
+    {
+      "id": "660",
+      "place": {
+        "code": "29",
+        "label": "法起寺",
+        "lat": 34.6228041,
+        "lon": 135.7460612
+      },
+      "source": "mlit-cultural",
+      "component": {
+        "mlitComponentName": "法起寺",
+        "featureIds": [
+          2
+        ]
+      },
+      "extra": {
+        "method": "representative_point of inscribed core polygon, transformed JGD2011 to WGS84; no buffer-zone polygon used",
+        "gsiMunicipalLookup": {
+          "muniCd": "29344",
+          "lv01Nm": "大字岡本"
+        },
+        "gsiLookupUrl": "https://mreversegeocoder.gsi.go.jp/reverse-geocoder/LonLatToAddress?lat=34.6228041&lon=135.7460612"
+      }
+    },
+    {
+      "id": "661",
+      "place": {
+        "code": "28",
+        "label": "姬路城",
+        "lat": 34.8385166,
+        "lon": 134.6943509
+      },
+      "source": "mlit-cultural",
+      "component": {
+        "mlitComponentName": "姫路城",
+        "featureIds": [
+          3
+        ]
+      },
+      "extra": {
+        "method": "representative_point of inscribed core polygon, transformed JGD2011 to WGS84; no buffer-zone polygon used",
+        "gsiMunicipalLookup": {
+          "muniCd": "28201",
+          "lv01Nm": "本町"
+        },
+        "gsiLookupUrl": "https://mreversegeocoder.gsi.go.jp/reverse-geocoder/LonLatToAddress?lat=34.8385166&lon=134.6943509"
+      }
+    },
+    {
+      "id": "688",
+      "place": {
+        "code": "26",
+        "label": "清水寺",
+        "lat": 34.9954767,
+        "lon": 135.7843946
+      },
+      "source": "mlit-cultural",
+      "component": {
+        "mlitComponentName": "清水寺",
+        "featureIds": [
+          7
+        ]
+      },
+      "extra": {
+        "method": "representative_point of inscribed core polygon, transformed JGD2011 to WGS84; no buffer-zone polygon used",
+        "gsiMunicipalLookup": {
+          "muniCd": "26105",
+          "lv01Nm": "清水一丁目"
+        },
+        "gsiLookupUrl": "https://mreversegeocoder.gsi.go.jp/reverse-geocoder/LonLatToAddress?lat=34.9954767&lon=135.7843946"
+      }
+    },
+    {
+      "id": "688",
+      "place": {
+        "code": "25",
+        "label": "延曆寺",
+        "lat": 35.0704595,
+        "lon": 135.8408965
+      },
+      "source": "mlit-cultural",
+      "component": {
+        "mlitComponentName": "延暦寺",
+        "featureIds": [
+          20
+        ]
+      },
+      "extra": {
+        "method": "representative_point of inscribed core polygon, transformed JGD2011 to WGS84; no buffer-zone polygon used",
+        "gsiMunicipalLookup": {
+          "muniCd": "25201",
+          "lv01Nm": "坂本本町"
+        },
+        "gsiLookupUrl": "https://mreversegeocoder.gsi.go.jp/reverse-geocoder/LonLatToAddress?lat=35.0704595&lon=135.8408965"
+      }
+    },
+    {
+      "id": "734",
+      "place": {
+        "code": "21",
+        "label": "白川鄉荻町村落",
+        "lat": 36.2581369,
+        "lon": 136.9070091
+      },
+      "source": "mlit-cultural",
+      "component": {
+        "mlitComponentName": "白川村萩町地区",
+        "featureIds": [
+          21
+        ]
+      },
+      "extra": {
+        "method": "representative_point of inscribed core polygon, transformed JGD2011 to WGS84; no buffer-zone polygon used",
+        "gsiMunicipalLookup": {
+          "muniCd": "21604",
+          "lv01Nm": "大字荻町"
+        },
+        "gsiLookupUrl": "https://mreversegeocoder.gsi.go.jp/reverse-geocoder/LonLatToAddress?lat=36.2581369&lon=136.9070091"
+      }
+    },
+    {
+      "id": "734",
+      "place": {
+        "code": "16",
+        "label": "五箇山相倉村落",
+        "lat": 36.4258697,
+        "lon": 136.9352846
+      },
+      "source": "mlit-cultural",
+      "component": {
+        "mlitComponentName": "平村相倉地区",
+        "featureIds": [
+          22
+        ]
+      },
+      "extra": {
+        "method": "representative_point of inscribed core polygon, transformed JGD2011 to WGS84; no buffer-zone polygon used",
+        "gsiMunicipalLookup": {
+          "muniCd": "16210",
+          "lv01Nm": "相倉"
+        },
+        "gsiLookupUrl": "https://mreversegeocoder.gsi.go.jp/reverse-geocoder/LonLatToAddress?lat=36.4258697&lon=136.9352846"
+      }
+    },
+    {
+      "id": "734",
+      "place": {
+        "code": "16",
+        "label": "五箇山菅沼村落",
+        "lat": 36.4047398,
+        "lon": 136.8861651
+      },
+      "source": "mlit-cultural",
+      "component": {
+        "mlitComponentName": "上平村菅沼地区",
+        "featureIds": [
+          23
+        ]
+      },
+      "extra": {
+        "method": "representative_point of inscribed core polygon, transformed JGD2011 to WGS84; no buffer-zone polygon used",
+        "gsiMunicipalLookup": {
+          "muniCd": "16210",
+          "lv01Nm": "菅沼"
+        },
+        "gsiLookupUrl": "https://mreversegeocoder.gsi.go.jp/reverse-geocoder/LonLatToAddress?lat=36.4047398&lon=136.8861651"
+      }
+    },
+    {
+      "id": "775",
+      "place": {
+        "code": "34",
+        "label": "原爆圓頂館",
+        "lat": 34.3953626,
+        "lon": 132.4536954
+      },
+      "source": "mlit-cultural",
+      "component": {
+        "mlitComponentName": "原爆ドーム",
+        "featureIds": [
+          24
+        ]
+      },
+      "extra": {
+        "method": "representative_point of inscribed core polygon, transformed JGD2011 to WGS84; no buffer-zone polygon used",
+        "gsiMunicipalLookup": {
+          "muniCd": "34101",
+          "lv01Nm": "大手町一丁目"
+        },
+        "gsiLookupUrl": "https://mreversegeocoder.gsi.go.jp/reverse-geocoder/LonLatToAddress?lat=34.3953626&lon=132.4536954"
+      }
+    },
+    {
+      "id": "776",
+      "place": {
+        "code": "34",
+        "label": "嚴島神社及已登錄島域",
+        "lat": 34.2896156,
+        "lon": 132.32056
+      },
+      "source": "mlit-cultural",
+      "component": {
+        "mlitComponentName": "厳島神社、厳島",
+        "featureIds": [
+          25
+        ]
+      },
+      "extra": {
+        "method": "representative_point of inscribed core polygon, transformed JGD2011 to WGS84; no buffer-zone polygon used",
+        "gsiMunicipalLookup": {
+          "muniCd": "34213",
+          "lv01Nm": "宮島町"
+        },
+        "gsiLookupUrl": "https://mreversegeocoder.gsi.go.jp/reverse-geocoder/LonLatToAddress?lat=34.2896156&lon=132.32056"
+      }
+    },
+    {
+      "id": "870",
+      "place": {
+        "code": "29",
+        "label": "東大寺",
+        "lat": 34.6886753,
+        "lon": 135.8430669
+      },
+      "source": "mlit-cultural",
+      "component": {
+        "mlitComponentName": "東大寺",
+        "featureIds": [
+          26
+        ]
+      },
+      "extra": {
+        "method": "representative_point of inscribed core polygon, transformed JGD2011 to WGS84; no buffer-zone polygon used",
+        "gsiMunicipalLookup": {
+          "muniCd": "29201",
+          "lv01Nm": "雑司町"
+        },
+        "gsiLookupUrl": "https://mreversegeocoder.gsi.go.jp/reverse-geocoder/LonLatToAddress?lat=34.6886753&lon=135.8430669"
+      }
+    },
+    {
+      "id": "870",
+      "place": {
+        "code": "29",
+        "label": "平城宮跡",
+        "lat": 34.6911987,
+        "lon": 135.7954573
+      },
+      "source": "mlit-cultural",
+      "component": {
+        "mlitComponentName": "平城宮跡",
+        "featureIds": [
+          33
+        ]
+      },
+      "extra": {
+        "method": "representative_point of inscribed core polygon, transformed JGD2011 to WGS84; no buffer-zone polygon used",
+        "gsiMunicipalLookup": {
+          "muniCd": "29201",
+          "lv01Nm": "佐紀町"
+        },
+        "gsiLookupUrl": "https://mreversegeocoder.gsi.go.jp/reverse-geocoder/LonLatToAddress?lat=34.6911987&lon=135.7954573"
+      }
+    },
+    {
+      "id": "913",
+      "place": {
+        "code": "09",
+        "label": "日光社寺已登錄範圍",
+        "lat": 36.759585,
+        "lon": 139.5963232
+      },
+      "source": "mlit-cultural",
+      "component": {
+        "mlitComponentName": "二荒山神社、東照宮、輪王寺、日光山内",
+        "featureIds": [
+          34
+        ]
+      },
+      "extra": {
+        "method": "representative_point of inscribed core polygon, transformed JGD2011 to WGS84; no buffer-zone polygon used",
+        "gsiMunicipalLookup": {
+          "muniCd": "09206",
+          "lv01Nm": "山内"
+        },
+        "gsiLookupUrl": "https://mreversegeocoder.gsi.go.jp/reverse-geocoder/LonLatToAddress?lat=36.759585&lon=139.5963232"
+      }
+    },
+    {
+      "id": "972",
+      "place": {
+        "code": "47",
+        "label": "首里城跡",
+        "lat": 26.2169239,
+        "lon": 127.7191973
+      },
+      "source": "mlit-cultural",
+      "component": {
+        "mlitComponentName": "首里城跡",
+        "featureIds": [
+          41
+        ]
+      },
+      "extra": {
+        "method": "representative_point of inscribed core polygon, transformed JGD2011 to WGS84; no buffer-zone polygon used",
+        "gsiMunicipalLookup": {
+          "muniCd": "47201",
+          "lv01Nm": "首里当蔵町三丁目"
+        },
+        "gsiLookupUrl": "https://mreversegeocoder.gsi.go.jp/reverse-geocoder/LonLatToAddress?lat=26.2169239&lon=127.7191973"
+      }
+    },
+    {
+      "id": "972",
+      "place": {
+        "code": "47",
+        "label": "齋場御嶽",
+        "lat": 26.1733378,
+        "lon": 127.826404
+      },
+      "source": "mlit-cultural",
+      "component": {
+        "mlitComponentName": "斎場御嶽",
+        "featureIds": [
+          43
+        ]
+      },
+      "extra": {
+        "method": "representative_point of inscribed core polygon, transformed JGD2011 to WGS84; no buffer-zone polygon used",
+        "gsiMunicipalLookup": {
+          "muniCd": "47215",
+          "lv01Nm": "知念字久手堅"
+        },
+        "gsiLookupUrl": "https://mreversegeocoder.gsi.go.jp/reverse-geocoder/LonLatToAddress?lat=26.1733378&lon=127.826404"
+      }
+    },
+    {
+      "id": "1142",
+      "place": {
+        "code": "29",
+        "label": "金峯山寺",
+        "lat": 34.3682595,
+        "lon": 135.8588129
+      },
+      "source": "mlit-cultural",
+      "component": {
+        "mlitComponentName": "金峯山寺",
+        "featureIds": [
+          47
+        ]
+      },
+      "extra": {
+        "method": "representative_point of inscribed core polygon, transformed JGD2011 to WGS84; no buffer-zone polygon used",
+        "gsiMunicipalLookup": {
+          "muniCd": "29441",
+          "lv01Nm": "大字吉野山"
+        },
+        "gsiLookupUrl": "https://mreversegeocoder.gsi.go.jp/reverse-geocoder/LonLatToAddress?lat=34.3682595&lon=135.8588129"
+      }
+    },
+    {
+      "id": "1142",
+      "place": {
+        "code": "30",
+        "label": "熊野本宮大社",
+        "lat": 33.8306577,
+        "lon": 135.7764958
+      },
+      "source": "mlit-cultural",
+      "component": {
+        "mlitComponentName": "熊野本宮大社",
+        "featureIds": [
+          50
+        ]
+      },
+      "extra": {
+        "method": "representative_point of inscribed core polygon, transformed JGD2011 to WGS84; no buffer-zone polygon used",
+        "gsiMunicipalLookup": {
+          "muniCd": "30206",
+          "lv01Nm": "本宮町本宮"
+        },
+        "gsiLookupUrl": "https://mreversegeocoder.gsi.go.jp/reverse-geocoder/LonLatToAddress?lat=33.8306577&lon=135.7764958"
+      }
+    },
+    {
+      "id": "1246",
+      "place": {
+        "code": "32",
+        "label": "石見銀山礦區及大森銀山聚落",
+        "lat": 35.1073258,
+        "lon": 132.4374474
+      },
+      "source": "mlit-cultural",
+      "component": {
+        "mlitComponentName": "銀山柵内、代官所跡、大森・銀山、宮ノ前、熊谷家住宅、羅漢寺五百羅漢",
+        "featureIds": [
+          58
+        ]
+      },
+      "extra": {
+        "method": "representative_point of inscribed core polygon, transformed JGD2011 to WGS84; no buffer-zone polygon used",
+        "gsiMunicipalLookup": {
+          "muniCd": "32205",
+          "lv01Nm": "大森町"
+        },
+        "gsiLookupUrl": "https://mreversegeocoder.gsi.go.jp/reverse-geocoder/LonLatToAddress?lat=35.1073258&lon=132.4374474"
+      }
+    },
+    {
+      "id": "1277",
+      "place": {
+        "code": "03",
+        "label": "中尊寺",
+        "lat": 38.9984923,
+        "lon": 141.0995605
+      },
+      "source": "mlit-cultural",
+      "component": {
+        "mlitComponentName": "中尊寺",
+        "featureIds": [
+          65
+        ]
+      },
+      "extra": {
+        "method": "representative_point of inscribed core polygon, transformed JGD2011 to WGS84; no buffer-zone polygon used",
+        "gsiMunicipalLookup": {
+          "muniCd": "03402",
+          "lv01Nm": "平泉"
+        },
+        "gsiLookupUrl": "https://mreversegeocoder.gsi.go.jp/reverse-geocoder/LonLatToAddress?lat=38.9984923&lon=141.0995605"
+      }
+    },
+    {
+      "id": "1277",
+      "place": {
+        "code": "03",
+        "label": "毛越寺",
+        "lat": 38.9896955,
+        "lon": 141.1073694
+      },
+      "source": "mlit-cultural",
+      "component": {
+        "mlitComponentName": "毛越寺",
+        "featureIds": [
+          66
+        ]
+      },
+      "extra": {
+        "method": "representative_point of inscribed core polygon, transformed JGD2011 to WGS84; no buffer-zone polygon used",
+        "gsiMunicipalLookup": {
+          "muniCd": "03402",
+          "lv01Nm": "平泉"
+        },
+        "gsiLookupUrl": "https://mreversegeocoder.gsi.go.jp/reverse-geocoder/LonLatToAddress?lat=38.9896955&lon=141.1073694"
+      }
+    },
+    {
+      "id": "1418",
+      "place": {
+        "code": "19",
+        "label": "河口淺間神社",
+        "lat": 35.53131,
+        "lon": 138.7751155
+      },
+      "source": "mlit-cultural",
+      "component": {
+        "mlitComponentName": "河口浅間神社",
+        "featureIds": [
+          77
+        ]
+      },
+      "extra": {
+        "method": "representative_point of inscribed core polygon, transformed JGD2011 to WGS84; no buffer-zone polygon used",
+        "gsiMunicipalLookup": {
+          "muniCd": "19430",
+          "lv01Nm": "河口"
+        },
+        "gsiLookupUrl": "https://mreversegeocoder.gsi.go.jp/reverse-geocoder/LonLatToAddress?lat=35.53131&lon=138.7751155"
+      }
+    },
+    {
+      "id": "1418",
+      "place": {
+        "code": "22",
+        "label": "富士山本宮淺間大社",
+        "lat": 35.2277497,
+        "lon": 138.6101201
+      },
+      "source": "mlit-cultural",
+      "component": {
+        "mlitComponentName": "富士山本宮浅間大社",
+        "featureIds": [
+          72
+        ]
+      },
+      "extra": {
+        "method": "representative_point of inscribed core polygon, transformed JGD2011 to WGS84; no buffer-zone polygon used",
+        "gsiMunicipalLookup": {
+          "muniCd": "22207",
+          "lv01Nm": "宮町"
+        },
+        "gsiLookupUrl": "https://mreversegeocoder.gsi.go.jp/reverse-geocoder/LonLatToAddress?lat=35.2277497&lon=138.6101201"
+      }
+    },
+    {
+      "id": "1418",
+      "place": {
+        "code": "22",
+        "label": "三保松原",
+        "lat": 35.0051118,
+        "lon": 138.5283694
+      },
+      "source": "mlit-cultural",
+      "component": {
+        "mlitComponentName": "三保の松原",
+        "featureIds": [
+          95
+        ]
+      },
+      "extra": {
+        "method": "representative_point of inscribed core polygon, transformed JGD2011 to WGS84; no buffer-zone polygon used",
+        "gsiMunicipalLookup": {
+          "muniCd": "22103",
+          "lv01Nm": "三保"
+        },
+        "gsiLookupUrl": "https://mreversegeocoder.gsi.go.jp/reverse-geocoder/LonLatToAddress?lat=35.0051118&lon=138.5283694"
+      }
+    },
+    {
+      "id": "1449",
+      "place": {
+        "code": "10",
+        "label": "富岡製絲廠",
+        "lat": 36.2552838,
+        "lon": 138.8875928
+      },
+      "source": "mlit-cultural",
+      "component": {
+        "mlitComponentName": "富岡製糸場",
+        "featureIds": [
+          96
+        ]
+      },
+      "extra": {
+        "method": "representative_point of inscribed core polygon, transformed JGD2011 to WGS84; no buffer-zone polygon used",
+        "gsiMunicipalLookup": {
+          "muniCd": "10210",
+          "lv01Nm": "富岡"
+        },
+        "gsiLookupUrl": "https://mreversegeocoder.gsi.go.jp/reverse-geocoder/LonLatToAddress?lat=36.2552838&lon=138.8875928"
+      }
+    },
+    {
+      "id": "1449",
+      "place": {
+        "code": "10",
+        "label": "荒船風穴",
+        "lat": 36.2466316,
+        "lon": 138.6355917
+      },
+      "source": "mlit-cultural",
+      "component": {
+        "mlitComponentName": "荒船風穴",
+        "featureIds": [
+          99
+        ]
+      },
+      "extra": {
+        "method": "representative_point of inscribed core polygon, transformed JGD2011 to WGS84; no buffer-zone polygon used",
+        "gsiMunicipalLookup": {
+          "muniCd": "10382",
+          "lv01Nm": "大字南野牧"
+        },
+        "gsiLookupUrl": "https://mreversegeocoder.gsi.go.jp/reverse-geocoder/LonLatToAddress?lat=36.2466316&lon=138.6355917"
+      }
+    },
+    {
+      "id": "1484",
+      "place": {
+        "code": "03",
+        "label": "橋野鐵礦山",
+        "lat": 39.3324259,
+        "lon": 141.6817349
+      },
+      "source": "mlit-cultural",
+      "component": {
+        "mlitComponentName": "橋野鉄鉱山",
+        "featureIds": [
+          109
+        ]
+      },
+      "extra": {
+        "method": "representative_point of inscribed core polygon, transformed JGD2011 to WGS84; no buffer-zone polygon used",
+        "gsiMunicipalLookup": {
+          "muniCd": "03211",
+          "lv01Nm": "橋野町"
+        },
+        "gsiLookupUrl": "https://mreversegeocoder.gsi.go.jp/reverse-geocoder/LonLatToAddress?lat=39.3324259&lon=141.6817349"
+      }
+    },
+    {
+      "id": "1484",
+      "place": {
+        "code": "22",
+        "label": "韮山反射爐",
+        "lat": 35.0395754,
+        "lon": 138.9622475
+      },
+      "source": "mlit-cultural",
+      "component": {
+        "mlitComponentName": "韮山反射炉",
+        "featureIds": [
+          108
+        ]
+      },
+      "extra": {
+        "method": "representative_point of inscribed core polygon, transformed JGD2011 to WGS84; no buffer-zone polygon used",
+        "gsiMunicipalLookup": {
+          "muniCd": "22225",
+          "lv01Nm": "中"
+        },
+        "gsiLookupUrl": "https://mreversegeocoder.gsi.go.jp/reverse-geocoder/LonLatToAddress?lat=35.0395754&lon=138.9622475"
+      }
+    },
+    {
+      "id": "1484",
+      "place": {
+        "code": "35",
+        "label": "萩反射爐",
+        "lat": 34.4282114,
+        "lon": 131.4183657
+      },
+      "source": "mlit-cultural",
+      "component": {
+        "mlitComponentName": "萩反射炉",
+        "featureIds": [
+          100
+        ]
+      },
+      "extra": {
+        "method": "representative_point of inscribed core polygon, transformed JGD2011 to WGS84; no buffer-zone polygon used",
+        "gsiMunicipalLookup": {
+          "muniCd": "35204",
+          "lv01Nm": "大字椿東"
+        },
+        "gsiLookupUrl": "https://mreversegeocoder.gsi.go.jp/reverse-geocoder/LonLatToAddress?lat=34.4282114&lon=131.4183657"
+      }
+    },
+    {
+      "id": "1484",
+      "place": {
+        "code": "40",
+        "label": "官營八幡製鐵所",
+        "lat": 33.8736353,
+        "lon": 130.8065098
+      },
+      "source": "mlit-cultural",
+      "component": {
+        "mlitComponentName": "官営八幡製鐵所",
+        "featureIds": [
+          121
+        ]
+      },
+      "extra": {
+        "method": "representative_point of inscribed core polygon, transformed JGD2011 to WGS84; no buffer-zone polygon used",
+        "gsiMunicipalLookup": {
+          "muniCd": "40108",
+          "lv01Nm": "大字尾倉"
+        },
+        "gsiLookupUrl": "https://mreversegeocoder.gsi.go.jp/reverse-geocoder/LonLatToAddress?lat=33.8736353&lon=130.8065098"
+      }
+    },
+    {
+      "id": "1484",
+      "place": {
+        "code": "41",
+        "label": "三重津海軍所跡",
+        "lat": 33.2078045,
+        "lon": 130.3403599
+      },
+      "source": "mlit-cultural",
+      "component": {
+        "mlitComponentName": "三重津海軍所跡",
+        "featureIds": [
+          110
+        ]
+      },
+      "extra": {
+        "method": "representative_point of inscribed core polygon, transformed JGD2011 to WGS84; no buffer-zone polygon used",
+        "gsiMunicipalLookup": {
+          "muniCd": "41201",
+          "lv01Nm": "川副町大字早津江"
+        },
+        "gsiLookupUrl": "https://mreversegeocoder.gsi.go.jp/reverse-geocoder/LonLatToAddress?lat=33.2078045&lon=130.3403599"
+      }
+    },
+    {
+      "id": "1484",
+      "place": {
+        "code": "42",
+        "label": "舊哥拉巴住宅",
+        "lat": 32.7340412,
+        "lon": 129.869085
+      },
+      "source": "mlit-cultural",
+      "component": {
+        "mlitComponentName": "旧グラバー住宅",
+        "featureIds": [
+          118
+        ]
+      },
+      "extra": {
+        "method": "representative_point of inscribed core polygon, transformed JGD2011 to WGS84; no buffer-zone polygon used",
+        "gsiMunicipalLookup": {
+          "muniCd": "42201",
+          "lv01Nm": "南山手町"
+        },
+        "gsiLookupUrl": "https://mreversegeocoder.gsi.go.jp/reverse-geocoder/LonLatToAddress?lat=32.7340412&lon=129.869085"
+      }
+    },
+    {
+      "id": "1484",
+      "place": {
+        "code": "43",
+        "label": "三角西港",
+        "lat": 32.623584,
+        "lon": 130.4541585
+      },
+      "source": "mlit-cultural",
+      "component": {
+        "mlitComponentName": "三角西港",
+        "featureIds": [
+          120
+        ]
+      },
+      "extra": {
+        "method": "representative_point of inscribed core polygon, transformed JGD2011 to WGS84; no buffer-zone polygon used",
+        "gsiMunicipalLookup": {
+          "muniCd": "43213",
+          "lv01Nm": "三角町三角浦"
+        },
+        "gsiLookupUrl": "https://mreversegeocoder.gsi.go.jp/reverse-geocoder/LonLatToAddress?lat=32.623584&lon=130.4541585"
+      }
+    },
+    {
+      "id": "1484",
+      "place": {
+        "code": "46",
+        "label": "舊集成館",
+        "lat": 31.6176438,
+        "lon": 130.5768232
+      },
+      "source": "mlit-cultural",
+      "component": {
+        "mlitComponentName": "旧集成館",
+        "featureIds": [
+          105
+        ]
+      },
+      "extra": {
+        "method": "representative_point of inscribed core polygon, transformed JGD2011 to WGS84; no buffer-zone polygon used",
+        "gsiMunicipalLookup": {
+          "muniCd": "46201",
+          "lv01Nm": "吉野町"
+        },
+        "gsiLookupUrl": "https://mreversegeocoder.gsi.go.jp/reverse-geocoder/LonLatToAddress?lat=31.6176438&lon=130.5768232"
+      }
+    },
+    {
+      "id": "1321",
+      "place": {
+        "code": "13",
+        "label": "國立西洋美術館本館",
+        "lat": 35.7154462,
+        "lon": 139.7758857
+      },
+      "source": "mlit-cultural",
+      "component": {
+        "mlitComponentName": "国立西洋美術館（本館）",
+        "featureIds": [
+          123
+        ]
+      },
+      "extra": {
+        "method": "representative_point of inscribed core polygon, transformed JGD2011 to WGS84; no buffer-zone polygon used",
+        "gsiMunicipalLookup": {
+          "muniCd": "13106",
+          "lv01Nm": "上野公園"
+        },
+        "gsiLookupUrl": "https://mreversegeocoder.gsi.go.jp/reverse-geocoder/LonLatToAddress?lat=35.7154462&lon=139.7758857"
+      }
+    },
+    {
+      "id": "1535",
+      "place": {
+        "code": "40",
+        "label": "沖之島",
+        "lat": 34.2449795,
+        "lon": 130.1054557
+      },
+      "source": "mlit-cultural",
+      "component": {
+        "mlitComponentName": "宗像大社沖津宮（沖ノ島）",
+        "featureIds": [
+          124
+        ]
+      },
+      "extra": {
+        "method": "representative_point of inscribed core polygon, transformed JGD2011 to WGS84; no buffer-zone polygon used",
+        "gsiMunicipalLookup": {
+          "muniCd": "40220",
+          "lv01Nm": "大島"
+        },
+        "gsiLookupUrl": "https://mreversegeocoder.gsi.go.jp/reverse-geocoder/LonLatToAddress?lat=34.2449795&lon=130.1054557"
+      }
+    },
+    {
+      "id": "1535",
+      "place": {
+        "code": "40",
+        "label": "宗像大社邊津宮",
+        "lat": 33.8295729,
+        "lon": 130.5144294
+      },
+      "source": "mlit-cultural",
+      "component": {
+        "mlitComponentName": "宗像大社辺津宮",
+        "featureIds": [
+          131
+        ]
+      },
+      "extra": {
+        "method": "representative_point of inscribed core polygon, transformed JGD2011 to WGS84; no buffer-zone polygon used",
+        "gsiMunicipalLookup": {
+          "muniCd": "40220",
+          "lv01Nm": "田島"
+        },
+        "gsiLookupUrl": "https://mreversegeocoder.gsi.go.jp/reverse-geocoder/LonLatToAddress?lat=33.8295729&lon=130.5144294"
+      }
+    },
+    {
+      "id": "1495",
+      "place": {
+        "code": "42",
+        "label": "大浦天主堂",
+        "lat": 32.7340978,
+        "lon": 129.8699438
+      },
+      "source": "mlit-cultural",
+      "component": {
+        "mlitComponentName": "大浦天主堂",
+        "featureIds": [
+          144
+        ]
+      },
+      "extra": {
+        "method": "representative_point of inscribed core polygon, transformed JGD2011 to WGS84; no buffer-zone polygon used",
+        "gsiMunicipalLookup": {
+          "muniCd": "42201",
+          "lv01Nm": "南山手町"
+        },
+        "gsiLookupUrl": "https://mreversegeocoder.gsi.go.jp/reverse-geocoder/LonLatToAddress?lat=32.7340978&lon=129.8699438"
+      }
+    },
+    {
+      "id": "1495",
+      "place": {
+        "code": "43",
+        "label": "天草崎津村落",
+        "lat": 32.312164,
+        "lon": 130.0255412
+      },
+      "source": "mlit-cultural",
+      "component": {
+        "mlitComponentName": "天草の﨑津集落",
+        "featureIds": [
+          136
+        ]
+      },
+      "extra": {
+        "method": "representative_point of inscribed core polygon, transformed JGD2011 to WGS84; no buffer-zone polygon used",
+        "gsiMunicipalLookup": {
+          "muniCd": "43215",
+          "lv01Nm": "河浦町﨑津"
+        },
+        "gsiLookupUrl": "https://mreversegeocoder.gsi.go.jp/reverse-geocoder/LonLatToAddress?lat=32.312164&lon=130.0255412"
+      }
+    },
+    {
+      "id": "1593",
+      "place": {
+        "code": "27",
+        "label": "仁德天皇陵古墳及茶山、大安寺山古墳",
+        "lat": 34.5635396,
+        "lon": 135.4870384
+      },
+      "source": "mlit-cultural",
+      "component": {
+        "mlitComponentName": "仁徳天皇陵古墳、茶山古墳、大安寺山古墳",
+        "featureIds": [
+          146
+        ]
+      },
+      "extra": {
+        "method": "representative_point of inscribed core polygon, transformed JGD2011 to WGS84; no buffer-zone polygon used",
+        "gsiMunicipalLookup": {
+          "muniCd": "27141",
+          "lv01Nm": "大仙町"
+        },
+        "gsiLookupUrl": "https://mreversegeocoder.gsi.go.jp/reverse-geocoder/LonLatToAddress?lat=34.5635396&lon=135.4870384"
+      }
+    },
+    {
+      "id": "1593",
+      "place": {
+        "code": "27",
+        "label": "應神天皇陵古墳及譽田丸山、二塚古墳",
+        "lat": 34.5631297,
+        "lon": 135.60872
+      },
+      "source": "mlit-cultural",
+      "component": {
+        "mlitComponentName": "応神天皇陵古墳、誉田丸山古墳、二ツ塚古墳",
+        "featureIds": [
+          177
+        ]
+      },
+      "extra": {
+        "method": "representative_point of inscribed core polygon, transformed JGD2011 to WGS84; no buffer-zone polygon used",
+        "gsiMunicipalLookup": {
+          "muniCd": "27222",
+          "lv01Nm": "誉田六丁目"
+        },
+        "gsiLookupUrl": "https://mreversegeocoder.gsi.go.jp/reverse-geocoder/LonLatToAddress?lat=34.5631297&lon=135.60872"
+      }
+    },
+    {
+      "id": "1632",
+      "place": {
+        "code": "01",
+        "label": "垣之島遺跡",
+        "lat": 41.9290737,
+        "lon": 140.9481675
+      },
+      "source": "mlit-cultural",
+      "component": {
+        "mlitComponentName": "垣ノ島遺跡",
+        "featureIds": [
+          191
+        ]
+      },
+      "extra": {
+        "method": "representative_point of inscribed core polygon, transformed JGD2011 to WGS84; no buffer-zone polygon used",
+        "gsiMunicipalLookup": {
+          "muniCd": "01202",
+          "lv01Nm": "臼尻町"
+        },
+        "gsiLookupUrl": "https://mreversegeocoder.gsi.go.jp/reverse-geocoder/LonLatToAddress?lat=41.9290737&lon=140.9481675"
+      }
+    },
+    {
+      "id": "1632",
+      "place": {
+        "code": "02",
+        "label": "三內丸山遺跡",
+        "lat": 40.8112419,
+        "lon": 140.6976257
+      },
+      "source": "mlit-cultural",
+      "component": {
+        "mlitComponentName": "三内丸山遺跡",
+        "featureIds": [
+          196
+        ]
+      },
+      "extra": {
+        "method": "representative_point of inscribed core polygon, transformed JGD2011 to WGS84; no buffer-zone polygon used",
+        "gsiMunicipalLookup": {
+          "muniCd": "02201",
+          "lv01Nm": "大字三内"
+        },
+        "gsiLookupUrl": "https://mreversegeocoder.gsi.go.jp/reverse-geocoder/LonLatToAddress?lat=40.8112419&lon=140.6976257"
+      }
+    },
+    {
+      "id": "1632",
+      "place": {
+        "code": "03",
+        "label": "御所野遺跡",
+        "lat": 40.1983036,
+        "lon": 141.3061689
+      },
+      "source": "mlit-cultural",
+      "component": {
+        "mlitComponentName": "御所野遺跡",
+        "featureIds": [
+          198
+        ]
+      },
+      "extra": {
+        "method": "representative_point of inscribed core polygon, transformed JGD2011 to WGS84; no buffer-zone polygon used",
+        "gsiMunicipalLookup": {
+          "muniCd": "03524",
+          "lv01Nm": "岩舘"
+        },
+        "gsiLookupUrl": "https://mreversegeocoder.gsi.go.jp/reverse-geocoder/LonLatToAddress?lat=40.1983036&lon=141.3061689"
+      }
+    },
+    {
+      "id": "1632",
+      "place": {
+        "code": "05",
+        "label": "伊勢堂岱遺跡",
+        "lat": 40.2013271,
+        "lon": 140.3489087
+      },
+      "source": "mlit-cultural",
+      "component": {
+        "mlitComponentName": "伊勢堂岱遺跡",
+        "featureIds": [
+          202
+        ]
+      },
+      "extra": {
+        "method": "representative_point of inscribed core polygon, transformed JGD2011 to WGS84; no buffer-zone polygon used",
+        "gsiMunicipalLookup": {
+          "muniCd": "05213",
+          "lv01Nm": "脇神"
+        },
+        "gsiLookupUrl": "https://mreversegeocoder.gsi.go.jp/reverse-geocoder/LonLatToAddress?lat=40.2013271&lon=140.3489087"
+      }
+    },
+    {
+      "id": "1142",
+      "place": {
+        "code": "24",
+        "label": "熊野古道伊勢路（松本峠附近已登錄路段）",
+        "lat": 33.8799584,
+        "lon": 136.093265
+      },
+      "source": "mlit-cultural",
+      "component": {
+        "name": "Pilgrimage Routes - Kumano Sankeimichi - Iseji",
+        "ref": "1142-22bis",
+        "latitude": 33.8797222222,
+        "longitude": 136.093055556
+      },
+      "extra": {
+        "method": "nearest point on MLIT inscribed Kumano route line to UNESCO Iseji component coordinate",
+        "mlitFeatureId": 2,
+        "unescoAnchor": {
+          "lat": 33.8797222222,
+          "lon": 136.093055556
+        },
+        "gsiMunicipalLookup": {
+          "muniCd": "24212",
+          "lv01Nm": "有馬町"
+        },
+        "gsiLookupUrl": "https://mreversegeocoder.gsi.go.jp/reverse-geocoder/LonLatToAddress?lat=33.8799584&lon=136.093265"
+      }
+    },
+    {
+      "id": "1698",
+      "place": {
+        "code": "15",
+        "label": "西三川砂金山",
+        "lat": 37.9097222,
+        "lon": 138.3252778
+      },
+      "source": "unesco-components",
+      "component": {
+        "name": "Nishimikawa Placer Gold Mine",
+        "ref": "1698-001",
+        "latitude": 37.9097222222,
+        "longitude": 138.325277778
+      },
+      "extra": {
+        "method": "unaltered UNESCO named component WGS84 coordinate; not country/property centroid",
+        "gsiMunicipalLookup": {
+          "muniCd": "15224",
+          "lv01Nm": "西三川"
+        },
+        "gsiLookupUrl": "https://mreversegeocoder.gsi.go.jp/reverse-geocoder/LonLatToAddress?lat=37.9097222&lon=138.3252778"
+      }
+    },
+    {
+      "id": "1698",
+      "place": {
+        "code": "15",
+        "label": "相川鶴子金銀礦：相川地區",
+        "lat": 38.0408333,
+        "lon": 138.2577778
+      },
+      "source": "unesco-components",
+      "component": {
+        "name": "Aikawa-Tsurushi Gold and Silver Mine - Aikawa area",
+        "ref": "1698-002",
+        "latitude": 38.0408333333,
+        "longitude": 138.257777778
+      },
+      "extra": {
+        "method": "unaltered UNESCO named component WGS84 coordinate; not country/property centroid",
+        "gsiMunicipalLookup": {
+          "muniCd": "15224",
+          "lv01Nm": "相川銀山町"
+        },
+        "gsiLookupUrl": "https://mreversegeocoder.gsi.go.jp/reverse-geocoder/LonLatToAddress?lat=38.0408333&lon=138.2577778"
+      }
+    },
+    {
+      "id": "1698",
+      "place": {
+        "code": "15",
+        "label": "相川鶴子金銀礦：鶴子地區",
+        "lat": 38.0261111,
+        "lon": 138.2658333
+      },
+      "source": "unesco-components",
+      "component": {
+        "name": "Aikawa-Tsurushi Gold and Silver Mine - Tsurushi area",
+        "ref": "1698-003",
+        "latitude": 38.0261111111,
+        "longitude": 138.265833333
+      },
+      "extra": {
+        "method": "unaltered UNESCO named component WGS84 coordinate; not country/property centroid",
+        "gsiMunicipalLookup": {
+          "muniCd": "15224",
+          "lv01Nm": "沢根"
+        },
+        "gsiLookupUrl": "https://mreversegeocoder.gsi.go.jp/reverse-geocoder/LonLatToAddress?lat=38.0261111&lon=138.2658333"
+      }
+    },
+    {
+      "id": "1757",
+      "place": {
+        "code": "29",
+        "label": "飛鳥宮跡",
+        "lat": 34.4719444,
+        "lon": 135.8202778
+      },
+      "source": "unesco-components",
+      "component": {
+        "name": "Asuka Palace Site",
+        "ref": "1757-001",
+        "latitude": 34.4719444445,
+        "longitude": 135.820277778
+      },
+      "extra": {
+        "method": "unaltered UNESCO named component WGS84 coordinate; not country/property centroid",
+        "gsiMunicipalLookup": {
+          "muniCd": "29402",
+          "lv01Nm": "大字岡"
+        },
+        "gsiLookupUrl": "https://mreversegeocoder.gsi.go.jp/reverse-geocoder/LonLatToAddress?lat=34.4719444&lon=135.8202778"
+      }
+    },
+    {
+      "id": "1757",
+      "place": {
+        "code": "29",
+        "label": "藤原宮跡",
+        "lat": 34.5022222,
+        "lon": 135.8075
+      },
+      "source": "unesco-components",
+      "component": {
+        "name": "Fujiwara Palace Site",
+        "ref": "1757-013",
+        "latitude": 34.5022222222,
+        "longitude": 135.8075
+      },
+      "extra": {
+        "method": "unaltered UNESCO named component WGS84 coordinate; not country/property centroid",
+        "gsiMunicipalLookup": {
+          "muniCd": "29205",
+          "lv01Nm": "高殿町"
+        },
+        "gsiLookupUrl": "https://mreversegeocoder.gsi.go.jp/reverse-geocoder/LonLatToAddress?lat=34.5022222&lon=135.8075"
+      }
+    },
+    {
+      "id": "663",
+      "place": {
+        "code": "02",
+        "label": "白神山地已登錄原始林（青森縣部分）",
+        "lat": 40.4922436,
+        "lon": 140.0997214
+      },
+      "source": "mlit-natural",
+      "component": {
+        "naturalCode": "02"
+      },
+      "extra": {
+        "method": "representative_point of inscribed natural core intersected with official MLIT N03 prefecture geometry",
+        "administrativeDataset": "https://nlftp.mlit.go.jp/ksj/gml/data/N03/N03-2025/N03-20250101_02_GML.zip"
+      }
+    },
+    {
+      "id": "663",
+      "place": {
+        "code": "05",
+        "label": "白神山地已登錄原始林（秋田縣部分）",
+        "lat": 40.4019629,
+        "lon": 140.1771335
+      },
+      "source": "mlit-natural",
+      "component": {
+        "naturalCode": "02"
+      },
+      "extra": {
+        "method": "representative_point of inscribed natural core intersected with official MLIT N03 prefecture geometry",
+        "administrativeDataset": "https://nlftp.mlit.go.jp/ksj/gml/data/N03/N03-2025/N03-20250101_05_GML.zip"
+      }
+    },
+    {
+      "id": "1193",
+      "place": {
+        "code": "01",
+        "label": "知床已登錄陸海域",
+        "lat": 44.1622538,
+        "lon": 145.2039558
+      },
+      "source": "mlit-natural",
+      "component": {
+        "naturalCode": "01"
+      },
+      "extra": {
+        "method": "representative_point within MLIT inscribed natural core geometry, JGD2000 to WGS84"
+      }
+    },
+    {
+      "id": "662",
+      "place": {
+        "code": "46",
+        "label": "屋久島已登錄森林區",
+        "lat": 30.3165005,
+        "lon": 130.5315822
+      },
+      "source": "mlit-natural",
+      "component": {
+        "naturalCode": "03"
+      },
+      "extra": {
+        "method": "representative_point within MLIT inscribed natural core geometry, JGD2000 to WGS84"
+      }
+    },
+    {
+      "id": "1362",
+      "place": {
+        "code": "13",
+        "label": "母島已登錄島域及周邊礁石",
+        "lat": 26.660778,
+        "lon": 142.1683496
+      },
+      "source": "mlit-natural",
+      "component": {
+        "name": "Some parts of Hahajima and peripheral reefs ",
+        "ref": "1362-012",
+        "latitude": 26.6669444444,
+        "longitude": 142.1555555556
+      },
+      "extra": {
+        "method": "representative_point of inscribed core polygon nearest named UNESCO island-component anchor",
+        "naturalCode": "04",
+        "unescoAnchor": {
+          "lat": 26.6669444444,
+          "lon": 142.1555555556
+        }
+      }
+    },
+    {
+      "id": "1362",
+      "place": {
+        "code": "13",
+        "label": "父島已登錄島域及周邊礁石",
+        "lat": 27.0662705,
+        "lon": 142.2274344
+      },
+      "source": "mlit-natural",
+      "component": {
+        "name": "Some parts of Chichijima and peripheral reefs ",
+        "ref": "1362-007",
+        "latitude": 27.07,
+        "longitude": 142.2091666667
+      },
+      "extra": {
+        "method": "representative_point of inscribed core polygon nearest named UNESCO island-component anchor",
+        "naturalCode": "04",
+        "unescoAnchor": {
+          "lat": 27.07,
+          "lon": 142.2091666667
+        }
+      }
+    },
+    {
+      "id": "1574",
+      "place": {
+        "code": "47",
+        "label": "西表島已登錄森林區",
+        "lat": 24.3408346,
+        "lon": 123.8320533
+      },
+      "source": "mlit-natural",
+      "component": {
+        "name": "Iriomote Island",
+        "ref": "1574-005",
+        "latitude": 24.3261805556,
+        "longitude": 123.808744444
+      },
+      "extra": {
+        "method": "representative_point of inscribed core polygon nearest named UNESCO island-component anchor",
+        "naturalCode": "05",
+        "unescoAnchor": {
+          "lat": 24.3261805556,
+          "lon": 123.808744444
+        }
+      }
+    },
+    {
+      "id": "1574",
+      "place": {
+        "code": "46",
+        "label": "奄美大島已登錄森林區",
+        "lat": 28.2606541,
+        "lon": 129.3706241
+      },
+      "source": "mlit-natural",
+      "component": {
+        "name": "Amami-Oshima Island ",
+        "ref": "1574-001",
+        "latitude": 28.2791555556,
+        "longitude": 129.3783
+      },
+      "extra": {
+        "method": "representative_point of inscribed core polygon nearest named UNESCO island-component anchor",
+        "naturalCode": "05",
+        "unescoAnchor": {
+          "lat": 28.2791555556,
+          "lon": 129.3783
+        }
+      }
+    },
+    {
+      "id": "1574",
+      "place": {
+        "code": "46",
+        "label": "德之島已登錄森林區（南部）",
+        "lat": 27.7725357,
+        "lon": 128.9776625
+      },
+      "source": "mlit-natural",
+      "component": {
+        "name": "Tokunoshima Island (a)",
+        "ref": "1574-002",
+        "latitude": 27.7633694444,
+        "longitude": 128.967211111
+      },
+      "extra": {
+        "method": "representative_point of inscribed core polygon nearest named UNESCO island-component anchor",
+        "naturalCode": "05",
+        "unescoAnchor": {
+          "lat": 27.7633694444,
+          "lon": 128.967211111
+        }
+      }
+    },
+    {
+      "id": "1574",
+      "place": {
+        "code": "46",
+        "label": "德之島已登錄森林區（北部）",
+        "lat": 27.861384,
+        "lon": 128.930153
+      },
+      "source": "mlit-natural",
+      "component": {
+        "name": "Tokunoshima Island (b)",
+        "ref": "1574-003",
+        "latitude": 27.8634416667,
+        "longitude": 128.929497222
+      },
+      "extra": {
+        "method": "representative_point of inscribed core polygon nearest named UNESCO island-component anchor",
+        "naturalCode": "05",
+        "unescoAnchor": {
+          "lat": 27.8634416667,
+          "lon": 128.929497222
+        }
+      }
+    },
+    {
+      "id": "1574",
+      "place": {
+        "code": "47",
+        "label": "沖繩島北部已登錄森林區",
+        "lat": 26.736425,
+        "lon": 128.2242998
+      },
+      "source": "mlit-natural",
+      "component": {
+        "name": "Northern part of Okinawa Island",
+        "ref": "1574-004",
+        "latitude": 26.7247805556,
+        "longitude": 128.220105556
+      },
+      "extra": {
+        "method": "representative_point of inscribed core polygon nearest named UNESCO island-component anchor",
+        "naturalCode": "05",
+        "unescoAnchor": {
+          "lat": 26.7247805556,
+          "lon": 128.220105556
+        }
+      }
+    }
+  ],
+  "totals": {
+    "properties": 27,
+    "pins": 61,
+    "sitePrefecturePairs": 45,
+    "prefecturesRepresented": 28
+  }
+}

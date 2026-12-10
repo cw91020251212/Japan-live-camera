@@ -1,0 +1,38 @@
+.lg-mascot-static-embed {
+  margin: 1rem 0;
+  min-width: 0;
+  max-width: 100%;
+}
+.lg-mascot-static-link {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+}
+.lg-mascot-static-image {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  /* Preserve the whole original, including GIF animation and required banner text. */
+  object-fit: contain;
+}
+.lg-mascot-static-embed figcaption {
+  margin-top: .5rem;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.lg-mascot-static-embed figcaption p {
+  margin: .35rem 0;
+}
+.lg-mascot-static-credit,
+.lg-mascot-static-source,
+.lg-mascot-static-character-credit {
+  font-size: .875rem;
+}
+.lg-mascot-static-embed a:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+.lg-mascot-static-embed[data-failed] {
+  margin: .65rem 0;
+}

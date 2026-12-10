@@ -1,7 +1,8 @@
 import { defineConfig } from 'vitest/config';
 import { pagesPlugin } from './scripts/pages-plugin';
+import { editorialQuotationsPlugin } from './scripts/editorial-quotations-plugin';
 export default defineConfig({
-  plugins:[pagesPlugin()],
+  plugins:[pagesPlugin(), editorialQuotationsPlugin()],
   server:{allowedHosts:true},
   build:{rollupOptions:{
     input:{main:'index.html',credits:'photo-credits.html'},

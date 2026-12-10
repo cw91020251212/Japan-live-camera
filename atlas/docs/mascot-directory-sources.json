@@ -1,0 +1,1545 @@
+{
+  "coverage": {
+    "asOf": "2026-12-10",
+    "totalItems": 1918,
+    "prefecturesCovered": 47,
+    "grandPrixAdvertisedJapanRecords": 4205,
+    "grandPrixAcquiredListingRows": 4205,
+    "grandPrixAcquiredUniqueIds": 4205,
+    "associationAcquiredJapanProfiles": 705,
+    "associationAcquiredAllIndexRows": 724,
+    "excludedOrIndeterminateGrandPrixRecords": 2423,
+    "municipalityExplicitItems": 1432,
+    "prefectureOnlyItems": 486,
+    "profileReadDirectoryItems": 404,
+    "historicSameNameOwnerDuplicatesMerged": 8,
+    "scopes": {
+      "organization": 739,
+      "regional": 234,
+      "municipality": 919,
+      "prefecture": 26
+    },
+    "byPrefecture": [
+      {
+        "code": "01",
+        "prefecture": "北海道",
+        "advertisedArchiveRecords": 170,
+        "acquiredUniqueArchiveIds": 170,
+        "directoryItems": 105,
+        "municipalityExplicitItems": 74,
+        "prefectureOnlyItems": 31,
+        "uniqueExplicitMunicipalityLocalities": 66,
+        "scopes": {
+          "organization": 44,
+          "regional": 18,
+          "municipality": 43
+        }
+      },
+      {
+        "code": "02",
+        "prefecture": "青森県",
+        "advertisedArchiveRecords": 56,
+        "acquiredUniqueArchiveIds": 56,
+        "directoryItems": 39,
+        "municipalityExplicitItems": 36,
+        "prefectureOnlyItems": 3,
+        "uniqueExplicitMunicipalityLocalities": 21,
+        "scopes": {
+          "municipality": 24,
+          "organization": 9,
+          "regional": 6
+        }
+      },
+      {
+        "code": "03",
+        "prefecture": "岩手県",
+        "advertisedArchiveRecords": 63,
+        "acquiredUniqueArchiveIds": 63,
+        "directoryItems": 34,
+        "municipalityExplicitItems": 27,
+        "prefectureOnlyItems": 7,
+        "uniqueExplicitMunicipalityLocalities": 22,
+        "scopes": {
+          "municipality": 21,
+          "organization": 13
+        }
+      },
+      {
+        "code": "04",
+        "prefecture": "宮城県",
+        "advertisedArchiveRecords": 52,
+        "acquiredUniqueArchiveIds": 52,
+        "directoryItems": 27,
+        "municipalityExplicitItems": 23,
+        "prefectureOnlyItems": 4,
+        "uniqueExplicitMunicipalityLocalities": 21,
+        "scopes": {
+          "organization": 9,
+          "municipality": 15,
+          "regional": 3
+        }
+      },
+      {
+        "code": "05",
+        "prefecture": "秋田県",
+        "advertisedArchiveRecords": 19,
+        "acquiredUniqueArchiveIds": 19,
+        "directoryItems": 14,
+        "municipalityExplicitItems": 13,
+        "prefectureOnlyItems": 1,
+        "uniqueExplicitMunicipalityLocalities": 9,
+        "scopes": {
+          "municipality": 6,
+          "regional": 6,
+          "organization": 2
+        }
+      },
+      {
+        "code": "06",
+        "prefecture": "山形県",
+        "advertisedArchiveRecords": 28,
+        "acquiredUniqueArchiveIds": 28,
+        "directoryItems": 24,
+        "municipalityExplicitItems": 19,
+        "prefectureOnlyItems": 5,
+        "uniqueExplicitMunicipalityLocalities": 16,
+        "scopes": {
+          "municipality": 10,
+          "regional": 3,
+          "organization": 10,
+          "prefecture": 1
+        }
+      },
+      {
+        "code": "07",
+        "prefecture": "福島県",
+        "advertisedArchiveRecords": 55,
+        "acquiredUniqueArchiveIds": 55,
+        "directoryItems": 38,
+        "municipalityExplicitItems": 32,
+        "prefectureOnlyItems": 6,
+        "uniqueExplicitMunicipalityLocalities": 26,
+        "scopes": {
+          "municipality": 27,
+          "organization": 7,
+          "prefecture": 2,
+          "regional": 2
+        }
+      },
+      {
+        "code": "08",
+        "prefecture": "茨城県",
+        "advertisedArchiveRecords": 67,
+        "acquiredUniqueArchiveIds": 67,
+        "directoryItems": 49,
+        "municipalityExplicitItems": 43,
+        "prefectureOnlyItems": 6,
+        "uniqueExplicitMunicipalityLocalities": 34,
+        "scopes": {
+          "organization": 16,
+          "municipality": 28,
+          "regional": 4,
+          "prefecture": 1
+        }
+      },
+      {
+        "code": "09",
+        "prefecture": "栃木県",
+        "advertisedArchiveRecords": 70,
+        "acquiredUniqueArchiveIds": 70,
+        "directoryItems": 37,
+        "municipalityExplicitItems": 25,
+        "prefectureOnlyItems": 12,
+        "uniqueExplicitMunicipalityLocalities": 21,
+        "scopes": {
+          "municipality": 16,
+          "organization": 16,
+          "prefecture": 1,
+          "regional": 4
+        }
+      },
+      {
+        "code": "10",
+        "prefecture": "群馬県",
+        "advertisedArchiveRecords": 73,
+        "acquiredUniqueArchiveIds": 73,
+        "directoryItems": 36,
+        "municipalityExplicitItems": 29,
+        "prefectureOnlyItems": 7,
+        "uniqueExplicitMunicipalityLocalities": 21,
+        "scopes": {
+          "organization": 11,
+          "municipality": 22,
+          "prefecture": 1,
+          "regional": 2
+        }
+      },
+      {
+        "code": "11",
+        "prefecture": "埼玉県",
+        "advertisedArchiveRecords": 191,
+        "acquiredUniqueArchiveIds": 191,
+        "directoryItems": 103,
+        "municipalityExplicitItems": 86,
+        "prefectureOnlyItems": 17,
+        "uniqueExplicitMunicipalityLocalities": 58,
+        "scopes": {
+          "organization": 26,
+          "municipality": 67,
+          "regional": 8,
+          "prefecture": 2
+        }
+      },
+      {
+        "code": "12",
+        "prefecture": "千葉県",
+        "advertisedArchiveRecords": 137,
+        "acquiredUniqueArchiveIds": 137,
+        "directoryItems": 77,
+        "municipalityExplicitItems": 57,
+        "prefectureOnlyItems": 20,
+        "uniqueExplicitMunicipalityLocalities": 47,
+        "scopes": {
+          "regional": 15,
+          "municipality": 43,
+          "organization": 18,
+          "prefecture": 1
+        }
+      },
+      {
+        "code": "13",
+        "prefecture": "東京都",
+        "advertisedArchiveRecords": 703,
+        "acquiredUniqueArchiveIds": 703,
+        "directoryItems": 95,
+        "municipalityExplicitItems": 55,
+        "prefectureOnlyItems": 40,
+        "uniqueExplicitMunicipalityLocalities": 37,
+        "scopes": {
+          "municipality": 34,
+          "organization": 47,
+          "regional": 14
+        }
+      },
+      {
+        "code": "14",
+        "prefecture": "神奈川県",
+        "advertisedArchiveRecords": 170,
+        "acquiredUniqueArchiveIds": 170,
+        "directoryItems": 65,
+        "municipalityExplicitItems": 49,
+        "prefectureOnlyItems": 16,
+        "uniqueExplicitMunicipalityLocalities": 31,
+        "scopes": {
+          "municipality": 34,
+          "organization": 25,
+          "regional": 6
+        }
+      },
+      {
+        "code": "15",
+        "prefecture": "新潟県",
+        "advertisedArchiveRecords": 73,
+        "acquiredUniqueArchiveIds": 73,
+        "directoryItems": 46,
+        "municipalityExplicitItems": 28,
+        "prefectureOnlyItems": 18,
+        "uniqueExplicitMunicipalityLocalities": 17,
+        "scopes": {
+          "organization": 25,
+          "municipality": 11,
+          "regional": 10
+        }
+      },
+      {
+        "code": "16",
+        "prefecture": "富山県",
+        "advertisedArchiveRecords": 36,
+        "acquiredUniqueArchiveIds": 36,
+        "directoryItems": 17,
+        "municipalityExplicitItems": 15,
+        "prefectureOnlyItems": 2,
+        "uniqueExplicitMunicipalityLocalities": 9,
+        "scopes": {
+          "municipality": 10,
+          "organization": 4,
+          "regional": 3
+        }
+      },
+      {
+        "code": "17",
+        "prefecture": "石川県",
+        "advertisedArchiveRecords": 39,
+        "acquiredUniqueArchiveIds": 39,
+        "directoryItems": 25,
+        "municipalityExplicitItems": 17,
+        "prefectureOnlyItems": 8,
+        "uniqueExplicitMunicipalityLocalities": 12,
+        "scopes": {
+          "organization": 8,
+          "municipality": 14,
+          "regional": 3
+        }
+      },
+      {
+        "code": "18",
+        "prefecture": "福井県",
+        "advertisedArchiveRecords": 25,
+        "acquiredUniqueArchiveIds": 25,
+        "directoryItems": 13,
+        "municipalityExplicitItems": 10,
+        "prefectureOnlyItems": 3,
+        "uniqueExplicitMunicipalityLocalities": 8,
+        "scopes": {
+          "municipality": 3,
+          "regional": 4,
+          "organization": 6
+        }
+      },
+      {
+        "code": "19",
+        "prefecture": "山梨県",
+        "advertisedArchiveRecords": 28,
+        "acquiredUniqueArchiveIds": 28,
+        "directoryItems": 13,
+        "municipalityExplicitItems": 11,
+        "prefectureOnlyItems": 2,
+        "uniqueExplicitMunicipalityLocalities": 11,
+        "scopes": {
+          "organization": 6,
+          "regional": 1,
+          "municipality": 6
+        }
+      },
+      {
+        "code": "20",
+        "prefecture": "長野県",
+        "advertisedArchiveRecords": 118,
+        "acquiredUniqueArchiveIds": 118,
+        "directoryItems": 67,
+        "municipalityExplicitItems": 53,
+        "prefectureOnlyItems": 14,
+        "uniqueExplicitMunicipalityLocalities": 45,
+        "scopes": {
+          "municipality": 35,
+          "organization": 24,
+          "regional": 7,
+          "prefecture": 1
+        }
+      },
+      {
+        "code": "21",
+        "prefecture": "岐阜県",
+        "advertisedArchiveRecords": 82,
+        "acquiredUniqueArchiveIds": 82,
+        "directoryItems": 49,
+        "municipalityExplicitItems": 37,
+        "prefectureOnlyItems": 12,
+        "uniqueExplicitMunicipalityLocalities": 23,
+        "scopes": {
+          "municipality": 21,
+          "organization": 17,
+          "regional": 10,
+          "prefecture": 1
+        }
+      },
+      {
+        "code": "22",
+        "prefecture": "静岡県",
+        "advertisedArchiveRecords": 103,
+        "acquiredUniqueArchiveIds": 103,
+        "directoryItems": 47,
+        "municipalityExplicitItems": 33,
+        "prefectureOnlyItems": 14,
+        "uniqueExplicitMunicipalityLocalities": 23,
+        "scopes": {
+          "municipality": 20,
+          "organization": 23,
+          "regional": 4
+        }
+      },
+      {
+        "code": "23",
+        "prefecture": "愛知県",
+        "advertisedArchiveRecords": 236,
+        "acquiredUniqueArchiveIds": 236,
+        "directoryItems": 105,
+        "municipalityExplicitItems": 82,
+        "prefectureOnlyItems": 23,
+        "uniqueExplicitMunicipalityLocalities": 46,
+        "scopes": {
+          "organization": 49,
+          "municipality": 46,
+          "regional": 9,
+          "prefecture": 1
+        }
+      },
+      {
+        "code": "24",
+        "prefecture": "三重県",
+        "advertisedArchiveRecords": 77,
+        "acquiredUniqueArchiveIds": 77,
+        "directoryItems": 40,
+        "municipalityExplicitItems": 29,
+        "prefectureOnlyItems": 11,
+        "uniqueExplicitMunicipalityLocalities": 19,
+        "scopes": {
+          "regional": 5,
+          "organization": 18,
+          "municipality": 16,
+          "prefecture": 1
+        }
+      },
+      {
+        "code": "25",
+        "prefecture": "滋賀県",
+        "advertisedArchiveRecords": 72,
+        "acquiredUniqueArchiveIds": 72,
+        "directoryItems": 37,
+        "municipalityExplicitItems": 28,
+        "prefectureOnlyItems": 9,
+        "uniqueExplicitMunicipalityLocalities": 14,
+        "scopes": {
+          "organization": 21,
+          "municipality": 9,
+          "regional": 7
+        }
+      },
+      {
+        "code": "26",
+        "prefecture": "京都府",
+        "advertisedArchiveRecords": 113,
+        "acquiredUniqueArchiveIds": 113,
+        "directoryItems": 55,
+        "municipalityExplicitItems": 35,
+        "prefectureOnlyItems": 20,
+        "uniqueExplicitMunicipalityLocalities": 20,
+        "scopes": {
+          "regional": 8,
+          "municipality": 15,
+          "organization": 31,
+          "prefecture": 1
+        }
+      },
+      {
+        "code": "27",
+        "prefecture": "大阪府",
+        "advertisedArchiveRecords": 282,
+        "acquiredUniqueArchiveIds": 282,
+        "directoryItems": 98,
+        "municipalityExplicitItems": 74,
+        "prefectureOnlyItems": 24,
+        "uniqueExplicitMunicipalityLocalities": 51,
+        "scopes": {
+          "organization": 37,
+          "municipality": 55,
+          "regional": 6
+        }
+      },
+      {
+        "code": "28",
+        "prefecture": "兵庫県",
+        "advertisedArchiveRecords": 139,
+        "acquiredUniqueArchiveIds": 139,
+        "directoryItems": 58,
+        "municipalityExplicitItems": 42,
+        "prefectureOnlyItems": 16,
+        "uniqueExplicitMunicipalityLocalities": 28,
+        "scopes": {
+          "municipality": 24,
+          "organization": 26,
+          "prefecture": 1,
+          "regional": 7
+        }
+      },
+      {
+        "code": "29",
+        "prefecture": "奈良県",
+        "advertisedArchiveRecords": 52,
+        "acquiredUniqueArchiveIds": 52,
+        "directoryItems": 30,
+        "municipalityExplicitItems": 26,
+        "prefectureOnlyItems": 4,
+        "uniqueExplicitMunicipalityLocalities": 19,
+        "scopes": {
+          "municipality": 20,
+          "organization": 8,
+          "regional": 2
+        }
+      },
+      {
+        "code": "30",
+        "prefecture": "和歌山県",
+        "advertisedArchiveRecords": 52,
+        "acquiredUniqueArchiveIds": 52,
+        "directoryItems": 37,
+        "municipalityExplicitItems": 24,
+        "prefectureOnlyItems": 13,
+        "uniqueExplicitMunicipalityLocalities": 19,
+        "scopes": {
+          "regional": 8,
+          "municipality": 13,
+          "organization": 16
+        }
+      },
+      {
+        "code": "31",
+        "prefecture": "鳥取県",
+        "advertisedArchiveRecords": 22,
+        "acquiredUniqueArchiveIds": 22,
+        "directoryItems": 14,
+        "municipalityExplicitItems": 13,
+        "prefectureOnlyItems": 1,
+        "uniqueExplicitMunicipalityLocalities": 9,
+        "scopes": {
+          "municipality": 9,
+          "organization": 3,
+          "regional": 1,
+          "prefecture": 1
+        }
+      },
+      {
+        "code": "32",
+        "prefecture": "島根県",
+        "advertisedArchiveRecords": 34,
+        "acquiredUniqueArchiveIds": 34,
+        "directoryItems": 20,
+        "municipalityExplicitItems": 13,
+        "prefectureOnlyItems": 7,
+        "uniqueExplicitMunicipalityLocalities": 10,
+        "scopes": {
+          "organization": 8,
+          "regional": 1,
+          "municipality": 11
+        }
+      },
+      {
+        "code": "33",
+        "prefecture": "岡山県",
+        "advertisedArchiveRecords": 74,
+        "acquiredUniqueArchiveIds": 74,
+        "directoryItems": 36,
+        "municipalityExplicitItems": 28,
+        "prefectureOnlyItems": 8,
+        "uniqueExplicitMunicipalityLocalities": 18,
+        "scopes": {
+          "organization": 8,
+          "municipality": 25,
+          "regional": 3
+        }
+      },
+      {
+        "code": "34",
+        "prefecture": "広島県",
+        "advertisedArchiveRecords": 66,
+        "acquiredUniqueArchiveIds": 66,
+        "directoryItems": 29,
+        "municipalityExplicitItems": 16,
+        "prefectureOnlyItems": 13,
+        "uniqueExplicitMunicipalityLocalities": 12,
+        "scopes": {
+          "organization": 17,
+          "municipality": 10,
+          "regional": 2
+        }
+      },
+      {
+        "code": "35",
+        "prefecture": "山口県",
+        "advertisedArchiveRecords": 37,
+        "acquiredUniqueArchiveIds": 37,
+        "directoryItems": 22,
+        "municipalityExplicitItems": 16,
+        "prefectureOnlyItems": 6,
+        "uniqueExplicitMunicipalityLocalities": 10,
+        "scopes": {
+          "organization": 9,
+          "municipality": 7,
+          "prefecture": 1,
+          "regional": 5
+        }
+      },
+      {
+        "code": "36",
+        "prefecture": "徳島県",
+        "advertisedArchiveRecords": 33,
+        "acquiredUniqueArchiveIds": 33,
+        "directoryItems": 20,
+        "municipalityExplicitItems": 15,
+        "prefectureOnlyItems": 5,
+        "uniqueExplicitMunicipalityLocalities": 15,
+        "scopes": {
+          "municipality": 10,
+          "organization": 6,
+          "prefecture": 1,
+          "regional": 3
+        }
+      },
+      {
+        "code": "37",
+        "prefecture": "香川県",
+        "advertisedArchiveRecords": 34,
+        "acquiredUniqueArchiveIds": 34,
+        "directoryItems": 18,
+        "municipalityExplicitItems": 10,
+        "prefectureOnlyItems": 8,
+        "uniqueExplicitMunicipalityLocalities": 9,
+        "scopes": {
+          "organization": 8,
+          "regional": 3,
+          "municipality": 7
+        }
+      },
+      {
+        "code": "38",
+        "prefecture": "愛媛県",
+        "advertisedArchiveRecords": 69,
+        "acquiredUniqueArchiveIds": 69,
+        "directoryItems": 37,
+        "municipalityExplicitItems": 28,
+        "prefectureOnlyItems": 9,
+        "uniqueExplicitMunicipalityLocalities": 16,
+        "scopes": {
+          "organization": 16,
+          "municipality": 14,
+          "regional": 6,
+          "prefecture": 1
+        }
+      },
+      {
+        "code": "39",
+        "prefecture": "高知県",
+        "advertisedArchiveRecords": 38,
+        "acquiredUniqueArchiveIds": 38,
+        "directoryItems": 16,
+        "municipalityExplicitItems": 10,
+        "prefectureOnlyItems": 6,
+        "uniqueExplicitMunicipalityLocalities": 9,
+        "scopes": {
+          "organization": 6,
+          "municipality": 7,
+          "regional": 3
+        }
+      },
+      {
+        "code": "40",
+        "prefecture": "福岡県",
+        "advertisedArchiveRecords": 140,
+        "acquiredUniqueArchiveIds": 140,
+        "directoryItems": 60,
+        "municipalityExplicitItems": 51,
+        "prefectureOnlyItems": 9,
+        "uniqueExplicitMunicipalityLocalities": 38,
+        "scopes": {
+          "municipality": 34,
+          "organization": 21,
+          "prefecture": 1,
+          "regional": 4
+        }
+      },
+      {
+        "code": "41",
+        "prefecture": "佐賀県",
+        "advertisedArchiveRecords": 35,
+        "acquiredUniqueArchiveIds": 35,
+        "directoryItems": 26,
+        "municipalityExplicitItems": 18,
+        "prefectureOnlyItems": 8,
+        "uniqueExplicitMunicipalityLocalities": 11,
+        "scopes": {
+          "organization": 13,
+          "municipality": 9,
+          "regional": 4
+        }
+      },
+      {
+        "code": "42",
+        "prefecture": "長崎県",
+        "advertisedArchiveRecords": 56,
+        "acquiredUniqueArchiveIds": 56,
+        "directoryItems": 30,
+        "municipalityExplicitItems": 22,
+        "prefectureOnlyItems": 8,
+        "uniqueExplicitMunicipalityLocalities": 13,
+        "scopes": {
+          "organization": 9,
+          "municipality": 17,
+          "prefecture": 1,
+          "regional": 3
+        }
+      },
+      {
+        "code": "43",
+        "prefecture": "熊本県",
+        "advertisedArchiveRecords": 47,
+        "acquiredUniqueArchiveIds": 47,
+        "directoryItems": 27,
+        "municipalityExplicitItems": 18,
+        "prefectureOnlyItems": 9,
+        "uniqueExplicitMunicipalityLocalities": 16,
+        "scopes": {
+          "municipality": 15,
+          "regional": 1,
+          "prefecture": 2,
+          "organization": 9
+        }
+      },
+      {
+        "code": "44",
+        "prefecture": "大分県",
+        "advertisedArchiveRecords": 27,
+        "acquiredUniqueArchiveIds": 27,
+        "directoryItems": 14,
+        "municipalityExplicitItems": 8,
+        "prefectureOnlyItems": 6,
+        "uniqueExplicitMunicipalityLocalities": 7,
+        "scopes": {
+          "regional": 2,
+          "municipality": 4,
+          "organization": 7,
+          "prefecture": 1
+        }
+      },
+      {
+        "code": "45",
+        "prefecture": "宮崎県",
+        "advertisedArchiveRecords": 34,
+        "acquiredUniqueArchiveIds": 34,
+        "directoryItems": 27,
+        "municipalityExplicitItems": 19,
+        "prefectureOnlyItems": 8,
+        "uniqueExplicitMunicipalityLocalities": 15,
+        "scopes": {
+          "municipality": 9,
+          "organization": 14,
+          "regional": 4
+        }
+      },
+      {
+        "code": "46",
+        "prefecture": "鹿児島県",
+        "advertisedArchiveRecords": 51,
+        "acquiredUniqueArchiveIds": 51,
+        "directoryItems": 24,
+        "municipalityExplicitItems": 18,
+        "prefectureOnlyItems": 6,
+        "uniqueExplicitMunicipalityLocalities": 18,
+        "scopes": {
+          "municipality": 13,
+          "prefecture": 2,
+          "regional": 3,
+          "organization": 6
+        }
+      },
+      {
+        "code": "47",
+        "prefecture": "沖縄県",
+        "advertisedArchiveRecords": 27,
+        "acquiredUniqueArchiveIds": 27,
+        "directoryItems": 18,
+        "municipalityExplicitItems": 17,
+        "prefectureOnlyItems": 1,
+        "uniqueExplicitMunicipalityLocalities": 16,
+        "scopes": {
+          "municipality": 10,
+          "organization": 7,
+          "regional": 1
+        }
+      }
+    ],
+    "thresholdChecks": {
+      "minimum1000": true,
+      "all47Prefectures": true,
+      "archiveIndexCountsEqualAcquisitionForAll47": true,
+      "allMustFindAliasesResolveExactPlace": true,
+      "nationalCommercialCounterexampleExcluded": true,
+      "noImageFields": true,
+      "prefecturalInstitutionsNotWholePrefectureMascots": true,
+      "native47MergeRequired": true
+    }
+  },
+  "provenance": {
+    "asOf": "2026-12-10",
+    "readyForParentImport": true,
+    "datasetSha256": "ed322ff4b82a456d18965a7fdb1e3e7ef0308d4a5cfd0f825698e8098ffd13fa",
+    "primarySourceVerdict": "Largest of the two accessible nationwide primary organizer/association catalogs inspected. Japan subset of official Grand Prix archive; no claim to absolute largest across every Japanese website.",
+    "licenses": {
+      "grandPrix": "All Rights Reserved; no open-data license supplied. https://www.yurugp.jp/yvs/copyright explains protection of illustrations and names/trademarks.",
+      "association": "Copyright 日本ご当地キャラクター協会; no open-data license supplied.",
+      "municipalityVocabulary": "MIT, code4fukui/address-japan, Address Base Registry-derived 2022 vocabulary used only for exact-name matching."
+    },
+    "sourceCountsMatch": true,
+    "imagesDownloaded": 0,
+    "copiedProfileDescriptions": 0,
+    "LLMCalls": 0,
+    "concurrency": 6,
+    "coverage": {
+      "asOf": "2026-12-10",
+      "totalItems": 1918,
+      "prefecturesCovered": 47,
+      "grandPrixAdvertisedJapanRecords": 4205,
+      "grandPrixAcquiredListingRows": 4205,
+      "grandPrixAcquiredUniqueIds": 4205,
+      "associationAcquiredJapanProfiles": 705,
+      "associationAcquiredAllIndexRows": 724,
+      "excludedOrIndeterminateGrandPrixRecords": 2423,
+      "municipalityExplicitItems": 1432,
+      "prefectureOnlyItems": 486,
+      "profileReadDirectoryItems": 404,
+      "historicSameNameOwnerDuplicatesMerged": 8,
+      "scopes": {
+        "organization": 739,
+        "regional": 234,
+        "municipality": 919,
+        "prefecture": 26
+      },
+      "byPrefecture": [
+        {
+          "code": "01",
+          "prefecture": "北海道",
+          "advertisedArchiveRecords": 170,
+          "acquiredUniqueArchiveIds": 170,
+          "directoryItems": 105,
+          "municipalityExplicitItems": 74,
+          "prefectureOnlyItems": 31,
+          "uniqueExplicitMunicipalityLocalities": 66,
+          "scopes": {
+            "organization": 44,
+            "regional": 18,
+            "municipality": 43
+          }
+        },
+        {
+          "code": "02",
+          "prefecture": "青森県",
+          "advertisedArchiveRecords": 56,
+          "acquiredUniqueArchiveIds": 56,
+          "directoryItems": 39,
+          "municipalityExplicitItems": 36,
+          "prefectureOnlyItems": 3,
+          "uniqueExplicitMunicipalityLocalities": 21,
+          "scopes": {
+            "municipality": 24,
+            "organization": 9,
+            "regional": 6
+          }
+        },
+        {
+          "code": "03",
+          "prefecture": "岩手県",
+          "advertisedArchiveRecords": 63,
+          "acquiredUniqueArchiveIds": 63,
+          "directoryItems": 34,
+          "municipalityExplicitItems": 27,
+          "prefectureOnlyItems": 7,
+          "uniqueExplicitMunicipalityLocalities": 22,
+          "scopes": {
+            "municipality": 21,
+            "organization": 13
+          }
+        },
+        {
+          "code": "04",
+          "prefecture": "宮城県",
+          "advertisedArchiveRecords": 52,
+          "acquiredUniqueArchiveIds": 52,
+          "directoryItems": 27,
+          "municipalityExplicitItems": 23,
+          "prefectureOnlyItems": 4,
+          "uniqueExplicitMunicipalityLocalities": 21,
+          "scopes": {
+            "organization": 9,
+            "municipality": 15,
+            "regional": 3
+          }
+        },
+        {
+          "code": "05",
+          "prefecture": "秋田県",
+          "advertisedArchiveRecords": 19,
+          "acquiredUniqueArchiveIds": 19,
+          "directoryItems": 14,
+          "municipalityExplicitItems": 13,
+          "prefectureOnlyItems": 1,
+          "uniqueExplicitMunicipalityLocalities": 9,
+          "scopes": {
+            "municipality": 6,
+            "regional": 6,
+            "organization": 2
+          }
+        },
+        {
+          "code": "06",
+          "prefecture": "山形県",
+          "advertisedArchiveRecords": 28,
+          "acquiredUniqueArchiveIds": 28,
+          "directoryItems": 24,
+          "municipalityExplicitItems": 19,
+          "prefectureOnlyItems": 5,
+          "uniqueExplicitMunicipalityLocalities": 16,
+          "scopes": {
+            "municipality": 10,
+            "regional": 3,
+            "organization": 10,
+            "prefecture": 1
+          }
+        },
+        {
+          "code": "07",
+          "prefecture": "福島県",
+          "advertisedArchiveRecords": 55,
+          "acquiredUniqueArchiveIds": 55,
+          "directoryItems": 38,
+          "municipalityExplicitItems": 32,
+          "prefectureOnlyItems": 6,
+          "uniqueExplicitMunicipalityLocalities": 26,
+          "scopes": {
+            "municipality": 27,
+            "organization": 7,
+            "prefecture": 2,
+            "regional": 2
+          }
+        },
+        {
+          "code": "08",
+          "prefecture": "茨城県",
+          "advertisedArchiveRecords": 67,
+          "acquiredUniqueArchiveIds": 67,
+          "directoryItems": 49,
+          "municipalityExplicitItems": 43,
+          "prefectureOnlyItems": 6,
+          "uniqueExplicitMunicipalityLocalities": 34,
+          "scopes": {
+            "organization": 16,
+            "municipality": 28,
+            "regional": 4,
+            "prefecture": 1
+          }
+        },
+        {
+          "code": "09",
+          "prefecture": "栃木県",
+          "advertisedArchiveRecords": 70,
+          "acquiredUniqueArchiveIds": 70,
+          "directoryItems": 37,
+          "municipalityExplicitItems": 25,
+          "prefectureOnlyItems": 12,
+          "uniqueExplicitMunicipalityLocalities": 21,
+          "scopes": {
+            "municipality": 16,
+            "organization": 16,
+            "prefecture": 1,
+            "regional": 4
+          }
+        },
+        {
+          "code": "10",
+          "prefecture": "群馬県",
+          "advertisedArchiveRecords": 73,
+          "acquiredUniqueArchiveIds": 73,
+          "directoryItems": 36,
+          "municipalityExplicitItems": 29,
+          "prefectureOnlyItems": 7,
+          "uniqueExplicitMunicipalityLocalities": 21,
+          "scopes": {
+            "organization": 11,
+            "municipality": 22,
+            "prefecture": 1,
+            "regional": 2
+          }
+        },
+        {
+          "code": "11",
+          "prefecture": "埼玉県",
+          "advertisedArchiveRecords": 191,
+          "acquiredUniqueArchiveIds": 191,
+          "directoryItems": 103,
+          "municipalityExplicitItems": 86,
+          "prefectureOnlyItems": 17,
+          "uniqueExplicitMunicipalityLocalities": 58,
+          "scopes": {
+            "organization": 26,
+            "municipality": 67,
+            "regional": 8,
+            "prefecture": 2
+          }
+        },
+        {
+          "code": "12",
+          "prefecture": "千葉県",
+          "advertisedArchiveRecords": 137,
+          "acquiredUniqueArchiveIds": 137,
+          "directoryItems": 77,
+          "municipalityExplicitItems": 57,
+          "prefectureOnlyItems": 20,
+          "uniqueExplicitMunicipalityLocalities": 47,
+          "scopes": {
+            "regional": 15,
+            "municipality": 43,
+            "organization": 18,
+            "prefecture": 1
+          }
+        },
+        {
+          "code": "13",
+          "prefecture": "東京都",
+          "advertisedArchiveRecords": 703,
+          "acquiredUniqueArchiveIds": 703,
+          "directoryItems": 95,
+          "municipalityExplicitItems": 55,
+          "prefectureOnlyItems": 40,
+          "uniqueExplicitMunicipalityLocalities": 37,
+          "scopes": {
+            "municipality": 34,
+            "organization": 47,
+            "regional": 14
+          }
+        },
+        {
+          "code": "14",
+          "prefecture": "神奈川県",
+          "advertisedArchiveRecords": 170,
+          "acquiredUniqueArchiveIds": 170,
+          "directoryItems": 65,
+          "municipalityExplicitItems": 49,
+          "prefectureOnlyItems": 16,
+          "uniqueExplicitMunicipalityLocalities": 31,
+          "scopes": {
+            "municipality": 34,
+            "organization": 25,
+            "regional": 6
+          }
+        },
+        {
+          "code": "15",
+          "prefecture": "新潟県",
+          "advertisedArchiveRecords": 73,
+          "acquiredUniqueArchiveIds": 73,
+          "directoryItems": 46,
+          "municipalityExplicitItems": 28,
+          "prefectureOnlyItems": 18,
+          "uniqueExplicitMunicipalityLocalities": 17,
+          "scopes": {
+            "organization": 25,
+            "municipality": 11,
+            "regional": 10
+          }
+        },
+        {
+          "code": "16",
+          "prefecture": "富山県",
+          "advertisedArchiveRecords": 36,
+          "acquiredUniqueArchiveIds": 36,
+          "directoryItems": 17,
+          "municipalityExplicitItems": 15,
+          "prefectureOnlyItems": 2,
+          "uniqueExplicitMunicipalityLocalities": 9,
+          "scopes": {
+            "municipality": 10,
+            "organization": 4,
+            "regional": 3
+          }
+        },
+        {
+          "code": "17",
+          "prefecture": "石川県",
+          "advertisedArchiveRecords": 39,
+          "acquiredUniqueArchiveIds": 39,
+          "directoryItems": 25,
+          "municipalityExplicitItems": 17,
+          "prefectureOnlyItems": 8,
+          "uniqueExplicitMunicipalityLocalities": 12,
+          "scopes": {
+            "organization": 8,
+            "municipality": 14,
+            "regional": 3
+          }
+        },
+        {
+          "code": "18",
+          "prefecture": "福井県",
+          "advertisedArchiveRecords": 25,
+          "acquiredUniqueArchiveIds": 25,
+          "directoryItems": 13,
+          "municipalityExplicitItems": 10,
+          "prefectureOnlyItems": 3,
+          "uniqueExplicitMunicipalityLocalities": 8,
+          "scopes": {
+            "municipality": 3,
+            "regional": 4,
+            "organization": 6
+          }
+        },
+        {
+          "code": "19",
+          "prefecture": "山梨県",
+          "advertisedArchiveRecords": 28,
+          "acquiredUniqueArchiveIds": 28,
+          "directoryItems": 13,
+          "municipalityExplicitItems": 11,
+          "prefectureOnlyItems": 2,
+          "uniqueExplicitMunicipalityLocalities": 11,
+          "scopes": {
+            "organization": 6,
+            "regional": 1,
+            "municipality": 6
+          }
+        },
+        {
+          "code": "20",
+          "prefecture": "長野県",
+          "advertisedArchiveRecords": 118,
+          "acquiredUniqueArchiveIds": 118,
+          "directoryItems": 67,
+          "municipalityExplicitItems": 53,
+          "prefectureOnlyItems": 14,
+          "uniqueExplicitMunicipalityLocalities": 45,
+          "scopes": {
+            "municipality": 35,
+            "organization": 24,
+            "regional": 7,
+            "prefecture": 1
+          }
+        },
+        {
+          "code": "21",
+          "prefecture": "岐阜県",
+          "advertisedArchiveRecords": 82,
+          "acquiredUniqueArchiveIds": 82,
+          "directoryItems": 49,
+          "municipalityExplicitItems": 37,
+          "prefectureOnlyItems": 12,
+          "uniqueExplicitMunicipalityLocalities": 23,
+          "scopes": {
+            "municipality": 21,
+            "organization": 17,
+            "regional": 10,
+            "prefecture": 1
+          }
+        },
+        {
+          "code": "22",
+          "prefecture": "静岡県",
+          "advertisedArchiveRecords": 103,
+          "acquiredUniqueArchiveIds": 103,
+          "directoryItems": 47,
+          "municipalityExplicitItems": 33,
+          "prefectureOnlyItems": 14,
+          "uniqueExplicitMunicipalityLocalities": 23,
+          "scopes": {
+            "municipality": 20,
+            "organization": 23,
+            "regional": 4
+          }
+        },
+        {
+          "code": "23",
+          "prefecture": "愛知県",
+          "advertisedArchiveRecords": 236,
+          "acquiredUniqueArchiveIds": 236,
+          "directoryItems": 105,
+          "municipalityExplicitItems": 82,
+          "prefectureOnlyItems": 23,
+          "uniqueExplicitMunicipalityLocalities": 46,
+          "scopes": {
+            "organization": 49,
+            "municipality": 46,
+            "regional": 9,
+            "prefecture": 1
+          }
+        },
+        {
+          "code": "24",
+          "prefecture": "三重県",
+          "advertisedArchiveRecords": 77,
+          "acquiredUniqueArchiveIds": 77,
+          "directoryItems": 40,
+          "municipalityExplicitItems": 29,
+          "prefectureOnlyItems": 11,
+          "uniqueExplicitMunicipalityLocalities": 19,
+          "scopes": {
+            "regional": 5,
+            "organization": 18,
+            "municipality": 16,
+            "prefecture": 1
+          }
+        },
+        {
+          "code": "25",
+          "prefecture": "滋賀県",
+          "advertisedArchiveRecords": 72,
+          "acquiredUniqueArchiveIds": 72,
+          "directoryItems": 37,
+          "municipalityExplicitItems": 28,
+          "prefectureOnlyItems": 9,
+          "uniqueExplicitMunicipalityLocalities": 14,
+          "scopes": {
+            "organization": 21,
+            "municipality": 9,
+            "regional": 7
+          }
+        },
+        {
+          "code": "26",
+          "prefecture": "京都府",
+          "advertisedArchiveRecords": 113,
+          "acquiredUniqueArchiveIds": 113,
+          "directoryItems": 55,
+          "municipalityExplicitItems": 35,
+          "prefectureOnlyItems": 20,
+          "uniqueExplicitMunicipalityLocalities": 20,
+          "scopes": {
+            "regional": 8,
+            "municipality": 15,
+            "organization": 31,
+            "prefecture": 1
+          }
+        },
+        {
+          "code": "27",
+          "prefecture": "大阪府",
+          "advertisedArchiveRecords": 282,
+          "acquiredUniqueArchiveIds": 282,
+          "directoryItems": 98,
+          "municipalityExplicitItems": 74,
+          "prefectureOnlyItems": 24,
+          "uniqueExplicitMunicipalityLocalities": 51,
+          "scopes": {
+            "organization": 37,
+            "municipality": 55,
+            "regional": 6
+          }
+        },
+        {
+          "code": "28",
+          "prefecture": "兵庫県",
+          "advertisedArchiveRecords": 139,
+          "acquiredUniqueArchiveIds": 139,
+          "directoryItems": 58,
+          "municipalityExplicitItems": 42,
+          "prefectureOnlyItems": 16,
+          "uniqueExplicitMunicipalityLocalities": 28,
+          "scopes": {
+            "municipality": 24,
+            "organization": 26,
+            "prefecture": 1,
+            "regional": 7
+          }
+        },
+        {
+          "code": "29",
+          "prefecture": "奈良県",
+          "advertisedArchiveRecords": 52,
+          "acquiredUniqueArchiveIds": 52,
+          "directoryItems": 30,
+          "municipalityExplicitItems": 26,
+          "prefectureOnlyItems": 4,
+          "uniqueExplicitMunicipalityLocalities": 19,
+          "scopes": {
+            "municipality": 20,
+            "organization": 8,
+            "regional": 2
+          }
+        },
+        {
+          "code": "30",
+          "prefecture": "和歌山県",
+          "advertisedArchiveRecords": 52,
+          "acquiredUniqueArchiveIds": 52,
+          "directoryItems": 37,
+          "municipalityExplicitItems": 24,
+          "prefectureOnlyItems": 13,
+          "uniqueExplicitMunicipalityLocalities": 19,
+          "scopes": {
+            "regional": 8,
+            "municipality": 13,
+            "organization": 16
+          }
+        },
+        {
+          "code": "31",
+          "prefecture": "鳥取県",
+          "advertisedArchiveRecords": 22,
+          "acquiredUniqueArchiveIds": 22,
+          "directoryItems": 14,
+          "municipalityExplicitItems": 13,
+          "prefectureOnlyItems": 1,
+          "uniqueExplicitMunicipalityLocalities": 9,
+          "scopes": {
+            "municipality": 9,
+            "organization": 3,
+            "regional": 1,
+            "prefecture": 1
+          }
+        },
+        {
+          "code": "32",
+          "prefecture": "島根県",
+          "advertisedArchiveRecords": 34,
+          "acquiredUniqueArchiveIds": 34,
+          "directoryItems": 20,
+          "municipalityExplicitItems": 13,
+          "prefectureOnlyItems": 7,
+          "uniqueExplicitMunicipalityLocalities": 10,
+          "scopes": {
+            "organization": 8,
+            "regional": 1,
+            "municipality": 11
+          }
+        },
+        {
+          "code": "33",
+          "prefecture": "岡山県",
+          "advertisedArchiveRecords": 74,
+          "acquiredUniqueArchiveIds": 74,
+          "directoryItems": 36,
+          "municipalityExplicitItems": 28,
+          "prefectureOnlyItems": 8,
+          "uniqueExplicitMunicipalityLocalities": 18,
+          "scopes": {
+            "organization": 8,
+            "municipality": 25,
+            "regional": 3
+          }
+        },
+        {
+          "code": "34",
+          "prefecture": "広島県",
+          "advertisedArchiveRecords": 66,
+          "acquiredUniqueArchiveIds": 66,
+          "directoryItems": 29,
+          "municipalityExplicitItems": 16,
+          "prefectureOnlyItems": 13,
+          "uniqueExplicitMunicipalityLocalities": 12,
+          "scopes": {
+            "organization": 17,
+            "municipality": 10,
+            "regional": 2
+          }
+        },
+        {
+          "code": "35",
+          "prefecture": "山口県",
+          "advertisedArchiveRecords": 37,
+          "acquiredUniqueArchiveIds": 37,
+          "directoryItems": 22,
+          "municipalityExplicitItems": 16,
+          "prefectureOnlyItems": 6,
+          "uniqueExplicitMunicipalityLocalities": 10,
+          "scopes": {
+            "organization": 9,
+            "municipality": 7,
+            "prefecture": 1,
+            "regional": 5
+          }
+        },
+        {
+          "code": "36",
+          "prefecture": "徳島県",
+          "advertisedArchiveRecords": 33,
+          "acquiredUniqueArchiveIds": 33,
+          "directoryItems": 20,
+          "municipalityExplicitItems": 15,
+          "prefectureOnlyItems": 5,
+          "uniqueExplicitMunicipalityLocalities": 15,
+          "scopes": {
+            "municipality": 10,
+            "organization": 6,
+            "prefecture": 1,
+            "regional": 3
+          }
+        },
+        {
+          "code": "37",
+          "prefecture": "香川県",
+          "advertisedArchiveRecords": 34,
+          "acquiredUniqueArchiveIds": 34,
+          "directoryItems": 18,
+          "municipalityExplicitItems": 10,
+          "prefectureOnlyItems": 8,
+          "uniqueExplicitMunicipalityLocalities": 9,
+          "scopes": {
+            "organization": 8,
+            "regional": 3,
+            "municipality": 7
+          }
+        },
+        {
+          "code": "38",
+          "prefecture": "愛媛県",
+          "advertisedArchiveRecords": 69,
+          "acquiredUniqueArchiveIds": 69,
+          "directoryItems": 37,
+          "municipalityExplicitItems": 28,
+          "prefectureOnlyItems": 9,
+          "uniqueExplicitMunicipalityLocalities": 16,
+          "scopes": {
+            "organization": 16,
+            "municipality": 14,
+            "regional": 6,
+            "prefecture": 1
+          }
+        },
+        {
+          "code": "39",
+          "prefecture": "高知県",
+          "advertisedArchiveRecords": 38,
+          "acquiredUniqueArchiveIds": 38,
+          "directoryItems": 16,
+          "municipalityExplicitItems": 10,
+          "prefectureOnlyItems": 6,
+          "uniqueExplicitMunicipalityLocalities": 9,
+          "scopes": {
+            "organization": 6,
+            "municipality": 7,
+            "regional": 3
+          }
+        },
+        {
+          "code": "40",
+          "prefecture": "福岡県",
+          "advertisedArchiveRecords": 140,
+          "acquiredUniqueArchiveIds": 140,
+          "directoryItems": 60,
+          "municipalityExplicitItems": 51,
+          "prefectureOnlyItems": 9,
+          "uniqueExplicitMunicipalityLocalities": 38,
+          "scopes": {
+            "municipality": 34,
+            "organization": 21,
+            "prefecture": 1,
+            "regional": 4
+          }
+        },
+        {
+          "code": "41",
+          "prefecture": "佐賀県",
+          "advertisedArchiveRecords": 35,
+          "acquiredUniqueArchiveIds": 35,
+          "directoryItems": 26,
+          "municipalityExplicitItems": 18,
+          "prefectureOnlyItems": 8,
+          "uniqueExplicitMunicipalityLocalities": 11,
+          "scopes": {
+            "organization": 13,
+            "municipality": 9,
+            "regional": 4
+          }
+        },
+        {
+          "code": "42",
+          "prefecture": "長崎県",
+          "advertisedArchiveRecords": 56,
+          "acquiredUniqueArchiveIds": 56,
+          "directoryItems": 30,
+          "municipalityExplicitItems": 22,
+          "prefectureOnlyItems": 8,
+          "uniqueExplicitMunicipalityLocalities": 13,
+          "scopes": {
+            "organization": 9,
+            "municipality": 17,
+            "prefecture": 1,
+            "regional": 3
+          }
+        },
+        {
+          "code": "43",
+          "prefecture": "熊本県",
+          "advertisedArchiveRecords": 47,
+          "acquiredUniqueArchiveIds": 47,
+          "directoryItems": 27,
+          "municipalityExplicitItems": 18,
+          "prefectureOnlyItems": 9,
+          "uniqueExplicitMunicipalityLocalities": 16,
+          "scopes": {
+            "municipality": 15,
+            "regional": 1,
+            "prefecture": 2,
+            "organization": 9
+          }
+        },
+        {
+          "code": "44",
+          "prefecture": "大分県",
+          "advertisedArchiveRecords": 27,
+          "acquiredUniqueArchiveIds": 27,
+          "directoryItems": 14,
+          "municipalityExplicitItems": 8,
+          "prefectureOnlyItems": 6,
+          "uniqueExplicitMunicipalityLocalities": 7,
+          "scopes": {
+            "regional": 2,
+            "municipality": 4,
+            "organization": 7,
+            "prefecture": 1
+          }
+        },
+        {
+          "code": "45",
+          "prefecture": "宮崎県",
+          "advertisedArchiveRecords": 34,
+          "acquiredUniqueArchiveIds": 34,
+          "directoryItems": 27,
+          "municipalityExplicitItems": 19,
+          "prefectureOnlyItems": 8,
+          "uniqueExplicitMunicipalityLocalities": 15,
+          "scopes": {
+            "municipality": 9,
+            "organization": 14,
+            "regional": 4
+          }
+        },
+        {
+          "code": "46",
+          "prefecture": "鹿児島県",
+          "advertisedArchiveRecords": 51,
+          "acquiredUniqueArchiveIds": 51,
+          "directoryItems": 24,
+          "municipalityExplicitItems": 18,
+          "prefectureOnlyItems": 6,
+          "uniqueExplicitMunicipalityLocalities": 18,
+          "scopes": {
+            "municipality": 13,
+            "prefecture": 2,
+            "regional": 3,
+            "organization": 6
+          }
+        },
+        {
+          "code": "47",
+          "prefecture": "沖縄県",
+          "advertisedArchiveRecords": 27,
+          "acquiredUniqueArchiveIds": 27,
+          "directoryItems": 18,
+          "municipalityExplicitItems": 17,
+          "prefectureOnlyItems": 1,
+          "uniqueExplicitMunicipalityLocalities": 16,
+          "scopes": {
+            "municipality": 10,
+            "organization": 7,
+            "regional": 1
+          }
+        }
+      ],
+      "thresholdChecks": {
+        "minimum1000": true,
+        "all47Prefectures": true,
+        "archiveIndexCountsEqualAcquisitionForAll47": true,
+        "allMustFindAliasesResolveExactPlace": true,
+        "nationalCommercialCounterexampleExcluded": true,
+        "noImageFields": true,
+        "prefecturalInstitutionsNotWholePrefectureMascots": true,
+        "native47MergeRequired": true
+      }
+    },
+    "confidenceChecklist": {
+      "municipalityEvidence": "Explicit exact municipal affiliation in organizer listing or structured association birthplace/direct local-character claim; per-row basis in item-provenance.json.",
+      "prefectureOnlyEvidence": "Organizer category plus explicitly geographic local organization affiliation; municipality withheld.",
+      "governmentAppointment": "Only four curated records carry explicit appointmentStatus on the item. Other government-affiliation-listed flags describe organizer affiliation, not independently researched appointments.",
+      "aliases": "Only names visibly supplied by source titles, profile introductory name statements, official publisher Roman spelling or separately verified Chinese publisher articles. No generated romanization or translated character names.",
+      "geographicScope": "Municipal scope describes geography; organization scope distinguishes local/private institutions and prefectural departments. Funassyi is regional/private-unofficial.",
+      "historicalSource": "Archive affiliations may be historic; current activity and full municipal census are not asserted."
+    },
+    "nativeMerge": "Retain native 47 as canonical rows and original article anchors; merge external aliases and source URLs into native rows when canonical name+prefecture matches. Do not discard 熊本熊 / 彥根貓 aliases during dedup. Preserve different actual owners/localities for generic same-name characters."
+  }
+}

@@ -2,7 +2,7 @@ import './prefecture-atlas.css';
 import {PREFECTURES, REGIONS, prefectureByCode, type Prefecture} from './regions';
 import {backToDirectory, backToPlace} from './directory-context';
 import {PREF_GEOMETRY, MAP_FRAME} from './prefecture-geometry';
-import {prepareAtlasLabels} from './atlas-labels';
+import {PREFECTURE_LABELS} from './prefecture-labels';
 import {bindAtlasViewport, type AtlasView} from './atlas-viewport';
 import {bindPrefecturePicker} from './atlas-pref-picker';
 import {bindAtlasFullscreen} from './atlas-fullscreen';
@@ -14,7 +14,6 @@ type Bounds = [number,number,number,number];
 const allBounds:Bounds=[0,0,MAP_FRAME.width,MAP_FRAME.height];
 const palette=['#a6cdb2','#f1b5a2','#e5ce88','#a8c8e4'];
 const areas=REGIONS.filter(r=>r.id!=='hokkaido'); // Single-prefecture views already live in the picker.
-const names=PREFECTURES.map(p=>({code:p.code,name:p.code==='01'?p.zh:p.zh.replace(/[都府縣]$/,'')}));
 const mounted=new WeakMap<HTMLElement,()=>void>();
 const rounded=(v:number)=>Number(v.toFixed(4));
 const regionBounds=new Map(areas.map(r=>{
@@ -32,26 +31,27 @@ export function mountPrefectureAtlas(root:HTMLElement,params:URLSearchParams):vo
   let scope:string=restore&&(oldScope==='free'||oldScope==='all'||prefectureByCode(oldScope)||regionBounds.has(oldScope))?oldScope:'all';
   let selected=prefectureByCode(scope)??(restore?prefectureByCode(state.selected):undefined)??origin;
   const shape=(p:Prefecture)=>{
-    const g=PREF_GEOMETRY[p.code],active=p===selected;
-    return `<a class="pa-shape-link${active?' is-chosen':''}" href="${esc(backToPlace(p,params))}" data-map-code="${p.code}" aria-label="${esc(p.zh)}${active?'，目前查看':''}，開啟縣內頁"><title>${esc(p.zh)}</title><path class="pa-shape" fill="${selected?(active?'#df9656':'#fff'):palette[g.color]}" d="${g.d}" vector-effect="non-scaling-stroke"/></a>`;
+    const g=PREF_GEOMETRY[p.code],active=p===selected,l=PREFECTURE_LABELS[p.code];
+    const glyphs=Array.from(p.zh);
+    const content=l.vertical?glyphs.map((c,i)=>`<tspan x="${l.x}" y="${l.y+(i-(glyphs.length-1)/2)*l.font*.94}">${esc(c)}</tspan>`).join(''):esc(p.zh);
+    const label=`<text class="pa-name${active?' is-chosen':''}" data-map-code="${p.code}" x="${l.x}" y="${l.y}" font-size="${l.font}" text-anchor="middle" dominant-baseline="central"${l.angle?` transform="rotate(${l.angle} ${l.x} ${l.y})"`:''} aria-hidden="true">${content}</text>`;
+    return `<a class="pa-shape-link${active?' is-chosen':''}" href="${esc(backToPlace(p,params))}" data-map-code="${p.code}" aria-label="${esc(p.zh)}${active?'，目前查看':''}，開啟縣內頁"><title>${esc(p.zh)}</title><path class="pa-shape" fill="${selected?(active?'#df9656':'#fff'):p.code==='01'?'#82b58e':palette[g.color]}" d="${g.d}" vector-effect="non-scaling-stroke"/>${label}</a>`;
   };
   const [ix,iy,iw,ih]=MAP_FRAME.okinawa;
   root.innerHTML=`<section class="pa-atlas" aria-labelledby="pa-title">
     <div class="pa-heading"><h1 id="pa-title">都道府縣位置圖</h1><a class="pa-directory" href="${esc(backToDirectory(origin,params))}">${icon('list',17)}文字目錄</a></div>
     <div class="pa-sheet"><div class="pa-toolbar" role="group" aria-label="位置圖工具"><div class="pa-picker"></div><div class="pa-actions"><div class="pa-zoom" role="group" aria-label="地圖縮放"><button type="button" class="pa-out" aria-label="縮小地圖" title="縮小">−</button><button type="button" class="pa-in" aria-label="放大地圖" title="放大">+</button></div><button type="button" class="pa-reset" hidden aria-label="還原日本全圖">全圖</button><button type="button" class="pa-fullscreen">全螢幕</button></div></div>
-      <svg class="pa-svg${selected?' pa-locator':''}" xmlns="http://www.w3.org/2000/svg" role="group" tabindex="0" aria-labelledby="pa-svg-title pa-svg-desc"><title id="pa-svg-title">日本都道府縣位置圖</title><desc id="pa-svg-desc">選單可定位都道府縣。雙指或加減鍵縮放，方向鍵移動。縣名只在縣界內夠位時出現。點縣可開啟內頁。</desc><g class="pa-world"><rect class="pa-inset" x="${ix}" y="${iy}" width="${iw}" height="${ih}" rx="4" vector-effect="non-scaling-stroke"/>${PREFECTURES.filter(p=>p!==selected).map(shape).join('')}${selected?shape(selected):''}</g><g class="pa-names" aria-hidden="true" pointer-events="none"></g></svg>
+      <svg class="pa-svg${selected?' pa-locator':''}" xmlns="http://www.w3.org/2000/svg" role="group" tabindex="0" aria-labelledby="pa-svg-title pa-svg-desc"><title id="pa-svg-title">日本都道府縣位置圖</title><desc id="pa-svg-desc">全圖顯示全部47個都道府縣名稱。選單可定位都道府縣。雙指或加減鍵縮放，方向鍵移動。點縣或縣名可開啟內頁。</desc><g class="pa-world"><rect class="pa-inset" x="${ix}" y="${iy}" width="${iw}" height="${ih}" rx="4" vector-effect="non-scaling-stroke"/>${PREFECTURES.filter(p=>p!==selected).map(shape).join('')}${selected?shape(selected):''}</g></svg>
       <p class="pa-sr pa-status" role="status" aria-live="polite" aria-atomic="true"></p>
     </div><div class="pa-foot"><p class="pa-note"><span class="pa-touch">雙指縮放，單指拖動。</span><span class="pa-mouse">滾輪縮放，拖動地圖。</span>點縣可看詳情。沖繩以小框另示。</p>
       <details class="pa-more"><summary>按地區查看</summary><label class="pa-view">地區 <select aria-label="選擇地區範圍"><option value="" disabled>選擇地區</option>${areas.map(r=>`<option value="${r.id}">${esc(r.id==='kyushu'?'九州':r.label)}</option>`).join('')}</select></label></details>
       ${origin?`<div class="pa-origin"><button class="pa-locate" type="button">定位${esc(origin.zh)}</button><a class="pa-back" href="${esc(backToPlace(origin,params))}">返回${esc(origin.zh)}內頁 ${icon('right',15)}</a></div>`:''}</div></section>`;
   const get=<T extends Element>(s:string)=>root.querySelector<T>(s)!;
   const sheet=get<HTMLElement>('.pa-sheet'),toolbar=get<HTMLElement>('.pa-toolbar');
-  const svg=get<SVGSVGElement>('.pa-svg'),world=get<SVGGElement>('.pa-world'),layer=get<SVGGElement>('.pa-names');
+  const svg=get<SVGSVGElement>('.pa-svg'),world=get<SVGGElement>('.pa-world');
   const region=get<HTMLSelectElement>('.pa-view select'),inBtn=get<HTMLButtonElement>('.pa-in'),outBtn=get<HTMLButtonElement>('.pa-out'),reset=get<HTMLButtonElement>('.pa-reset'),status=get<HTMLElement>('.pa-status');
   const shapes=new Map(Array.from(world.querySelectorAll<SVGAElement>('.pa-shape-link')).map(a=>[a.dataset.mapCode!,a]));
-  const texts=new Map(names.map(p=>{
-    const t=document.createElementNS('http://www.w3.org/2000/svg','text');t.setAttribute('class','pa-name'+(p.code===selected?.code?' is-chosen':''));t.dataset.mapCode=p.code;t.textContent=p.name;t.setAttribute('text-anchor','middle');t.setAttribute('dominant-baseline','central');t.style.display='none';layer.append(t);return [p.code,t] as const;
-  }));
+  const texts=new Map(Array.from(world.querySelectorAll<SVGTextElement>('.pa-name')).map(t=>[t.dataset.mapCode!,t]));
   const picker=bindPrefecturePicker(get('.pa-picker'),go);
   function highlight(pref:Prefecture){
     if(pref===selected)return;
@@ -84,38 +84,22 @@ export function mountPrefectureAtlas(root:HTMLElement,params:URLSearchParams):vo
   let national:AtlasView={k:1,cx:340,cy:350};
   const isGlobal=(v:AtlasView)=>Math.abs(v.k/minK-1)<.002&&Math.abs(v.cx-national.cx)<1&&Math.abs(v.cy-national.cy)<1;
   // Read static overlay boxes only on layout, never inside a drag/pinch frame.
-  type ScreenBox={l:number,t:number,r:number,b:number};
-  let overlays:ScreenBox[]=[];
-  let font=0,placeNames:ReturnType<typeof prepareAtlasLabels>;
-  const visible=new Set<string>();let lastK=NaN,lastTx=NaN,lastTy=NaN;
+  let lastK=NaN,lastTx=NaN,lastTy=NaN;
   let paintFrame=0,latest:AtlasView|null=null;
   function measureFurniture(base:DOMRect){
     const rect=(el:Element)=>{const b=el.getBoundingClientRect();return {l:b.left-base.left,t:b.top-base.top,r:b.right-base.left,b:b.bottom-base.top};};
-    overlays=[get('.pa-picker-toggle'),get('.pa-actions')].map(rect);
     const cs=getComputedStyle(toolbar);
     side=Math.max(7,parseFloat(cs.left)||0,parseFloat(cs.right)||0);floor=Math.max(7,parseFloat(getComputedStyle(sheet).getPropertyValue('--pa-floor'))||0);
     roof=Math.max(0,rect(toolbar).b||44)+6;
-    const level=document.documentElement.dataset.readingSize;
-    const normalFont=width>=650?17:15;
-    const nextFont=level==='xl'?19:level==='small'?normalFont-2:normalFont;
-    if(nextFont!==font){font=nextFont;placeNames=prepareAtlasLabels(names,font);layer.style.fontSize=`${font}px`;}
   }
   function paint(v:AtlasView){
-    const {k,cx,cy}=v,tx=width/2-cx*k,ty=height/2-cy*k,scaleChanged=k!==lastK;
-    if(scaleChanged||tx!==lastTx||ty!==lastTy){world.setAttribute('transform',`matrix(${k} 0 0 ${k} ${tx} ${ty})`);layer.setAttribute('transform',`translate(${tx} ${ty})`);}
+    const {k,cx,cy}=v,tx=width/2-cx*k,ty=height/2-cy*k;
+    // One camera matrix for land AND names: no fixed-pixel labels or visibility thresholds.
+    if(k!==lastK||tx!==lastTx||ty!==lastTy)world.setAttribute('transform',`matrix(${k} 0 0 ${k} ${tx} ${ty})`);
     lastK=k;lastTx=tx;lastTy=ty;
     for(const [key,value] of [['scale',k],['zoom',k/minK],['cx',cx],['cy',cy]] as const){const text=String(rounded(value));if(svg.dataset[key]!==text)svg.dataset[key]=text;}
     const global=isGlobal(v);inBtn.disabled=k>=maxK-.0001;outBtn.disabled=k<=minK+.0001;
     if(reset.hidden!==global)reset.hidden=global;
-    const shown=new Set<string>();
-    for(const l of placeNames({x:-tx/k,y:-ty/k,width:width/k,height:height/k,scale:k})){
-      const x=tx+l.x*k,y=ty+l.y*k,hw=l.width*k/2,hh=l.height*k/2;
-      if(overlays.some(c=>x+hw>c.l&&x-hw<c.r&&y+hh>c.t&&y-hh<c.b))continue;
-      shown.add(l.code);const t=texts.get(l.code)!,wasVisible=visible.has(l.code);
-      if(!wasVisible||scaleChanged){t.setAttribute('x',String(l.x*k));t.setAttribute('y',String(l.y*k));}if(!wasVisible)t.style.display='';
-    }
-    for(const code of visible)if(!shown.has(code))texts.get(code)!.style.display='none';
-    visible.clear();for(const code of shown)visible.add(code);
   }
   function discardPaint(){if(paintFrame)window.cancelAnimationFrame(paintFrame);paintFrame=0;latest=null;}
   function draw(v:AtlasView,continuous=false){

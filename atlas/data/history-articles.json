@@ -1,0 +1,618 @@
+[
+  {
+    "key": "amano",
+    "code": "45",
+    "kind": "guide",
+    "title": "天岩戶神社",
+    "heading": "高千穗町：天岩戶神話與夜神樂",
+    "paragraphs": [
+      "宮崎縣高千穗町岩戶的天岩戶神社，東、西本宮隔着岩戶川相望。西本宮奉岩洞為御神體，傳為天照大神藏身處；上游約五百米的天安河原另傳是眾神議事之地，兩處承載不同傳說。",
+      "《古事記》神話中，天照大神畏懼弟弟須佐之男的暴行而藏入岩戶，天地陷入黑暗。天鈿女命踏桶起舞，引得眾神大笑；天照好奇開門，眾神展示鏡子，她探身看自己的倒影，手力男神把她拉出，光明才重返天地。",
+      "高千穗夜神樂是集落迎請氏神到民家或公民館，通宵奉納三十三番的神事。近天明的「岩戶五番」演出尋洞、鈿女起舞與開戶；神社是傳說中的祭祀地點，夜神樂則由居民傳承，高千穗神社全年四番展演另有安排。"
+    ],
+    "sources": [
+      {
+        "sourceLabel": "天岩戶神社官方｜御由緒與天安河原宮",
+        "url": "https://amanoiwato-jinja.jp/pages/6/"
+      },
+      {
+        "sourceLabel": "天岩戶神社官方｜參拜範圍",
+        "url": "https://amanoiwato-jinja.jp/pages/19/"
+      },
+      {
+        "sourceLabel": "天岩戶神社官方｜所在地",
+        "url": "https://amanoiwato-jinja.jp/pages/10/"
+      },
+      {
+        "sourceLabel": "國學院大學古事記學｜天の石屋①",
+        "url": "https://kojiki.kokugakuin.ac.jp/kojiki/%E5%A4%A9%E3%81%AE%E7%9F%B3%E5%B1%8B%E2%91%A0/"
+      }
+    ],
+    "archaeology": false,
+    "photos": [],
+    "existingPhotoUrls": [
+      "/photos/extra-45-789090957655.webp"
+    ]
+  },
+  {
+    "key": "daisen",
+    "code": "27",
+    "kind": "guide",
+    "title": "大仙陵古墳：從空中看大阪的前方後圓墳",
+    "heading": "堺市大仙陵古墳：前方後圓的巨大王墓",
+    "paragraphs": [
+      "大阪府堺市大仙町的大仙陵古墳，從上空看呈鎖匙孔形：南側前方部呈方形，北側後方部呈圓形，稱為「前方後圓墳」。官方列出的墳丘長約486米，連同三重護濠則長約840米，兩個數字量度的範圍不同。",
+      "古墳估計建於五世紀中葉，屬古墳時代，巨大的土丘反映當時統治者調動人力的能力。宮內廳將它定為仁德天皇陵並負責管理；堺市博物館指出，實際埋葬者的身份至今仍未確定。",
+      "大仙陵古墳是百舌鳥・古市古墳群的一部分，這組共49座古墳於2019年列入聯合國教科文組織世界遺產。陵內不開放，可沿護濠外的周遊路觀看；垂直航拍才容易看清方形與圓形相連的完整輪廓。"
+    ],
+    "sources": [
+      {
+        "sourceLabel": "堺市博物館｜仁德天皇陵古墳百科",
+        "url": "https://www.city.sakai.lg.jp/kanko/hakubutsukan/collection/mozukofungun/kofun.html"
+      },
+      {
+        "sourceLabel": "文化廳文化遺產Online｜仁德天皇陵、茶山及大安寺山",
+        "url": "https://online.bunka.go.jp/special_content/component/186"
+      },
+      {
+        "sourceLabel": "堺觀光Convention協會｜大仙陵古墳",
+        "url": "https://www.sakai-tcb.or.jp/spot/detail/126"
+      },
+      {
+        "sourceLabel": "堺市｜仁德天皇陵古墳",
+        "url": "https://www.city.sakai.lg.jp/kanko/sakai/keisho/romann/nintokutenno.html"
+      }
+    ],
+    "archaeology": true,
+    "photos": [
+      {
+        "article": {
+          "code": "27",
+          "kind": "guide",
+          "title": "大仙陵古墳：從空中看大阪的前方後圓墳",
+          "photo": {
+            "caption": "堺市大仙陵古墳垂直航拍，攝於2022年1月至3月；北向上，圓形後部在右上，方形前部在左下。出典：國土地理院「全國最新照片」；Manus拼接及裁切圖磚，PDL1.0。",
+            "alt": "大仙陵古墳被堺市街包圍，林木覆蓋的墳丘前方呈方形、後方呈圓形，外圍三重護濠完整可見，北向上。",
+            "author": "國土地理院（攝影及資料提供）；Manus（圖磚拼接及裁切）",
+            "url": "/photos/article-27-dd39672358659154.jpg",
+            "sourceUrl": "https://maps.gsi.go.jp/#18/34.563923/135.487296/&base=seamlessphoto&ls=seamlessphoto&disp=1",
+            "license": "公共數據使用規約 PDL 1.0",
+            "licenseUrl": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0",
+            "width": 1958,
+            "height": 2241,
+            "originalTitle": "全国最新写真（シームレス）｜大仙陵古墳｜簡易空中写真 2022年1月～3月"
+          },
+          "rights": {
+            "basis": "official",
+            "evidence": "實際官方圖磚由國土地理院seamlessphoto端點下載（90個z18圖磚，全部JPEG解碼成功）；原始逐塊URL及SHA256保存於aerial-geography.json，原始圖磚保存於tiles/。官方列表將seamlessphoto列於『基本測量成果以外で出典の記載のみで利用可能なもの』；https://www.gsi.go.jp/LAW/2930-index.html亦列『基本測量成果以外の地理院タイル（白地図、写真等）』依內容條款使用。內容條款https://www.gsi.go.jp/kikakuchousei/kikakuchousei40182.html採PDL1.0，允許署名複製、商用及改作，要求說明加工，不得冒稱官方原圖。PDL1.0第1.7.3亦明文允許依CC BY 4.0利用。官方拍攝諸元geojson在全幅位置標『簡易空中写真』『2022年1月～3月』，非地方公共團體或商業衛星資料；此處亦不在GRUS特殊署名區。已讀https://cyberjapandata.gsi.go.jp/legend/seamlessphoto_precaution.pdf，無本地額外第三方條件。僅按地理順序拼接並裁切整個墓域、JPEG重編碼，沒有旋轉、調色、繪畫或AI生成；已目視全幅輪廓、三重護濠及南側拜所，屬公開政府航拍，不涉及在禁止進入的墓域內拍攝。署名及加工聲明已放入caption。",
+            "termsUrl": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0",
+            "grantVerified": true
+          }
+        },
+        "distinct": true
+      }
+    ]
+  },
+  {
+    "key": "fuji",
+    "code": "22",
+    "kind": "guide",
+    "title": "富士山頂：淺間大社的土地與信仰",
+    "heading": "富士山頂上淺間大社奧宮：山頂信仰與土地權屬",
+    "paragraphs": [
+      "富士山頂上淺間大社奧宮位於富士宮登山路線的山頂出口，主祭木花之佐久夜毘賣命。本宮則在山麓富士宮市；吉田與須走路線上端另有久須志神社，屬奧宮末社，祭祀大名牟遲命與少彥名命。",
+      "家康以前，武田信玄與勝賴已向大社寄進神領。家康供奉的山麓社殿於1606年完成；山頂散錢優先取得權則見於1609年。八合目以上的支配權經1779年幕府裁許確認，歷史上分屬不同階段。",
+      "八合目以上土地曾被國有化，1974年最高裁判決後，於2004年向大社辦理返還，但測候所及登山道等土地被排除。山頂縣界仍未定；富士山跨山梨與靜岡，兩縣共同守護這片自然與文化資源。",
+      "山頂的舊富士山測候所建在國有地上。日本內閣在2020年答覆國會時，說明氣象廳曾公開招租測候所的部分房舍；出租的是政府建築，並非政府為登山客使用山頂而向神社交租。"
+    ],
+    "sources": [
+      {
+        "sourceLabel": "內閣答辯第137號｜2020年4月3日富士山頂與舊測候所",
+        "url": "https://www.shugiin.go.jp/internet/itdb_shitsumon.nsf/html/shitsumon/b201137.htm"
+      },
+      {
+        "sourceLabel": "富士宮市｜富士山本宮浅間大社",
+        "url": "https://www.city.fujinomiya.lg.jp/1015150000/p001616.html"
+      },
+      {
+        "sourceLabel": "靜岡縣文化財導航｜富士山本宮浅間大社",
+        "url": "https://www.pref.shizuoka.jp/kankosports/bunkageijutsu/bunkazai/1002825/1041003/1041889/1004987/1021571.html"
+      },
+      {
+        "sourceLabel": "富士宮市｜山頂の信仰遺跡群",
+        "url": "https://www.city.fujinomiya.lg.jp/1015150000/p001618.html"
+      }
+    ],
+    "archaeology": false,
+    "photos": [
+      {
+        "article": {
+          "code": "22",
+          "kind": "guide",
+          "title": "富士山頂：淺間大社的土地與信仰",
+          "photo": {
+            "caption": "富士宮路線山頂出口的淺間大社奧宮正面，舊木鳥居及火山石外牆；2011年8月攝。",
+            "alt": "富士山頂奧宮的風化木鳥居、紅色門框、火山石外牆及石燈籠。",
+            "author": "Saigen Jiro",
+            "url": "/photos/article-22-353d79af05437e04.jpg",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Okumiya_%28Sengen-taisha%29.JPG",
+            "license": "CC0 1.0",
+            "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+            "width": 1280,
+            "height": 959,
+            "originalTitle": "Okumiya (Sengen-taisha).JPG"
+          },
+          "rights": {
+            "basis": "open",
+            "evidence": "已開啟精確Commons原作頁及curid=27431274：Description富士山本宮浅間大社 奥宮；2011-08-01；Own work；Saigen Jiro本人明確採CC0 1.0。原圖3642×2730的官方下載受403阻擋，因此使用神社ファン逐圖署名『Saigen Jiro (Wikipedia CC0)』並直接連結同一curid的鏡像：https://jinjafan.jp/2200880/spots/1592/，實際img src https://jinjafan.jp/img/shrine/shizuoka/2200880/2200880_41.jpg，下載200、299516 bytes、1280×959。鏡像HTML保存okumiya-mirror.html；目視確認正面鳥居、奧宮匾額、石牆與燈籠，公開外部，無私密聖物或禁足地照片。本圖是2011年舊照，非當前鳥居狀態。鏡像的一般禁止轉載聲明沒有改變原攝影者已發布的CC0授權。",
+            "termsUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+          }
+        },
+        "distinct": true
+      },
+      {
+        "article": {
+          "code": "22",
+          "kind": "guide",
+          "title": "富士山頂：淺間大社的土地與信仰",
+          "photo": {
+            "caption": "吉田與須走路線上端的久須志神社（東北奧宮），可見石柱與神社正面；2011年8月攝。",
+            "alt": "富士山頂久須志神社的淺色立面、木門、狛犬及刻有東北奧宮名稱的石柱。",
+            "author": "Saigen Jiro",
+            "url": "/photos/article-22-afb672ff48a1b75d.jpg",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kusushi-jinja_%28Sengen-taisha%29.JPG",
+            "license": "CC0 1.0",
+            "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+            "width": 1280,
+            "height": 960,
+            "originalTitle": "Kusushi-jinja (Sengen-taisha).JPG"
+          },
+          "rights": {
+            "basis": "open",
+            "evidence": "精確Commons File頁Summary明列久須志神社 (富士山本宮浅間大社末社)、2011-08-01、Own work、Saigen Jiro；Licensing為本人CC0 1.0世界權利放棄。圖片搜尋Position 2取得官方1280px縮圖：https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Kusushi-jinja_%28Sengen-taisha%29.JPG/1280px-Kusushi-jinja_%28Sengen-taisha%29.JPG，已複製入專用目錄、解碼及目視；立面匾額可讀富士山頂東北奧宮，石柱亦標東北奧宮，符合原作描述及市政府路線位置。公開神社外部，非禁足地或私密聖物。本圖2011年舊照，不冒稱現況。",
+            "termsUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+          }
+        },
+        "distinct": true
+      }
+    ],
+    "related": [
+      {
+        "code": "19",
+        "kind": "guide",
+        "title": "精進湖子抱富士",
+        "text": "從精進湖看富士山，也可延伸認識山頂的淺間信仰與土地沿革。山頂詳文收於靜岡縣，同一座山的歷史從兩縣均可前往閱讀。",
+        "label": "閱讀富士山頂的淺間大社與土地沿革"
+      }
+    ]
+  },
+  {
+    "key": "inari",
+    "code": "11",
+    "kind": "guide",
+    "title": "埼玉古墳群",
+    "heading": "埼玉古墳群：稻荷山古墳與金錯銘鐵劍",
+    "paragraphs": [
+      "行田市埼玉地區的稻荷山古墳建於五世紀後半，是古墳群中最古老的一座。墳丘全長120米，呈前方後圓形；前方部寬82.4米，後圓部直徑62.6米。今日可見的前方部，是依發掘成果復原。",
+      "1968年，考古人員在後圓部頂部的礫槨發掘出金錯銘鐵劍。劍長73.5厘米，正面57字、背面58字，合共115字以金線嵌入劍身。銘文到1978年保存處理時才被發現，鐵劍連同其他出土品於1983年列為國寶。",
+      "銘文記述獲居臣的祖先代代擔任武官之長，並記下他輔佐獲加多支鹵大王的事跡。「辛亥年」一般解作471年，但干支每六十年重複，紀年仍有不同解讀。附近的丸墓山古墳則是另一座圓墳，可在園內比較兩者形狀。"
+    ],
+    "sources": [
+      {
+        "sourceLabel": "埼玉縣立さきたま史跡博物館｜稻荷山古墳",
+        "url": "https://sakitama-muse.spec.ed.jp/埼玉古墳群紹介/稲荷山古墳"
+      },
+      {
+        "sourceLabel": "埼玉縣立さきたま史跡博物館｜金錯銘鐵劍",
+        "url": "https://sakitama-muse.spec.ed.jp/金錯銘鉄剣"
+      },
+      {
+        "sourceLabel": "埼玉縣立さきたま史跡博物館｜古墳群及尺寸表",
+        "url": "https://sakitama-muse.spec.ed.jp/埼玉古墳群紹介"
+      },
+      {
+        "sourceLabel": "行田市｜武藏埼玉稻荷山古墳出土品",
+        "url": "https://www.city.gyoda.lg.jp/soshiki/shougaigakusyubu/bunkazaihogo/gyomu/rekishi_bunkazai/1/2313.html"
+      }
+    ],
+    "archaeology": true,
+    "photos": [],
+    "existingPhotoUrls": [
+      "/photos/extra-11-93e0d4825935.webp"
+    ]
+  },
+  {
+    "key": "ise",
+    "code": "24",
+    "kind": "guide",
+    "title": "伊勢神宮",
+    "heading": "伊勢神宮內宮：天照大御神與遷宮",
+    "paragraphs": [
+      "三重縣伊勢市的內宮，正式名稱是皇大神宮，供奉天照大御神；神宮信仰視祂為皇室祖神。入口的宇治橋跨過五十鈴川，橋板用檜木，橋腳用耐水的櫸木。從橋上可看周邊森林，再沿參道入宮。",
+      "十月神嘗祭把當年新穀先獻給天照大御神，表達收成的感謝。內宮的供品包括神田新米，連糠蒸熟後盛在土器中。夜間供膳不開放觀禮；十七日正午的奉幣儀式，則可在參拜時間內從參道觀看。",
+      "式年遷宮按二十年週期，在東西相鄰敷地輪流重建社殿，並重製神寶，讓木作與工藝技術傳給下一代。神宮記載首次內宮遷宮在六九〇年，室町後期曾中斷逾百年。神宮以「常若」說明更新的理想。"
+    ],
+    "sources": [
+      {
+        "sourceLabel": "伊勢神宮｜皇大神宮（內宮）",
+        "url": "https://www.isejingu.or.jp/about/naiku/"
+      },
+      {
+        "sourceLabel": "伊勢神宮｜宇治橋・五十鈴川",
+        "url": "https://www.isejingu.or.jp/about/naiku/ujibashi.html"
+      },
+      {
+        "sourceLabel": "伊勢神宮｜神嘗祭",
+        "url": "https://www.isejingu.or.jp/ritual/annual/kanname.html"
+      },
+      {
+        "sourceLabel": "伊勢神宮｜第63回式年遷宮：式年遷宮とは",
+        "url": "https://www.isejingu.or.jp/sengu/the63rd/about.html"
+      }
+    ],
+    "archaeology": false,
+    "photos": [
+      {
+        "article": {
+          "code": "24",
+          "kind": "guide",
+          "title": "伊勢神宮",
+          "photo": {
+            "caption": "伊勢神宮內宮宇治橋入口側的木鳥居與橋面，攝於2023年9月20日。",
+            "alt": "伊勢神宮內宮宇治橋入口的高大木鳥居，後方橋面有參拜者，兩旁是森林。",
+            "author": "MaedaAkihiko",
+            "url": "/photos/article-24-d9edd9d7ecae0a34.jpg",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ise-Shrine_Naiku-Ujibashi-Torii.jpg",
+            "license": "CC0 1.0",
+            "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+            "width": 3840,
+            "height": 2560,
+            "originalTitle": "Ise-Shrine Naiku-Ujibashi-Torii.jpg",
+            "attributionNote": "使用Commons官方3840像素縮圖，保留全幅，未另行裁切或修改。"
+          },
+          "rights": {
+            "basis": "open",
+            "evidence": "2026-12-10已讀精確Commons File頁oldid=1264560880，日英描述均列伊勢神宮內宮宇治橋入口側鳥居；2023-09-20，Own work，MaedaAkihiko，Licensing為作者本人CC0 1.0世界權利放棄。圖片搜尋Position 3取得該頁實際列出的官方3840px縮圖，3840×2560 JPEG完整解碼；SHA256 d9edd9d7ecae0a34e830bff9117501f23c5147b85c96a23127b222e2f27c9fb8。目視核對入口木鳥居、橋面、森林及參拜者，為公開入口外景，無神體、禁攝社殿內部或私人場所。本圖與既有Daderot 2018橋面圖是不同攝影者及日期的不同原作，亦非外宮鳥居；保留原有外宮lead和內宮sight-owned橋面圖，沒有覆寫其檔案或引用。官方神宮宇治橋頁確認此為內宮入口。使用官方全幅縮圖，未另行修改。",
+            "termsUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+          }
+        },
+        "distinct": true
+      }
+    ],
+    "existingPhotoUrls": [
+      "/photos/article-24-05f93e78ac8a.webp",
+      "/photos/extra-24-a199ebc34a6f.webp"
+    ]
+  },
+  {
+    "key": "itsuku",
+    "code": "34",
+    "kind": "sight",
+    "title": "嚴島神社",
+    "heading": "嚴島神社：海中鳥居與海上信仰",
+    "paragraphs": [
+      "嚴島神社位於廣島縣廿日市市宮島，面向瀨戶內海，背靠彌山。島嶼自古是信仰對象；平清盛於1168年改建社殿，引入寢殿造。現存主要建築經後世重建，仍保留中世布局。",
+      "海水漲至社殿下方時，朱紅迴廊看似浮在海上；潮退則露出灘地與鳥居柱腳。宮島觀光協會以潮位超過250厘米作海上社殿的觀景參考，低於100厘米才可步行近鳥居，出發前要查潮汐表。",
+      "神社供奉三位女神，自古受崇敬為海上守護神。每年舊曆六月十七日的管絃祭，以御座船載奉神明，在船上奏樂，往返宮島與對岸地御前神社。航程須配合潮水，船隻會停候水位升高才駛近岸邊。"
+    ],
+    "sources": [
+      {
+        "sourceLabel": "嚴島神社官方・御由緒",
+        "url": "https://www.itsukushimajinja.jp/jp/history.html"
+      },
+      {
+        "sourceLabel": "UNESCO世界遺產中心・Itsukushima Shinto Shrine",
+        "url": "https://whc.unesco.org/en/list/776/"
+      },
+      {
+        "sourceLabel": "嚴島神社官方・年中行事",
+        "url": "https://www.itsukushimajinja.jp/jp/event.html"
+      },
+      {
+        "sourceLabel": "宮島觀光協會・年間潮汐表",
+        "url": "https://www.miyajima.or.jp/sio/sio01.html"
+      }
+    ],
+    "archaeology": false,
+    "photos": [
+      {
+        "article": {
+          "code": "34",
+          "kind": "sight",
+          "title": "嚴島神社",
+          "photo": {
+            "caption": "嚴島神社的海上能舞台與相連迴廊，水面圍繞木造建築（2011年12月攝）。",
+            "alt": "嚴島神社木造能舞台的外觀，屋頂下有松樹背景畫，旁邊朱紅迴廊下方是海水。",
+            "author": "Daderot",
+            "url": "/photos/article-34-9a0e19c532dd0e79.jpg",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Itsukushima_Shinto_Shrine_-_DSC01939.JPG",
+            "license": "CC0 1.0",
+            "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+            "width": 960,
+            "height": 720,
+            "originalTitle": "Itsukushima Shinto Shrine - DSC01939.JPG"
+          },
+          "rights": {
+            "basis": "open",
+            "evidence": "已開啟Commons逐檔頁，Summary明記Itsukushima-jinja Shinto Shrine, Miyajima, Japan，2011-12-09，Own work，Daderot；Permission及Licensing均列CC0 1.0作者全球公有領域奉獻，分類為Nō stage, Itsukushima Shinto Shrine。補充此近景是為了呈現既有鳥居照片未見的神社建築。原檔下載回403，採頁面實際列出的官方960px縮圖 https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Itsukushima_Shinto_Shrine_-_DSC01939.JPG/960px-Itsukushima_Shinto_Shrine_-_DSC01939.JPG ，下載HTTP200並成功解碼。已目視確認能舞台外部、屋頂、朱紅迴廊及周圍水面；不是寶物館內禁攝文物或神體照片，未裁切或生成修改。",
+            "termsUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+          }
+        },
+        "distinct": true
+      }
+    ],
+    "existingPhotoUrls": [
+      "/photos/chugoku.webp"
+    ]
+  },
+  {
+    "key": "izumo",
+    "code": "32",
+    "kind": "guide",
+    "title": "出雲大社",
+    "heading": "出雲大社與稲佐之濱：大國主和神在月",
+    "paragraphs": [
+      "島根縣出雲市大社町的出雲大社供奉大國主神。往西約一公里便是稲佐之濱，傳為《古事記》「讓國」神話的舞台。故事中，大國主將土地統治權讓予天照大神的後裔，得到宏偉神社與掌管看不見世界的權能。",
+      "出雲傳說日本各地神明在舊曆十月聚集，故稱這個月為「神在月」。出雲大社通常在舊曆十月初十傍晚於稲佐之濱舉行神迎神事，神職燃起篝火迎神，再引領至大社。日期依日本傳統曆法，公曆日期每年不同。",
+      "舊曆十月十一至十七日是出雲大社的神在祭期間。信仰中，眾神住在本殿東西兩側的十九社，並在海濱附近的上宮商議人際姻緣。當地稱這段日子為「お忌み」，會節制歌舞音樂；參拜時也應保持安靜，尊重神事。"
+    ],
+    "sources": [
+      {
+        "sourceLabel": "出雲大社官方｜Kamiari Festival",
+        "url": "https://izumooyashiro.or.jp/en/archives/religious/kamiari-festival-the-myriad-deities-arrive-at-izumo-oyashiro-shrine"
+      },
+      {
+        "sourceLabel": "島根縣立古代出雲歷史博物館｜出雲大社神迎祭",
+        "url": "https://www.izm.ed.jp/tenpu/izumi/izumi_matsuri08.html"
+      },
+      {
+        "sourceLabel": "出雲市日本遺產推進協議會｜神迎神事",
+        "url": "https://izumo-japan-heritage.jp/heritage/38/"
+      },
+      {
+        "sourceLabel": "出雲觀光協會｜稲佐之濱",
+        "url": "https://www.izumo-kankou.gr.jp/english/4762"
+      }
+    ],
+    "archaeology": false,
+    "photos": [
+      {
+        "article": {
+          "code": "32",
+          "kind": "guide",
+          "title": "出雲大社",
+          "photo": {
+            "caption": "稲佐之濱的沙岸與弁天島鳥居，攝於2023年8月27日。稲佐の浜，©rikky_photography，CC BY 4.0。",
+            "alt": "低角度望向稲佐之濱沙岸，弁天島岩石與鳥居露出沙岸後方，積水映着藍天及山坡。",
+            "author": "rikky_photography",
+            "url": "/photos/article-32-f676da472a623fdb.jpg",
+            "sourceUrl": "https://find47.jp/en/i/ax456.html",
+            "license": "CC BY 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+            "width": 1920,
+            "height": 1280,
+            "originalTitle": "稲佐の浜 / Inasa Beach."
+          },
+          "rights": {
+            "basis": "attribution",
+            "evidence": "已開啟FIND47單張NO.00004892頁，署名rikky_photography、拍攝日期2023-08-27 10:01:55 +0900、SONY ILCA-77M2；頁面標示拍攝位置35.4001678,132.6724251，位於出雲市大社町稲佐之濱弁天島附近，非航拍。單張頁明確允許依CC BY 4.0複製改作與商業使用，並列出本m.jpg下載地址；使用條款第2.2項要求照片標題、©權利人及授權連結。已下載HTTP 200的1920×1280版本並目視核對沙岸、弁天島鳥居及積水倒影；保留全幅，未修改。這是平日公開海濱實景，不是神迎祭現場照片，也沒有神體、私人場所或禁拍內部物件。現有島根照片清單沒有稲佐之濱相片。",
+            "termsUrl": "https://creativecommons.org/licenses/by/4.0/"
+          }
+        },
+        "distinct": true
+      }
+    ],
+    "existingPhotoUrls": [
+      "/photos/extra-32-92cd25d507bc.webp"
+    ]
+  },
+  {
+    "key": "kasuga",
+    "code": "29",
+    "kind": "sight",
+    "title": "春日大社",
+    "heading": "奈良春日大社：白鹿傳說與萬燈籠",
+    "paragraphs": [
+      "春日大社位於奈良市春日野町、御蓋山山麓，四座本殿於768年建成。第一殿供奉武甕槌命，第二殿是經津主命；第三殿與第四殿分別供奉天兒屋根命和比賣神，可從四殿配置認識春日信仰。",
+      "神社傳說武甕槌命從茨城鹿島乘白鹿來到御蓋山，鹿因而被尊為神使。今日在奈良公園及周邊生活的鹿則是野生日本鹿，受天然紀念物制度保護；遊人可沿參道觀察牠們，避免觸摸、追逐或餵鹿仙貝以外的食物。",
+      "境內約三千座燈籠由平安時代起陸續奉納，平日可沿參道看石燈籠，再到回廊看吊燈籠。節分及8月14、15日的萬燈籠會全部點亮；其他日子可在特別參拜時看藤浪之屋的燈光重現，神事期間可能暫停開放。"
+    ],
+    "sources": [
+      {
+        "sourceLabel": "春日大社官方｜由緒與神鹿",
+        "url": "https://www.kasugataisha.or.jp/about/"
+      },
+      {
+        "sourceLabel": "春日大社官方｜四殿祭神、回廊與萬燈籠",
+        "url": "https://www.kasugataisha.or.jp/guidance/index/"
+      },
+      {
+        "sourceLabel": "奈良縣官方旅遊網站｜Kasugataisha Shrine",
+        "url": "https://www.visitnara.jp/venues/A00487/"
+      },
+      {
+        "sourceLabel": "奈良縣觀光局奈良公園室｜神鹿保護與正確接觸方法",
+        "url": "https://www.pref.nara.lg.jp/documents/6494/20261029182111.pdf"
+      }
+    ],
+    "archaeology": false,
+    "photos": [],
+    "existingPhotoUrls": [
+      "/photos/article-29-65af5b631fce.webp"
+    ]
+  },
+  {
+    "key": "oyu",
+    "code": "05",
+    "kind": "guide",
+    "title": "大湯環狀列石：繩文時代的石組與祭祀",
+    "heading": "大湯環狀列石：繩文時代的雙環石群",
+    "paragraphs": [
+      "秋田縣鹿角市十和田大湯的環狀列石，位於大湯川旁海拔約一百八十米的台地，是約四千年前的繩文時代後期遺址。萬座與野中堂兩組列石各有雙重圓環，最大直徑分別為五十二米及四十四米。",
+      "大小河石先組成不同形狀的石群，再排列成環。發掘研究認為這些石群很可能是墓葬，整組列石很可能是共同墓地。周邊出土的土偶與石棒等祭祀用具，也讓人認識當時與葬送及自然有關的儀式。",
+      "兩組列石的中心石與日晷狀組石排列成一直線，方向與夏至日落大致吻合，可能反映建造者對太陽運行的關注。看過戶外石群，可到相鄰的大湯石環館看出土物，了解遺址的配置。"
+    ],
+    "sources": [
+      {
+        "sourceLabel": "北海道・北東北繩文遺跡群世界遺產官方網站｜大湯環状列石",
+        "url": "https://jomon-japan.jp/learn/jomon-sites/oyu"
+      },
+      {
+        "sourceLabel": "鹿角市文化財・世界遺產課／大湯石環館｜大湯環状列石とは",
+        "url": "https://www.city.kazuno.lg.jp/soshiki/bunkazai_sekai-isan/oyustonecirclekan/gyomu/1/1/2188.html"
+      }
+    ],
+    "archaeology": true,
+    "photos": [
+      {
+        "article": {
+          "code": "05",
+          "kind": "guide",
+          "title": "大湯環狀列石：繩文時代的石組與祭祀",
+          "photo": {
+            "caption": "秋田縣鹿角市大湯環狀列石的石群與環形布局，攝於2018年9月。",
+            "alt": "草地上的大湯環狀列石，大小河石沿弧線排列，後方有茅草屋頂建築。",
+            "author": "掬茶",
+            "url": "/photos/article-05-4d189604b60cf02f.jpg",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Oyu_stone_circles_20180916a.jpg",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "width": 3840,
+            "height": 2161,
+            "originalTitle": "Oyu stone circles 20180916a.jpg"
+          },
+          "rights": {
+            "basis": "attribution",
+            "evidence": "已開啟Commons單檔頁，Summary列大湯環狀列石、鹿角市秋田縣、Own work、作者掬茶；日期及EXIF為2018-09-15，檔名20180916不作拍攝日依據。Licensing明列著作權人自行發布CC BY-SA 4.0 International，允許分享及改作，須署名、附授權並標示變更，改作依相同或兼容授權發布。頁面永久版本oldid=995073452。選用搜尋工具實際下載的Commons官方3840×2161縮圖：https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Oyu_stone_circles_20180916a.jpg/3840px-Oyu_stone_circles_20180916a.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail；原圖為6000×3376。已複製到專用目錄及目視驗證，清楚可見前景石群、弧形列石及戶外草地，無浮水印；未裁切、未調色、未生成或添加內容。採公開戶外遺址照片，非受限室內展品。圖說不臆測照片是哪一組列石。署名建議：掬茶／Wikimedia Commons，CC BY-SA 4.0；官方縮圖，未另行修改。",
+            "termsUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        },
+        "distinct": false
+      }
+    ]
+  },
+  {
+    "key": "saitobaru",
+    "code": "45",
+    "kind": "guide",
+    "title": "西都原古墳群",
+    "heading": "西都原古墳群：大小墓丘與十三號墳",
+    "paragraphs": [
+      "宮崎縣西都市的西都原古墳群，位於一之瀨川（一ツ瀬川）右岸、市街以西的台地。三世紀末至七世紀陸續築墓，大小土丘散布其間，以圓墳佔多數，也有方墳及前方後圓墳；從空中看，圓丘與鎖匙孔形的差別尤其清楚。",
+      "十三號墳建於四世紀中至後期，全長79.4米，是前方後圓墳的具體例子。圓形後部連着較窄的前部，墳丘已按原貌復元；後部發現長8.1米的粘土槨，並出土銅鏡和勾玉，可配合考古博物館理解墓葬結構。",
+      "五世紀前半的女狹穗塚是大型前方後圓墳，男狹穗塚則屬前部較短的帆立貝形古墳，兩者均限制一般進入。較晚的「鬼之窟」是圓墳，建於六世紀末至七世紀初，設有橫穴式石室，與十三號墳的埋葬方式不同。"
+    ],
+    "sources": [
+      {
+        "sourceLabel": "宮崎縣立西都原考古博物館｜西都原古墳群の概要",
+        "url": "https://saito-muse.pref.miyazaki.jp/web/guidance.html"
+      },
+      {
+        "sourceLabel": "奈良文化財研究所・文化財總覽WebGIS｜西都原13號墳",
+        "url": "https://heritagemap.nabunken.go.jp/statistic/6777-%E8%A5%BF%E9%83%BD%E5%8E%9F13%E5%8F%B7%E5%A2%B3.html"
+      },
+      {
+        "sourceLabel": "宮崎縣《Jaja》｜男狹穗塚與女狹穗塚",
+        "url": "https://www.pref.miyazaki.lg.jp/contents/org/honbu/hisho/jaja/08_kodai.html"
+      },
+      {
+        "sourceLabel": "國土地理院｜地理院圖磚一覽・全國最新無縫照片",
+        "url": "https://maps.gsi.go.jp/development/ichiran.html"
+      }
+    ],
+    "archaeology": true,
+    "photos": [
+      {
+        "article": {
+          "code": "45",
+          "kind": "guide",
+          "title": "西都原古墳群",
+          "photo": {
+            "caption": "西都原第一支群航照：下方十三號墳的圓形後部連着狹長前部，周邊可見大小圓丘。出典：國土地理院；Manus拼接九幅地理院圖磚，未加標示或改變地形。",
+            "alt": "西都原古墳群由上空俯看，下方是十三號前方後圓墳，左上方與四周分布大小墓丘及步道。",
+            "author": "國土交通省國土地理院（影像提供者；個別攝影者未標示）；Manus拼接",
+            "url": "/photos/article-45-e31fbf8330b47562.jpg",
+            "sourceUrl": "https://maps.gsi.go.jp/#18/32.1118/131.3946/&base=seamlessphoto&ls=seamlessphoto&disp=1",
+            "license": "公共數據使用規約 PDL 1.0",
+            "licenseUrl": "https://www.gsi.go.jp/kikakuchousei/kikakuchousei40182.html",
+            "width": 768,
+            "height": 768,
+            "originalTitle": "地理院タイル・全国最新写真（シームレス）18/226749–226751/106357–106359"
+          },
+          "rights": {
+            "basis": "official",
+            "evidence": "已實際下載九幅政府GIS圖磚（各256×256，HTTP200），原始檔及全部URL保存在本目錄tile-18-*.jpg與aerial-tiles.json。僅按原本網格拼接、另存JPEG，沒有生成、加字或地形修改。國土地理院利用規約明載『特段の記載が無い限り公共データ利用規約（第1.0版）（PDL1.0）が適用』；圖磚一覽將全國最新無縫照片列於『基本測量成果以外で出典の記載のみで利用可能なもの』。PDL准複製、公眾傳送、翻譯變形和商用，須出處及加工聲明；PDL1.7.3亦明示可依CC BY4.0使用。此範圍在宮崎西都市，並非另有GRUS署名條件的南鳥島範圍。定位採奈良文化財研究所十三號墳座標32.1118,131.3946，目視確認下方草覆墳丘具圓形後部、狹長前部及中央展示設施；圓部中心約32.111732,131.394714。圖片北向上，西北角32.113985,131.392365，東南角32.110496,131.396484。圖磚層未提供本地拍攝日期，故圖說不宣稱年份或即時現況。僅外部航照，不含限制區內部拍攝。",
+            "termsUrl": "https://www.gsi.go.jp/kikakuchousei/kikakuchousei40182.html",
+            "grantVerified": true
+          }
+        },
+        "distinct": true
+      }
+    ],
+    "existingPhotoUrls": [
+      "/photos/extra-45-1d88aa8d2bbd.webp"
+    ]
+  },
+  {
+    "key": "sannai",
+    "code": "02",
+    "kind": "guide",
+    "title": "三內丸山遺跡",
+    "heading": "三內丸山遺跡：從柱穴讀懂繩文聚落",
+    "paragraphs": [
+      "青森市三內丸山遺跡位於沖館川旁、海拔約二十米的台地。這個繩文前期至中期聚落，年代約為公元前3900至2200年。發掘出的住居地面下陷，中央有爐，讓人看見當時如何安排居住空間。",
+      "大型建築留下六個柱穴，穴內保存直徑約一米的栗木柱根，成為復原的依據。今日地上的巨柱建築和茅草住居均是現代復原展示；真正出土的柱穴與住居遺構，則記錄了柱位和爐的位置。",
+      "盛土由棄土、灰燼及廢棄陶器反覆堆積而成，其中出土大量土偶。谷地的濕潤廢棄層還保存魚骨和植物種子；栗子與核桃等出土物，配合石器和陶器，呈現居民利用森林與水域資源的生活。"
+    ],
+    "sources": [
+      {
+        "sourceLabel": "三內丸山遺跡中心・三內丸山遺跡とは",
+        "url": "https://sannaimaruyama.pref.aomori.jp/about/iseki/"
+      },
+      {
+        "sourceLabel": "北海道・北東北繩文遺跡群世界遺產官方網站・Sannai Maruyama Site",
+        "url": "https://jomon-japan.jp/en/learn/jomon-sites/sannai-maruyama"
+      },
+      {
+        "sourceLabel": "Wikimedia Commons・DoWhile 自攝三內丸山復原六柱建築",
+        "url": "https://commons.wikimedia.org/wiki/File:Reconstructed_Pillar_Supported_Structure.jpg"
+      }
+    ],
+    "archaeology": true,
+    "photos": [],
+    "existingPhotoUrls": [
+      "/photos/extra-02-a5cd2595237e.webp"
+    ]
+  },
+  {
+    "key": "yoshinogari",
+    "code": "41",
+    "kind": "sight",
+    "title": "吉野里歷史公園",
+    "heading": "吉野里遺跡：彌生聚落與防禦壕溝",
+    "paragraphs": [
+      "吉野里遺跡位於九州北部佐賀縣，跨神埼市與吉野里町。彌生時代承接繩文，之後進入古墳時代；園方將此處前期列為公元前五至二世紀，後期為公元一至三世紀，可沿遺址認識聚落逐步擴大的過程。",
+      "考古調查發現甕棺墓與銅劍，墓葬差異反映社會階層。前期遺構出土青銅鑄造用的風箱吹嘴；鐵斧與鐵鐮等出土鐵器，則讓人看到金屬工具在農耕和加工中的用途。園內北墳丘墓可直接觀看保存的遺構。",
+      "後期聚落以大型Ｖ形壕溝防禦，壕內另有南北內郭；調查未見壕溝蓄水痕跡。今日公園的高架倉庫與瞭望樓是現代復原，以公元三世紀為展示時點，並在原遺構覆土保護後重建，方便看懂當時布局。"
+    ],
+    "sources": [
+      {
+        "sourceLabel": "吉野里歷史公園｜吉野ヶ里の歴史",
+        "url": "https://www.yoshinogari.jp/introduction/history/"
+      },
+      {
+        "sourceLabel": "佐賀縣｜特別史跡 吉野ヶ里遺跡",
+        "url": "https://www.pref.saga.lg.jp/kiji0031321/index.html"
+      },
+      {
+        "sourceLabel": "佐賀縣立博物館｜發掘された佐賀5：鐵與吉野里遺跡2",
+        "url": "https://saga-museum.jp/museum/exhibition/limited/2011/02/000499.html"
+      }
+    ],
+    "archaeology": false,
+    "photos": [],
+    "existingPhotoUrls": [
+      "/photos/article-41-c3500c1fd20b.webp"
+    ]
+  }
+]

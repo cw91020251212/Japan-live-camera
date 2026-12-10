@@ -88,12 +88,16 @@ export function appendOfficialGuideMedia(entry: HTMLElement, code: string, title
   const media = OFFICIAL_GUIDE_MEDIA.find(value => value.code === code && value.articleTitle === title && value.category === category);
   if (!media || !isAllowedOfficialGuideMedia(media) || entry.querySelector('.lg-official-media')) return;
   const doc = entry.ownerDocument;
+  const supplement = doc.createElement('details');
+  supplement.className = 'lg-official-media-supplement';
+  const summary = doc.createElement('summary');
+  summary.textContent = '補充：官方影片（非照片）';
   const block = doc.createElement('div');
   block.className = 'lg-official-media';
   const player = doc.createElement('iframe');
   player.className = 'lg-official-media-player';
-  // Keep the publisher-provided URL and origin intact. Native lazy loading does not
-  // hide the preview behind another click. No autoplay permission or parameters.
+  // Preserve the publisher-provided URL; optional videos never stand in for photos.
+  // Native lazy loading and no autoplay permission or parameters.
   player.src = media.embedUrl;
   player.title = `${media.title}｜${media.publisher}（官方影片）`;
   player.loading = 'lazy';
@@ -119,5 +123,6 @@ export function appendOfficialGuideMedia(entry: HTMLElement, code: string, title
   fallback.setAttribute('aria-label', `在 YouTube 觀看${media.publisher}官方影片《${media.title}》（新分頁）`);
   credit.append(publisher, ' · ', fallback);
   block.append(player, caption, credit);
-  entry.append(block);
+  supplement.append(summary, block);
+  entry.append(supplement);
 }

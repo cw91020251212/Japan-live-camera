@@ -3,6 +3,8 @@ import {appPathname} from './pages-path';
 
 export type AtlasRoute =
   | {kind: 'home'}
+  | {kind: 'heritage'}
+  | {kind: 'mascots'}
   | {kind: 'place'; pref: Prefecture}
   | {kind: 'map'; region: RegionId | 'all'; pref?: Prefecture}
   | {kind: 'prefecture-map'; pref?: Prefecture}
@@ -32,6 +34,8 @@ export function canonicalAtlasUrl(url: URL): URL {
 export function resolveAtlasRoute(pathname: string, query: URLSearchParams): AtlasRoute {
   const parts = appPathname(pathname).split('/').filter(Boolean);
   if (!parts.length) return {kind:'home'};
+  if (parts.length === 1 && parts[0] === 'heritage') return {kind:'heritage'};
+  if (parts.length === 1 && parts[0] === 'mascots') return {kind:'mascots'};
   if (parts.length === 1 && parts[0] === 'prefecture-map') {
     if (!query.has('pref')) return {kind:'prefecture-map'};
     const pref = prefectureByCode(query.get('pref'));

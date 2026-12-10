@@ -6,6 +6,8 @@ import type { Catalog } from '../src/catalog';
 import type { Prefecture } from '../src/regions';
 import { PREFECTURES } from '../src/regions';
 import { OFFICIAL_GUIDE_MEDIA } from '../src/official-guide-media';
+import { getLocalGuide } from '../src/local-guide-data';
+import { travelAnchor } from '../src/travel-anchor';
 
 const sources = vi.hoisted(() => ({ profile: vi.fn(), resource: vi.fn(), sights: vi.fn(), tourism: vi.fn() }));
 vi.mock('../src/prefecture-profiles', () => ({ getPrefectureProfile: sources.profile }));
@@ -72,14 +74,57 @@ describe('prefecture tourism page with one scoped camera destination', () => {
     expect(link.getAttribute('aria-label')).toContain('1 個可定位鏡頭');
     expect(link.getAttribute('href')).toBe(`/map/${pref.regionId}?pref=${pref.code}&area=shikoku&find=%E6%9D%B1%E4%BA%AC`);
     const shortcuts = Array.from(root.querySelectorAll<HTMLAnchorElement>('.pf-shortcuts a'));
-    expect(shortcuts.map(a => a.textContent)).toEqual(['看位置', '景點與旅遊', 'LIVE CAM · 鏡頭 1']);
+    const mascotStories = getLocalGuide(pref.code)!.items.filter(item => item.category === 'mascot');
+    expect(mascotStories).toHaveLength(1);
+    const mascot = mascotStories[0];
+    expect(shortcuts.map(a => a.textContent)).toEqual([
+      '看位置', '景點與旅遊', 'LIVE CAM · 鏡頭 1', `睇吉祥物：${mascot.title.split(/[：:]/, 1)[0]}`,
+    ]);
     expect(shortcuts[0].getAttribute('href')).toBe(`/prefecture-map?pref=${pref.code}&area=shikoku&find=%E6%9D%B1%E4%BA%AC`);
     expect(shortcuts[0].getAttribute('aria-label')).toContain(pref.zh);
     expect(shortcuts[1].getAttribute('href')).toBe('#pf-sights-title');
+    expect(shortcuts[2]).toBe(link);
+    expect(shortcuts[3].getAttribute('href')).toBe(`#${travelAnchor('guide', mascot.title)}`);
+    expect(shortcuts[3].getAttribute('aria-label')).toBe(`睇吉祥物：${mascot.title}（前往本頁故事）`);
+    expect(shortcuts[3].target).toBe('');
+    expect(shortcuts[3].closest('details, [hidden]')).toBeNull();
+    const mascotTarget = root.querySelector(shortcuts[3].getAttribute('href')!);
+    expect(mascotTarget?.matches('article.lg-item[data-mascot-story][data-travel-target]')).toBe(true);
+    expect(mascotTarget?.getAttribute('aria-label')).toBe(mascot.title);
     expect(root.querySelector('.pf-cameras, .pf-camera-list, .pf-camera-poster, .pf-map-section, .pf-more, [data-camera-id]')).toBeNull();
     expect(root.querySelector('video, iframe:not(.lg-official-media-player)')).toBeNull();
     expect(Array.from(root.querySelectorAll('iframe'), frame => [frame.getAttribute('src'), frame.closest('.lg-item')?.getAttribute('aria-label')]))
       .toEqual(OFFICIAL_GUIDE_MEDIA.filter(media => media.code === pref.code).map(media => [media.embedUrl, media.articleTitle]));
+  });
+
+  it('keeps Saitama original official destinations and mascot story unique after source additions', async () => {
+    const actualProfiles = await vi.importActual<typeof import('../src/prefecture-profiles')>('../src/prefecture-profiles');
+    const actualSights = await vi.importActual<typeof import('../src/prefecture-sights')>('../src/prefecture-sights');
+    const actualResources = await vi.importActual<typeof import('../src/prefecture-resources')>('../src/prefecture-resources');
+    const actualTourism = await vi.importActual<typeof import('../src/prefecture-tourism')>('../src/prefecture-tourism');
+    sources.profile.mockImplementation(actualProfiles.getPrefectureProfile);
+    sources.sights.mockImplementation(actualSights.getPrefectureSights);
+    sources.resource.mockImplementation(actualResources.getPrefectureResource);
+    sources.tourism.mockImplementation(actualTourism.getLocalTourism);
+    const saitama = PREFECTURES.find(pref => pref.code === '11')!;
+    window.history.replaceState({}, '', '/places/11');
+    mountPrefecture(root, catalog([]), saitama);
+    const originalDestinations = [
+      actualProfiles.getPrefectureProfile('11').sourceUrl,
+      actualTourism.getLocalTourism('11')!.url,
+      actualResources.getPrefectureResource('11')!.url,
+      ...actualSights.getPrefectureSights('11').map(sight => sight.url),
+    ];
+    const links = Array.from(root.querySelectorAll<HTMLAnchorElement>('a[href]'));
+    for (const destination of new Set(originalDestinations.map(url => new URL(url).href))) {
+      expect(links.filter(link => link.href === destination), destination).toHaveLength(1);
+    }
+    const mascot = getLocalGuide('11')!.items.find(item => item.category === 'mascot')!;
+    const targetId = travelAnchor('guide', mascot.title);
+    expect(root.querySelectorAll(`[id="${targetId}"]`)).toHaveLength(1);
+    expect(root.querySelectorAll(`.pf-shortcuts a[href="#${targetId}"]`)).toHaveLength(1);
+    expect(root.querySelectorAll('.pf-resource-link')).toHaveLength(1);
+    expect(root.querySelector('.pf-resource-link')?.getAttribute('href')).toBe(actualResources.getPrefectureResource('11')!.url);
   });
 
   it('renders supplied tourism photography alongside one camera action for all 47 prefectures', () => {

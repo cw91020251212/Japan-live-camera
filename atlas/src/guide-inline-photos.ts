@@ -50,7 +50,8 @@ export function bindGuideInlinePhotos(page: HTMLElement, code: string, photos: r
       const caption = findTravelTarget(page, link.getAttribute('href'));
       const figure = caption?.closest<HTMLElement>('figure');
       const image = figure?.querySelector('img');
-      if (!figure || !image || result.some(item => item.figure === figure)) continue;
+      if (!figure || !image || entry.contains(figure) || result.some(item => item.figure === figure)) continue;
+      if (figure.closest('.pf-hero') && entry.querySelector('[data-history-key] figure img')) continue;
       // Bind only the actual reciprocal gallery/hero link, never a similarly named citation.
       if (!Array.from(caption!.querySelectorAll('a')).some(back => back.getAttribute('href') === `#${entry.id}`)) continue;
       const photo = photos.find(photo => photo.code === code && photo.guideTitle?.trim() === entry.getAttribute('aria-label')

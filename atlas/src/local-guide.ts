@@ -8,6 +8,8 @@ import { travelAnchor } from './travel-anchor';
 import { markTravelTarget } from './travel-target';
 import { appendGuideArticlePhoto } from './article-photos';
 import { appendOfficialGuideMedia } from './official-guide-media';
+import { appendMascotStaticEmbed } from './mascot-static-embeds';
+import { appendEditorialQuotation } from './editorial-quotations';
 import './local-guide.css';
 
 const REGION_NAMES: Record<string, string> = {
@@ -45,7 +47,7 @@ function citation(label: string, url: string, reference?: string): HTMLAnchorEle
   }
   return link;
 }
-function renderItem(code: string, item: Item, source: (label: string, url: string) => HTMLAnchorElement): HTMLElement {
+function renderItem(code: string, item: Item, source: (label: string, url: string) => HTMLAnchorElement, uniqueMascot = true): HTMLElement {
   const entry = node('article', 'lg-item');
   markTravelTarget(entry, travelAnchor('guide', item.title));
   entry.setAttribute('aria-label', clean(item.title));
@@ -65,11 +67,19 @@ function renderItem(code: string, item: Item, source: (label: string, url: strin
     credit.append(' · ', source(clean(extra?.sourceLabel), extraUrl));
   }
   if (item.category === 'mascot') {
-    appendOfficialGuideMedia(entry, code, clean(item.title), item.category);
+    entry.dataset.mascotStory = '';
     const imagePage = localGuideHttpsUrl((mascotSourceImages as Record<string, string>)[code]);
-    if (imagePage && imagePage !== extraUrl && imagePage !== localGuideHttpsUrl(item.url)) {
-      credit.append(' · ', citation('看官方角色圖片', imagePage));
-    }
+    const appendImageFallback = (): void => {
+      if (!entry.querySelector('.pf-article-photo img, .lg-mascot-static-embed img') && !credit.querySelector('.lg-mascot-image-fallback')
+        && imagePage && imagePage !== extraUrl && imagePage !== localGuideHttpsUrl(item.url)) {
+        const fallback = citation('看官方角色圖片', imagePage);
+        fallback.classList.add('lg-mascot-image-fallback'); credit.append(' · ', fallback);
+      }
+    };
+    if (uniqueMascot) appendMascotStaticEmbed(entry, code, clean(item.title), item.category, appendImageFallback);
+    appendOfficialGuideMedia(entry, code, clean(item.title), item.category);
+    appendImageFallback();
+    if (uniqueMascot && appendEditorialQuotation(entry, code, clean(item.title), item.category, appendImageFallback)) credit.querySelector('.lg-mascot-image-fallback')?.remove();
   }
   entry.append(credit);
   return entry;
@@ -99,6 +109,7 @@ export function renderLocalGuide(pref: Prefecture, guide: LocalGuide, existingSo
     seen.add(key);
     return true;
   });
+  const uniqueMascot = (item: Item): boolean => items.filter(other => other.category === 'mascot' && clean(other.title) === clean(item.title)).length === 1;
   const wrapper = node('div', 'pf-local-guide');
   if (items.length) {
     const areas = (guide.areas ?? []).filter(area => /^[a-z]+$/.test(area.id) && clean(area.title)
@@ -114,11 +125,11 @@ export function renderLocalGuide(pref: Prefecture, guide: LocalGuide, existingSo
       const wide = items.filter(item => item.area === 'statewide');
       if (wide.length) {
         highlights.append(node('h3', 'lg-title', '全道代表'));
-        wide.forEach(item => highlights.append(renderItem(pref.code, item, source)));
+        wide.forEach(item => highlights.append(renderItem(pref.code, item, source, uniqueMascot(item))));
       }
     } else {
       const list = node('div', 'lg-highlight-list');
-      items.slice(0, 3).forEach(item => list.append(renderItem(pref.code, item, source)));
+      items.slice(0, 3).forEach(item => list.append(renderItem(pref.code, item, source, uniqueMascot(item))));
       highlights.append(list);
     }
     const categories = new Map<string, Item[]>();
@@ -155,7 +166,7 @@ export function renderLocalGuide(pref: Prefecture, guide: LocalGuide, existingSo
           intro.append(node('p', 'lg-item-text', area.text), source(area.sourceLabel, area.url, false));
           body.append(intro);
         }
-        group.forEach(item => body.append(renderItem(pref.code, item, (label, url) => source(label, url, false))));
+        group.forEach(item => body.append(renderItem(pref.code, item, (label, url) => source(label, url, false), uniqueMascot(item))));
         details.append(summary, body);
         details.addEventListener('toggle', () => {
           action.textContent = details.open ? '收合' : '展開';
@@ -225,6 +236,18 @@ export function renderLocalGuide(pref: Prefecture, guide: LocalGuide, existingSo
   }
   if (facts.childElementCount) wrapper.append(facts);
   return wrapper.childElementCount ? wrapper : null;
+}
+
+/** Derive navigation from rendered stories, never from an unrelated photo or video list. */
+export function appendMascotStoryShortcuts(nav: HTMLElement, guide: HTMLElement): void {
+  for (const article of Array.from(guide.querySelectorAll<HTMLElement>('article[data-mascot-story][data-travel-target]'))) {
+    const title = article.getAttribute('aria-label');
+    if (!title || article.id !== travelAnchor('guide', title)) continue;
+    const link = node('a', 'pf-jump lg-mascot-shortcut', `睇吉祥物：${title.split(/[：:]/, 1)[0]}`);
+    link.href = `#${article.id}`;
+    link.setAttribute('aria-label', `睇吉祥物：${title}（前往本頁故事）`);
+    nav.append(link);
+  }
 }
 
 export function createLocalGuide(pref: Prefecture, existingSources?: ReadonlyMap<string, string>): HTMLElement | null {

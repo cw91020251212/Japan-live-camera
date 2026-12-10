@@ -1,0 +1,1125 @@
+{
+  "asOf": "2026-12-10",
+  "sites": [
+    {
+      "id": "660",
+      "zh": "法隆寺地區佛教建築",
+      "officialName": "Buddhist Monuments in the Horyu-ji Area",
+      "kind": "cultural",
+      "year": 1993,
+      "criteria": [
+        "i",
+        "ii",
+        "iv",
+        "vi"
+      ],
+      "summary": "法隆寺與法起寺保存早期木構佛寺，見證佛教由中國傳入日本及建築技術交流；寺院格局影響後世宗教建築，亦承載聖德太子弘揚佛教的歷史。",
+      "url": "https://whc.unesco.org/en/list/660/",
+      "places": [
+        {
+          "code": "29",
+          "label": "法隆寺",
+          "lat": 34.6128627,
+          "lon": 135.734575
+        },
+        {
+          "code": "29",
+          "label": "法起寺",
+          "lat": 34.6228041,
+          "lon": 135.7460612
+        }
+      ],
+      "photo": {
+        "url": "/photos/heritage-660-761a5cd341e7.jpg",
+        "caption": "法隆寺地區佛教建築的構成資產：法隆寺中門與五重塔。",
+        "alt": "法隆寺地區佛教建築的構成資產：法隆寺中門與五重塔",
+        "author": "663highland",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Horyu-ji10s3200.jpg",
+        "license": "CC BY 2.5",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+        "width": 1280,
+        "height": 853,
+        "creditLine": "Horyu-ji10s3200.jpg",
+        "attributionNote": "照片等比例縮小，保留原構圖。"
+      }
+    },
+    {
+      "id": "661",
+      "zh": "姬路城",
+      "officialName": "Himeji-jo",
+      "kind": "cultural",
+      "year": 1993,
+      "criteria": [
+        "i",
+        "iv"
+      ],
+      "summary": "姬路城以白色城牆、木構天守及巧妙防禦配置，展現日本城堡建築的藝術與工程成就；保存完整的城郭，是十七世紀初封建軍事建築的代表。",
+      "url": "https://whc.unesco.org/en/list/661/",
+      "places": [
+        {
+          "code": "28",
+          "label": "姬路城",
+          "lat": 34.8385166,
+          "lon": 134.6943509
+        }
+      ],
+      "photo": {
+        "url": "/photos/article-28-d17acd61b3d6.webp",
+        "caption": "姬路城的白色天守與瓦屋頂，攝於2023年。",
+        "alt": "姬路城的白色天守與瓦屋頂，攝於2023年",
+        "author": "Momo",
+        "sourceUrl": "https://www.pexels.com/photo/himeji-castle-in-japan-19142859/",
+        "license": "Pexels License",
+        "licenseUrl": "https://www.pexels.com/license/",
+        "width": 900,
+        "height": 600,
+        "creditLine": "Himeji Castle against a cloudy sky, showcasing traditional Japanese architecture."
+      }
+    },
+    {
+      "id": "662",
+      "zh": "屋久島",
+      "officialName": "Yakushima",
+      "kind": "natural",
+      "year": 1993,
+      "criteria": [
+        "vii",
+        "ix"
+      ],
+      "summary": "屋久島從海岸亞熱帶植被延伸至高山環境，呈現明顯的垂直植被帶；古老日本柳杉與濕潤森林構成特殊景觀，也保存島嶼溫帶生態系統及豐富植物群。",
+      "url": "https://whc.unesco.org/en/list/662/",
+      "places": [
+        {
+          "code": "46",
+          "label": "屋久島已登錄森林區",
+          "lat": 30.3165005,
+          "lon": 130.5315822
+        }
+      ],
+      "photo": {
+        "url": "/photos/heritage-662-9c5343ffcf12.jpg",
+        "caption": "屋久島自然遺產中的繩文杉與周圍森林。",
+        "alt": "屋久島自然遺產中的繩文杉與周圍森林",
+        "author": "Σ64",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jomon_Sugi_07.jpg",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+        "width": 1280,
+        "height": 2337,
+        "creditLine": "Jomon Sugi 07.jpg",
+        "attributionNote": "照片等比例縮小，保留原構圖。"
+      }
+    },
+    {
+      "id": "663",
+      "zh": "白神山地",
+      "officialName": "Shirakami-Sanchi",
+      "kind": "natural",
+      "year": 1993,
+      "criteria": [
+        "ix"
+      ],
+      "summary": "白神山地保存東亞規模可觀且少受人類干擾的山毛櫸原始林；森林呈現冰期後北日本溫帶植被的發展，讓自然更新、物種互動及生態演替持續進行。",
+      "url": "https://whc.unesco.org/en/list/663/",
+      "places": [
+        {
+          "code": "02",
+          "label": "白神山地已登錄原始林（青森縣部分）",
+          "lat": 40.4922436,
+          "lon": 140.0997214
+        },
+        {
+          "code": "05",
+          "label": "白神山地已登錄原始林（秋田縣部分）",
+          "lat": 40.4019629,
+          "lon": 140.1771335
+        }
+      ],
+      "photo": {
+        "url": "/photos/heritage-663-edb597a17cab.jpg",
+        "caption": "從二之森眺望白神山地連綿的森林與山稜。",
+        "alt": "從二之森眺望白神山地連綿的森林與山稜",
+        "author": "らんで",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sirakami_santi.JPG",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "width": 1280,
+        "height": 960,
+        "creditLine": "Sirakami santi.JPG",
+        "attributionNote": "照片等比例縮小，保留原構圖。"
+      }
+    },
+    {
+      "id": "688",
+      "zh": "古京都歷史建築",
+      "officialName": "Historic Monuments of Ancient Kyoto (Kyoto, Uji and Otsu Cities)",
+      "kind": "cultural",
+      "year": 1994,
+      "criteria": [
+        "ii",
+        "iv"
+      ],
+      "summary": "京都、宇治及大津的指定寺社與二條城，展示日本木構建築及庭園藝術的演變；其設計長期影響日本文化，並在十九世紀後影響世界庭園設計。",
+      "url": "https://whc.unesco.org/en/list/688/",
+      "places": [
+        {
+          "code": "26",
+          "label": "清水寺",
+          "lat": 34.9954767,
+          "lon": 135.7843946
+        },
+        {
+          "code": "25",
+          "label": "延曆寺",
+          "lat": 35.0704595,
+          "lon": 135.8408965
+        }
+      ],
+      "photo": {
+        "url": "/photos/article-26-2aad68661e33.jpg",
+        "caption": "古都京都文化遺產的構成資產：清水寺本堂與清水舞台。",
+        "alt": "古都京都文化遺產的構成資產：清水寺本堂與清水舞台",
+        "author": "フネカワフネオ photo53.com",
+        "sourceUrl": "https://photo53.com/kiyomizudera4.php",
+        "license": "京都フリー写真素材・網站刊載許可",
+        "licenseUrl": "https://photo53.com/kiyaku.php",
+        "width": 2048,
+        "height": 1367,
+        "creditLine": "写真協力：フネカワフネオ photo53.com",
+        "creditUrl": "https://photo53.com/"
+      }
+    },
+    {
+      "id": "734",
+      "zh": "白川鄉與五箇山歷史村落",
+      "officialName": "Historic Villages of Shirakawa-go and Gokayama",
+      "kind": "cultural",
+      "year": 1995,
+      "criteria": [
+        "iv",
+        "v"
+      ],
+      "summary": "荻町、相倉及菅沼的合掌造民居，以陡峭茅草屋頂適應山區積雪，屋內空間支援養蠶；村落保存傳統社群與土地利用，見證與自然環境相適應的生活。",
+      "url": "https://whc.unesco.org/en/list/734/",
+      "places": [
+        {
+          "code": "21",
+          "label": "白川鄉荻町村落",
+          "lat": 36.2581369,
+          "lon": 136.9070091
+        },
+        {
+          "code": "16",
+          "label": "五箇山相倉村落",
+          "lat": 36.4258697,
+          "lon": 136.9352846
+        },
+        {
+          "code": "16",
+          "label": "五箇山菅沼村落",
+          "lat": 36.4047398,
+          "lon": 136.8861651
+        }
+      ],
+      "photo": {
+        "url": "/photos/extra-16-10f677a85a10.webp",
+        "caption": "白川鄉與五箇山合掌村落的構成資產：五箇山相倉的合掌家屋與水田。",
+        "alt": "白川鄉與五箇山合掌村落的構成資產：五箇山相倉的合掌家屋與水田",
+        "author": "minque",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ainokura_in_Gokayama_area.jpg",
+        "license": "公有領域",
+        "licenseUrl": "https://commons.wikimedia.org/wiki/File:Ainokura_in_Gokayama_area.jpg#Licensing",
+        "width": 960,
+        "height": 720,
+        "creditLine": "Ainokura in Gokayama area.jpg"
+      }
+    },
+    {
+      "id": "775",
+      "zh": "廣島和平紀念碑（原爆圓頂館）",
+      "officialName": "Hiroshima Peace Memorial (Genbaku Dome)",
+      "kind": "cultural",
+      "year": 1996,
+      "criteria": [
+        "vi"
+      ],
+      "summary": "原爆圓頂館保存一九四五年原子彈爆炸後的建築遺骸，直接見證核武造成的毀滅；它以真實的歷史場所，表達消除核武與追求持久和平的共同願望。",
+      "url": "https://whc.unesco.org/en/list/775/",
+      "places": [
+        {
+          "code": "34",
+          "label": "原爆圓頂館",
+          "lat": 34.3953626,
+          "lon": 132.4536954
+        }
+      ],
+      "photo": {
+        "url": "/photos/article-34-fa0a49565bb5.webp",
+        "caption": "廣島和平紀念碑（原爆圓頂館）的殘存磚牆與圓頂鋼架。",
+        "alt": "廣島和平紀念碑（原爆圓頂館）的殘存磚牆與圓頂鋼架",
+        "author": "Dudva",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hiroshima_A-Bomb_Dome,_April_2023.jpg",
+        "license": "CC0 1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "width": 900,
+        "height": 894,
+        "creditLine": "Hiroshima A-Bomb Dome, April 2023.jpg"
+      }
+    },
+    {
+      "id": "776",
+      "zh": "嚴島神社",
+      "officialName": "Itsukushima Shinto Shrine",
+      "kind": "cultural",
+      "year": 1996,
+      "criteria": [
+        "i",
+        "ii",
+        "iv",
+        "vi"
+      ],
+      "summary": "嚴島神社以海上木構社殿與鳥居連結潮汐及山林，展現宗教建築和自然景觀的藝術融合；其配置見證日本神道信仰，亦影響後世神社建築形式。",
+      "url": "https://whc.unesco.org/en/list/776/",
+      "places": [
+        {
+          "code": "34",
+          "label": "嚴島神社及已登錄島域",
+          "lat": 34.2896156,
+          "lon": 132.32056
+        }
+      ],
+      "photo": {
+        "url": "/photos/heritage-776-240039f8818f.jpg",
+        "caption": "嚴島神社的海上大鳥居，後方可見島上山林。",
+        "alt": "嚴島神社的海上大鳥居，後方可見島上山林",
+        "author": "JordyMeow",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Itsukushima_Gate.jpg",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "width": 1280,
+        "height": 854,
+        "creditLine": "Itsukushima Gate.jpg",
+        "attributionNote": "照片等比例縮小，保留原構圖。"
+      }
+    },
+    {
+      "id": "870",
+      "zh": "古奈良歷史建築",
+      "officialName": "Historic Monuments of Ancient Nara",
+      "kind": "cultural",
+      "year": 1998,
+      "criteria": [
+        "ii",
+        "iii",
+        "iv",
+        "vi"
+      ],
+      "summary": "奈良的指定寺院、春日大社與平城宮跡，見證八世紀都城文化及東亞交流；佛教建築和神社保存早期日本宗教藝術，反映佛教在國家形成中的作用。",
+      "url": "https://whc.unesco.org/en/list/870/",
+      "places": [
+        {
+          "code": "29",
+          "label": "東大寺",
+          "lat": 34.6886753,
+          "lon": 135.8430669
+        },
+        {
+          "code": "29",
+          "label": "平城宮跡",
+          "lat": 34.6911987,
+          "lon": 135.7954573
+        }
+      ],
+      "photo": {
+        "url": "/photos/article-29-65af5b631fce.webp",
+        "caption": "古都奈良文化遺產的構成資產：春日大社中門與御廊，攝於2019年。",
+        "alt": "古都奈良文化遺產的構成資產：春日大社中門與御廊，攝於2019年",
+        "author": "Saigen Jiro",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kasuga-taisha,_chumon-1.jpg",
+        "license": "CC0 1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "width": 900,
+        "height": 598,
+        "creditLine": "Kasuga-taisha, chumon-1.jpg"
+      }
+    },
+    {
+      "id": "913",
+      "zh": "日光社寺",
+      "officialName": "Shrines and Temples of Nikko",
+      "kind": "cultural",
+      "year": 1999,
+      "criteria": [
+        "i",
+        "iv",
+        "vi"
+      ],
+      "summary": "東照宮、二荒山神社及輪王寺的建築與裝飾，展示江戶初期工匠的藝術成就；社寺配置影響後世建築，並與德川幕府權力及延續至今的宗教傳統相連。",
+      "url": "https://whc.unesco.org/en/list/913/",
+      "places": [
+        {
+          "code": "09",
+          "label": "日光社寺已登錄範圍",
+          "lat": 36.759585,
+          "lon": 139.5963232
+        }
+      ],
+      "photo": {
+        "url": "/photos/heritage-913-2d3e9a273c35.jpg",
+        "caption": "日光社寺的構成資產：日光東照宮石鳥居與陽明門外觀，攝於2017年。",
+        "alt": "日光社寺的構成資產：日光東照宮石鳥居與陽明門外觀，攝於2017年",
+        "author": "Koichi Sato",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Nikko_toshogu_shrine.jpg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "width": 1280,
+        "height": 853,
+        "creditLine": "Nikko toshogu shrine.jpg",
+        "attributionNote": "照片等比例縮小，保留原構圖。"
+      }
+    },
+    {
+      "id": "972",
+      "zh": "琉球王國城跡及相關遺產",
+      "officialName": "Gusuku Sites and Related Properties of the Kingdom of Ryukyu",
+      "kind": "cultural",
+      "year": 2000,
+      "criteria": [
+        "ii",
+        "iii",
+        "vi"
+      ],
+      "summary": "琉球王國的城跡、御嶽與庭園，見證群島在日本、中國及東南亞之間的文化交流；石造城郭及祭祀場所保存獨特王國文化，反映延續至今的自然崇拜。",
+      "url": "https://whc.unesco.org/en/list/972/",
+      "places": [
+        {
+          "code": "47",
+          "label": "首里城跡",
+          "lat": 26.2169239,
+          "lon": 127.7191973
+        },
+        {
+          "code": "47",
+          "label": "齋場御嶽",
+          "lat": 26.1733378,
+          "lon": 127.826404
+        }
+      ],
+      "photo": {
+        "url": "/photos/article-47-d9a549c0c100.webp",
+        "caption": "琉球王國城跡及相關遺產的構成資產：首里城守禮門，攝於2017年。",
+        "alt": "琉球王國城跡及相關遺產的構成資產：首里城守禮門，攝於2017年",
+        "author": "Alankang",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Shureimon,_2017-09-03.jpg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "width": 900,
+        "height": 506,
+        "creditLine": "Shureimon, 2017-09-03.jpg",
+        "attributionNote": "照片等比例縮小，保留原構圖。"
+      }
+    },
+    {
+      "id": "1142",
+      "zh": "紀伊山地聖地與朝聖路",
+      "officialName": "Sacred Sites and Pilgrimage Routes in the Kii Mountain Range",
+      "kind": "cultural",
+      "year": 2004,
+      "criteria": [
+        "ii",
+        "iii",
+        "iv",
+        "vi"
+      ],
+      "summary": "吉野與大峯、熊野三山及高野山以參拜古道相連，展示神道與佛教交融；寺社建築影響日本宗教建築，森林與朝聖路保存逾千年的聖山信仰傳統。",
+      "url": "https://whc.unesco.org/en/list/1142/",
+      "places": [
+        {
+          "code": "29",
+          "label": "金峯山寺",
+          "lat": 34.3682595,
+          "lon": 135.8588129
+        },
+        {
+          "code": "30",
+          "label": "熊野本宮大社",
+          "lat": 33.8306577,
+          "lon": 135.7764958
+        },
+        {
+          "code": "24",
+          "label": "熊野古道伊勢路（松本峠附近已登錄路段）",
+          "lat": 33.8799584,
+          "lon": 136.093265
+        }
+      ],
+      "inscriptionNote": "2004年正式列入；2016年記錄為小幅邊界修改，並非重大擴展或重新列入。",
+      "photo": {
+        "url": "/photos/extra-30-9e1f301d8958.webp",
+        "caption": "紀伊山地靈場與參拜道的構成資產：高野山金剛峯寺入口與參道。",
+        "alt": "紀伊山地靈場與參拜道的構成資產：高野山金剛峯寺入口與參道",
+        "author": "Drivephotographer",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Koyasan_Kongobuji_Temple.jpg",
+        "license": "CC0 1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "width": 960,
+        "height": 540,
+        "creditLine": "Koyasan Kongobuji Temple.jpg"
+      }
+    },
+    {
+      "id": "1193",
+      "zh": "知床",
+      "officialName": "Shiretoko",
+      "kind": "natural",
+      "year": 2005,
+      "criteria": [
+        "ix",
+        "x"
+      ],
+      "summary": "流冰帶來的營養連結海洋與陸地食物網，形成高生產力生態系統；半島及周邊海域支援海鳥、鮭魚與大型哺乳類，並保護瀕危鳥類及重要物種棲地。",
+      "url": "https://whc.unesco.org/en/list/1193/",
+      "places": [
+        {
+          "code": "01",
+          "label": "知床已登錄陸海域",
+          "lat": 44.1622538,
+          "lon": 145.2039558
+        }
+      ],
+      "photo": {
+        "url": "/photos/extra-01-55581384f4aa.webp",
+        "caption": "知床自然遺產中的知床五湖：湖面映出山群與秋色林木。",
+        "alt": "知床自然遺產中的知床五湖：湖面映出山群與秋色林木",
+        "author": "lumoplank",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Shiretoko_Five_Lakes_-_ShiretokoFiveLakes7962.jpg",
+        "license": "CC0 1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "width": 960,
+        "height": 629,
+        "creditLine": "Shiretoko Five Lakes - ShiretokoFiveLakes7962.jpg"
+      }
+    },
+    {
+      "id": "1246",
+      "zh": "石見銀山及文化景觀",
+      "officialName": "Iwami Ginzan Silver Mine and its Cultural Landscape",
+      "kind": "cultural",
+      "year": 2007,
+      "criteria": [
+        "ii",
+        "iii",
+        "v"
+      ],
+      "summary": "銀山遺跡、礦業聚落、運輸古道及港口保存從採礦到外運的土地利用系統；傳統精煉技術促成大量白銀生產，推動十六至十七世紀東亞與歐洲交流。",
+      "url": "https://whc.unesco.org/en/list/1246/",
+      "places": [
+        {
+          "code": "32",
+          "label": "石見銀山礦區及大森銀山聚落",
+          "lat": 35.1073258,
+          "lon": 132.4374474
+        }
+      ],
+      "inscriptionNote": "2007年正式列入；2010年記錄為小幅邊界修改，並非重大擴展或重新列入。",
+      "photo": {
+        "url": "/photos/article-32-5b89c6702064.webp",
+        "caption": "石見銀山及其文化景觀的構成資產：龍源寺間步入口。",
+        "alt": "石見銀山及其文化景觀的構成資產：龍源寺間步入口",
+        "author": "Wakuwaku99",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Iwami_Ginzan_Silver_Mine,_Ryugenji_Mabu_Mine_Shaft_002.JPG",
+        "license": "公有領域",
+        "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "width": 900,
+        "height": 675,
+        "creditLine": "Iwami Ginzan Silver Mine, Ryugenji Mabu Mine Shaft 002.JPG"
+      }
+    },
+    {
+      "id": "1277",
+      "zh": "平泉淨土寺院與遺跡",
+      "officialName": "Hiraizumi – Temples, Gardens and Archaeological Sites Representing the Buddhist Pure Land",
+      "kind": "cultural",
+      "year": 2011,
+      "criteria": [
+        "ii",
+        "vi"
+      ],
+      "summary": "平泉的寺院、庭園與考古遺跡，將佛教淨土觀念結合日本自然崇拜及庭園技法；水池、山體與建築構成理想佛國土的景觀，見證十二世紀的宗教文化交流。",
+      "url": "https://whc.unesco.org/en/list/1277/",
+      "places": [
+        {
+          "code": "03",
+          "label": "中尊寺",
+          "lat": 38.9984923,
+          "lon": 141.0995605
+        },
+        {
+          "code": "03",
+          "label": "毛越寺",
+          "lat": 38.9896955,
+          "lon": 141.1073694
+        }
+      ],
+      "photo": {
+        "url": "/photos/extra-03-motsuji.webp",
+        "caption": "平泉寺院、庭園及考古遺址的構成資產：毛越寺大泉池與池畔庭園。",
+        "alt": "平泉寺院、庭園及考古遺址的構成資產：毛越寺大泉池與池畔庭園",
+        "author": "Daderot",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tsukiyama_%28mountain-like_formations%29_-_Oizumi_ga_Ike_Pond_-_Motsuji,_Hiraizumi,_Iwate_-_DSC04393.jpg",
+        "license": "CC0 1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "width": 1250,
+        "height": 833,
+        "creditLine": "Tsukiyama (mountain-like formations) - Oizumi ga Ike Pond - Motsuji, Hiraizumi, Iwate - DSC04393.jpg"
+      }
+    },
+    {
+      "id": "1362",
+      "zh": "小笠原群島",
+      "officialName": "Ogasawara Islands",
+      "kind": "natural",
+      "year": 2011,
+      "criteria": [
+        "ix"
+      ],
+      "summary": "遠離大陸的海洋島嶼，讓陸生蝸牛與植物形成大量特有種；群島保存物種適應、分化及演化的證據，展示隔離環境中持續進行的生態與生物演化過程。",
+      "url": "https://whc.unesco.org/en/list/1362/",
+      "places": [
+        {
+          "code": "13",
+          "label": "母島已登錄島域及周邊礁石",
+          "lat": 26.660778,
+          "lon": 142.1683496
+        },
+        {
+          "code": "13",
+          "label": "父島已登錄島域及周邊礁石",
+          "lat": 27.0662705,
+          "lon": 142.2274344
+        }
+      ],
+      "photo": {
+        "url": "/photos/heritage-1362-5fb4c68b8f9d.jpg",
+        "caption": "小笠原群島的構成島嶼：南硫黃島的陡峭山體與周圍海域。",
+        "alt": "小笠原群島的構成島嶼：南硫黃島的陡峭山體與周圍海域",
+        "author": "Karakara~jawiki at Japanese Wikipedia",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Minami-ioto.jpg",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "width": 1280,
+        "height": 939,
+        "creditLine": "Minami-ioto.jpg",
+        "attributionNote": "照片等比例縮小，保留原構圖。"
+      }
+    },
+    {
+      "id": "1418",
+      "zh": "富士山：信仰與藝術之源",
+      "officialName": "Fujisan, sacred place and source of artistic inspiration",
+      "kind": "cultural",
+      "year": 2013,
+      "criteria": [
+        "iii",
+        "vi"
+      ],
+      "summary": "富士山的登山道、神社、湖泊及相關場所，見證山岳信仰與朝聖傳統；山體景觀啟發詩歌和浮世繪，其藝術形象亦影響西方藝術，成為跨文化交流的象徵。",
+      "url": "https://whc.unesco.org/en/list/1418/",
+      "places": [
+        {
+          "code": "19",
+          "label": "河口淺間神社",
+          "lat": 35.53131,
+          "lon": 138.7751155
+        },
+        {
+          "code": "22",
+          "label": "富士山本宮淺間大社",
+          "lat": 35.2277497,
+          "lon": 138.6101201
+        },
+        {
+          "code": "22",
+          "label": "三保松原",
+          "lat": 35.0051118,
+          "lon": 138.5283694
+        }
+      ],
+      "photo": {
+        "url": "/photos/extra-19-b6afaf05f7e9.webp",
+        "caption": "富士山信仰與藝術遺產的構成資產：精進湖畔秋色與遠方富士山。",
+        "alt": "富士山信仰與藝術遺產的構成資產：精進湖畔秋色與遠方富士山",
+        "author": "lumoplank",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mt._Fuji_and_Lake_Shoji.jpg",
+        "license": "CC0 1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "width": 960,
+        "height": 628,
+        "creditLine": "Mt. Fuji and Lake Shoji.jpg"
+      }
+    },
+    {
+      "id": "1449",
+      "zh": "富岡製絲廠及相關遺產",
+      "officialName": "Tomioka Silk Mill and Related Sites",
+      "kind": "cultural",
+      "year": 2014,
+      "criteria": [
+        "ii",
+        "iv"
+      ],
+      "summary": "富岡製絲廠與養蠶設施，見證西方機械製絲和日本養蠶技術的交流；工廠、蠶種保存風穴及教育場所構成完整生產體系，推動近代絲綢工業與技術傳播。",
+      "url": "https://whc.unesco.org/en/list/1449/",
+      "places": [
+        {
+          "code": "10",
+          "label": "富岡製絲廠",
+          "lat": 36.2552838,
+          "lon": 138.8875928
+        },
+        {
+          "code": "10",
+          "label": "荒船風穴",
+          "lat": 36.2466316,
+          "lon": 138.6355917
+        }
+      ],
+      "photo": {
+        "url": "/photos/extra-10-5a0b4848b7d0.webp",
+        "caption": "富岡製糸場及相關遺產的構成資產：富岡製糸場西置繭所。",
+        "alt": "富岡製糸場及相關遺產的構成資產：富岡製糸場西置繭所",
+        "author": "あばさー（Abasaa）",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tomioka_Silk_Mill_West_Cocoon_Warehouse_01.JPG",
+        "license": "公有領域",
+        "licenseUrl": "https://commons.wikimedia.org/wiki/File:Tomioka_Silk_Mill_West_Cocoon_Warehouse_01.JPG#Licensing",
+        "width": 960,
+        "height": 720,
+        "creditLine": "Tomioka Silk Mill West Cocoon Warehouse 01.JPG"
+      }
+    },
+    {
+      "id": "1484",
+      "zh": "明治日本工業革命遺產",
+      "officialName": "Sites of Japan’s Meiji Industrial Revolution: Iron and Steel, Shipbuilding and Coal Mining",
+      "kind": "cultural",
+      "year": 2015,
+      "criteria": [
+        "ii",
+        "iv"
+      ],
+      "summary": "指定煉鐵、造船與煤礦設施，見證日本在十九世紀吸收並調整西方工業技術；各地遺址共同呈現從傳統生產到重工業的轉變，以及非西方國家的工業化歷程。",
+      "url": "https://whc.unesco.org/en/list/1484/",
+      "places": [
+        {
+          "code": "03",
+          "label": "橋野鐵礦山",
+          "lat": 39.3324259,
+          "lon": 141.6817349
+        },
+        {
+          "code": "22",
+          "label": "韮山反射爐",
+          "lat": 35.0395754,
+          "lon": 138.9622475
+        },
+        {
+          "code": "35",
+          "label": "萩反射爐",
+          "lat": 34.4282114,
+          "lon": 131.4183657
+        },
+        {
+          "code": "40",
+          "label": "官營八幡製鐵所",
+          "lat": 33.8736353,
+          "lon": 130.8065098
+        },
+        {
+          "code": "41",
+          "label": "三重津海軍所跡",
+          "lat": 33.2078045,
+          "lon": 130.3403599
+        },
+        {
+          "code": "42",
+          "label": "舊哥拉巴住宅",
+          "lat": 32.7340412,
+          "lon": 129.869085
+        },
+        {
+          "code": "43",
+          "label": "三角西港",
+          "lat": 32.623584,
+          "lon": 130.4541585
+        },
+        {
+          "code": "46",
+          "label": "舊集成館",
+          "lat": 31.6176438,
+          "lon": 130.5768232
+        }
+      ],
+      "photo": {
+        "url": "/photos/article-42-f33f2a9ef6e1.webp",
+        "caption": "明治日本產業革命遺產的構成資產：從船上眺望端島煤礦的廢棄樓房與海堤。",
+        "alt": "明治日本產業革命遺產的構成資產：從船上眺望端島煤礦的廢棄樓房與海堤",
+        "author": "Jordy Meow",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gunkanjima.jpg",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0/deed.en",
+        "width": 900,
+        "height": 600,
+        "creditLine": "Gunkanjima.jpg",
+        "attributionNote": "照片等比例縮小，保留原構圖。"
+      }
+    },
+    {
+      "id": "1321",
+      "zh": "勒・柯比意建築作品",
+      "officialName": "The Architectural Work of Le Corbusier, an Outstanding Contribution to the Modern Movement",
+      "kind": "cultural",
+      "year": 2016,
+      "criteria": [
+        "i",
+        "ii",
+        "vi"
+      ],
+      "summary": "七國的指定建築展示勒・柯比意開創的現代建築語言，推動建築理念在全球交流；東京國立西洋美術館是日本構成資產，見證現代建築回應社會需求的實踐。",
+      "url": "https://whc.unesco.org/en/list/1321/",
+      "places": [
+        {
+          "code": "13",
+          "label": "國立西洋美術館本館",
+          "lat": 35.7154462,
+          "lon": 139.7758857
+        }
+      ],
+      "inscriptionNote": "2016年以跨七國系列遺產正式列入；日本構成資產為東京國立西洋美術館本館。",
+      "photo": {
+        "url": "/photos/heritage-1321-d907b913c678.jpg",
+        "caption": "勒・柯比意建築作品的日本構成資產：東京上野國立西洋美術館本館外觀。",
+        "alt": "勒・柯比意建築作品的日本構成資產：東京上野國立西洋美術館本館外觀",
+        "author": "663highland",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:National_museum_of_western_art05s3200.jpg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "width": 1280,
+        "height": 857,
+        "creditLine": "National museum of western art05s3200.jpg",
+        "attributionNote": "照片等比例縮小，保留原構圖。"
+      }
+    },
+    {
+      "id": "1535",
+      "zh": "宗像沖之島及相關遺產",
+      "officialName": "Sacred Island of Okinoshima and Associated Sites in the Munakata Region",
+      "kind": "cultural",
+      "year": 2017,
+      "criteria": [
+        "ii",
+        "iii"
+      ],
+      "summary": "沖之島保存四至九世紀海上航行祭祀的原址與奉獻物，見證日本和東亞的交流；宗像三宮及古墳群共同呈現島嶼崇拜和守護海路的宗教傳統。",
+      "url": "https://whc.unesco.org/en/list/1535/",
+      "places": [
+        {
+          "code": "40",
+          "label": "沖之島",
+          "lat": 34.2449795,
+          "lon": 130.1054557
+        },
+        {
+          "code": "40",
+          "label": "宗像大社邊津宮",
+          "lat": 33.8295729,
+          "lon": 130.5144294
+        }
+      ],
+      "photo": {
+        "url": "/photos/heritage-1535-f661b59356a8.jpg",
+        "caption": "神宿之島宗像沖之島及相關遺產的構成資產：宗像大社邊津宮本殿外觀。",
+        "alt": "神宿之島宗像沖之島及相關遺產的構成資產：宗像大社邊津宮本殿外觀",
+        "author": "Jerry fish tkc",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Munakata_taisya_honden.JPG",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "width": 1280,
+        "height": 960,
+        "creditLine": "Munakata taisya honden.JPG",
+        "attributionNote": "照片等比例縮小，保留原構圖。"
+      }
+    },
+    {
+      "id": "1495",
+      "zh": "長崎地區隱蔽基督徒遺產",
+      "officialName": "Hidden Christian Sites in the Nagasaki Region",
+      "kind": "cultural",
+      "year": 2018,
+      "criteria": [
+        "iii"
+      ],
+      "summary": "指定村落、城跡與教堂見證日本禁教時期的信徒生活；隱蔽基督徒以本土信仰形式維持宗教，留下兩個多世紀適應禁令、延續傳統及後來重返教會的證據。",
+      "url": "https://whc.unesco.org/en/list/1495/",
+      "places": [
+        {
+          "code": "42",
+          "label": "大浦天主堂",
+          "lat": 32.7340978,
+          "lon": 129.8699438
+        },
+        {
+          "code": "43",
+          "label": "天草崎津村落",
+          "lat": 32.312164,
+          "lon": 130.0255412
+        }
+      ],
+      "photo": {
+        "url": "/photos/heritage-1495-80ad47a67a97.jpg",
+        "caption": "長崎地區隱藏基督徒遺產的構成資產：大浦天主堂的白色正面與尖塔。",
+        "alt": "長崎地區隱藏基督徒遺產的構成資產：大浦天主堂的白色正面與尖塔",
+        "author": "Fg2",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Nagasaki_Oura_C1378.jpg",
+        "license": "Public domain",
+        "licenseUrl": "https://commons.wikimedia.org/wiki/File:Nagasaki_Oura_C1378.jpg#Licensing",
+        "width": 1125,
+        "height": 1500,
+        "creditLine": "Nagasaki Oura C1378.jpg"
+      }
+    },
+    {
+      "id": "1593",
+      "zh": "百舌鳥與古市古墳群",
+      "officialName": "Mozu-Furuichi Kofun Group: Mounded Tombs of Ancient Japan",
+      "kind": "cultural",
+      "year": 2019,
+      "criteria": [
+        "iii",
+        "iv"
+      ],
+      "summary": "指定古墳以鑰匙孔形等墓丘、護城濠及埴輪，展現古墳時代的土木技術與葬制；墓葬的大小和配置反映王族權力及社會階層，見證古代日本政治文化。",
+      "url": "https://whc.unesco.org/en/list/1593/",
+      "places": [
+        {
+          "code": "27",
+          "label": "仁德天皇陵古墳及茶山、大安寺山古墳",
+          "lat": 34.5635396,
+          "lon": 135.4870384
+        },
+        {
+          "code": "27",
+          "label": "應神天皇陵古墳及譽田丸山、二塚古墳",
+          "lat": 34.5631297,
+          "lon": 135.60872
+        }
+      ],
+      "inscriptionNote": "2019年正式列入；2023年記錄為小幅邊界修改，並非重大擴展或重新列入。",
+      "photo": {
+        "url": "/photos/heritage-1593-e26ecccb46cb.jpg",
+        "caption": "百舌鳥與古市古墳群的構成資產：大仙陵古墳（仁德天皇陵古墳）的航空實景照片。",
+        "alt": "百舌鳥與古市古墳群的構成資產：大仙陵古墳（仁德天皇陵古墳）的航空實景照片",
+        "author": "Geospatial Information Authority of Japan",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:NintokuTomb_Aerial_photograph_2007.jpg",
+        "license": "國土交通省・署名使用",
+        "licenseUrl": "https://commons.wikimedia.org/wiki/File:NintokuTomb_Aerial_photograph_2007.jpg#Licensing",
+        "width": 1000,
+        "height": 982,
+        "creditLine": "Copyright © National Land Image Information (Color Aerial Photographs), Ministry of Land, Infrastructure, Transport and Tourism"
+      }
+    },
+    {
+      "id": "1574",
+      "zh": "奄美、德之島、沖繩北部與西表島",
+      "officialName": "Amami-Oshima Island, Tokunoshima Island, Northern part of Okinawa Island, and Iriomote Island",
+      "kind": "natural",
+      "year": 2021,
+      "criteria": [
+        "x"
+      ],
+      "summary": "四個島域的指定森林保存高度特有的動植物及受威脅物種；島嶼長期隔離促成獨特生物多樣性，為奄美兔、琉球長毛鼠及西表山貓等提供重要棲地。",
+      "url": "https://whc.unesco.org/en/list/1574/",
+      "places": [
+        {
+          "code": "47",
+          "label": "西表島已登錄森林區",
+          "lat": 24.3408346,
+          "lon": 123.8320533
+        },
+        {
+          "code": "46",
+          "label": "奄美大島已登錄森林區",
+          "lat": 28.2606541,
+          "lon": 129.3706241
+        },
+        {
+          "code": "46",
+          "label": "德之島已登錄森林區（南部）",
+          "lat": 27.7725357,
+          "lon": 128.9776625
+        },
+        {
+          "code": "46",
+          "label": "德之島已登錄森林區（北部）",
+          "lat": 27.861384,
+          "lon": 128.930153
+        },
+        {
+          "code": "47",
+          "label": "沖繩島北部已登錄森林區",
+          "lat": 26.736425,
+          "lon": 128.2242998
+        }
+      ],
+      "photo": {
+        "url": "/photos/heritage-1574-ee69f76c0525.jpg",
+        "caption": "奄美大島、德之島、沖繩島北部及西表島自然遺產的構成區域：西表島比內薩拉瀑布。",
+        "alt": "奄美大島、德之島、沖繩島北部及西表島自然遺產的構成區域：西表島比內薩拉瀑布",
+        "author": "Paipateroma",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Iriomote_pinaisara_fall.jpg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "width": 1280,
+        "height": 960,
+        "creditLine": "Iriomote pinaisara fall.jpg",
+        "attributionNote": "照片等比例縮小，保留原構圖。"
+      }
+    },
+    {
+      "id": "1632",
+      "zh": "北日本繩文史前遺址",
+      "officialName": "Jomon Prehistoric Sites in Northern Japan",
+      "kind": "cultural",
+      "year": 2021,
+      "criteria": [
+        "iii",
+        "v"
+      ],
+      "summary": "北海道及北東北的聚落、貝塚、石圈與墓地，見證長期定居的狩獵採集社會；遺址呈現繩文人的祭祀觀念，以及依賴森林和海洋資源的生活與土地利用。",
+      "url": "https://whc.unesco.org/en/list/1632/",
+      "places": [
+        {
+          "code": "01",
+          "label": "垣之島遺跡",
+          "lat": 41.9290737,
+          "lon": 140.9481675
+        },
+        {
+          "code": "02",
+          "label": "三內丸山遺跡",
+          "lat": 40.8112419,
+          "lon": 140.6976257
+        },
+        {
+          "code": "03",
+          "label": "御所野遺跡",
+          "lat": 40.1983036,
+          "lon": 141.3061689
+        },
+        {
+          "code": "05",
+          "label": "伊勢堂岱遺跡",
+          "lat": 40.2013271,
+          "lon": 140.3489087
+        }
+      ],
+      "photo": {
+        "url": "/photos/extra-02-a5cd2595237e.webp",
+        "caption": "北海道及北東北繩文遺跡群的構成資產：三內丸山遺跡復原的六柱建築。",
+        "alt": "北海道及北東北繩文遺跡群的構成資產：三內丸山遺跡復原的六柱建築",
+        "author": "DoWhile",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Reconstructed_Pillar_Supported_Structure.jpg",
+        "license": "公有領域",
+        "licenseUrl": "https://commons.wikimedia.org/wiki/File:Reconstructed_Pillar_Supported_Structure.jpg#Licensing",
+        "width": 960,
+        "height": 720,
+        "creditLine": "Reconstructed Pillar Supported Structure.jpg"
+      }
+    },
+    {
+      "id": "1698",
+      "zh": "佐渡島金山",
+      "officialName": "Sado Island Gold Mines",
+      "kind": "cultural",
+      "year": 2024,
+      "criteria": [
+        "iv"
+      ],
+      "summary": "西三川砂金山與相川鶴子金銀礦，保存前機械化時代的採礦和精煉系統；礦坑、水道與聚落展示江戶時期手工技術的成熟，見證日本大規模黃金生產。",
+      "url": "https://whc.unesco.org/en/list/1698/",
+      "places": [
+        {
+          "code": "15",
+          "label": "西三川砂金山",
+          "lat": 37.9097222,
+          "lon": 138.3252778
+        },
+        {
+          "code": "15",
+          "label": "相川鶴子金銀礦：相川地區",
+          "lat": 38.0408333,
+          "lon": 138.2577778
+        },
+        {
+          "code": "15",
+          "label": "相川鶴子金銀礦：鶴子地區",
+          "lat": 38.0261111,
+          "lon": 138.2658333
+        }
+      ],
+      "photo": {
+        "url": "/photos/heritage-1698-57ce57f16571.jpg",
+        "caption": "佐渡金山的構成資產：相川金銀山道遊之割戶的裂山與露天採掘遺跡。",
+        "alt": "佐渡金山的構成資產：相川金銀山道遊之割戶的裂山與露天採掘遺跡",
+        "author": "Asturio Cantabrio",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dohyu_no_Warito_ac_(3).jpg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "width": 1280,
+        "height": 851,
+        "creditLine": "Dohyu no Warito ac (3).jpg",
+        "attributionNote": "照片等比例縮小，保留原構圖。"
+      }
+    },
+    {
+      "id": "1757",
+      "zh": "飛鳥與藤原古都",
+      "officialName": "Ancient Capitals of Asuka and Fujiwara",
+      "kind": "cultural",
+      "year": 2026,
+      "criteria": [
+        "ii",
+        "iii"
+      ],
+      "summary": "宮殿、寺院、祭祀場所與古墳遺跡，見證六世紀末至八世紀初日本國家的形成；都城規劃和宗教建築反映與東亞交流，保存飛鳥及藤原時代的政治文化。",
+      "url": "https://whc.unesco.org/en/list/1757/",
+      "places": [
+        {
+          "code": "29",
+          "label": "飛鳥宮跡",
+          "lat": 34.4719444,
+          "lon": 135.8202778
+        },
+        {
+          "code": "29",
+          "label": "藤原宮跡",
+          "lat": 34.5022222,
+          "lon": 135.8075
+        }
+      ],
+      "inscriptionNote": "2026年正式列入世界遺產名錄，並非候選遺產。",
+      "photo": {
+        "url": "/photos/heritage-1757-37c7f46c4a0c.jpg",
+        "caption": "飛鳥與藤原古都的構成資產：藤原宮跡的發掘遺構與周邊草地。",
+        "alt": "飛鳥與藤原古都的構成資產：藤原宮跡的發掘遺構與周邊草地",
+        "author": "663highland",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fujiwara-kyo_Kashihara_Nara_pref_Japan04bs5.jpg",
+        "license": "CC BY 2.5",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+        "width": 1280,
+        "height": 853,
+        "creditLine": "Fujiwara-kyo Kashihara Nara pref Japan04bs5.jpg",
+        "attributionNote": "照片等比例縮小，保留原構圖。"
+      }
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+.lg-design-criticism { min-width: 0; margin: 1rem 0; overflow-wrap: anywhere; }
+.lg-design-criticism p { line-height: 1.85; }
+.lg-design-quotation { margin: .75rem 0; padding: .75rem; border-inline-start: 2px solid #c6bba9; }
+.lg-design-quotation img { display: block; max-width: 100%; height: auto; object-fit: contain; }
+.lg-design-quotation figcaption { margin-top: .6rem; font-size: .82rem; line-height: 1.65; }
+.lg-design-quotation figcaption p { margin: .25rem 0; }
+.lg-design-criticism a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }

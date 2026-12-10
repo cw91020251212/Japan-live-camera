@@ -8,11 +8,12 @@ import { getPrefectureSights } from './prefecture-sights';
 import { getLocalTourism } from './prefecture-tourism';
 import { PREFECTURE_PROFILES } from './prefecture-profiles.generated';
 import { createExtraPhoto, getExtraPhotos } from './extra-photos';
-import { createLocalGuide } from './local-guide';
+import { appendMascotStoryShortcuts, createLocalGuide } from './local-guide';
 import { getGuideHeroTitle } from './guide-hero-links';
 import { travelAnchor } from './travel-anchor';
 import { bindTravelTargets, findTravelTarget, markTravelTarget } from './travel-target';
 import { bindGuideInlinePhotos } from './guide-inline-photos';
+import { bindHistoryArticles } from './history-articles';
 import { createSightPhoto } from './sight-photos';
 import { createJapaneseReading, createPronunciationPlayer, createTermPronunciationLine, getPrefecturePronunciation } from './pronunciation-player';
 import { getTermPronunciations } from './pronunciation-terms';
@@ -331,6 +332,7 @@ export function mountPrefecture(root: HTMLElement, catalog: Catalog, pref: Prefe
     }
     const localGuide = createLocalGuide(pref, existingSources);
     if (localGuide) {
+      appendMascotStoryShortcuts(shortcuts, localGuide);
       // Shared URLs outlive replaced or withdrawn portraits. Keep this retired
       // Gifu photo fragment on the real athlete article, even for external-only photos.
       if (pref.code === '21') {
@@ -386,5 +388,6 @@ export function mountPrefecture(root: HTMLElement, catalog: Catalog, pref: Prefe
   }
   root.replaceChildren(page);
   bindGuideInlinePhotos(page, pref.code, allExtraPhotos);
+  if (isCanonicalProfile) bindHistoryArticles(page, pref.code);
   bindTravelTargets(root, page);
 }

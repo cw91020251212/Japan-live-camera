@@ -67,6 +67,18 @@ beforeEach(() => {
 afterEach(() => { dispose?.(); dispose = undefined; bindTravelTargets(root, null); root.remove(); vi.unstubAllGlobals(); vi.restoreAllMocks(); });
 
 describe('progressive reading photos', () => {
+  it('keeps a relocated original inside its story without creating a progressive duplicate', () => {
+    const shots = [photo('歷史故事', 1)]; const entry = setup(shots, false, '歷史故事', 'history');
+    const figure = page.querySelector('figure')!; const caption = figure.querySelector('figcaption')!;
+    entry.querySelector('.lg-item-text')!.after(figure);
+    dispose = bindGuideInlinePhotos(page, '13', shots, {}); visible(entry); visible(entry);
+    expect(entry.querySelector('figure')).toBe(figure);
+    expect(page.querySelectorAll('img')).toHaveLength(1);
+    expect(entry.querySelector('.lg-inline-photos')).toBeNull();
+    expect(caption.id).toBe(travelAnchor('photo', shots[0].caption));
+    expect(caption.querySelector(`a[href="#${entry.id}"]`)).not.toBeNull(); unique();
+  });
+
   it('keeps nonpeople scenery canonical and mounts progressive reading copies once when expanded', () => {
     const shots = [photo('人物故事', 1), photo('人物故事', 2)];
     const entry = setup(shots, true, '人物故事', 'walk');

@@ -889,6 +889,15 @@
           "sourceLabel": "延伸閱讀・pref.akita.lg.jp",
           "url": "https://www.pref.akita.lg.jp/pages/archive/10212"
         }
+      },
+      {
+        "category": "history",
+        "title": "大湯環狀列石：繩文時代的石組與祭祀",
+        "text": "秋田縣鹿角市十和田大湯的環狀列石，位於大湯川旁海拔約一百八十米的台地，是約四千年前的繩文時代後期遺址。萬座與野中堂兩組列石各有雙重圓環，最大直徑分別為五十二米及四十四米。",
+        "sourceLabel": "北海道・北東北繩文遺跡群世界遺產官方網站｜大湯環状列石",
+        "url": "https://jomon-japan.jp/learn/jomon-sites/oyu",
+        "destination": true,
+        "checkedOn": "2026-12-10"
       }
     ]
   },
@@ -2743,6 +2752,15 @@
         "url": "https://www.pref.shizuoka.jp/kensei/information/fujippi/1005206.html",
         "checkedOn": "2026-12-10",
         "detail": "靜岡縣形象角色"
+      },
+      {
+        "category": "history",
+        "title": "富士山頂：淺間大社的土地與信仰",
+        "text": "富士山頂上淺間大社奧宮位於富士宮登山路線的山頂出口，主祭木花之佐久夜毘賣命。本宮則在山麓富士宮市；吉田與須走路線上端另有久須志神社，屬奧宮末社，祭祀大名牟遲命與少彥名命。",
+        "sourceLabel": "內閣答辯第137號｜2020年4月3日富士山頂與舊測候所",
+        "url": "https://www.shugiin.go.jp/internet/itdb_shitsumon.nsf/html/shitsumon/b201137.htm",
+        "destination": true,
+        "checkedOn": "2026-12-10"
       }
     ]
   },
@@ -3290,6 +3308,15 @@
           "sourceLabel": "日本ご当地キャラクター協會",
           "url": "https://gotouchi-chara.jp/chara/mozuyan/"
         }
+      },
+      {
+        "category": "history",
+        "title": "大仙陵古墳：從空中看大阪的前方後圓墳",
+        "text": "大阪府堺市大仙町的大仙陵古墳，從上空看呈鎖匙孔形：南側前方部呈方形，北側後方部呈圓形，稱為「前方後圓墳」。官方列出的墳丘長約486米，連同三重護濠則長約840米，兩個數字量度的範圍不同。",
+        "sourceLabel": "堺市博物館｜仁德天皇陵古墳百科",
+        "url": "https://www.city.sakai.lg.jp/kanko/hakubutsukan/collection/mozukofungun/kofun.html",
+        "destination": true,
+        "checkedOn": "2026-12-10"
       }
     ]
   },

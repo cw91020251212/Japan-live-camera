@@ -57,6 +57,11 @@ try {
     assert.equal(url.hash, '#regions', 'no URL-rewriting redirect script');
     routes++;
   }
+  const heritageDeepLink = new URL(`${base}heritage/?site=1418&pref=22&place=2`, origin);
+  const heritageResponse = await fetch(heritageDeepLink);
+  assert.equal(heritageResponse.status, 200, 'heritage direct deep link');
+  assert.equal(new URL(heritageResponse.url).search, heritageDeepLink.search, 'heritage site/county/component retained');
+  assert.equal(applicationScript(await heritageResponse.text()), script, 'heritage uses original app');
   for (const path of ['photo-credits.html', 'catalog.json', 'mark.svg', 'icons/fuji-32.png', 'icons/fuji-180.png', 'icons/fuji-192.png', 'icons/fuji-512.png', 'site.webmanifest', 'share/fuji-v1.jpg', 'fonts/atlas-serif.ttf', 'prefecture-boundaries/13.json']) {
     assert.equal((await fetch(origin + base + path)).status, 200, path); resources++;
   }
@@ -83,6 +88,7 @@ try {
   assert(javascript.includes(base + 'catalog.json'), 'built catalog fetch uses deployment base');
   assert(javascript.includes(base + 'photos/'), 'built photo data uses deployment base');
   assert(javascript.includes(base + 'map/'), 'built dynamic navigation uses deployment base');
+  assert(javascript.includes(base + 'heritage/'), 'built heritage reciprocal navigation uses deployment base');
   for (const file of files.filter(f => /\.(webp|ttf|svg|json)$/.test(f))) {
     assert.equal((await fetch(origin + base + file)).status, 200, file); resources++;
   }
@@ -91,6 +97,7 @@ try {
   console.log(`PASS: ${routes} route URLs; ${resources} asset/link requests; catalog, fonts, local media, boundaries and 404 fallback.`);
   console.log(`Verified built front-end URL: ${origin}${base}?camera=demo#regions`);
   console.log(`Verified deep link: ${origin}${base}map/all?pref=13&camera=demo#main`);
+  console.log(`Verified heritage deep link: ${heritageDeepLink.href}`);
 } finally {
   await new Promise<void>((done, reject) => server.close(error => error ? reject(error) : done()));
 }

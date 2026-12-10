@@ -35,7 +35,13 @@ describe('homepage reading and keyboard access', () => {
     expect(root.querySelectorAll('a[href^="/places/01"]')).toHaveLength(1);
     expect(root.querySelector('.hero-inner .home-map-entry')?.getAttribute('href')).toBe('/map/all');
     expect(root.querySelector('.directory-map')).toBeNull();
-    expect(root.querySelectorAll('.home-start a')).toHaveLength(1);
+    expect(root.querySelectorAll('.home-start a')).toHaveLength(2);
+    expect(root.querySelectorAll('.home-start .home-map-entry')).toHaveLength(1);
+    const mascotEntry=root.querySelector<HTMLAnchorElement>('.hero-inner .home-mascot-entry')!;
+    expect(mascotEntry.getAttribute('href')).toBe(`${import.meta.env.BASE_URL}mascots/`);
+    expect(mascotEntry.textContent).toBe('日本吉祥物目錄');
+    expect(root.querySelector('.hero-scene .home-mascot-entry')).toBeNull();
+    expect(root.querySelectorAll('.directory-mascot-link')).toHaveLength(1);
     expect(root.querySelectorAll('.regional .prefecture-list a')).toHaveLength(7);
     expect(root.querySelector('.regional')?.getAttribute('aria-labelledby')).toBe('regions');
     expect(root.querySelector('.map-banner')).toBeNull();

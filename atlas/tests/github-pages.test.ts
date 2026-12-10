@@ -72,7 +72,12 @@ describe('portable GitHub Pages release', () => {
       expect(result).not.toMatch(/(?:href|src)=["']\/(?!Japan-live-camera)/);
       expect(() => ts.transpileModule(result, {compilerOptions:{target:ts.ScriptTarget.ES2022}, reportDiagnostics:true})).not.toThrow();
     }
-    expect(scope(readFileSync('src/main.ts','utf8'))).toContain("fetch('/Japan-live-camera/atlas/catalog.json')");
+    const main=scope(readFileSync('src/main.ts','utf8'));
+    expect(main).toContain('fetch(`${import.meta.env.BASE_URL}catalog.json`)');
+    const catalogExpression=main.match(/fetch\((`[^`]+catalog\.json`)\)/)![1];
+    for(const base of ['/', '/repo/', '/Japan-live-camera/atlas/']){
+      expect(runInNewContext(catalogExpression.replaceAll('import.meta.env.BASE_URL',JSON.stringify(base)))).toBe(`${base}catalog.json`);
+    }
     expect(scope(readFileSync('src/memory-controls.ts','utf8'))).toContain("assign('/Japan-live-camera/atlas/')");
     expect(scopePagesSource("a[href='/map/all']{}", 'fixture.css', '/repo/', roots)).toBe("a[href='/repo/map/all']{}");
   });

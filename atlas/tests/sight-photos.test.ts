@@ -117,6 +117,14 @@ describe('sight paragraph rendering regression', () => {
         expect(figure.querySelector('[id], [data-travel-target]')).toBeNull();
       }
       const figures = entry.querySelectorAll('.pf-sight-photo:not(.pf-article-photo)');
+      if (pref.code === '34' && sight.name === '嚴島神社') {
+        // The distinct shrine-detail view replaces only the redundant sight copy, not the hero.
+        expect(figures).toHaveLength(0);
+        expect(root.querySelector('.pf-hero .pf-photo-image')?.getAttribute('src')).toBe(binding!.photoUrl);
+        expect(entry.querySelector('img[src="/photos/article-34-9a0e19c532dd0e79.jpg"]')).not.toBeNull();
+        expect(root.querySelectorAll(`img[src="${binding!.photoUrl}"]`)).toHaveLength(1);
+        return;
+      }
       expect(figures).toHaveLength(binding ? 1 : 0);
       if (!binding) return;
       const figure = figures[0];
@@ -138,7 +146,7 @@ describe('sight paragraph rendering regression', () => {
       expect(figure.querySelector('figcaption details')).not.toBeNull();
       expect(entry.querySelector('.pf-sight-description')?.textContent).toBe(sight.description);
     });
-    const legacyCount = bindings.filter(item => item.code === pref.code).length;
+    const legacyCount = bindings.filter(item => item.code === pref.code).length - (pref.code === '34' ? 1 : 0);
     const expectedArticles = articlePhotos.filter(item => item.code === pref.code && item.kind === 'sight'
       && !bindings.some(binding => binding.code === pref.code && binding.sightName === item.title));
     expect(root.querySelectorAll('.pf-sight-photo:not(.pf-article-photo)')).toHaveLength(legacyCount);

@@ -21,6 +21,8 @@ export function socialPath(route: string): string {
 function copyFor(route: string): [string,string] {
   const [group, id] = route.split('/');
   const place = PREFECTURES.find(p => p.code === id);
+  if (group === 'heritage') return ['日本世界遺產地圖｜日本在望', '在日本地圖探索文化與自然遺產，按列入年份排列，查看各都道府縣的組成地點與 UNESCO 官方介紹。'];
+  if (group === 'mascots') return ['日本吉祥物目錄｜日本在望', '按吉祥物名字、日文讀音、羅馬字或地方搜尋，查看角色來自哪個都道府縣、市町村或地區，再開啟角色原文與公開來源。'];
   if (group === 'places' && place) return [`${place.zh}景點與實景｜日本在望`, `睇${place.zh}風景、搵景點同官方旅遊資訊，亦可以打開當地 LIVE CAM 地圖。`];
   if (group === 'map') { const region = REGIONS.find(r => r.id === id)?.label || '全日本'; return [`${region} LIVE CAM 鏡頭地圖｜日本在望`, `按地圖搵${region}嘅公開鏡頭，睇當地實況。`]; }
   if (group === 'prefecture-map') return ['日本 47 都道府縣位置圖｜日本在望', '喺日本地圖揀都道府縣，睇行政邊界同相鄰地方，再入縣頁搵相片同景點。'];

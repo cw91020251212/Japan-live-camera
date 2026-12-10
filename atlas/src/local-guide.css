@@ -21,6 +21,8 @@
 .pf-page .lg-item-title, .pf-page .lg-arrival-title { font-size: 1.05rem; line-height: 1.6; font-weight: 750; }
 .pf-page .lg-item-text, .pf-page .lg-arrival-text { margin-top: .15rem; }
 .pf-page .lg-item-source { margin: 0; }
+.pf-page .lg-mascot-shortcut { min-height: 48px; max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+.pf-page .lg-mascot-shortcut:focus-visible { outline: 3px solid #145c80; outline-offset: 3px; }
 .pf-page .lg-source {
   display: inline-flex;
   align-items: center;

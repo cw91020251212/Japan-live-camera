@@ -4,7 +4,7 @@ The Gifu story “ミナモ：住在清流水面的妖精” contains the publis
 
 `src/official-guide-media.ts` owns the frozen media allowlist and all consumer URLs. Its article match requires the allowlisted county, exact story title and category `mascot`. The safety check matches every listed field, including publisher, video title, watch URL and iframe URL. Repeated mounting in an article is idempotent. Unlisted articles receive no media from this component.
 
-The responsive semantic `div` contains a native, lazy iframe, caption and publisher credit. It uses `strict-origin-when-cross-origin`, permits fullscreen and retains the publisher’s player controls. It has no autoplay permission, autoplay parameter, click interceptor, overlay or application-controlled playback API. The initially open native story chapter exposes the preview without an extra activation gate. Videos are not placed in `figure` elements or counted as article photographs.
+The responsive semantic `div` contains a native, lazy iframe, caption and publisher credit. It uses `strict-origin-when-cross-origin`, permits fullscreen and retains the publisher’s player controls. It has no autoplay permission, autoplay parameter, click interceptor, overlay or application-controlled playback API. The player and its fallback now sit inside a closed native disclosure labelled `補充：官方影片（非照片）`. Readers can open it after reading the story. Videos are not placed in `figure` elements or counted as article photographs. The preview checks below describe the earlier expanded presentation; the current navigation and static-image plan is in [mascot-static-embeds.md](mascot-static-embeds.md).
 
 ## Publisher evidence and rights
 

@@ -7,7 +7,8 @@ import './live-cam.css';
 import './share-site.css';
 import './site-edition.css';
 import './interface-corners.css';
-import {bindSiteShare,registerShareCameraIds,shareButtonMarkup} from './share-site';
+import './heritage.css';
+import {bindSiteShare,registerShareCameraIds,registerShareHeritageSites,shareButtonMarkup} from './share-site';
 import {getGalleryPreferences} from './memory';
 import {bindMemoryControls} from './memory-controls';
 import {bindReadingSize} from './reading-size';
@@ -47,7 +48,7 @@ app.innerHTML=`<header class="site-header ${compactHeader?'map-site-header':'hom
   ${compactHeader?`<span class="map-header-place" aria-label="${mapPage?'目前地圖':'目前地方'}：${mapLabel||placeLabel}">${mapLabel||placeLabel}</span>`:readingButton}
   ${shareButtonMarkup}
   <button type="button" class="${compactHeader?'map-menu-trigger':'home-menu-trigger'}" aria-expanded="false" aria-controls="${compactHeader?'map-navigation':'home-navigation'}">選單</button>
-  <div class="nav-row" id="${compactHeader?'map-navigation':'home-navigation'}"><nav aria-label="主要導覽"><a href="/" class="${route.kind==='map'?'':'active'}" ${route.kind==='home'?'aria-current="page"':''}>${icon('compass',20)} <span>地方探索</span></a><a href="/map/all" aria-label="LIVE CAM 全國鏡頭地圖" class="${route.kind==='map'?'active':''}" ${route.kind==='map'&&route.region==='all'?'aria-current="page"':''}>${icon('video',24)} <span><span lang="en">LIVE CAM</span> 鏡頭地圖</span></a></nav>
+  <div class="nav-row" id="${compactHeader?'map-navigation':'home-navigation'}"><nav aria-label="主要導覽"><a href="/" class="${route.kind==='home'?'active':''}" ${route.kind==='home'?'aria-current="page"':''}>${icon('compass',20)} <span>地方探索</span></a><a href="/map/all" aria-label="LIVE CAM 全國鏡頭地圖" class="${route.kind==='map'?'active':''}" ${route.kind==='map'&&route.region==='all'?'aria-current="page"':''}>${icon('video',24)} <span><span lang="en">LIVE CAM</span> 鏡頭地圖</span></a><a href="/heritage/" class="${route.kind==='heritage'?'active':''}" ${route.kind==='heritage'?'aria-current="page"':''}><span>世界遺產地圖</span></a><a href="${import.meta.env.BASE_URL}mascots/" class="${route.kind==='mascots'?'active':''}" ${route.kind==='mascots'?'aria-current="page"':''}><span>吉祥物目錄</span></a></nav>
   ${compactHeader?readingButton:''}
   <button type="button" class="guide-trigger" aria-label="使用指南" aria-haspopup="dialog">${icon('book',20)} <span>指南</span></button></div>
 </div></header><main id="main" class="${mapPage?'map-main':placePage?'place-main':'home-main'}" tabindex="-1"></main>
@@ -129,6 +130,19 @@ async function run(){
       root.innerHTML='<section class="error-block"><h1>找不到這個地方</h1><a href="/#regions">返回都道府縣目錄</a></section>';
       return;
     }
+    if(route.kind==='mascots'){
+      document.title='日本吉祥物目錄｜日本在望';
+      const {mountMascotDirectory}=await import('./mascot-directory');
+      mountMascotDirectory(root,params);
+      return;
+    }
+    if(route.kind==='heritage'){
+      document.title='日本世界遺產地圖｜日本在望';
+      const {HERITAGE_DATA}=await import('./heritage-data');registerShareHeritageSites(HERITAGE_DATA.sites);
+      const {mountHeritage}=await import('./heritage-map');
+      mountHeritage(root,params);
+      return;
+    }
     if(route.kind==='prefecture-map'){
       document.title=route.pref?`${route.pref.zh}・都道府縣位置地圖｜日本在望`:'都道府縣位置地圖｜日本在望';
       const atlasParams=new URLSearchParams(route.pref?{pref:route.pref.code}:{});
@@ -137,7 +151,7 @@ async function run(){
       mountPrefectureAtlas(root,atlasParams);
       return;
     }
-    const response=await fetch('/catalog.json');if(!response.ok)throw Error('catalog');
+    const response=await fetch(`${import.meta.env.BASE_URL}catalog.json`);if(!response.ok)throw Error('catalog');
     const catalog=await response.json() as Catalog;
     registerShareCameraIds(catalog.cameras.map(camera=>camera.id));
     if(route.kind==='map'){
@@ -146,6 +160,18 @@ async function run(){
     }else if(route.kind==='place'){
       document.title=`${route.pref.zh}・景點與鏡頭｜日本在望`;
       const {mountPrefecture}=await import('./prefecture-page');mountPrefecture(root,catalog,route.pref);
+      // DOM-only reciprocal links preserve the article's own photo handling and lazy directory data.
+      for(const article of Array.from(root.querySelectorAll<HTMLElement>('article[data-mascot-story]'))){
+        if(!article.id.startsWith('travel-guide-')||article.querySelector('.lg-mascot-directory-link'))continue;
+        const title=article.getAttribute('aria-label')??'';if(!title)continue;
+        const link=document.createElement('a');link.className='lg-mascot-directory-link';
+        link.textContent='全日本吉祥物目錄';
+        link.href=`${import.meta.env.BASE_URL}mascots/?${new URLSearchParams({q:title.split(/[：:]/,1)[0],pref:route.pref.code})}`;
+        link.setAttribute('aria-label',`${title}：返回全日本吉祥物目錄`);
+        const paragraph=document.createElement('p');paragraph.append(link);article.append(paragraph);
+      }
+      const {HERITAGE_DATA}=await import('./heritage-data');registerShareHeritageSites(HERITAGE_DATA.sites);
+      const {attachPrefectureHeritage}=await import('./heritage-details');attachPrefectureHeritage(root,route.pref);
     }else{
       const {mountHome}=await import('./home');mountHome(root,catalog);
       if(location.hash==='#regions')document.getElementById('regions')?.scrollIntoView?.({block:'start',behavior:'instant'});

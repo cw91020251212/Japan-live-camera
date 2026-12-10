@@ -16,9 +16,8 @@
 .pa-svg .pa-shape-link:focus-visible .pa-shape {stroke:#065e91;stroke-width:3px;}
 @media(hover:hover){.pa-svg .pa-shape-link:hover .pa-shape {stroke:#274a44;stroke-width:1.65px;}}
 .pa-inset {fill:#f3f7f4;stroke:#91a39a;stroke-width:.8px;stroke-dasharray:4 4;pointer-events:none;}
-.pa-names {pointer-events:none;}
-.pa-name {font-family:system-ui,'Noto Sans CJK TC',sans-serif;font-weight:620;fill:#223a30;paint-order:stroke fill;stroke:#fffdf4;stroke-width:2.1px;stroke-linejoin:round;pointer-events:none;}
-.pa-name.is-chosen {fill:#542e13;stroke:#fff2d9;}
+.pa-name {font-family:'Noto Sans CJK TC',system-ui,sans-serif;font-weight:500;fill:#192e24;stroke:none;pointer-events:visiblePainted;cursor:pointer;}
+.pa-name.is-chosen {fill:#42240f;}
 .pa-toolbar {position:absolute;z-index:2;top:7px;left:7px;right:7px;display:flex;align-items:flex-start;justify-content:space-between;gap:4px;pointer-events:none;}
 .pa-toolbar .pa-picker,.pa-actions>button,.pa-zoom {pointer-events:auto;}
 .pa-actions {display:flex;align-items:center;gap:5px;}
@@ -39,13 +38,14 @@
 .pa-origin {display:flex;flex-wrap:wrap;align-items:center;gap:1rem;}
 .pa-locate {border:0;padding:0;background:transparent;cursor:pointer;}
 .pa-sr {position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;}
-@media(pointer:coarse){.pa-touch {display:inline;}.pa-mouse {display:none;}.pa-actions .pa-zoom {display:none;}}
+@media(pointer:coarse){.pa-touch {display:inline;}.pa-mouse {display:none;}.pa-actions .pa-zoom button {width:32px;height:38px;}}
 @media(max-width:640px){
   .pa-atlas {width:calc(100% - 12px);margin-top:0;}
   .pa-heading {padding:0 2px;}.pa-heading h1 {font-size:1.12rem;letter-spacing:0;}
   .pa-heading .pa-directory {font-size:.77rem;gap:.12em;}
   .pa-sheet {height:clamp(210px,calc(100svh - 101px),900px);}
-  .pa-actions .pa-zoom {display:none;}
+  .pa-actions .pa-zoom button {width:28px;height:38px;}
+  .pa-actions .pa-fullscreen {font-size:12px;padding:0 .3em;}
 }
 @media(max-height:500px) and (orientation:landscape){.pa-sheet{height:max(156px,calc(100svh - 95px));}}
 @media(max-width:350px){.pa-heading h1{font-size:1.04rem;}.pa-heading .pa-directory svg{display:none;}.pa-actions{gap:3px;}}

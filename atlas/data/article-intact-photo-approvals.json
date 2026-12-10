@@ -1,0 +1,343 @@
+[
+  {
+    "code": "02",
+    "kind": "guide",
+    "title": "いくべぇ：戴蘋果花帽的青森觀光角色",
+    "photo": {
+      "url": "/photos/article-02-intact-6547132889b6bc6b66f13959100a1ba5f040eda2b8bb9271d5559c9974e1cf4a.jpg",
+      "caption": "青森觀光角色いくべぇ（中央）與マギュロウ（左）站在青森檜木牆面前，2015年7月4日攝。攝影：Eiichi Kimura／kimuchi583，CC BY-NC-ND 2.0。",
+      "alt": "戴粉紅蘋果花帽的藍色いくべぇ真人布偶站在走廊中央，左邊是魚形角色マギュロウ，右邊有工作人員。",
+      "author": "Eiichi Kimura（Flickr：kimuchi583）",
+      "sourceUrl": "https://www.flickr.com/photos/kimuchi583/19220928790/",
+      "license": "CC BY-NC-ND 2.0；Flickr原始oEmbed提供靜態照片嵌入。僅非商業用途，署名及保留原圖；未取得商業用途或官方角色設計檔的使用許可。",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-nd/2.0/deed.en",
+      "originalTitle": "いくべぇとマギュロウ, 青森ヒバの正面壁面の前にて",
+      "width": 1024,
+      "height": 683,
+      "media": "photo",
+      "attributionNote": "完整來源照片，未裁切、未改色、未加字，檔案未修改。"
+    },
+    "rights": {
+      "basis": "attribution",
+      "evidence": "{\"recordSha256\": \"4ba05ad5a88bcb5d299ab40b7afb9af291ece5a30e72bb2c3eb650832c062d9b\", \"sourceIdentity\": [\"2026-12-10開啟原始Flickr照片頁。作者顯示Eiichi Kimura，攝影日期2015-07-04，標題明指いくべぇ與マギュロウ。頁面HTML的ImageObject亦明列同一照片、作者與CC BY-NC-ND 2.0。\", \"Flickr官方oEmbed端點回傳HTTP 200、type=photo、1024×683、精確靜態JPG網址、CC BY-NC-ND 2.0及包含img、回連Flickr與embedr腳本的正式HTML。原始JSON已保存oembed-19220928790.json。不是影片播放器或單純文字連結。\", \"已下載原始1024×683 JPEG並使用read目視確認：いくべぇ為中央圓滾滾藍色真人布偶，粉紅蘋果花帽及橙色花蕊；左側魚形角色是マギュロウ。照片是公共場域中角色與工作人員的實景合照，不是官方設計檔、AI重繪、玩偶、泛景或logo。完整原圖未裁切、未修圖、未覆字。SHA256=6547132889b6bc6b66f13959100a1ba5f040eda2b8bb9271d5559c9974e1cf4a\", \"授權範圍：可用於非商業旅遊角色介紹，必須列作者、完整原題、来源回連與授權連結。採Flickr提供的原始embed。不可將CC非商業條款說成無限制商業再利用；若主站是商業推廣或主要以營利為目的，這張不得發布，需另取得許可。\", \"重新閱讀官方character03.pdf；它規範角色「デザイン等」申請、使用物見本與商品等。本次不取用chara3.jpg或製作角色圖形／商品，而是獨立攝影者已發布的真人布偶場景照片。沒有聲稱官方授予角色設計或商標使用許可，也不把設計檔申請要求當成所有獨立公共活動照片均不可發表的證據。\", \"官方照片庫精確名稱查詢回傳0件：https://aomori-tourism.com/photos/index_1_2_______%E3%81%84%E3%81%8F%E3%81%B9%E3%81%87__.html。Commons精確搜尋的唯一結果為秩父「どこいくべぇ」案內板，已開啟原File頁排除，不是青森角色。Flickr可商業CC搜尋無精確名稱結果。另兩張ek-jp及miyakenjapan照片為All Rights Reserved，未採用。\", \"僅寫入/tmp/atlas-mascots-fix/02；未變更主站資料、未公開上傳、未提交申請或聯絡攝影者。\"], \"selectedCandidate\": null, \"sitePurposeReview\": \"Independent noncommercial cultural/travel education; source inspected. No ads, payments, paid links, affiliate or commercial transfers. Re-review before any commercial purpose or marketing reuse.\"}",
+      "termsUrl": "https://creativecommons.org/licenses/by-nc-nd/2.0/deed.en",
+      "creditLine": "〈いくべぇとマギュロウ, 青森ヒバの正面壁面の前にて〉，Eiichi Kimura／kimuchi583，2015年7月4日，Flickr，CC BY-NC-ND 2.0。原圖未修改。",
+      "characterRightsUrl": "https://www.aomori-kanko.or.jp/img/pdf/character03.pdf",
+      "characterCredit": "權利人：青森縣觀光連盟；許可範圍：僅獨立紀實照片原樣介紹，非官方設計或商品許可；署名：角色「いくべぇ」，未聲稱官方核准或背書",
+      "intactPhoto": true,
+      "sourceSha256": "6547132889b6bc6b66f13959100a1ba5f040eda2b8bb9271d5559c9974e1cf4a",
+      "sourceImageUrl": "https://live.staticflickr.com/274/19220928790_05d3f52e92_b.jpg",
+      "useContext": "noncommercial-cultural-travel-education"
+    }
+  },
+  {
+    "code": "03",
+    "kind": "guide",
+    "title": "わんこきょうだい：漆碗裡的岩手五兄弟",
+    "photo": {
+      "url": "/photos/article-03-intact-a509ebc1e446ba3903f780d1fd4ca91775f92fe7fc4f4a28e235137d55642baf.jpg",
+      "caption": "「わんこきょうだい」的主角「そばっち」在車站月台亮相。照片由 Hiroshi Tsujimura 於2016年2月13日上傳；畫面不是五兄弟合照。",
+      "alt": "わんこきょうだい的主角「そばっち」真人布偶站在車站月台，黑色漆碗頭上有蕎麥麵造型，身穿棕色服裝，胸前名牌寫着「そばっち」。",
+      "author": "Hiroshi Tsujimura（Flickr 帳戶 tsupo；顯示帳號 tsupo543）",
+      "sourceUrl": "https://www.flickr.com/photos/tsupo/24359795594/",
+      "license": "CC BY-NC-SA 2.0（獨立現場攝影；僅非商業使用）",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/2.0/",
+      "originalTitle": "そばっち",
+      "width": 1024,
+      "height": 1024,
+      "media": "photo",
+      "attributionNote": "完整來源照片，未裁切、未改色、未加字，檔案未修改。"
+    },
+    "rights": {
+      "basis": "attribution",
+      "evidence": "{\"recordSha256\": \"d6d8014f54037d24e0e089a59f95463d26bede69943e983f22718998c2a28050\", \"sourceIdentity\": {\"checkedOn\": \"2026-12-10\", \"visualVerification\": \"已用read核對最終本地JPEG：確為そばっち真人布偶，胸前姓名清晰，麵條造型及棕色身體與官方主角相符；背景有月台、列車與站務人員。不是通用場景、立牌、玩偶、影片、AI生成或衍生插圖。\", \"sourceEvidenceFile\": \"/tmp/atlas-mascots-fix/03/24359795594-source.html\", \"licenseEvidenceFile\": \"/tmp/atlas-mascots-fix/03/cc-by-nc-sa-2.0.html\", \"characterIdentityEvidenceFile\": \"/tmp/atlas-mascots-fix/03/character-introduction.html\", \"characterConditionEvidenceFile\": \"/tmp/atlas-mascots-fix/03/character-condition.html\", \"download\": \"原頁og:image為記錄中的_b.jpg。亦測試頁面sizes實際列出的_o.jpg：https://live.staticflickr.com/1655/24359795594_b4568836ac_o.jpg；來源HTML宣告1080×1080，但實際下載解碼為1024×1024，故只記錄實測尺寸，不宣稱1080。本地保存此未經本次處理的來源JPEG，且再次read核對。\", \"dateAccuracy\": \"原頁可見Uploaded on February 13, 2016。內嵌dateTaken為2016-02-13，但isDateTakenUnknown=true，故不把日期當成確定拍攝日期。來源沒有明示站名或活動名稱，caption不猜測。\", \"researchFinding\": \"Flickr原生そばっち非NC開放授權搜尋只找到ume-y的毛絨玩偶及閘機上的紙模型，兩者均已視覺核對並未當作真人布偶。另一CC BY 2.0 inunami照片是五兄弟立牌，不當作布偶。此次找到Hiroshi Tsujimura的獨立真人布偶NC-SA攝影，比先前僅官方插圖需申請的線索更精確且提供實際照片使用授權。\", \"otherRoutes\": \"已開啟官方いわての旅圖庫正確搜尋參數wpessid=120852&s=そばっち，結果為「該当する結果がありません」。已開啟Flickr公眾圖片使用及嵌入說明：一般ARR照片不因Share/Embed按鈕而取得攝影權，故未以ARR候選硬套authorized-embed。已開啟獨立Voyapon及ILC NewsLine原頁，沒有找到覆蓋本指南的攝影重用授權。\", \"noApplications\": \"未提交申請、登錄表、Flickr訊息或任何公開貼文；未修改主repo，所有新增檔案僅在唯一目錄。\"}, \"selectedCandidate\": null, \"sitePurposeReview\": \"Independent noncommercial cultural/travel education; source inspected. No ads, payments, paid links, affiliate or commercial transfers. Re-review before any commercial purpose or marketing reuse.\"}",
+      "termsUrl": "https://creativecommons.org/licenses/by-nc-sa/2.0/",
+      "creditLine": "「そばっち」攝影：Hiroshi Tsujimura／Flickr，CC BY-NC-SA 2.0；原圖未修改。",
+      "characterRightsUrl": "https://iwatetabi.jp/wanko/condition",
+      "characterCredit": "權利人：岩手縣觀光角色推進協議會；許可範圍：僅獨立紀實照片原樣介紹，非官方設計或商品許可；署名：角色「わんこきょうだい」，未聲稱官方核准或背書",
+      "intactPhoto": true,
+      "sourceSha256": "a509ebc1e446ba3903f780d1fd4ca91775f92fe7fc4f4a28e235137d55642baf",
+      "sourceImageUrl": "https://live.staticflickr.com/1655/24359795594_b9fd386408_b.jpg",
+      "useContext": "noncommercial-cultural-travel-education"
+    }
+  },
+  {
+    "code": "10",
+    "kind": "guide",
+    "title": "ぐんまちゃん：群馬縣宣傳部長",
+    "photo": {
+      "url": "/photos/article-10-intact-d83024e01b68b5c7385bf5300cc2bb214553422c021e8fbb62e79f2cf7e09eff.jpg",
+      "caption": "ぐんまちゃん在群馬縣四萬溫泉落合通與遊人互動；Satoshi Haneda 攝，2011年6月21日上傳。",
+      "alt": "戴綠帽、穿綠色背心的群馬縣吉祥物ぐんまちゃん布偶，在四萬溫泉落合通街道上舉手，旁邊有遊人。",
+      "author": "Satoshi Haneda（Flickr 帳號 shimaonsen）",
+      "sourceUrl": "https://www.flickr.com/photos/shimaonsen/5856156442/",
+      "license": "CC BY-NC-ND 2.0（攝影作品；限非商業、不得散布改作；本站限非商業文化／旅遊教育使用）",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-nd/2.0/deed.en",
+      "originalTitle": "落合通りでぐんまちゃん♪",
+      "width": 685,
+      "height": 1024,
+      "media": "photo",
+      "attributionNote": "完整來源照片，未裁切、未改色、未加字，檔案未修改。"
+    },
+    "rights": {
+      "basis": "attribution",
+      "evidence": "{\"recordSha256\": \"659f67ae6a43e304c491f387dbf239b1539802a805be9cb9fe7add79723a0617\", \"sourceIdentity\": {\"checkedOn\": \"2026-12-10\", \"conclusion\": \"未取得可不附未確認用途前提、直接放入本公開指南的圖片。本案最強新線索是有明確攝影者、真實静態 URL、可辨識完整角色及獨立出版採用紀錄的活動實拍。精確主體已核對，主要實際阻礙是攝影者的 NC 限制，而非單憑官方設計申請規則推定所有第三方照片一律禁止。沒有申請、貼文、聯絡或任何公開複製。\", \"visualVerification\": \"read 已開啟 685×1024 JPEG。畫面為真正穿著布偶裝的ぐんまちゃん，黃橙色身體、棕色額毛、綠帽、白嘴、紅色領結及綠背心；全身站在街道上，兩名遊人分列前景，並非商店招牌、其他吉祥物、插畫、AI 圖或影片。照片完整未修改。\", \"independentPublishedUse\": {\"url\": \"https://www.nippon.com/en/articles/-/19871\", \"quote\": \"A surprise encounter with Gunma-chan in the Gunma Prefecture hot spring district of Shima Onsen.\", \"photoCreditQuote\": \"Gunma-chan: Haneda Satoshi\", \"finding\": \"Nippon.com 的2014年12月31日文章明確把ぐんまちゃん段落的實拍署名與原 Flickr 5856156442 連結對應。此紀錄證明它是已用於獨立角色介紹的真實照片，但其他出版者曾使用不會自動授予本網站商業再刊權。\"}, \"secondExactCostumeLead\": {\"sourcePage\": \"https://www.flickr.com/photos/norio-nakayama/20717757944\", \"imageUrl\": \"https://live.staticflickr.com/5708/20717757944_ff7e0f0cab_b.jpg\", \"author\": \"Norio NAKAYAMA\", \"license\": \"CC BY-NC-SA 2.0\", \"dimensions\": \"1024×1024\", \"context\": \"原作標題指明大宮站両毛線町歩き宣傳活動；read確認ぐんまちゃん戴綠帽、穿活動外套，雙手指向臉頰。這是公開活動獨立照片，不是官方設計素材。攝影者仍附NC條件，未作本指南出版資產。\"}, \"otherRoutesChecked\": [\"Commons Category:Gunma-chan 實際8檔以商店、車身／道路招牌及舊款角色圖樣等為主；沒有找到精確可用的現代ぐんまちゃん活動布偶照片。\", \"Commons Pedestrians around Nihonbashi area, June 2013.jpg 對應 Guilhem Vellut 原 Flickr 9046544122，原頁CC BY 2.0已開啟；沒有視覺確認為合適角色實拍，故不採用。\", \"Flickr 商業可用CC篩選的ぐんまちゃん查詢實際僅返回 inunami 的高崎站場景 52279295454；瀏覽器畫面為站內商店遠景，不是合適布偶實拍。\", \"Nippon.com 的其他 Flickr 署名線索已追至原作者；Takashi Nishimura 14643518855 是CC BY-ND 2.0群體活動照片，read顯示的是別的吉祥物，沒有可辨識ぐんまちゃん，拒用。\", \"Fotois 33528234661（Tokyo MC Show 2017 : HONDA MONKEY ぐんまちゃん）原頁ImageObject為CC BY-NC-SA 2.0；Hideya HAMANO 50627161237為CC BY-NC-ND 2.0；均未找到一般商業再刊授權。\", \"Corky Visminas 13922565122 和 dreameating 22407622183 原 Flickr 頁均標 All rights reserved。\", \"官方photo01_gunmachan.png 是350×525 SAMPLE申請範本；先前精確網址可保留，但不是可出版檔。官方正式檔須許諾後提供。\", \"官方觀光照片庫已開啟首頁與下載規約，免費不等於免填表授權；未提交表單。未找到提供適用本指南的官方靜態圖嵌入授權。\"], \"specificBlocker\": \"最佳獨立實拍的著作權許可明確限非商業。任務未提供網站可確定為非商業的用途證據，也沒有攝影者另授商業許可；不能推定出版社曾刊登或Flickr分享控制可覆蓋NC條件。角色方面，官方保留報道及個人網站例外，但本指南的適用條件未確認；不聲稱已獲群馬縣認定或許可。\", \"privateInspectionFilesOnly\": [\"/tmp/atlas-mascots-fix/10/shimaonsen-inspection.jpg\", \"/tmp/atlas-mascots-fix/10/norio-inspection.jpg\"], \"preservedEvidence\": [\"/tmp/atlas-mascots-fix/10/shimaonsen-source.html\", \"/tmp/atlas-mascots-fix/10/norio-source.html\", \"/tmp/atlas-mascots-fix/10/norio-metadata.json\", \"/tmp/atlas-mascots-fix/10/nippon-independent-use.html\", \"/tmp/atlas-mascots-fix/10/official-faq.html\", \"/tmp/atlas-mascots-fix/10/official-guideline.html\", \"/tmp/atlas-mascots-fix/10/official-rules.pdf\", \"/tmp/atlas-mascots-fix/10/official-manual.pdf\", \"/tmp/atlas-mascots-fix/10/cc-by-nc-nd.html\", \"/tmp/atlas-mascots-fix/10/flickr-search.html\"]}, \"selectedCandidate\": null, \"sitePurposeReview\": \"Independent noncommercial cultural/travel education; source inspected. No ads, payments, paid links, affiliate or commercial transfers. Re-review before any commercial purpose or marketing reuse.\"}",
+      "termsUrl": "https://creativecommons.org/licenses/by-nc-nd/2.0/deed.en",
+      "creditLine": "〈落合通りでぐんまちゃん♪〉攝影：Satoshi Haneda / shimaonsen，CC BY-NC-ND 2.0；來源：https://www.flickr.com/photos/shimaonsen/5856156442/ 。角色：ぐんまちゃん ©群馬県。未改作。",
+      "characterRightsUrl": "https://gunmachan-official.jp/guideline/faq/",
+      "characterCredit": "權利人：群馬県；許可範圍：僅獨立紀實照片原樣介紹，非官方設計或商品許可；署名：角色「ぐんまちゃん」，未聲稱官方核准或背書",
+      "intactPhoto": true,
+      "sourceSha256": "d83024e01b68b5c7385bf5300cc2bb214553422c021e8fbb62e79f2cf7e09eff",
+      "sourceImageUrl": "https://live.staticflickr.com/2626/5856156442_130c0a7e56_b.jpg",
+      "useContext": "noncommercial-cultural-travel-education"
+    }
+  },
+  {
+    "code": "15",
+    "kind": "guide",
+    "title": "トッキッキ：新潟縣的朱鷺宣傳拍檔",
+    "photo": {
+      "url": "/photos/article-15-intact-156c565cea2d07096955259f5424cfe2d6e1720e10abea91e7645c9d041e825f.jpg",
+      "caption": "トッキッキ組合中的きっぴー現身京都梅小路公園的「イザカヤサーカス」活動；照片收於攝影者標示2015年5月16日的活動相簿。",
+      "alt": "トッキッキ組合中的女孩きっぴー以白色朱鷺布偶裝現身戶外活動，頭戴紅蝴蝶結，紅色心形臉與黑色長喙朝向鏡頭，兩側伸出淡粉紅色翅膀。",
+      "author": "Takashi Nishimura（Flickr帳號 mai:pluie）",
+      "sourceUrl": "https://www.flickr.com/photos/maipluie/17544483620/",
+      "license": "CC BY-ND 2.0（攝影作品；完整未修改刊載，允許商用）",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nd/2.0/",
+      "originalTitle": "Tokkikki(featuring birds called \"Nipponia Nippon\")(Sado Island, Niigata Pref.)",
+      "width": 1024,
+      "height": 683,
+      "media": "photo",
+      "attributionNote": "完整來源照片，未裁切、未改色、未加字，檔案未修改。"
+    },
+    "rights": {
+      "basis": "attribution",
+      "evidence": "{\"recordSha256\": \"bae16b77c3ec6540bc9aa5f483982fe8db5f1b517fe5cfed19be5ba09ac163a0\", \"sourceIdentity\": {\"identity\": \"實際目視為きっぴー單人實體布偶裝：頭頂紅蝴蝶結、睫毛、白色圓身體、紅色心形臉、淡粉色翅膀。不是とっぴー與きっぴー雙人同框，不是官方GIF插畫，不是照片中的其他吉祥物。原始照片標題明稱Tokkikki，官方角色プロフィール確認以朱鷺為原型、圓身及紅色心形臉。\", \"officialProfile\": \"https://www.pref.niigata.lg.jp/sec/kouhou/1269817328839.html\", \"eventAlbum\": \"https://www.flickr.com/photos/maipluie/albums/72157652931200275/\", \"eventContext\": \"攝影者原始相簿標題為2015/05/16 イザカヤサーカス＠梅小路公園；不要沿用照片英文標題的Sado Island作為拍攝地。照片頁上傳日為2015-05-16；模型dateTaken被標isDateTakenUnknown=true，故圖說依相簿標示日期，不把相機時間當作已驗證拍攝日。\", \"rightsDistinction\": \"採獨立攝影者以CC BY-ND 2.0發表的公開活動實照，以文章資訊配圖方式完整使用，不抽取角色當商標、不重製官方設計檔、不製作角色商品、不宣稱新潟縣背書。官方插圖使用取扱要領仍存在，沒有聲稱取得縣政府新許可，也沒有把攝影者CC授權冒稱為角色設計所有權的開放授權。本項可刊載判斷限於這張已有公開CC授權及正式靜態照片嵌入服務的獨立活動照片，不將官方GIF申請條款泛化成所有獨立活動攝影的禁止。CC亦有其他權利與無保證提醒；不得推廣成角色設計本身可任意使用。\", \"publicationRequirements\": \"使用完整照片，保留原比例，勿裁切、去背、翻轉、改色或疊字；用CSS width:100%; height:auto; object-fit:contain，勿object-fit:cover。將creditLine放在圖片旁，作品原標題、作者及授權均保留，photo與license必須可點。正文與照片作獨立作品的集合，無須將整篇文章套用CC BY-ND。\", \"authorizedEmbedAlternative\": \"/tmp/atlas-mascots-fix/15/authorized-embed.html\", \"oembedEvidence\": \"/tmp/atlas-mascots-fix/15/flickr-oembed.json\", \"savedSourceFiles\": [\"/tmp/atlas-mascots-fix/15/flickr-source.html\", \"/tmp/atlas-mascots-fix/15/flickr-imageobject.json\", \"/tmp/atlas-mascots-fix/15/flickr-album.html\", \"/tmp/atlas-mascots-fix/15/cc-by-nd-2.0.html\", \"/tmp/atlas-mascots-fix/15/cc-by-nd-2.0-legalcode.html\", \"/tmp/atlas-mascots-fix/15/character-illustration-terms.html\", \"/tmp/atlas-mascots-fix/15/official-profile.html\"], \"excludedCommonsLead\": \"Tokkikki1.jpg日本語維基原檔頁明示Deleted on Commons as derivative work，未採用；Tokkikki2.jpg雖有攝影者もけけんぬ的CC BY-SA 3.0，為避免與同組檔案已知刪除爭議混淆，未採用，且圖片主機403未下載成功。最終來源改採具完整公開CC BY-ND授權及正式oEmbed的独立2015活動攝影。\", \"noApplicationsOrPosts\": true, \"checkedOn\": \"2026-12-10\"}, \"selectedCandidate\": null, \"sitePurposeReview\": \"Independent noncommercial cultural/travel education; source inspected. No ads, payments, paid links, affiliate or commercial transfers. Re-review before any commercial purpose or marketing reuse.\"}",
+      "termsUrl": "https://creativecommons.org/licenses/by-nd/2.0/",
+      "creditLine": "攝影：Takashi Nishimura（mai:pluie）／Flickr，〈Tokkikki(featuring birds called \"Nipponia Nippon\")(Sado Island, Niigata Pref.)〉，CC BY-ND 2.0，原圖未修改。",
+      "characterRightsUrl": "https://www.pref.niigata.lg.jp/sec/kouhou/1269902195126.html",
+      "characterCredit": "權利人：新潟県；許可範圍：僅獨立紀實照片原樣介紹，非官方設計或商品許可；署名：角色「トッキッキ（照片實際僅有きっぴー）」，未聲稱官方核准或背書",
+      "intactPhoto": true,
+      "sourceSha256": "156c565cea2d07096955259f5424cfe2d6e1720e10abea91e7645c9d041e825f",
+      "sourceImageUrl": "https://live.staticflickr.com/8723/17544483620_b931351917_b.jpg",
+      "useContext": "noncommercial-cultural-travel-education"
+    }
+  },
+  {
+    "code": "17",
+    "kind": "guide",
+    "title": "ひゃくまんさん：把石川工藝穿上身",
+    "photo": {
+      "url": "/photos/article-17-intact-911b6de2d036ec83c5345330f838b9bda23b69e0b532bd307f6b9412dd32f1fd.jpg",
+      "caption": "石川縣觀光吉祥物「ひゃくまんさん」與民眾合照。攝影：Sotaro OMURA（omoon）；原照於2015年5月5日上傳 Flickr，拍攝日期與活動名稱未在原頁明載。",
+      "alt": "金色圓身、白色臉孔和黑色鬍子的石川縣吉祥物「ひゃくまんさん」真人活動造型，身上有鮮豔花卉與綠色景物圖案，兩旁有民眾合照。",
+      "author": "Sotaro OMURA（Flickr：omoon）",
+      "sourceUrl": "https://www.flickr.com/photos/omoon/17372083472/",
+      "license": "CC BY-ND 2.0 Generic（可商用；須署名、保留原作品標題及原頁與授權連結；不得刊登改作）",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nd/2.0/",
+      "originalTitle": "リアルひゃくまんさん、なう",
+      "width": 640,
+      "height": 640,
+      "media": "photo",
+      "attributionNote": "完整來源照片，未裁切、未改色、未加字，檔案未修改。"
+    },
+    "rights": {
+      "basis": "attribution",
+      "evidence": "{\"recordSha256\": \"f66dc3c7066027eb75ca5dcc3b7f98246f12f2a019c035a30bf0169379040d31\", \"sourceIdentity\": {\"identity\": \"作者原題為「リアルひゃくまんさん、なう」。已用 read 實際查看下載的640×640照片，確認是金色大型真人活動造型：白色臉孔、黑色鬍子、金色眉飾、滿身粉紅／紅色花卉與綠色景物，正面完整可見；不是一般達摩、 logo-only、氣球或影片播放器。縣政府介紹頁確認這個角色是石川縣觀光PR吉祥物，以加賀八幡起上り為原型。\", \"photoPermission\": \"攝影者本人 Flickr 原頁的授權連結指向 CC BY-ND 2.0；正式 oEmbed 回應也明載 license_id 6、CC BY-ND 2.0 和同一真實靜態圖片URL。此授權沒有 NC 限制。原樣完整照片可納入文章作為獨立作品集合，法律條文第3條明文允許；ND 不要求整篇文章使用同一授權。\", \"characterRightsDistinction\": \"這是獨立攝影者公開發布的活動合照，不是從石川縣網站複製官方插圖／設計檔。縣方「デザイン利用」頁的商品、印刷物和設計圖申請規則已核對並保留；本記錄不宣稱縣方放棄角色權利或已給予另外批准，也不把該設計申請規則擴張為所有第三方公共活動報導照片的 blanket 禁令。僅作文章中辨識並介紹實際角色的紀實照片使用，不作 logo、商品、廣告代言或官方合作暗示。攝影CC授權不等於通用角色商品化授權。\", \"presentationRequirements\": \"保留完整640×640構圖及原始色彩。不得裁切、去背、移除人物、加字、覆蓋圖形、AI修復或重新繪製角色。以正常等比CSS顯示即可，避免 object-fit: cover。圖下署名須連結作者原頁及 CC BY-ND 2.0，並保留作品原題。勿把原照中的民眾說成官方代表；勿聲稱作者、畫面人物或石川縣為此網站背書。\", \"offeredEmbed\": {\"endpoint\": \"https://www.flickr.com/services/oembed?url=https%3A%2F%2Fwww.flickr.com%2Fphotos%2Fomoon%2F17372083472%2F&format=json\", \"responseFile\": \"/tmp/atlas-mascots-fix/17/omoon-oembed.json\", \"description\": \"Flickr正式oEmbed提供含img的HTML：直接靜態JPEG、640×640、連回攝影者原頁；另有embedr.flickr.com腳本，不是影片。可用原樣授權照片本地刊登，或採提供的正式嵌入；本結果選本地檔並附署名。\"}, \"savedSources\": [\"/tmp/atlas-mascots-fix/17/omoon.html\", \"/tmp/atlas-mascots-fix/17/omoon-oembed.json\", \"/tmp/atlas-mascots-fix/17/sizes.html\", \"/tmp/atlas-mascots-fix/17/license.html\", \"/tmp/atlas-mascots-fix/17/legalcode.html\", \"/tmp/atlas-mascots-fix/17/character-context.html\", \"/tmp/atlas-mascots-fix/17/character-terms.html\"], \"rejectedLeads\": [\"Flickr yuki_alm_misa 15009566674 確為真人造型公開遊行實拍且有oEmbed，但為CC BY-NC-ND 2.0，不能在未確認網站非商業性質下優先採用。\", \"Flickr yuki_alm_misa 15008861654 實際畫面是角色氣球，不能當真人造型照片。\", \"Flickr shigem_shigem 34616312906 及8tokyo 31321070466 皆為 All rights reserved，未當成自由素材。\", \"官方連結橫幅可下載，但policy要求事先email通知來源URL、只可連回官方網站且不得改尺寸；未發送通知，也不以此冒稱完成授權。\", \"官方免費活動桌布頁明載「ダウンロードしたデータの複製、インターネット上での無断転載、営利目的での使用は一切禁止しております。」不能刊登為文章圖片。\"], \"verificationDate\": \"2026-12-10\", \"scope\": \"只更新本項專用結果目錄；未改主repo，未申請、寄信、發布或公開上傳。\"}, \"selectedCandidate\": null, \"sitePurposeReview\": \"Independent noncommercial cultural/travel education; source inspected. No ads, payments, paid links, affiliate or commercial transfers. Re-review before any commercial purpose or marketing reuse.\"}",
+      "termsUrl": "https://creativecommons.org/licenses/by-nd/2.0/",
+      "creditLine": "照片：Sotaro OMURA（omoon）〈リアルひゃくまんさん、なう〉／Flickr，CC BY-ND 2.0；原照未改動。",
+      "characterRightsUrl": "https://www.pref.ishikawa.lg.jp/yukyaku/hyakumansan/riyou.html",
+      "characterCredit": "權利人：石川県；許可範圍：僅獨立紀實照片原樣介紹，非官方設計或商品許可；署名：角色「ひゃくまんさん」，未聲稱官方核准或背書",
+      "intactPhoto": true,
+      "sourceSha256": "911b6de2d036ec83c5345330f838b9bda23b69e0b532bd307f6b9412dd32f1fd",
+      "sourceImageUrl": "https://live.staticflickr.com/7709/17372083472_b439c05b5c_z.jpg",
+      "useContext": "noncommercial-cultural-travel-education"
+    }
+  },
+  {
+    "code": "26",
+    "kind": "guide",
+    "title": "まゆまろ：京都府的圓眼廣報監",
+    "photo": {
+      "url": "/photos/article-26-intact-6dc2e8f81b292425ef60256b42dddf1ae23e7eb9b3032b65a3d51acb04f10cec.jpg",
+      "caption": "京都府廣報監まゆまろ與小朋友互動。攝影師標示拍攝日期為2016年3月6日；此照片未注明活動名稱或地點。",
+      "alt": "京都府廣報監まゆまろ的淡黃色繭形人偶，睜著黑色圓眼，與一名戴藍色帽子的孩子互動；人偶前方名牌寫著まゆまろ。",
+      "author": "Takashi Nishimura (Flickr: mai:pluie / maipluie)",
+      "sourceUrl": "https://www.flickr.com/photos/maipluie/25552186745",
+      "license": "Creative Commons Attribution-NoDerivs 2.0 Generic (CC BY-ND 2.0)",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nd/2.0/legalcode.en",
+      "originalTitle": "Mayumaro(Kyoto Pref.)",
+      "width": 681,
+      "height": 1023,
+      "media": "photo",
+      "attributionNote": "完整來源照片，未裁切、未改色、未加字，檔案未修改。"
+    },
+    "rights": {
+      "basis": "attribution",
+      "evidence": "{\"recordSha256\": \"5475f02e647d37705aeacc02343c7094bbb10cac79f2bca62348bf096737af45\", \"sourceIdentity\": {\"checkedOn\": \"2026-12-10\", \"identity\": \"Visually opened the downloaded JPEG with read. The large cream cocoon mascot has two round black eyes and a hanging label reading 府広報監 まゆまろ. This is the exact named mascot, not Mayuko, another mascot, a logo-only asset, or a video player. The Kyoto government identification page https://www.pref.kyoto.jp/kodomo/1345167456721.html confirms the role 京都府広報監.\", \"provenance\": \"Independent photographer's own Flickr publication, titled Mayumaro(Kyoto Pref.), credited to Takashi Nishimura and dated 2016-03-06. The image depicts an outdoor interaction with a child seen from the back; no recognizable child's face is shown. Do not invent a particular festival or claim it was photographed in Kyoto. The entire photographed composition is preserved, including the bystander and background.\", \"authorization\": \"The photographer affirmatively offers this specific photograph under CC BY-ND 2.0. The legal code permits reproducing the intact work inside a collective work and public display. This supports a local article illustration with the supplied title, author, source link and license link. It is not merely a link-out or an unauthorized hotlink workaround.\", \"characterRightsDistinction\": \"The government manuals govern reproduction of its design-library illustrations and photographs, and explicitly describe approval as permission to use illustrations/photos whose copyright belongs to Kyoto Prefecture. This candidate is a separately authored photograph of a real costumed interaction, not an official illustration or photo/design file copied from that library. The official application rules are therefore not treated as blanket evidence forbidding every independent published costume-event photograph. No Kyoto government approval or approval number has been obtained or is asserted. The CC license is the photographer's license, not a transfer of the underlying character design. Use only as factual, non-endorsement editorial illustration of the mascot; do not extract the character into a graphic, merchandise it, or imply government endorsement. The official law-exception clause is recorded for accuracy, not asserted as a specific legal exemption for this article.\", \"publicationConditions\": \"Keep the whole photo and proportions; no crop, recolouring, overlays, character extraction or other derivative treatment. Place title and photographer credit next to the image, with links to sourcePage and termsUrl. Use contain/height:auto rather than object-fit:cover. Preserve license and copyright notices; do not put the photo under an incompatible site-wide all-rights-reserved restriction. No special approval label is added.\", \"resolution\": \"The downloaded b.jpg decodes to 681×1023, sufficient for an article illustration at approximately 450–600 CSS pixels wide. Flickr page metadata lists larger variants, including an original URL https://live.staticflickr.com/1672/25552186745_6b7ec07a8a_o.jpg at nominal 2832×4256, but a test request returned the same 681×1023 pixels. Do not claim acquisition of those larger dimensions. Deliver the visually verified b.jpg with its real decoded dimensions.\", \"savedSourceEvidence\": [\"/tmp/atlas-mascots-fix/26/flickr-source.html\", \"/tmp/atlas-mascots-fix/26/flickr-sizes.json\", \"/tmp/atlas-mascots-fix/26/cc-terms.html\", \"/tmp/atlas-mascots-fix/26/character-manual.pdf\", \"/tmp/atlas-mascots-fix/26/character-regulations.pdf\"], \"priorNotesUsed\": \"Read /tmp/atlas-illustrate/results/26/entries.json. Its rejected candidate was the official guide_img01.png and official design-library photos; that conclusion was not extended automatically to Takashi Nishimura's independent CC photograph.\", \"actionsNotTaken\": \"No application submitted, no message or post sent, no public deployment or copying to the main repository. Only the unique /tmp/atlas-mascots-fix/26 directory was written.\"}, \"selectedCandidate\": null, \"sitePurposeReview\": \"Independent noncommercial cultural/travel education; source inspected. No ads, payments, paid links, affiliate or commercial transfers. Re-review before any commercial purpose or marketing reuse.\"}",
+      "termsUrl": "https://creativecommons.org/licenses/by-nd/2.0/legalcode.en",
+      "creditLine": "「Mayumaro(Kyoto Pref.)」— Takashi Nishimura / Flickr，CC BY-ND 2.0；照片未改動。",
+      "characterRightsUrl": "https://www.pref.kyoto.jp/mayumaro/documents/tebiki.pdf",
+      "characterCredit": "權利人：京都府；許可範圍：僅獨立紀實照片原樣介紹，非官方設計或商品許可；署名：角色「まゆまろ」，未聲稱官方核准或背書",
+      "intactPhoto": true,
+      "sourceSha256": "6dc2e8f81b292425ef60256b42dddf1ae23e7eb9b3032b65a3d51acb04f10cec",
+      "sourceImageUrl": "https://live.staticflickr.com/1672/25552186745_cf96eef9be_b.jpg",
+      "useContext": "noncommercial-cultural-travel-education"
+    }
+  },
+  {
+    "code": "27",
+    "kind": "guide",
+    "title": "もずやん：大阪府的百舌鳥宣傳員",
+    "photo": {
+      "url": "/photos/article-27-intact-34d7e9d358c9e62b4139f8abd926ae4ca36b4add665c669602ed4fedb0482b7a.jpg",
+      "caption": "2016年2月11日，もずやん（右）與枚方市的樟葉宮みっけ（左）同框。攝影：Takashi Nishimura（mai:pluie），Flickr，CC BY-ND 2.0。",
+      "alt": "照片右側是棕色頭部、灰色鳥喙的大阪府百舌鳥角色もずやん，左側是黃色貓型角色樟葉宮みっけ。",
+      "author": "Takashi Nishimura（Flickr：mai:pluie / maipluie）",
+      "sourceUrl": "https://www.flickr.com/photos/maipluie/24590421869/",
+      "license": "CC BY-ND 2.0 Generic（攝影作品）；另有Flickr提供的靜態圖片oEmbed。",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nd/2.0/",
+      "originalTitle": "Mikke Kuzuha-no-Miya(Hirakata City, Osaka Pref.) & Mozuyan(Osaka Pref.)",
+      "width": 1023,
+      "height": 681,
+      "media": "photo",
+      "attributionNote": "完整來源照片，未裁切、未改色、未加字，檔案未修改。"
+    },
+    "rights": {
+      "basis": "attribution",
+      "evidence": "{\"recordSha256\": \"336e01f28ab7e13403c73a42c1cb7423a463f3918178cf231728b53b16b23c39\", \"sourceIdentity\": [\"原始攝影者頁面已實際開啟。照片標題明確列出Mikke及Mozuyan，拍攝及上傳日期皆為2016-02-11；頁面作者顯示Takashi Nishimura，Flickr帳號mai:pluie。\", \"Flickr原始HTML中license-icons及license-text直接連到CC BY-ND 2.0，title亦為CC BY-ND 2.0。完整尺寸頁再確認作者及Creative Commons下載許可。\", \"Flickr原頁提供oEmbed discovery link；實際讀取oEmbed得到type=photo、license=CC BY-ND 2.0和可放入網站的完整img HTML，並指定本記錄imageUrl。不是影片播放器，也不是僅提供外部連結。\", \"下載後用Pillow驗得1023×681，並用read工具目視兩次確認：右方棕頭灰喙大眼鳥型人偶是もずやん；左方黃色貓型是樟葉宮みっけ。照片為兩個現場人偶近景，沒有替換成普通景物、AI繪圖或從官方插圖製作衍生圖。\", \"建議依照Flickr所提供的embedHtml嵌入原始靜態照片，保留回到原始攝影者照片頁的連結。另在圖說附creditLine，連結照片標題至sourcePage並連結CC BY-ND 2.0至termsUrl。展示時等比例縮放，禁止裁切、去背、修圖、抽出角色或加字。\", \"角色官方要綱另含照片及明文報道／出演活動廣報例外。本記錄不宣稱大阪府批准了本站、不宣稱攝影者CC授權等於官方設計授權，也不把官方素材重製要綱推定為否定所有獨立現場照片。採用的是原攝影者公開發表並透過Flickr提供第三方靜態嵌入的完整現場攝影作品，僅作角色事實介紹；不得用作網站標誌、商品設計或代言。\", \"Commons的Mozuyan分類目前無檔案；2015年刪除討論以官方插圖申請要求為由刪除了File:もずやん.jpg，該討論沒有判定這張2016年獨立Flickr現場照片。不得把那個刪除紀錄當成全部第三方照片均不可使用的證據。\", \"大阪觀光局照片庫搜尋もずやん回傳0件；該庫還要求使用申請，並禁止圖片直接連結，因此未採其一般照片或申請流程充數。\", \"保存證據：flickr-source.html、flickr-sizes.html、flickr-oembed.json、flickr-sharing-help.html、cc-by-nd-2.html、mozuyan-profile.html、20260722mozuyanirasutoyoukou.pdf，均在/tmp/atlas-mascots-fix/27/。\", \"原頁宣稱原始尺寸4256×2832，但_o URL在本次下載解碼仍只有1023×681；官方original download endpoint回429。因此verifiedDimensions只記實際取得的可用1023×681，不冒稱已取得高解析原檔。\"], \"selectedCandidate\": null, \"sitePurposeReview\": \"Independent noncommercial cultural/travel education; source inspected. No ads, payments, paid links, affiliate or commercial transfers. Re-review before any commercial purpose or marketing reuse.\"}",
+      "termsUrl": "https://creativecommons.org/licenses/by-nd/2.0/",
+      "creditLine": "攝影：Takashi Nishimura（mai:pluie），〈Mikke Kuzuha-no-Miya(Hirakata City, Osaka Pref.) & Mozuyan(Osaka Pref.)〉，2016-02-11，Flickr，CC BY-ND 2.0；圖片未改動。",
+      "characterRightsUrl": "https://www.pref.osaka.lg.jp/documents/27673/20260722mozuyanirasutoyoukou.pdf",
+      "characterCredit": "權利人：大阪府；許可範圍：僅獨立紀實照片原樣介紹，非官方設計或商品許可；署名：角色「もずやん」，未聲稱官方核准或背書",
+      "intactPhoto": true,
+      "sourceSha256": "34d7e9d358c9e62b4139f8abd926ae4ca36b4add665c669602ed4fedb0482b7a",
+      "sourceImageUrl": "https://live.staticflickr.com/1446/24590421869_d552ef4f51_b.jpg",
+      "useContext": "noncommercial-cultural-travel-education"
+    }
+  },
+  {
+    "code": "30",
+    "kind": "guide",
+    "title": "きいちゃん：身帶綠色W的紀州犬",
+    "photo": {
+      "url": "/photos/article-30-intact-bc96314e0886282476ef8ee713ea928462497253f19a9aeae90294c0111f7007.jpg",
+      "caption": "和歌山縣吉祥物きいちゃん的布偶裝，2015年5月24日攝；當時為紀之國和歌山國體吉祥物。",
+      "alt": "和歌山縣吉祥物きいちゃん的白色紀州犬布偶裝近照，黑色鼻子與笑臉下方可見胸前的綠色W標記。",
+      "author": "Takashi Nishimura（Flickr：mai:pluie／maipluie）",
+      "sourceUrl": "https://www.flickr.com/photos/maipluie/20622330474/",
+      "license": "CC BY-ND 2.0 Generic（署名－禁止改作；可商用與非商用原樣重用）",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nd/2.0/",
+      "originalTitle": "Kii-Chan(the mascot of Wakayama Kokutai 2015)",
+      "width": 683,
+      "height": 1024,
+      "media": "photo",
+      "attributionNote": "完整來源照片，未裁切、未改色、未加字，檔案未修改。"
+    },
+    "rights": {
+      "basis": "attribution",
+      "evidence": "{\"recordSha256\": \"acb8f7c622c7d34b8ed1d9df11bcae0dca66dcabb126ae917f25615533c0f82e\", \"sourceIdentity\": {\"checkedOn\": \"2026-12-10\", \"originalPhotoTitle\": \"Kii-Chan(the mascot of Wakayama Kokutai 2015)\", \"photoDates\": \"Taken on May 24, 2015; Uploaded on September 8, 2015.\", \"visualVerification\": \"使用 read 工具實際開啟已下載JPEG，確認為室外活動現場實拍：白色犬形布偶裝有小耳朵、黑色圓眼、巨大黑鼻、笑嘴，胸前明顯綠色W，與官方きいちゃん簡介吻合。背景是失焦的活動人群。照片原構圖為角色頭部及上身近照；未另行裁切、改色、合成或生成。不是玩偶商品、泛風景、影片畫面或官方向量設計檔。\", \"characterIdentitySource\": \"https://www.pref.wakayama.lg.jp/prefg/000200/wakayamaprcharacter/kiichan_profile.html\", \"characterIdentityQuotes\": [\"紀州犬をモチーフにした元気いっぱいのマスコットです。体の緑色のマークは、和歌山の頭文字Wと豊かな緑を表現しています。\", \"和歌山を表す「紀の国」「紀伊国」と「紀州犬」の頭文字「き」をとって、親しみやすく「きいちゃん」と名付けました。\"], \"authorVerification\": \"原照片頁署名為 Takashi Nishimura，帳號 mai:pluie；已開啟作者About頁，作者自述 I like to take pictures of mascot characters(called \\\"Yuru-Chara\\\"), flowers, and so on.。沒有使用轉載站作為授權人。\", \"downloadVerification\": \"imageUrl 是原頁 og:image 實際公開的1024px靜態JPEG，HTTP成功下載，Pillow解碼核對為683×1024、104522 bytes，並以 read 目視核對；使用有用解析度的原發布版本而非猜測原圖網址。\", \"publicationScope\": \"適用於此旅遊指南中介紹角色的獨立攝影照片原樣刊登。來源是攝影者公開提供的CC授權，不是縣政府照片庫或官方設計檔。未申請、未聲稱已獲縣政府核准，亦不將照片授權說成角色設計可任意重製或用作網站標誌、商品與代言。\", \"implementationRequirements\": \"在文章內顯示整張本地照片，使用自然比例或 object-fit:contain，勿使用 object-fit:cover、裁切、抹除背景、加字覆蓋、AI修改或變造角色。把creditLine放在相鄰圖說並連到原作品及CC BY-ND 2.0。不能以單純來源連結取代圖像。不需改用Flickr嵌入；本地重用由照片CC授權支持。\", \"savedSourceFiles\": [\"/tmp/atlas-mascots-fix/30/maipluie.html\", \"/tmp/atlas-mascots-fix/30/author.html\", \"/tmp/atlas-mascots-fix/30/cc-by-nd-2.0.html\", \"/tmp/atlas-mascots-fix/30/cc-by-nd-2.0-legalcode.html\", \"/tmp/atlas-mascots-fix/30/character-profile.html\", \"/tmp/atlas-mascots-fix/30/character-usage.html\"], \"priorNotesReused\": \"/tmp/atlas-illustrate/results/30/entries.json：先前官方合影需處理照片權利，沒有當成獨立攝影者CC活動照片不可用的 blanket 結論。\", \"rejectedCloserLeads\": \"Patrick Benny的32934848917及MRSY的6902697521均為角色實拍，但原照片頁為All rights reserved。最終採用此Takashi Nishimura照片，其原頁明示CC BY-ND 2.0。\"}, \"selectedCandidate\": null, \"sitePurposeReview\": \"Independent noncommercial cultural/travel education; source inspected. No ads, payments, paid links, affiliate or commercial transfers. Re-review before any commercial purpose or marketing reuse.\"}",
+      "termsUrl": "https://creativecommons.org/licenses/by-nd/2.0/",
+      "creditLine": "攝影：Takashi Nishimura（mai:pluie），〈Kii-Chan(the mascot of Wakayama Kokutai 2015)〉，2015年5月24日，Flickr，CC BY-ND 2.0；照片未修改。",
+      "characterRightsUrl": "https://www.pref.wakayama.lg.jp/prefg/000200/wakayamaprcharacter/kiichan_shiyou/kiichan_shiyou.html",
+      "characterCredit": "權利人：和歌山県；許可範圍：僅獨立紀實照片原樣介紹，非官方設計或商品許可；署名：角色「きいちゃん」，未聲稱官方核准或背書",
+      "intactPhoto": true,
+      "sourceSha256": "bc96314e0886282476ef8ee713ea928462497253f19a9aeae90294c0111f7007",
+      "sourceImageUrl": "https://live.staticflickr.com/5776/20622330474_67e3bfcb2d_b.jpg",
+      "useContext": "noncommercial-cultural-travel-education"
+    }
+  },
+  {
+    "code": "32",
+    "kind": "guide",
+    "title": "しまねっこ：縣廳的黃色小屋",
+    "photo": {
+      "url": "/photos/article-32-intact-4d3c51e447632eb272026992e95e2694052fc49a739f5395bacc24692df7fdec.jpg",
+      "caption": "島根縣觀光角色「しまねっこ」的人偶，攝於2016年12月4日知立市兒童節活動（ちりゅうしこどもフェスティバル）。攝影：Takashi Nishimura（mai:pluie），CC BY-ND 2.0。",
+      "alt": "島根縣觀光角色しまねっこ的黃色貓形人偶近照，頭戴棕色屋頂與千木裝飾，雙手放在胸前。",
+      "author": "Takashi Nishimura (Flickr: mai:pluie / maipluie)",
+      "sourceUrl": "https://www.flickr.com/photos/maipluie/30591812764/",
+      "license": "Photograph: CC BY-ND 2.0 Generic. Underlying character remains ©公益社団法人 島根県観光連盟; use only as factual, non-endorsement editorial illustration of the identified character/public performance under its expressly stated 報道目的 exception. No approval number was requested or granted.",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nd/2.0/",
+      "originalTitle": "Shimanekko(Shimane Pref.)",
+      "width": 683,
+      "height": 1024,
+      "media": "photo",
+      "attributionNote": "完整來源照片，未裁切、未改色、未加字，檔案未修改。"
+    },
+    "rights": {
+      "basis": "attribution",
+      "evidence": "{\"recordSha256\": \"914fc13962ac6d64420dbcc3783fe49aa113af99cb462c2db962e8592db86de6\", \"sourceIdentity\": {\"visualVerification\": \"Downloaded JPEG opened with read. It is an actual yellow Shimanekko costume: cat ears, black oval eyes and nose, pink spiral cheeks, brown shrine-roof headpiece, white chigi/katsuogi, neck shimenawa, hands held at chest. No substitute mascot; no AI; no video. Photograph is a portrait/close-up with its own in-camera framing; no crop, recolouring, overlay or other alteration was applied by us.\", \"context\": \"Photographer page explicitly identifies Shimanekko(Shimane Pref.) and 4 December 2016. Its original album is titled 2016/12/04 ちりゅうしこどもフェスティバル. Related two-character photo in the same album identifies Shimanekko and Chiryuppi and has Chiryu, Aichi geolocation. The selected photo depicts Shimanekko alone, avoiding another mascot as a prominent subject.\", \"albumPage\": \"https://www.flickr.com/photos/maipluie/albums/72157677403808285\", \"downloadEvidence\": \"Original-size page HTML embeds https://live.staticflickr.com/5542/30591812764_89f351b824_o.jpg. Static URL returned HTTP 200 image/jpeg. The page nominally labels its original 2912×4368, but the actual obtained file decoded to 683×1024; verifiedDimensions records the delivered bytes, not the nominal original. This is useful article portrait resolution and preserves all delivered source pixels.\", \"editorialScope\": \"Publish only within the factual article about this character, accompanied by the accurate dated event caption and linked source/CC credit. This is an independent public-performance photograph, not extracted official illustration artwork or a logo. The official exemption expressly includes その他報道目的, without saying every editorial website must be a newspaper. It supports this neutral editorial illustration, not endorsement, a product/logo, advertising campaign, or promotion announcing a forthcoming mascot appearance. The official Q&A application requirement for supplied photographs used to publicize mascot appearances is not treated as a blanket prohibition on independently licensed event-reporting photographs.\", \"requiredRendering\": \"Show entire delivered image with original 2:3 aspect ratio (height auto/object-fit contain); do not use object-fit cover, crop away the headpiece, recolour, add text on the photo, animate or produce derivatives. Link the photographer/source and CC BY-ND 2.0 in visible credit. Do not imply federation/photographer endorsement. The article is not required to be CC-licensed merely because an unchanged ND photo is included in a collection.\", \"notHousePhoto\": \"The photograph was taken at an event in Chiryu, not inside the prefectural-office yellow house. Do not reuse the old house-specific alt/caption. The existing exactTitle may remain; the image caption must retain this event identification.\", \"otherLeads\": \"Opened Commons Category:Shimanekko and its 2016 deletion discussion; Commons currently has mainly wrapped trains/station depictions and no suitable independent performance image in that category. The deletion concerned its particular old main-subject character file, not an explicit rejection of this Flickr editorial grant. Opened Takashi Matsumura photo 31371941908: all rights reserved, not selected. DanDan Shimane suga01 and jpellgen Omiyage use NC licenses, not selected. Official link banners have a separate free-download/link-use grant but are only 234×60, not selected as the article portrait.\", \"savedSourceFiles\": [\"flickr-photo.html\", \"flickr-original.html\", \"flickr-album.html\", \"character-terms.html\", \"cc-by-nd-legal.html\", \"official-banner-terms.html\"], \"sha256\": \"4d3c51e447632eb272026992e95e2694052fc49a739f5395bacc24692df7fdec\", \"checkedOn\": \"2026-12-10\", \"noApplicationsOrPosts\": \"No application, email, public post, or external publication was submitted.\"}, \"selectedCandidate\": null, \"sitePurposeReview\": \"Independent noncommercial cultural/travel education; source inspected. No ads, payments, paid links, affiliate or commercial transfers. Re-review before any commercial purpose or marketing reuse.\"}",
+      "termsUrl": "https://creativecommons.org/licenses/by-nd/2.0/",
+      "creditLine": "「Shimanekko(Shimane Pref.)」／攝影：Takashi Nishimura（mai:pluie），CC BY-ND 2.0。島根縣觀光角色「しまねっこ」。照片未經修改。",
+      "characterRightsUrl": "https://www.kankou-shimane.com/shimanekko/design/",
+      "characterCredit": "權利人：公益社団法人 島根県観光連盟；許可範圍：僅獨立紀實照片原樣介紹，非官方設計或商品許可；署名：角色「しまねっこ」，未聲稱官方核准或背書",
+      "intactPhoto": true,
+      "sourceSha256": "4d3c51e447632eb272026992e95e2694052fc49a739f5395bacc24692df7fdec",
+      "sourceImageUrl": "https://live.staticflickr.com/5542/30591812764_89f351b824_o.jpg",
+      "useContext": "noncommercial-cultural-travel-education"
+    }
+  },
+  {
+    "code": "36",
+    "kind": "guide",
+    "title": "すだちくん：德島酸橘化身的笑臉",
+    "photo": {
+      "url": "/photos/article-36-intact-f3fb13a150c1e828905177daac16da22aa719bed0279ed89d3a0ccb43a9c4145.jpg",
+      "caption": "德島縣吉祥物すだちくん在梅小路公園的「イザカヤサーカス」活動中亮相，攝於2015年5月16日。照片：Takashi Nishimura（mai:pluie），CC BY-ND 2.0；未改作。",
+      "alt": "德島縣吉祥物すだちくん的真人布偶裝，綠色圓頭帶笑臉，穿胸前有紅色S的藍衣與紅披風，戴白手套向鏡頭豎起雙拇指。",
+      "author": "Takashi Nishimura（Flickr：mai:pluie／maipluie）",
+      "sourceUrl": "https://www.flickr.com/photos/maipluie/17909482812/",
+      "license": "CC BY-ND 2.0 Generic（署名－禁止改作；允許商業使用）",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nd/2.0/",
+      "originalTitle": "Sudachi-Kun(Tokushima Pref.)",
+      "width": 683,
+      "height": 1024,
+      "media": "photo",
+      "attributionNote": "完整來源照片，未裁切、未改色、未加字，檔案未修改。"
+    },
+    "rights": {
+      "basis": "attribution",
+      "evidence": "{\"recordSha256\": \"5109601118514db2391c67d680a791cae69c053985959201b734c41d393e472a\", \"sourceIdentity\": {\"visualVerification\": \"已用 read 目視選定照片及最終本機檔案。主體確實是すだちくん真人布偶裝，有綠色酸橘圓頭、黑色眉眼與三角笑口、藍色S服裝、紅披風及白手套，向鏡頭豎起雙拇指。無其他吉祥物主體、無水印，非影片、商店招牌或泛用風景。\", \"contextSource\": \"https://www.flickr.com/photos/maipluie/albums/72157652931200275/\", \"contextQuote\": \"2015/05/16 イザカヤサーカス＠梅小路公園\", \"context\": \"原作者相簿以日期、活動名及梅小路公園命名，並直接收錄選定照片17909482812。照片頁給出相同拍摄日與精確角色名。\", \"rightsDecision\": \"使用的是獨立攝影師在公開活動拍攝並明確以CC BY-ND 2.0發布的完整照片，用於識別和介紹該角色的旅遊文章配圖。並非取用縣方官方角色插畫、設計素材、去背宣傳檔案，也不將角色製成商標、商品或裁切圖示。官方設計申請規則不作為否定所有獨立活動攝影的概括理由。攝影師CC授權不宣稱替縣方授予角色設計權；此選擇限於具名、具活動脈絡的未改作編輯性照片使用。\", \"publicationRequirements\": \"在圖片旁保留作品名及攝影師署名，來源連回原作者照片頁，並連結CC BY-ND 2.0。以全幅 img 顯示，保持比例，不使用object-fit:cover、裁切、去背、疊字、翻轉、變色或AI修改；可用CSS等比例縮放。不要表示攝影師或德島縣背書網站。\", \"savedEvidence\": [\"/tmp/atlas-mascots-fix/36/source-alternative.html\", \"/tmp/atlas-mascots-fix/36/selected-album.html\", \"/tmp/atlas-mascots-fix/36/cc-by-nd-2.0.html\", \"/tmp/atlas-mascots-fix/36/cc-legalcode.html\", \"/tmp/atlas-mascots-fix/36/character-terms.pdf\"], \"priorNotesReused\": \"/tmp/atlas-illustrate/results/36/entries.json；既有官方去背圖需申請的結論保留，只替換為另有原攝影師公開授權的活動實拍。\", \"otherSourcesChecked\": \"實際開啟kaorin238、yskark、MRSY、otou_no、Masafumi Ishikawa的原Flickr照片，多為All rights reserved，未複製供刊登。阿波ナビ旅遊免費圖庫已開啟完整使用條款，但精確すだちくん搜尋無結果，酸橘類別是水果而非角色。Takamorry的CC BY-SA照片目視是名稱清單，並未描繪角色，排除。英語Sudachi-kun的Flickr開放授權搜尋帶出本次精確可用照片。\", \"sha256\": \"f3fb13a150c1e828905177daac16da22aa719bed0279ed89d3a0ccb43a9c4145\", \"checkedOn\": \"2026-12-10\", \"actionsNotTaken\": \"未提交申請、未聯絡或發文、未改動主專案、未上傳公開副本。\"}, \"selectedCandidate\": null, \"sitePurposeReview\": \"Independent noncommercial cultural/travel education; source inspected. No ads, payments, paid links, affiliate or commercial transfers. Re-review before any commercial purpose or marketing reuse.\"}",
+      "termsUrl": "https://creativecommons.org/licenses/by-nd/2.0/",
+      "creditLine": "照片：Takashi Nishimura（mai:pluie），〈Sudachi-Kun(Tokushima Pref.)〉，Flickr，CC BY-ND 2.0；照片未改作。",
+      "characterRightsUrl": "https://www.pref.tokushima.lg.jp/file/attachment/1071187.pdf",
+      "characterCredit": "權利人：徳島県；許可範圍：僅獨立紀實照片原樣介紹，非官方設計或商品許可；署名：角色「すだちくん」，未聲稱官方核准或背書",
+      "intactPhoto": true,
+      "sourceSha256": "f3fb13a150c1e828905177daac16da22aa719bed0279ed89d3a0ccb43a9c4145",
+      "sourceImageUrl": "https://live.staticflickr.com/7781/17909482812_fb444fe772_b.jpg",
+      "useContext": "noncommercial-cultural-travel-education"
+    }
+  },
+  {
+    "code": "44",
+    "kind": "guide",
+    "title": "めじろん：大分縣的應援團鳥",
+    "photo": {
+      "url": "/photos/article-44-intact-9dcb4799af9c90fd20fbc89cfbe1cb3b1170cc10afc9460f65fbd6dea58b29a1.jpg",
+      "caption": "めじろん真人偶在大分市的商店街活動中亮相。攝影：Rie Ono，2006年9月24日。",
+      "alt": "大分縣吉祥物めじろん真人偶站在有拱形頂棚的商店街內，旁邊有活動工作人員與行人。",
+      "author": "Rie Ono（帳號nakayalog；顯示別名s9727）",
+      "sourceUrl": "https://www.flickr.com/photos/nakayalog/251183294/",
+      "license": "CC BY-NC 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc/2.0/deed.en",
+      "originalTitle": "めじろん",
+      "width": 240,
+      "height": 320,
+      "media": "photo",
+      "attributionNote": "完整來源照片，未裁切、未改色、未加字，檔案未修改。"
+    },
+    "rights": {
+      "basis": "attribution",
+      "evidence": "{\"recordSha256\": \"b048a711a3e66cf3d7e4177f9d52bfe2940dedbab463b8d831ebe23018fc6022\", \"sourceIdentity\": {\"checkedOn\": \"2026-12-10\", \"visualVerification\": \"已下載2560×1389 JPEG至私有核驗檔並以read目視確認：黃綠色圓身、白色頭帶、白眼圈、深綠鳥喙與白腹的めじろん真人偶。原文把此圖明確放在『福岡・大分デスティネーションキャンペーン』段落，標明2024年東京都廳活動。不是插畫、AI圖或影片畫面。\", \"preciseBlocker\": \"這是作者在公開活動拍攝的獨立照片。阻擋原因是作者尚未給予本站重製許可，且條款明禁圖片直連；沒有把大分縣的官方設計檔申請規定推廣成所有獨立活動照片的全面禁令。作者說活動鼓勵攝影和SNS分享，只說明拍攝及作者自己發表的背景，沒有授予他人重製此照片。未提交申請、未聯絡作者、未公開複製。\", \"privateReferenceOnly\": \"/tmp/atlas-mascots-fix/44/blocked-independent-reference.jpg\", \"sourceEvidenceFiles\": [\"/tmp/atlas-mascots-fix/44/independent-photos.html\", \"/tmp/atlas-mascots-fix/44/independent-terms.html\", \"/tmp/atlas-mascots-fix/44/independent-author.html\"], \"openLicenseLead\": {\"sourcePage\": \"https://www.flickr.com/photos/nakayalog/251183294/\", \"imageUrl\": \"https://live.staticflickr.com/107/251183294_ae3ebff7d8_n.jpg\", \"originalDownloadUrl\": \"https://www.flickr.com/photo_download.gne?size=o&id=251183294&secret=ae3ebff7d8\", \"sizesPage\": \"https://www.flickr.com/photos/nakayalog/251183294/sizes/l/\", \"author\": \"Rie Ono（帳號nakayalog；顯示別名s9727）\", \"title\": \"めじろん\", \"license\": \"CC BY-NC 2.0\", \"termsUrl\": \"https://creativecommons.org/licenses/by-nc/2.0/deed.en\", \"actualTermsQuotes\": [\"All sizes of this photo are available for download under a Creative Commons license\", \"Original (240 × 320)\", \"NonCommercial — You may not use the material for commercial purposes.\", \"Attribution — You must give appropriate credit, provide a link to the license, and indicate if changes were made.\"], \"creditLine\": \"「めじろん」— Rie Ono（s9727）／Flickr，CC BY-NC 2.0；未修改。附照片原頁及授權連結。\", \"verifiedDimensions\": {\"width\": 240, \"height\": 320}, \"alt\": \"大分縣吉祥物めじろん真人偶站在有拱形頂棚的商店街內，旁邊有活動工作人員與行人。\", \"caption\": \"めじろん真人偶在大分市的商店街活動中亮相。攝影：Rie Ono，2006年9月24日。\", \"visualVerification\": \"來源標題為めじろん，照片地理標記大分市，標示拍攝及上傳日期2006-09-24。已下載來源明列的240×320靜態JPEG並以read目視確認真人偶及街頭活動場景。角色僅占照片中間一小部分，原始圖片最高也只有240×320，不宜放大或AI修補。\", \"privateReferenceOnly\": \"/tmp/atlas-mascots-fix/44/blocked-cc-reference.jpg\", \"blocker\": \"本圖確有攝影者CC授權，不是因官方角色規定而拒絕。可在遵守署名及非商業限制的網站使用，但委派資料未確認整個旅遊指南的用途符合NonCommercial，且最高原圖只有240×320，無有用的角色特寫解析度。嵌入不免除NC條件。若上層已確認網站完全符合NC且接受小圖，可重新評估此精確線索；本紀錄未聲稱商業權利。\"}, \"otherVerifiedLeads\": [{\"sourcePage\": \"https://www.flickr.com/photos/takuji/7731134686/\", \"imageUrl\": \"https://live.staticflickr.com/7127/7731134686_e97fa610ea_c.jpg\", \"author\": \"Takuji Kousaka\", \"context\": \"2012-08-04 七夕祭り；目視可見めじろん真人偶在夜間公共活動中與工作人員站在一起。\", \"license\": \"All rights reserved\", \"blocker\": \"原頁沒有CC授權。Flickr官方使用他人成員圖片指南要求取得攝影者許可；分享功能並未提供可繞過著作權限制的額外商業重製授權。\"}], \"flickrTermsEvidence\": {\"url\": \"https://www.flickrhelp.com/hc/en-us/articles/10710266545556-Using-Flickr-images-shared-by-other-members\", \"quote\": \"Before using any content you find on Flickr, you must contact the account owner to obtain their permission. Using a member’s content without permission may constitute copyright infringement.\", \"embedHelpUrl\": \"https://www.flickrhelp.com/hc/en-us/articles/4404078014356-Share-or-Embed-Flickr-Photos-or-Albums\", \"embedQuote\": \"Always include a link back to Flickr when embedding or sharing images externally. This is required by Flickr’s Terms of Use.\"}, \"officialTourismLibrary\": {\"searchPage\": \"https://www.visit-oita.jp/libraries/index/?keywords=%E3%82%81%E3%81%98%E3%82%8D%E3%82%93\", \"termsUrl\": \"https://www.visit-oita.jp/libraries/album_directions.html\", \"termsQuote\": \"写真素材は、個人でお楽しみいただく他、大分県の観光振興に寄与すると認められるもの（旅行商品の造成・告知、観光ＰＲのための印刷物・メディア等への掲載）について、無料で使用することができます。なお、写真素材ご利用の際に連絡は不要ですが、上記以外の目的に利用する場合には、下記までご連絡ください。\", \"finding\": \"這個照片庫有明確無須聯絡的觀光PR豁免，但實際精確角色搜尋頁沒有角色圖片結果。不能用一般風景圖片代替。\"}, \"commonsSearch\": \"實際開啟英文Mejiron搜尋無結果；日文めじろん搜尋唯一結果為File:Oita oita mart.jpg。已開啟原File頁：主題大分マート，非角色真人偶或可用角色插畫，未以街景替代。\", \"publicationDecision\": \"blocked；所有核驗JPEG只存於本項私有研究目錄，localFile為null，不導入或公開複製。\"}, \"selectedCandidate\": {\"sourcePage\": \"https://www.flickr.com/photos/nakayalog/251183294/\", \"imageUrl\": \"https://live.staticflickr.com/107/251183294_ae3ebff7d8_n.jpg\", \"originalDownloadUrl\": \"https://www.flickr.com/photo_download.gne?size=o&id=251183294&secret=ae3ebff7d8\", \"sizesPage\": \"https://www.flickr.com/photos/nakayalog/251183294/sizes/l/\", \"author\": \"Rie Ono（帳號nakayalog；顯示別名s9727）\", \"title\": \"めじろん\", \"license\": \"CC BY-NC 2.0\", \"termsUrl\": \"https://creativecommons.org/licenses/by-nc/2.0/deed.en\", \"actualTermsQuotes\": [\"All sizes of this photo are available for download under a Creative Commons license\", \"Original (240 × 320)\", \"NonCommercial — You may not use the material for commercial purposes.\", \"Attribution — You must give appropriate credit, provide a link to the license, and indicate if changes were made.\"], \"creditLine\": \"「めじろん」— Rie Ono（s9727）／Flickr，CC BY-NC 2.0；未修改。附照片原頁及授權連結。\", \"verifiedDimensions\": {\"width\": 240, \"height\": 320}, \"alt\": \"大分縣吉祥物めじろん真人偶站在有拱形頂棚的商店街內，旁邊有活動工作人員與行人。\", \"caption\": \"めじろん真人偶在大分市的商店街活動中亮相。攝影：Rie Ono，2006年9月24日。\", \"visualVerification\": \"來源標題為めじろん，照片地理標記大分市，標示拍攝及上傳日期2006-09-24。已下載來源明列的240×320靜態JPEG並以read目視確認真人偶及街頭活動場景。角色僅占照片中間一小部分，原始圖片最高也只有240×320，不宜放大或AI修補。\", \"privateReferenceOnly\": \"/tmp/atlas-mascots-fix/44/blocked-cc-reference.jpg\", \"blocker\": \"本圖確有攝影者CC授權，不是因官方角色規定而拒絕。可在遵守署名及非商業限制的網站使用，但委派資料未確認整個旅遊指南的用途符合NonCommercial，且最高原圖只有240×320，無有用的角色特寫解析度。嵌入不免除NC條件。若上層已確認網站完全符合NC且接受小圖，可重新評估此精確線索；本紀錄未聲稱商業權利。\"}, \"sitePurposeReview\": \"Independent noncommercial cultural/travel education; source inspected. No ads, payments, paid links, affiliate or commercial transfers. Re-review before any commercial purpose or marketing reuse.\"}",
+      "termsUrl": "https://creativecommons.org/licenses/by-nc/2.0/deed.en",
+      "creditLine": "「めじろん」— Rie Ono（s9727）／Flickr，CC BY-NC 2.0；未修改。附照片原頁及授權連結。",
+      "characterRightsUrl": "https://www.pref.oita.jp/site/mejiron/dezainborrowing.html",
+      "characterCredit": "權利人：大分県；許可範圍：僅獨立紀實照片原樣介紹，非官方設計或商品許可；署名：角色「めじろん」，未聲稱官方核准或背書",
+      "intactPhoto": true,
+      "sourceSha256": "9dcb4799af9c90fd20fbc89cfbe1cb3b1170cc10afc9460f65fbd6dea58b29a1",
+      "sourceImageUrl": "https://live.staticflickr.com/107/251183294_ae3ebff7d8_n.jpg",
+      "useContext": "noncommercial-cultural-travel-education"
+    }
+  }
+]

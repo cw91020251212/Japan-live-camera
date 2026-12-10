@@ -5,6 +5,7 @@ import type { ExtraPhoto } from '../src/extra-photos';
 import { PREFECTURE_PROFILES } from '../src/prefecture-profiles.generated';
 import { PREFECTURES } from '../src/regions';
 import articlePhotos from '../data/article-photos.json';
+import { travelAnchor } from '../src/travel-anchor';
 
 const sources = vi.hoisted(() => ({ profile: vi.fn(), photos: vi.fn() }));
 vi.mock('../src/prefecture-profiles', () => ({ getPrefectureProfile: sources.profile }));
@@ -28,10 +29,20 @@ let root: HTMLElement;
 const extraScope = ':is(.pf-hero, .pf-extra-gallery)';
 const mount = () => {
   mountPrefecture(root, { cameras: [], doors: [] }, pref);
-  const expected = articlePhotos.filter(article => article.code === pref.code);
+  // Guide photos require their exact story; custom profiles still retain the
+  // original supplied sight photos without acquiring the built-in mascot story.
+  const expected = articlePhotos.filter(article => article.code === pref.code && (
+    article.kind === 'sight' || root.querySelector(`#${travelAnchor('guide', article.title)}`)
+  ));
   expect(Array.from(root.querySelectorAll('.pf-article-photo img'), image => image.getAttribute('src')).sort())
     .toEqual(expected.map(article => import.meta.env.BASE_URL + article.photo.url.slice(1)).sort());
   expect(root.querySelectorAll('.pf-article-photo')).toHaveLength(expected.length);
+  for (const article of expected) {
+    const image = root.querySelector<HTMLImageElement>(`img[src="${import.meta.env.BASE_URL + article.photo.url.slice(1)}"]`)!;
+    const target = image.closest(article.kind === 'sight' ? '.pf-sight' : 'article.lg-item');
+    expect(target?.id).toBe(travelAnchor(article.kind === 'sight' ? 'sight' : 'guide', article.title));
+    expect(target?.getAttribute('aria-label')).toBe(article.title);
+  }
   expect(root.querySelector('.pf-hero .pf-article-photo, .pf-extra-gallery .pf-article-photo')).toBeNull();
 };
 
