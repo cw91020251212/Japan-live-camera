@@ -45,7 +45,7 @@ export function mountHome(root:HTMLElement,catalog:Catalog){
   <div class="hero-inner"><div class="home-editorial-intro"><div class="hero-kicker">日本街景圖鑑</div>
    <div class="search-title-row"><h1 id="hero-title"><span class="wide-title">探索日本街景<span>。</span></span><span class="compact-title">想看哪裡？</span></h1></div>
 		   <p class="hero-intro">從北海道到沖繩，看看今天的日本街頭。</p>
-		   <nav class="home-start" aria-label="探索入口"><a class="home-map-entry" href="/map/all" aria-label="LIVE CAM 全國鏡頭地圖">${icon('video',24)}<span class="live-cam-label" lang="en">LIVE CAM</span><span>全國鏡頭地圖</span></a><a class="home-mascot-entry" href="${import.meta.env.BASE_URL}mascots/">日本吉祥物目錄</a></nav>
+		   <nav class="home-start" aria-label="探索入口"><a class="home-map-entry" href="/map/all" aria-label="LIVE CAM 全國鏡頭地圖">${icon('video',24)}<span class="live-cam-label" lang="en">LIVE CAM</span><span>全國鏡頭地圖</span></a></nav>
 		   </div><div class="home-camera-search"><label class="search-label" for="spot">搜尋鏡頭與旅遊內文</label>
 		   <form class="spot-search" role="search">${icon('search',24)}<input type="search" id="spot" aria-label="搜尋全國鏡頭與旅遊內文" aria-controls="home-search-results" aria-expanded="false" aria-describedby="search-hint" placeholder="搜尋地名、鏡頭或旅遊內文" autocomplete="off"><button type="submit">搜尋 ${icon('right',20)}</button></form>
 		   <p id="search-hint" class="search-hint">輸入地名、鏡頭名稱或旅遊關鍵字；也搜尋地方介紹的標題與內文。</p>

@@ -4,6 +4,7 @@ import type {GuideCard} from './local-guide-data';
 import {PREFECTURES} from './regions';
 import {travelAnchor,travelPassageHref} from './travel-anchor';
 import {escapeHtml as esc} from './ui';
+import {appendMascotPreview} from './mascot-previews';
 import './mascot-directory.css';
 
 export type MascotScope = 'prefecture'|'municipality'|'regional'|'organization';
@@ -100,6 +101,7 @@ export function mountMascotDirectory(root:HTMLElement,params:URLSearchParams,ent
       const location=entry.locality===county.zh||entry.locality===county.ja?county.zh:`${county.zh} · ${entry.locality}`;
       return `<li class="mascot-card" data-qa="mascot-card" data-mascot-id="${esc(entry.id)}"><article aria-label="${esc(entry.name+' · '+location)}"><p class="mascot-location">${esc(location)} <span class="mascot-scope-label">${scopes[entry.scope]}</span></p><h3 lang="ja">${esc(entry.name)}</h3>${alias?`<p class="mascot-kana">別名／成員：${esc(alias)}</p>`:''}${entry.kana?`<p class="mascot-kana" lang="ja">${esc(entry.kana)}</p>`:''}${entry.summary?`<p class="mascot-summary">${esc(entry.summary)}</p>`:''}${reusableMascotPhoto(photo)?`<figure class="mascot-photo"><a href="${esc(photo.sourceUrl)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(entry.name+'：到原作查看圖片')}"><img src="${esc(import.meta.env.BASE_URL+photo.url.slice(1))}" alt="${esc(photo.alt)}" width="${photo.width}" height="${photo.height}" loading="lazy" decoding="async"></a><figcaption>${esc(photo.caption)}<br>${esc(photo.creditLine||photo.author)} · <a href="${esc(photo.sourceUrl)}" target="_blank" rel="noopener noreferrer">原作</a> · <a href="${esc(photo.licenseUrl)}" target="_blank" rel="noopener noreferrer">${esc(photo.license)}</a></figcaption></figure>`:''}<div class="mascot-card-links">${article?`<a class="mascot-article-link" href="${esc(article)}" aria-label="${esc(entry.name+' · '+location+'：睇原文及圖片')}">睇原文及圖片</a>`:''}<a class="mascot-source-link" href="${esc(entry.sourceUrl)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(entry.name+' · '+location+'：'+(entry.sourceLabel??'角色來源介紹'))}">${article?'角色來源':'睇角色原頁'} ↗</a></div>${entry.sourceLabel?`<p class="mascot-source-label">${esc(entry.sourceLabel)}</p>`:''}</article></li>`;
     }).join('')||'<li class="mascot-empty">沒有相符的已收錄角色。試試日文名字，或清除地方篩選。</li>';
+    root.querySelectorAll<HTMLElement>('.mascot-card > article').forEach((card,index)=>appendMascotPreview(card,visible[index],entries));
     get<HTMLButtonElement>('[data-mascot-prev]').disabled=page===1;get<HTMLButtonElement>('[data-mascot-next]').disabled=page===pages;
     get('.mascot-page-status').textContent=`第 ${page} / ${pages} 頁 · 每頁最多 ${MASCOT_PAGE_SIZE} 筆`;
     // A page chooser is bounded even for large imports; only result cards are paginated.

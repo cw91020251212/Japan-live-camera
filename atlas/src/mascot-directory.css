@@ -32,6 +32,11 @@
 .mascot-photo img { display: block; width: 100%; height: auto; max-height: 300px; object-fit: contain; background: #f7f8f4; }
 .mascot-photo figcaption { margin-top: .35rem; color: #536052; font-size: .75rem; line-height: 1.7; }
 .mascot-photo figcaption a { color: #244c38; }
+.mascot-preview { margin: 0 0 .9rem; }
+.mascot-preview > a { display: block; margin-inline: auto; }
+.mascot-source-preview img { height: 180px; object-fit: contain; }
+.mascot-preview-empty { display: grid; place-items: center; min-height: 100px; margin: 0; padding: .6rem; color: #536052; background: #f0f3eb; font-size: .85rem; text-align: center; }
+.mascot-preview details { font-size: .75rem; }
 .mascot-pagination { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .65rem; margin: 1.5rem 0; }
 .mascot-pagination label { display: flex; align-items: center; gap: .4rem; font-size: .85rem; }
 .mascot-pagination button:disabled { opacity: .45; cursor: default; }
