@@ -1,7 +1,7 @@
 {
   "01": {
     "code": "01",
-    "checkedOn": "2026-12-09",
+    "checkedOn": "2026-12-10",
     "reading": "ほっかいどう",
     "capital": "札幌市",
     "access": {
@@ -406,12 +406,159 @@
         },
         "area": "east",
         "destination": true
+      },
+      {
+        "category": "season",
+        "title": "北海道的氣候、四季氣溫與幅員",
+        "text": "北海道幅員遼闊，道內共有十二座機場，跨區車程往往動輒半天以上，規劃行程宜按分區取捨。全道日夜及月內溫差均大：依日本氣象廳平年值，札幌四月平均約7.3℃且仍可能有殘雪，七、八月乾燥舒爽約21.1至22.3℃，十月下旬至十一月上旬陸續降下初雪，十二月至二月平均氣溫落入零下（札幌約零下0.9至零下3.2℃，內陸旭川及道東更冷）。冬季步行宜備防滑鞋套並採洋蔥式穿搭。",
+        "sourceLabel": "北海道官方旅遊網站・氣候氣溫與旅遊實用資訊",
+        "url": "https://www.visit-hokkaido.jp/tw/feature/oyakudachi",
+        "extraSource": {
+          "sourceLabel": "日本氣象廳・北海道地區天氣預報",
+          "url": "https://www.data.jma.go.jp/multi/yoho/hokkaido_nanseibu.html?forecast=weather0&lang=cn_zt"
+        },
+        "checkedOn": "2026-12-10",
+        "area": "statewide"
+      },
+      {
+        "category": "history",
+        "title": "從蝦夷地到北海道：北邊防備、開拓使與集治監開路史",
+        "text": "明治以前，這片土地稱為「蝦夷地」，原是阿伊努族世代居住的家園。十九世紀中葉起，為因應俄羅斯南下與北方國境防務，明治政府於1869年設立開拓使並改稱「北海道」，陸續招募屯田兵兼負農墾與警備，同時大幅改變原住民的傳統生計與土地處境。為在財力與人力吃緊下打通原始林幹線道路與礦業基礎設施，政府自1881年起設置樺戶、空知、釧路集治監及網走囚徒外役所，調派大批重刑犯與明治動盪期各地反亂產生的國事犯（政治犯）開荒築路。其中1890年開鑿連結道央與鄂霍次克沿岸的中央道路更有逾二百人喪命，留下「鎖塚」的沉重歷史，囚人外役開路制度直至1894年經國會追究才告廢止。",
+        "sourceLabel": "北海道博物館・從蝦夷地到北海道（常設展示解說）",
+        "url": "https://www.hm.pref.hokkaido.lg.jp/wp-content/uploads/2025/01/JPN-1-4.pdf",
+        "extraSource": {
+          "sourceLabel": "博物館 網走監獄・囚人開拓史與中央道路",
+          "url": "https://www.kangoku.jp/history-culture/prison-stories/3"
+        },
+        "checkedOn": "2026-12-10",
+        "area": "statewide"
+      },
+      {
+        "category": "history",
+        "title": "阿伊努族（愛努族）的風土與自然信仰",
+        "text": "阿伊努族（又稱愛努族，アイヌ）是北海道、樺太與千島列島的原住民族，擁有與日語不同系統的愛努語。其精神文化以「カムイ（Kamuy）」為核心，相信動植物、火、水、風、山川皆有神靈，熊與鮭魚等自然饋贈是神明攜帶肉與毛皮造訪人間，並透過「イオマンテ」等送靈儀式表達敬意與感謝。傳統生活順應四季狩獵、捕撈秋鮭與採集山菜，居住於茅草屋「チセ（Chise）」，發展出獨特刺繡紋樣、木雕工藝與古式舞踊；現可到白老 Upopoy 或阿寒湖畔約三十戶規模的愛努村落（アイヌコタン）與劇場「イコロ」深入了解。",
+        "sourceLabel": "Upopoy 民族共生象徴空間・阿伊努文化介紹",
+        "url": "https://ainu-upopoy.go.jp/ainu-culture/",
+        "extraSource": {
+          "sourceLabel": "環境省・阿寒湖愛努村落與傳統文化",
+          "url": "https://www.env.go.jp/nature/nationalparks/list/akan-mashu/feature/"
+        },
+        "checkedOn": "2026-12-10",
+        "area": "statewide"
+      },
+      {
+        "category": "season",
+        "title": "登別地獄谷",
+        "text": "登別溫泉的主要泉源地「登別地獄谷」，是日和山火山活動形成、直徑約450公尺的爆裂火口遺跡。黃灰與紅褐色岩壁間散布眾多噴氣孔與湧泉口，空氣瀰漫硫磺氣息，每日湧出約一萬噸高溫溫泉。沿木棧步道可近距離觀察蒸騰白煙與四季谷景，入夜步道亮燈化為「鬼火之路」，夏季特定夜晚並有「鬼煙火」表演。",
+        "sourceLabel": "北海道官方旅遊網站・登別地獄谷",
+        "url": "https://www.visit-hokkaido.jp/tw/spot/detail_10157.html",
+        "extraSource": {
+          "sourceLabel": "登別國際觀光集會協會・登別溫泉指南",
+          "url": "https://noboribetsu-spa.jp/tw/"
+        },
+        "checkedOn": "2026-12-10",
+        "destination": true,
+        "area": "central"
+      },
+      {
+        "category": "season",
+        "title": "層雲峽：柱狀節理溪谷與流星・銀河瀑布",
+        "text": "位於上川町大雪山北麓的層雲峽，沿石狩川上游延綿約24公里，兩岸聳立最高約200公尺的柱狀節理斷崖；地名源自愛努語「Sounbetsu（瀑布眾多的河川）」，大雪山亦被稱為眾神遊樂之庭「Kamuy-mintar」。從停車場步行約二十分鐘登上雙瀑台，可同時眺望入選日本瀑布百選的流星瀑布（約90公尺、雄瀑）與銀河瀑布（約120公尺、雌瀑）；亦可搭黑岳纜車登高望連峰、秋季賞楓或冬季參觀冰瀑祭。",
+        "sourceLabel": "北海道官方旅遊網站・層雲峽",
+        "url": "https://www.visit-hokkaido.jp/tw/spot/detail_10352.html",
+        "extraSource": {
+          "sourceLabel": "北海道官方旅遊網站・流星瀑布與銀河瀑布",
+          "url": "https://www.visit-hokkaido.jp/tw/spot/detail_10171.html"
+        },
+        "checkedOn": "2026-12-10",
+        "destination": true,
+        "area": "north"
+      },
+      {
+        "category": "history",
+        "title": "博物館 網走監獄：明治木造舍房與中央道路記憶",
+        "text": "位於網走市天都山麓的野外博物館，移築保存舊網走刑務所明治時期的木造建築群。核心展品「舍房及中央見張所」（1912年建，重要文化財）以八角形監視所為中心呈五翼放射狀延伸，共設226間牢房，木格採斜角設計防止對面牢房互望。園內監獄歷史館並詳述1890年1,200名囚犯以鐵鍊相連開鑿中央道路的歷史；第4舍房進行耐震保存修理期間暫不入內，其餘舍房照常開放。",
+        "sourceLabel": "博物館 網走監獄・舍房及中央見張所",
+        "url": "https://www.kangoku.jp/exhibits/prison-houses-central-guard-house",
+        "extraSource": {
+          "sourceLabel": "博物館 網走監獄・囚人開拓史",
+          "url": "https://www.kangoku.jp/history-culture/prison-stories/3"
+        },
+        "checkedOn": "2026-12-10",
+        "destination": true,
+        "area": "east"
+      },
+      {
+        "category": "season",
+        "title": "阿寒湖與綠球藻：阿寒摩周國立公園的火山湖",
+        "text": "阿寒湖由遠古火山噴發分斷形成，四周環抱雌阿寒岳、雄阿寒岳與亞寒帶針闊混交林，孕育出國家特別天然紀念物「阿寒湖毬藻（マリモ／綠球藻）」。可乘遊覽船登チュウルイ島的毬藻展示觀察中心近看天然大型綠球藻，下船後沿湖畔林間「ボッケ遊步道」觀察冒著硫磺氣息與氣泡的泥火山，並順遊阿寒湖溫泉街與西側的愛努村落。",
+        "sourceLabel": "環境省・阿寒摩周國立公園（阿寒湖遊覽船與湖畔散策）",
+        "url": "https://www.env.go.jp/nature/nationalparks/list/akan-mashu/course/07/",
+        "extraSource": {
+          "sourceLabel": "環境省・阿寒摩周國立公園自然與文化特徵",
+          "url": "https://www.env.go.jp/nature/nationalparks/list/akan-mashu/feature/"
+        },
+        "checkedOn": "2026-12-10",
+        "destination": true,
+        "area": "east"
+      },
+      {
+        "category": "season",
+        "title": "摩周湖與屈斜路湖：霧之火口湖與湖畔砂湯",
+        "text": "同處阿寒摩周國立公園的兩座代表性破火山口湖各具奇觀。約七千年前大噴發形成的摩周湖沒有流入或流出河川，以世界級透明度、濃紺湖面與常年多霧聞名。面積約80平方公里、日本最大的破火山口湖屈斜路湖，東岸「砂湯」只需在湖灘挖開細沙便有溫泉自然湧出，冬季受地熱影響部分湖岸不結冰，吸引數百隻來自西伯利亞的大天鵝越冬。",
+        "sourceLabel": "環境省・阿寒摩周國立公園特徵",
+        "url": "https://www.env.go.jp/nature/nationalparks/list/akan-mashu/feature/",
+        "extraSource": {
+          "sourceLabel": "北海道官方旅遊網站・屈斜路砂湯溫泉",
+          "url": "https://www.visit-hokkaido.jp/tw/spa/spot/detail_12084.html"
+        },
+        "checkedOn": "2026-12-10",
+        "destination": true,
+        "area": "east"
+      },
+      {
+        "category": "season",
+        "title": "釧路濕原國立公園：溫根內木道與丹頂鶴棲地",
+        "text": "釧路濕原是日本面積最大的濕地，由沒有水壩阻隔的釧路川蜿蜒滋養，成為特別天然紀念物丹頂鶴、冰河期遺存植物與眾多野鳥的重要棲地。除了在細岡展望台登高遠眺，鶴居村的溫根內木道是少數能深入濕原內部的環狀步道（全程約一小時，無障礙路線約四十分鐘），沿途可近看「谷地坊主」草丘、水苔濕地與四季野花，鄰近亦設有釧路濕原野生生物保護中心。",
+        "sourceLabel": "環境省・釧路濕原國立公園景點與設施",
+        "url": "https://www.env.go.jp/nature/nationalparks/list/kushiro-shitsugen/spot/",
+        "extraSource": {
+          "sourceLabel": "釧路濕原國立公園連絡協議會・溫根內木道",
+          "url": "https://www.kushiro-shitsugen-np.jp/sansaku/onnenaimokudo/"
+        },
+        "checkedOn": "2026-12-10",
+        "destination": true,
+        "area": "east"
+      },
+      {
+        "category": "walk",
+        "title": "SL 冬季濕原號與北海道觀光列車：穿越濕原的懷舊鐵道",
+        "text": "往返 JR 釧路站與標茶站的「SL 冬季濕原號」是北海道唯一冬季限定運行的蒸汽火車，車廂重現昭和懷舊木質內裝與達磨火爐（可於車上烤魷魚乾），「丹頂車廂」採高床及面河吧台座，便於隔窗看雪原、釧路川與丹頂鶴。此外，長年在釧路濕原及富良野線行駛的懷舊慢車「諾羅科號（ノロッコ号）」將於2026年度結束運行，由 JR 北海道新觀光列車「赤い星」「青い星」自2027年起接棒巡遊道央至道東與富良野線。各列車均非全年行駛，行前須查官網運行日與訂票方式。",
+        "sourceLabel": "JR 北海道・SL 冬季濕原號列車指南",
+        "url": "https://www.jrhokkaido.co.jp/train/tr022_01.html",
+        "extraSource": {
+          "sourceLabel": "JR 北海道・新觀光列車「赤い星・青い星」官方專頁",
+          "url": "https://www.jrhokkaido.co.jp/startrain/"
+        },
+        "checkedOn": "2026-12-10",
+        "destination": true,
+        "area": "east"
+      },
+      {
+        "category": "season",
+        "title": "紋別流冰破冰船 Garinko 號",
+        "text": "在紋別港搭乘列為北海道遺產的流冰碎冰船「Garinko 號 III IMERU」，船首配備兩支巨型阿基米德螺旋鑽，能直接鑽碎鄂霍次克海流冰前進。站在甲板可近距離聽見碎冰轟響、感受船身震動，偶爾能看到流冰翻轉露出的祖母綠色冰層，或遇見在冰上歇息的大鷲與海豹；流冰接岸與航班受海象左右，出發前須核對官網最新開航公告。",
+        "sourceLabel": "北海道官方旅遊網站・流冰碎冰船 Garinko 號",
+        "url": "https://www.visit-hokkaido.jp/spot/detail_10015.html",
+        "checkedOn": "2026-12-10",
+        "destination": true,
+        "area": "east"
       }
     ],
     "areas": [
       {
         "id": "central",
-        "title": "道央｜札幌、小樽、白老、洞爺湖",
+        "title": "道央｜札幌、小樽、登別、白老、洞爺湖",
         "text": "從新千歲機場乘 JR，可先遊札幌和小樽。若改往洞爺湖溫泉，湖畔不在 JR 洞爺站旁；在洞爺站下車後，還要轉乘道南巴士到湖畔的溫泉街。",
         "sourceLabel": "北海道官方旅遊網站・道央交通",
         "url": "https://www.visit-hokkaido.jp/access/in_hokkaido.html",
@@ -427,7 +574,7 @@
       },
       {
         "id": "north",
-        "title": "道北｜旭川、美瑛、稚內",
+        "title": "道北｜旭川、層雲峽、美瑛、稚內",
         "text": "美瑛可從旭川站搭富良野線前往。想去宗谷岬，就要另排稚內的行程：從旭川站坐特急到稚內站已約需三小時四十分鐘，到站後還要轉巴士才到海角。",
         "sourceLabel": "北海道官方旅遊網站・旭川出發",
         "url": "https://www.visit-hokkaido.jp/tw/access/in_hokkaido_1_9_7.html",
@@ -435,7 +582,7 @@
       },
       {
         "id": "east",
-        "title": "道東｜釧路濕原、知床半島",
+        "title": "道東｜釧路濕原、阿寒摩周、網走、知床半島",
         "text": "看濕原可從釧路站出發；遊知床五湖則可選半島西岸的宇登呂作據點。宇登呂距五湖尚有約十四公里，乘巴士前要查看當季去程和回程的班次。",
         "sourceLabel": "知床五湖・交通指南",
         "url": "https://www.goko.go.jp/access.html",
