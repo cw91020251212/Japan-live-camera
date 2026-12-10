@@ -6815,5 +6815,218 @@
       "evidence": "Commons 檔案頁摘要標明主體為「Beppu Hell Tour, Sea Hell」、作者為 Totti，授權欄明列 Creative Commons Attribution-Share Alike 4.0 International。",
       "termsUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.en"
     }
+  },
+  {
+    "code": "01",
+    "kind": "guide",
+    "title": "旭川設計中心",
+    "photo": {
+      "url": "/photos/article-01-furniture.jpg",
+      "caption": "旭川家具椅子示例（照片攝於旭川站，並非旭川設計中心館內）。",
+      "alt": "旭川站展示兩張淺色木椅，背板寫有 ASAHIKAWA DESIGN。",
+      "author": "Nissy-KITAQ",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Asahikawa_furniture_chair.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.ja",
+      "width": 1280,
+      "height": 720,
+      "attributionNote": "取用 Wikimedia Commons 1280px 標準縮圖；保留完整畫幅，只縮小、未裁切。",
+      "originalTitle": "Chairs of \"Asahikawa furniture\" which are made in Asahikawa city, Hokkaido, Japan."
+    },
+    "rights": {
+      "basis": "attribution",
+      "evidence": "授權核查：已實際查閱 Commons 原作頁的摘要及授權段落：頁面列作者 Nissy-KITAQ，聲明原作者以 Creative Commons Attribution-Share Alike 4.0 International 授權，並連至本欄所列條款。已查閱 CC BY-SA 4.0 條款頁：允許包括商業目的的分享及改編；需適當署名、提供授權連結並標示變更，若改編則須以相同或相容授權分享。本地採用 1280px 標準縮圖，保留全幅且未裁切；只縮放尺寸，未增刪內容；署名採作者名、作品名、原作頁及授權連結。\n主題與來源核查：已查閱 Wikimedia Commons 原作頁：頁面標示照片內容為旭川市周邊製作的「旭川家具」椅子，並明確記載拍攝地為旭川站；照片是地方家具產品的情境圖，不是旭川設計中心館內實景。文章主要來源 HOKKAIDO LOVE! 說明旭川設計中心是約30家廠商家具與工藝品的展示空間，供訪客試坐椅子；因此此照片呈現的旭川家具與文章主題直接相關，圖說亦明確交代拍攝地，避免誤稱為館內照片。\n圖檔處理：取用 Wikimedia Commons 1280px 標準縮圖；保留完整畫幅，只縮小、未裁切。",
+      "termsUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.ja"
+    }
+  },
+  {
+    "code": "01",
+    "kind": "guide",
+    "title": "阿寒湖阿伊努文化傳承創造館 Onne cise",
+    "photo": {
+      "url": "/photos/article-01-onne-cise.jpg",
+      "caption": "阿寒湖阿伊努文化傳承創造館 Onne cise 館內展覽，呈現阿伊努器物與工藝品。",
+      "alt": "Onne cise 館內展示的雕刻器物、工具與編織品。",
+      "author": "othree",
+      "sourceUrl": "https://www.flickr.com/photos/othree/53928297711/",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/deed.en",
+      "width": 1024,
+      "height": 683,
+      "attributionNote": "使用 Flickr 原作頁提供的 b 尺寸版本；保留完整畫幅，未再裁切或修改。",
+      "originalTitle": "愛奴文化傳承創造館"
+    },
+    "rights": {
+      "basis": "attribution",
+      "evidence": "授權核查：已查閱 Flickr 原作頁，頁面標示作者 othree 並明示 CC BY 2.0；已查閱 Creative Commons 授權頁，確認允許任何目的（含商業用途）的分享與改作，條件為適當署名、連結授權並標示改動，且不得施加額外限制。此處圖片未作改動，署名與授權連結可置於圖說。專案來源查核未見此 Flickr 照片或影像編號已在 data/docs 重用。\n主題與來源核查：Flickr 原作頁標題為「愛奴文化傳承創造館」，日文說明明確為「アイヌ文化伝承創造館『オンネチセ』」；直接開啟原始影像可確認是館內展覽，呈現多件木雕及展櫃中的器物。文章主要來源明確記載 Onne cise 展示傳統祭具、生活用品及當代阿寒湖阿伊努工藝；因此照片直接呈現本文所述館舍及館內工藝展品。\n圖檔處理：使用 Flickr 原作頁提供的 b 尺寸版本；保留完整畫幅，未再裁切或修改。",
+      "termsUrl": "https://creativecommons.org/licenses/by/2.0/deed.en"
+    }
+  },
+  {
+    "code": "16",
+    "kind": "guide",
+    "title": "高岡錫飾手作",
+    "photo": {
+      "url": "/photos/article-16-kanaya-machimachi.jpg",
+      "caption": "高岡市金屋町傳統街區街景；大寺幸八郎商店的錫飾體驗位於此區，畫面不是店內製作過程。",
+      "alt": "高岡市金屋町石板街道兩側排列著傳統木造街屋。",
+      "author": "Miyuki Meinaka",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kanaya-machi_in_Takaoka.jpg",
+      "license": "公有領域",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "width": 1280,
+      "height": 960,
+      "attributionNote": "取用 Wikimedia Commons 1280px 標準縮圖；保留完整畫幅，只縮小、未裁切。",
+      "originalTitle": "Kanaya-machi in Takaoka.jpg"
+    },
+    "rights": {
+      "basis": "open",
+      "evidence": "授權核查：Commons 原作頁列作者 Miyuki Meinaka、Source: Own work，授權聲明為作者全球釋出至 public domain，若當地法律不允許則授予任何目的使用且無條件的權利。已實際查閱其連結的 Commons 再利用說明頁；該頁表示公有領域作品通常無嚴格署名義務但建議標示正確來源，並提醒核實授權與留意獨立於著作權的限制。採用 1280px 標準縮圖，保留全幅，只縮小、未裁切；圖說自願署名作者與來源。\n主題與來源核查：已查閱 Commons 原作頁；頁面描述明確標示此為富山縣高岡市金屋町景觀，原圖及拍攝點座標亦位於該區。文章主要來源明確說明大寺幸八郎商店錫飾體驗位於高岡市金屋町6-9，因此作為金屋町工藝街區情境照切合文章；照片本身不是錫飾製作或商店室內照，圖說已明確限定其所示內容。\n圖檔處理：取用 Wikimedia Commons 1280px 標準縮圖；保留完整畫幅，只縮小、未裁切。",
+      "termsUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+  },
+  {
+    "code": "26",
+    "kind": "guide",
+    "title": "宇治茶匠之館",
+    "photo": {
+      "url": "/photos/article-26-uji-tea-ceremony.jpg",
+      "caption": "日本茶事泡茶情境照；照片並非攝於宇治茶道場匠之館。",
+      "alt": "穿淺色和服的茶人跪坐於茶席，以茶釜與茶具準備茶水。",
+      "author": "Stephane D'Alu (User:Sdalu)",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tea_ceremony_performing_2.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/deed.en",
+      "width": 640,
+      "height": 480,
+      "originalTitle": "Tea ceremony performing 2.jpg"
+    },
+    "rights": {
+      "basis": "attribution",
+      "evidence": "授權核查：Commons 原作頁將作者列為 Stephane D'Alu，來源為作者作品，並明列 GFDL 1.2 或更新版本及 CC BY-SA 3.0 Unported，原作頁的授權連結與授權頁吻合。已查閱 CC BY-SA 3.0 deed：允許任何目的（含商業）分享及改作；須適當署名、連結授權並在改作時標示變更；改作須以相同或相容授權分享，且不得施加額外限制。本候選原樣使用，應保留作者、作品名及授權連結，不涉及改作的相同方式分享義務。\n主題與來源核查：已查閱 Commons 原作頁及其原始影像。原作頁描述照片為女性穿和服進行茶事，畫面可見釜、爐與茶碗；直接開啟原始影像確認確為傳統日式茶事情境。京都府官方文章來源說明匠之館提供日本茶導師指導泡茶、品飲宇治茶體驗，因此可作為茶事／泡茶主題的情境照，但照片不是該館舍實景。",
+      "termsUrl": "https://creativecommons.org/licenses/by-sa/3.0/deed.en"
+    }
+  },
+  {
+    "code": "30",
+    "kind": "guide",
+    "title": "那智扇祭",
+    "photo": {
+      "url": "/photos/article-30-nachi-falls.jpg",
+      "caption": "熊野那智大社飛瀧神社與那智瀑布；那智扇祭的神輿會渡御至瀑布前的飛瀧神社。此為祭典地點情境照，非祭典當日影像。",
+      "alt": "那智瀑布自高聳岩壁落下，畫面下方可見飛瀧神社屋頂。",
+      "author": "Zairon",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Nachikatsuura_Kumano-Nachi-taisha_Hiro-jinja_Nachi_Falls_01.jpg",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/deed.en",
+      "width": 1280,
+      "height": 1725,
+      "attributionNote": "取用 Wikimedia Commons 1280px 標準縮圖；保留完整畫幅，只縮小、未裁切。",
+      "originalTitle": "Nachikatsuura Kumano-Nachi-taisha Hiro-jinja Nachi Falls 01.jpg"
+    },
+    "rights": {
+      "basis": "attribution",
+      "evidence": "授權核查：已查閱 Commons 原作頁的 Summary 與 Licensing：作者 Zairon 表明 own work，明確以 CC BY 4.0 發布，並連至該授權。已查閱 CC BY 4.0 官方授權摘要：允許任何目的（含商業）分享及改作；條件為適當署名、提供授權連結、說明是否修改，且不得暗示作者背書。本候選採用原圖不作修改，署名作者並連結原作頁及授權頁。 本站採用 1280px 標準縮圖，保持原比例及全幅，未裁切或改動內容。\n主題與來源核查：已查閱 Commons 原作頁：作品說明明確指出照片攝於那智勝浦町，呈現熊野那智大社一部分的飛瀧神社眺望那智瀑布，原圖可見神社與瀑布景觀。文章主要來源和歌山縣觀光聯盟說明，那智扇祭的扇神輿由熊野那智大社渡御至瀑布前的飛瀧神社，並由大松明迎接，因此此照是文章明確指名的祭典目的地情境照；不是祭典進行中的照片，圖說已清楚限定所呈現地點。\n圖檔處理：取用 Wikimedia Commons 1280px 標準縮圖；保留完整畫幅，只縮小、未裁切。",
+      "termsUrl": "https://creativecommons.org/licenses/by/4.0/deed.en"
+    }
+  },
+  {
+    "code": "35",
+    "kind": "guide",
+    "title": "山口故鄉傳承綜合中心",
+    "photo": {
+      "url": "/photos/article-35-ouchi-dolls.jpg",
+      "caption": "山口市傳統工藝大內塗漆器人偶（工藝情境照，並非山口故鄉傳承綜合中心館內實景）。",
+      "alt": "近景中的兩尊大內塗漆器人偶，有黑色和紅褐色袍服。",
+      "author": "Maria-Yamaguchi",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ouchi_dolls.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 1280,
+      "height": 853,
+      "attributionNote": "取用 Wikimedia Commons 1280px 標準縮圖；保留完整畫幅，只縮小、未裁切。",
+      "originalTitle": "Ouchi dolls.jpg"
+    },
+    "rights": {
+      "basis": "attribution",
+      "evidence": "授權核查：Commons 原作頁標明作者 Maria-Yamaguchi，並明確以 CC BY-SA 4.0 授權，連結至所列授權頁。已實際查閱 Creative Commons 條款頁：允許任何目的（包括商業用途）分享及改作；須適當署名、附授權連結並標示變更，不得暗示作者背書；若改作須以相同或相容授權散布。此候選不需改作，署名及授權連結已寫入圖說。原作頁：https://commons.wikimedia.org/wiki/File:Ouchi_dolls.jpg；授權條款：https://creativecommons.org/licenses/by-sa/4.0/ 本站採用 1280px 標準縮圖，保持原比例及全幅，未裁切或改動內容。\n主題與來源核查：已開啟 Commons 原作頁並檢視原始影像。原作頁將照片描述為山口市傳統工藝、受歡迎的漆塗人偶；影像呈現漆塗人偶。資料列的主要來源明確說明傳承中心展示大內塗，因此此圖與文章工藝主題相關，但不是中心館舍或館內展品的實景，按 context 情境照標示。文章主要來源：https://yamaguchi-city.jp/details/aa_densyo.html\n圖檔處理：取用 Wikimedia Commons 1280px 標準縮圖；保留完整畫幅，只縮小、未裁切。",
+      "termsUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+  },
+  {
+    "code": "38",
+    "kind": "guide",
+    "title": "今治毛巾 LAB",
+    "photo": {
+      "url": "/photos/article-38-texport-imabari.jpg",
+      "caption": "今治市 Texport Imabari 外觀；今治毛巾本店與 LAB 設於此館內。照片未顯示 LAB 室內展區。",
+      "alt": "今治市 Texport Imabari 建築外觀與入口前廣場。",
+      "author": "Sanjo（Commons 使用者 ja:User:Sanjo）",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Texport_Imabari_01.JPG",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "width": 1280,
+      "height": 960,
+      "originalTitle": "Texport Imabari 01.JPG"
+    },
+    "rights": {
+      "basis": "attribution",
+      "evidence": "授權核查：已核對 Commons 原作頁列明作者 Sanjo、原作名稱、Own work，並將本圖明確標示為 CC BY-SA 3.0 Unported（另列其他版本）；此處依 3.0 條款使用。已實際查閱授權 deed：https://creativecommons.org/licenses/by-sa/3.0/，其明文允許任何目的（包括商業用途）分享及改作，條件為適當署名、提供授權連結且避免暗示作者背書；如改作，須以相同或相容授權散布。圖像保持未改作，署名作者、作品名並連結本圖頁與授權頁即可。\n主題與來源核查：已查閱 Commons 原作頁：作品描述為愛媛縣今治市的テクスポート今治，日文說明指出今治タオル本店等設於館內；照片為建築外觀。文章主要來源（愛媛縣官方觀光網站）確認今治毛巾本店及 LAB 位於テクスポート今治，並記載館內展示五秒吸水規則、織造體驗與織機示範。故此圖是與文章相符的場館情境照，而非 LAB 室內或毛巾體驗照片。",
+      "termsUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+    }
+  },
+  {
+    "code": "41",
+    "kind": "guide",
+    "title": "濱田真由：佐賀的跆拳道世界冠軍",
+    "photo": {
+      "url": "/photos/article-41-nishiyoka-school.jpg",
+      "caption": "佐賀市立西與賀小學外觀；濱田真由曾到校向學生致意並報告東京奧運。照片為校舍，不是選手本人。",
+      "alt": "佐賀市立西與賀小學校舍與校門前道路。",
+      "author": "hyolee2",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Saga_Nishiyoka_Elementary_School.JPG",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 1280,
+      "height": 783,
+      "attributionNote": "取用 Wikimedia Commons 1280px 標準縮圖；保留完整畫幅，只縮小、未裁切。",
+      "originalTitle": "Saga Nishiyoka Elementary School.JPG"
+    },
+    "rights": {
+      "basis": "attribution",
+      "evidence": "授權核查：Commons 原作頁標示作者 hyolee2，並明確採 CC BY-SA 4.0，授權連結指向 Creative Commons 正式條款。已實際查閱該條款頁：允許為任何目的（包括商業用途）分享及改作，條件包括適當署名、提供授權連結、指出改動，且若改作須以相同或相容授權散布；本文使用原幅不改作，須保留作者署名與授權連結。該頁同時列 GFDL 選項，採用此作品的 CC BY-SA 4.0 授權選項即可。 本站採用 1280px 標準縮圖，保持原比例及全幅，未裁切或改動內容。\n主題與來源核查：已查閱 Commons 原作頁：檔名為 Saga Nishiyoka Elementary School.JPG，描述明確標示這是佐賀縣佐賀市的佐賀市立西與賀小學，並提供該原始影像。文章主要來源記載濱田選手曾在西與賀小學線上向學生致意，且向當地報告奧運情況；因此是有明確來源關聯的地點情境照，不代表或暗示照片中有她本人。\n圖檔處理：取用 Wikimedia Commons 1280px 標準縮圖；保留完整畫幅，只縮小、未裁切。",
+      "termsUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "context": {
+      "place": "佐賀市立西與賀小學",
+      "sourceUrl": "https://www.tsunasaga.jp/nishiyoka/2021/08/post-511.html"
+    }
+  },
+  {
+    "code": "47",
+    "kind": "guide",
+    "title": "宮良瑛子：旭ヶ丘公園的母子像",
+    "photo": {
+      "url": "/photos/article-47-tsushimaru-museum.jpg",
+      "caption": "對馬丸紀念館外觀，位於那霸旭ヶ丘公園；《海鳴りの像》立於紀念館旁。此為地點情境照，並非雕像或宮良瑛子本人。",
+      "alt": "那霸市對馬丸紀念館外觀、階梯與入口標誌。",
+      "author": "663highland",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tsushima-maru_Memorial_Museum02n.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "width": 1280,
+      "height": 852,
+      "attributionNote": "取用 Wikimedia Commons 1280px 標準縮圖；保留完整畫幅，只縮小、未裁切。",
+      "originalTitle": "Tsushima-maru Memorial Museum02n.jpg"
+    },
+    "rights": {
+      "basis": "attribution",
+      "evidence": "授權核查：已實際查閱 Commons 原作頁及其 Licensing 區：攝影者 663highland 標示此照片採 CC BY-SA 3.0（原頁另列 CC BY 2.5 可選），並提供授權連結。已開啟 Creative Commons 的 CC BY-SA 3.0 授權頁，確認可為任何目的（包括商業用途）分享及改作；須適當署名、提供授權連結、不暗示作者背書，改作須以相同或相容授權分享。本候選不作裁切或轉檔，署名作者及作品名並連結本授權頁即可。原作是紀念館建築實景而非《海鳴りの像》，不涉及以攝影者授權替代雕塑作品權利人授權。 本站採用 1280px 標準縮圖，保持原比例及全幅，未裁切或改動內容。\n主題與來源核查：已查閱原作頁：檔案說明明確標示照片為沖繩縣那霸市的對馬丸紀念館，作品資料列作者 663highland；其原始影像URL連至本候選照片。已查閱資料列的主要來源，該頁「小桜の塔」段落明確稱《海鳴りの像》位於對馬丸紀念館旁，並指明母子像作者為宮良瑛子。因此此照只作文章地點情境照，圖說與替代文字明確說明它拍的是紀念館，沒有暗示影像呈現雕像或人物本人。\n圖檔處理：取用 Wikimedia Commons 1280px 標準縮圖；保留完整畫幅，只縮小、未裁切。",
+      "termsUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+    },
+    "context": {
+      "place": "對馬丸紀念館",
+      "sourceUrl": "https://www.tsushimamaru.or.jp/about.php"
+    }
   }
 ]
