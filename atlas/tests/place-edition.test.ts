@@ -137,6 +137,17 @@ describe('prefecture reading edition content and semantics', () => {
           expect(quotations.some(q => q.title === article?.getAttribute('aria-label'))).toBe(true);
           expect(figure.previousElementSibling?.classList.contains('lg-design-analysis')).toBe(true);
           expect(figure.closest('.pf-hero, .pf-extra-gallery')).toBeNull();
+        } else if (figure.getAttribute('data-history-photo') === 'fuji' && pref.code === '19') {
+          const summit = getHistoryArticles().find(record => record.key === 'fuji')!;
+          const gateway = summit.related!.find(item => item.code === '19' && item.title === '精進湖子抱富士')!;
+          expect(summit.code).toBe('22');
+          expect(article?.id).toBe(travelAnchor(gateway.kind, gateway.title));
+          expect(article?.querySelector('[data-history-gateway="fuji"] .history-canonical-link')?.getAttribute('href')).toBe(`/places/22/#${travelAnchor(summit.kind, summit.title)}`);
+          expect(article?.querySelector('[data-history-key]')).toBeNull();
+          expect(image.getAttribute('src')).toBe('/photos/extra-19-b6afaf05f7e9.webp');
+          expect(page.querySelectorAll('img[src="/photos/extra-19-b6afaf05f7e9.webp"]')).toHaveLength(1);
+          expect(figure.querySelector('figcaption')?.id).toMatch(/^travel-photo-/);
+          expect(figure.closest('.pf-hero, .pf-extra-gallery')).toBeNull();
         } else if (figure.hasAttribute('data-history-photo')) {
           const record = history.find(record => record.key === figure.getAttribute('data-history-photo'))!;
           expect(record).toBeDefined(); expect(record.kind).toBe('guide');
