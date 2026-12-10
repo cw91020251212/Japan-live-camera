@@ -15,7 +15,7 @@ export function createYoutubePoster(camera: Camera, size:'list'|'detail'):HTMLEl
   const img=document.createElement('img');img.alt='';img.loading='lazy';img.decoding='async';img.referrerPolicy='no-referrer';img.width=320;img.height=180;
   const fallback=document.createElement('span');fallback.className='yt-poster-fallback';fallback.hidden=true;fallback.textContent='暫無封面';
   const candidates=size==='detail'?['hqdefault','mqdefault']:['mqdefault','hqdefault'];let index=0;
-  const next=()=>{if(index<candidates.length){img.src=`https://i.ytimg.com/vi/${id}/${candidates[index++]}.jpg`;}else{img.remove();fallback.hidden=false;frame.classList.add('yt-poster-missing');}};
+  const next=()=>{if(index<candidates.length){img.src=`https://i.ytimg.com/vi/${id}/${candidates[index++]}.jpg`;}else{img.remove();fallback.hidden=false;frame.classList.add('yt-poster-missing');frame.dispatchEvent(new Event('youtube-poster-unavailable'));}};
   img.addEventListener('error',next);img.addEventListener('load',()=>{if(img.naturalWidth>0&&img.naturalWidth<=120)next();});
   frame.append(img,fallback);next();return frame;
 }

@@ -210,7 +210,7 @@ describe('snapshot source safety and finite fallback', () => {
     expect(frame.textContent).toBe('影片封面');
     image.dispatchEvent(new Event('error')); expect(image.src).toContain('/mqdefault.jpg');
     image.dispatchEvent(new Event('error')); expect(image.hasAttribute('src')).toBe(false);
-    expect(image.hidden).toBe(true); expect(frame.textContent).toBe('預覽暫未能載入 · 看原站');
+    expect(image.hidden).toBe(true); expect(frame.textContent).toBe('未有合適實景相');
     image.dispatchEvent(new Event('error')); expect(image.hasAttribute('src')).toBe(false);
     const detached = createClusterYoutubePreview(video)!.querySelector<HTMLImageElement>('img')!;
     detached.removeAttribute('src'); detached.dispatchEvent(new Event('error'));

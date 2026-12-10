@@ -1,9 +1,11 @@
 import type { Camera } from './classify';
 import { posterVideoId } from './youtube-poster';
+import { publisherPosterVideoId } from './camera-publisher-posters';
 
 /** One requested snapshot, not a stream or refresh loop. Same trusted IDs/host as existing posters. */
-export function createClusterYoutubePreview(camera: Camera): HTMLElement | null {
-  const id = posterVideoId(camera);
+export function createClusterYoutubePreview(camera: Camera, onUnavailable?: () => boolean): HTMLElement | null {
+  const direct = posterVideoId(camera);
+  const id = direct ?? publisherPosterVideoId(camera);
   if (!id) return null;
   const frame = document.createElement('div');
   frame.className = 'ma-cluster-preview';
@@ -16,19 +18,20 @@ export function createClusterYoutubePreview(camera: Camera): HTMLElement | null 
   image.height = 360;
   const label = document.createElement('p');
   label.className = 'ma-cluster-preview-note';
-  const candidates = ['hqdefault_live', 'hqdefault', 'mqdefault'];
+  const candidates = direct ? ['hqdefault_live', 'hqdefault', 'mqdefault'] : ['hqdefault', 'mqdefault'];
   let index = 0;
   const next = () => {
     if (index === candidates.length) {
       image.removeAttribute('src');
       image.hidden = true;
-      label.textContent = '預覽暫未能載入 · 看原站';
+      label.textContent = '未有合適實景相';
+      if (onUnavailable?.()) frame.hidden = true;
       return;
     }
     const candidate = candidates[index++];
     label.textContent = candidate === 'hqdefault_live'
       ? '鏡頭預覽'
-      : '影片封面';
+      : direct ? '影片封面' : '官方影片封面（非即時）';
     image.src = `https://i.ytimg.com/vi/${id}/${candidate}.jpg`;
   };
   image.addEventListener('error', () => { if (image.hasAttribute('src')) next(); });

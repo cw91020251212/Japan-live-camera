@@ -27,6 +27,9 @@ import { mapRouteHref, singleRegionPrefecture } from "./place-route";
 import "./map-corners.css";
 import { clusterCameras, isNearbyCameraGroup } from "./map-cluster";
 import { createClusterYoutubePreview } from "./map-cluster-preview";
+import { createCameraScenePhoto } from "./camera-scene-photos";
+import { publisherPosterVideoId } from "./camera-publisher-posters";
+import { appPathname } from "./pages-path";
 
 /** Geographic prefecture vectors and catalog cameras use the same real-world
  * coordinates at every zoom. No raster tiles, road or railway network, geocoding,
@@ -84,6 +87,15 @@ function mediaFor(camera: Camera): { kind: "image" | "video"; url: string } | nu
 function normalized(value: string): string {
   return value.normalize("NFKC").toLocaleLowerCase().replace(/縣/g, "県").replace(/\s+/g, " ").trim();
 }
+/** Suppress repeated place/provider copy, but keep distinct source organisations. */
+export function cameraPlaceCredit(camera: Pick<Camera, 'place' | 'provider' | 'name'>): string {
+  const place = camera.place.trim(), provider = camera.provider.trim();
+  const comparable = (value: string) => normalized(value).replace(/[\s·・／/（）()「」『』]/g, '');
+  const same = (a: string, b: string) => Boolean(a && b) && comparable(a) === comparable(b);
+  const parts = same(place, camera.name) ? [] : [place].filter(Boolean);
+  if (provider && !same(provider, place) && !same(provider, camera.name)) parts.push(provider);
+  return parts.join(' · ');
+}
 export function matchesMapSearch(camera: Camera, query: string): boolean {
   const haystack = normalized([camera.place, camera.prefectureJa, camera.prefectureZh, camera.name, camera.provider].join(" "));
   return normalized(query).split(" ").filter(Boolean).every((term) => haystack.includes(term));
@@ -101,7 +113,11 @@ function button(text: string, className = "ma-button"): HTMLButtonElement {
   return element;
 }
 function mapPoster(camera: Camera, context: "list" | "detail"): HTMLElement | null {
-  const poster = createYoutubePoster(camera, context);
+  // Curated link-only sources get a static cover, never a playable mediaFor() entry.
+  const publisherId = context === "detail" ? publisherPosterVideoId(camera) : null;
+  const posterCamera: Camera = publisherId
+    ? { ...camera, kind: "video", embedUrl: `https://www.youtube.com/embed/${publisherId}` } : camera;
+  const poster = createYoutubePoster(posterCamera, context);
   if (!poster) return null;
   const wrap = el("span", `ma-map-poster ma-map-poster-${context}`);
   wrap.append(poster, el("span", "ma-map-poster-label", "YouTube 影片封面 · 非即時畫面"));
@@ -462,7 +478,7 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
     const close = button('返回地圖', 'ma-text-button');
     close.addEventListener('click', () => closeGroup());
     header.append(title, close);
-    const note = el('p', 'ma-cluster-note', '預覽圖，不是連續直播；在原站可看直播。載入圖片會向來源傳送 IP。');
+    const note = el('p', 'ma-cluster-note', '預覽及參考相，非連續直播。載入來源圖片會向來源傳送 IP；本地參考相不會。');
     const list = el('ol', 'ma-cluster-list');
     const pendingImages: (() => void)[] = [];
     for (const camera of cameras) {
@@ -470,20 +486,43 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
       row.dataset.cameraId = camera.id;
       const name = el('h3', 'ma-cluster-name', camera.name);
       name.tabIndex = 0;
-      row.append(name, el('p', 'ma-cluster-place', `${camera.place} · ${camera.provider.trim() || '來源機構未標示'}`));
-      const poster = createClusterYoutubePreview(camera);
+      row.append(name);
+      const placeCredit = cameraPlaceCredit(camera);
+      if (placeCredit) row.append(el('p', 'ma-cluster-place', placeCredit));
+      let scene: HTMLElement | null = null;
+      const showScene = () => {
+        scene ??= createCameraScenePhoto(camera);
+        if (!scene) return false;
+        scene.hidden = false;
+        if (!row.contains(scene)) {
+          const watch = row.querySelector('.ma-external, .ma-link-unavailable');
+          row.insertBefore(scene, watch);
+        }
+        return true;
+      };
+      const poster = createClusterYoutubePreview(camera, showScene);
       const media = mediaFor(camera);
       if (poster) row.append(poster);
       else if (media?.kind === 'image') {
         const page = safeExternalUrl(camera.pageUrl);
         const mode = sourceMode(new URL(page ?? media.url).hostname);
-        const status = el('p', 'ma-cluster-preview-note', mode === 'official' ? '已選擇原站觀看；本組不載入此來源圖片。' : '來源圖片待載入');
+        const hasScene = showScene();
+        const status = el('p', 'ma-cluster-preview-note', mode === 'official' ? '原站觀看' : '來源圖片待載入');
+        status.hidden = hasScene;
         const load = () => {
           const image = el('img', 'ma-cluster-source-image');
           image.alt = `${camera.name}：來源圖片`;
           image.loading = 'lazy'; image.decoding = 'async'; image.referrerPolicy = 'no-referrer';
-          image.addEventListener('load', () => { status.textContent = '本次載入的來源圖片 · 拍攝時間與更新狀態以原站為準'; });
-          image.addEventListener('error', () => { image.hidden = true; status.textContent = '來源圖片未能載入；請用原站連結觀看。'; });
+          image.addEventListener('load', () => {
+            if (scene) scene.hidden = true;
+            status.hidden = false;
+            status.textContent = '本次載入的來源圖片 · 拍攝時間以原站為準';
+          });
+          image.addEventListener('error', () => {
+            image.hidden = true;
+            status.hidden = showScene();
+            status.textContent = '未有合適實景相';
+          });
           image.src = media.url;
           row.insertBefore(image, status);
           status.textContent = '正在載入來源圖片…';
@@ -491,7 +530,7 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
         row.append(status);
         if (mode === 'image') load();
         else if (mode !== 'official') pendingImages.push(load);
-      } else row.append(el('p', 'ma-cluster-preview-note', '此來源未提供可嵌入預覽；原站連結不是預覽圖片。'));
+      } else if (!showScene()) row.append(el('p', 'ma-cluster-preview-note', '未有合適實景相'));
       row.append(externalLink('在原站觀看', officialWatchUrl(camera.embedUrl) ?? camera.pageUrl));
       list.append(row);
     }
@@ -534,7 +573,11 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
   }
   function updateUrl(id: string | null): void {
     const url = new URL(window.location.href);
-    url.pathname = `/map/${region}`;
+    const parts = appPathname(url.pathname).split('/').filter(Boolean);
+    // Selection changes are not navigation: preserve an equivalent path and its trailing slash.
+    if (parts.length !== 2 || parts[0] !== 'map' || parts[1] !== region) {
+      url.pathname = `${import.meta.env.BASE_URL}map/${region}`;
+    }
     url.hash = "";
     if (pref) url.searchParams.set("pref", pref.code);
     else url.searchParams.delete("pref");
@@ -659,6 +702,18 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
     card.classList.toggle("ma-camera-card-youtube", Boolean(youtube));
     const host = !youtube ? (safePage ? new URL(safePage).hostname : media ? new URL(media.url).hostname : null) : null;
     const mode = host ? sourceMode(host) : "ask";
+    card.classList.remove("ma-camera-card-scene");
+    let scene: HTMLElement | null = null;
+    const showScene = () => {
+      scene ??= createCameraScenePhoto(camera);
+      if (!scene) return false;
+      scene.hidden = false;
+      if (!preview.contains(scene)) preview.prepend(scene);
+      card.classList.add("ma-camera-card-scene");
+      scheduleSize();
+      return true;
+    };
+    if (!youtube) showScene();
     const sourceChoice = () => {
       const choice = el("div", "ma-source-choice");
       if (!host) return choice;
@@ -701,6 +756,9 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
         label.textContent = "非即時封面";
         label.append(el("span", "ma-priority-sr-only", "YouTube 影片封面 · 非即時畫面"));
       }
+      poster?.querySelector('.yt-poster')?.addEventListener('youtube-poster-unavailable', () => {
+        if (alive && selected?.id === camera.id && showScene()) poster.hidden = true;
+      }, { once: true });
       return poster;
     };
     const newYouTubeChoice = () => {
@@ -732,6 +790,8 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
     } else if (!youtube && mode === "official") {
       const watch = externalLink("前往來源頁面", camera.pageUrl);
       watch.classList.add("ma-primary-watch");
+      const poster = !scene ? detailPoster() : null;
+      if (poster) preview.append(poster);
       preview.append(watch, el("p", "ma-disclaimer", "已選擇原站觀看；按下才會在新分頁開啟。"), sourceChoice());
     } else if (media) {
       const consent = el("div", "ma-media-consent");
@@ -768,7 +828,9 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
           iframe.allow = "encrypted-media; fullscreen; picture-in-picture";
           iframe.allowFullscreen = true;
           iframe.addEventListener("load", () => { if (!disposed) status.textContent = "播放器已載入；若無法播放，請開啟原站。"; });
-          iframe.addEventListener("error", () => { if (!disposed) status.textContent = "播放器載入失敗，請開啟原站。"; });
+          iframe.addEventListener("error", () => {
+            if (!disposed) { status.textContent = "播放器載入失敗，請開啟原站。"; showScene(); }
+          });
           iframe.src = media.url;
           mediaBox.append(iframe);
           mediaCleanup = () => { disposed = true; iframe.remove(); };
@@ -777,10 +839,16 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
           image.alt = `${camera.place}：${camera.name}，來源 ${provider}`;
           image.referrerPolicy = "no-referrer";
           image.addEventListener("load", () => {
-            if (!disposed) status.textContent = `圖片載入於 ${new Date().toLocaleTimeString("zh-TW")}；不是拍攝時間，最新狀態以原站為準。`;
+            if (!disposed) {
+              if (scene) scene.hidden = true;
+              status.textContent = `圖片載入於 ${new Date().toLocaleTimeString("zh-TW")}；不是拍攝時間，最新狀態以原站為準。`;
+            }
           });
           image.addEventListener("error", () => {
-            if (!disposed) { status.textContent = "圖片載入失敗或禁止外連，請開啟原站。"; image.hidden = true; }
+            if (!disposed) {
+              status.textContent = "來源圖片載入失敗；可在原站觀看。";
+              image.hidden = true; showScene();
+            }
           });
           image.src = media.url;
           mediaBox.append(image);
@@ -829,6 +897,7 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
           externalLink(youtube ? "在 YouTube 觀看" : "無法觀看？到原站開啟", youtube ?? camera.pageUrl));
         if (youtube && safePage !== youtube) fallback.append(externalLink("開啟原站", camera.pageUrl));
         preview.replaceChildren(mediaBox, status, fallback, youtube ? newYouTubeChoice() : sourceChoice());
+        if (scene) { scene.hidden = true; preview.prepend(scene); }
         scheduleSize();
       };
       load.addEventListener("click", loadMedia);
@@ -847,8 +916,10 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
     } else {
       const watch = externalLink("前往來源頁面", camera.pageUrl);
       watch.classList.add("ma-primary-watch");
+      const poster = !scene ? detailPoster() : null;
+      if (poster) preview.append(poster);
       preview.append(watch, el("p", "ma-no-embed", "此鏡頭在原站觀看"),
-        el("p", "ma-disclaimer", "在新分頁查看公開畫面；本站不嵌入此來源。"));
+        ...(!scene && !poster ? [el("p", "ma-disclaimer", "未有合適實景相")] : []));
       if (!youtube) preview.append(sourceChoice());
     }
     body.append(preview, info);

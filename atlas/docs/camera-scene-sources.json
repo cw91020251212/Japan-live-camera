@@ -1,0 +1,1369 @@
+[
+  {
+    "file": "busena.webp",
+    "ids": [
+      "26.212365,127.680975:ライブカメラ | 【公式】ザ･ブセナテラス | 沖縄リゾートホテル"
+    ],
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Busena_Resort11n4272.jpg",
+    "credit": "663highland",
+    "license": "CC BY 2.5",
+    "terms": "https://creativecommons.org/licenses/by/2.5/",
+    "kind": "scene",
+    "verification": {
+      "cameraPage": "https://www.terrace.co.jp/busena/livecam/",
+      "licenseEvidence": "Commons file page identifies 663highland as author, source Own work, explicitly offers Creative Commons Attribution 2.5 Generic and says 'You may select the license of your choice.' Selected CC BY 2.5. Image downloaded from Commons Special:Redirect/file at width=1280; resized to 1200×800 and converted to WebP without crop or overlays.",
+      "depicts": "Visually inspected downloaded JPEG and final WebP: the curved Busena Beach in front of The Busena Terrace, turquoise shallow bay, offshore rocky islets, palms and sun loungers. The Commons file is in Busena Beach and Views from The Busena Terrace categories. Official page embeds Camstreamer player resolving to provider YouTube video VWpOgCVKoK4, whose title identifies Busena Terrace beach live camera and description explicitly says Busena Beach in front of the hotel. This is a resort-terrace scene photograph from a different elevated land-based viewpoint, not an original camera frame, not a hotel facade or an unrelated tower."
+    },
+    "width": 1200,
+    "height": 800,
+    "sha256": "d3cff66dca9e1c8168b836aec66aa02b5d4590d5f54724161a4f88032b273da6"
+  },
+  {
+    "file": "naha.webp",
+    "ids": [
+      "26.210713,127.651985:JAL-天気情報（那覇空港）"
+    ],
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Naha_airport_seen_from_domestic_departure_gates.jpg",
+    "credit": "Syced",
+    "license": "CC0 1.0",
+    "terms": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "kind": "scene",
+    "verification": {
+      "cameraPage": "https://weather.jal.co.jp/livecam/spot.html?camid=410000154",
+      "licenseEvidence": "The Commons file page identifies Syced, Own work, and explicitly publishes the photograph under CC0 1.0 Universal Public Domain Dedication. Its Licensing section permits copying, modification and commercial distribution without permission.",
+      "depicts": "Commons describes Naha airport seen from domestic departure gates, photographed on 9 August 2021. Downloaded Commons 1280px thumbnail visually inspected: outdoor apron with a pink JTA/JAL aircraft, distant aircraft, cargo-loading vehicles, baggage dollies and a jet bridge. JAL original page maps camid 410000154 to 那覇空港; its native Weathernews frame was downloaded and visually inspected, showing the airport apron, JAL aircraft and jet bridges. This is a same-airport scene reference from a different angle, not a camera frame."
+    },
+    "width": 1067,
+    "height": 800,
+    "sha256": "ae48ceef9e8fa3379f6197fa50c47b602858619e80d709e8902893e19db04c4a"
+  },
+  {
+    "file": "naha.webp",
+    "ids": [
+      "26.210713,127.651985:QAB琉球朝日放送 ライブカメラ 那覇空港ほか"
+    ],
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Naha_airport_seen_from_domestic_departure_gates.jpg",
+    "credit": "Syced",
+    "license": "CC0 1.0",
+    "terms": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "kind": "scene",
+    "verification": {
+      "cameraPage": "https://www.qab.co.jp/movie/movie/live",
+      "licenseEvidence": "The Commons file page identifies Syced, Own work, and explicitly publishes the photograph under CC0 1.0 Universal Public Domain Dedication. Its Licensing section permits copying, modification and commercial distribution without permission.",
+      "depicts": "Downloaded and visually reviewed freely licensed photograph of the outdoor Naha Airport apron, showing aircraft, cargo-loading vehicles, baggage dollies and a jet bridge. QAB original page redirects to https://www.qab.co.jp/quebee/video/live/, is titled QAB琉球朝日放送 ライブカメラ 那覇空港ほか, states 那覇空港などHD画質で配信中, and supplies https://www.youtube.com/embed/NFYOcLaF6uM. Association is only a scene reference for its Naha Airport segment, not every rotating view or a native stream still."
+    },
+    "width": 1067,
+    "height": 800,
+    "sha256": "ae48ceef9e8fa3379f6197fa50c47b602858619e80d709e8902893e19db04c4a"
+  },
+  {
+    "file": "senaga.webp",
+    "ids": [
+      "26.212365,127.680975:🔴【LIVE】那覇空港・瀬長島・沖縄ライブカメラ【海と飛行機の見えるステーキ専門店 ヨナーズガーデン】Okinawa Naha Airport Yonars Garden - YouTube"
+    ],
+    "photoSource": "https://commons.wikimedia.org/wiki/File:JP_%E6%97%A5%E6%9C%AC_Japan_%E6%B2%96%E7%B9%A9_OKINAWA_%E8%B1%90%E8%A6%8B%E5%9F%8E%E5%B8%82_Tomigusuku_%E7%90%89%E7%90%83_Ryukyu_%E7%80%A8%E9%95%B7%E5%B3%B6_Senagajima_Umikaji_Terrace_view_%E6%A9%9F%E5%A0%B4%E8%B7%91%E9%81%93_Aport_Runway_n_%E6%9D%B1%E6%B5%B7_East_Sea_January_2025_R12S_111.jpg",
+    "credit": "Naha Mama Pavilionz",
+    "license": "CC0 1.0",
+    "terms": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "kind": "scene",
+    "verification": {
+      "cameraPage": "https://yonars-garden.joy-and-day.com/",
+      "licenseEvidence": "https://commons.wikimedia.org/wiki/File:JP_%E6%97%A5%E6%9C%AC_Japan_%E6%B2%96%E7%B9%A9_OKINAWA_%E8%B1%90%E8%A6%8B%E5%9F%8E%E5%B8%82_Tomigusuku_%E7%90%89%E7%90%83_Ryukyu_%E7%80%A8%E9%95%B7%E5%B3%B6_Senagajima_Umikaji_Terrace_view_%E6%A9%9F%E5%A0%B4%E8%B7%91%E9%81%93_Aport_Runway_n_%E6%9D%B1%E6%B5%B7_East_Sea_January_2025_R12S_111.jpg#Licensing",
+      "depicts": "Visually inspected actual Commons photo R12S 111, taken 2025-01-16: Senaga Island rocky tidal coast in foreground, seawater, Naha Airport offshore runway across water and a small aircraft on the runway. Commons description explicitly identifies Senagajima Umikaji Terrace, airport runway and sea; camera coordinates 26.176839,127.640328 lie on Senaga Island. Original operator business page identifies Yonars Garden at Senaga 174-6 and advertises sea and airplanes. Official Okinawa travel guide confirms Senaga Island overlooks the sea and Naha Airport runway: https://visitokinawajapan.com/destinations/okinawa-main-island/southern-okinawa-main-island/senaga-island/ . This is an independently photographed scene, not a camera still or generic airport apron."
+    },
+    "width": 800,
+    "height": 600,
+    "sha256": "ec14f3ff46a0f4f080927542ecbf6b74f9b0355496f1599203489068cd9a454f"
+  },
+  {
+    "file": "mlit-etsumi-81.webp",
+    "ids": [
+      "35.486948,136.5682:カメラ画像　越美山系土石流情報-川上上流（揖斐川町坂内川上）"
+    ],
+    "photoSource": "https://www.cbr.mlit.go.jp/etsumi/dosekiryu/frmCamera81.html?202404081742",
+    "credit": "國土交通省中部地方整備局 越美山系砂防事務所；Manus 縮圖／WebP轉碼",
+    "license": "PDL 1.0",
+    "terms": "https://www.cbr.mlit.go.jp/etsumi/policy/",
+    "kind": "camera",
+    "verification": {
+      "cameraPage": "https://www.cbr.mlit.go.jp/etsumi/dosekiryu/frmCamera81.html?202404081742 — カメラ設置箇所：　川上上流（揖斐川町坂内川上）; page IMG name=cctv binds directly to https://www.cbr.mlit.go.jp/etsumi/dosekiryu/frmCamera/camera81.jpg",
+      "licenseEvidence": "https://www.cbr.mlit.go.jp/etsumi/policy/ §2 explicitly assigns website content copyright to this office unless specially noted and adopts PDL1.0; https://www.digital.go.jp/resources/open_data/public_data_license_v1.0; PDL1.0 permits reproduction, public transmission, modification and commercial reuse with attribution; third-party copyright/portrait rights are not cleared by PDL; organization logos, symbols, characters and specifically excluded content are outside the license. Full original frame retained; Manus re-encoded to WebP and downscaled only where original exceeded 800px. No protected logo, third-party credit or identifiable personal detail observed.",
+      "depicts": "揖斐川町坂內川上，上游礫石河床與堰堤。實際照片原有疊字顯示 2026-12-10 10:30 JST；頁面更新時間可能略早於圖片。",
+      "originalImageUrl": "https://www.cbr.mlit.go.jp/etsumi/dosekiryu/frmCamera/camera81.jpg",
+      "downloadedAt": "2026-12-10T01:34:18.616193+00:00"
+    },
+    "width": 800,
+    "height": 450,
+    "sha256": "d736f107147d0d0f7f243c05f33b67a74a15a5444d9d0cad1fb78678ab7151a3"
+  },
+  {
+    "file": "mlit-etsumi-51.webp",
+    "ids": [
+      "35.486948,136.5682:カメラ画像　越美山系土石流情報-川上カメラ（揖斐川町坂内川上）"
+    ],
+    "photoSource": "https://www.cbr.mlit.go.jp/etsumi/dosekiryu/frmCamera51.html?202404081752",
+    "credit": "國土交通省中部地方整備局 越美山系砂防事務所；Manus 縮圖／WebP轉碼",
+    "license": "PDL 1.0",
+    "terms": "https://www.cbr.mlit.go.jp/etsumi/policy/",
+    "kind": "camera",
+    "verification": {
+      "cameraPage": "https://www.cbr.mlit.go.jp/etsumi/dosekiryu/frmCamera51.html?202404081752 — カメラ設置箇所：　川上カメラ（揖斐川町坂内川上）; page IMG name=cctv binds directly to https://www.cbr.mlit.go.jp/etsumi/dosekiryu/frmCamera/camera51.jpg",
+      "licenseEvidence": "https://www.cbr.mlit.go.jp/etsumi/policy/ §2 explicitly assigns website content copyright to this office unless specially noted and adopts PDL1.0; https://www.digital.go.jp/resources/open_data/public_data_license_v1.0; PDL1.0 permits reproduction, public transmission, modification and commercial reuse with attribution; third-party copyright/portrait rights are not cleared by PDL; organization logos, symbols, characters and specifically excluded content are outside the license. Full original frame retained; Manus re-encoded to WebP and downscaled only where original exceeded 800px. No protected logo, third-party credit or identifiable personal detail observed.",
+      "depicts": "揖斐川町坂內川上，坂內川與跨河道路橋。實際照片原有疊字顯示 2026-12-10 10:30 JST；頁面更新時間可能略早於圖片。",
+      "originalImageUrl": "https://www.cbr.mlit.go.jp/etsumi/dosekiryu/frmCamera/camera51.jpg",
+      "downloadedAt": "2026-12-10T01:34:18.738895+00:00"
+    },
+    "width": 800,
+    "height": 450,
+    "sha256": "cf5cda0c5c1bcac559b0fba2eeb25bcad8a9840ec09d2cc145b4a65520af1b91"
+  },
+  {
+    "file": "mlit-etsumi-78.webp",
+    "ids": [
+      "35.486948,136.5682:カメラ画像　越美山系土石流情報-川上堰堤（揖斐川町坂内）"
+    ],
+    "photoSource": "https://www.cbr.mlit.go.jp/etsumi/dosekiryu/frmCamera78.html?202404081812",
+    "credit": "國土交通省中部地方整備局 越美山系砂防事務所；Manus 縮圖／WebP轉碼",
+    "license": "PDL 1.0",
+    "terms": "https://www.cbr.mlit.go.jp/etsumi/policy/",
+    "kind": "camera",
+    "verification": {
+      "cameraPage": "https://www.cbr.mlit.go.jp/etsumi/dosekiryu/frmCamera78.html?202404081812 — カメラ設置箇所：　川上堰堤（揖斐川町坂内）; page IMG name=cctv binds directly to https://www.cbr.mlit.go.jp/etsumi/dosekiryu/frmCamera/camera78.jpg",
+      "licenseEvidence": "https://www.cbr.mlit.go.jp/etsumi/policy/ §2 explicitly assigns website content copyright to this office unless specially noted and adopts PDL1.0; https://www.digital.go.jp/resources/open_data/public_data_license_v1.0; PDL1.0 permits reproduction, public transmission, modification and commercial reuse with attribution; third-party copyright/portrait rights are not cleared by PDL; organization logos, symbols, characters and specifically excluded content are outside the license. Full original frame retained; Manus re-encoded to WebP and downscaled only where original exceeded 800px. No protected logo, third-party credit or identifiable personal detail observed.",
+      "depicts": "揖斐川町坂內川上，川上堰堤溢流與水潭。實際照片原有疊字顯示 2026-12-10 10:30 JST；頁面更新時間可能略早於圖片。",
+      "originalImageUrl": "https://www.cbr.mlit.go.jp/etsumi/dosekiryu/frmCamera/camera78.jpg",
+      "downloadedAt": "2026-12-10T01:34:18.306651+00:00"
+    },
+    "width": 800,
+    "height": 450,
+    "sha256": "68943130ffa5c1bd69c50fe203c849c25f089414838f1454f45738cc1bae678e"
+  },
+  {
+    "file": "mlit-etsumi-76.webp",
+    "ids": [
+      "35.486948,136.5682:カメラ画像　越美山系土石流情報-坂内広瀬カメラ（揖斐川町坂内広瀬）"
+    ],
+    "photoSource": "https://www.cbr.mlit.go.jp/etsumi/dosekiryu/frmCamera76.html?202404081742",
+    "credit": "國土交通省中部地方整備局 越美山系砂防事務所；Manus 縮圖／WebP轉碼",
+    "license": "PDL 1.0",
+    "terms": "https://www.cbr.mlit.go.jp/etsumi/policy/",
+    "kind": "camera",
+    "verification": {
+      "cameraPage": "https://www.cbr.mlit.go.jp/etsumi/dosekiryu/frmCamera76.html?202404081742 — カメラ設置箇所：　坂内広瀬カメラ（揖斐川町坂内広瀬）; page IMG name=cctv binds directly to https://www.cbr.mlit.go.jp/etsumi/dosekiryu/frmCamera/camera76.jpg",
+      "licenseEvidence": "https://www.cbr.mlit.go.jp/etsumi/policy/ §2 explicitly assigns website content copyright to this office unless specially noted and adopts PDL1.0; https://www.digital.go.jp/resources/open_data/public_data_license_v1.0; PDL1.0 permits reproduction, public transmission, modification and commercial reuse with attribution; third-party copyright/portrait rights are not cleared by PDL; organization logos, symbols, characters and specifically excluded content are outside the license. Full original frame retained; Manus re-encoded to WebP and downscaled only where original exceeded 800px. No protected logo, third-party credit or identifiable personal detail observed.",
+      "depicts": "揖斐川町坂內廣瀨，山坡旁彎道與河岸。實際照片原有疊字顯示 2026-12-10 10:30 JST；頁面更新時間可能略早於圖片。",
+      "originalImageUrl": "https://www.cbr.mlit.go.jp/etsumi/dosekiryu/frmCamera/camera76.jpg",
+      "downloadedAt": "2026-12-10T01:34:18.881805+00:00"
+    },
+    "width": 800,
+    "height": 450,
+    "sha256": "df1d1ac6d5452ed41e692aa57890c95dca7153d016cc22e96fe0f02a5937f462"
+  },
+  {
+    "file": "mlit-etsumi-53.webp",
+    "ids": [
+      "35.486948,136.5682:カメラ画像　越美山系土石流情報-大谷川合流点カメラ（揖斐川町坂内広瀬）"
+    ],
+    "photoSource": "https://www.cbr.mlit.go.jp/etsumi/dosekiryu/frmCamera53.html?202404081742",
+    "credit": "國土交通省中部地方整備局 越美山系砂防事務所；Manus 縮圖／WebP轉碼",
+    "license": "PDL 1.0",
+    "terms": "https://www.cbr.mlit.go.jp/etsumi/policy/",
+    "kind": "camera",
+    "verification": {
+      "cameraPage": "https://www.cbr.mlit.go.jp/etsumi/dosekiryu/frmCamera53.html?202404081742 — カメラ設置箇所：　大谷川合流点カメラ（揖斐川町坂内広瀬）; page IMG name=cctv binds directly to https://www.cbr.mlit.go.jp/etsumi/dosekiryu/frmCamera/camera53.jpg",
+      "licenseEvidence": "https://www.cbr.mlit.go.jp/etsumi/policy/ §2 explicitly assigns website content copyright to this office unless specially noted and adopts PDL1.0; https://www.digital.go.jp/resources/open_data/public_data_license_v1.0; PDL1.0 permits reproduction, public transmission, modification and commercial reuse with attribution; third-party copyright/portrait rights are not cleared by PDL; organization logos, symbols, characters and specifically excluded content are outside the license. Full original frame retained; Manus re-encoded to WebP and downscaled only where original exceeded 800px. No protected logo, third-party credit or identifiable personal detail observed.",
+      "depicts": "揖斐川町坂內廣瀨，大谷川匯流處與橋梁。實際照片原有疊字顯示 2026-12-10 10:30 JST；頁面更新時間可能略早於圖片。",
+      "originalImageUrl": "https://www.cbr.mlit.go.jp/etsumi/dosekiryu/frmCamera/camera53.jpg",
+      "downloadedAt": "2026-12-10T01:34:27.107284+00:00"
+    },
+    "width": 800,
+    "height": 450,
+    "sha256": "92fba9a4fc73624698e90c27dddf7756adc07c6ac82cbbbed080048f90ce9cd7"
+  },
+  {
+    "file": "mlit-etsumi-74.webp",
+    "ids": [
+      "35.486948,136.5682:カメラ画像　越美山系土石流情報-坂内振興事務所（揖斐川町坂内）"
+    ],
+    "photoSource": "https://www.cbr.mlit.go.jp/etsumi/dosekiryu/frmCamera74.html?202404081742",
+    "credit": "國土交通省中部地方整備局 越美山系砂防事務所；Manus 縮圖／WebP轉碼",
+    "license": "PDL 1.0",
+    "terms": "https://www.cbr.mlit.go.jp/etsumi/policy/",
+    "kind": "camera",
+    "verification": {
+      "cameraPage": "https://www.cbr.mlit.go.jp/etsumi/dosekiryu/frmCamera74.html?202404081742 — カメラ設置箇所：　坂内振興事務所（揖斐川町坂内）; page IMG name=cctv binds directly to https://www.cbr.mlit.go.jp/etsumi/dosekiryu/frmCamera/camera74.jpg",
+      "licenseEvidence": "https://www.cbr.mlit.go.jp/etsumi/policy/ §2 explicitly assigns website content copyright to this office unless specially noted and adopts PDL1.0; https://www.digital.go.jp/resources/open_data/public_data_license_v1.0; PDL1.0 permits reproduction, public transmission, modification and commercial reuse with attribution; third-party copyright/portrait rights are not cleared by PDL; organization logos, symbols, characters and specifically excluded content are outside the license. Full original frame retained; Manus re-encoded to WebP and downscaled only where original exceeded 800px. No protected logo, third-party credit or identifiable personal detail observed.",
+      "depicts": "揖斐川町坂內，振興事務所旁河道與草木。實際照片原有疊字顯示 2026-12-10 10:30 JST；頁面更新時間可能略早於圖片。",
+      "originalImageUrl": "https://www.cbr.mlit.go.jp/etsumi/dosekiryu/frmCamera/camera74.jpg",
+      "downloadedAt": "2026-12-10T01:34:28.441641+00:00"
+    },
+    "width": 800,
+    "height": 450,
+    "sha256": "31e152ccd94cb0d89c39dba6165c214885aed321320c111037042e925fd917a8"
+  },
+  {
+    "file": "mlit-etsumi-80.webp",
+    "ids": [
+      "35.486948,136.5682:カメラ画像　越美山系土石流情報-大谷川上流（揖斐川町坂内広瀬）"
+    ],
+    "photoSource": "https://www.cbr.mlit.go.jp/etsumi/dosekiryu/frmCamera80.html?202404081742",
+    "credit": "國土交通省中部地方整備局 越美山系砂防事務所；Manus 縮圖／WebP轉碼",
+    "license": "PDL 1.0",
+    "terms": "https://www.cbr.mlit.go.jp/etsumi/policy/",
+    "kind": "camera",
+    "verification": {
+      "cameraPage": "https://www.cbr.mlit.go.jp/etsumi/dosekiryu/frmCamera80.html?202404081742 — カメラ設置箇所：　大谷川上流（揖斐川町坂内広瀬）; page IMG name=cctv binds directly to https://www.cbr.mlit.go.jp/etsumi/dosekiryu/frmCamera/camera80.jpg",
+      "licenseEvidence": "https://www.cbr.mlit.go.jp/etsumi/policy/ §2 explicitly assigns website content copyright to this office unless specially noted and adopts PDL1.0; https://www.digital.go.jp/resources/open_data/public_data_license_v1.0; PDL1.0 permits reproduction, public transmission, modification and commercial reuse with attribution; third-party copyright/portrait rights are not cleared by PDL; organization logos, symbols, characters and specifically excluded content are outside the license. Full original frame retained; Manus re-encoded to WebP and downscaled only where original exceeded 800px. No protected logo, third-party credit or identifiable personal detail observed.",
+      "depicts": "揖斐川町坂內廣瀨，大谷川上游堰堤與溪谷。實際照片原有疊字顯示 2026-12-10 10:30 JST；頁面更新時間可能略早於圖片。",
+      "originalImageUrl": "https://www.cbr.mlit.go.jp/etsumi/dosekiryu/frmCamera/camera80.jpg",
+      "downloadedAt": "2026-12-10T01:34:27.275589+00:00"
+    },
+    "width": 800,
+    "height": 450,
+    "sha256": "5f5d809fbef7bc63794a1d245c7cf68d34578334f2bb798b06dfc29ad587076a"
+  },
+  {
+    "file": "mlit-etsumi-54.webp",
+    "ids": [
+      "35.486948,136.5682:カメラ画像　越美山系土石流情報-白川合流点カメラ（揖斐川町坂内坂本）"
+    ],
+    "photoSource": "https://www.cbr.mlit.go.jp/etsumi/dosekiryu/frmCamera54.html?202404081742",
+    "credit": "國土交通省中部地方整備局 越美山系砂防事務所；Manus 縮圖／WebP轉碼",
+    "license": "PDL 1.0",
+    "terms": "https://www.cbr.mlit.go.jp/etsumi/policy/",
+    "kind": "camera",
+    "verification": {
+      "cameraPage": "https://www.cbr.mlit.go.jp/etsumi/dosekiryu/frmCamera54.html?202404081742 — カメラ設置箇所：　白川合流点カメラ（揖斐川町坂内坂本）; page IMG name=cctv binds directly to https://www.cbr.mlit.go.jp/etsumi/dosekiryu/frmCamera/camera54.jpg",
+      "licenseEvidence": "https://www.cbr.mlit.go.jp/etsumi/policy/ §2 explicitly assigns website content copyright to this office unless specially noted and adopts PDL1.0; https://www.digital.go.jp/resources/open_data/public_data_license_v1.0; PDL1.0 permits reproduction, public transmission, modification and commercial reuse with attribution; third-party copyright/portrait rights are not cleared by PDL; organization logos, symbols, characters and specifically excluded content are outside the license. Full original frame retained; Manus re-encoded to WebP and downscaled only where original exceeded 800px. No protected logo, third-party credit or identifiable personal detail observed.",
+      "depicts": "揖斐川町坂內坂本，白川匯流處的小堰與橋梁。實際照片原有疊字顯示 2026-12-10 10:30 JST；頁面更新時間可能略早於圖片。",
+      "originalImageUrl": "https://www.cbr.mlit.go.jp/etsumi/dosekiryu/frmCamera/camera54.jpg",
+      "downloadedAt": "2026-12-10T01:34:28.497382+00:00"
+    },
+    "width": 800,
+    "height": 450,
+    "sha256": "28a6c383bad83782ab9b049ad1427ae9f9a7ab331a032b0d6a9a7376d194d6b8"
+  },
+  {
+    "file": "mlit-etsumi-55.webp",
+    "ids": [
+      "35.486948,136.5682:カメラ画像　越美山系土石流情報-西横山カメラ（揖斐川町西横山）"
+    ],
+    "photoSource": "https://www.cbr.mlit.go.jp/etsumi/dosekiryu/frmCamera55.html?202404081742",
+    "credit": "國土交通省中部地方整備局 越美山系砂防事務所；Manus 縮圖／WebP轉碼",
+    "license": "PDL 1.0",
+    "terms": "https://www.cbr.mlit.go.jp/etsumi/policy/",
+    "kind": "camera",
+    "verification": {
+      "cameraPage": "https://www.cbr.mlit.go.jp/etsumi/dosekiryu/frmCamera55.html?202404081742 — カメラ設置箇所：　西横山カメラ（揖斐川町西横山）; page IMG name=cctv binds directly to https://www.cbr.mlit.go.jp/etsumi/dosekiryu/frmCamera/camera55.jpg",
+      "licenseEvidence": "https://www.cbr.mlit.go.jp/etsumi/policy/ §2 explicitly assigns website content copyright to this office unless specially noted and adopts PDL1.0; https://www.digital.go.jp/resources/open_data/public_data_license_v1.0; PDL1.0 permits reproduction, public transmission, modification and commercial reuse with attribution; third-party copyright/portrait rights are not cleared by PDL; organization logos, symbols, characters and specifically excluded content are outside the license. Full original frame retained; Manus re-encoded to WebP and downscaled only where original exceeded 800px. No protected logo, third-party credit or identifiable personal detail observed.",
+      "depicts": "揖斐川町西橫山，森林環繞的礫石河谷。實際照片原有疊字顯示 2026-12-10 10:30 JST；頁面更新時間可能略早於圖片。",
+      "originalImageUrl": "https://www.cbr.mlit.go.jp/etsumi/dosekiryu/frmCamera/camera55.jpg",
+      "downloadedAt": "2026-12-10T01:34:35.612509+00:00"
+    },
+    "width": 800,
+    "height": 450,
+    "sha256": "c8fe08ebc537f29661c36ec9126d98319eb9ac66c9390ebb80c9030cfb433404"
+  },
+  {
+    "file": "mlit-etsumi-60.webp",
+    "ids": [
+      "35.486948,136.5682:カメラ画像　越美山系土石流情報-外津汲カメラ（揖斐川町外津汲）"
+    ],
+    "photoSource": "https://www.cbr.mlit.go.jp/etsumi/dosekiryu/frmCamera60.html?202404081742",
+    "credit": "國土交通省中部地方整備局 越美山系砂防事務所；Manus 縮圖／WebP轉碼",
+    "license": "PDL 1.0",
+    "terms": "https://www.cbr.mlit.go.jp/etsumi/policy/",
+    "kind": "camera",
+    "verification": {
+      "cameraPage": "https://www.cbr.mlit.go.jp/etsumi/dosekiryu/frmCamera60.html?202404081742 — カメラ設置箇所：　外津汲カメラ（揖斐川町外津汲）; page IMG name=cctv binds directly to https://www.cbr.mlit.go.jp/etsumi/dosekiryu/frmCamera/camera60.jpg",
+      "licenseEvidence": "https://www.cbr.mlit.go.jp/etsumi/policy/ §2 explicitly assigns website content copyright to this office unless specially noted and adopts PDL1.0; https://www.digital.go.jp/resources/open_data/public_data_license_v1.0; PDL1.0 permits reproduction, public transmission, modification and commercial reuse with attribution; third-party copyright/portrait rights are not cleared by PDL; organization logos, symbols, characters and specifically excluded content are outside the license. Full original frame retained; Manus re-encoded to WebP and downscaled only where original exceeded 800px. No protected logo, third-party credit or identifiable personal detail observed.",
+      "depicts": "揖斐川町外津汲，揖斐川彎流與林木。實際照片原有疊字顯示 2026-12-10 10:30 JST；頁面更新時間可能略早於圖片。",
+      "originalImageUrl": "https://www.cbr.mlit.go.jp/etsumi/dosekiryu/frmCamera/camera60.jpg",
+      "downloadedAt": "2026-12-10T01:34:35.917417+00:00"
+    },
+    "width": 800,
+    "height": 450,
+    "sha256": "2c66bda5198b57a44fb0fd8b69a0cdddeb127c3366d910e77f9a1c2fc4b2a917"
+  },
+  {
+    "file": "mlit-etsumi-83.webp",
+    "ids": [
+      "35.486948,136.5682:カメラ画像　越美山系土石流情報-下谷第一堰堤カメラ（揖斐川町東津汲）"
+    ],
+    "photoSource": "https://www.cbr.mlit.go.jp/etsumi/dosekiryu/frmCamera83.html?202404081742",
+    "credit": "國土交通省中部地方整備局 越美山系砂防事務所；Manus 縮圖／WebP轉碼",
+    "license": "PDL 1.0",
+    "terms": "https://www.cbr.mlit.go.jp/etsumi/policy/",
+    "kind": "camera",
+    "verification": {
+      "cameraPage": "https://www.cbr.mlit.go.jp/etsumi/dosekiryu/frmCamera83.html?202404081742 — カメラ設置箇所：　下谷第一堰堤カメラ（揖斐川町東津汲）; page IMG name=cctv binds directly to https://www.cbr.mlit.go.jp/etsumi/dosekiryu/frmCamera/camera83.jpg",
+      "licenseEvidence": "https://www.cbr.mlit.go.jp/etsumi/policy/ §2 explicitly assigns website content copyright to this office unless specially noted and adopts PDL1.0; https://www.digital.go.jp/resources/open_data/public_data_license_v1.0; PDL1.0 permits reproduction, public transmission, modification and commercial reuse with attribution; third-party copyright/portrait rights are not cleared by PDL; organization logos, symbols, characters and specifically excluded content are outside the license. Full original frame retained; Manus re-encoded to WebP and downscaled only where original exceeded 800px. No protected logo, third-party credit or identifiable personal detail observed.",
+      "depicts": "揖斐川町東津汲，下谷第一砂防堰堤。實際照片原有疊字顯示 2026-12-10 10:30 JST；頁面更新時間可能略早於圖片。",
+      "originalImageUrl": "https://www.cbr.mlit.go.jp/etsumi/dosekiryu/frmCamera/camera83.jpg",
+      "downloadedAt": "2026-12-10T01:34:36.796263+00:00"
+    },
+    "width": 800,
+    "height": 450,
+    "sha256": "3cde6e8deba8511d2e666918e8ff3a26ba8390c00a6acdb054a4f59d420e0de5"
+  },
+  {
+    "file": "mlit-etsumi-58.webp",
+    "ids": [
+      "35.486948,136.5682:カメラ画像　越美山系土石流情報-東津汲カメラ（揖斐川町東津汲）"
+    ],
+    "photoSource": "https://www.cbr.mlit.go.jp/etsumi/dosekiryu/frmCamera58.html?202404081742",
+    "credit": "國土交通省中部地方整備局 越美山系砂防事務所；Manus 縮圖／WebP轉碼",
+    "license": "PDL 1.0",
+    "terms": "https://www.cbr.mlit.go.jp/etsumi/policy/",
+    "kind": "camera",
+    "verification": {
+      "cameraPage": "https://www.cbr.mlit.go.jp/etsumi/dosekiryu/frmCamera58.html?202404081742 — カメラ設置箇所：　東津汲カメラ（揖斐川町東津汲）; page IMG name=cctv binds directly to https://www.cbr.mlit.go.jp/etsumi/dosekiryu/frmCamera/camera58.jpg",
+      "licenseEvidence": "https://www.cbr.mlit.go.jp/etsumi/policy/ §2 explicitly assigns website content copyright to this office unless specially noted and adopts PDL1.0; https://www.digital.go.jp/resources/open_data/public_data_license_v1.0; PDL1.0 permits reproduction, public transmission, modification and commercial reuse with attribution; third-party copyright/portrait rights are not cleared by PDL; organization logos, symbols, characters and specifically excluded content are outside the license. Full original frame retained; Manus re-encoded to WebP and downscaled only where original exceeded 800px. No protected logo, third-party credit or identifiable personal detail observed.",
+      "depicts": "揖斐川町東津汲，揖斐川河道與砂洲。實際照片原有疊字顯示 2026-12-10 10:30 JST；頁面更新時間可能略早於圖片。",
+      "originalImageUrl": "https://www.cbr.mlit.go.jp/etsumi/dosekiryu/frmCamera/camera58.jpg",
+      "downloadedAt": "2026-12-10T01:34:36.732036+00:00"
+    },
+    "width": 800,
+    "height": 450,
+    "sha256": "5f133c000264aeefe02e9ba46474bfd3e99e28f40e3938a84d3ec3b35f947f4e"
+  },
+  {
+    "file": "mlit-etsumi-75.webp",
+    "ids": [
+      "35.486948,136.5682:カメラ画像　越美山系土石流情報-西津汲カメラ（揖斐川町西津汲）"
+    ],
+    "photoSource": "https://www.cbr.mlit.go.jp/etsumi/dosekiryu/frmCamera75.html?202404081742",
+    "credit": "國土交通省中部地方整備局 越美山系砂防事務所；Manus 縮圖／WebP轉碼",
+    "license": "PDL 1.0",
+    "terms": "https://www.cbr.mlit.go.jp/etsumi/policy/",
+    "kind": "camera",
+    "verification": {
+      "cameraPage": "https://www.cbr.mlit.go.jp/etsumi/dosekiryu/frmCamera75.html?202404081742 — カメラ設置箇所：　西津汲カメラ（揖斐川町西津汲）; page IMG name=cctv binds directly to https://www.cbr.mlit.go.jp/etsumi/dosekiryu/frmCamera/camera75.jpg",
+      "licenseEvidence": "https://www.cbr.mlit.go.jp/etsumi/policy/ §2 explicitly assigns website content copyright to this office unless specially noted and adopts PDL1.0; https://www.digital.go.jp/resources/open_data/public_data_license_v1.0; PDL1.0 permits reproduction, public transmission, modification and commercial reuse with attribution; third-party copyright/portrait rights are not cleared by PDL; organization logos, symbols, characters and specifically excluded content are outside the license. Full original frame retained; Manus re-encoded to WebP and downscaled only where original exceeded 800px. No protected logo, third-party credit or identifiable personal detail observed.",
+      "depicts": "揖斐川町西津汲，森林中的狹窄河道。實際照片原有疊字顯示 2026-12-10 10:30 JST；頁面更新時間可能略早於圖片。",
+      "originalImageUrl": "https://www.cbr.mlit.go.jp/etsumi/dosekiryu/frmCamera/camera75.jpg",
+      "downloadedAt": "2026-12-10T01:34:44.603580+00:00"
+    },
+    "width": 800,
+    "height": 450,
+    "sha256": "bbeba101d42978248a8c7176444b65ed97d1cc7c7737bb0805a13b1b44084aa7"
+  },
+  {
+    "file": "mlit-etsumi-77.webp",
+    "ids": [
+      "35.486948,136.5682:カメラ画像　越美山系土石流情報-小津下流カメラ（揖斐川町小津）"
+    ],
+    "photoSource": "https://www.cbr.mlit.go.jp/etsumi/dosekiryu/frmCamera77.html?202404081742",
+    "credit": "國土交通省中部地方整備局 越美山系砂防事務所；Manus 縮圖／WebP轉碼",
+    "license": "PDL 1.0",
+    "terms": "https://www.cbr.mlit.go.jp/etsumi/policy/",
+    "kind": "camera",
+    "verification": {
+      "cameraPage": "https://www.cbr.mlit.go.jp/etsumi/dosekiryu/frmCamera77.html?202404081742 — カメラ設置箇所：　小津下流カメラ（揖斐川町小津）; page IMG name=cctv binds directly to https://www.cbr.mlit.go.jp/etsumi/dosekiryu/frmCamera/camera77.jpg",
+      "licenseEvidence": "https://www.cbr.mlit.go.jp/etsumi/policy/ §2 explicitly assigns website content copyright to this office unless specially noted and adopts PDL1.0; https://www.digital.go.jp/resources/open_data/public_data_license_v1.0; PDL1.0 permits reproduction, public transmission, modification and commercial reuse with attribution; third-party copyright/portrait rights are not cleared by PDL; organization logos, symbols, characters and specifically excluded content are outside the license. Full original frame retained; Manus re-encoded to WebP and downscaled only where original exceeded 800px. No protected logo, third-party credit or identifiable personal detail observed.",
+      "depicts": "揖斐川町小津，小津川下游急流與護岸。實際照片原有疊字顯示 2026-12-10 10:30 JST；頁面更新時間可能略早於圖片。",
+      "originalImageUrl": "https://www.cbr.mlit.go.jp/etsumi/dosekiryu/frmCamera/camera77.jpg",
+      "downloadedAt": "2026-12-10T01:34:45.279315+00:00"
+    },
+    "width": 800,
+    "height": 450,
+    "sha256": "1ccba356805b2a20826c3ae6cf44e4a357101b5464c66903d85b81b92a15c6db"
+  },
+  {
+    "file": "mlit-etsumi-59.webp",
+    "ids": [
+      "35.486948,136.5682:カメラ画像　越美山系土石流情報-小津カメラ（揖斐川町小津）"
+    ],
+    "photoSource": "https://www.cbr.mlit.go.jp/etsumi/dosekiryu/frmCamera59.html?202404081742",
+    "credit": "國土交通省中部地方整備局 越美山系砂防事務所；Manus 縮圖／WebP轉碼",
+    "license": "PDL 1.0",
+    "terms": "https://www.cbr.mlit.go.jp/etsumi/policy/",
+    "kind": "camera",
+    "verification": {
+      "cameraPage": "https://www.cbr.mlit.go.jp/etsumi/dosekiryu/frmCamera59.html?202404081742 — カメラ設置箇所：　小津カメラ（揖斐川町小津）; page IMG name=cctv binds directly to https://www.cbr.mlit.go.jp/etsumi/dosekiryu/frmCamera/camera59.jpg",
+      "licenseEvidence": "https://www.cbr.mlit.go.jp/etsumi/policy/ §2 explicitly assigns website content copyright to this office unless specially noted and adopts PDL1.0; https://www.digital.go.jp/resources/open_data/public_data_license_v1.0; PDL1.0 permits reproduction, public transmission, modification and commercial reuse with attribution; third-party copyright/portrait rights are not cleared by PDL; organization logos, symbols, characters and specifically excluded content are outside the license. Full original frame retained; Manus re-encoded to WebP and downscaled only where original exceeded 800px. No protected logo, third-party credit or identifiable personal detail observed.",
+      "depicts": "揖斐川町小津，小津川礫石河床與沿岸道路。實際照片原有疊字顯示 2026-12-10 10:30 JST；頁面更新時間可能略早於圖片。",
+      "originalImageUrl": "https://www.cbr.mlit.go.jp/etsumi/dosekiryu/frmCamera/camera59.jpg",
+      "downloadedAt": "2026-12-10T01:34:45.582052+00:00"
+    },
+    "width": 800,
+    "height": 450,
+    "sha256": "d46aab1e553c9b3393b96907bfbc134ac209b112e4be2c1dcf0d7076ff9be838"
+  },
+  {
+    "file": "mlit-etsumi-61.webp",
+    "ids": [
+      "35.606328,136.58895:カメラ画像　越美山系土石流情報-水鳥カメラ（本巣市根尾水鳥）"
+    ],
+    "photoSource": "https://www.cbr.mlit.go.jp/etsumi/dosekiryu/frmCamera61.html?202404081742",
+    "credit": "國土交通省中部地方整備局 越美山系砂防事務所；Manus 縮圖／WebP轉碼",
+    "license": "PDL 1.0",
+    "terms": "https://www.cbr.mlit.go.jp/etsumi/policy/",
+    "kind": "camera",
+    "verification": {
+      "cameraPage": "https://www.cbr.mlit.go.jp/etsumi/dosekiryu/frmCamera61.html?202404081742 — カメラ設置箇所：　水鳥カメラ（本巣市根尾水鳥）; page IMG name=cctv binds directly to https://www.cbr.mlit.go.jp/etsumi/dosekiryu/frmCamera/camera61.jpg",
+      "licenseEvidence": "https://www.cbr.mlit.go.jp/etsumi/policy/ §2 explicitly assigns website content copyright to this office unless specially noted and adopts PDL1.0; https://www.digital.go.jp/resources/open_data/public_data_license_v1.0; PDL1.0 permits reproduction, public transmission, modification and commercial reuse with attribution; third-party copyright/portrait rights are not cleared by PDL; organization logos, symbols, characters and specifically excluded content are outside the license. Full original frame retained; Manus re-encoded to WebP and downscaled only where original exceeded 800px. No protected logo, third-party credit or identifiable personal detail observed.",
+      "depicts": "本巢市根尾水鳥，根尾川河道與山谷。實際照片原有疊字顯示 2026-12-10 10:20 JST；頁面更新時間可能略早於圖片。",
+      "originalImageUrl": "https://www.cbr.mlit.go.jp/etsumi/dosekiryu/frmCamera/camera61.jpg",
+      "downloadedAt": "2026-12-10T01:34:54.295038+00:00"
+    },
+    "width": 800,
+    "height": 450,
+    "sha256": "0ee3d9c9624958722872c05196b0e6a4ebfd81f5e78df680ded74f0a61c2b20f"
+  },
+  {
+    "file": "mlit-etsumi-62.webp",
+    "ids": [
+      "35.620737,136.628911:カメラ画像　越美山系土石流情報-樽見カメラ（本巣市根尾樽見）"
+    ],
+    "photoSource": "https://www.cbr.mlit.go.jp/etsumi/dosekiryu/frmCamera62.html?202404081742",
+    "credit": "國土交通省中部地方整備局 越美山系砂防事務所；Manus 縮圖／WebP轉碼",
+    "license": "PDL 1.0",
+    "terms": "https://www.cbr.mlit.go.jp/etsumi/policy/",
+    "kind": "camera",
+    "verification": {
+      "cameraPage": "https://www.cbr.mlit.go.jp/etsumi/dosekiryu/frmCamera62.html?202404081742 — カメラ設置箇所：　樽見カメラ（本巣市根尾樽見）; page IMG name=cctv binds directly to https://www.cbr.mlit.go.jp/etsumi/dosekiryu/frmCamera/camera62.jpg",
+      "licenseEvidence": "https://www.cbr.mlit.go.jp/etsumi/policy/ §2 explicitly assigns website content copyright to this office unless specially noted and adopts PDL1.0; https://www.digital.go.jp/resources/open_data/public_data_license_v1.0; PDL1.0 permits reproduction, public transmission, modification and commercial reuse with attribution; third-party copyright/portrait rights are not cleared by PDL; organization logos, symbols, characters and specifically excluded content are outside the license. Full original frame retained; Manus re-encoded to WebP and downscaled only where original exceeded 800px. No protected logo, third-party credit or identifiable personal detail observed.",
+      "depicts": "本巢市根尾樽見，根尾川急流與跨河橋。實際照片原有疊字顯示 2026-12-10 10:30 JST；頁面更新時間可能略早於圖片。",
+      "originalImageUrl": "https://www.cbr.mlit.go.jp/etsumi/dosekiryu/frmCamera/camera62.jpg",
+      "downloadedAt": "2026-12-10T01:34:53.182548+00:00"
+    },
+    "width": 800,
+    "height": 450,
+    "sha256": "6cc9c6e8efd15c29e5f5a1c0fc257e2ed6297c4dc50b8b03a15522dbdaf10fc6"
+  },
+  {
+    "file": "mlit-etsumi-70.webp",
+    "ids": [
+      "35.620737,136.628911:カメラ画像　越美山系土石流情報-根尾総合支所（本巣市根尾）"
+    ],
+    "photoSource": "https://www.cbr.mlit.go.jp/etsumi/dosekiryu/frmCamera70.html?202404081742",
+    "credit": "國土交通省中部地方整備局 越美山系砂防事務所；Manus 縮圖／WebP轉碼",
+    "license": "PDL 1.0",
+    "terms": "https://www.cbr.mlit.go.jp/etsumi/policy/",
+    "kind": "camera",
+    "verification": {
+      "cameraPage": "https://www.cbr.mlit.go.jp/etsumi/dosekiryu/frmCamera70.html?202404081742 — カメラ設置箇所：　根尾総合支所（本巣市根尾）; page IMG name=cctv binds directly to https://www.cbr.mlit.go.jp/etsumi/dosekiryu/frmCamera/camera70.jpg",
+      "licenseEvidence": "https://www.cbr.mlit.go.jp/etsumi/policy/ §2 explicitly assigns website content copyright to this office unless specially noted and adopts PDL1.0; https://www.digital.go.jp/resources/open_data/public_data_license_v1.0; PDL1.0 permits reproduction, public transmission, modification and commercial reuse with attribution; third-party copyright/portrait rights are not cleared by PDL; organization logos, symbols, characters and specifically excluded content are outside the license. Full original frame retained; Manus re-encoded to WebP and downscaled only where original exceeded 800px. No protected logo, third-party credit or identifiable personal detail observed.",
+      "depicts": "本巢市根尾，綜合支所前河道與橋墩。實際照片原有疊字顯示 2026-12-10 10:20 JST；頁面更新時間可能略早於圖片。",
+      "originalImageUrl": "https://www.cbr.mlit.go.jp/etsumi/dosekiryu/frmCamera/camera70.jpg",
+      "downloadedAt": "2026-12-10T01:34:54.137666+00:00"
+    },
+    "width": 640,
+    "height": 480,
+    "sha256": "2e962df21c69a802cc59599f3994c5b3e896458d3a26ff146ba49f284da754d6"
+  },
+  {
+    "file": "mlit-etsumi-63.webp",
+    "ids": [
+      "35.647734,136.623397:カメラ画像　越美山系土石流情報-板屋カメラ（本巣市根尾板屋）"
+    ],
+    "photoSource": "https://www.cbr.mlit.go.jp/etsumi/dosekiryu/frmCamera63.html?202404081742",
+    "credit": "國土交通省中部地方整備局 越美山系砂防事務所；Manus 縮圖／WebP轉碼",
+    "license": "PDL 1.0",
+    "terms": "https://www.cbr.mlit.go.jp/etsumi/policy/",
+    "kind": "camera",
+    "verification": {
+      "cameraPage": "https://www.cbr.mlit.go.jp/etsumi/dosekiryu/frmCamera63.html?202404081742 — カメラ設置箇所：　板屋カメラ（本巣市根尾板屋）; page IMG name=cctv binds directly to https://www.cbr.mlit.go.jp/etsumi/dosekiryu/frmCamera/camera63.jpg",
+      "licenseEvidence": "https://www.cbr.mlit.go.jp/etsumi/policy/ §2 explicitly assigns website content copyright to this office unless specially noted and adopts PDL1.0; https://www.digital.go.jp/resources/open_data/public_data_license_v1.0; PDL1.0 permits reproduction, public transmission, modification and commercial reuse with attribution; third-party copyright/portrait rights are not cleared by PDL; organization logos, symbols, characters and specifically excluded content are outside the license. Full original frame retained; Manus re-encoded to WebP and downscaled only where original exceeded 800px. No protected logo, third-party credit or identifiable personal detail observed.",
+      "depicts": "本巢市根尾板屋，根尾東谷川與河岸草洲。實際照片原有疊字顯示 2026-12-10 10:30 JST；頁面更新時間可能略早於圖片。",
+      "originalImageUrl": "https://www.cbr.mlit.go.jp/etsumi/dosekiryu/frmCamera/camera63.jpg",
+      "downloadedAt": "2026-12-10T01:34:54.862095+00:00"
+    },
+    "width": 800,
+    "height": 450,
+    "sha256": "b9808d93d0be7a7e53feeda47579377e4ec1a42c2ba81dba01aeb9eccd4ad6ae"
+  },
+  {
+    "file": "mlit-etsumi-67.webp",
+    "ids": [
+      "35.483052,136.678771:カメラ画像　越美山系土石流情報-大井カメラ（本巣市根尾大井）"
+    ],
+    "photoSource": "https://www.cbr.mlit.go.jp/etsumi/dosekiryu/frmCamera67.html?202404081742",
+    "credit": "國土交通省中部地方整備局 越美山系砂防事務所；Manus 縮圖／WebP轉碼",
+    "license": "PDL 1.0",
+    "terms": "https://www.cbr.mlit.go.jp/etsumi/policy/",
+    "kind": "camera",
+    "verification": {
+      "cameraPage": "https://www.cbr.mlit.go.jp/etsumi/dosekiryu/frmCamera67.html?202404081742 — カメラ設置箇所：　大井カメラ（本巣市根尾大井）; page IMG name=cctv binds directly to https://www.cbr.mlit.go.jp/etsumi/dosekiryu/frmCamera/camera67.jpg",
+      "licenseEvidence": "https://www.cbr.mlit.go.jp/etsumi/policy/ §2 explicitly assigns website content copyright to this office unless specially noted and adopts PDL1.0; https://www.digital.go.jp/resources/open_data/public_data_license_v1.0; PDL1.0 permits reproduction, public transmission, modification and commercial reuse with attribution; third-party copyright/portrait rights are not cleared by PDL; organization logos, symbols, characters and specifically excluded content are outside the license. Full original frame retained; Manus re-encoded to WebP and downscaled only where original exceeded 800px. No protected logo, third-party credit or identifiable personal detail observed.",
+      "depicts": "本巢市根尾大井，根尾川急流與鋼桁橋。實際照片原有疊字顯示 2026-12-10 10:30 JST；頁面更新時間可能略早於圖片。",
+      "originalImageUrl": "https://www.cbr.mlit.go.jp/etsumi/dosekiryu/frmCamera/camera67.jpg",
+      "downloadedAt": "2026-12-10T01:35:02.487146+00:00"
+    },
+    "width": 800,
+    "height": 450,
+    "sha256": "cd0bbdfa1aed52a343735461c689e8239595d51f1d9801647748d9a8c778ceb2"
+  },
+  {
+    "file": "mlit-etsumi-69.webp",
+    "ids": [
+      "35.483052,136.678771:カメラ画像　越美山系土石流情報-八谷カメラ（本巣市根尾大井）"
+    ],
+    "photoSource": "https://www.cbr.mlit.go.jp/etsumi/dosekiryu/frmCamera69.html?202404081742",
+    "credit": "國土交通省中部地方整備局 越美山系砂防事務所；Manus 縮圖／WebP轉碼",
+    "license": "PDL 1.0",
+    "terms": "https://www.cbr.mlit.go.jp/etsumi/policy/",
+    "kind": "camera",
+    "verification": {
+      "cameraPage": "https://www.cbr.mlit.go.jp/etsumi/dosekiryu/frmCamera69.html?202404081742 — カメラ設置箇所：　八谷カメラ（本巣市根尾大井）; page IMG name=cctv binds directly to https://www.cbr.mlit.go.jp/etsumi/dosekiryu/frmCamera/camera69.jpg",
+      "licenseEvidence": "https://www.cbr.mlit.go.jp/etsumi/policy/ §2 explicitly assigns website content copyright to this office unless specially noted and adopts PDL1.0; https://www.digital.go.jp/resources/open_data/public_data_license_v1.0; PDL1.0 permits reproduction, public transmission, modification and commercial reuse with attribution; third-party copyright/portrait rights are not cleared by PDL; organization logos, symbols, characters and specifically excluded content are outside the license. Full original frame retained; Manus re-encoded to WebP and downscaled only where original exceeded 800px. No protected logo, third-party credit or identifiable personal detail observed.",
+      "depicts": "本巢市根尾八谷，根尾川淺灘與礫石河床。實際照片原有疊字顯示 2026-12-10 10:30 JST；頁面更新時間可能略早於圖片。",
+      "originalImageUrl": "https://www.cbr.mlit.go.jp/etsumi/dosekiryu/frmCamera/camera69.jpg",
+      "downloadedAt": "2026-12-10T01:35:02.373451+00:00"
+    },
+    "width": 800,
+    "height": 450,
+    "sha256": "9bb4e3f7df7a9b8575bb1f1f984f34e86ac923240c127812a821a5997ea73108"
+  },
+  {
+    "file": "mlit-etsumi-79.webp",
+    "ids": [
+      "35.483052,136.678771:カメラ画像　越美山系土石流情報根尾長島（本巣市根尾長島）"
+    ],
+    "photoSource": "https://www.cbr.mlit.go.jp/etsumi/dosekiryu/frmCamera79.html?202404081742",
+    "credit": "國土交通省中部地方整備局 越美山系砂防事務所；Manus 縮圖／WebP轉碼",
+    "license": "PDL 1.0",
+    "terms": "https://www.cbr.mlit.go.jp/etsumi/policy/",
+    "kind": "camera",
+    "verification": {
+      "cameraPage": "https://www.cbr.mlit.go.jp/etsumi/dosekiryu/frmCamera79.html?202404081742 — カメラ設置箇所：　根尾長島（本巣市根尾長島）; page IMG name=cctv binds directly to https://www.cbr.mlit.go.jp/etsumi/dosekiryu/frmCamera/camera79.jpg",
+      "licenseEvidence": "https://www.cbr.mlit.go.jp/etsumi/policy/ §2 explicitly assigns website content copyright to this office unless specially noted and adopts PDL1.0; https://www.digital.go.jp/resources/open_data/public_data_license_v1.0; PDL1.0 permits reproduction, public transmission, modification and commercial reuse with attribution; third-party copyright/portrait rights are not cleared by PDL; organization logos, symbols, characters and specifically excluded content are outside the license. Full original frame retained; Manus re-encoded to WebP and downscaled only where original exceeded 800px. No protected logo, third-party credit or identifiable personal detail observed.",
+      "depicts": "本巢市根尾長島，樹木環繞的河流彎道。實際照片原有疊字顯示 2026-12-10 10:30 JST；頁面更新時間可能略早於圖片。",
+      "originalImageUrl": "https://www.cbr.mlit.go.jp/etsumi/dosekiryu/frmCamera/camera79.jpg",
+      "downloadedAt": "2026-12-10T01:35:02.014118+00:00"
+    },
+    "width": 800,
+    "height": 450,
+    "sha256": "873c61ad6b6aca12f55dfa8ecc894768e4f6224ec3ca8bf5c402ba5439879b66"
+  },
+  {
+    "file": "mlit-etsumi-68.webp",
+    "ids": [
+      "35.483052,136.678771:カメラ画像　越美山系土石流情報-能郷カメラ（本巣市根尾能郷）"
+    ],
+    "photoSource": "https://www.cbr.mlit.go.jp/etsumi/dosekiryu/frmCamera68.html?202404081742",
+    "credit": "國土交通省中部地方整備局 越美山系砂防事務所；Manus 縮圖／WebP轉碼",
+    "license": "PDL 1.0",
+    "terms": "https://www.cbr.mlit.go.jp/etsumi/policy/",
+    "kind": "camera",
+    "verification": {
+      "cameraPage": "https://www.cbr.mlit.go.jp/etsumi/dosekiryu/frmCamera68.html?202404081742 — カメラ設置箇所：　能郷カメラ（本巣市根尾能郷）; page IMG name=cctv binds directly to https://www.cbr.mlit.go.jp/etsumi/dosekiryu/frmCamera/camera68.jpg",
+      "licenseEvidence": "https://www.cbr.mlit.go.jp/etsumi/policy/ §2 explicitly assigns website content copyright to this office unless specially noted and adopts PDL1.0; https://www.digital.go.jp/resources/open_data/public_data_license_v1.0; PDL1.0 permits reproduction, public transmission, modification and commercial reuse with attribution; third-party copyright/portrait rights are not cleared by PDL; organization logos, symbols, characters and specifically excluded content are outside the license. Full original frame retained; Manus re-encoded to WebP and downscaled only where original exceeded 800px. No protected logo, third-party credit or identifiable personal detail observed.",
+      "depicts": "本巢市根尾能鄉，堰堤瀑流與下游水潭。實際照片原有疊字顯示 2026-12-10 10:30 JST；頁面更新時間可能略早於圖片。",
+      "originalImageUrl": "https://www.cbr.mlit.go.jp/etsumi/dosekiryu/frmCamera/camera68.jpg",
+      "downloadedAt": "2026-12-10T01:35:04.057241+00:00"
+    },
+    "width": 800,
+    "height": 450,
+    "sha256": "e702ac2a06143a292424b805f13ba86e8fed622c5bf7ecf1f422fabc54cc322a"
+  },
+  {
+    "file": "mlit-etsumi-64.webp",
+    "ids": [
+      "35.653561,136.638601:カメラ画像　越美山系土石流情報-東小鹿カメラ（本巣市根尾東小鹿）"
+    ],
+    "photoSource": "https://www.cbr.mlit.go.jp/etsumi/dosekiryu/frmCamera64.html?202404081742",
+    "credit": "國土交通省中部地方整備局 越美山系砂防事務所；Manus 縮圖／WebP轉碼",
+    "license": "PDL 1.0",
+    "terms": "https://www.cbr.mlit.go.jp/etsumi/policy/",
+    "kind": "camera",
+    "verification": {
+      "cameraPage": "https://www.cbr.mlit.go.jp/etsumi/dosekiryu/frmCamera64.html?202404081742 — カメラ設置箇所：　東小鹿カメラ（本巣市根尾東小鹿）; page IMG name=cctv binds directly to https://www.cbr.mlit.go.jp/etsumi/dosekiryu/frmCamera/camera64.jpg",
+      "licenseEvidence": "https://www.cbr.mlit.go.jp/etsumi/policy/ §2 explicitly assigns website content copyright to this office unless specially noted and adopts PDL1.0; https://www.digital.go.jp/resources/open_data/public_data_license_v1.0; PDL1.0 permits reproduction, public transmission, modification and commercial reuse with attribution; third-party copyright/portrait rights are not cleared by PDL; organization logos, symbols, characters and specifically excluded content are outside the license. Full original frame retained; Manus re-encoded to WebP and downscaled only where original exceeded 800px. No protected logo, third-party credit or identifiable personal detail observed.",
+      "depicts": "本巢市根尾東小鹿，根尾東谷川堰堤與山坡。實際照片原有疊字顯示 2026-12-10 10:30 JST；頁面更新時間可能略早於圖片。",
+      "originalImageUrl": "https://www.cbr.mlit.go.jp/etsumi/dosekiryu/frmCamera/camera64.jpg",
+      "downloadedAt": "2026-12-10T01:35:10.854898+00:00"
+    },
+    "width": 800,
+    "height": 450,
+    "sha256": "2bfe2125a6e7f2db84918e33dd962dc1a28ae980339dd8b91891408f3705a5de"
+  },
+  {
+    "file": "mlit-etsumi-65.webp",
+    "ids": [
+      "35.483052,136.678771:カメラ画像　越美山系土石流情報-松田カメラ（本巣市根尾松田）"
+    ],
+    "photoSource": "https://www.cbr.mlit.go.jp/etsumi/dosekiryu/frmCamera65.html?202404081742",
+    "credit": "國土交通省中部地方整備局 越美山系砂防事務所；Manus 縮圖／WebP轉碼",
+    "license": "PDL 1.0",
+    "terms": "https://www.cbr.mlit.go.jp/etsumi/policy/",
+    "kind": "camera",
+    "verification": {
+      "cameraPage": "https://www.cbr.mlit.go.jp/etsumi/dosekiryu/frmCamera65.html?202404081742 — カメラ設置箇所：　松田カメラ（本巣市根尾松田）; page IMG name=cctv binds directly to https://www.cbr.mlit.go.jp/etsumi/dosekiryu/frmCamera/camera65.jpg",
+      "licenseEvidence": "https://www.cbr.mlit.go.jp/etsumi/policy/ §2 explicitly assigns website content copyright to this office unless specially noted and adopts PDL1.0; https://www.digital.go.jp/resources/open_data/public_data_license_v1.0; PDL1.0 permits reproduction, public transmission, modification and commercial reuse with attribution; third-party copyright/portrait rights are not cleared by PDL; organization logos, symbols, characters and specifically excluded content are outside the license. Full original frame retained; Manus re-encoded to WebP and downscaled only where original exceeded 800px. No protected logo, third-party credit or identifiable personal detail observed.",
+      "depicts": "本巢市根尾松田，林木間的河谷與溪流。實際照片原有疊字顯示 2026-12-10 10:30 JST；頁面更新時間可能略早於圖片。",
+      "originalImageUrl": "https://www.cbr.mlit.go.jp/etsumi/dosekiryu/frmCamera/camera65.jpg",
+      "downloadedAt": "2026-12-10T01:35:11.230004+00:00"
+    },
+    "width": 800,
+    "height": 450,
+    "sha256": "854635cf39dbeda7e023f579916554b4ad392c5947cd813dc29437e2705c15d5"
+  },
+  {
+    "file": "mlit-etsumi-66.webp",
+    "ids": [
+      "35.483052,136.678771:カメラ画像　越美山系土石流情報-下大須カメラ（本巣市根尾下大須）"
+    ],
+    "photoSource": "https://www.cbr.mlit.go.jp/etsumi/dosekiryu/frmCamera66.html?202404081852",
+    "credit": "國土交通省中部地方整備局 越美山系砂防事務所；Manus 縮圖／WebP轉碼",
+    "license": "PDL 1.0",
+    "terms": "https://www.cbr.mlit.go.jp/etsumi/policy/",
+    "kind": "camera",
+    "verification": {
+      "cameraPage": "https://www.cbr.mlit.go.jp/etsumi/dosekiryu/frmCamera66.html?202404081852 — カメラ設置箇所：　下大須カメラ（本巣市根尾下大須）; page IMG name=cctv binds directly to https://www.cbr.mlit.go.jp/etsumi/dosekiryu/frmCamera/camera66.jpg",
+      "licenseEvidence": "https://www.cbr.mlit.go.jp/etsumi/policy/ §2 explicitly assigns website content copyright to this office unless specially noted and adopts PDL1.0; https://www.digital.go.jp/resources/open_data/public_data_license_v1.0; PDL1.0 permits reproduction, public transmission, modification and commercial reuse with attribution; third-party copyright/portrait rights are not cleared by PDL; organization logos, symbols, characters and specifically excluded content are outside the license. Full original frame retained; Manus re-encoded to WebP and downscaled only where original exceeded 800px. No protected logo, third-party credit or identifiable personal detail observed.",
+      "depicts": "本巢市根尾下大須，根尾東谷川河道與山谷。實際照片原有疊字顯示 2026-12-10 10:20 JST；頁面更新時間可能略早於圖片。",
+      "originalImageUrl": "https://www.cbr.mlit.go.jp/etsumi/dosekiryu/frmCamera/camera66.jpg",
+      "downloadedAt": "2026-12-10T01:35:10.776491+00:00"
+    },
+    "width": 800,
+    "height": 450,
+    "sha256": "aac9a35b51133519987a34a0f23f1e3cbcbca299dc6bfe77fac45b15fec00fd0"
+  },
+  {
+    "file": "mlit-sakata-cctv007.webp",
+    "ids": [
+      "38.727183,139.826725:朝日ＴＮ山形側 のカメラ画像"
+    ],
+    "photoSource": "https://www2.thr.mlit.go.jp/Bumon/J76301/livecam/cctv007.html",
+    "credit": "國土交通省東北地方整備局 酒田河川國道事務所；Manus WebP轉碼",
+    "license": "PDL 1.0",
+    "terms": "https://www.thr.mlit.go.jp/sakata/privacy/index.html",
+    "kind": "camera",
+    "verification": {
+      "cameraPage": "https://www2.thr.mlit.go.jp/Bumon/J76301/livecam/cctv007.html — <img height=\"480\" src=\"cctv007.jpg\" width=\"640\"/>",
+      "licenseEvidence": "https://www.thr.mlit.go.jp/sakata/privacy/index.html §2 explicitly applies PDL1.0 to this office website; current official road index https://www.thr.mlit.go.jp/sakata/road/view/index.html links this exact legacy www2 camera page and photo; camera page says 酒田河川国道事務所が提供しています。 https://www.digital.go.jp/resources/open_data/public_data_license_v1.0; PDL1.0 permits reproduction, public transmission, modification and commercial reuse with attribution; third-party copyright/portrait rights are not cleared by PDL; organization logos, symbols, characters and specifically excluded content are outside the license. Full original frame retained; Manus re-encoded to WebP and downscaled only where original exceeded 800px. No protected logo, third-party credit or identifiable personal detail observed.",
+      "depicts": "山形縣鶴岡市大網，國道112號朝日隧道山形側道路；保留原圖位置疊字。官方頁面標示相機時間2026-12-10 10:24 JST。",
+      "originalImageUrl": "https://www2.thr.mlit.go.jp/Bumon/J76301/livecam/cctv007.jpg",
+      "downloadedAt": "2026-12-10T01:35:56.296543+00:00"
+    },
+    "width": 640,
+    "height": 360,
+    "sha256": "42867ec45c4029a0ba85cfcd64db98a688cb92d756071dfb49fb67699dd3461c"
+  },
+  {
+    "file": "mlit-sakata-cctv001.webp",
+    "ids": [
+      "38.727183,139.826725:米の粉ＤＩ前 のカメラ画像"
+    ],
+    "photoSource": "https://www2.thr.mlit.go.jp/Bumon/J76301/livecam/cctv001.html",
+    "credit": "國土交通省東北地方整備局 酒田河川國道事務所；Manus WebP轉碼",
+    "license": "PDL 1.0",
+    "terms": "https://www.thr.mlit.go.jp/sakata/privacy/index.html",
+    "kind": "camera",
+    "verification": {
+      "cameraPage": "https://www2.thr.mlit.go.jp/Bumon/J76301/livecam/cctv001.html — <img height=\"480\" src=\"cctv001.jpg\" width=\"640\"/>",
+      "licenseEvidence": "https://www.thr.mlit.go.jp/sakata/privacy/index.html §2 explicitly applies PDL1.0 to this office website; current official road index https://www.thr.mlit.go.jp/sakata/road/view/index.html links this exact legacy www2 camera page and photo; camera page says 酒田河川国道事務所が提供しています。 https://www.digital.go.jp/resources/open_data/public_data_license_v1.0; PDL1.0 permits reproduction, public transmission, modification and commercial reuse with attribution; third-party copyright/portrait rights are not cleared by PDL; organization logos, symbols, characters and specifically excluded content are outside the license. Full original frame retained; Manus re-encoded to WebP and downscaled only where original exceeded 800px. No protected logo, third-party credit or identifiable personal detail observed.",
+      "depicts": "山形縣鶴岡市上名川，國道112號米之粉道路資訊站前；保留原圖位置疊字。官方頁面標示相機時間2026-12-10 10:24 JST。",
+      "originalImageUrl": "https://www2.thr.mlit.go.jp/Bumon/J76301/livecam/cctv001.jpg",
+      "downloadedAt": "2026-12-10T01:36:06.124832+00:00"
+    },
+    "width": 640,
+    "height": 360,
+    "sha256": "a4047cbce0e759ffe3f5522a38f1218cb0d18b4bbb3b3334bde5b7075a2f2e4f"
+  },
+  {
+    "file": "mlit-kanto-c01837.webp",
+    "ids": [
+      "37.01977,140.121008:国道4号 栃福橋"
+    ],
+    "photoSource": "https://www.ktr.mlit.go.jp/utunomiya/utunomiya_livecamera001.html",
+    "credit": "國土交通省關東地方整備局 宇都宮國道事務所；Manus WebP轉碼",
+    "license": "PDL 1.0",
+    "terms": "https://www.ktr.mlit.go.jp/guide/copyright.html",
+    "kind": "camera",
+    "verification": {
+      "cameraPage": "https://www.ktr.mlit.go.jp/utunomiya/utunomiya_livecamera001.html — <img alt=\"国道4号 栃福橋ライブカメラ映像\" height=\"360\" src=\"https://www.ktr.mlit.go.jp/river/cctv/C01837.jpg\" width=\"640\"/>",
+      "licenseEvidence": "https://www.ktr.mlit.go.jp/guide/copyright.html §2 explicitly assigns copyright to Kanto Regional Development Bureau unless specially noted and adopts PDL1.0; exact Utsunomiya camera page footer directly links this policy and says 宇都宮国道事務所が管理するライブカメラ。 https://www.digital.go.jp/resources/open_data/public_data_license_v1.0; PDL1.0 permits reproduction, public transmission, modification and commercial reuse with attribution; third-party copyright/portrait rights are not cleared by PDL; organization logos, symbols, characters and specifically excluded content are outside the license. Full original frame retained; Manus re-encoded to WebP and downscaled only where original exceeded 800px. No protected logo, third-party credit or identifiable personal detail observed.",
+      "depicts": "栃木縣那須町豐原乙，國道4號栃福橋與農田；保留原圖位置疊字。原圖480×270，不放大；頁面與照片未標示拍攝時間，只能確認下載時為公開展示照片。",
+      "originalImageUrl": "https://www.ktr.mlit.go.jp/river/cctv/C01837.jpg",
+      "downloadedAt": "2026-12-10T01:36:13.643478+00:00"
+    },
+    "width": 480,
+    "height": 270,
+    "sha256": "13b7e9697c3afd206ed125cc83619ef25fbc36516b7b24eab933baeb8956a562"
+  },
+  {
+    "file": "mlit-kanto-c01840.webp",
+    "ids": [
+      "37.01977,140.121008:国道4号　柏沼チェーン着脱所"
+    ],
+    "photoSource": "https://www.ktr.mlit.go.jp/utunomiya/utunomiya00307.html",
+    "credit": "國土交通省關東地方整備局 宇都宮國道事務所；Manus WebP轉碼",
+    "license": "PDL 1.0",
+    "terms": "https://www.ktr.mlit.go.jp/guide/copyright.html",
+    "kind": "camera",
+    "verification": {
+      "cameraPage": "https://www.ktr.mlit.go.jp/utunomiya/utunomiya00307.html — <img alt=\"国道4号 柏沼Ｐライブカメラ映像\" height=\"360\" src=\"https://www.ktr.mlit.go.jp/river/cctv/C01840.jpg\" width=\"640\"/>",
+      "licenseEvidence": "https://www.ktr.mlit.go.jp/guide/copyright.html §2 explicitly assigns copyright to Kanto Regional Development Bureau unless specially noted and adopts PDL1.0; exact Utsunomiya camera page footer directly links this policy and says 宇都宮国道事務所が管理するライブカメラ。 https://www.digital.go.jp/resources/open_data/public_data_license_v1.0; PDL1.0 permits reproduction, public transmission, modification and commercial reuse with attribution; third-party copyright/portrait rights are not cleared by PDL; organization logos, symbols, characters and specifically excluded content are outside the license. Full original frame retained; Manus re-encoded to WebP and downscaled only where original exceeded 800px. No protected logo, third-party credit or identifiable personal detail observed.",
+      "depicts": "栃木縣那須町豐原丙，國道4號柏沼防滑鏈裝卸場道路；保留原圖位置疊字。原圖480×270，不放大；頁面與照片未標示拍攝時間，只能確認下載時為公開展示照片。",
+      "originalImageUrl": "https://www.ktr.mlit.go.jp/river/cctv/C01840.jpg",
+      "downloadedAt": "2026-12-10T01:36:21.378433+00:00"
+    },
+    "width": 480,
+    "height": 270,
+    "sha256": "f25bdec24757409a17d223e698423199d673bf92d5832391b03084c4ff1b4171"
+  },
+  {
+    "file": "haneda-gate.webp",
+    "ids": [
+      "35.56126,139.715987:JAL-天気情報(東京国際空港（羽田）1)"
+    ],
+    "photoSource": "https://commons.wikimedia.org/wiki/File:HANEDA_AIRPORT_DOMESTIC_TERMINAL_OBSERVATION_DECK_TOKYO_JAPAN_JUNE_2012_%287408739708%29.jpg",
+    "credit": "calflier001 (Stephen J Mason)",
+    "license": "CC BY-SA 2.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "kind": "scene",
+    "verification": {
+      "cameraPage": "https://weather.jal.co.jp/livecam/spot.html?camid=410000160",
+      "licenseEvidence": "Commons File 頁列作者 calflier001、CC BY-SA 2.0，並記錄 File Upload Bot (Magnus Manske) 於 2013-05-28 核實 Flickr 授權。原 Flickr：https://www.flickr.com/photos/calflier001/7408739708/；下載其公開 CDN https://live.staticflickr.com/8028/7408739708_cc5320f69c_b.jpg。依 Commons 已核實且不可撤回的歷史 CC 授權使用；Flickr 目前顯示 All rights reserved。僅轉為 WebP，衍生檔沿用 CC BY-SA 2.0。",
+      "depicts": "已檢視真實照片：羽田戶外白天停機坪，前景多輛白色地勤拖車，日航停泊客機旁有行李貨櫃、裝載設備和登機橋。與 camid 160 的停機坪／服務車輛主題相符；同機場不同角度參考照，不是原鏡頭截圖。"
+    },
+    "width": 1024,
+    "height": 771,
+    "sha256": "0da8428d8bec26453b214fef14b5b78fe225b76b6e7691a51570a78dd9efe0fe"
+  },
+  {
+    "file": "haneda-tower.webp",
+    "ids": [
+      "35.56126,139.715987:JAL-天気情報（東京国際空港（羽田）2）"
+    ],
+    "photoSource": "https://commons.wikimedia.org/wiki/File:HND_control_tower.jpg",
+    "credit": "Joe Jones",
+    "license": "CC BY-SA 2.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "kind": "scene",
+    "verification": {
+      "cameraPage": "https://weather.jal.co.jp/livecam/spot.html?camid=410000161",
+      "licenseEvidence": "Commons File 頁明列 Joe Jones、CC BY-SA 2.0；FlickreviewR 於 2006-12-15 核實 Flickr 授權。Commons 結構資料明列原 Flickr https://www.flickr.com/photos/redjoe/95705169/ 與 CDN https://live.staticflickr.com/22/95705169_8c20a189ce_o.jpg；下載此公開 CDN 並僅轉為 WebP，衍生檔沿用 CC BY-SA 2.0。",
+      "depicts": "已檢視真實照片：戶外日光下的羽田管制塔與其行政辦公大樓，前方有道路及 Terminal 2 指示牌；不是航廈內景或海上進場照。符合 camid 161 的管制塔主題；為歷史不同角度參考照片，並非原鏡頭或現況保證。"
+    },
+    "width": 1024,
+    "height": 768,
+    "sha256": "975dbe88a5db5480952b5ff97e14633e3e22ea75e741fed5816aa3dcd563d772"
+  },
+  {
+    "file": "haneda-apron.webp",
+    "ids": [
+      "35.56126,139.715987:JAL-天気情報(東京国際空港（羽田）3)"
+    ],
+    "photoSource": "https://commons.wikimedia.org/wiki/File:TOKYO_HANEDA_AIRPORT_VIEW_FROM_DOMESTIC_TERMINAL_2_OBSERVATION_DECK_JAPAN_JUNE_2012_%287525829376%29.jpg",
+    "credit": "calflier001 (Stephen J Mason)",
+    "license": "CC BY-SA 2.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "kind": "scene",
+    "verification": {
+      "cameraPage": "https://weather.jal.co.jp/livecam/spot.html?camid=410000151",
+      "licenseEvidence": "Commons File 頁列 calflier001、CC BY-SA 2.0，File Upload Bot (Magnus Manske) 於 2013-05-28 核實 Flickr 授權。原 Flickr https://www.flickr.com/photos/calflier001/7525829376/；下載公開 CDN https://live.staticflickr.com/8148/7525829376_0a3414e66b_b.jpg。依 Commons 已核實且不可撤回的歷史 CC 授權使用；Flickr 目前顯示 All rights reserved。使用 Flickr 未裁切版本，保留原有邊框及色調，僅轉為 WebP，衍生檔沿用 CC BY-SA 2.0。",
+      "depicts": "已檢視真實照片：戶外白天羽田停機坪，日航客機停在航廈旁，多座登機橋由航廈伸向停泊機位，航廈屋頂在右側。符合 camid 151 登機橋／機位主題；無證據確認為第 8 登機門，不宣稱為 gate 8 或原鏡頭畫面。"
+    },
+    "width": 1024,
+    "height": 756,
+    "sha256": "cf73c6b00c040160cd6b930fde30afc5a4fec9c66f8dfa5d0e4ce5db7f7e292e"
+  },
+  {
+    "file": "haneda-gate.webp",
+    "ids": [
+      "35.56126,139.715987:JAL-天気情報(東京国際空港（羽田）4)"
+    ],
+    "photoSource": "https://commons.wikimedia.org/wiki/File:HANEDA_AIRPORT_DOMESTIC_TERMINAL_OBSERVATION_DECK_TOKYO_JAPAN_JUNE_2012_%287408739708%29.jpg",
+    "credit": "calflier001 (Stephen J Mason)",
+    "license": "CC BY-SA 2.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "kind": "scene",
+    "verification": {
+      "cameraPage": "https://weather.jal.co.jp/livecam/spot.html?camid=410000150",
+      "licenseEvidence": "Commons File 頁列作者 calflier001、CC BY-SA 2.0，並記錄 File Upload Bot (Magnus Manske) 於 2013-05-28 核實 Flickr 授權。原 Flickr：https://www.flickr.com/photos/calflier001/7408739708/；下載其公開 CDN https://live.staticflickr.com/8028/7408739708_cc5320f69c_b.jpg。依 Commons 已核實且不可撤回的歷史 CC 授權使用；Flickr 目前顯示 All rights reserved。僅轉為 WebP，衍生檔沿用 CC BY-SA 2.0。",
+      "depicts": "已檢視真實照片：前景停泊日航客機，右側登機橋接近機首，後方其他停泊客機與登機橋，地面有服務車輛及行李貨櫃。符合 camid 150 停泊飛機／登機橋主題；與 camid 160 共用是因同一照片同時清楚呈現兩者，不是海上進場照，也不是原鏡頭截圖。"
+    },
+    "width": 1024,
+    "height": 771,
+    "sha256": "0da8428d8bec26453b214fef14b5b78fe225b76b6e7691a51570a78dd9efe0fe"
+  },
+  {
+    "file": "itami.webp",
+    "ids": [
+      "34.686394,135.519994:JAL-天気情報（大阪国際空港（伊丹））",
+      "34.686394,135.519994:【LIVE】大阪国際空港（伊丹空港）ライブカメラ　＠朝日新聞社格納庫 - YouTube",
+      "34.784295,135.400933:伊丹空港　ライブ配信　2024.05.07　(スカイランドHARADA)　Osaka International Airport　Japan - YouTube"
+    ],
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Osaka_International_Airport1.jpg",
+    "credit": "KENPEI",
+    "license": "CC BY-SA 3.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "kind": "scene",
+    "verification": {
+      "cameraPage": "https://weather.jal.co.jp/livecam/spot.html?camid=410000153",
+      "licenseEvidence": "Commons File page explicitly grants Creative Commons Attribution-Share Alike 3.0 Unported; credits KENPEI, source KENPEI's photo, date 2007-05-21. Also offers CC BY-SA 2.1 Japan. Downloaded actual Commons 960px thumbnail and visually inspected; resized/re-encoded to WebP, no overlays.",
+      "depicts": "File page describes 大阪国際空港, Osaka-fu Japan. Visually reviewed photograph shows the outdoor apron, jet bridge, service vehicles and runway behind the terminal pier; not a terminal interior. JAL official preflist.js identifies camid 410000153 as 大阪国際空港（伊丹）, 豊中. The other two catalog records explicitly name Osaka International/Itami Airport and hangar/Skyland HARADA; scene reference is a different viewpoint, not a native camera frame."
+    },
+    "width": 800,
+    "height": 594,
+    "sha256": "838f1fce9043075941b72464e06e4cd1081bc51a533c35638fe049ac3e40d287"
+  },
+  {
+    "file": "kansai.webp",
+    "ids": [
+      "34.686394,135.519994:JAL-天気情報（関西国際空港）"
+    ],
+    "photoSource": "https://commons.wikimedia.org/wiki/File:JP_%E6%97%A5%E6%9C%AC_Japan_%E5%A4%A7%E9%98%AA_Osaka_%E9%97%9C%E8%A5%BF%E5%9C%8B%E9%9A%9B_Kansai_International_Airport_AeroPlaza_mall_footbridge_passageway_June_2026_N13P_01.jpg",
+    "credit": "TKdows 2026",
+    "license": "CC0 1.0",
+    "terms": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "kind": "scene",
+    "verification": {
+      "cameraPage": "https://weather.jal.co.jp/livecam/spot.html?camid=410000158",
+      "licenseEvidence": "Visited Commons file page: own work by TKdows 2026, photographed 27 June 2026; copyright holder explicitly dedicates this photograph under CC0 1.0 Universal. Also visited https://creativecommons.org/publicdomain/zero/1.0/deed.en . Downloaded actual 4080 x 3060 original JPEG from the file page and visually examined it. Downscaled to 1600 x 1200 and encoded WebP; no crop, overlays, generation, or native-camera pixels.",
+      "depicts": "Directly examined downloaded photograph: recognizable AEROPLAZA sign above a covered elevated pedestrian footbridge, with Hotel Nikko Kansai Airport facade and name behind it. Commons description explicitly identifies Kansai International Airport AeroPlaza mall footbridge passageway, with geolocation 34.435980 N, 135.243468 E. This matches the requested KIX landside elevated covered pedestrian-access subject. It depicts the Aeroplaza-side footbridge from pedestrian level, not the particular parking-side bridge or parking structure seen in official JAL camid 410000158; it is a licensed same-subject reference from a different bridge/viewpoint, not an exact camera field of view. No runway, apron, or aircraft boarding jet bridge is depicted."
+    },
+    "width": 1600,
+    "height": 1200,
+    "sha256": "435914af0de8ce211b35cccfd999f1969eb4410d4c02b4688426807e81d9e80d"
+  },
+  {
+    "file": "cts.webp",
+    "ids": [
+      "42.783915,141.695934:JAL-天気情報（新千歳空港）"
+    ],
+    "photoSource": "https://commons.wikimedia.org/wiki/File:New-chitose-airport-number11spot.jpg",
+    "credit": "Oga~commonswiki",
+    "license": "CC BY-SA 3.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "kind": "scene",
+    "verification": {
+      "cameraPage": "https://weather.jal.co.jp/livecam/spot.html?camid=410000156",
+      "licenseEvidence": "Commons File page Licensing explicitly offers CC BY-SA 3.0 Unported, with a copyright-holder release and selectable licenses. File history credits uploader Oga~commonswiki. Thumbnail re-encoded as WebP; no overlays or crop.",
+      "depicts": "File description: New Chitose Air Port / No. 10, 11, 12 spot. Actual downloaded photograph visually reviewed: JAL and ANA aircraft on the apron, boarding bridges, ground vehicles and snow. JAL official preflist identifies camid 410000156 as 新千歳空港; its provider image was visually reviewed and likewise shows apron aircraft and boarding bridges. Same place and subject, different historical scene, not a camera frame."
+    },
+    "width": 960,
+    "height": 720,
+    "sha256": "d645b24a1afe4acd58df79a26ad3aa4f7c9e8df65eddb78772f63474920cc49a"
+  },
+  {
+    "file": "cts.webp",
+    "ids": [
+      "42.783915,141.695934:STV札幌テレビ(新千歳空港ターミナルビル)"
+    ],
+    "photoSource": "https://commons.wikimedia.org/wiki/File:New-chitose-airport-number11spot.jpg",
+    "credit": "Oga~commonswiki",
+    "license": "CC BY-SA 3.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "kind": "scene",
+    "verification": {
+      "cameraPage": "https://www.stv.jp/webcam/shinchitose/index.html",
+      "licenseEvidence": "Commons File page Licensing explicitly offers CC BY-SA 3.0 Unported, with a copyright-holder release and selectable licenses. File history credits uploader Oga~commonswiki. Thumbnail re-encoded as WebP; no overlays or crop.",
+      "depicts": "Commons File page identifies New Chitose airport parking spots 10, 11 and 12. Downloaded photo visibly depicts the terminal-side apron with JAL and ANA aircraft, boarding bridges, vehicles and residual snow. STV official camera page identifies its camera as installed on the roof of New Chitose Airport terminal. This is a same-place terminal-apron scene reference, not the original camera angle or a terminal interior."
+    },
+    "width": 960,
+    "height": 720,
+    "sha256": "d645b24a1afe4acd58df79a26ad3aa4f7c9e8df65eddb78772f63474920cc49a"
+  },
+  {
+    "file": "fuk.webp",
+    "ids": [
+      "33.590787,130.414372:JAL-天気情報（福岡空港）"
+    ],
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Apron_of_Fukuoka_Airport_20181003.jpg",
+    "credit": "そらみみ",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "kind": "scene",
+    "verification": {
+      "cameraPage": "https://weather.jal.co.jp/livecam/spot.html?camid=410000155",
+      "licenseEvidence": "Commons File page: Source Own work; Author そらみみ; copyright holder explicitly licenses image under Creative Commons Attribution-Share Alike 4.0 International. Original resized and re-encoded to WebP.",
+      "depicts": "Commons description: 日本語: 福岡空港のエプロン. Visually inspected original: outdoor apron, JAL ground-service truck, partial aircraft wing, aircraft on the airfield and mountains beyond. JAL official preflist.js identifies camid 410000155 as 福岡空港. This is a same-airport scene reference, not a native camera frame."
+    },
+    "width": 800,
+    "height": 600,
+    "sha256": "aa80d539ac2a092e17f693e219731ee449ffae1742a259eb4bb548e4aa7edba5"
+  },
+  {
+    "file": "kuh.webp",
+    "ids": [
+      "42.984856,144.38167:JAL-天気情報（たんちょう釧路空港）"
+    ],
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Kushiro_Airport_%284904389447%29.jpg",
+    "credit": "Kentaro Iemoto",
+    "license": "CC BY-SA 2.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "kind": "scene",
+    "verification": {
+      "cameraPage": "https://weather.jal.co.jp/livecam/spot.html?camid=410000164",
+      "licenseEvidence": "Commons file page explicitly licenses this photograph under Creative Commons Attribution-Share Alike 2.0 Generic; Flickr license reviewed and confirmed by File Upload Bot (Magnus Manske) on 31 December 2012. Source credits Kentaro Iemoto and identifies Tancho Kushiro Airport (KUH/RJCK).",
+      "depicts": "Downloaded original photograph visually inspected: Kushiro Airport apron with passenger boarding bridges, ramp markings and apron lights; grassy airfield and runway/taxiway strips beyond. Same airport airside subject as JAL camera; a different scene-reference angle, not an original camera frame."
+    },
+    "width": 1200,
+    "height": 800,
+    "sha256": "2aafa9f4da24487b5d41bbbbaa23f9c53c7b0a0043a05b175d80a830fec3b46d"
+  },
+  {
+    "file": "izo.webp",
+    "ids": [
+      "35.414944,132.88449:JAL-天気情報（出雲縁結び空港）"
+    ],
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Izumo_airport.jpg",
+    "credit": "海人 (Japanbird), Japanese Wikipedia",
+    "license": "CC BY-SA 3.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "kind": "scene",
+    "verification": {
+      "cameraPage": "https://weather.jal.co.jp/livecam/spot.html?camid=410000169",
+      "licenseEvidence": "Commons File:Izumo_airport.jpg Licensing explicitly states Creative Commons Attribution-Share Alike 3.0 Unported. Summary credits 海人 and own work by the original uploader. Selected CC BY-SA 3.0; resized and re-encoded to WebP.",
+      "depicts": "File description identifies 出雲空港, photographed 2006-02-06. Visually inspected downloaded 1280px photograph and final WebP: ground-level airside scene shows IZUMO AIRPORT terminal sign, apron, two jet bridges, ground vehicles, taxiway yellow lines and grass. It is an apron scene reference from a different angle, not a terminal interior or an original webcam frame. Exact JAL camera identity is confirmed by its preflist.js entry 410000169 titled 出雲縁結び空港; the official airport webcam page is https://www.izumo-airport.co.jp/webcam."
+    },
+    "width": 800,
+    "height": 600,
+    "sha256": "f525b3f3dda2d0267b0b33d0875ad3cbb9755460650491c14cd94fded302c4ed"
+  },
+  {
+    "file": "oit.webp",
+    "ids": [
+      "33.238128,131.612605:JAL-天気情報（大分空港）"
+    ],
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Loading_apron_at_Oita_Airport.jpg",
+    "credit": "Project Kei (Keita.Honda)",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "kind": "scene",
+    "verification": {
+      "cameraPage": "https://weather.jal.co.jp/livecam/spot.html?camid=410000168",
+      "licenseEvidence": "Commons file page identifies own work by Project Kei and explicitly states Creative Commons Attribution-Share Alike 4.0 International; https://commons.wikimedia.org/wiki/File:Loading_apron_at_Oita_Airport.jpg#Licensing",
+      "depicts": "Commons describes loading apron seen from the observation deck at Oita Airport. Downloaded photograph visually inspected: JAL aircraft at jet bridge, service vehicles, apron, runway strip and sea. JAL preflist.js maps 410000168 to 大分空港/OIT1. Different-angle scene reference, not a native camera frame."
+    },
+    "width": 800,
+    "height": 600,
+    "sha256": "2a046aab31b6d9edbf3796f3a7646bca0f7dbcb626bd8661a6eb585ad88baeb6"
+  },
+  {
+    "file": "kmj.webp",
+    "ids": [
+      "32.790374,130.741134:JAL-天気情報(阿蘇くまもと空港)"
+    ],
+    "photoSource": "https://www.flickr.com/photos/t_trace/3190578665/",
+    "credit": "Taiyo FUJII",
+    "license": "CC BY 2.0",
+    "terms": "https://creativecommons.org/licenses/by/2.0/",
+    "kind": "scene",
+    "verification": {
+      "cameraPage": "https://weather.jal.co.jp/livecam/spot.html?camid=410000175",
+      "licenseEvidence": "Author's Flickr photo page explicitly links CC BY 2.0 / Some rights reserved. Commons File:Kumamoto_airport_panorama_from_the_window_of_the_plane.jpg independently states CC BY 2.0 and records FlickreviewR 2 confirmation on 6 October 2021. Photographer: Taiyo FUJII. Photo taken 12 January 2009. Downloaded actual Flickr image and resized/re-encoded as WebP; no overlays.",
+      "depicts": "Kumamoto Airport apron photographed at ground level through an aircraft window: parked red-tail airliner, apron lighting masts, terminal-side structures, foreground aircraft wing and window frame, distant mountains. Flickr title is Kumamoto airport panorama; Commons description explicitly identifies Kumamoto Airport, Japan. This is a different-angle scene reference, not a JAL live-camera frame. JAL's official preflist.js maps camid 410000175 to 阿蘇くまもと空港."
+    },
+    "width": 800,
+    "height": 347,
+    "sha256": "9f56468100333c465819353bbb21df6c06632a30d7f848f70bc1a36f425dcf40"
+  },
+  {
+    "file": "fuefuki.webp",
+    "ids": [
+      "35.663935,138.568379:hujiyamaツインテラス・富士山ライブカメラ"
+    ],
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Mount_Fuji_and_Laka_Kawaguchi_from_Shindo_Pass.jpg",
+    "credit": "Alpsdake",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "kind": "scene",
+    "verification": {
+      "cameraPage": "https://www.fuefuki-kanko.jp/livecam/",
+      "licenseEvidence": "https://commons.wikimedia.org/wiki/File:Mount_Fuji_and_Laka_Kawaguchi_from_Shindo_Pass.jpg — Licensing: copyright holder explicitly publishes own work under Creative Commons Attribution-Share Alike 4.0 International.",
+      "depicts": "Commons description identifies Mount Fuji and Lake Kawaguchi from the Shindo Pass observation platform in the Misaka Mountains. The official camera page identifies the First Terrace at Shindo Pass; Fuefuki City confirms Fujiyama Twin Terrace views Mount Fuji and Lake Kawaguchi. This is a ground-based photograph from the same north-side pass, not an exact camera frame. Visually inspected: snow-capped Fuji, Lake Kawaguchi, Kawaguchiko bridge, small island and wooded foreground; no overlays."
+    },
+    "width": 1199,
+    "height": 800,
+    "sha256": "a1a0ef26ba8716fcbf7ee2dca64ea9fe96be0910985e5cd0b46d85fed15bd126"
+  },
+  {
+    "file": "tateyama.webp",
+    "ids": [
+      "34.996608,139.870085:“渚の駅”たてやまからのライブ映像"
+    ],
+    "photoSource": "https://commons.wikimedia.org/wiki/File:%E9%A4%A8%E5%B1%B1%E5%A4%95%E6%97%A5%E6%A1%9F%E6%A9%8B.jpg",
+    "credit": "くろふね (Jranar)",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "kind": "scene",
+    "verification": {
+      "cameraPage": "https://www.city.tateyama.chiba.jp/shoukan/page100190.html",
+      "licenseEvidence": "Commons file Licensing section: copyright holder publishes own work under Creative Commons Attribution-Share Alike 4.0 International; author くろふね (Jranar). Photo downloaded from actual 960px Wikimedia thumbnail, resized to 800×533 WebP.",
+      "depicts": "Visually inspected photograph looking along Tateyama Sunset Pier over Tateyama Bay: white railings, paved central walkway, lamps and sea. Commons description explicitly names 館山夕日桟橋 and category Port of Tateyama. Official camera page identifies Nagisanoeki Tateyama as viewpoint over Tateyama Bay and automatic horizontal panning; camera-map specifically identifies this pier as a subject. MLIT https://www.pa.ktr.mlit.go.jp/kyoku/oasis/tateyama.html locates the same pier at Nagisanoeki, Tateyama 1564-1. Scene photograph from a different ground-level angle, not camera frame."
+    },
+    "width": 800,
+    "height": 533,
+    "sha256": "3b3bb62dad19cb6f0f87037e25145f160834b9fe747f8174eec60af219e1dea8"
+  },
+  {
+    "file": "norn.webp",
+    "ids": [
+      "36.67865,138.999055:ノルン水上スキー場ライブカメラ"
+    ],
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Norunnminakami.JPG",
+    "credit": "苗場山",
+    "license": "CC BY-SA 3.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "kind": "scene",
+    "verification": {
+      "cameraPage": "https://www.norn.co.jp/livecamera/index.html",
+      "licenseEvidence": "Commons File:Norunnminakami.JPG Licensing explicitly states copyright holder publishes under Creative Commons Attribution-Share Alike 3.0 Unported; source is Own work, author 苗場山. Commons API extmetadata confirms CC BY-SA 3.0. Resized and re-encoded as WebP; no overlays.",
+      "depicts": "File description names ノルン水上スキーリゾート and category Norn Minakami Ski Resort. Original photograph visually inspected: snow-covered resort piste, chairlift, red safety fencing, skiers and mountain backdrop. Same resort as official camera page title and catalog name/provider; not claimed to match camera viewpoint."
+    },
+    "width": 800,
+    "height": 450,
+    "sha256": "8f6d8532389a6dba6777661f33daa984d753facd64a40a76211a3e3c8067bea0"
+  },
+  {
+    "file": "gozaisho.webp",
+    "ids": [
+      "35.008765,136.469361:ライブカメラ | 御在所ロープウエイ"
+    ],
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Gozaisho_Ropeway_and_Station_in_top.jpg",
+    "credit": "kazu2011",
+    "license": "CC BY-SA 3.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "kind": "scene",
+    "verification": {
+      "cameraPage": "https://www.gozaisho.co.jp/livecamera/",
+      "licenseEvidence": "https://commons.wikimedia.org/wiki/File:Gozaisho_Ropeway_and_Station_in_top.jpg — Licensing: copyright holder publishes own work under Creative Commons Attribution-Share Alike 3.0 Unported; attribution and share-alike conditions explicit.",
+      "depicts": "File description identifies 御在所ロープウェイの山上駅 (Gozaisho Ropeway summit station). Visually inspected real photo shows the white summit station, two red gondolas, green steel support and rocky autumn slope. Official live-camera page says camera is installed on roof of 山上公園駅; scene reference is a different ground-level view of the same station and ropeway, not a camera frame."
+    },
+    "width": 800,
+    "height": 554,
+    "sha256": "fb757553520bfeeba418118015aa294fcbe30149b8845824858483f4a3db6a0f"
+  },
+  {
+    "file": "matsumoto.webp",
+    "ids": [
+      "36.221169,137.686649:ライブカメラ ｜ 上高地西糸屋山荘オフィシャルページ"
+    ],
+    "photoSource": "https://commons.wikimedia.org/wiki/File:150920_Mt_Hotaka-dake_Kamikochi_Japan01s3.jpg",
+    "credit": "663highland",
+    "license": "CC BY 2.5",
+    "terms": "https://creativecommons.org/licenses/by/2.5/",
+    "kind": "scene",
+    "verification": {
+      "cameraPage": "https://www.nishiitoya.com/camera/",
+      "licenseEvidence": "Commons file Licensing explicitly offers Creative Commons Attribution 2.5 Generic, attribution 663highland; author identifies the source as Own work. The file permits selecting this license. Downloaded actual Commons thumbnail, resized and converted to WebP without cropping or overlays.",
+      "depicts": "Official Nishiitoya page calls this 穂高ライブカメラ and 現在の上高地西糸屋山荘からの眺め; currently winter operation suspended. Commons describes Azusa River and Hotaka Mountains at Kamikochi, and categorizes the photo as Views of the Hotaka Mountains from Kappa Bridge. Visually reviewed: clear turquoise river, gravel bars, forest and jagged Hotaka ridgeline. Same exact named mountains and place; ground-level reference, not the camera frame or angle."
+    },
+    "width": 533,
+    "height": 800,
+    "sha256": "d3112e7fa1581c28e5dceed6d050308ac7f06de155ae5d542e11369723dacd6b"
+  },
+  {
+    "file": "matsumoto-kappa.webp",
+    "ids": [
+      "36.246906,137.629889:[4K] 上高地河童橋ライブカメラ KAMIKOCHI KAPPA-BASHI LIVE CAMERA - YouTube\thttps://www.youtube.com/watch?v=Iv2VUE_UhRQ"
+    ],
+    "photoSource": "https://commons.wikimedia.org/wiki/File:150920_Kappa-bashi_Kamikochi_Japan02n.jpg",
+    "credit": "663highland",
+    "license": "CC BY 2.5",
+    "terms": "https://creativecommons.org/licenses/by/2.5/",
+    "kind": "scene",
+    "verification": {
+      "cameraPage": "https://www.gosenjaku.co.jp/live-camera/",
+      "licenseEvidence": "Commons file Licensing explicitly offers Creative Commons Attribution 2.5 Generic, attribution 663highland; source Own work. License may be selected from the offered alternatives. Downloaded actual 1280px Commons thumbnail, resized to 1200x800 and converted to WebP without overlays.",
+      "depicts": "Catalog provider is 五千尺ホテル上高地 - YouTube and exact subject 上高地河童橋. Provider official live-camera page explicitly states it shows 河童橋周辺と穂高連峰 from 五千尺ホテル上高地. Commons explicitly identifies Kappa-bashi bridge and Mount Myojin at Kamikochi. Visually reviewed: wooden suspension bridge crossing clear Azusa River, visitors on gravel shore, forested Mount Myojin behind it. Exact bridge scene from a different ground-level viewpoint, not a live camera image."
+    },
+    "width": 1200,
+    "height": 800,
+    "sha256": "668d79a089cf6f8aec8db42339802f2bfecc1b2ba3622988de399ae902826d37"
+  },
+  {
+    "file": "reuse-odori.webp",
+    "ids": [
+      "43.061414,141.35389:HBC情報カメラ・いまの札幌",
+      "43.061414,141.35389:STV札幌テレビ(札幌大通公園)",
+      "43.061414,141.35389:【LIVE】北海道・札幌ライブカメラ　大通公園・さっぽろテレビ塔＠さっぽろ創世スクエア　Sapporo Odori Park in Hokkaido　삿포로 라이브　札幌LIVE - YouTube",
+      "43.061414,141.35389:【LIVE & BGM♪】いまの札幌／さっぽろ創世スクエア　北海道ｏｎ天気カメラ　ライブカメラ　LIVE　streaming　SAPPORO-city　大通公園　さっぽろテレビ塔 - YouTube"
+    ],
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Sapporo_-_Sapporo7175.jpg",
+    "credit": "lumoplank",
+    "license": "CC0 1.0",
+    "terms": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "kind": "scene",
+    "verification": {
+      "cameraPage": [
+        "https://www.hbc.co.jp/info-cam/sapporo.html",
+        "https://www.stv.jp/webcam/ohdori4/index.html",
+        "https://www.youtube.com/watch?v=fZ4XElN2McU",
+        "https://www.youtube.com/watch?v=kfIQBC0hrII"
+      ],
+      "licenseEvidence": "data/extra-photos.json#16: 已讀 File 頁原始說明並查看縮圖：大通公園自電視塔向西延伸的全景。逐檔 CC0；Commons FlickreviewR 於2026-07-20確認原 Flickr 圖片 cc-zero。拍攝日在2026-02-27以前，並非1936年歷史照。 Export: proportional resize to maximum 720 px and WebP re-encoding only; no crop, no generated pixels; BY-SA terms unchanged if applicable.",
+      "depicts": "大通公園 is explicitly named in camera place/name; exact original photo description identifies the park viewed from the TV tower. Visually checked in contact-sheet.jpg.",
+      "existingAsset": "public/photos/extra-01-ad9c9c3f0d1e.webp"
+    },
+    "width": 720,
+    "height": 540,
+    "sha256": "1329a34f933cda27c93b0b103b3b4baf30a641f0eaf82892862d5a729bc92ab6"
+  },
+  {
+    "file": "reuse-otaru-canal.webp",
+    "ids": [
+      "43.1907527,140.994605:HBC情報カメラ・いまの小樽"
+    ],
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Otaru_Canal_Center.jpg",
+    "credit": "Komatta",
+    "license": "公有領域",
+    "terms": "https://commons.wikimedia.org/wiki/File:Otaru_Canal_Center.jpg#Licensing",
+    "kind": "scene",
+    "verification": {
+      "cameraPage": "https://www.hbc.co.jp/info-cam/otaru.html",
+      "licenseEvidence": "data/extra-photos.json#18: 實際 File 頁載明 Komatta 自攝、2009-06、PD-self；日文描述中央橋から南側。縮圖確認運河、南段步道與倉庫。 Export: proportional resize to maximum 720 px and WebP re-encoding only; no crop, no generated pixels; BY-SA terms unchanged if applicable.",
+      "depicts": "Camera place is 小樽運河; original photo identifies Otaru Canal south section, waterway and warehouses. Visually checked in contact-sheet.jpg.",
+      "existingAsset": "public/photos/extra-01-5fec49f367f0.webp"
+    },
+    "width": 720,
+    "height": 480,
+    "sha256": "91b3ff4967844e9062f7c59ba1b3e84543eb555dc03b96298d77042b9c5d39c3"
+  },
+  {
+    "file": "reuse-wakimachi-udatsu.webp",
+    "ids": [
+      "34.065728,134.559484:【美馬市】観光サイト(うだつの町並み①)",
+      "34.065728,134.559484:【美馬市】観光サイト(うだつの町並み②)"
+    ],
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Wakimati_minamimati_20250828_1.jpg",
+    "credit": "Araiyasushige",
+    "license": "CC0 1.0",
+    "terms": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "kind": "scene",
+    "verification": {
+      "cameraPage": [
+        "http://cam6.city.mima.lg.jp/live/index.html?Language=1&ViewMode=pull",
+        "https://www.city.mima.lg.jp/kanko/livecamera/"
+      ],
+      "licenseEvidence": "data/extra-photos.json#200: 實際File頁將照片標為脇町南町（うだつの町並み），日期2025-08-28，Source Own work，作者Araiyasushige；Licensing明確是CC0 1.0。已下載HTTP 200 JPEG並確認白壁商家和卯建袖牆。 Export: proportional resize to maximum 720 px and WebP re-encoding only; no crop, no generated pixels; BY-SA terms unchanged if applicable.",
+      "depicts": "Original File evidence explicitly identifies 脇町南町（うだつの町並み）, identical to the Mima camera subjects; no town-level inference. Visually checked in contact-sheet.jpg.",
+      "existingAsset": "public/photos/extra-36-44fea1bf5291.webp"
+    },
+    "width": 720,
+    "height": 575,
+    "sha256": "4b2fc893b0040d8db5f6ac730c1dd32f33f399c7983fa36616ec1f64134be0a5"
+  },
+  {
+    "file": "reuse-kusatsu-yubatake.webp",
+    "ids": [
+      "36.620711,138.596127:「LIVECAMERA」　草津温泉「湯畑」湯滝前 - YouTube"
+    ],
+    "photoSource": "https://commons.wikimedia.org/wiki/File:251130_Yubatake,_Kusatsu_09.jpg",
+    "credit": "Aspere",
+    "license": "CC0 1.0",
+    "terms": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "kind": "scene",
+    "verification": {
+      "cameraPage": "https://www.youtube.com/watch?v=GrEEoEmmrKs",
+      "licenseEvidence": "data/extra-photos.json#77: 實際 File 頁標示 Own work、攝影者 Aspere、2025-11-30，Licensing 明示 CC0 1.0。已下載並目視確認湯畑泉池、木槽及溫泉街。原圖 href 為 https://upload.wikimedia.org/wikipedia/commons/3/33/251130_Yubatake%2C_Kusatsu_09.jpg；原圖暫遇429，所列960px預覽實測200。 Export: proportional resize to maximum 720 px and WebP re-encoding only; no crop, no generated pixels; BY-SA terms unchanged if applicable.",
+      "depicts": "Camera explicitly identifies 草津温泉「湯畑」湯滝前; photo features the same Yubatake complex, not other Kusatsu baths or ski slopes. Visually checked in contact-sheet.jpg.",
+      "existingAsset": "public/photos/extra-10-8d2fcaabe0fd.webp"
+    },
+    "width": 720,
+    "height": 405,
+    "sha256": "2afb334d0608dc9e215edacac49f106bd231072a0e8afd7a5a40f558ba74fd34"
+  },
+  {
+    "file": "reuse-gyokuseninmaru.webp",
+    "ids": [
+      "36.564408,136.657899:玉泉院丸庭園ライブカメラ - YouTube"
+    ],
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Gyokusen%27inmaru_Garden_260123_01.jpg",
+    "credit": "Aspere",
+    "license": "CC0 1.0",
+    "terms": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "kind": "scene",
+    "verification": {
+      "cameraPage": "https://www.youtube.com/watch?v=JpLMmrxB_Tg",
+      "licenseEvidence": "data/extra-photos.json#8: 檔案頁 Summary 標示 Own work，作者 Aspere 以 {{self|cc-zero}} 聲明由著作權人釋出 CC0 1.0；該授權為全球公有領域奉獻。 Export: proportional resize to maximum 720 px and WebP re-encoding only; no crop, no generated pixels; BY-SA terms unchanged if applicable.",
+      "depicts": "Exact shared landmark 玉泉院丸庭園; original photo features garden pond and grounds. Visually checked in contact-sheet.jpg.",
+      "existingAsset": "public/photos/extra-17-gyokuseninmaru.webp"
+    },
+    "width": 720,
+    "height": 405,
+    "sha256": "d3c90e3ba6b3629c659d979cafd7f3df24e865eea300affaf1ea41358e38bc90"
+  },
+  {
+    "file": "reuse-kenrokuen.webp",
+    "ids": [
+      "36.561186,136.664012:兼六園ライブカメラ - YouTube"
+    ],
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Yukitsuri-standalonepine-02-2006-03-03.jpg",
+    "credit": "Jovandavid~commonswiki",
+    "license": "公有領域",
+    "terms": "https://commons.wikimedia.org/wiki/File:Yukitsuri-standalonepine-02-2006-03-03.jpg#Licensing",
+    "kind": "scene",
+    "verification": {
+      "cameraPage": "https://www.youtube.com/watch?v=uUTpDBgqQL8",
+      "licenseEvidence": "data/extra-photos.json#117: 實際 File 頁為 PD-self，版權持有人聲明全球公有領域；檔案歷史與作者欄指向 Jovandavid~commonswiki（舊檔案未填機讀作者，Commons 依其版權聲明標示）。分類為兼六園唐崎松雪吊，已看實際照片確認松樹、池水及雪吊。EXIF 為2006-03-04；960px JPEG 已實際下載成功，HTTP 200。 Export: proportional resize to maximum 720 px and WebP re-encoding only; no crop, no generated pixels; BY-SA terms unchanged if applicable.",
+      "depicts": "Exact shared landmark 兼六園; photo features its garden pond and snow-support ropes. Visually checked in contact-sheet.jpg.",
+      "existingAsset": "public/photos/extra-17-d056f89e9909.webp"
+    },
+    "width": 720,
+    "height": 540,
+    "sha256": "8c65a9c4d787bd44351fccd9b2d4474677ab1860ef43bb3db0040cf381d60e07"
+  },
+  {
+    "file": "reuse-matsumoto-castle.webp",
+    "ids": [
+      "36.238062,137.970922:🔴松本城ライブカメラ#2「黒門」/Matsumoto Castle Live Cam#2 - View from \"Kuromon\" black gate. - YouTube"
+    ],
+    "photoSource": "https://commons.wikimedia.org/wiki/File:%E6%9D%BE%E6%9C%AC%E5%9F%8E%E5%A4%A9%E5%AE%88%EF%BC%92.jpg",
+    "credit": "Hiroaki Kikuchi",
+    "license": "CC0 1.0",
+    "terms": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "kind": "scene",
+    "verification": {
+      "cameraPage": "https://www.youtube.com/watch?v=sbN0DbzoWH8",
+      "licenseEvidence": "src/nagano-photo.ts; docs/nagano-photo.md: docs/nagano-photo.md: Summary author Hiroaki Kikuchi; Own work; original File Licensing explicitly CC0 1.0 Universal, oldid=1030177321. Photograph 2024-09-01 features Matsumoto Castle keep, red bridge and moat; locally stored licensed original-site thumbnail, not generated. Export: proportional resize to maximum 720 px and WebP re-encoding only; no crop, no generated pixels; BY-SA terms unchanged if applicable.",
+      "depicts": "Camera named Matsumoto Castle Live Cam #2, view from Kuromon; licensed original photo features the castle keep. Caption describes the reference image, not the Kuromon camera angle. Visually checked in contact-sheet.jpg.",
+      "existingAsset": "public/photos/prefectures/nagano-landmark.webp"
+    },
+    "width": 720,
+    "height": 540,
+    "sha256": "58dd957a9d4ca954842f0660e2b78b72e78a0f21fa91512d689bfe6c4cb5914c"
+  },
+  {
+    "file": "reuse-korakuen.webp",
+    "ids": [
+      "34.666624,133.935692:【LIVE】岡山後楽園ライブカメラ Okayama Korakuen Garden - YouTube"
+    ],
+    "photoSource": "https://commons.wikimedia.org/wiki/File:20190120_Canon_5DMkIII_Korakuen_Garden_4738.jpg",
+    "credit": "Balon Greyjoy",
+    "license": "CC0 1.0",
+    "terms": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "kind": "scene",
+    "verification": {
+      "cameraPage": "https://www.youtube.com/watch?v=Mk-_-Nq7Mtw",
+      "licenseEvidence": "data/extra-photos.json#11: 檔案頁 Summary 標示 Own work，作者 Balon Greyjoy 以 {{self|cc-zero}} 聲明由著作權人釋出 CC0 1.0；該授權為全球公有領域奉獻。 Export: proportional resize to maximum 720 px and WebP re-encoding only; no crop, no generated pixels; BY-SA terms unchanged if applicable.",
+      "depicts": "岡山後楽園 and 岡山後樂園 are incontrovertible Japanese/Traditional Chinese spellings of the same named garden. Visually checked in contact-sheet.jpg.",
+      "existingAsset": "public/photos/extra-33-korakuen.webp"
+    },
+    "width": 720,
+    "height": 480,
+    "sha256": "5bd23c89781c9028cc39c1a7eafb921a4d6aff802c83805e4fa5f9bb09c18f85"
+  },
+  {
+    "file": "reuse-tsuyama-kakuzan.webp",
+    "ids": [
+      "34.661759,133.934894:鶴山公園 - YouTube"
+    ],
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Tsuyama_Castle_Cherry_Blossoms.JPG",
+    "credit": "Vickerman625",
+    "license": "公有領域",
+    "terms": "https://commons.wikimedia.org/wiki/File:Tsuyama_Castle_Cherry_Blossoms.JPG#Licensing",
+    "kind": "scene",
+    "verification": {
+      "cameraPage": "https://www.youtube.com/watch?v=G61diEmt1_A",
+      "licenseEvidence": "data/extra-photos.json#185: 個別 File 頁記載 Vickerman625 於2007-04-03親自拍攝津山城櫻花；權利人明確釋出全球公有領域，並附無條件使用後備授權。原始攝影者為 Vickerman625，不是搬運機器人。已下載目視確認櫻花前景、備中櫓與石垣；建物為失焦背景，照片重點是櫻花。無追蹤縮圖回傳 200 image/jpeg。 Export: proportional resize to maximum 720 px and WebP re-encoding only; no crop, no generated pixels; BY-SA terms unchanged if applicable.",
+      "depicts": "Camera place 鶴山公園 and provider 津山市観光協会; original site guide explicitly names 津山城（鶴山公園）. Photo features park cherry blossoms with Bitchu turret in background, caption preserves that emphasis. Visually checked in contact-sheet.jpg.",
+      "existingAsset": "public/photos/extra-33-0d8a1527e0b3.webp"
+    },
+    "width": 720,
+    "height": 540,
+    "sha256": "a5279f3fa568a78a43f22584111930eb92e648ef4dfaf569b890f0db03c9da18"
+  },
+  {
+    "file": "reuse-onuma.webp",
+    "ids": [
+      "41.94913,140.572745:きじひき高原ライブカメラ～大沼方面～ - YouTube"
+    ],
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Hokkaido_Koma-ga-take_May_22_1246pm.jpg",
+    "credit": "Photos of Japan",
+    "license": "CC0 1.0",
+    "terms": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "kind": "scene",
+    "verification": {
+      "cameraPage": "https://www.youtube.com/watch?v=_v5y5bpCAAw",
+      "licenseEvidence": "data/extra-photos.json#0: 檔案頁 Summary 標示 Own work，作者 Photos of Japan 以 {{self|cc-zero}} 聲明由著作權人釋出 CC0 1.0；該授權為全球公有領域奉獻。 Export: proportional resize to maximum 720 px and WebP re-encoding only; no crop, no generated pixels; BY-SA terms unchanged if applicable.",
+      "depicts": "Camera explicitly named きじひき高原ライブカメラ～大沼方面～ with place 大沼; original file and photo identify Hokkaido Onuma and Komagatake. This is a named lake subject, not a generic Hokkaido match. Visually checked in contact-sheet.jpg.",
+      "existingAsset": "public/photos/extra-01-onuma-koma.webp"
+    },
+    "width": 720,
+    "height": 480,
+    "sha256": "997d72127be9572ecda34927811c041069e92feb39d5d640bb67f16fac191791"
+  },
+  {
+    "file": "reuse-fuji.webp",
+    "ids": [
+      "35.663935,138.568379:身延七面山ライブカメラ配信 - YouTube",
+      "35.663935,138.568379:FUJIYAMAタワーライブカメラ／Live stream of Mt.Fuji from \"FUJIYAMA TOWER\" , Fuji-Q Highland - YouTube",
+      "35.487499,138.807857:富士山ライブカメラ（富士山駅ターミナルビル「Q-STA」富士山展望デッキ）／Live stream of Mt.Fuji from Fujikyu Railway Fujisan Station - YouTube"
+    ],
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Fuji_Kawaguchi_357.JPG",
+    "credit": "Marion & Christoph Aistleitner（Mediocrity）",
+    "license": "CC0 1.0",
+    "terms": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "kind": "scene",
+    "verification": {
+      "cameraPage": [
+        "https://www.youtube.com/watch?v=54NpKx_efis",
+        "https://www.youtube.com/watch?v=_6nLps25Kws",
+        "https://www.youtube.com/watch?v=0KMeH_vh0Bk"
+      ],
+      "licenseEvidence": "data/prefecture-profile-photos.json#19: 原作記錄為從河口湖望向富士山，拍攝日期 2014-01-19；河口湖位於山梨縣，未配給靜岡縣。 docs/photo-credits.md#中部 Export: proportional resize to maximum 720 px and WebP re-encoding only; no crop, no generated pixels; BY-SA terms unchanged if applicable.",
+      "depicts": "Catalog explicitly names 富士山 for these camera subjects; Mount Fuji dominates the original frame. Caption names the lake in the reference image without implying the camera is at 河口湖. No source coordinates used. Visually checked in contact-sheet.jpg.",
+      "existingAsset": "public/photos/chubu.webp"
+    },
+    "width": 720,
+    "height": 480,
+    "sha256": "32c1c47c49cbcb223fc80462d504e86a7767585021a5c8a5a7a10a91ce92abdc"
+  },
+  {
+    "file": "reuse-tokyo-tower.webp",
+    "ids": [
+      "35.689568,139.691717:【東京タワー&鉄道ライブカメラ】東京 夜景 港区 六本木 Tokyo Tower & Railway Livecam | Live Camera | Japan |H.View Camera - YouTube"
+    ],
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Tokyo_Tower,_Minato_City.jpg",
+    "credit": "David Kernan（Davekern）",
+    "license": "CC BY 4.0",
+    "terms": "https://creativecommons.org/licenses/by/4.0/",
+    "kind": "scene",
+    "verification": {
+      "cameraPage": "https://www.youtube.com/watch?v=Tz8NEpxF6zY",
+      "licenseEvidence": "data/prefecture-profile-photos.json#13: 原作記錄為東京都港區東京鐵塔，並非整個關東地區的代表縣照片。 docs/photo-credits.md#關東 Export: proportional resize to maximum 720 px and WebP re-encoding only; no crop, no generated pixels; BY-SA terms unchanged if applicable.",
+      "depicts": "Camera explicitly names 東京タワーと鉄道各線; original file Tokyo Tower, Minato City identifies and features Tokyo Tower. Railway detail is not claimed in caption. Visually checked in contact-sheet.jpg.",
+      "existingAsset": "public/photos/kanto.webp"
+    },
+    "width": 720,
+    "height": 405,
+    "sha256": "da4a6a531bba376d6d71ebb05ae30b1999aa823222a15b2428320c8e830897ad"
+  },
+  {
+    "file": "reuse-lake-ashi.webp",
+    "ids": [
+      "35.232301,139.106886:雲海の宿　ホテル四季の館箱根芦ノ湖　ライブ配信　Japan,Hakone,Lake Ashi,Live Camera - YouTube"
+    ],
+    "photoSource": "https://www.flickr.com/photos/63234672@N04/14620864985",
+    "credit": "Mustang Joe / Joe deSousa",
+    "license": "CC0 1.0",
+    "terms": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "kind": "scene",
+    "verification": {
+      "cameraPage": "https://www.youtube.com/watch?v=qYnCG4J26d8",
+      "licenseEvidence": "data/article-photos.json#19: 已開啟原作者Flickr照片頁，標題Lake Ashi, Hakone Japan，Mustang Joe，Taken July 4, 2014，Uploaded July 10, 2014，現行版權區直接標示Public domain及CC0 deed連結。另核對Commons File:Lake_Ashi,_Hakone_Japan_(14620864985).jpg：作者Mustang Joe，CC0 1.0，FlickreviewR 2於2024-04-21确认cc-zero。原EXIF仍保留2014舊All Rights Reserved文字，但原作者現行公開授權及Commons审核均為CC0，並非僅憑metadata推定。直接從原作者HTML實際列出的較大og:image URL下載1024×576 JPEG，144027 bytes，可解碼並視覺確認蘆之湖小船、天鵝船與對岸山林。原作者HTML保存在lake-flickr.html。 Export: proportional resize to maximum 720 px and WebP re-encoding only; no crop, no generated pixels; BY-SA terms unchanged if applicable.",
+      "depicts": "Camera place 箱根芦ノ湖 and English camera name Lake Ashi; original file Lake Ashi, Hakone Japan. 芦ノ湖 / 蘆之湖 / Lake Ashi is the exact same named lake, not generic Hakone scenery. Visually checked in contact-sheet.jpg.",
+      "existingAsset": "public/photos/article-14-adf72b2b4522.webp"
+    },
+    "width": 720,
+    "height": 405,
+    "sha256": "c1cb90c756736cdd3a5bb36a7d9b4afa6f34f7845cd64b24ba524fdc81823f46"
+  },
+  {
+    "file": "reuse-tokyo-station.webp",
+    "ids": [
+      "35.681252,139.767235:東京駅丸の内口　ライブカメラ - YouTube"
+    ],
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Exterior_-_Tokyo_Station_Marunouchi_Building_-_DSC09855.JPG",
+    "credit": "Daderot",
+    "license": "CC0 1.0",
+    "terms": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "kind": "scene",
+    "verification": {
+      "cameraPage": "https://www.youtube.com/watch?v=eWbAddRZBUM",
+      "licenseEvidence": "data/article-photos.json#16: 原始File頁Summary確認Tokyo Station Marunouchi Building、日期2013-09-12、Own work、作者Daderot；Licensing列攝影者CC0 1.0直接奉獻，允許商業複製改作而不需許可。?uselang=en原始File html給出d/d7原始upload連結，保存tokyo-station-source.html。5472×3648原始JPEG已下載並完整解碼，目視確認紅磚丸之內站舍，沒有浮水印。 Export: proportional resize to maximum 720 px and WebP re-encoding only; no crop, no generated pixels; BY-SA terms unchanged if applicable.",
+      "depicts": "Camera place 東京駅丸の内口; original file explicitly features Tokyo Station Marunouchi Building. Caption does not claim the exact camera angle. Visually checked in contact-sheet.jpg.",
+      "existingAsset": "public/photos/article-13-84cbf248dae3.webp"
+    },
+    "width": 720,
+    "height": 480,
+    "sha256": "558914a1d8b600950911284fd834e693386ea59124887b0277d31cb4bdb2211c"
+  }
+]

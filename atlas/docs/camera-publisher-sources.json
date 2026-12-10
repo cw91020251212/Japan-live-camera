@@ -1,0 +1,26 @@
+[
+  {
+    "ids": [
+      "36.719861,139.698204:頭部日光駅前ライブカメラ"
+    ],
+    "videoId": "vPV8VzYxDMM",
+    "officialPage": "http://www.bussanshokai.com/camera/index.shtml",
+    "evidence": "Single active iframe in official cameraArea. Official page title 東武日光駅前ライブカメラ and installation 金谷ホテルベーカリー東武日光駅前店 ラ・セゾン match YouTube oEmbed title 金谷ホテルベーカリー 東武日光駅前店; author 日光物産商会. Inspected complete 1280x720 maxresdefault: station entrance and forecourt, roads and buses, dated camera overlay. Not a placeholder or station-brand-only image."
+  },
+  {
+    "ids": [
+      "26.212365,127.680975:ライブカメラ | 【公式】ザ･ブセナテラス | 沖縄リゾートホテル"
+    ],
+    "videoId": "VWpOgCVKoK4",
+    "officialPage": "https://www.terrace.co.jp/busena/livecam/",
+    "evidence": "Official Busena livecam page offers exactly one CamStreamer camera iframe, /embed/9XrsHv8wt8EDSTXWuj0aT24IVbE3GnyEqBuRY2lW. Its public wrapper resolves to one explicit YouTube ID VWpOgCVKoK4. YouTube oEmbed title 【LIVE CAMERA】THE BUSENA TERRACE｜ザ・ブセナテラス ビーチライブカメラ; author TheTerraceHotels. Inspected complete 480x360 hqdefault: hotel beach, bay and pool scene with camera title overlay. maxresdefault is 404/120x90 and rejected; hqdefault is real scene."
+  },
+  {
+    "ids": [
+      "33.678188,135.348108:ライブカメラ | 白浜・白良浜まで徒歩1分｜ 【公式】白浜温泉の旅館 むさし"
+    ],
+    "videoId": "ExxzkHh4bUY",
+    "officialPage": "https://www.yado-musashi.co.jp/camera/",
+    "evidence": "Official Musashi camera page offers exactly one CamStreamer live-camera iframe /embed/QovQIk3iBx7T3BJTu8zuEU97zpRvpx1ZTb30ZcmF. Public wrapper identifies one explicit YouTube ID ExxzkHh4bUY. oEmbed title 紀州・白浜温泉むさし ライブカメラの配信; author 紀州・白浜温泉むさし ライブカメラ. Official description says current 白良浜 camera. Inspected complete 1280x720 maxresdefault: curved Shirarahama sandy beach, bay and beachfront buildings. The separately linked tourism video SCqwZpMlOrE is unrelated to this live camera and excluded."
+  }
+]

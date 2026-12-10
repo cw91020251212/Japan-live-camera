@@ -1,0 +1,8 @@
+.ma-camera-scene-photo { margin: .4rem 0 .6rem; min-width: 0; overflow-wrap: anywhere; }
+.ma-camera-scene-photo img { display: block; width: 100%; max-width: 32rem; height: auto; border-radius: .3rem; background: #e9ece5; }
+.ma-camera-scene-photo figcaption { padding-top: .3rem; font-size: .85rem; line-height: 1.5; color: var(--ma-muted); }
+.ma-camera-scene-photo p { margin: 0; }
+.ma-camera-scene-label { font-weight: 650; color: var(--ma-ink); }
+.ma-camera-scene-credit a { display: inline-block; padding-block: .2rem; text-decoration: underline; text-underline-offset: .15em; }
+.ma-camera-scene-credit a:focus-visible { outline: 3px solid #153fa4; outline-offset: 2px; }
+.ma-camera-card-scene .ma-card-info { order: 0; }

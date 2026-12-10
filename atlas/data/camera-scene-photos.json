@@ -1,0 +1,814 @@
+[
+  {
+    "ids": [
+      "26.212365,127.680975:ライブカメラ | 【公式】ザ･ブセナテラス | 沖縄リゾートホテル"
+    ],
+    "file": "busena.webp",
+    "caption": "部瀨名海灘的弧形沙岸、棕櫚樹與碧綠海灣",
+    "kind": "scene",
+    "author": "663highland",
+    "license": "CC BY 2.5",
+    "source": "https://commons.wikimedia.org/wiki/File:Busena_Resort11n4272.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.5/"
+  },
+  {
+    "ids": [
+      "26.210713,127.651985:JAL-天気情報（那覇空港）"
+    ],
+    "file": "naha.webp",
+    "caption": "那霸機場停機坪的客機、貨物裝卸車與登機橋",
+    "kind": "scene",
+    "author": "Syced",
+    "license": "CC0 1.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Naha_airport_seen_from_domestic_departure_gates.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  {
+    "ids": [
+      "26.210713,127.651985:QAB琉球朝日放送 ライブカメラ 那覇空港ほか"
+    ],
+    "file": "naha.webp",
+    "caption": "那霸機場片段參考：停機坪上的客機與貨物裝卸車",
+    "kind": "scene",
+    "author": "Syced",
+    "license": "CC0 1.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Naha_airport_seen_from_domestic_departure_gates.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  {
+    "ids": [
+      "26.212365,127.680975:🔴【LIVE】那覇空港・瀬長島・沖縄ライブカメラ【海と飛行機の見えるステーキ専門店 ヨナーズガーデン】Okinawa Naha Airport Yonars Garden - YouTube"
+    ],
+    "file": "senaga.webp",
+    "caption": "瀨長島海岸與那霸機場跑道",
+    "kind": "scene",
+    "author": "Naha Mama Pavilionz",
+    "license": "CC0 1.0",
+    "source": "https://commons.wikimedia.org/wiki/File:JP_%E6%97%A5%E6%9C%AC_Japan_%E6%B2%96%E7%B9%A9_OKINAWA_%E8%B1%90%E8%A6%8B%E5%9F%8E%E5%B8%82_Tomigusuku_%E7%90%89%E7%90%83_Ryukyu_%E7%80%A8%E9%95%B7%E5%B3%B6_Senagajima_Umikaji_Terrace_view_%E6%A9%9F%E5%A0%B4%E8%B7%91%E9%81%93_Aport_Runway_n_%E6%9D%B1%E6%B5%B7_East_Sea_January_2025_R12S_111.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  {
+    "ids": [
+      "35.486948,136.5682:カメラ画像　越美山系土石流情報-川上上流（揖斐川町坂内川上）"
+    ],
+    "file": "mlit-etsumi-81.webp",
+    "caption": "揖斐川町坂內川上，上游礫石河床與堰堤（2026-12-10 10:30 JST）",
+    "kind": "camera",
+    "author": "國土交通省中部地方整備局 越美山系砂防事務所；Manus 縮圖／WebP轉碼",
+    "license": "PDL 1.0",
+    "source": "https://www.cbr.mlit.go.jp/etsumi/dosekiryu/frmCamera81.html?202404081742",
+    "licenseUrl": "https://www.cbr.mlit.go.jp/etsumi/policy/"
+  },
+  {
+    "ids": [
+      "35.486948,136.5682:カメラ画像　越美山系土石流情報-川上カメラ（揖斐川町坂内川上）"
+    ],
+    "file": "mlit-etsumi-51.webp",
+    "caption": "揖斐川町坂內川上，坂內川與跨河道路橋（2026-12-10 10:30 JST）",
+    "kind": "camera",
+    "author": "國土交通省中部地方整備局 越美山系砂防事務所；Manus 縮圖／WebP轉碼",
+    "license": "PDL 1.0",
+    "source": "https://www.cbr.mlit.go.jp/etsumi/dosekiryu/frmCamera51.html?202404081752",
+    "licenseUrl": "https://www.cbr.mlit.go.jp/etsumi/policy/"
+  },
+  {
+    "ids": [
+      "35.486948,136.5682:カメラ画像　越美山系土石流情報-川上堰堤（揖斐川町坂内）"
+    ],
+    "file": "mlit-etsumi-78.webp",
+    "caption": "揖斐川町坂內川上，川上堰堤溢流與水潭（2026-12-10 10:30 JST）",
+    "kind": "camera",
+    "author": "國土交通省中部地方整備局 越美山系砂防事務所；Manus 縮圖／WebP轉碼",
+    "license": "PDL 1.0",
+    "source": "https://www.cbr.mlit.go.jp/etsumi/dosekiryu/frmCamera78.html?202404081812",
+    "licenseUrl": "https://www.cbr.mlit.go.jp/etsumi/policy/"
+  },
+  {
+    "ids": [
+      "35.486948,136.5682:カメラ画像　越美山系土石流情報-坂内広瀬カメラ（揖斐川町坂内広瀬）"
+    ],
+    "file": "mlit-etsumi-76.webp",
+    "caption": "揖斐川町坂內廣瀨，山坡旁彎道與河岸（2026-12-10 10:30 JST）",
+    "kind": "camera",
+    "author": "國土交通省中部地方整備局 越美山系砂防事務所；Manus 縮圖／WebP轉碼",
+    "license": "PDL 1.0",
+    "source": "https://www.cbr.mlit.go.jp/etsumi/dosekiryu/frmCamera76.html?202404081742",
+    "licenseUrl": "https://www.cbr.mlit.go.jp/etsumi/policy/"
+  },
+  {
+    "ids": [
+      "35.486948,136.5682:カメラ画像　越美山系土石流情報-大谷川合流点カメラ（揖斐川町坂内広瀬）"
+    ],
+    "file": "mlit-etsumi-53.webp",
+    "caption": "揖斐川町坂內廣瀨，大谷川匯流處與橋梁（2026-12-10 10:30 JST）",
+    "kind": "camera",
+    "author": "國土交通省中部地方整備局 越美山系砂防事務所；Manus 縮圖／WebP轉碼",
+    "license": "PDL 1.0",
+    "source": "https://www.cbr.mlit.go.jp/etsumi/dosekiryu/frmCamera53.html?202404081742",
+    "licenseUrl": "https://www.cbr.mlit.go.jp/etsumi/policy/"
+  },
+  {
+    "ids": [
+      "35.486948,136.5682:カメラ画像　越美山系土石流情報-坂内振興事務所（揖斐川町坂内）"
+    ],
+    "file": "mlit-etsumi-74.webp",
+    "caption": "揖斐川町坂內，振興事務所旁河道與草木（2026-12-10 10:30 JST）",
+    "kind": "camera",
+    "author": "國土交通省中部地方整備局 越美山系砂防事務所；Manus 縮圖／WebP轉碼",
+    "license": "PDL 1.0",
+    "source": "https://www.cbr.mlit.go.jp/etsumi/dosekiryu/frmCamera74.html?202404081742",
+    "licenseUrl": "https://www.cbr.mlit.go.jp/etsumi/policy/"
+  },
+  {
+    "ids": [
+      "35.486948,136.5682:カメラ画像　越美山系土石流情報-大谷川上流（揖斐川町坂内広瀬）"
+    ],
+    "file": "mlit-etsumi-80.webp",
+    "caption": "揖斐川町坂內廣瀨，大谷川上游堰堤與溪谷（2026-12-10 10:30 JST）",
+    "kind": "camera",
+    "author": "國土交通省中部地方整備局 越美山系砂防事務所；Manus 縮圖／WebP轉碼",
+    "license": "PDL 1.0",
+    "source": "https://www.cbr.mlit.go.jp/etsumi/dosekiryu/frmCamera80.html?202404081742",
+    "licenseUrl": "https://www.cbr.mlit.go.jp/etsumi/policy/"
+  },
+  {
+    "ids": [
+      "35.486948,136.5682:カメラ画像　越美山系土石流情報-白川合流点カメラ（揖斐川町坂内坂本）"
+    ],
+    "file": "mlit-etsumi-54.webp",
+    "caption": "揖斐川町坂內坂本，白川匯流處的小堰與橋梁（2026-12-10 10:30 JST）",
+    "kind": "camera",
+    "author": "國土交通省中部地方整備局 越美山系砂防事務所；Manus 縮圖／WebP轉碼",
+    "license": "PDL 1.0",
+    "source": "https://www.cbr.mlit.go.jp/etsumi/dosekiryu/frmCamera54.html?202404081742",
+    "licenseUrl": "https://www.cbr.mlit.go.jp/etsumi/policy/"
+  },
+  {
+    "ids": [
+      "35.486948,136.5682:カメラ画像　越美山系土石流情報-西横山カメラ（揖斐川町西横山）"
+    ],
+    "file": "mlit-etsumi-55.webp",
+    "caption": "揖斐川町西橫山，森林環繞的礫石河谷（2026-12-10 10:30 JST）",
+    "kind": "camera",
+    "author": "國土交通省中部地方整備局 越美山系砂防事務所；Manus 縮圖／WebP轉碼",
+    "license": "PDL 1.0",
+    "source": "https://www.cbr.mlit.go.jp/etsumi/dosekiryu/frmCamera55.html?202404081742",
+    "licenseUrl": "https://www.cbr.mlit.go.jp/etsumi/policy/"
+  },
+  {
+    "ids": [
+      "35.486948,136.5682:カメラ画像　越美山系土石流情報-外津汲カメラ（揖斐川町外津汲）"
+    ],
+    "file": "mlit-etsumi-60.webp",
+    "caption": "揖斐川町外津汲，揖斐川彎流與林木（2026-12-10 10:30 JST）",
+    "kind": "camera",
+    "author": "國土交通省中部地方整備局 越美山系砂防事務所；Manus 縮圖／WebP轉碼",
+    "license": "PDL 1.0",
+    "source": "https://www.cbr.mlit.go.jp/etsumi/dosekiryu/frmCamera60.html?202404081742",
+    "licenseUrl": "https://www.cbr.mlit.go.jp/etsumi/policy/"
+  },
+  {
+    "ids": [
+      "35.486948,136.5682:カメラ画像　越美山系土石流情報-下谷第一堰堤カメラ（揖斐川町東津汲）"
+    ],
+    "file": "mlit-etsumi-83.webp",
+    "caption": "揖斐川町東津汲，下谷第一砂防堰堤（2026-12-10 10:30 JST）",
+    "kind": "camera",
+    "author": "國土交通省中部地方整備局 越美山系砂防事務所；Manus 縮圖／WebP轉碼",
+    "license": "PDL 1.0",
+    "source": "https://www.cbr.mlit.go.jp/etsumi/dosekiryu/frmCamera83.html?202404081742",
+    "licenseUrl": "https://www.cbr.mlit.go.jp/etsumi/policy/"
+  },
+  {
+    "ids": [
+      "35.486948,136.5682:カメラ画像　越美山系土石流情報-東津汲カメラ（揖斐川町東津汲）"
+    ],
+    "file": "mlit-etsumi-58.webp",
+    "caption": "揖斐川町東津汲，揖斐川河道與砂洲（2026-12-10 10:30 JST）",
+    "kind": "camera",
+    "author": "國土交通省中部地方整備局 越美山系砂防事務所；Manus 縮圖／WebP轉碼",
+    "license": "PDL 1.0",
+    "source": "https://www.cbr.mlit.go.jp/etsumi/dosekiryu/frmCamera58.html?202404081742",
+    "licenseUrl": "https://www.cbr.mlit.go.jp/etsumi/policy/"
+  },
+  {
+    "ids": [
+      "35.486948,136.5682:カメラ画像　越美山系土石流情報-西津汲カメラ（揖斐川町西津汲）"
+    ],
+    "file": "mlit-etsumi-75.webp",
+    "caption": "揖斐川町西津汲，森林中的狹窄河道（2026-12-10 10:30 JST）",
+    "kind": "camera",
+    "author": "國土交通省中部地方整備局 越美山系砂防事務所；Manus 縮圖／WebP轉碼",
+    "license": "PDL 1.0",
+    "source": "https://www.cbr.mlit.go.jp/etsumi/dosekiryu/frmCamera75.html?202404081742",
+    "licenseUrl": "https://www.cbr.mlit.go.jp/etsumi/policy/"
+  },
+  {
+    "ids": [
+      "35.486948,136.5682:カメラ画像　越美山系土石流情報-小津下流カメラ（揖斐川町小津）"
+    ],
+    "file": "mlit-etsumi-77.webp",
+    "caption": "揖斐川町小津，小津川下游急流與護岸（2026-12-10 10:30 JST）",
+    "kind": "camera",
+    "author": "國土交通省中部地方整備局 越美山系砂防事務所；Manus 縮圖／WebP轉碼",
+    "license": "PDL 1.0",
+    "source": "https://www.cbr.mlit.go.jp/etsumi/dosekiryu/frmCamera77.html?202404081742",
+    "licenseUrl": "https://www.cbr.mlit.go.jp/etsumi/policy/"
+  },
+  {
+    "ids": [
+      "35.486948,136.5682:カメラ画像　越美山系土石流情報-小津カメラ（揖斐川町小津）"
+    ],
+    "file": "mlit-etsumi-59.webp",
+    "caption": "揖斐川町小津，小津川礫石河床與沿岸道路（2026-12-10 10:30 JST）",
+    "kind": "camera",
+    "author": "國土交通省中部地方整備局 越美山系砂防事務所；Manus 縮圖／WebP轉碼",
+    "license": "PDL 1.0",
+    "source": "https://www.cbr.mlit.go.jp/etsumi/dosekiryu/frmCamera59.html?202404081742",
+    "licenseUrl": "https://www.cbr.mlit.go.jp/etsumi/policy/"
+  },
+  {
+    "ids": [
+      "35.606328,136.58895:カメラ画像　越美山系土石流情報-水鳥カメラ（本巣市根尾水鳥）"
+    ],
+    "file": "mlit-etsumi-61.webp",
+    "caption": "本巢市根尾水鳥，根尾川河道與山谷（2026-12-10 10:20 JST）",
+    "kind": "camera",
+    "author": "國土交通省中部地方整備局 越美山系砂防事務所；Manus 縮圖／WebP轉碼",
+    "license": "PDL 1.0",
+    "source": "https://www.cbr.mlit.go.jp/etsumi/dosekiryu/frmCamera61.html?202404081742",
+    "licenseUrl": "https://www.cbr.mlit.go.jp/etsumi/policy/"
+  },
+  {
+    "ids": [
+      "35.620737,136.628911:カメラ画像　越美山系土石流情報-樽見カメラ（本巣市根尾樽見）"
+    ],
+    "file": "mlit-etsumi-62.webp",
+    "caption": "本巢市根尾樽見，根尾川急流與跨河橋（2026-12-10 10:30 JST）",
+    "kind": "camera",
+    "author": "國土交通省中部地方整備局 越美山系砂防事務所；Manus 縮圖／WebP轉碼",
+    "license": "PDL 1.0",
+    "source": "https://www.cbr.mlit.go.jp/etsumi/dosekiryu/frmCamera62.html?202404081742",
+    "licenseUrl": "https://www.cbr.mlit.go.jp/etsumi/policy/"
+  },
+  {
+    "ids": [
+      "35.620737,136.628911:カメラ画像　越美山系土石流情報-根尾総合支所（本巣市根尾）"
+    ],
+    "file": "mlit-etsumi-70.webp",
+    "caption": "本巢市根尾，綜合支所前河道與橋墩（2026-12-10 10:20 JST）",
+    "kind": "camera",
+    "author": "國土交通省中部地方整備局 越美山系砂防事務所；Manus 縮圖／WebP轉碼",
+    "license": "PDL 1.0",
+    "source": "https://www.cbr.mlit.go.jp/etsumi/dosekiryu/frmCamera70.html?202404081742",
+    "licenseUrl": "https://www.cbr.mlit.go.jp/etsumi/policy/"
+  },
+  {
+    "ids": [
+      "35.647734,136.623397:カメラ画像　越美山系土石流情報-板屋カメラ（本巣市根尾板屋）"
+    ],
+    "file": "mlit-etsumi-63.webp",
+    "caption": "本巢市根尾板屋，根尾東谷川與河岸草洲（2026-12-10 10:30 JST）",
+    "kind": "camera",
+    "author": "國土交通省中部地方整備局 越美山系砂防事務所；Manus 縮圖／WebP轉碼",
+    "license": "PDL 1.0",
+    "source": "https://www.cbr.mlit.go.jp/etsumi/dosekiryu/frmCamera63.html?202404081742",
+    "licenseUrl": "https://www.cbr.mlit.go.jp/etsumi/policy/"
+  },
+  {
+    "ids": [
+      "35.483052,136.678771:カメラ画像　越美山系土石流情報-大井カメラ（本巣市根尾大井）"
+    ],
+    "file": "mlit-etsumi-67.webp",
+    "caption": "本巢市根尾大井，根尾川急流與鋼桁橋（2026-12-10 10:30 JST）",
+    "kind": "camera",
+    "author": "國土交通省中部地方整備局 越美山系砂防事務所；Manus 縮圖／WebP轉碼",
+    "license": "PDL 1.0",
+    "source": "https://www.cbr.mlit.go.jp/etsumi/dosekiryu/frmCamera67.html?202404081742",
+    "licenseUrl": "https://www.cbr.mlit.go.jp/etsumi/policy/"
+  },
+  {
+    "ids": [
+      "35.483052,136.678771:カメラ画像　越美山系土石流情報-八谷カメラ（本巣市根尾大井）"
+    ],
+    "file": "mlit-etsumi-69.webp",
+    "caption": "本巢市根尾八谷，根尾川淺灘與礫石河床（2026-12-10 10:30 JST）",
+    "kind": "camera",
+    "author": "國土交通省中部地方整備局 越美山系砂防事務所；Manus 縮圖／WebP轉碼",
+    "license": "PDL 1.0",
+    "source": "https://www.cbr.mlit.go.jp/etsumi/dosekiryu/frmCamera69.html?202404081742",
+    "licenseUrl": "https://www.cbr.mlit.go.jp/etsumi/policy/"
+  },
+  {
+    "ids": [
+      "35.483052,136.678771:カメラ画像　越美山系土石流情報根尾長島（本巣市根尾長島）"
+    ],
+    "file": "mlit-etsumi-79.webp",
+    "caption": "本巢市根尾長島，樹木環繞的河流彎道（2026-12-10 10:30 JST）",
+    "kind": "camera",
+    "author": "國土交通省中部地方整備局 越美山系砂防事務所；Manus 縮圖／WebP轉碼",
+    "license": "PDL 1.0",
+    "source": "https://www.cbr.mlit.go.jp/etsumi/dosekiryu/frmCamera79.html?202404081742",
+    "licenseUrl": "https://www.cbr.mlit.go.jp/etsumi/policy/"
+  },
+  {
+    "ids": [
+      "35.483052,136.678771:カメラ画像　越美山系土石流情報-能郷カメラ（本巣市根尾能郷）"
+    ],
+    "file": "mlit-etsumi-68.webp",
+    "caption": "本巢市根尾能鄉，堰堤瀑流與下游水潭（2026-12-10 10:30 JST）",
+    "kind": "camera",
+    "author": "國土交通省中部地方整備局 越美山系砂防事務所；Manus 縮圖／WebP轉碼",
+    "license": "PDL 1.0",
+    "source": "https://www.cbr.mlit.go.jp/etsumi/dosekiryu/frmCamera68.html?202404081742",
+    "licenseUrl": "https://www.cbr.mlit.go.jp/etsumi/policy/"
+  },
+  {
+    "ids": [
+      "35.653561,136.638601:カメラ画像　越美山系土石流情報-東小鹿カメラ（本巣市根尾東小鹿）"
+    ],
+    "file": "mlit-etsumi-64.webp",
+    "caption": "本巢市根尾東小鹿，根尾東谷川堰堤與山坡（2026-12-10 10:30 JST）",
+    "kind": "camera",
+    "author": "國土交通省中部地方整備局 越美山系砂防事務所；Manus 縮圖／WebP轉碼",
+    "license": "PDL 1.0",
+    "source": "https://www.cbr.mlit.go.jp/etsumi/dosekiryu/frmCamera64.html?202404081742",
+    "licenseUrl": "https://www.cbr.mlit.go.jp/etsumi/policy/"
+  },
+  {
+    "ids": [
+      "35.483052,136.678771:カメラ画像　越美山系土石流情報-松田カメラ（本巣市根尾松田）"
+    ],
+    "file": "mlit-etsumi-65.webp",
+    "caption": "本巢市根尾松田，林木間的河谷與溪流（2026-12-10 10:30 JST）",
+    "kind": "camera",
+    "author": "國土交通省中部地方整備局 越美山系砂防事務所；Manus 縮圖／WebP轉碼",
+    "license": "PDL 1.0",
+    "source": "https://www.cbr.mlit.go.jp/etsumi/dosekiryu/frmCamera65.html?202404081742",
+    "licenseUrl": "https://www.cbr.mlit.go.jp/etsumi/policy/"
+  },
+  {
+    "ids": [
+      "35.483052,136.678771:カメラ画像　越美山系土石流情報-下大須カメラ（本巣市根尾下大須）"
+    ],
+    "file": "mlit-etsumi-66.webp",
+    "caption": "本巢市根尾下大須，根尾東谷川河道與山谷（2026-12-10 10:20 JST）",
+    "kind": "camera",
+    "author": "國土交通省中部地方整備局 越美山系砂防事務所；Manus 縮圖／WebP轉碼",
+    "license": "PDL 1.0",
+    "source": "https://www.cbr.mlit.go.jp/etsumi/dosekiryu/frmCamera66.html?202404081852",
+    "licenseUrl": "https://www.cbr.mlit.go.jp/etsumi/policy/"
+  },
+  {
+    "ids": [
+      "38.727183,139.826725:朝日ＴＮ山形側 のカメラ画像"
+    ],
+    "file": "mlit-sakata-cctv007.webp",
+    "caption": "山形縣鶴岡市大網，國道112號朝日隧道山形側道路（2026-12-10 10:24 JST，官方頁面時間）",
+    "kind": "camera",
+    "author": "國土交通省東北地方整備局 酒田河川國道事務所；Manus WebP轉碼",
+    "license": "PDL 1.0",
+    "source": "https://www2.thr.mlit.go.jp/Bumon/J76301/livecam/cctv007.html",
+    "licenseUrl": "https://www.thr.mlit.go.jp/sakata/privacy/index.html"
+  },
+  {
+    "ids": [
+      "38.727183,139.826725:米の粉ＤＩ前 のカメラ画像"
+    ],
+    "file": "mlit-sakata-cctv001.webp",
+    "caption": "山形縣鶴岡市上名川，國道112號米之粉道路資訊站前（2026-12-10 10:24 JST，官方頁面時間）",
+    "kind": "camera",
+    "author": "國土交通省東北地方整備局 酒田河川國道事務所；Manus WebP轉碼",
+    "license": "PDL 1.0",
+    "source": "https://www2.thr.mlit.go.jp/Bumon/J76301/livecam/cctv001.html",
+    "licenseUrl": "https://www.thr.mlit.go.jp/sakata/privacy/index.html"
+  },
+  {
+    "ids": [
+      "37.01977,140.121008:国道4号 栃福橋"
+    ],
+    "file": "mlit-kanto-c01837.webp",
+    "caption": "栃木縣那須町豐原乙，國道4號栃福橋與農田（拍攝時間未標示）",
+    "kind": "camera",
+    "author": "國土交通省關東地方整備局 宇都宮國道事務所；Manus WebP轉碼",
+    "license": "PDL 1.0",
+    "source": "https://www.ktr.mlit.go.jp/utunomiya/utunomiya_livecamera001.html",
+    "licenseUrl": "https://www.ktr.mlit.go.jp/guide/copyright.html"
+  },
+  {
+    "ids": [
+      "37.01977,140.121008:国道4号　柏沼チェーン着脱所"
+    ],
+    "file": "mlit-kanto-c01840.webp",
+    "caption": "栃木縣那須町豐原丙，國道4號柏沼防滑鏈裝卸場道路（拍攝時間未標示）",
+    "kind": "camera",
+    "author": "國土交通省關東地方整備局 宇都宮國道事務所；Manus WebP轉碼",
+    "license": "PDL 1.0",
+    "source": "https://www.ktr.mlit.go.jp/utunomiya/utunomiya00307.html",
+    "licenseUrl": "https://www.ktr.mlit.go.jp/guide/copyright.html"
+  },
+  {
+    "ids": [
+      "35.56126,139.715987:JAL-天気情報(東京国際空港（羽田）1)"
+    ],
+    "file": "haneda-gate.webp",
+    "caption": "羽田機場停機坪：日航客機、行李拖車與地勤服務車輛",
+    "kind": "scene",
+    "author": "calflier001 (Stephen J Mason)",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:HANEDA_AIRPORT_DOMESTIC_TERMINAL_OBSERVATION_DECK_TOKYO_JAPAN_JUNE_2012_%287408739708%29.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/"
+  },
+  {
+    "ids": [
+      "35.56126,139.715987:JAL-天気情報（東京国際空港（羽田）2）"
+    ],
+    "file": "haneda-tower.webp",
+    "caption": "羽田機場管制塔與行政辦公大樓外觀（日照下）",
+    "kind": "scene",
+    "author": "Joe Jones",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:HND_control_tower.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/"
+  },
+  {
+    "ids": [
+      "35.56126,139.715987:JAL-天気情報(東京国際空港（羽田）3)"
+    ],
+    "file": "haneda-apron.webp",
+    "caption": "羽田機場航廈外停機坪：日航客機與伸向機位的登機橋",
+    "kind": "scene",
+    "author": "calflier001 (Stephen J Mason)",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:TOKYO_HANEDA_AIRPORT_VIEW_FROM_DOMESTIC_TERMINAL_2_OBSERVATION_DECK_JAPAN_JUNE_2012_%287525829376%29.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/"
+  },
+  {
+    "ids": [
+      "35.56126,139.715987:JAL-天気情報(東京国際空港（羽田）4)"
+    ],
+    "file": "haneda-gate.webp",
+    "caption": "羽田機場停泊的日航客機、登機橋與地勤設備",
+    "kind": "scene",
+    "author": "calflier001 (Stephen J Mason)",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:HANEDA_AIRPORT_DOMESTIC_TERMINAL_OBSERVATION_DECK_TOKYO_JAPAN_JUNE_2012_%287408739708%29.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/"
+  },
+  {
+    "ids": [
+      "34.686394,135.519994:JAL-天気情報（大阪国際空港（伊丹））",
+      "34.686394,135.519994:【LIVE】大阪国際空港（伊丹空港）ライブカメラ　＠朝日新聞社格納庫 - YouTube",
+      "34.784295,135.400933:伊丹空港　ライブ配信　2024.05.07　(スカイランドHARADA)　Osaka International Airport　Japan - YouTube"
+    ],
+    "file": "itami.webp",
+    "caption": "伊丹機場停機坪、登機橋與地勤車輛，後方可見跑道。",
+    "kind": "scene",
+    "author": "KENPEI",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Osaka_International_Airport1.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "ids": [
+      "34.686394,135.519994:JAL-天気情報（関西国際空港）"
+    ],
+    "file": "kansai.webp",
+    "caption": "關西國際機場通往 Aeroplaza 的有頂高架步行通道，後方可見日航關西機場飯店。",
+    "kind": "scene",
+    "author": "TKdows 2026",
+    "license": "CC0 1.0",
+    "source": "https://commons.wikimedia.org/wiki/File:JP_%E6%97%A5%E6%9C%AC_Japan_%E5%A4%A7%E9%98%AA_Osaka_%E9%97%9C%E8%A5%BF%E5%9C%8B%E9%9A%9B_Kansai_International_Airport_AeroPlaza_mall_footbridge_passageway_June_2026_N13P_01.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  {
+    "ids": [
+      "42.783915,141.695934:JAL-天気情報（新千歳空港）"
+    ],
+    "file": "cts.webp",
+    "caption": "新千歲機場停機坪，日航與全日空客機旁可見登機橋、地勤車輛及殘雪。",
+    "kind": "scene",
+    "author": "Oga~commonswiki",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:New-chitose-airport-number11spot.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "ids": [
+      "42.783915,141.695934:STV札幌テレビ(新千歳空港ターミナルビル)"
+    ],
+    "file": "cts.webp",
+    "caption": "新千歲機場停機坪，日航與全日空客機旁可見登機橋、地勤車輛及殘雪。",
+    "kind": "scene",
+    "author": "Oga~commonswiki",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:New-chitose-airport-number11spot.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "ids": [
+      "33.590787,130.414372:JAL-天気情報（福岡空港）"
+    ],
+    "file": "fuk.webp",
+    "caption": "福岡機場停機坪，地勤車輛旁可見飛機與遠處山脈。",
+    "kind": "scene",
+    "author": "そらみみ",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Apron_of_Fukuoka_Airport_20181003.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  {
+    "ids": [
+      "42.984856,144.38167:JAL-天気情報（たんちょう釧路空港）"
+    ],
+    "file": "kuh.webp",
+    "caption": "釧路機場停機坪與登機橋，遠處可見跑道及綠地。",
+    "kind": "scene",
+    "author": "Kentaro Iemoto",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Kushiro_Airport_%284904389447%29.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/"
+  },
+  {
+    "ids": [
+      "35.414944,132.88449:JAL-天気情報（出雲縁結び空港）"
+    ],
+    "file": "izo.webp",
+    "caption": "出雲機場停機坪，登機橋前可見地勤車輛與滑行道黃線。",
+    "kind": "scene",
+    "author": "海人 (Japanbird), Japanese Wikipedia",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Izumo_airport.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "ids": [
+      "33.238128,131.612605:JAL-天気情報（大分空港）"
+    ],
+    "file": "oit.webp",
+    "caption": "大分機場停機坪，日航客機連接登機橋，旁有地勤車輛，遠處可見跑道與海面。",
+    "kind": "scene",
+    "author": "Project Kei (Keita.Honda)",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Loading_apron_at_Oita_Airport.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  {
+    "ids": [
+      "32.790374,130.741134:JAL-天気情報(阿蘇くまもと空港)"
+    ],
+    "file": "kmj.webp",
+    "caption": "熊本機場停機坪上的客機與照明燈塔，遠處山脊映着晚霞。",
+    "kind": "scene",
+    "author": "Taiyo FUJII",
+    "license": "CC BY 2.0",
+    "source": "https://www.flickr.com/photos/t_trace/3190578665/",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+  },
+  {
+    "ids": [
+      "35.663935,138.568379:hujiyamaツインテラス・富士山ライブカメラ"
+    ],
+    "file": "fuefuki.webp",
+    "caption": "富士山雪頂下的河口湖，湖面可見大橋與小島。",
+    "kind": "scene",
+    "author": "Alpsdake",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Mount_Fuji_and_Laka_Kawaguchi_from_Shindo_Pass.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  {
+    "ids": [
+      "34.996608,139.870085:“渚の駅”たてやまからのライブ映像"
+    ],
+    "file": "tateyama.webp",
+    "caption": "館山夕日棧橋伸向館山灣，兩旁白色欄杆與藍色海面相伴。",
+    "kind": "scene",
+    "author": "くろふね (Jranar)",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:%E9%A4%A8%E5%B1%B1%E5%A4%95%E6%97%A5%E6%A1%9F%E6%A9%8B.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  {
+    "ids": [
+      "36.67865,138.999055:ノルン水上スキー場ライブカメラ"
+    ],
+    "file": "norn.webp",
+    "caption": "諾恩水上滑雪場的雪道旁設有吊椅纜車及紅色防護網，遠處群山覆雪。",
+    "kind": "scene",
+    "author": "苗場山",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Norunnminakami.JPG",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "ids": [
+      "35.008765,136.469361:ライブカメラ | 御在所ロープウエイ"
+    ],
+    "file": "gozaisho.webp",
+    "caption": "御在所山上站旁的紅色纜車，穿越秋色岩壁。",
+    "kind": "scene",
+    "author": "kazu2011",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Gozaisho_Ropeway_and_Station_in_top.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "ids": [
+      "36.221169,137.686649:ライブカメラ ｜ 上高地西糸屋山荘オフィシャルページ"
+    ],
+    "file": "matsumoto.webp",
+    "caption": "上高地梓川的清澈河水與穗高連峰",
+    "kind": "scene",
+    "author": "663highland",
+    "license": "CC BY 2.5",
+    "source": "https://commons.wikimedia.org/wiki/File:150920_Mt_Hotaka-dake_Kamikochi_Japan01s3.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.5/"
+  },
+  {
+    "ids": [
+      "36.246906,137.629889:[4K] 上高地河童橋ライブカメラ KAMIKOCHI KAPPA-BASHI LIVE CAMERA - YouTube\thttps://www.youtube.com/watch?v=Iv2VUE_UhRQ"
+    ],
+    "file": "matsumoto-kappa.webp",
+    "caption": "河童橋橫跨梓川，後方是明神岳",
+    "kind": "scene",
+    "author": "663highland",
+    "license": "CC BY 2.5",
+    "source": "https://commons.wikimedia.org/wiki/File:150920_Kappa-bashi_Kamikochi_Japan02n.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.5/"
+  },
+  {
+    "ids": [
+      "43.061414,141.35389:HBC情報カメラ・いまの札幌",
+      "43.061414,141.35389:STV札幌テレビ(札幌大通公園)",
+      "43.061414,141.35389:【LIVE】北海道・札幌ライブカメラ　大通公園・さっぽろテレビ塔＠さっぽろ創世スクエア　Sapporo Odori Park in Hokkaido　삿포로 라이브　札幌LIVE - YouTube",
+      "43.061414,141.35389:【LIVE & BGM♪】いまの札幌／さっぽろ創世スクエア　北海道ｏｎ天気カメラ　ライブカメラ　LIVE　streaming　SAPPORO-city　大通公園　さっぽろテレビ塔 - YouTube"
+    ],
+    "file": "reuse-odori.webp",
+    "caption": "札幌大通公園全景",
+    "kind": "scene",
+    "author": "lumoplank",
+    "license": "CC0 1.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Sapporo_-_Sapporo7175.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  {
+    "ids": [
+      "43.1907527,140.994605:HBC情報カメラ・いまの小樽"
+    ],
+    "file": "reuse-otaru-canal.webp",
+    "caption": "小樽運河與沿岸倉庫（2009年）",
+    "kind": "scene",
+    "author": "Komatta",
+    "license": "公有領域",
+    "source": "https://commons.wikimedia.org/wiki/File:Otaru_Canal_Center.jpg",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Otaru_Canal_Center.jpg#Licensing"
+  },
+  {
+    "ids": [
+      "34.065728,134.559484:【美馬市】観光サイト(うだつの町並み①)",
+      "34.065728,134.559484:【美馬市】観光サイト(うだつの町並み②)"
+    ],
+    "file": "reuse-wakimachi-udatsu.webp",
+    "caption": "脇町卯建街道的白壁商家",
+    "kind": "scene",
+    "author": "Araiyasushige",
+    "license": "CC0 1.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Wakimati_minamimati_20250828_1.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  {
+    "ids": [
+      "36.620711,138.596127:「LIVECAMERA」　草津温泉「湯畑」湯滝前 - YouTube"
+    ],
+    "file": "reuse-kusatsu-yubatake.webp",
+    "caption": "草津湯畑的泉池與引水槽",
+    "kind": "scene",
+    "author": "Aspere",
+    "license": "CC0 1.0",
+    "source": "https://commons.wikimedia.org/wiki/File:251130_Yubatake,_Kusatsu_09.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  {
+    "ids": [
+      "36.564408,136.657899:玉泉院丸庭園ライブカメラ - YouTube"
+    ],
+    "file": "reuse-gyokuseninmaru.webp",
+    "caption": "玉泉院丸庭園雪景",
+    "kind": "scene",
+    "author": "Aspere",
+    "license": "CC0 1.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Gyokusen%27inmaru_Garden_260123_01.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  {
+    "ids": [
+      "36.561186,136.664012:兼六園ライブカメラ - YouTube"
+    ],
+    "file": "reuse-kenrokuen.webp",
+    "caption": "兼六園的松樹雪吊",
+    "kind": "scene",
+    "author": "Jovandavid~commonswiki",
+    "license": "公有領域",
+    "source": "https://commons.wikimedia.org/wiki/File:Yukitsuri-standalonepine-02-2006-03-03.jpg",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Yukitsuri-standalonepine-02-2006-03-03.jpg#Licensing"
+  },
+  {
+    "ids": [
+      "36.238062,137.970922:🔴松本城ライブカメラ#2「黒門」/Matsumoto Castle Live Cam#2 - View from \"Kuromon\" black gate. - YouTube"
+    ],
+    "file": "reuse-matsumoto-castle.webp",
+    "caption": "松本城天守、紅橋與護城河",
+    "kind": "scene",
+    "author": "Hiroaki Kikuchi",
+    "license": "CC0 1.0",
+    "source": "https://commons.wikimedia.org/wiki/File:%E6%9D%BE%E6%9C%AC%E5%9F%8E%E5%A4%A9%E5%AE%88%EF%BC%92.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  {
+    "ids": [
+      "34.666624,133.935692:【LIVE】岡山後楽園ライブカメラ Okayama Korakuen Garden - YouTube"
+    ],
+    "file": "reuse-korakuen.webp",
+    "caption": "岡山後樂園的庭園與池水",
+    "kind": "scene",
+    "author": "Balon Greyjoy",
+    "license": "CC0 1.0",
+    "source": "https://commons.wikimedia.org/wiki/File:20190120_Canon_5DMkIII_Korakuen_Garden_4738.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  {
+    "ids": [
+      "34.661759,133.934894:鶴山公園 - YouTube"
+    ],
+    "file": "reuse-tsuyama-kakuzan.webp",
+    "caption": "鶴山公園的櫻花與備中櫓（2007年）",
+    "kind": "scene",
+    "author": "Vickerman625",
+    "license": "公有領域",
+    "source": "https://commons.wikimedia.org/wiki/File:Tsuyama_Castle_Cherry_Blossoms.JPG",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Tsuyama_Castle_Cherry_Blossoms.JPG#Licensing"
+  },
+  {
+    "ids": [
+      "41.94913,140.572745:きじひき高原ライブカメラ～大沼方面～ - YouTube"
+    ],
+    "file": "reuse-onuma.webp",
+    "caption": "大沼湖面、小島與駒岳",
+    "kind": "scene",
+    "author": "Photos of Japan",
+    "license": "CC0 1.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Hokkaido_Koma-ga-take_May_22_1246pm.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  {
+    "ids": [
+      "35.663935,138.568379:身延七面山ライブカメラ配信 - YouTube",
+      "35.663935,138.568379:FUJIYAMAタワーライブカメラ／Live stream of Mt.Fuji from \"FUJIYAMA TOWER\" , Fuji-Q Highland - YouTube",
+      "35.487499,138.807857:富士山ライブカメラ（富士山駅ターミナルビル「Q-STA」富士山展望デッキ）／Live stream of Mt.Fuji from Fujikyu Railway Fujisan Station - YouTube"
+    ],
+    "file": "reuse-fuji.webp",
+    "caption": "富士山與河口湖冬景（2014年）",
+    "kind": "scene",
+    "author": "Marion & Christoph Aistleitner（Mediocrity）",
+    "license": "CC0 1.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Fuji_Kawaguchi_357.JPG",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  {
+    "ids": [
+      "35.689568,139.691717:【東京タワー&鉄道ライブカメラ】東京 夜景 港区 六本木 Tokyo Tower & Railway Livecam | Live Camera | Japan |H.View Camera - YouTube"
+    ],
+    "file": "reuse-tokyo-tower.webp",
+    "caption": "東京鐵塔與港區夜景",
+    "kind": "scene",
+    "author": "David Kernan（Davekern）",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Tokyo_Tower,_Minato_City.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "ids": [
+      "35.232301,139.106886:雲海の宿　ホテル四季の館箱根芦ノ湖　ライブ配信　Japan,Hakone,Lake Ashi,Live Camera - YouTube"
+    ],
+    "file": "reuse-lake-ashi.webp",
+    "caption": "蘆之湖湖面與岸邊小船",
+    "kind": "scene",
+    "author": "Mustang Joe / Joe deSousa",
+    "license": "CC0 1.0",
+    "source": "https://www.flickr.com/photos/63234672@N04/14620864985",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  {
+    "ids": [
+      "35.681252,139.767235:東京駅丸の内口　ライブカメラ - YouTube"
+    ],
+    "file": "reuse-tokyo-station.webp",
+    "caption": "東京車站丸之內站舍",
+    "kind": "scene",
+    "author": "Daderot",
+    "license": "CC0 1.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Exterior_-_Tokyo_Station_Marunouchi_Building_-_DSC09855.JPG",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+  }
+]
