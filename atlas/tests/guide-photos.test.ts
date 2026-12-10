@@ -50,24 +50,21 @@ function assertUniqueIds(page: HTMLElement): void {
   expect(new Set(ids).size).toBe(ids.length);
 }
 function assertVisibleImages(page: HTMLElement): void {
-  for (const image of Array.from(page.querySelectorAll('img'))) expect(image.closest('details')).toBeNull();
-  expect(page.querySelectorAll('.lg-item img')).toHaveLength(0);
+  const urls = Array.from(page.querySelectorAll<HTMLImageElement>('img'), image => image.src);
+  expect(new Set(urls).size).toBe(urls.length);
+  for (const image of Array.from(page.querySelectorAll('img'))) {
+    if (!image.closest('.lg-item')) expect(image.closest('details')).toBeNull();
+  }
 }
 function reciprocal(page: HTMLElement, photo: ExtraPhoto, captionId = travelAnchor('photo', photo.caption)) {
   const entry = article(page, photo.guideTitle!.trim())!;
   const caption = findTravelTarget(page, `#${captionId}`)!;
-  const jump = entry.querySelector<HTMLAnchorElement>(`a[href="#${caption.id}"]`)!;
-  const back = caption.querySelector<HTMLAnchorElement>(`a[href="#${entry.id}"]`)!;
-  expect(jump.textContent).toBe(`看實景相片（${photo.caption}）`);
-  expect(back.textContent).toBe(`返回文章：${photo.guideTitle!.trim()}`);
-  for (const link of [jump, back]) {
-    expect(link.tagName).toBe('A');
-    expect(link.hasAttribute('target')).toBe(false);
-    expect(link.hasAttribute('onclick')).toBe(false);
-    expect(link.tabIndex).toBe(0);
-  }
+  expect(entry.contains(caption)).toBe(true);
+  expect(entry.querySelector(`a[href="#${caption.id}"]`)).toBeNull();
+  expect(caption.querySelector(`a[href="#${entry.id}"]`)).toBeNull();
   expect(caption.tabIndex).toBe(-1);
-  return { entry, caption, jump, back };
+  expect(caption.hasAttribute('data-travel-target')).toBe(true);
+  return { entry, caption };
 }
 beforeEach(() => {
   window.history.replaceState({}, '', '/places/13');
@@ -88,13 +85,13 @@ describe('optional article photo bindings', () => {
     expect(rows.slice(1).every(row => !Object.hasOwn(row, 'guideTitle'))).toBe(true);
   });
 
-  it('keeps multiple bound photos visible once with complete captions, dimensions, credits and native reciprocal links', () => {
+  it('moves multiple bound photos once with complete captions, dimensions, credits and original anchors', () => {
     const photos = [shot(1, '文章 1'), shot(2, '文章 1'), shot(3, '文章 5'), shot(4)];
     sources.photos.mockReturnValue(photos);
     vi.stubEnv('BASE_URL', '/nested/atlas/');
     const page = mount();
-    expect(page.querySelectorAll('.pf-extra-gallery img')).toHaveLength(4);
-    expect(article(page, '文章 1')!.querySelectorAll('a[href^="#travel-photo-"]')).toHaveLength(2);
+    expect(page.querySelectorAll('.pf-extra-gallery img')).toHaveLength(1);
+    expect(article(page, '文章 1')!.querySelectorAll('img')).toHaveLength(2);
     for (const photo of photos) {
       const image = page.querySelector<HTMLImageElement>(`img[src="/nested/atlas${photo.url}"]`)!;
       expect(page.querySelectorAll(`img[src="/nested/atlas${photo.url}"]`)).toHaveLength(1);
@@ -113,23 +110,24 @@ describe('optional article photo bindings', () => {
     assertUniqueIds(page); assertVisibleImages(page);
     const remounted = mount();
     expect(remounted.querySelectorAll('.pf-extra-photo')).toHaveLength(4);
-    expect(remounted.querySelectorAll('.lg-item a[href^="#travel-photo-"]')).toHaveLength(3);
+    expect(remounted.querySelectorAll('.lg-item img')).toHaveLength(3);
     assertUniqueIds(remounted);
     expect(photos).toHaveLength(4);
   });
 
-  it('keeps nonpeople photos in their original lead/gallery order regardless of article binding, including repeated mounts', () => {
+  it('moves nonpeople originals while preserving standalone gallery order and repeated mounts', () => {
     sources.profile.mockReturnValue({ ...PREFECTURE_PROFILES['13'], photo: undefined });
     const photos = [shot(1, '文章 1'), shot(2), shot(3, '不存在的文章'), shot(4, '文章 5')];
     sources.photos.mockReturnValue(photos);
     for (let index = 0; index < 2; index++) {
       const page = mount();
-      expect(page.querySelector('.pf-extra-lead img')?.getAttribute('src')).toBe(photos[0].url);
-      expect(Array.from(page.querySelectorAll('.pf-extra-gallery img'), image => image.getAttribute('src'))).toEqual(photos.slice(1).map(photo => photo.url));
+      expect(page.querySelector('.pf-extra-lead')).toBeNull();
+      expect(article(page, '文章 1')!.querySelector('img')?.getAttribute('src')).toBe(photos[0].url);
+      expect(Array.from(page.querySelectorAll('.pf-extra-gallery img'), image => image.getAttribute('src'))).toEqual(photos.slice(1, 3).map(photo => photo.url));
       expect(page.querySelectorAll('.pf-extra-photo')).toHaveLength(4);
-      expect(page.querySelector('.pf-hero-text')).toBeNull();
+      expect(page.querySelector('.pf-hero-text')).not.toBeNull();
       reciprocal(page, photos[0]); reciprocal(page, photos[3]);
-      expect(page.querySelectorAll('.lg-item a[href^="#travel-photo-"]')).toHaveLength(2);
+      expect(page.querySelectorAll('.lg-item img')).toHaveLength(2);
       assertUniqueIds(page); assertVisibleImages(page);
     }
     expect(photos.map(photo => photo.url)).toEqual([1, 2, 3, 4].map(index => shot(index).url));
@@ -148,18 +146,18 @@ describe('optional article photo bindings', () => {
     expect(page.querySelector('.pf-local-guide')).toBeNull();
   });
 
-  it('uses the sole bound extra photo as a visible hero when no original hero exists', () => {
+  it('places the sole bound extra photo in its article and leaves a text-only hero', () => {
     sources.profile.mockReturnValue({ ...PREFECTURE_PROFILES['13'], photo: undefined });
     const photo = shot(1, '文章 5'); sources.photos.mockReturnValue([photo]);
     const page = mount();
-    expect(page.querySelector('.pf-hero-text')).toBeNull();
-    expect(page.querySelector('.pf-extra-lead img')).not.toBeNull();
+    expect(page.querySelector('.pf-hero-text')).not.toBeNull();
+    expect(page.querySelector('.pf-extra-lead img')).toBeNull();
     expect(page.querySelector('.pf-extra-gallery, #pf-extra-title')).toBeNull();
     reciprocal(page, photo); assertVisibleImages(page);
     expect(article(page, '文章 5')!.closest('details')!.open).toBe(true);
   });
 
-  it('links a duplicate extra asset to the original credited hero without duplicating its figure or changing its anchor', () => {
+  it('moves a shared extra/hero asset as its sole originally credited figure without changing its anchor', () => {
     const photo = shot(1, '文章 1');
     sources.profile.mockReturnValue({ ...PREFECTURE_PROFILES['13'], photo: { ...original, url: photo.url } });
     sources.photos.mockReturnValue([photo]);
@@ -173,53 +171,50 @@ describe('optional article photo bindings', () => {
     assertUniqueIds(page); assertVisibleImages(page);
   });
 
-  it.each(['gallery', 'lead', 'original'] as const)('preserves focused caption, reciprocal links and credits through %s image errors', slot => {
+  it.each(['gallery', 'lead', 'original'] as const)('preserves focused article caption, original anchors and credits through %s image errors', slot => {
     const photo = shot(1, '文章 5'); sources.photos.mockReturnValue([photo]);
     if (slot === 'lead') sources.profile.mockReturnValue({ ...PREFECTURE_PROFILES['13'], photo: undefined });
     if (slot === 'original') sources.profile.mockReturnValue({ ...PREFECTURE_PROFILES['13'], photo: { ...original, url: photo.url } });
     const id = slot === 'original' ? 'travel-photo-main' : travelAnchor('photo', photo.caption);
     window.history.replaceState({}, '', `/places/13#${id}`);
     const page = mount();
-    const { caption, back } = reciprocal(page, photo, id);
+    const { entry, caption } = reciprocal(page, photo, id);
     expect(document.activeElement).toBe(caption);
     expect(Array.from(page.querySelectorAll<HTMLDetailsElement>('details.lg-category')).every(details => details.open)).toBe(true);
     expect(Array.from(page.querySelectorAll<HTMLDetailsElement>('figcaption details')).every(details => !details.open)).toBe(true);
     caption.closest('figure')!.querySelector('img')!.dispatchEvent(new Event('error'));
     expect(findTravelTarget(page, window.location.hash)).toBe(caption);
     expect(document.activeElement).toBe(caption);
-    expect(caption.closest('figure')?.classList.contains('pf-photo-text-only')).toBe(true);
-    expect(caption.textContent).toContain('相片未能顯示');
-    expect(caption.contains(back)).toBe(true);
+    expect(caption.closest('figure')?.classList.contains('pf-photo-text-only')).toBe(false);
+    expect(caption.textContent).not.toContain('相片未能顯示');
+    expect(entry.contains(caption)).toBe(true);
     expect(caption.querySelector(slot === 'original' ? '.pf-credit.pf-external' : '.pf-extra-source')).not.toBeNull();
     if (slot !== 'original') expect(caption.querySelector('.pf-extra-license')).not.toBeNull();
     expect(page.querySelector('.pf-extra-gallery')).toBeNull();
     assertUniqueIds(page); assertVisibleImages(page);
   });
 
-  it('native jumps focus the caption and return to only its bound disclosure, including a repeated return', async () => {
+  it('photo search links and repeated article jumps reveal only the canonical disclosure', async () => {
     const photo = shot(1, '文章 5'); sources.photos.mockReturnValue([photo]);
     const page = mount();
-    const { entry, caption, jump, back } = reciprocal(page, photo);
+    const { entry, caption } = reciprocal(page, photo);
     const details = entry.closest('details')!;
     expect(details.open).toBe(true);
-    expect(details.querySelector('summary')!.textContent).toContain('收合');
-    // Retain the manual closed-to-open reciprocal navigation regression.
     page.querySelectorAll<HTMLDetailsElement>('details.lg-category').forEach(detail => { detail.open = false; detail.dispatchEvent(new Event('toggle')); });
-    const summaryText = details.querySelector('summary')!.textContent;
+    const jump = document.createElement('a'); jump.href = `#${caption.id}`; page.prepend(jump);
+    const back = document.createElement('a'); back.href = `#${entry.id}`; page.prepend(back);
     jump.click();
     await vi.waitFor(() => expect(document.activeElement).toBe(caption));
-    expect(details.open).toBe(false);
+    expect(details.open).toBe(true);
     expect(window.location.hash).toBe(`#${caption.id}`);
+    expect(Array.from(page.querySelectorAll('details')).filter(detail => detail.open)).toEqual([details]);
     back.click();
     await vi.waitFor(() => expect(document.activeElement).toBe(entry));
-    expect(window.location.hash).toBe(`#${entry.id}`);
-    expect(Array.from(page.querySelectorAll('details')).filter(details => details.open)).toEqual([details]);
     details.open = false;
     back.click();
     expect(details.open).toBe(true);
     expect(document.activeElement).toBe(entry);
     expect(details.querySelector('summary .lg-category-label')?.textContent).toBe('工藝（1）');
-    expect(summaryText).toContain('展開');
     assertVisibleImages(page);
   });
 

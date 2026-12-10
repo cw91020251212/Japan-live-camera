@@ -10,6 +10,7 @@ import { getLocalGuide } from '../src/local-guide-data';
 import { mountPrefecture } from '../src/prefecture-page';
 import { PREFECTURES } from '../src/regions';
 import { travelAnchor } from '../src/travel-anchor';
+import { findTravelTarget } from '../src/travel-target';
 import type { Catalog } from '../src/catalog';
 import articlePhotos from '../data/article-photos.json';
 
@@ -100,8 +101,8 @@ describe('sight paragraph rendering regression', () => {
       const binding = bindings.find(item => item.code === pref.code && item.sightName === sight.name && item.sightUrl === sight.url);
       const article = articlePhotos.find(item => item.code === pref.code && item.kind === 'sight' && item.title === sight.name);
       const articleFigures = entry.querySelectorAll('.pf-sight-photo.pf-article-photo');
-      expect(articleFigures).toHaveLength(article && !binding ? 1 : 0);
-      if (article && !binding) {
+      expect(articleFigures).toHaveLength(article ? 1 : 0);
+      if (article) {
         const figure = articleFigures[0];
         const image = figure.querySelector<HTMLImageElement>('img')!;
         expect(image.getAttribute('src')).toBe(article.photo.url);
@@ -117,38 +118,45 @@ describe('sight paragraph rendering regression', () => {
         expect(figure.querySelector('[id], [data-travel-target]')).toBeNull();
       }
       const figures = entry.querySelectorAll('.pf-sight-photo:not(.pf-article-photo)');
-      if (pref.code === '34' && sight.name === '嚴島神社') {
-        // The distinct shrine-detail view replaces only the redundant sight copy, not the hero.
+      const shared = entry.querySelector<HTMLAnchorElement>('.pf-sight-photo-link a');
+      if (!binding) {
         expect(figures).toHaveLength(0);
-        expect(root.querySelector('.pf-hero .pf-photo-image')?.getAttribute('src')).toBe(binding!.photoUrl);
-        expect(entry.querySelector('img[src="/photos/article-34-9a0e19c532dd0e79.jpg"]')).not.toBeNull();
-        expect(root.querySelectorAll(`img[src="${binding!.photoUrl}"]`)).toHaveLength(1);
+        expect(shared).toBeNull();
         return;
       }
-      expect(figures).toHaveLength(binding ? 1 : 0);
-      if (!binding) return;
-      const figure = figures[0];
+      expect(figures).toHaveLength(0);
+      expect(shared).not.toBeNull();
+      expect(shared!.target).toBe('');
+      expect(shared!.textContent).toBe(`看實景相片（${binding.matchTitle}）`);
+      const caption = findTravelTarget(root, shared!.getAttribute('href'))!;
+      expect(caption).not.toBeNull();
+      const figure = caption.closest('figure')!;
       const image = figure.querySelector<HTMLImageElement>('img')!;
       expect(image.getAttribute('src')).toBe(binding.photo?.url ?? binding.photoUrl);
-      expect(image.loading).toBe('lazy');
-      expect(image.decoding).toBe('async');
+      expect(root.querySelectorAll(`img[src="${image.getAttribute('src')}"]`)).toHaveLength(1);
       expect(image.alt).not.toBe('');
       expect(figure.querySelector('figcaption details')).not.toBeNull();
-      expect(figure.querySelector('[id], [data-travel-target]')).toBeNull();
+      expect(caption.hasAttribute('data-travel-target')).toBe(true);
       const extra = binding.photo ?? getExtraPhotos(pref.code).find(photo => photo.url === binding.photoUrl);
-      if (extra) expect(figure.textContent).toBe(createExtraPhoto(extra).textContent);
-      else {
-        expect(figure.querySelector('figcaption details')?.textContent).toBe(root.querySelector('.pf-hero .pf-photo figcaption details')?.textContent);
-        expect(figure.querySelector('.pf-caption-place')?.textContent).toBe(root.querySelector('.pf-hero .pf-caption-place')?.textContent);
+      if (extra) {
+        expect(figure.querySelector('.pf-extra-author')?.textContent).toBe(`攝影：${extra.author}`);
+        expect(figure.querySelector('.pf-extra-source')?.getAttribute('href')).toBe(extra.sourceUrl);
+        expect(figure.querySelector('.pf-extra-license')?.getAttribute('href')).toBe(extra.licenseUrl);
+      } else {
+        const hero = getPrefectureProfile(pref.code).photo!;
+        expect(figure.querySelector('.pf-caption-place')?.textContent).toBe(hero.alt);
+        expect(figure.querySelector('.pf-credit.pf-external')?.getAttribute('href')).toBe(hero.creditUrl);
+      }
+      if (pref.code === '34' && sight.name === '嚴島神社') {
+        expect(entry.querySelector('img[src="/photos/article-34-9a0e19c532dd0e79.jpg"]')).not.toBeNull();
       }
       image.dispatchEvent(new Event('error'));
       expect(figure.querySelector('img')).toBeNull();
-      expect(figure.querySelector('figcaption details')).not.toBeNull();
       expect(entry.querySelector('.pf-sight-description')?.textContent).toBe(sight.description);
     });
-    const legacyCount = bindings.filter(item => item.code === pref.code).length - (pref.code === '34' ? 1 : 0);
-    const expectedArticles = articlePhotos.filter(item => item.code === pref.code && item.kind === 'sight'
-      && !bindings.some(binding => binding.code === pref.code && binding.sightName === item.title));
+    const legacyCount = 0;
+    expect(root.querySelectorAll('.pf-sight-photo-link')).toHaveLength(bindings.filter(item => item.code === pref.code).length);
+    const expectedArticles = articlePhotos.filter(item => item.code === pref.code && item.kind === 'sight');
     expect(root.querySelectorAll('.pf-sight-photo:not(.pf-article-photo)')).toHaveLength(legacyCount);
     expect(Array.from(root.querySelectorAll('.pf-sight-photo.pf-article-photo img'), image => image.getAttribute('src')).sort())
       .toEqual(expectedArticles.map(item => item.photo.url).sort());

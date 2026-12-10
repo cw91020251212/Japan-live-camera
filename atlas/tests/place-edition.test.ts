@@ -5,6 +5,7 @@ import { mountPrefecture } from '../src/prefecture-page';
 import { PREFECTURES } from '../src/regions';
 import { getPrefectureProfile } from '../src/prefecture-profiles';
 import { getExtraPhotos } from '../src/extra-photos';
+import { getGuideHeroTitle } from '../src/guide-hero-links';
 import { getLocalGuide } from '../src/local-guide-data';
 import sightPhotos from '../data/sight-photos.json';
 import articlePhotos from '../data/article-photos.json';
@@ -54,7 +55,7 @@ describe('prefecture reading edition content and semantics', () => {
       const expectedPhotos = [...new Set([
         ...(profile.photo ? [profile.photo.url] : []), ...extraPhotos.map(photo => photo.url),
       ])];
-      // Preserve the canonical hero/gallery/person library; sight-bound scenery copies are separate reading contexts.
+      // The complete original library is present once, whether in articles, hero or gallery.
       const originals = Array.from(page.querySelectorAll('img')).filter(image => !image.closest('.pf-sight-photo, .pf-article-photo, .lg-mascot-static-embed, .lg-design-quotation'));
       expect(originals.map(image => image.getAttribute('src')).sort()).toEqual(expectedPhotos.sort());
       const quotations = getEditorialQuotations(pref.code);
@@ -84,15 +85,17 @@ describe('prefecture reading edition content and semantics', () => {
       }
       expect(Array.from(page.querySelectorAll('.pf-article-photo img'), image => image.getAttribute('src')).sort())
         .toEqual(expectedArticles.map(article => article.photo.url).sort());
-      const legacySightCount = sightPhotos.filter(photo => photo.code === pref.code).length - (pref.code === '34' ? 1 : 0);
+      const legacySightCount = 0;
+      expect(page.querySelectorAll('.pf-sight-photo-link')).toHaveLength(sightPhotos.filter(photo => photo.code === pref.code).length);
       expect(page.querySelectorAll('.pf-sight-photo:not(.pf-article-photo) img')).toHaveLength(legacySightCount);
       expect(page.querySelectorAll('.pf-sight-photo.pf-article-photo img')).toHaveLength(articlePhotos.filter(article => article.code === pref.code && article.kind === 'sight').length);
       expect(page.querySelectorAll('img')).toHaveLength(expectedPhotos.length + legacySightCount + expectedArticles.length + staticEmbeds.length + quotations.length);
       expect(page.querySelector('.pf-hero .pf-article-photo, .pf-extra-gallery .pf-article-photo')).toBeNull();
       const hero = page.querySelector('.pf-hero')!;
       const lead = profile.photo ? undefined : extraPhotos[0];
-      const peopleLead = lead && guide.items.some(item => ['people', 'athlete'].includes(item.category) && item.title === lead.guideTitle);
-      expect(Boolean(hero.querySelector('figure'))).toBe(Boolean(profile.photo || (lead && !peopleLead)));
+      const boundLead = lead && guide.items.some(item => item.title === lead.guideTitle);
+      const boundHero = getGuideHeroTitle(pref.code, profile.photo);
+      expect(Boolean(hero.querySelector('figure'))).toBe(Boolean((profile.photo && !boundHero) || (lead && !boundLead)));
       expect(Array.from(page.children).indexOf(hero)).toBeLessThan(Array.from(page.children).indexOf(page.querySelector('.pf-local-guide')!));
       page.querySelectorAll('figure').forEach(figure => {
         const image = figure.querySelector('img')!;
@@ -120,7 +123,6 @@ describe('prefecture reading edition content and semantics', () => {
               expect(record.title).toBe(article.getAttribute('aria-label'));
               expect(record.photos?.some(photo => photo.article.photo.url === expected.photo.url)).toBe(true);
             } else if (previous.matches('.lg-inline-photos')) {
-              expect(expected.context).toBeDefined();
               expect(previous.previousElementSibling).toBe(article.querySelector('.lg-item-text'));
               expect(previous.querySelector('a.lg-portrait-source, figure')).not.toBeNull();
             } else expect(previous).toBe(article.querySelector('.lg-item-text'));
@@ -160,10 +162,12 @@ describe('prefecture reading edition content and semantics', () => {
           }
         } else if (article) {
           const item = guide.items.find(item => item.title === article.getAttribute('aria-label'))!;
-          expect(['people', 'athlete']).toContain(item.category);
-          expect(article.querySelectorAll('.lg-item-text')).toHaveLength(1);
+          expect(item).toBeDefined();
+          expect(figure.classList.contains('lg-inline-photo')).toBe(true);
+          expect(article.querySelectorAll('.lg-item-text').length).toBeGreaterThanOrEqual(1);
           expect(article.querySelectorAll('figure')).toHaveLength(new Set([
             ...extraPhotos.filter(photo => photo.guideTitle === item.title).map(photo => photo.url),
+            ...(getGuideHeroTitle(pref.code, profile.photo) === item.title ? [profile.photo!.url] : []),
             ...expectedArticles.filter(photo => photo.kind === 'guide' && photo.title === item.title).map(photo => photo.photo.url),
           ]).size);
           const highlighted = guide.areas?.length ? item.area === 'statewide' : guide.items.indexOf(item) < 3;

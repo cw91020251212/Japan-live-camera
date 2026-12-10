@@ -85,7 +85,7 @@ describe('people photos belong to their real articles, not the open gallery', ()
     expect(page.querySelector('.pf-intro')?.textContent).not.toContain('高橋尚子');
     expect(page.querySelector('.pf-intro')?.textContent).toBe(getPrefectureProfile('21').intro);
     expect(page.querySelector('.pf-photo-image')?.getAttribute('src')).toBe(getPrefectureProfile('21').photo!.url);
-    expect(page.querySelector('.pf-extra-gallery')?.textContent).not.toContain('高橋尚子');
+    expect(page.querySelector('.pf-extra-gallery')?.textContent ?? '').not.toContain('高橋尚子');
   });
 
   it.each(['changed-caption', 'external-only'])('retains the shared retired Gifu photo URL with %s without closing default-open chapters', mode => {

@@ -64,17 +64,18 @@ describe('real additional scenery assets', () => {
         for (let ancestor = images[0].parentElement; ancestor; ancestor = ancestor.parentElement) {
           if (ancestor.tagName === 'DETAILS') expect((ancestor as HTMLDetailsElement).open).toBe(true);
         }
-      } else expect(images[0].closest('details')).toBeNull();
+      }
       if (photo.guideTitle) {
         const entry = findTravelTarget(root, `#${travelAnchor('guide', photo.guideTitle)}`)!;
         const caption = findTravelTarget(root, `#${travelAnchor('photo', photo.caption)}`)!;
-        const jump = entry.querySelector<HTMLAnchorElement>(`a[href="#${caption.id}"]`)!;
-        expect(jump.textContent).toBe(`看實景相片（${photo.caption}）`);
-        expect(caption.querySelector(`a[href="#${entry.id}"]`)).not.toBeNull();
-      }
+        const inline = entry.contains(caption) || figure.classList.contains('lg-inline-photo');
+        expect(inline || caption.closest('figure')).toBeTruthy();
+        expect(root.querySelectorAll(`img[src="${photo.url}"]`)).toHaveLength(1);
+      } else expect(images[0].closest('details')).toBeNull();
     }
     if (!originals) {
-      expect(root.querySelector('.pf-extra-lead img')?.getAttribute('src')).toBe(grouped[0].url);
+      const first = grouped[0];
+      if (!first.guideTitle) expect(root.querySelector('.pf-extra-lead img')?.getAttribute('src')).toBe(first.url);
       expect(root.querySelector('.pf-photo-image')).toBeNull();
     } else {
       expect(root.querySelector('.pf-photo-image')?.getAttribute('src')).toBe(originals.url);

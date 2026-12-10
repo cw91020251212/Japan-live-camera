@@ -248,12 +248,6 @@ export function mountPrefecture(root: HTMLElement, catalog: Catalog, pref: Prefe
         .map(sample => createTermPronunciationLine(sample, sight.name))
         .filter((reading): reading is HTMLElement => reading !== null);
       name.after(...readings);
-      if (isCanonicalProfile) {
-        const heroFigure = hero.querySelector<HTMLElement>('.pf-photo');
-        const figure = createSightPhoto(pref.code, sight, allExtraPhotos,
-          imageUrl && heroFigure && photo ? { url: photo.url, figure: heroFigure } : undefined);
-        if (figure) entry.append(figure);
-      }
       sightsList.append(entry);
     }
     if (sights.length) sightsSection.append(sightsList);
@@ -273,6 +267,10 @@ export function mountPrefecture(root: HTMLElement, catalog: Catalog, pref: Prefe
       const caption = figure.querySelector('figcaption');
       if (caption) markTravelTarget(caption, travelAnchor('photo', extraPhoto.caption));
       figure.querySelector('img')!.addEventListener('error', () => {
+        if (figure.classList.contains('pf-sight-shared')) {
+          figure.querySelector('img')?.remove();
+          return;
+        }
         if (figure.closest('.lg-item')) { figure.querySelector('img')?.remove(); return; }
         keepPhotoText(caption, note => gallery.before(note));
         figure.remove();
@@ -282,6 +280,17 @@ export function mountPrefecture(root: HTMLElement, catalog: Catalog, pref: Prefe
     }
     gallery.append(title, grid);
     if (grid.childElementCount) page.append(gallery);
+  }
+
+  // Resolve shared photos only after the canonical hero/gallery figures exist.
+  if (isCanonicalProfile) {
+    const entries = page.querySelectorAll<HTMLElement>('.pf-sight');
+    sights.forEach((sight, index) => {
+      const heroFigure = hero.querySelector<HTMLElement>('.pf-photo');
+      const figure = createSightPhoto(pref.code, sight, allExtraPhotos,
+        imageUrl && heroFigure && photo ? { url: photo.url, figure: heroFigure } : undefined, undefined, page);
+      if (figure) entries[index].append(figure);
+    });
   }
 
   // Mapped cameras belong exclusively to the map page. Only retain safe
@@ -339,8 +348,8 @@ export function mountPrefecture(root: HTMLElement, catalog: Catalog, pref: Prefe
         const athlete = findTravelTarget(localGuide, `#${travelAnchor('guide', '高橋尚子：長良川畔的金牌足印')}`);
         if (athlete) athlete.dataset.travelAliases = travelAnchor('photo', '高橋尚子正在參加馬拉松。');
       }
-      // Bind exact rendered articles first; the inline binder then moves people
-      // photos (and their deep anchors) inside those articles, never into the lead.
+      // Bind exact rendered articles first; the inline binder then moves every
+      // bound original (and its deep anchors) into its article, never clones it.
       const bindPhotoArticle = (guideTitle: string, caption: HTMLElement | null, label: string): boolean => {
         const entry = findTravelTarget(localGuide, `#${travelAnchor('guide', guideTitle)}`);
         if (!caption || !entry?.matches('article.lg-item') || entry.getAttribute('aria-label') !== guideTitle) return false;

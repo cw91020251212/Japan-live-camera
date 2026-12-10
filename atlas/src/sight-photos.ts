@@ -51,26 +51,36 @@ export function normalizeSightPhotos(input: unknown): SightPhotoBinding[] {
 
 const sightPhotos = normalizeSightPhotos(bindings);
 
-/** Render only inside its sight. Hero copies keep the original credit design, without duplicate IDs. */
+/** Shared scenes link to their sole credited figure; only sight-exclusive photos are created here. */
 export function createSightPhoto(code: string, sight: Sight, photos: readonly ExtraPhoto[],
-  hero?: { url: string; figure: HTMLElement }, input: readonly SightPhotoBinding[] = sightPhotos): HTMLElement | undefined {
+  hero?: { url: string; figure: HTMLElement }, input: readonly SightPhotoBinding[] = sightPhotos, page?: HTMLElement): HTMLElement | undefined {
   const binding = input.find(item => item.code === code && item.sightName === sight.name && item.sightUrl === sight.url);
   if (!binding) return undefined;
   const photo = binding.photo ?? photos.find(photo => photo.code === code && photo.url === binding.photoUrl && isScenery(photo));
-  let figure: HTMLElement;
-  if (photo && photo.code === code && isScenery(photo)) figure = createExtraPhoto(photo);
-  else if (binding.photoUrl && hero && (hero.url === binding.photoUrl
-    || hero.url === import.meta.env.BASE_URL + binding.photoUrl.slice(1))) {
-    figure = hero.figure.cloneNode(true) as HTMLElement;
-    figure.className = 'pf-extra-photo';
-    const image = figure.querySelector('img');
-    if (!image) return undefined;
-    image.className = 'pf-extra-image';
-    for (const node of [figure, ...Array.from(figure.querySelectorAll<HTMLElement>('[id], [data-travel-target], [data-travel-aliases], [tabindex]'))]) {
-      node.removeAttribute('id'); node.removeAttribute('data-travel-target');
-      node.removeAttribute('data-travel-aliases'); node.removeAttribute('tabindex');
-    }
-  } else return undefined;
+  const heroMatches = Boolean(binding.photoUrl && hero && (hero.url === binding.photoUrl
+    || hero.url === import.meta.env.BASE_URL + binding.photoUrl.slice(1)));
+  if (!photo && !heroMatches) return undefined;
+  const url = photo ? import.meta.env.BASE_URL + photo.url.slice(1) : hero!.figure.querySelector('img')?.getAttribute('src');
+  const canonical = page && Array.from(page.querySelectorAll<HTMLImageElement>('figure img'))
+    .find(image => new URL(image.src, page.ownerDocument.baseURI).href === new URL(url!, page.ownerDocument.baseURI).href)?.closest('figure')
+    || (heroMatches ? hero!.figure : undefined);
+  if (canonical) {
+    canonical.classList.add('pf-sight-shared');
+    const caption = canonical.querySelector('figcaption[id]');
+    if (!caption) return undefined;
+    const image = canonical.querySelector<HTMLImageElement>('img');
+    image?.addEventListener('error', () => image.remove(), { once: true });
+    const row = document.createElement('p');
+    row.className = 'pf-sight-photo-link';
+    const link = document.createElement('a');
+    link.className = 'lg-source';
+    link.href = `#${caption.id}`;
+    link.textContent = `看實景相片（${binding.matchTitle}）`;
+    row.append(link);
+    return row;
+  }
+  if (!photo) return undefined;
+  const figure = createExtraPhoto(photo);
   figure.classList.add('pf-sight-photo');
   const image = figure.querySelector('img')!;
   image.loading = 'lazy';

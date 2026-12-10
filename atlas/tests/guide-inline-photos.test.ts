@@ -15,18 +15,15 @@ const photo = (title: string, index: number): ExtraPhoto => ({ code: '13', guide
 let page: HTMLElement;
 let root: HTMLElement;
 let dispose: (() => void) | undefined;
-let callback: IntersectionObserverCallback;
 let observed: Set<Element>;
 class ReadingObserver {
-  constructor(cb: IntersectionObserverCallback) { callback = cb; }
+  constructor(_cb: IntersectionObserverCallback) {}
   observe(entry: Element) { observed.add(entry); }
   unobserve(entry: Element) { observed.delete(entry); }
   disconnect() { observed.clear(); }
 }
-function visible(entry: HTMLElement) {
-  const rect = entry.getBoundingClientRect();
-  callback([{ target: entry, isIntersecting: true, boundingClientRect: rect,
-    intersectionRect: rect, rootBounds: null, intersectionRatio: 1, time: 0 }], {} as IntersectionObserver);
+function visible(_entry: HTMLElement) {
+  window.dispatchEvent(new Event('scroll'));
 }
 function setup(photos: ExtraPhoto[], folded = true, title = '人物故事', category = 'people'): HTMLElement {
   page = document.createElement('article'); page.className = 'pf-page';
@@ -66,7 +63,7 @@ beforeEach(() => {
 });
 afterEach(() => { dispose?.(); dispose = undefined; bindTravelTargets(root, null); root.remove(); vi.unstubAllGlobals(); vi.restoreAllMocks(); });
 
-describe('progressive reading photos', () => {
+describe('single canonical article photos', () => {
   it('keeps a relocated original inside its story without creating a progressive duplicate', () => {
     const shots = [photo('歷史故事', 1)]; const entry = setup(shots, false, '歷史故事', 'history');
     const figure = page.querySelector('figure')!; const caption = figure.querySelector('figcaption')!;
@@ -79,18 +76,18 @@ describe('progressive reading photos', () => {
     expect(caption.querySelector(`a[href="#${entry.id}"]`)).not.toBeNull(); unique();
   });
 
-  it('keeps nonpeople scenery canonical and mounts progressive reading copies once when expanded', () => {
+  it('moves nonpeople originals synchronously into folded articles without duplicates', () => {
     const shots = [photo('人物故事', 1), photo('人物故事', 2)];
     const entry = setup(shots, true, '人物故事', 'walk');
     dispose = bindGuideInlinePhotos(page, '13', shots, {});
     expect(observed.has(entry)).toBe(false);
-    visible(entry); expect(entry.querySelector('img')).toBeNull();
+    visible(entry); expect(entry.querySelectorAll('img')).toHaveLength(2);
     expect(page.querySelectorAll('img')).toHaveLength(2);
-    toggle(entry, true); expect(observed.has(entry)).toBe(true);
-    expect(entry.querySelector('img')).toBeNull();
+    toggle(entry, true); expect(observed.has(entry)).toBe(false);
+    expect(entry.querySelector('img')).not.toBeNull();
     visible(entry);
     expect(entry.querySelectorAll('img')).toHaveLength(2);
-    expect(page.querySelectorAll('.pf-extra-gallery img')).toHaveLength(2);
+    expect(page.querySelector('.pf-extra-gallery')).toBeNull();
     expect(entry.textContent).not.toContain('圖中是相關地點，並非人物肖像');
     const figure = entry.querySelector('figure')!;
     expect(figure.querySelector('.pf-extra-author')?.textContent).toBe('攝影：作者 1');
@@ -101,7 +98,7 @@ describe('progressive reading photos', () => {
     const block = entry.querySelector('.lg-inline-photos');
     toggle(entry, false);
     expect(entry.querySelector('.lg-inline-photos')).toBe(block);
-    expect(page.querySelectorAll('img')).toHaveLength(4);
+    expect(page.querySelectorAll('img')).toHaveLength(2);
     toggle(entry, true); visible(entry);
     expect(entry.querySelector('.lg-inline-photos')).toBe(block);
     expect(entry.querySelectorAll('img')).toHaveLength(2); unique();
@@ -111,15 +108,15 @@ describe('progressive reading photos', () => {
     const shots = [photo('故事', 1)]; const entry = setup(shots, true, '故事', category);
     entry.closest('details')!.open = true;
     dispose = bindGuideInlinePhotos(page, '13', shots);
-    expect(observed.has(entry)).toBe(true); visible(entry);
+    expect(observed.has(entry)).toBe(false); visible(entry);
     expect(entry.querySelector('img')).not.toBeNull(); unique();
   });
 
-  it('inserts top-three / undisclosed story photos only on viewport intersection', () => {
+  it('moves top-three / undisclosed story photos immediately without viewport observation', () => {
     const shots = [photo('地方特色', 1)]; const entry = setup(shots, false, '地方特色', 'highlight');
     dispose = bindGuideInlinePhotos(page, '13', shots);
     expect(page.querySelectorAll('img')).toHaveLength(1);
-    expect(observed.has(entry)).toBe(true); visible(entry);
+    expect(observed.has(entry)).toBe(false); visible(entry);
     expect(entry.querySelector('img')).not.toBeNull();
   });
 
@@ -184,7 +181,7 @@ describe('progressive reading photos', () => {
     page.prepend(hero);
     dispose = bindGuideInlinePhotos(page, '13', []); toggle(entry, true); visible(entry);
     expect(entry.querySelector('img')?.getAttribute('src')).toBe('/photos/hero.webp');
-    expect(entry.querySelector('figcaption')?.id).toBe('');
+    expect(entry.querySelector('figcaption')).toBe(caption);
     expect(entry.querySelector('details summary')?.textContent).toBe('出處');
     expect(entry.querySelector('figcaption')?.textContent).toContain('原作者原授權');
     expect(page.querySelectorAll('.pf-photo-image')).toHaveLength(1);
@@ -192,7 +189,7 @@ describe('progressive reading photos', () => {
     unique();
   });
 
-  it.each(['people', 'athlete'])('keeps %s photos and their old anchors solely inside the article before and after opening', category => {
+  it.each(['people', 'athlete', 'food', 'walk', 'history'])('keeps %s photos and their old anchors solely inside the article before and after opening', category => {
     const shots = [photo('人物故事', 1), photo('人物故事', 2)];
     const entry = setup(shots, true, '人物故事', category);
     const canonical = page.querySelector<HTMLElement>('figcaption')!;
@@ -226,7 +223,7 @@ describe('progressive reading photos', () => {
     unique();
   });
 
-  it('mounts an already-open legacy image once on measured scroll, never while unseen or manually closed', async () => {
+  it('keeps the same original through scrolling and manual close/reopen without an observer', async () => {
     vi.stubGlobal('IntersectionObserver', undefined);
     const shots = [photo('地方特色', 1)];
     const entry = setup(shots, true, '地方特色', 'walk');
@@ -235,13 +232,13 @@ describe('progressive reading photos', () => {
     rect.mockReturnValue({ width: 600, height: 300, top: 4000, bottom: 4300 } as DOMRect);
     dispose = bindGuideInlinePhotos(page, '13', shots);
     await new Promise(resolve => setTimeout(resolve, 50));
-    expect(entry.querySelector('img')).toBeNull();
+    expect(entry.querySelector('img')).not.toBeNull();
     toggle(entry, false);
     rect.mockReturnValue({ width: 600, height: 300, top: 100, bottom: 400 } as DOMRect);
     window.dispatchEvent(new Event('scroll'));
     await new Promise(resolve => setTimeout(resolve, 50));
     expect(entry.closest('details')!.open).toBe(false);
-    expect(entry.querySelector('img')).toBeNull();
+    expect(entry.querySelector('img')).not.toBeNull();
     toggle(entry, true);
     await vi.waitFor(() => expect(entry.querySelector('img')).not.toBeNull());
     const image = entry.querySelector('img');
@@ -256,17 +253,18 @@ describe('progressive reading photos', () => {
     unique();
   });
 
-  it('uses real measured viewport fallback and cleans up when remounted', async () => {
+  it('retains article-owned originals and their blocks through disposal, rebind and removal', async () => {
     vi.stubGlobal('IntersectionObserver', undefined);
     const shots = [photo('地方特色', 1)]; const entry = setup(shots, false, '地方特色', 'highlight');
     vi.spyOn(entry, 'getBoundingClientRect').mockReturnValue({ width: 600, height: 300, top: 100, bottom: 400 } as DOMRect);
     dispose = bindGuideInlinePhotos(page, '13', shots);
-    expect(entry.querySelector('img')).toBeNull();
+    expect(entry.querySelector('img')).not.toBeNull();
     await vi.waitFor(() => expect(entry.querySelector('img')).not.toBeNull());
     dispose = bindGuideInlinePhotos(page, '13', shots);
-    expect(entry.querySelector('img')).toBeNull();
+    expect(entry.querySelector('img')).not.toBeNull();
     await vi.waitFor(() => expect(entry.querySelectorAll('img')).toHaveLength(1));
     root.replaceChildren();
-    await vi.waitFor(() => expect(entry.querySelector('.lg-inline-photos')).toBeNull());
+    expect(entry.querySelectorAll('.lg-inline-photos')).toHaveLength(1);
+    expect(entry.querySelectorAll('img')).toHaveLength(1);
   });
 });

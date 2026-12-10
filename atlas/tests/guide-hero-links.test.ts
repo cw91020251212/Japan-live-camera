@@ -69,7 +69,7 @@ describe('actual original hero article allowlist', () => {
     const caption = page.querySelector<HTMLElement>('#travel-photo-main');
     expect(getGuideHeroTitle(code, original)).toBe(expected[code]);
     const jumps = page.querySelectorAll<HTMLAnchorElement>('.lg-item a[href="#travel-photo-main"]');
-    expect(jumps).toHaveLength(expected[code] ? 1 : 0);
+    expect(jumps).toHaveLength(0);
     if (original) {
       expect(page.querySelectorAll('.pf-photo-image')).toHaveLength(1);
       expect(page.querySelector('.pf-photo-image')?.getAttribute('src')).toBe(original.url);
@@ -77,21 +77,16 @@ describe('actual original hero article allowlist', () => {
       expect(caption?.querySelector('.pf-credit.pf-external')?.textContent).toContain(original.credit);
       expect(caption?.querySelector('.pf-credit.pf-external')?.getAttribute('href')).toBe(original.creditUrl);
       expect(caption?.querySelector('.pf-license')?.getAttribute('href')).toBe(original.licenseUrl);
-      expect(caption?.closest('details')).toBeNull();
+      if (!expected[code]) expect(caption?.closest('details')).toBeNull();
     }
     if (expected[code]) {
       const entry = findTravelTarget(page, `#${travelAnchor('guide', expected[code])}`)!;
       expect(entry.matches('article.lg-item')).toBe(true);
       expect(entry.getAttribute('aria-label')).toBe(expected[code]);
-      expect(entry.contains(jumps[0])).toBe(true);
-      expect(jumps[0].textContent).toBe(`看實景相片（${original!.alt}）`);
-      const back = caption!.querySelector<HTMLAnchorElement>(`a[href="#${entry.id}"]`)!;
-      expect(back.textContent).toBe(`返回文章：${expected[code]}`);
-      expect(back.hasAttribute('target')).toBe(false);
-      expect(jumps[0].hasAttribute('target')).toBe(false);
-      expect(caption!.querySelectorAll('a[href^="#travel-guide-"]')).toHaveLength(1);
-      // Article-owned imagery has its own exact inventory in place-edition.test.ts.
-      expect(Array.from(entry.querySelectorAll('img')).filter(image => !image.closest('.pf-article-photo'))).toHaveLength(0);
+      expect(entry.contains(caption)).toBe(true);
+      expect(caption!.querySelectorAll('a[href^="#travel-guide-"]')).toHaveLength(0);
+      expect(entry.querySelectorAll(`img[src="${original!.url}"]`)).toHaveLength(1);
+      expect(page.querySelector('.pf-hero img')).toBeNull();
     } else expect(caption?.querySelector('a[href^="#travel-guide-"]') ?? null).toBeNull();
     uniqueIds(page);
   });
@@ -133,26 +128,27 @@ describe('actual original hero article allowlist', () => {
     sources.photos.mockReturnValue([extra, { ...extra }]);
     for (let index = 0; index < 2; index++) {
       const page = mount('01');
-      expect(page.querySelectorAll('.pf-hero img')).toHaveLength(1);
+      expect(page.querySelectorAll('.pf-hero img')).toHaveLength(0);
       expect(page.querySelectorAll(`img[src="${original.url}"]`)).toHaveLength(1);
       expect(Array.from(page.querySelectorAll('img')).filter(image => !image.closest('.pf-article-photo, .pf-sight-photo'))).toHaveLength(1);
-      expect(page.querySelectorAll('.lg-item a[href="#travel-photo-main"]')).toHaveLength(1);
+      expect(page.querySelectorAll('.lg-item a[href="#travel-photo-main"]')).toHaveLength(0);
       const caption = page.querySelector<HTMLElement>('#travel-photo-main')!;
-      const jump = page.querySelector<HTMLAnchorElement>('.lg-item a[href="#travel-photo-main"]')!;
-      const back = caption.querySelector<HTMLAnchorElement>('a[href^="#travel-guide-"]')!;
+      const entry = caption.closest<HTMLElement>('.lg-item')!;
+      const jump = document.createElement('a'); jump.href = '#travel-photo-main'; page.prepend(jump);
+      const back = document.createElement('a'); back.href = `#${entry.id}`; page.prepend(back);
       jump.click();
       await vi.waitFor(() => expect(document.activeElement).toBe(caption));
       page.querySelector('.pf-photo-image')!.dispatchEvent(new Event('error'));
       expect(document.activeElement).toBe(caption);
-      expect(caption.closest('.pf-photo-text-only')).not.toBeNull();
+      expect(caption.closest('.pf-photo-text-only')).toBeNull();
       expect(caption.querySelector('.pf-credit.pf-external')?.getAttribute('href')).toBe(original.creditUrl);
       expect(caption.querySelector('.pf-license')?.getAttribute('href')).toBe(original.licenseUrl);
-      expect(caption.textContent).toContain('相片未能顯示');
+      expect(caption.textContent).not.toContain('相片未能顯示');
       back.click();
-      const entry = findTravelTarget(page, back.getAttribute('href')!)!;
+      expect(findTravelTarget(page, back.getAttribute('href')!)).toBe(entry);
       await vi.waitFor(() => expect(document.activeElement).toBe(entry));
       expect(entry.closest('details')!.open).toBe(true);
-      expect(caption.querySelectorAll('a[href^="#travel-guide-"]')).toHaveLength(1);
+      expect(caption.querySelectorAll('a[href^="#travel-guide-"]')).toHaveLength(0);
       uniqueIds(page);
     }
   });
