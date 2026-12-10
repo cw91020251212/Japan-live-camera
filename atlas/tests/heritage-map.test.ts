@@ -122,6 +122,95 @@ describe('nationwide heritage interaction',()=>{
     expect(root.querySelector('.wh-controls')?.hasAttribute('inert')).toBe(false);
     expect(document.body.style.overflow).toBe('');expect(document.activeElement).toBe(toggle);
   });
+  describe('fullscreen place selection regression',()=>{
+    let descriptors:(PropertyDescriptor|undefined)[],scroll:ReturnType<typeof vi.fn>;
+    let revealed:{target:HTMLElement,native:Element|null|undefined,isolated:Element|null,active:Element|null,position:string}[];
+    const properties:[[object,string],[object,string],[object,string]]=[[HTMLElement.prototype,'scrollIntoView'],[document,'fullscreenElement'],[document,'exitFullscreen']];
+    beforeEach(()=>{
+      descriptors=properties.map(([target,key])=>Object.getOwnPropertyDescriptor(target,key));
+      vi.spyOn(window,'scrollTo').mockImplementation(()=>undefined);revealed=[];
+      scroll=vi.fn(function(this:HTMLElement){revealed.push({target:this,native:document.fullscreenElement,isolated:this.closest('[inert],[aria-hidden="true"],.pa-fullscreen-hidden'),active:document.activeElement,position:document.body.style.position});});
+      Object.defineProperty(HTMLElement.prototype,'scrollIntoView',{value:scroll,configurable:true});
+    });
+    afterEach(()=>{
+      const toggle=root.querySelector<HTMLButtonElement>('.wh-fullscreen');
+      if(toggle?.getAttribute('aria-pressed')==='true')toggle.click();
+      properties.forEach(([target,key],index)=>{if(descriptors[index])Object.defineProperty(target,key,descriptors[index]);else Reflect.deleteProperty(target,key);});
+    });
+    function expectChosen(site:typeof fixture.sites[number],place:typeof site.places[number]){
+      const selection=root.querySelector<HTMLElement>('.wh-selection')!,heading=root.querySelector<HTMLElement>('.wh-detail-title')!;
+      expect(root.querySelector('.wh-map-frame')?.classList.contains('is-fullscreen')).toBe(false);
+      expect(root.querySelector('.wh-fullscreen')?.getAttribute('aria-pressed')).toBe('false');
+      expect(document.body.style.position).toBe('');expect(document.body.style.overflow).toBe('');expect(document.documentElement.style.overflow).toBe('');
+      expect(root.querySelectorAll('[inert],[aria-hidden="true"].pa-fullscreen-hidden,.pa-fullscreen-hidden')).toHaveLength(0);
+      expect(root.querySelector('.wh-detail')?.getAttribute('data-site')).toBe(site.id);expect(heading.textContent).toBe(site.zh);
+      expect(root.querySelector('.wh-selected-place')?.textContent).toContain(place.label);
+      expect(new URLSearchParams(location.search).get('site')).toBe(site.id);expect(new URLSearchParams(location.search).get('pref')).toBe(place.code);
+      expect(state.map.setView).toHaveBeenLastCalledWith([place.lat,place.lon],11,{animate:false});
+      expect(state.cluster.layers.filter((marker:any)=>marker.element.classList.contains('is-selected')).map((marker:any)=>marker.point)).toEqual([[place.lat,place.lon]]);
+      expect(document.activeElement).toBe(heading);expect(scroll.mock.contexts).toEqual([selection]);expect(scroll).toHaveBeenCalledWith({block:'start'});
+      expect(revealed).toEqual([{target:selection,native:document.fullscreenElement,isolated:null,active:heading,position:''}]);
+    }
+    it.each([
+      ['668',0,'click'],['668',0,'Enter'],['1418',1,'click'],['1418',1,'Enter'],
+    ] as const)('exits fallback fullscreen and reveals site %s place %s on marker %s',(id,index,input)=>{
+      mountHeritage(root,new URLSearchParams(),fixture);
+      const site=fixture.sites.find(site=>site.id===id)!,place=site.places[index];
+      const marker=state.markers.find(marker=>marker.options.title.includes(place.label))!;
+      const toggle=root.querySelector<HTMLButtonElement>('.wh-fullscreen')!;
+      toggle.click();expect(document.body.style.position).toBe('fixed');expect(root.querySelector('.wh-reading')?.hasAttribute('inert')).toBe(true);
+      if(input==='click')marker.handlers.click();else marker.handlers.keydown({originalEvent:{key:'Enter'}});
+      expectChosen(site,place);expect(state.map.scrollWheelZoom.disable).toHaveBeenCalledOnce();
+    });
+    it.each(['668','1418'])('keeps zoom and cluster clicks fullscreen until choosing actual site %s',id=>{
+      mountHeritage(root,new URLSearchParams(),fixture);
+      const site=fixture.sites.find(site=>site.id===id)!,place=site.places.at(-1)!;
+      const member=state.markers.find(marker=>marker.options.title.includes(place.label))!;
+      const other=state.markers.find(marker=>marker!==member)!;
+      const frame=root.querySelector<HTMLElement>('.wh-map-frame')!,toggle=root.querySelector<HTMLButtonElement>('.wh-fullscreen')!;
+      // Leaflet owns zoom controls; their click changes the mock map, never chooses a site.
+      const zoom=document.createElement('button');zoom.className='leaflet-control-zoom-in';zoom.type='button';
+      zoom.addEventListener('click',()=>state.map.setView(member.point,12,{animate:false}));frame.querySelector('.wh-map')!.append(zoom);
+      toggle.click();zoom.click();expect(state.map.setView).toHaveBeenLastCalledWith(member.point,12,{animate:false});
+      expect(frame.classList.contains('is-fullscreen')).toBe(true);expect(document.body.style.position).toBe('fixed');
+      state.cluster.handlers.clusterclick({layer:{getAllChildMarkers:()=>[other,member],getLatLng:()=>member.point}});
+      expect(document.querySelectorAll('.wh-cluster-choice')).toHaveLength(2);expect(toggle.getAttribute('aria-pressed')).toBe('true');
+      expect(root.querySelector('.wh-detail')).toBeNull();expect(scroll).not.toHaveBeenCalled();
+      document.querySelector<HTMLButtonElement>(`.wh-cluster-choice[data-site="${id}"][data-place="${site.places.indexOf(place)}"]`)!.click();
+      expectChosen(site,place);expect(state.map.closePopup).toHaveBeenCalled();
+    });
+    it('waits for asynchronous native exit before focusing and scrolling the visible detail',async()=>{
+      mountHeritage(root,new URLSearchParams(),fixture);
+      const frame=root.querySelector<HTMLElement>('.wh-map-frame')!,toggle=root.querySelector<HTMLButtonElement>('.wh-fullscreen')!;
+      const site=fixture.sites.find(site=>site.id==='1418')!,place=site.places[1];
+      const marker=state.markers.find(marker=>marker.options.title.includes(place.label))!;
+      let native:Element|null=null,finishExit!:()=>void;
+      const ending=new Promise<void>(resolve=>{finishExit=resolve;});
+      Object.defineProperty(document,'fullscreenElement',{get:()=>native,configurable:true});
+      const exit=vi.fn(()=>ending);Object.defineProperty(document,'exitFullscreen',{value:exit,configurable:true});
+      Object.defineProperty(frame,'requestFullscreen',{value:vi.fn(async()=>{native=frame;document.dispatchEvent(new Event('fullscreenchange'));}),configurable:true});
+      const focus=vi.spyOn(HTMLElement.prototype,'focus'),order:string[]=[];
+      const onFocus=(event:FocusEvent)=>{if((event.target as HTMLElement).matches('.wh-detail-title'))order.push('focus');};
+      root.addEventListener('focusin',onFocus);
+      scroll.mockImplementation(function(this:HTMLElement){order.push('scroll');revealed.push({target:this,native:document.fullscreenElement,isolated:this.closest('[inert],[aria-hidden="true"],.pa-fullscreen-hidden'),active:document.activeElement,position:document.body.style.position});});
+      try{
+        toggle.click();await Promise.resolve();focus.mockClear();
+        marker.handlers.click();
+        const heading=root.querySelector<HTMLElement>('.wh-detail-title')!;
+        expect(exit).toHaveBeenCalledOnce();expect(document.fullscreenElement).toBe(frame);
+        expect(frame.classList.contains('is-fullscreen')).toBe(false);expect(document.body.style.position).toBe('');expect(root.querySelector('.wh-reading')?.hasAttribute('inert')).toBe(false);
+        expect(focus.mock.contexts).not.toContain(heading);expect(scroll).not.toHaveBeenCalled();
+        finishExit();await Promise.resolve();await Promise.resolve();
+        expect(document.fullscreenElement).toBe(frame);expect(focus.mock.contexts).not.toContain(heading);expect(scroll).not.toHaveBeenCalled();
+        native=null;order.push('fullscreenchange');document.dispatchEvent(new Event('fullscreenchange'));await Promise.resolve();
+        expectChosen(site,place);expect(focus.mock.contexts.filter(target=>target===heading)).toHaveLength(1);
+        expect(order).toEqual(['fullscreenchange','focus','scroll']);expect(revealed[0].native).toBeNull();
+      }finally{
+        native=null;document.dispatchEvent(new Event('fullscreenchange'));finishExit();await Promise.resolve();
+        root.removeEventListener('focusin',onFocus);
+      }
+    });
+  });
   it('exits with Escape and restores the page scroll styles',()=>{
     vi.spyOn(window,'scrollTo').mockImplementation(()=>undefined);
     mountHeritage(root,new URLSearchParams(),fixture);

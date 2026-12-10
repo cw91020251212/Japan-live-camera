@@ -70,13 +70,24 @@ export function mountHeritage(root:HTMLElement,params:URLSearchParams,data:Herit
     }
   }
   function choose(site:HeritageSite,place:HeritagePlace,focus:boolean){
+    const frame=get<HTMLElement>('.wh-map-frame');
+    const wasFullscreen=focus&&frame.classList.contains('is-fullscreen');
+    if(wasFullscreen)get<HTMLButtonElement>('.wh-fullscreen').click();
     selected=site;selectedPlace=place;
     detail.replaceChildren(createHeritageDetails(site,place.code));
     detail.prepend(Object.assign(document.createElement('p'),{className:'wh-selected-place',textContent:`目前定位：${PREFECTURES.find(p=>p.code===place.code)!.zh} · ${place.label}`}));
     // Fixed close view guarantees the named county component, not the property's first point.
     map.setView([place.lat,place.lon],11,{animate:false});
     paintSelection();updateUrl();
-    if(focus){const heading=detail.querySelector<HTMLElement>('.wh-detail-title')!;heading.focus({preventScroll:true});heading.scrollIntoView?.({block:'nearest'});}
+    if(focus){
+      const heading=detail.querySelector<HTMLElement>('.wh-detail-title')!,doc=root.ownerDocument;
+      const reveal=()=>{if(root.contains(heading)){heading.focus({preventScroll:true});(wasFullscreen?detail:heading).scrollIntoView?.({block:wasFullscreen?'start':'nearest'});}};
+      // Native fullscreen exits asynchronously; do not scroll to a still-hidden topic.
+      if(doc.fullscreenElement===frame){
+        const exited=()=>{if(doc.fullscreenElement===frame)return;doc.removeEventListener('fullscreenchange',exited);reveal();};
+        doc.addEventListener('fullscreenchange',exited);
+      }else reveal();
+    }
   }
   clusters.on('clusterclick',event=>{
     const children=new Set((event.layer as L.MarkerCluster).getAllChildMarkers());
