@@ -3,3 +3,8 @@
 @media(prefers-reduced-motion:reduce){.wh-page *{scroll-behavior:auto!important}}
 
 .wh-sources{margin:14px 0 0;border-top:1px solid #cad5cd;padding-top:8px;line-height:1.8;color:#4c6058;font-size:.92rem}.wh-sources summary{cursor:pointer;font-weight:700;min-height:44px;padding:10px 0}.wh-sources p{margin:10px 0}.wh-sources a:focus-visible{outline:3px solid #a95919;outline-offset:3px}
+/* Leaflet's later-loaded marker stylesheet must not replace our centred layout. */
+.wh-map .wh-marker,
+.wh-map .wh-cluster { display: grid; place-items: center; }
+.wh-map .wh-marker > span,
+.wh-map .wh-cluster > span { display: block; line-height: 1; white-space: nowrap; text-align: center; }
