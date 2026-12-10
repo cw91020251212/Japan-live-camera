@@ -1,0 +1,133 @@
+import L from 'leaflet';
+import 'leaflet.markercluster';
+import 'leaflet/dist/leaflet.css';
+import 'leaflet.markercluster/dist/MarkerCluster.css';
+import {JAPAN_100_MOUNTAINS, type JapaneseMountain} from './mountain-data';
+import {escapeHtml as esc, normalize} from './ui';
+import './mountain-map.css';
+
+const mounted=new WeakMap<HTMLElement,()=>void>();
+const GUIDE_INDEX='https://tozangoods.com/hyakumeizan-guide/';
+const YAMAP_LIST='https://yamap.com/magazine/13715';
+const GSI_PAGE='https://www.gsi.go.jp/kihonjohochousa/kihonjohochousa41139.html';
+const GSI_TERMS='https://www.gsi.go.jp/kikakuchousei/kikakuchousei40182.html';
+const GUIDE_SEARCH=(name:string)=>`https://tozangoods.com/?s=${encodeURIComponent(name.replace(/[（(].*?[）)]/g,''))}`;
+const VIDEO_ID=/^[\w-]{11}$/;
+
+export function mountJapaneseMountains(root:HTMLElement,params:URLSearchParams,data:readonly JapaneseMountain[]=JAPAN_100_MOUNTAINS):void{
+  mounted.get(root)?.();
+  const areas=[...new Set(data.map(m=>m.region))];
+  let area=areas.includes(params.get('area')||'')?params.get('area')!:'全部區域';
+  let query=params.get('q')||'';
+  let order=params.get('sort')==='high'?'high':'name';
+  let selected=data.find(m=>m.id===params.get('mount'));
+  root.innerHTML=`<section class="mt-page" aria-labelledby="mt-title">
+    <div class="mt-heading"><div><p class="mt-eyebrow">JAPAN · 100 SUMMITS</p><h1 id="mt-title">日本百名山互動地圖</h1><p>深田久彌選定的固定100座。點選地圖山峰，查看位置、標高、登山路線資料與已核實的登山影片。</p></div><span class="mt-count"><strong>100</strong><span>座名山</span></span></div>
+    <div class="mt-controls"><label class="mt-search-label">搜尋山名或地區<input class="mt-search" type="search" placeholder="例如：富士山、北海道" autocomplete="off" aria-label="搜尋百名山"></label>
+      <label>區域<select class="mt-area"><option value="全部區域">全部區域</option>${areas.map(a=>`<option value="${esc(a)}">${esc(a)}</option>`).join('')}</select></label>
+      <label>排序<select class="mt-sort"><option value="name">山名順序</option><option value="high">標高由高至低</option></select></label>
+      <button type="button" class="mt-reset">重設日本全圖</button></div>
+    <p class="mt-status" role="status" aria-live="polite" aria-atomic="true"></p>
+    <div class="mt-workspace"><div class="mt-map-column"><div class="mt-map-frame"><div class="mt-map" role="region" aria-label="日本百名山互動地圖" aria-describedby="mt-map-help"></div></div>
+      <p class="mt-note" id="mt-map-help"><span class="mt-legend-dot" aria-hidden="true">●</span> 山峰標記；數字表示附近標記數。點選聚合圓可放大，再選單一山峰。可拖曳或雙指縮放。</p></div>
+      <div class="mt-side"><section class="mt-detail" aria-label="所選山峰資訊"><p class="mt-placeholder">從地圖或下方目錄選一座山，查看標高、所在地、登山指南及影片。</p></section>
+        <section class="mt-directory" aria-labelledby="mt-list-title"><div class="mt-list-heading"><h2 id="mt-list-title">山峰目錄</h2><span class="mt-list-count"></span></div><ul class="mt-list"></ul></section></div></div>
+    <section class="mt-climbers" aria-labelledby="mt-climbers-title"><div class="mt-section-heading"><div><p class="mt-eyebrow">HIKING STORIES</p><h2 id="mt-climbers-title">女性登山者的百名山紀錄</h2></div><p>只列出有來源可核實的進度；其他登山影片不代表已完登。</p></div>
+      <div class="mt-climber-grid">
+        <article class="mt-climber"><h3>安涼奈（アリョーナ）</h3><p>山と溪谷Online訪談記載，她從開始登山約兩年半完成日本百名山，之後再挑戰其他名山。</p><p><a href="https://www.yamakei-online.com/yk/issue/columbia_enjoymountain3-3/" target="_blank" rel="noopener noreferrer">閱讀訪談</a><a href="https://www.youtube.com/@aryon_yama" target="_blank" rel="noopener noreferrer">YouTube 頻道</a></p></article>
+        <article class="mt-climber"><h3>あどちゃんねる</h3><p>她在2023年以富士山作為日本百名山完登的最後一座；播放清單內亦有可對照山名的登山影片。</p><p><a href="https://www.youtube.com/watch?v=wlvH7Y_-ETU" target="_blank" rel="noopener noreferrer">完登富士山影片</a><a href="https://www.youtube.com/playlist?list=PLZ96RvWv81zvc5DROKMkHHcVCQmmAjYa5" target="_blank" rel="noopener noreferrer">百名山播放清單</a><a href="https://www.instagram.com/ad.nyan/" target="_blank" rel="noopener noreferrer">Instagram 自介</a></p></article>
+        <article class="mt-climber"><h3>ちょまるの登山ちゃんねる</h3><p>已核實到她的百名山甲武信岳登山影片；沒有足夠來源證明她已完成百名山。</p><p><a href="https://www.youtube.com/watch?v=FR5Bdz647NA" target="_blank" rel="noopener noreferrer">甲武信岳登山影片</a><a href="https://www.youtube.com/@chomayama" target="_blank" rel="noopener noreferrer">YouTube 頻道</a></p></article>
+      </div></section>
+    <details class="mt-sources"><summary>名單、地圖與登山資料來源</summary>
+      <p>百名山名單依 <a href="${YAMAP_LIST}" target="_blank" rel="noopener noreferrer">YAMAP「日本百名山一覧」</a>。這是深田久彌選定的固定100座，不是即時排行榜。</p>
+      <p>山頂標高、座標與都道府縣以 <a href="${GSI_PAGE}" target="_blank" rel="noopener noreferrer">日本國土地理院 2026年3月31日版山岳資料</a>核對（<a href="${GSI_TERMS}" target="_blank" rel="noopener noreferrer">資料使用條款</a>）。</p>
+      <p>逐山按鈕連到<a href="${GUIDE_INDEX}" target="_blank" rel="noopener noreferrer">百名山登山指南索引</a>及該山搜尋結果，查看登山口、不同路線、交通、山屋與適用時的纜車資訊。路線管制、天候、山屋營業和交通時刻會隨季節改變，出發前請再查當地營運單位或主管機關公告。</p>
+      <p>逐山影片僅在播放清單標題明確提到該山時才附上；沒有核實影片時提供的是 YouTube 搜尋入口，不代表已核實對應影片。按「載入影片」後才會向 YouTube 連線。底圖為 OpenStreetMap。</p>
+      <p>人物進度來源：<a href="https://www.instagram.com/ad.nyan/" target="_blank" rel="noopener noreferrer">あど公開Instagram自介</a>記載2023年9月完登；她的官方影片以「女ひとり」介紹日本縱走。<a href="https://www.youtube.com/watch?v=WhUFqOpC1mE" target="_blank" rel="noopener noreferrer">日本縱走影片</a>。<a href="https://www.youtube.com/watch?v=FR5Bdz647NA" target="_blank" rel="noopener noreferrer">ちょまる的甲武信岳影片</a>只支持該次登山紀錄，沒有宣稱她已完登百名山。</p>
+    </details>
+  </section>`;
+  const get=<T extends Element>(selector:string)=>root.querySelector<T>(selector)!;
+  const search=get<HTMLInputElement>('.mt-search'),areaSelect=get<HTMLSelectElement>('.mt-area'),sort=get<HTMLSelectElement>('.mt-sort');
+  const status=get<HTMLElement>('.mt-status'),detail=get<HTMLElement>('.mt-detail'),list=get<HTMLUListElement>('.mt-list'),listCount=get<HTMLElement>('.mt-list-count');
+  search.value=query;areaSelect.value=area;sort.value=order;
+  const map=L.map(get<HTMLElement>('.mt-map'),{scrollWheelZoom:false,minZoom:4,maxZoom:17,zoomControl:true});
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);
+  const clusters=L.markerClusterGroup({showCoverageOnHover:false,spiderfyOnMaxZoom:true,zoomToBoundsOnClick:false,animate:false,disableClusteringAtZoom:8,maxClusterRadius:34,
+    iconCreateFunction:cluster=>L.divIcon({className:'mt-cluster',html:`<span>${cluster.getChildCount()}</span>`,iconSize:[42,42]})});
+  map.addLayer(clusters);
+  const markers=new Map<string,L.Marker>();
+  const allBounds=L.latLngBounds(data.map(m=>L.latLng(m.latitude,m.longitude)));
+  const fitJapan=()=>map.fitBounds(allBounds,{padding:[18,18],maxZoom:5,animate:false});
+
+  function updateUrl(){
+    const url=new URL(location.href);
+    for(const [key,value] of Object.entries({mount:selected?.id||'',area:area==='全部區域'?'':area,q:query,sort:order==='name'?'':order})){
+      if(value)url.searchParams.set(key,value);else url.searchParams.delete(key);
+    }
+    history.replaceState(history.state,'',url);
+  }
+  function paintSelection(){
+    for(const [id,marker] of markers){
+      marker.getElement()?.classList.toggle('mt-active',id===selected?.id);
+      marker.setZIndexOffset(id===selected?.id?1000:0);
+    }
+    list.querySelectorAll<HTMLButtonElement>('[data-mountain]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.mountain===selected?.id)));
+  }
+  function renderDetail(mountain:JapaneseMountain){
+    const mapUrl=`https://www.google.com/maps/search/?api=1&query=${mountain.latitude},${mountain.longitude}`;
+    const video=mountain.videoId&&VIDEO_ID.test(mountain.videoId)?`<div class="mt-video-actions"><button type="button" class="mt-play-video">載入影片</button><a href="https://www.youtube.com/watch?v=${encodeURIComponent(mountain.videoId)}" target="_blank" rel="noopener noreferrer">在 YouTube 開啟</a></div><div class="mt-player-slot" aria-live="polite"></div>`:`<p class="mt-no-video">目前沒有核實到標題明確對應這座山的影片。</p>`;
+    detail.innerHTML=`<p class="mt-detail-kicker">${esc(mountain.region)} · ${esc(mountain.prefecture)}</p><h2 class="mt-detail-title" tabindex="-1">${esc(mountain.name)}</h2><p class="mt-elevation">${mountain.heightMeters.toLocaleString('zh-Hant')}<span> 公尺</span></p>
+      <p class="mt-coordinate">山頂座標：${mountain.latitude.toFixed(5)}°N, ${mountain.longitude.toFixed(5)}°E</p>
+      <div class="mt-actions"><a href="${mapUrl}" target="_blank" rel="noopener noreferrer">地圖定位</a><a href="${GUIDE_SEARCH(mountain.name)}" target="_blank" rel="noopener noreferrer">查路線、交通、山屋及纜車</a></div>
+      <section class="mt-video"><h3>對應登山影片</h3>${mountain.videoId?`<p class="mt-video-title">${esc(mountain.videoTitle||mountain.name)}</p>${video}`:`${video}<a class="mt-playlist-link" href="https://www.youtube.com/results?search_query=${encodeURIComponent(mountain.name+' 登山')}" target="_blank" rel="noopener noreferrer">搜尋此山的登山影片</a><a class="mt-playlist-link" href="https://www.youtube.com/playlist?list=PLZ96RvWv81zvc5DROKMkHHcVCQmmAjYa5" target="_blank" rel="noopener noreferrer">瀏覽あどちゃんねる百名山播放清單</a>`}</section>`;
+    const play=detail.querySelector<HTMLButtonElement>('.mt-play-video');
+    if(play&&mountain.videoId){
+      play.addEventListener('click',()=>{
+        const slot=detail.querySelector<HTMLElement>('.mt-player-slot')!;
+        if(slot.querySelector('iframe'))return;
+        const iframe=document.createElement('iframe');iframe.title=`${mountain.name} 登山影片`;
+        iframe.src=`https://www.youtube-nocookie.com/embed/${mountain.videoId}?autoplay=1`;
+        iframe.loading='lazy';iframe.referrerPolicy='strict-origin-when-cross-origin';
+        iframe.allow='accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share';iframe.allowFullscreen=true;
+        slot.append(iframe);play.disabled=true;play.textContent='影片已載入';
+      });
+    }
+  }
+  function choose(mountain:JapaneseMountain,focus:boolean){
+    selected=mountain;renderDetail(mountain);paintSelection();updateUrl();
+    map.setView([mountain.latitude,mountain.longitude],Math.max(map.getZoom(),7),{animate:false});
+    if(focus){const heading=detail.querySelector<HTMLElement>('.mt-detail-title')!;heading.focus({preventScroll:true});heading.scrollIntoView?.({block:'nearest'});}
+  }
+  clusters.on('clusterclick',event=>{
+    const cluster=event.layer as L.MarkerCluster;
+    if(map.getZoom()<8)map.fitBounds(cluster.getBounds(),{padding:[28,28],maxZoom:8,animate:false});
+  });
+  function render(fit=false){
+    const normalized=normalize(query);
+    let mountains=data.filter(m=>(area==='全部區域'||m.region===area)&&(!normalized||normalize(`${m.name} ${m.region} ${m.prefecture}`).includes(normalized)));
+    mountains.sort(order==='high'?(a,b)=>b.heightMeters-a.heightMeters||a.name.localeCompare(b.name,'ja'):(a,b)=>a.name.localeCompare(b.name,'ja'));
+    clusters.clearLayers();markers.clear();list.replaceChildren();
+    for(const mountain of mountains){
+      const button=document.createElement('button');button.type='button';button.className='mt-list-item';button.dataset.mountain=mountain.id;button.setAttribute('aria-pressed',String(mountain.id===selected?.id));
+      button.innerHTML=`<span class="mt-list-name">${esc(mountain.name)}</span><span class="mt-list-meta">${esc(mountain.region)} · ${mountain.heightMeters.toLocaleString('zh-Hant')} m</span>`;
+      button.addEventListener('click',()=>choose(mountain,true));const li=document.createElement('li');li.append(button);list.append(li);
+      const marker=L.marker([mountain.latitude,mountain.longitude],{keyboard:true,title:`${mountain.name} · ${mountain.heightMeters.toLocaleString()}公尺`,alt:`${mountain.name}，標高${mountain.heightMeters}公尺`,
+        icon:L.divIcon({className:'mt-marker',html:'<span aria-hidden="true">▲</span>',iconSize:[34,38],iconAnchor:[17,33]})});
+      marker.on('click',()=>choose(mountain,true));markers.set(mountain.id,marker);clusters.addLayer(marker);
+    }
+    listCount.textContent=`${mountains.length} / ${data.length} 座`;
+    status.textContent=`顯示 ${mountains.length} 座名山${selected&& !mountains.includes(selected)?'；所選山峰不在目前篩選結果內':''}`;
+    if(!mountains.length){const li=document.createElement('li');li.className='mt-empty';li.textContent='沒有符合條件的山峰，試試其他名稱或區域。';list.append(li);}
+    if(fit&&mountains.length)map.fitBounds(L.latLngBounds(mountains.map(m=>L.latLng(m.latitude,m.longitude))),{padding:[20,20],maxZoom:7,animate:false});
+    paintSelection();updateUrl();
+  }
+  search.addEventListener('input',()=>{query=search.value.trim();render(true);});
+  areaSelect.addEventListener('change',()=>{area=areaSelect.value;render(true);});
+  sort.addEventListener('change',()=>{order=sort.value;render(false);});
+  get<HTMLButtonElement>('.mt-reset').addEventListener('click',()=>{query='';search.value='';area='全部區域';areaSelect.value=area;order='name';sort.value=order;render();fitJapan();});
+  render();
+  if(selected){renderDetail(selected);paintSelection();map.setView([selected.latitude,selected.longitude],7,{animate:false});}
+  else fitJapan();
+  const resize=typeof ResizeObserver!=='undefined'?new ResizeObserver(()=>map.invalidateSize({pan:false})):undefined;
+  resize?.observe(get('.mt-map'));mounted.set(root,()=>{resize?.disconnect();map.remove();});
+}

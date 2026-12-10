@@ -8,6 +8,7 @@ import './share-site.css';
 import './site-edition.css';
 import './interface-corners.css';
 import './heritage.css';
+import './mountain-map.css';
 import {bindSiteShare,registerShareCameraIds,registerShareHeritageSites,shareButtonMarkup} from './share-site';
 import {getGalleryPreferences} from './memory';
 import {bindMemoryControls} from './memory-controls';
@@ -25,9 +26,10 @@ const params=new URLSearchParams(canonicalUrl.search);
 const route=resolveAtlasRoute(location.pathname,params);
 const atlasPage=route.kind==='prefecture-map';
 const mapPage=route.kind==='map'||atlasPage;
+const mountainPage=route.kind==='mountains';
 const placePage=route.kind==='place';
-const compactHeader=mapPage||placePage;
-const mapLabel=route.kind==='prefecture-map'?(route.pref?.zh??'都道府縣地圖'):route.kind==='map'?(route.pref?.zh??(REGIONS.find(r=>r.id===route.region)?.label||'全國地圖')):'';
+const compactHeader=mapPage||placePage||mountainPage;
+const mapLabel=mountainPage?'日本百名山':route.kind==='prefecture-map'?(route.pref?.zh??'都道府縣地圖'):route.kind==='map'?(route.pref?.zh??(REGIONS.find(r=>r.id===route.region)?.label||'全國地圖')):'';
 const placeLabel=route.kind==='place'?route.pref.zh:'';
 const indexHref=route.kind==='prefecture-map'?backToDirectory(route.pref,params):route.kind==='place'||(route.kind==='map'&&route.pref)?backToDirectory(route.pref!,params):'/';
 const byline='資料整理：<bdi lang="en" dir="ltr">Wong wai</bdi>';
@@ -48,11 +50,11 @@ app.innerHTML=`<header class="site-header ${compactHeader?'map-site-header':'hom
   ${compactHeader?`<span class="map-header-place" aria-label="${mapPage?'目前地圖':'目前地方'}：${mapLabel||placeLabel}">${mapLabel||placeLabel}</span>`:readingButton}
   ${shareButtonMarkup}
   <button type="button" class="${compactHeader?'map-menu-trigger':'home-menu-trigger'}" aria-expanded="false" aria-controls="${compactHeader?'map-navigation':'home-navigation'}">選單</button>
-  <div class="nav-row" id="${compactHeader?'map-navigation':'home-navigation'}"><nav aria-label="主要導覽"><a href="/" class="${route.kind==='home'?'active':''}" ${route.kind==='home'?'aria-current="page"':''}>${icon('compass',20)} <span>地方探索</span></a><a href="/map/all" aria-label="LIVE CAM 全國鏡頭地圖" class="${route.kind==='map'?'active':''}" ${route.kind==='map'&&route.region==='all'?'aria-current="page"':''}>${icon('video',24)} <span><span lang="en">LIVE CAM</span> 鏡頭地圖</span></a><a href="/heritage/" class="${route.kind==='heritage'?'active':''}" ${route.kind==='heritage'?'aria-current="page"':''}><span>世界遺產地圖</span></a><a href="${import.meta.env.BASE_URL}mascots/" class="${route.kind==='mascots'?'active':''}" ${route.kind==='mascots'?'aria-current="page"':''}><span>吉祥物目錄</span></a></nav>
+  <div class="nav-row" id="${compactHeader?'map-navigation':'home-navigation'}"><nav aria-label="主要導覽"><a href="/" class="${route.kind==='home'?'active':''}" ${route.kind==='home'?'aria-current="page"':''}>${icon('compass',20)} <span>地方探索</span></a><a href="/map/all" aria-label="LIVE CAM 全國鏡頭地圖" class="${route.kind==='map'?'active':''}" ${route.kind==='map'&&route.region==='all'?'aria-current="page"':''}>${icon('video',24)} <span><span lang="en">LIVE CAM</span> 鏡頭地圖</span></a><a href="/heritage/" class="${route.kind==='heritage'?'active':''}" ${route.kind==='heritage'?'aria-current="page"':''}><span>世界遺產地圖</span></a><a href="${import.meta.env.BASE_URL}mountains/" class="${mountainPage?'active':''}" ${mountainPage?'aria-current="page"':''}><span>日本百名山</span></a><a href="${import.meta.env.BASE_URL}mascots/" class="${route.kind==='mascots'?'active':''}" ${route.kind==='mascots'?'aria-current="page"':''}><span>吉祥物目錄</span></a></nav>
   ${compactHeader?readingButton:''}
   <button type="button" class="guide-trigger" aria-label="使用指南" aria-haspopup="dialog">${icon('book',20)} <span>指南</span></button></div>
-</div></header><main id="main" class="${mapPage?'map-main':placePage?'place-main':'home-main'}" tabindex="-1"></main>
-${mapPage?'':siteFooter}
+</div></header><main id="main" class="${mapPage||mountainPage?'map-main':placePage?'place-main':'home-main'}" tabindex="-1"></main>
+${mapPage||mountainPage?'':siteFooter}
 <dialog class="guide" aria-labelledby="guide-title"><div class="guide-wrap"><div class="guide-top"><h2 id="guide-title">使用指南</h2><button type="button" class="guide-close" aria-label="關閉使用指南">關閉</button></div>
 <ol class="guide-steps"><li>想找地方，在首頁「選都道府縣」點縣名，或按「從地圖選」。</li><li>想看鏡頭，可開全國 LIVE CAM 地圖，或在地方介紹按 LIVE CAM 只看當地。</li><li>無法播放時，到原站觀看。</li></ol>
 <details><summary>怎樣使用地圖？</summary><p>「從地圖選」以色塊區分都道府縣。在縣內頁按「看位置」，就只會標示該縣。LIVE CAM 鏡頭地圖上的數字是收錄鏡頭數，不代表目前在線。位置圖左上角可選 47 個都道府縣，在同一幅圖放大縣界。按「全圖」看它在日本的位置，按「全螢幕」可專注看圖。兩種地圖都可雙指縮放及拖動。</p></details>
@@ -134,6 +136,12 @@ async function run(){
       document.title='日本吉祥物目錄｜日本在望';
       const {mountMascotDirectory}=await import('./mascot-directory');
       mountMascotDirectory(root,params);
+      return;
+    }
+    if(route.kind==='mountains'){
+      document.title='日本百名山互動地圖｜日本在望';
+      const {mountJapaneseMountains}=await import('./mountain-map');
+      mountJapaneseMountains(root,params);
       return;
     }
     if(route.kind==='heritage'){
