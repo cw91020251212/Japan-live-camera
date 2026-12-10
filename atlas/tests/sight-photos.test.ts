@@ -11,6 +11,7 @@ import { mountPrefecture } from '../src/prefecture-page';
 import { PREFECTURES } from '../src/regions';
 import { travelAnchor } from '../src/travel-anchor';
 import type { Catalog } from '../src/catalog';
+import articlePhotos from '../data/article-photos.json';
 
 const bindings = normalizeSightPhotos(rawBindings);
 const catalog: Catalog = { cameras: [], doors: [] };
@@ -93,8 +94,29 @@ describe('sight paragraph rendering regression', () => {
       expect(entry.id).toBe(travelAnchor('sight', sight.name));
       expect(entry.querySelector('.pf-sight-description')?.textContent).toBe(sight.description);
       expect(entry.querySelector<HTMLAnchorElement>('.pf-sight-source')?.href).toBe(sight.url);
+      const source = entry.querySelector<HTMLAnchorElement>('.pf-sight-source')!;
+      expect(source.target).toBe('_blank');
+      expect(source.rel).toContain('noopener');
       const binding = bindings.find(item => item.code === pref.code && item.sightName === sight.name && item.sightUrl === sight.url);
-      const figures = entry.querySelectorAll('.pf-sight-photo');
+      const article = articlePhotos.find(item => item.code === pref.code && item.kind === 'sight' && item.title === sight.name);
+      const articleFigures = entry.querySelectorAll('.pf-sight-photo.pf-article-photo');
+      expect(articleFigures).toHaveLength(article && !binding ? 1 : 0);
+      if (article && !binding) {
+        const figure = articleFigures[0];
+        const image = figure.querySelector<HTMLImageElement>('img')!;
+        expect(image.getAttribute('src')).toBe(article.photo.url);
+        expect(image.alt).toBe(article.photo.alt);
+        expect(image.loading).toBe('lazy');
+        expect(image.decoding).toBe('async');
+        expect(figure.previousElementSibling).toBe(entry.querySelector('.pf-sight-description'));
+        expect(figure.getAttribute('data-article-photo')).toBe(`${pref.code}:sight:${sight.name}`);
+        expect(figure.querySelector('.pf-extra-place')?.textContent).toBe(article.photo.caption);
+        expect(figure.querySelector<HTMLDetailsElement>('figcaption details')?.open).toBe(false);
+        expect(figure.querySelector('.pf-extra-source')?.getAttribute('href')).toBe(article.photo.sourceUrl);
+        expect(figure.querySelector('.pf-extra-license')?.getAttribute('href')).toBe(article.photo.licenseUrl);
+        expect(figure.querySelector('[id], [data-travel-target]')).toBeNull();
+      }
+      const figures = entry.querySelectorAll('.pf-sight-photo:not(.pf-article-photo)');
       expect(figures).toHaveLength(binding ? 1 : 0);
       if (!binding) return;
       const figure = figures[0];
@@ -116,7 +138,13 @@ describe('sight paragraph rendering regression', () => {
       expect(figure.querySelector('figcaption details')).not.toBeNull();
       expect(entry.querySelector('.pf-sight-description')?.textContent).toBe(sight.description);
     });
-    expect(root.querySelectorAll('.pf-sight-photo')).toHaveLength(bindings.filter(item => item.code === pref.code).length);
+    const legacyCount = bindings.filter(item => item.code === pref.code).length;
+    const expectedArticles = articlePhotos.filter(item => item.code === pref.code && item.kind === 'sight'
+      && !bindings.some(binding => binding.code === pref.code && binding.sightName === item.title));
+    expect(root.querySelectorAll('.pf-sight-photo:not(.pf-article-photo)')).toHaveLength(legacyCount);
+    expect(Array.from(root.querySelectorAll('.pf-sight-photo.pf-article-photo img'), image => image.getAttribute('src')).sort())
+      .toEqual(expectedArticles.map(item => item.photo.url).sort());
+    expect(root.querySelectorAll('.pf-sight-photo')).toHaveLength(legacyCount + expectedArticles.length);
     expect(root.querySelector('.pf-extra-gallery .pf-sight-photo, .pf-hero .pf-sight-photo, .lg-item .pf-sight-photo')).toBeNull();
     expect(root.querySelectorAll('.pf-map-link')).toHaveLength(1);
     const ids = Array.from(root.querySelectorAll('[id]'), node => node.id);

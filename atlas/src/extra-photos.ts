@@ -1,4 +1,4 @@
-type AttributionLicense = `CC BY${'' | '-SA'} ${'1.0' | '2.0' | '2.5' | '3.0' | '4.0'}`;
+type AttributionLicense = `CC BY${'' | '-SA'} ${'1.0' | '2.0' | '2.1' | '2.5' | '3.0' | '4.0'}`;
 
 export type ExtraPhoto = {
   code: string;
@@ -7,6 +7,7 @@ export type ExtraPhoto = {
   alt: string;
   guideTitle?: string;
   role?: 'portrait';
+  media?: 'illustration';
   attributionNote?: string;
   originalTitle?: string;
   author: string;
@@ -43,11 +44,12 @@ function isPortraitGuide(code: string, title: unknown): title is string {
 const portraitNotes = new Set(['保留全幅；縮小並轉為 WebP，未裁切。', '轉為 WebP，未裁切。']);
 function isAttributionLicense(license: unknown, licenseUrl: unknown): license is AttributionLicense {
   if (typeof license !== 'string' || typeof licenseUrl !== 'string') return false;
-  const label = /^CC (BY|BY-SA) (1\.0|2\.0|2\.5|3\.0|4\.0)$/.exec(license);
-  const deed = /^https:\/\/creativecommons\.org\/licenses\/(by|by-sa)\/(1\.0|2\.0|2\.5|3\.0|4\.0)\/(?:([a-z]{2}|igo)\/)?(?:deed\.[a-z]{2}(?:[_-][A-Za-z]{2,4})?)?$/.exec(licenseUrl);
+  const label = /^CC (BY|BY-SA) (1\.0|2\.0|2\.1|2\.5|3\.0|4\.0)$/.exec(license);
+  const deed = /^https:\/\/creativecommons\.org\/licenses\/(by|by-sa)\/(1\.0|2\.0|2\.1|2\.5|3\.0|4\.0)\/(?:([a-z]{2}|igo)\/)?(?:deed\.[a-z]{2}(?:[_-][A-Za-z]{2,4})?)?$/.exec(licenseUrl);
   // Ported deeds retain the exact license code/version. 4.0 is international;
-  // the intergovernmental port exists only at 3.0. Editors verify the source deed.
+  // 2.1 exists only in Japan; the intergovernmental port only at 3.0.
   return Boolean(label && deed && label[1].toLowerCase() === deed[1] && label[2] === deed[2]
+    && (deed[2] !== '2.1' || deed[3] === 'jp')
     && !(deed[3] && deed[2] === '4.0') && !(deed[3] === 'igo' && deed[2] !== '3.0'));
 }
 
@@ -90,6 +92,7 @@ export function normalizeExtraPhotos(input: unknown): ExtraPhoto[] {
       ...(typeof photo.guideTitle === 'string' && photo.guideTitle.trim() ? { guideTitle: photo.guideTitle.trim() } : {}),
       ...(typeof photo.originalTitle === 'string' && photo.originalTitle.trim() ? { originalTitle: photo.originalTitle.trim() } : {}),
       ...(photo.role === 'portrait' ? { role: photo.role, attributionNote: photo.attributionNote as string } : {}),
+      ...(photo.role === 'portrait' && photo.media === 'illustration' ? { media: 'illustration' as const } : {}),
     });
   }
   return photos;
@@ -112,8 +115,12 @@ function creditLink(label: string, url: string, className: string): HTMLAnchorEl
   return link;
 }
 
+export type PhotoCreditDescriptor = Pick<ExtraPhoto,
+  'url' | 'caption' | 'alt' | 'author' | 'sourceUrl' | 'licenseUrl' | 'width' | 'height' | 'attributionNote' | 'originalTitle'
+> & { license: string; media?: 'photo' | 'illustration' };
+
 /** Full attribution remains available without interrupting the descriptive caption. */
-export function createExtraPhoto(photo: ExtraPhoto): HTMLElement {
+export function createExtraPhoto(photo: PhotoCreditDescriptor): HTMLElement {
   const figure = document.createElement('figure');
   figure.className = 'pf-extra-photo';
   const image = document.createElement('img');
@@ -132,12 +139,12 @@ export function createExtraPhoto(photo: ExtraPhoto): HTMLElement {
   const credits = document.createElement('details');
   credits.className = 'pf-extra-credits';
   const summary = document.createElement('summary');
-  summary.textContent = '攝影出處';
+  summary.textContent = photo.media === 'illustration' ? '圖片出處' : '攝影出處';
   const provenance = document.createElement('p');
   provenance.className = 'pf-extra-provenance';
   const author = document.createElement('span');
   author.className = 'pf-extra-author';
-  author.textContent = `攝影：${photo.author}`;
+  author.textContent = `${photo.media === 'illustration' ? '作者' : '攝影'}：${photo.author}`;
   provenance.append(author, ' · ', creditLink(photo.originalTitle ? `原作：${photo.originalTitle}` : '照片來源', photo.sourceUrl, 'pf-extra-source'),
     ' · ', creditLink(photo.license, photo.licenseUrl, 'pf-extra-license'));
   credits.append(summary, provenance);

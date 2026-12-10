@@ -25,8 +25,8 @@ disclosure?.addEventListener('toggle', async () => {
   if (!list) return;
   rendered = true;
   try {
-    const [{ PREFECTURES }, { getPrefectureProfile }, { getExtraPhotos }] = await Promise.all([
-      import('./regions'), import('./prefecture-profiles'), import('./extra-photos'),
+    const [{ PREFECTURES }, { getPrefectureProfile }, { getExtraPhotos }, { getArticlePhotos, appendArticleRightsCredits }] = await Promise.all([
+      import('./regions'), import('./prefecture-profiles'), import('./extra-photos'), import('./article-photos'),
     ]);
     const items = document.createDocumentFragment();
     function add(place: string, title: string, author: string, source: string, licenseText: string, license?: string, attributionNote?: string, originalTitle?: string) {
@@ -39,12 +39,18 @@ disclosure?.addEventListener('toggle', async () => {
       if (attributionNote) li.append(` · ${attributionNote}`);
       if (licenseText.startsWith('CC BY-SA')) li.append(` · 本站照片沿用 ${licenseText}，依相同條款分享。`);
       items.append(li);
+      return li;
     }
     for (const pref of PREFECTURES) {
       const photo = getPrefectureProfile(pref.code).photo;
       if (photo) add(pref.zh, photo.alt, photo.credit, photo.creditUrl, '授權條款', photo.licenseUrl);
       for (const extra of getExtraPhotos(pref.code)) {
         add(pref.zh, extra.caption, extra.author, extra.sourceUrl, extra.license, extra.licenseUrl, extra.attributionNote, extra.originalTitle);
+      }
+      for (const article of getArticlePhotos(pref.code)) {
+        const p = article.photo;
+        const li = add(pref.zh, `${article.title}：${p.caption}`, p.author, p.sourceUrl, p.license, p.licenseUrl, p.attributionNote, p.originalTitle);
+        appendArticleRightsCredits(li, article);
       }
     }
     list.replaceChildren(items);

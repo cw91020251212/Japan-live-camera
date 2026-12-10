@@ -7,6 +7,7 @@ import { getPrefectureProfile } from '../src/prefecture-profiles';
 import { getExtraPhotos } from '../src/extra-photos';
 import { getLocalGuide } from '../src/local-guide-data';
 import sightPhotos from '../data/sight-photos.json';
+import articlePhotos from '../data/article-photos.json';
 
 const css = readFileSync(`${process.cwd()}/src/place-edition.css`, 'utf8');
 const pageCss = readFileSync(`${process.cwd()}/src/prefecture-page.css`, 'utf8');
@@ -49,9 +50,15 @@ describe('prefecture reading edition content and semantics', () => {
         ...(profile.photo ? [profile.photo.url] : []), ...extraPhotos.map(photo => photo.url),
       ])];
       // Preserve the canonical hero/gallery/person library; sight-bound scenery copies are separate reading contexts.
-      const originals = Array.from(page.querySelectorAll('img')).filter(image => !image.closest('.pf-sight-photo'));
+      const originals = Array.from(page.querySelectorAll('img')).filter(image => !image.closest('.pf-sight-photo, .pf-article-photo'));
       expect(originals.map(image => image.getAttribute('src')).sort()).toEqual(expectedPhotos.sort());
-      expect(page.querySelectorAll('.pf-sight-photo img')).toHaveLength(sightPhotos.filter(photo => photo.code === pref.code).length);
+      const expectedArticles = articlePhotos.filter(photo => photo.code === pref.code);
+      expect(Array.from(page.querySelectorAll('.pf-article-photo img'), image => image.getAttribute('src')).sort())
+        .toEqual(expectedArticles.map(article => article.photo.url).sort());
+      expect(page.querySelectorAll('.pf-sight-photo:not(.pf-article-photo) img')).toHaveLength(sightPhotos.filter(photo => photo.code === pref.code).length);
+      expect(page.querySelectorAll('.pf-sight-photo.pf-article-photo img')).toHaveLength(expectedArticles.filter(article => article.kind === 'sight').length);
+      expect(page.querySelectorAll('img')).toHaveLength(expectedPhotos.length + sightPhotos.filter(photo => photo.code === pref.code).length + expectedArticles.length);
+      expect(page.querySelector('.pf-hero .pf-article-photo, .pf-extra-gallery .pf-article-photo')).toBeNull();
       const hero = page.querySelector('.pf-hero')!;
       const lead = profile.photo ? undefined : extraPhotos[0];
       const peopleLead = lead && guide.items.some(item => ['people', 'athlete'].includes(item.category) && item.title === lead.guideTitle);
@@ -61,10 +68,25 @@ describe('prefecture reading edition content and semantics', () => {
         expect(figure.querySelector('img')?.nextElementSibling?.tagName).toBe('FIGCAPTION');
         expect(figure.querySelector('figcaption')?.textContent?.trim()).toBeTruthy();
         const article = figure.closest('.lg-item');
-        if (article) {
+        if (figure.matches('.pf-article-photo')) {
+          const expected = expectedArticles.find(item => figure.getAttribute('data-article-photo') === `${item.code}:${item.kind}:${item.title}`)!;
+          expect(expected).toBeDefined();
+          expect(figure.closest(expected.kind === 'guide' ? '.lg-item' : '.pf-sight')?.getAttribute('aria-label')).toBe(expected.title);
+          if (article) {
+            const item = guide.items.find(item => item.title === expected.title)!;
+            expect(['people', 'athlete']).not.toContain(item.category);
+            expect(figure.previousElementSibling).toBe(article.querySelector('.lg-item-text'));
+          } else expect(figure.previousElementSibling?.className).toBe('pf-sight-description');
+        } else if (article) {
           const item = guide.items.find(item => item.title === article.getAttribute('aria-label'))!;
           expect(['people', 'athlete']).toContain(item.category);
-          expect(figure.closest('details')).not.toBeNull();
+          expect(article.querySelectorAll('.lg-item-text')).toHaveLength(1);
+          expect(article.querySelectorAll('figure')).toHaveLength(new Set(extraPhotos.filter(photo => photo.guideTitle === item.title).map(photo => photo.url)).size);
+          const highlighted = guide.areas?.length ? item.area === 'statewide' : guide.items.indexOf(item) < 3;
+          if (highlighted) {
+            expect(article.closest('details, [hidden]')).toBeNull();
+            expect(article.closest(guide.areas?.length ? '.lg-highlights' : '.lg-highlight-list')).not.toBeNull();
+          } else expect(article.closest('details.lg-category')).not.toBeNull();
           expect(figure.closest('.pf-extra-gallery, .pf-hero')).toBeNull();
         } else expect(figure.closest('details, [hidden]')).toBeNull();
       });
@@ -78,7 +100,10 @@ describe('prefecture reading edition content and semantics', () => {
       expect(page.querySelector('iframe, video, canvas')).toBeNull();
       page.querySelectorAll<HTMLAnchorElement>('a[target="_blank"]').forEach(link => {
         expect(link.rel).toContain('noopener');
-        expect(link.getAttribute('aria-label')).toBeTruthy();
+        if (link.closest('.pf-article-rights, .pf-article-character-credit')) {
+          expect(link.textContent?.trim()).toBeTruthy();
+          expect(['使用條款', '角色使用條款']).toContain(link.textContent);
+        } else expect(link.getAttribute('aria-label')).toBeTruthy();
       });
       const category = page.querySelector<HTMLDetailsElement>('.lg-category');
       if (category) {

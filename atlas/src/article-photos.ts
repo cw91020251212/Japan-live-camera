@@ -1,0 +1,209 @@
+import articleJson from '../data/article-photos.json?raw';
+import guidesJson from '../data/local-guides.json?raw';
+import sightsJson from '../data/prefecture-sights.json?raw';
+import { createExtraPhoto, type PhotoCreditDescriptor } from './extra-photos';
+import { travelAnchor } from './travel-anchor';
+import './guide-inline-photos.css';
+
+export type ArticlePhoto = {
+  code: string;
+  kind: 'guide' | 'sight';
+  title: string;
+  photo: PhotoCreditDescriptor & { media?: 'photo' | 'illustration' };
+  rights: {
+    basis: 'open' | 'attribution' | 'official';
+    evidence: string;
+    termsUrl: string;
+    creditLine?: string;
+    characterRightsUrl?: string;
+    /** Explicit labelled record: 權利人：…；許可範圍：…；署名：… */
+    characterCredit?: string;
+    grantVerified?: boolean;
+  };
+};
+
+const guides = JSON.parse(guidesJson) as Record<string, { code: string; items: { title: string; category: string }[] }>;
+const sights = JSON.parse(sightsJson) as Record<string, { name: string }[]>;
+// Do not re-import an existing original under a different article filename.
+const existingOriginals = new Set<string>();
+const existingImages = new Set<string>();
+const existing = import.meta.glob<unknown>(['../data/extra-photos.json', '../data/prefecture-profile-photos.json', '../data/sight-photos.json'], { eager: true, import: 'default' });
+function indexExisting(value: unknown): void {
+  if (Array.isArray(value)) { value.forEach(indexExisting); return; }
+  if (!object(value)) return;
+  for (const key of ['sourceUrl', 'creditUrl']) {
+    const source = https(value[key]);
+    if (source) existingOriginals.add(source);
+  }
+  if (typeof value.url === 'string' && value.url.startsWith('/photos/')) existingImages.add(value.url);
+  Object.values(value).forEach(indexExisting);
+}
+Object.values(existing).forEach(indexExisting);
+function category(code: string, kind: ArticlePhoto['kind'], title: string): string | undefined {
+  if (kind === 'sight') return sights[code]?.filter(item => item.name === title).length === 1 ? 'sight' : undefined;
+  if (guides[code]?.code !== code) return undefined;
+  const matches = guides[code].items.filter(item => item.title === title);
+  return matches.length === 1 ? matches[0].category : undefined;
+}
+function object(value: unknown): value is Record<string, unknown> {
+  return Boolean(value && typeof value === 'object' && !Array.isArray(value));
+}
+function text(value: unknown): value is string { return typeof value === 'string' && Boolean(value.trim()); }
+function https(value: unknown): string | null {
+  if (!text(value) || /[\\\u0000-\u001f\u007f]/.test(value)) return null;
+  try {
+    const url = new URL(value);
+    return url.protocol === 'https:' && !url.username && !url.password ? url.href : null;
+  } catch { return null; }
+}
+function keys(value: Record<string, unknown>, allowed: readonly string[]): boolean {
+  return Object.keys(value).every(key => allowed.includes(key));
+}
+function characterCredit(value: unknown): value is string {
+  return text(value) && /^權利人：[^；\n]+；許可範圍：[^；\n]+；署名：[^；\n]+$/.test(value.trim())
+    && value.trim().split('；').every(part => Boolean(part.split('：').slice(1).join('：').trim()));
+}
+function pairedLicense(license: string, url: string, basis: ArticlePhoto['rights']['basis']): boolean {
+  if (basis === 'open') {
+    return license === 'CC0 1.0' && /^https:\/\/creativecommons\.org\/publicdomain\/zero\/1\.0\/(?:deed\.[a-z]{2}(?:[_-][A-Za-z]{2,4})?)?$/.test(url)
+      || license === '公有領域' && /^https:\/\/creativecommons\.org\/publicdomain\/mark\/1\.0\/(?:deed\.[a-z]{2}(?:[_-][A-Za-z]{2,4})?)?$/.test(url);
+  }
+  if (basis === 'official') return !/\bCC(?:0|\s|[-/])|creative\s+commons|公有領域|public\s*domain|\bPD\b/i.test(license);
+  const label = /^CC (BY|BY-SA) (1\.0|2\.0|2\.1|2\.5|3\.0|4\.0)$/.exec(license);
+  const deed = /^https:\/\/creativecommons\.org\/licenses\/(by|by-sa)\/(1\.0|2\.0|2\.1|2\.5|3\.0|4\.0)\/(?:([a-z]{2}|igo)\/)?(?:deed\.[a-z]{2}(?:[_-][A-Za-z]{2,4})?)?$/.exec(url);
+  return Boolean(label && deed && label[1].toLowerCase() === deed[1] && label[2] === deed[2]
+    // Historical 2.1 is Japan's port, not an unported/international version.
+    && (deed[2] !== '2.1' || deed[3] === 'jp')
+    && !(deed[3] && deed[2] === '4.0') && !(deed[3] === 'igo' && deed[2] !== '3.0'));
+}
+
+/** Only reviewed original works belong here. This validates records, not remote grants;
+ * editors must verify the original work, location and quoted permission before import. */
+export function normalizeArticlePhotos(input: unknown): ArticlePhoto[] {
+  if (!Array.isArray(input)) return [];
+  const result: ArticlePhoto[] = [];
+  const targets = new Set<string>();
+  const urls = new Set<string>();
+  const originals = new Set<string>();
+  for (const item of input) {
+    if (!object(item) || !keys(item, ['code', 'kind', 'title', 'photo', 'rights'])
+      || !text(item.code) || !/^(?:0[1-9]|[1-3][0-9]|4[0-7])$/.test(item.code)
+      || (item.kind !== 'guide' && item.kind !== 'sight') || !text(item.title)) continue;
+    const targetCategory = category(item.code, item.kind, item.title);
+    if (!targetCategory || targetCategory === 'people' || targetCategory === 'athlete') continue;
+    const p = item.photo;
+    const r = item.rights;
+    if (!object(p) || !object(r)
+      || !keys(p, ['url', 'caption', 'alt', 'author', 'sourceUrl', 'license', 'licenseUrl', 'attributionNote', 'originalTitle', 'width', 'height', 'media'])
+      || !keys(r, ['basis', 'evidence', 'termsUrl', 'creditLine', 'characterRightsUrl', 'characterCredit', 'grantVerified'])) continue;
+    if (!text(p.url) || !new RegExp(`^/photos/article-${item.code}-[a-z0-9]+(?:-[a-z0-9]+)*\\.(?:webp|jpg|png)$(?![\\s\\S])`).test(p.url)
+      || !['caption', 'alt', 'author', 'license'].every(key => text(p[key]))
+      || !['width', 'height'].every(key => typeof p[key] === 'number' && Number.isSafeInteger(p[key]) && (p[key] as number) > 0)
+      || !['open', 'attribution', 'official'].includes(r.basis as string) || !text(r.evidence)) continue;
+    if (['attributionNote', 'originalTitle'].some(key => p[key] !== undefined && !text(p[key]))
+      || p.media !== undefined && !['photo', 'illustration'].includes(p.media as string)
+      || r.creditLine !== undefined && !text(r.creditLine)
+      || r.grantVerified !== undefined && typeof r.grantVerified !== 'boolean') continue;
+    const sourceUrl = https(p.sourceUrl);
+    const licenseUrl = https(p.licenseUrl);
+    const termsUrl = https(r.termsUrl);
+    if (!sourceUrl || !licenseUrl || !termsUrl || !pairedLicense(p.license as string, licenseUrl, r.basis as ArticlePhoto['rights']['basis'])) continue;
+    if (p.license !== (p.license as string).trim() || existingOriginals.has(sourceUrl) || existingImages.has(p.url)) continue;
+    // Government/Commons hosts are not permission. Official grants need explicit review,
+    // a specific permission URL (not an unrelated license link), and the quoted evidence.
+    if (r.basis === 'official' && (r.grantVerified !== true || licenseUrl !== termsUrl || (new URL(termsUrl).pathname === '/' && new URL(termsUrl).hash !== '#terms'))) continue;
+    const needsCharacter = targetCategory === 'mascot' || r.characterRightsUrl !== undefined || r.characterCredit !== undefined;
+    const characterRightsUrl = https(r.characterRightsUrl);
+    if (needsCharacter && (!characterRightsUrl || !characterCredit(r.characterCredit))) continue;
+    const target = `${item.code}:${item.kind}:${item.title}`;
+    if (targets.has(target) || urls.has(p.url) || originals.has(sourceUrl)) continue;
+    targets.add(target); urls.add(p.url); originals.add(sourceUrl);
+    result.push({
+      code: item.code, kind: item.kind, title: item.title,
+      photo: { url: p.url, caption: (p.caption as string).trim(), alt: (p.alt as string).trim(),
+        author: (p.author as string).trim(), sourceUrl, license: p.license as string, licenseUrl,
+        width: p.width as number, height: p.height as number,
+        ...(p.attributionNote ? { attributionNote: (p.attributionNote as string).trim() } : {}),
+        ...(p.originalTitle ? { originalTitle: (p.originalTitle as string).trim() } : {}),
+        ...(p.media ? { media: p.media as 'photo' | 'illustration' } : {}) },
+      rights: { basis: r.basis as ArticlePhoto['rights']['basis'], evidence: r.evidence.trim(), termsUrl,
+        ...(r.creditLine ? { creditLine: (r.creditLine as string).trim() } : {}),
+        ...(needsCharacter ? { characterRightsUrl: characterRightsUrl!, characterCredit: (r.characterCredit as string).trim() } : {}),
+        ...(typeof r.grantVerified === 'boolean' ? { grantVerified: r.grantVerified } : {}) },
+    });
+  }
+  return result;
+}
+const photos = normalizeArticlePhotos(JSON.parse(articleJson));
+export function getArticlePhotos(code: string): ArticlePhoto[] {
+  return photos.filter(item => item.code === code).map(item => ({ ...item, photo: { ...item.photo }, rights: { ...item.rights } }));
+}
+function link(label: string, url: string): HTMLAnchorElement {
+  const a = document.createElement('a');
+  a.textContent = label; a.href = url; a.target = '_blank'; a.rel = 'noopener noreferrer external';
+  return a;
+}
+function appendCreditLine(parent: HTMLElement, item: ArticlePhoto): void {
+  if (!item.rights.creditLine) return;
+  const credit = document.createElement('p');
+  credit.className = 'pf-article-creditline';
+  credit.textContent = item.rights.creditLine;
+  parent.append(credit);
+}
+/** Shared by the article card and central provenance: never shorten character credits. */
+export function appendArticleRightsCredits(parent: HTMLElement, item: ArticlePhoto, includeCreditLine = true): void {
+  const rights = item.rights;
+  const note = document.createElement('p');
+  note.className = 'pf-article-rights';
+  // Evidence contains private editorial quotes, paths and verification notes, not reader copy.
+  note.append(link('使用條款', rights.termsUrl));
+  parent.append(note);
+  if (includeCreditLine) appendCreditLine(parent, item);
+  if (rights.characterRightsUrl && rights.characterCredit) {
+    const character = document.createElement('p');
+    character.className = 'pf-article-character-credit';
+    character.append(rights.characterCredit, ' · ', link('角色使用條款', rights.characterRightsUrl));
+    parent.append(character);
+  }
+}
+export function createArticlePhoto(item: ArticlePhoto): HTMLElement {
+  const figure = createExtraPhoto(item.photo);
+  figure.classList.add('pf-article-photo', 'lg-inline-photo');
+  figure.dataset.articlePhoto = `${item.code}:${item.kind}:${item.title}`;
+  const image = figure.querySelector('img')!;
+  image.className = 'lg-inline-image';
+  if (item.photo.media === 'illustration') {
+    figure.querySelector('summary')!.textContent = '圖片出處';
+    figure.querySelector('.pf-extra-author')!.textContent = `作者：${item.photo.author}`;
+  }
+  const caption = figure.querySelector('figcaption')!;
+  const disclosure = caption.querySelector('details')!;
+  // Mandatory source credit stays next to the image even while details are closed.
+  appendCreditLine(caption, item);
+  if (item.rights.creditLine) caption.insertBefore(caption.lastElementChild!, disclosure);
+  appendArticleRightsCredits(disclosure, item, false);
+  return figure;
+}
+/** Called inside renderItem, so the image follows this exact story, never the gallery. */
+export function appendGuideArticlePhoto(entry: HTMLElement, code: string, title: string, itemCategory: string, input: unknown = getArticlePhotos(code)): void {
+  if (category(code, 'guide', title) !== itemCategory || entry.getAttribute('aria-label') !== title) return;
+  const item = normalizeArticlePhotos(input).find(item => item.code === code && item.kind === 'guide' && item.title === title);
+  if (!item || entry.querySelector('.pf-article-photo')) return;
+  entry.querySelector('.lg-item-text')?.after(createArticlePhoto(item));
+}
+/** Independent post-mount hook; existing sight-owned photos always win. */
+export function bindSightArticlePhotos(page: HTMLElement, code: string, input: unknown = getArticlePhotos(code)): void {
+  for (const item of normalizeArticlePhotos(input)) {
+    if (item.code !== code || item.kind !== 'sight') continue;
+    const entries = Array.from(page.querySelectorAll<HTMLElement>('.pf-sight')).filter(entry =>
+      entry.getAttribute('aria-label') === item.title && entry.id === travelAnchor('sight', item.title));
+    if (entries.length !== 1 || entries[0].querySelector('.pf-sight-photo, .pf-article-photo')) continue;
+    const src = import.meta.env.BASE_URL + item.photo.url.slice(1);
+    if (Array.from(page.querySelectorAll('img')).some(image => image.getAttribute('src') === src)) continue;
+    const textNode = entries[0].querySelector('.pf-sight-description');
+    if (!textNode) continue;
+    const figure = createArticlePhoto(item);
+    figure.classList.add('pf-sight-photo');
+    textNode.after(figure);
+  }
+}

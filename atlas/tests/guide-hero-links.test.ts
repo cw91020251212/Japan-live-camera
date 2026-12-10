@@ -90,7 +90,8 @@ describe('actual original hero article allowlist', () => {
       expect(back.hasAttribute('target')).toBe(false);
       expect(jumps[0].hasAttribute('target')).toBe(false);
       expect(caption!.querySelectorAll('a[href^="#travel-guide-"]')).toHaveLength(1);
-      expect(entry.querySelectorAll('img')).toHaveLength(0);
+      // Article-owned imagery has its own exact inventory in place-edition.test.ts.
+      expect(Array.from(entry.querySelectorAll('img')).filter(image => !image.closest('.pf-article-photo'))).toHaveLength(0);
     } else expect(caption?.querySelector('a[href^="#travel-guide-"]') ?? null).toBeNull();
     uniqueIds(page);
   });
@@ -132,14 +133,16 @@ describe('actual original hero article allowlist', () => {
     sources.photos.mockReturnValue([extra, { ...extra }]);
     for (let index = 0; index < 2; index++) {
       const page = mount('01');
-      expect(page.querySelectorAll('img')).toHaveLength(1);
+      expect(page.querySelectorAll('.pf-hero img')).toHaveLength(1);
+      expect(page.querySelectorAll(`img[src="${original.url}"]`)).toHaveLength(1);
+      expect(Array.from(page.querySelectorAll('img')).filter(image => !image.closest('.pf-article-photo, .pf-sight-photo'))).toHaveLength(1);
       expect(page.querySelectorAll('.lg-item a[href="#travel-photo-main"]')).toHaveLength(1);
       const caption = page.querySelector<HTMLElement>('#travel-photo-main')!;
       const jump = page.querySelector<HTMLAnchorElement>('.lg-item a[href="#travel-photo-main"]')!;
       const back = caption.querySelector<HTMLAnchorElement>('a[href^="#travel-guide-"]')!;
       jump.click();
       await vi.waitFor(() => expect(document.activeElement).toBe(caption));
-      page.querySelector('img')!.dispatchEvent(new Event('error'));
+      page.querySelector('.pf-photo-image')!.dispatchEvent(new Event('error'));
       expect(document.activeElement).toBe(caption);
       expect(caption.closest('.pf-photo-text-only')).not.toBeNull();
       expect(caption.querySelector('.pf-credit.pf-external')?.getAttribute('href')).toBe(original.creditUrl);

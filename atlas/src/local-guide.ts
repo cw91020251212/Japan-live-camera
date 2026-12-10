@@ -1,3 +1,4 @@
+import mascotSourceImages from '../data/mascot-source-images.json';
 import { categoryName } from './local-guide-categories';
 import type { Prefecture } from './regions';
 import { getLocalGuide, type LocalGuide } from './local-guide-data';
@@ -5,6 +6,7 @@ import { createPronunciationPlayer, stopPronunciationWithin } from './pronunciat
 import { getTermPronunciation } from './pronunciation-terms';
 import { travelAnchor } from './travel-anchor';
 import { markTravelTarget } from './travel-target';
+import { appendGuideArticlePhoto } from './article-photos';
 import './local-guide.css';
 
 const REGION_NAMES: Record<string, string> = {
@@ -47,6 +49,7 @@ function renderItem(code: string, item: Item, source: (label: string, url: strin
   markTravelTarget(entry, travelAnchor('guide', item.title));
   entry.setAttribute('aria-label', clean(item.title));
   entry.append(node('h3', 'lg-item-title', clean(item.title)), node('p', 'lg-item-text', clean(item.text)));
+  appendGuideArticlePhoto(entry, code, clean(item.title), item.category);
   if (item.destination) entry.dataset.destination = 'true';
   if (clean(item.detail)) entry.append(node('p', 'lg-item-detail', `${categoryName(item.category)} · ${clean(item.detail)}`));
   const pronunciation = getTermPronunciation(code, clean(item.title));
@@ -68,6 +71,12 @@ function renderItem(code: string, item: Item, source: (label: string, url: strin
   const extraUrl = localGuideHttpsUrl(extra?.url);
   if (extraUrl && extraUrl !== localGuideHttpsUrl(item.url) && clean(extra?.sourceLabel)) {
     credit.append(' · ', source(clean(extra?.sourceLabel), extraUrl));
+  }
+  if (item.category === 'mascot') {
+    const imagePage = localGuideHttpsUrl((mascotSourceImages as Record<string, string>)[code]);
+    if (imagePage && imagePage !== extraUrl && imagePage !== localGuideHttpsUrl(item.url)) {
+      credit.append(' · ', citation('看官方角色圖片', imagePage));
+    }
   }
   entry.append(credit);
   return entry;

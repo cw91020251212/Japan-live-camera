@@ -12,6 +12,8 @@ for (let i = 0; i < args.length; i++) {
 normalizePagesBase(base);
 const checked = spawnSync(process.execPath, ['node_modules/typescript/bin/tsc', '--noEmit'], {stdio: 'inherit'});
 if (checked.status !== 0) process.exit(checked.status ?? 1);
+const photos = spawnSync(process.execPath, ['scripts/prepare-article-photos.mjs'], {stdio: 'inherit'});
+if (photos.status !== 0) process.exit(photos.status ?? 1);
 process.env.PAGES_RELEASE = '1';
 await build({base, build: {outDir, emptyOutDir: true}});
 console.log(`Pages artifact: ${outDir}; URL base: ${base}; ${base}map/all?pref=13#main`);

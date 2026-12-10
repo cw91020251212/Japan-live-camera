@@ -35,8 +35,10 @@ describe('people photos belong to their real articles, not the open gallery', ()
       const entry = findTravelTarget(page, `#${travelAnchor('guide', photo.guideTitle!)}`)!;
       const caption = findTravelTarget(page, `#${travelAnchor('photo', photo.caption)}`)!;
       expect(entry, photo.guideTitle).not.toBeNull();
+      expect(page.querySelectorAll(`[id="${entry.id}"]`)).toHaveLength(1);
       expect(entry.contains(caption)).toBe(true);
       expect(entry.querySelectorAll('.lg-item-text')).toHaveLength(1);
+      expect(entry.querySelectorAll('figure')).toHaveLength(new Set(photos.filter(candidate => candidate.guideTitle === photo.guideTitle).map(candidate => candidate.url)).size);
       const image = caption.closest('figure')!.querySelector('img')!;
       expect(image.getAttribute('src')).toBe(photo.url);
       expect(page.querySelectorAll(`img[src="${photo.url}"]`)).toHaveLength(1);
@@ -46,11 +48,22 @@ describe('people photos belong to their real articles, not the open gallery', ()
       expect(caption.querySelector('.pf-extra-license')?.getAttribute('href')).toBe(photo.licenseUrl);
       expect(caption.querySelector('.lg-inline-photo-note')).toBeNull();
       expect(entry.querySelector('a[href^="#travel-photo-"]')).toBeNull();
-      const details = entry.closest('details')!;
-      expect(details.open).toBe(false);
-      details.open = true; details.dispatchEvent(new Event('toggle'));
+      const item = guide.items.find(item => item.title === photo.guideTitle)!;
+      const highlighted = guide.areas?.length ? item.area === 'statewide' : guide.items.indexOf(item) < 3;
+      const details = entry.closest<HTMLDetailsElement>('details.lg-category');
+      if (highlighted) {
+        // Original opening topics (including Tottori's Mizuki story) stay visible.
+        expect(details).toBeNull();
+        expect(entry.closest('details, [hidden]')).toBeNull();
+        expect(entry.closest(guide.areas?.length ? '.lg-highlights' : '.lg-highlight-list')).not.toBeNull();
+      } else {
+        expect(details).not.toBeNull();
+        expect(details!.open).toBe(false);
+        details!.open = true; details!.dispatchEvent(new Event('toggle'));
+        expect(page.querySelectorAll(`img[src="${photo.url}"]`)).toHaveLength(1);
+        details!.open = false; details!.dispatchEvent(new Event('toggle'));
+      }
       expect(page.querySelectorAll(`img[src="${photo.url}"]`)).toHaveLength(1);
-      details.open = false; details.dispatchEvent(new Event('toggle'));
       expect(entry.contains(caption)).toBe(true);
     }
     const hero = getPrefectureProfile(code).photo;

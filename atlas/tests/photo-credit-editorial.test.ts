@@ -2,6 +2,10 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { createExtraPhoto, normalizeExtraPhotos, type ExtraPhoto } from '../src/extra-photos';
+import type { ArticlePhoto } from '../src/article-photos';
+import { PREFECTURES } from '../src/regions';
+
+const articlePhotos = JSON.parse(readFileSync('data/article-photos.json', 'utf8')) as ArticlePhoto[];
 
 const photo: ExtraPhoto = {
   code: '21', url: '/photos/extra-21-portrait.webp', caption: '岐阜出身の選手・大会での姿',
@@ -28,6 +32,41 @@ function readingText(root: Element): string {
     details.replaceChildren(...(summary ? [summary] : []));
   }
   return copy.textContent ?? '';
+}
+
+function expectExactDirectory(list: Element): void {
+  const rows = Array.from(list.children);
+  expect(rows).toHaveLength(1 + articlePhotos.length);
+  const expected = PREFECTURES.flatMap(pref => [
+    ...(pref.code === photo.code ? [{ place: pref.zh, title: photo.caption, photo, rights: undefined }] : []),
+    ...articlePhotos.filter(article => article.code === pref.code)
+      .map(article => ({ place: pref.zh, title: `${article.title}：${article.photo.caption}`, photo: article.photo, rights: article.rights })),
+  ]);
+  for (const [index, record] of expected.entries()) {
+    const row = rows[index];
+    const p = record.photo;
+    expect(row.tagName).toBe('LI');
+    expect(row.querySelector('strong')?.textContent).toBe(record.place);
+    expect(row.textContent).toContain(` — ${record.title}，`);
+    const links = Array.from(row.querySelectorAll('a'));
+    expect(links.filter(link => link.getAttribute('href') === p.sourceUrl && link.textContent === p.author)).toHaveLength(1);
+    expect(links.filter(link => link.getAttribute('href') === p.licenseUrl && link.textContent === p.license)).toHaveLength(1);
+    if (p.originalTitle) expect(row.textContent).toContain(`原作：${p.originalTitle}`);
+    if (p.attributionNote) expect(row.textContent).toContain(p.attributionNote);
+    if (p.license.startsWith('CC BY-SA')) expect(row.textContent).toContain('依相同條款分享');
+    if (record.rights) {
+      const rights = record.rights;
+      expect(Array.from(row.querySelectorAll('a')).find(link => link.textContent === '使用條款')?.getAttribute('href')).toBe(rights.termsUrl);
+      if (rights.creditLine) expect(row.textContent).toContain(rights.creditLine);
+      if (rights.characterCredit) expect(row.textContent).toContain(rights.characterCredit);
+      if (rights.characterRightsUrl) expect(row.querySelector(`a[href="${rights.characterRightsUrl}"]`)).not.toBeNull();
+      expect(row.textContent).not.toContain(rights.evidence);
+    }
+    row.querySelectorAll<HTMLAnchorElement>('a').forEach(link => {
+      expect(link.target).toBe('_blank');
+      expect(link.rel).toContain('noopener');
+    });
+  }
 }
 
 beforeEach(() => {
@@ -99,7 +138,7 @@ describe('quiet photography captions and accessible credits', () => {
     expect(list.children).toHaveLength(0);
     details.open = true;
     details.dispatchEvent(new Event('toggle'));
-    await vi.waitFor(() => expect(list.children).toHaveLength(1));
+    await vi.waitFor(() => expectExactDirectory(list));
     for (const exact of ['岐阜縣', photo.caption, photo.author, photo.originalTitle!, photo.attributionNote!, '依相同條款分享']) {
       expect(list.textContent).toContain(exact);
     }
@@ -107,6 +146,9 @@ describe('quiet photography captions and accessible credits', () => {
     expect(list.querySelector(`a[href="${photo.licenseUrl}"]`)?.textContent).toBe(photo.license);
     details.open = false;
     expect(readingText(document.querySelector('main')!)).not.toContain(photo.author);
+    details.open = true;
+    details.dispatchEvent(new Event('toggle'));
+    expectExactDirectory(list);
   });
 
   it('opens the county directory from its index/deep link', async () => {
@@ -114,7 +156,7 @@ describe('quiet photography captions and accessible credits', () => {
     await import('../src/photo-credits');
     const details = document.querySelector<HTMLDetailsElement>('#credit-prefectures')!;
     expect(details.open).toBe(true);
-    await vi.waitFor(() => expect(document.querySelectorAll('#prefecture-photo-credits li')).toHaveLength(1));
+    await vi.waitFor(() => expectExactDirectory(document.querySelector('#prefecture-photo-credits')!));
     details.open = false;
     window.dispatchEvent(new HashChangeEvent('hashchange'));
     expect(details.open).toBe(true);

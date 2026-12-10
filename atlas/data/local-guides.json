@@ -355,7 +355,7 @@
         "category": "mascot",
         "title": "キュンちゃん：戴鹿頭套的北海道觀光角色",
         "text": "キュンちゃん是北海道觀光機構用來宣傳全道旅遊魅力的觀光PR角色。牠其實是圓耳、小眼睛的蝦夷鼠兔，為掩飾膽小而戴上蝦夷鹿頭套；名字取自令人心動的「キュン」，各地換裝版本也屬同一角色。",
-        "sourceLabel": "北海道觀光機構「キュンちゃんの部屋」",
+        "sourceLabel": "北海道觀光機構「キュンちゃんの部屋」（看官方角色圖片）",
         "url": "https://www.visit-hokkaido.jp/kyuns-room/",
         "checkedOn": "2026-12-10",
         "detail": "全道觀光推廣",
@@ -774,7 +774,11 @@
         "sourceLabel": "宮城縣政府｜仙台・宮城観光PRキャラクター「むすび丸」",
         "url": "https://www.pref.miyagi.jp/site/sendaimiyagicp/musubimaru.html",
         "checkedOn": "2026-12-10",
-        "detail": "仙台・宮城觀光宣傳"
+        "detail": "仙台・宮城觀光宣傳",
+        "extraSource": {
+          "sourceLabel": "看官方角色圖片",
+          "url": "https://www.pref.miyagi.jp/site/sendaimiyagicp/musubimaru_howto.html"
+        }
       }
     ]
   },
@@ -877,7 +881,7 @@
         "category": "mascot",
         "title": "んだッチ：秋田的生剝鬼小機械人",
         "text": "「んだッチ」是秋田縣政府用來宣傳全縣魅力的官方角色，設定為從近未來而來的生剝鬼造型小機械人。它的職銜是「あきたPRキャプテン」，喜歡秋田方言，明明是機械人卻十分貪吃，這份反差也是辨識特色。",
-        "sourceLabel": "秋田縣政府：んだッチ自己介紹",
+        "sourceLabel": "秋田縣政府：んだッチ自己介紹（看官方角色圖片）",
         "url": "https://www.pref.akita.lg.jp/pages/archive/33524",
         "checkedOn": "2026-12-10",
         "detail": "秋田縣宣傳隊長",
@@ -987,7 +991,11 @@
         "sourceLabel": "山形縣觀光資訊網站「やまがたへの旅」：きてけろくん官方介紹",
         "url": "https://yamagatakanko.com/business/topics/detail_651.html",
         "checkedOn": "2026-12-10",
-        "detail": "山形縣觀光迎賓角色"
+        "detail": "山形縣觀光迎賓角色",
+        "extraSource": {
+          "sourceLabel": "看官方角色圖片",
+          "url": "https://yamagatakanko.com/photos/detail_330.html"
+        }
       }
     ]
   },
@@ -1087,7 +1095,7 @@
         "category": "mascot",
         "title": "キビタン：福島復興的黃色小鳥",
         "text": "キビタン是福島縣政府用來宣傳全縣魅力與現況的復興象徵角色。名字經公開徵集決定，造型取材自縣鳥「キビタキ」，黃色身體和圓溜溜的眼睛是辨識點，官方亦製作キビタン體操與舞蹈。",
-        "sourceLabel": "福島縣政府「キビタンの部屋」",
+        "sourceLabel": "福島縣政府「キビタンの部屋」（看官方角色圖片）",
         "url": "https://www.pref.fukushima.lg.jp/site/kibitanroom/kibitan-shokai.html",
         "checkedOn": "2026-12-10",
         "detail": "福島縣復興象徵",
@@ -1193,7 +1201,7 @@
         "category": "mascot",
         "title": "ふれあちゃん：以縣花玫瑰傳遞文化交流",
         "text": "ふれあちゃん以茨城縣花玫瑰為造型主題，重視人與文化的交流。原為2014年全國高中綜合文化祭茨城大會角色，2015年起由縣教育委員會及縣高中文化聯盟沿用；教育廣報的同名問答欄目也由她介紹縣內知識。",
-        "sourceLabel": "茨城縣教育委員會｜ふれあちゃん官方介紹",
+        "sourceLabel": "茨城縣教育委員會｜ふれあちゃん官方介紹（看官方角色圖片）",
         "url": "https://kyoiku.pref.ibaraki.jp/about/public-relations/furea/",
         "checkedOn": "2026-12-10",
         "detail": "茨城縣教育委員會及高中文化聯盟",
@@ -1642,7 +1650,7 @@
         "category": "mascot",
         "title": "チーバくん：側身就是千葉縣地圖",
         "text": "チーバくん自2011年起擔任千葉縣官方吉祥物，由縣政府用於活動、傳單及海報，宣傳全縣。這隻紅色的「不可思議生物」側身輪廓就是千葉縣地圖；設定中，面對未知事物時湧起的勇氣與熱情，會令身體發出紅光。",
-        "sourceLabel": "千葉縣政府「チーバくんの紹介」「チーバくんのプロフィール」",
+        "sourceLabel": "千葉縣政府「チーバくんの紹介」「チーバくんのプロフィール」（看官方角色圖片）",
         "url": "https://www.pref.chiba.lg.jp/kouhou/kids/chi-bakun/shoukai.html",
         "checkedOn": "2026-12-10",
         "detail": "千葉縣吉祥物",
@@ -1756,7 +1764,7 @@
         "category": "mascot",
         "title": "ゆりーと：東京都的體育推廣大使",
         "text": "ゆりーと以東京都的都民之鳥「ゆりかもめ」（紅嘴鷗）為造型原型，最初為スポーツ祭東京2013應援而誕生。賽事結束後，東京都繼續以它擔任「スポーツ推進大使」，推廣全都體育運動。",
-        "sourceLabel": "東京都體育推進本部：東京都スポーツ推進大使ゆりーと",
+        "sourceLabel": "東京都體育推進本部：東京都スポーツ推進大使ゆりーと（看官方角色圖片）",
         "url": "https://www.sports-tokyo-info.metro.tokyo.lg.jp/seisaku/yurito/index.html",
         "checkedOn": "2026-12-10",
         "detail": "東京都體育推廣大使"
@@ -2080,7 +2088,7 @@
         "category": "mascot",
         "title": "きときと君：富山方言命名的縣級吉祥物",
         "text": "富山縣政府以「元気とやまマスコット きときと君」推廣全縣觀光、體育及兒童體能活動。名字中的「きときと」是富山方言，意思是新鮮、充滿活力；它原為2010年體育康樂祭誕生，2011年獲知事任命延續服務。",
-        "sourceLabel": "富山縣政府廣報課・きときと君介紹",
+        "sourceLabel": "富山縣政府廣報課・きときと君介紹（看官方角色圖片）",
         "url": "https://www.pref.toyama.jp/1021/kensei/kouhou/public/kitokitokun.html",
         "checkedOn": "2026-12-10",
         "detail": "富山縣觀光與體育推廣"
@@ -2186,7 +2194,11 @@
         "sourceLabel": "石川縣政府・ひゃくまんさん介紹",
         "url": "https://www.pref.ishikawa.lg.jp/yukyaku/hyakumansan/index.html",
         "checkedOn": "2026-12-10",
-        "detail": "石川縣觀光推廣"
+        "detail": "石川縣觀光推廣",
+        "extraSource": {
+          "sourceLabel": "看官方角色圖片",
+          "url": "https://www.pref.ishikawa.lg.jp/yukyaku/hyakumansan/2024ivent/240923hakusantaisyoten.html"
+        }
       }
     ]
   },
@@ -2284,7 +2296,7 @@
         "category": "mascot",
         "title": "はぴりゅう與Dinoはぴねす：福井恐龍應援組",
         "text": "福井縣政府使用「はぴりゅう」與「Dinoはぴねす」這組恐龍角色，宣傳全縣並支持縣民交流活動，不只服務昔日國體賽事。領隊はぴりゅう的名字結合「はぴねす」（幸福）與「きょうりゅう」（恐龍），口頭禪是「はぴっ！」。",
-        "sourceLabel": "福井縣政府及角色官方網站：吉祥物介紹、プロフィール",
+        "sourceLabel": "福井縣政府及角色官方網站：吉祥物介紹、プロフィール（看官方角色圖片）",
         "url": "https://www.pref.fukui.lg.jp/doc/013710/happy-ryu/happy-ryu.html",
         "checkedOn": "2026-12-10",
         "detail": "福井縣吉祥物及其組合 · はぴりゅうと、Dinoはぴねす",
@@ -2399,7 +2411,7 @@
         "checkedOn": "2026-12-10",
         "detail": "山梨縣觀光推進機構",
         "extraSource": {
-          "sourceLabel": "山梨觀光推進機構：武田菱丸",
+          "sourceLabel": "山梨觀光推進機構：武田菱丸（看官方角色圖片）",
           "url": "https://www.yamanashi-kankou.jp/kankou/event/hishimaru_illustration.html"
         }
       }
@@ -2509,7 +2521,7 @@
         "checkedOn": "2026-12-10",
         "detail": "長野縣宣傳角色",
         "extraSource": {
-          "sourceLabel": "長野縣觀光誘客課",
+          "sourceLabel": "長野縣觀光誘客課（看官方角色圖片）",
           "url": "https://www.pref.nagano.lg.jp/kankoshin/arukumashinsei.html"
         }
       }
@@ -2727,7 +2739,7 @@
         "category": "mascot",
         "title": "ふじっぴー：富士山與駿河灣的藍色化身",
         "text": "「ふじっぴー」是靜岡縣政府用來宣傳縣內魅力及縣政資訊的形象角色，雖源自2003年體育大會，賽後已轉為全縣角色。外形取材自富士山，藍色身體代表駿河灣，翹起的臀部則模仿「しずおか」首字「し」。",
-        "sourceLabel": "靜岡縣官方：静岡県イメージキャラクター「ふじっぴー」のページ",
+        "sourceLabel": "靜岡縣官方：静岡県イメージキャラクター「ふじっぴー」のページ（看官方角色圖片）",
         "url": "https://www.pref.shizuoka.jp/kensei/information/fujippi/1005206.html",
         "checkedOn": "2026-12-10",
         "detail": "靜岡縣形象角色"
@@ -2837,7 +2849,7 @@
         "category": "mascot",
         "title": "ひでっち：愛知觀光的換裝角色",
         "text": "ひでっち是愛知縣官方觀光宣傳角色，由縣方用於「こってり愛知de首都圏」觀光推廣。它愛玩角色扮演，官方頁可見忍者、招財貓與髮髻裝扮；喜愛的食物包括味噌煮烏冬及鰻魚，帶出愛知飲食特色。",
-        "sourceLabel": "愛知縣官方觀光推廣網站「こってり愛知de首都圏」",
+        "sourceLabel": "愛知縣官方觀光推廣網站「こってり愛知de首都圏」（看官方角色圖片）",
         "url": "https://aichinow.pref.aichi.jp/kotteri/profile/index.html",
         "checkedOn": "2026-12-10",
         "detail": "愛知縣面向首都圈的觀光推廣"
@@ -2939,7 +2951,11 @@
         "sourceLabel": "三重縣體育推進課｜みえスポーツ応援マスコット「とこまる」",
         "url": "https://www.pref.mie.lg.jp/SPORTS/HP/m0011300154.htm",
         "checkedOn": "2026-12-10",
-        "detail": "三重縣體育應援"
+        "detail": "三重縣體育應援",
+        "extraSource": {
+          "sourceLabel": "看官方角色圖片",
+          "url": "https://www.pref.mie.lg.jp/SPORTS/HP/m0011300155.htm"
+        }
       }
     ]
   },
@@ -3157,7 +3173,7 @@
         "checkedOn": "2026-12-10",
         "detail": "京都府廣報監",
         "extraSource": {
-          "sourceLabel": "京都府廣報課管理的角色官方網站",
+          "sourceLabel": "京都府廣報課管理的角色官方網站（看官方角色圖片）",
           "url": "https://mayumaro.jp/"
         }
       }
@@ -3266,7 +3282,7 @@
         "category": "mascot",
         "title": "もずやん：大阪府的百舌鳥宣傳員",
         "text": "もずやん是大阪府政府的全府宣傳角色，職銜為「大阪府広報担当副知事」，負責向世界介紹大阪。造型以府鳥百舌鳥「もず」為原型，設定永遠13歲、最愛章魚燒，也兼任大阪產食品及大阪製品的宣傳角色。",
-        "sourceLabel": "大阪府政府",
+        "sourceLabel": "大阪府政府（看官方角色圖片）",
         "url": "https://www.pref.osaka.lg.jp/o070050/koho/character2/mozuyan_profile.html",
         "checkedOn": "2026-12-10",
         "detail": "大阪府廣報擔當副知事",
@@ -3378,7 +3394,11 @@
         "sourceLabel": "兵庫縣政府・「はばタン」のプロフィール",
         "url": "https://web.pref.hyogo.lg.jp/kk03/habatan_pro.html",
         "checkedOn": "2026-12-10",
-        "detail": "兵庫縣宣傳角色"
+        "detail": "兵庫縣宣傳角色",
+        "extraSource": {
+          "sourceLabel": "看官方角色圖片",
+          "url": "https://web.pref.hyogo.lg.jp/kk03/habatan_pose.html"
+        }
       }
     ]
   },
@@ -3486,7 +3506,7 @@
         "checkedOn": "2026-12-10",
         "detail": "奈良縣吉祥物",
         "extraSource": {
-          "sourceLabel": "延伸閱讀・pref.nara.lg.jp",
+          "sourceLabel": "延伸閱讀・pref.nara.lg.jp（看官方角色圖片）",
           "url": "https://www.pref.nara.lg.jp/n109/36906.html"
         }
       }
@@ -3596,7 +3616,7 @@
         "checkedOn": "2026-12-10",
         "detail": "和歌山縣宣傳角色",
         "extraSource": {
-          "sourceLabel": "延伸閱讀・pref.wakayama.lg.jp",
+          "sourceLabel": "延伸閱讀・pref.wakayama.lg.jp（看官方角色圖片）",
           "url": "https://www.pref.wakayama.lg.jp/prefg/000200/d00222375.html"
         }
       }
@@ -3707,7 +3727,7 @@
         "category": "mascot",
         "title": "トリピー：二十世紀梨化身",
         "text": "鳥取縣政府以「トリピー」作全縣宣傳吉祥物，造型取材自特產二十世紀梨。它原為1997年「山陰・夢みなと博覧会」而生，展會後繼續代表鳥取；另有環保、閱讀及防災等版本。",
-        "sourceLabel": "鳥取縣政府：トリピー大図鑑",
+        "sourceLabel": "鳥取縣政府：トリピー大図鑑（看官方角色圖片）",
         "url": "https://www.pref.tottori.lg.jp/toripictorial/",
         "checkedOn": "2026-12-10",
         "detail": "鳥取縣宣傳角色",
@@ -3821,7 +3841,7 @@
         "category": "mascot",
         "title": "しまねっこ：縣廳的黃色小屋",
         "text": "「しまねっこ」是島根縣觀光連盟用來宣傳全縣旅遊的官方角色，以黃色作形象色。縣廳的「しまねっこのお家」展示19市町村主題書本及「しまねっこ号」模型，把縣內特色藏進小屋。",
-        "sourceLabel": "しまねっこ官方網站：小屋展示及角色設計使用規定",
+        "sourceLabel": "しまねっこ官方網站：小屋展示及角色設計使用規定（看官方角色圖片）",
         "url": "https://www.kankou-shimane.com/shimanekko/topics/4604/",
         "checkedOn": "2026-12-10",
         "detail": "島根縣觀光角色",
@@ -3931,7 +3951,11 @@
         "sourceLabel": "岡山縣總合政策局公聽廣報課・角色官方網站",
         "url": "https://miryoku-harenokuni-okayama.jp/momo-ura/profile.html",
         "checkedOn": "2026-12-10",
-        "detail": "岡山縣吉祥物組合"
+        "detail": "岡山縣吉祥物組合",
+        "extraSource": {
+          "sourceLabel": "看官方角色圖片",
+          "url": "https://miryoku-harenokuni-okayama.jp/momo-ura/pose.html"
+        }
       }
     ]
   },
@@ -4029,7 +4053,7 @@
         "category": "mascot",
         "title": "ひろしま清盛：穿越時空的縣級觀光角色",
         "text": "「ひろしま清盛」原為大河劇《平清盛》的廣島縣宣傳企劃而誕生，現由縣政府用作全縣觀光推廣角色，使用與借用由廣島縣觀光連盟受理。辨識設定是18歲、於2011年跨越時空再來的青年，喜歡紅葉饅頭與瀨戶內海遊船。",
-        "sourceLabel": "廣島縣觀光課：ひろしま清盛使用及角色簡介",
+        "sourceLabel": "廣島縣觀光課：ひろしま清盛使用及角色簡介（看官方角色圖片）",
         "url": "https://www.pref.hiroshima.lg.jp/soshiki/78/charalogo.html",
         "checkedOn": "2026-12-10",
         "detail": "廣島縣觀光推廣"
@@ -4132,8 +4156,8 @@
         "category": "mascot",
         "title": "ちょるる：把「山口」放在頭上",
         "text": "ちょるる是山口縣政府的「山口県PR本部長」，負責宣傳全縣魅力，不只代表昔日國體。頭部化作「山」、臉部化作「口」，名字來自山口方言句尾的「ちょる」；綠、紅、橙三色分別傳達自然、歷史與美食。",
-        "sourceLabel": "山口縣政府",
-        "url": "https://choruru.jp/profile",
+        "sourceLabel": "山口縣政府（看官方角色圖片）",
+        "url": "https://choruru.jp/profile/",
         "checkedOn": "2026-12-10",
         "detail": "山口縣宣傳本部長",
         "extraSource": {
@@ -4356,7 +4380,7 @@
         "category": "mascot",
         "title": "親切な青鬼くん：香川迎客的溫柔青鬼",
         "text": "親切な青鬼くん是香川全縣觀光迎客的官方角色，由「わがかがわ観光推進協議会」用於宣傳與活動。它以童話《泣いた赤鬼》中幫助朋友的青鬼為原型，設定是被讚岐待客之心打動而留下，縣內車站與景點亦有紀念像。",
-        "sourceLabel": "香川縣觀光協會｜親切な青鬼くん介紹",
+        "sourceLabel": "香川縣觀光協會｜親切な青鬼くん介紹（看官方角色圖片）",
         "url": "https://www.my-kagawa.jp/aooni/feature/top/aooni",
         "checkedOn": "2026-12-10",
         "detail": "香川縣觀光迎賓角色",
@@ -4680,7 +4704,7 @@
         "category": "mascot",
         "title": "エコトン：拉麵碗裏的福岡縣吉祥物",
         "text": "エコトン是福岡縣官方吉祥物，亦獲任命為縣廣報部長；縣地球暖化防止活動推進中心會借出其布偶裝，用於環保教育。牠的碗以福岡豚骨拉麵為靈感，印有「ECO」標誌，尾巴則是鳴門卷，將地方飲食與環保主題連起來。",
-        "sourceLabel": "福岡縣地球暖化防止活動推進中心｜活動支援",
+        "sourceLabel": "福岡縣地球暖化防止活動推進中心｜活動支援（看官方角色圖片）",
         "url": "https://www.ecofukuoka.jp/center/5630.html",
         "checkedOn": "2026-12-10",
         "detail": "福岡縣廣報部長及環保宣傳",
@@ -4796,7 +4820,7 @@
         "category": "mascot",
         "title": "壺侍・壺にゃん：有田燒壺裏的觀光搭檔",
         "text": "佐賀縣觀光連盟以「壺侍」在國內外活動宣傳全縣觀光，搭檔「壺にゃん」是他的貓朋友。壺侍的辨識點是鬍子、武士髮髻與有田燒壺；設定中兩位因鑽進壺裏，從古代穿越到現代。",
-        "sourceLabel": "佐賀縣官方觀光網站「あそぼーさが」",
+        "sourceLabel": "佐賀縣官方觀光網站「あそぼーさが」（看官方角色圖片）",
         "url": "https://www.asobo-saga.jp/articles/detail/58ebfd45-8e7b-4976-989c-9376e3f4f615",
         "checkedOn": "2026-12-10",
         "detail": "佐賀縣觀光推廣搭檔",
@@ -4908,7 +4932,7 @@
         "checkedOn": "2026-12-10",
         "detail": "長崎縣宣傳角色組合",
         "extraSource": {
-          "sourceLabel": "延伸閱讀・pref.nagasaki.jp",
+          "sourceLabel": "延伸閱讀・pref.nagasaki.jp（看官方角色圖片）",
           "url": "https://www.pref.nagasaki.jp/bunrui/kenseijoho/koho/johohashin/ganba-ranba/design/"
         }
       }
@@ -5010,7 +5034,7 @@
         "category": "mascot",
         "title": "熊本熊（くまモン）：紅面頰的熊本宣傳員",
         "text": "くまモン是熊本縣政府用來宣傳全縣魅力的官方角色，職銜為「営業部長兼しあわせ部長」，向各地介紹熊本美食與自然。黑色大身軀配上紅面頰是辨識標記；官方設定不靠說話，而以手勢和全身動作表達情緒。",
-        "sourceLabel": "熊本縣政府",
+        "sourceLabel": "熊本縣政府（看官方角色圖片）",
         "url": "https://kumamon-land.jp/looks/detail/baeb47b0-2112-43c3-a282-9a7df62dc2ca",
         "checkedOn": "2026-12-10",
         "detail": "熊本縣宣傳角色",
@@ -5124,7 +5148,7 @@
         "category": "mascot",
         "title": "めじろん：大分縣的應援團鳥",
         "text": "めじろん由大分縣政府用於縣內外宣傳，官方職銜是「大分県応援団\"鳥\"」，也為居民活動與兒童成長打氣。牠有黃綠色羽毛、白色眼圈和手製頭帶。",
-        "sourceLabel": "大分縣政府・めじろん官方個人檔案",
+        "sourceLabel": "大分縣政府・めじろん官方個人檔案（看官方角色圖片）",
         "url": "https://www.pref.oita.jp/site/mejiron/profile.html",
         "checkedOn": "2026-12-10",
         "detail": "大分縣應援角色"
@@ -5241,7 +5265,7 @@
         "checkedOn": "2026-12-10",
         "detail": "宮崎縣象徵角色組合 · みやざき犬（ひぃくん・むぅちゃん・かぁくん）",
         "extraSource": {
-          "sourceLabel": "宮崎縣觀光推進課",
+          "sourceLabel": "宮崎縣觀光推進課（看官方角色圖片）",
           "url": "https://www.pref.miyazaki.lg.jp/kanko-suishin/kanko/miryoku/20161210154134.html"
         }
       }
@@ -5346,7 +5370,7 @@
         "category": "mascot",
         "title": "ぐりぶーファミリー：鹿兒島的黑豚宣傳家族",
         "text": "ぐりぶーファミリー是鹿兒島縣政府的官方宣傳角色組，包含ぐりぶー、さくら與孩子們，用來推廣全縣魅力。主角ぐりぶー以「かごしま黒豚」和豐富自然為造型意象，縣方亦提供家族的觀光版圖案。",
-        "sourceLabel": "鹿兒島縣：かごしまPRキャラクター「ぐりぶーファミリー」の使用について",
+        "sourceLabel": "鹿兒島縣：かごしまPRキャラクター「ぐりぶーファミリー」の使用について（看官方角色圖片）",
         "url": "https://www.pref.kagoshima.jp/af08/kankou/greboo.html",
         "checkedOn": "2026-12-10",
         "detail": "鹿兒島縣宣傳角色家族",
@@ -5460,7 +5484,7 @@
         "category": "mascot",
         "title": "花笠マハエ・マハ朗：沖繩觀光拍檔",
         "text": "花笠マハエ與マハ朗是沖繩觀光會議局使用的沖繩觀光宣傳大使，在海內外活動及迎賓場合推廣全縣。マハエ之名來自春末吹來、被視為帶來幸福的「真南風」；マハ朗則設定為從夏威夷來到沖繩的伙伴。",
-        "sourceLabel": "沖繩觀光コンベンションビューロー｜花笠マハエ・マハ朗",
+        "sourceLabel": "沖繩觀光コンベンションビューロー｜花笠マハエ・マハ朗（看官方角色圖片）",
         "url": "https://www.ocvb.or.jp/activities/mahae",
         "checkedOn": "2026-12-10",
         "detail": "沖繩觀光會議局觀光宣傳大使組合",

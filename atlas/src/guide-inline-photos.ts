@@ -1,6 +1,7 @@
 import { createExtraPhoto, type ExtraPhoto } from './extra-photos';
 import { getLocalGuide } from './local-guide-data';
 import { findTravelTarget } from './travel-target';
+import { bindSightArticlePhotos } from './article-photos';
 import './guide-inline-photos.css';
 
 type PortraitSubject = { subject: string; sourceUrl?: string; photoUrl?: string };
@@ -22,6 +23,7 @@ function https(value: unknown): string | null {
  * Scenery retains its canonical hero/gallery and progressive, ID-free reading copies.
  * External portraits remain links; only existing credited photos are embedded. */
 export function bindGuideInlinePhotos(page: HTMLElement, code: string, photos: readonly ExtraPhoto[], portraitData: PersonPortraits | undefined = portraits): () => void {
+  bindSightArticlePhotos(page, code);
   bindings.get(page)?.();
   const win = page.ownerDocument.defaultView;
   if (!win) return () => {};

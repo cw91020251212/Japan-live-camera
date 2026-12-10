@@ -44,6 +44,27 @@ describe('portrait-only attribution licenses', () => {
     expect(accepted({ license, licenseUrl })[0]).toMatchObject({ license, licenseUrl });
   });
 
+  it('accepts historical 2.1 only as the Japan port, without expanding license types or portrait roles', () => {
+    for (const code of ['BY', 'BY-SA']) {
+      const license = `CC ${code} 2.1`;
+      const base = `https://creativecommons.org/licenses/${code.toLowerCase()}/2.1/`;
+      for (const suffix of ['jp/', 'jp/deed.en', 'jp/deed.ja', 'jp/deed.zh_TW']) {
+        const licenseUrl = base + suffix;
+        expect(accepted({ license, licenseUrl })[0]).toMatchObject({ license, licenseUrl });
+      }
+      for (const suffix of ['', 'de/', 'igo/', 'deed.en', 'jp/?x=1', 'jp/#credit']) {
+        expect(accepted({ license, licenseUrl: base + suffix })).toEqual([]);
+      }
+      const licenseUrl = base + 'jp/';
+      expect(accepted({ license: `CC ${code} 2.0`, licenseUrl })).toEqual([]);
+      expect(accepted({ license: `${license} JP`, licenseUrl })).toEqual([]);
+      expect(accepted({ license, licenseUrl, role: undefined, guideTitle: undefined })).toEqual([]);
+    }
+    for (const code of ['BY-NC', 'BY-ND', 'BY-NC-SA', 'BY-NC-ND']) {
+      expect(accepted({ license: `CC ${code} 2.1`, licenseUrl: `https://creativecommons.org/licenses/${code.toLowerCase()}/2.1/jp/` })).toEqual([]);
+    }
+  });
+
   it('allows both people and athlete categories from the existing raw guide in the same county', () => {
     for (const category of ['people', 'athlete']) {
       const guideTitle = guides['13'].items.find(item => item.category === category)!.title;

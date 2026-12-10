@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import type { ExtraPhoto } from '../src/extra-photos';
 import { PREFECTURE_PROFILES } from '../src/prefecture-profiles.generated';
 import { PREFECTURES } from '../src/regions';
+import articlePhotos from '../data/article-photos.json';
 
 const sources = vi.hoisted(() => ({ profile: vi.fn(), photos: vi.fn() }));
 vi.mock('../src/prefecture-profiles', () => ({ getPrefectureProfile: sources.profile }));
@@ -24,7 +25,15 @@ const second: ExtraPhoto = { ...photo, url: '/photos/extra-13-coast.webp', capti
   license: '公有領域', licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/', width: 800, height: 1200 };
 const original = { url: '/photos/original.webp', alt: '原有主圖', credit: '原有作者', creditUrl: 'https://commons.wikimedia.org/wiki/File:Original.jpg' };
 let root: HTMLElement;
-const mount = () => mountPrefecture(root, { cameras: [], doors: [] }, pref);
+const extraScope = ':is(.pf-hero, .pf-extra-gallery)';
+const mount = () => {
+  mountPrefecture(root, { cameras: [], doors: [] }, pref);
+  const expected = articlePhotos.filter(article => article.code === pref.code);
+  expect(Array.from(root.querySelectorAll('.pf-article-photo img'), image => image.getAttribute('src')).sort())
+    .toEqual(expected.map(article => import.meta.env.BASE_URL + article.photo.url.slice(1)).sort());
+  expect(root.querySelectorAll('.pf-article-photo')).toHaveLength(expected.length);
+  expect(root.querySelector('.pf-hero .pf-article-photo, .pf-extra-gallery .pf-article-photo')).toBeNull();
+};
 
 beforeEach(() => {
   root = document.createElement('main');
@@ -42,15 +51,15 @@ describe('additional prefecture scenery', () => {
     expect(root.querySelector('.pf-extra-image')?.getAttribute('src')).toBe('/machiatlas/photos/extra-13-scenery.webp');
     expect(photo.url).toBe('/photos/extra-13-scenery.webp');
     expect(normalizeExtraPhotos([photo])[0].url).toBe(photo.url);
-    expect(root.querySelector('.pf-extra-source')?.getAttribute('href')).toBe(photo.sourceUrl);
+    expect(root.querySelector('.pf-extra-gallery .pf-extra-source')?.getAttribute('href')).toBe(photo.sourceUrl);
   });
 
   it('renders a single caption and collapsed photographer, source and license beneath each image', () => {
     mount();
     expect(root.querySelector('.pf-extra-gallery')?.previousElementSibling).toBe(root.querySelector('.pf-sights'));
-    expect(root.querySelectorAll('.pf-extra-photo')).toHaveLength(2);
+    expect(root.querySelectorAll('.pf-extra-gallery .pf-extra-photo')).toHaveLength(2);
     expect(root.querySelector('.pf-photo-image')?.getAttribute('src')).toBe(original.url);
-    const figures = Array.from(root.querySelectorAll<HTMLElement>('.pf-extra-photo'));
+    const figures = Array.from(root.querySelectorAll<HTMLElement>('.pf-extra-gallery .pf-extra-photo'));
     for (const [index, record] of [photo, second].entries()) {
       const figure = figures[index];
       const image = figure.querySelector('img')!;
@@ -99,7 +108,7 @@ describe('additional prefecture scenery', () => {
     sources.profile.mockReturnValue({ ...PREFECTURE_PROFILES['13'] });
     sources.photos.mockReturnValue([photo]);
     mount();
-    expect(root.querySelectorAll('.pf-extra-photo')).toHaveLength(1);
+    expect(root.querySelectorAll(':is(.pf-hero, .pf-extra-gallery) .pf-extra-photo')).toHaveLength(1);
     expect(root.querySelector('.pf-extra-gallery, #pf-extra-title')).toBeNull();
   });
 
@@ -108,7 +117,7 @@ describe('additional prefecture scenery', () => {
     sources.photos.mockReturnValue([]);
     mount();
     expect(root.querySelector('.pf-hero.pf-hero-text')).not.toBeNull();
-    expect(root.querySelector('.pf-extra-gallery, .pf-extra-photo')).toBeNull();
+    expect(root.querySelector('.pf-extra-gallery, .pf-hero .pf-extra-photo')).toBeNull();
   });
 
   it('does not duplicate a new photograph already used as the supplied hero', () => {
@@ -123,7 +132,9 @@ describe('additional prefecture scenery', () => {
     sources.profile.mockReturnValue({ intro: '自訂旅遊資料', sourceUrl: 'https://example.jp/', sourceName: '自訂來源' });
     mount();
     expect(sources.photos).not.toHaveBeenCalled();
-    expect(root.querySelector('figure, img')).toBeNull();
+    expect(root.querySelector('.pf-extra-gallery')).toBeNull();
+    expect(root.querySelector(`${extraScope} :is(figure, img)`)).toBeNull();
+    expect(root.querySelectorAll('img:not(.lg-inline-image)')).toHaveLength(0);
   });
 
   it('retains exactly one camera action scoped to the current prefecture and directory context', () => {
@@ -134,7 +145,7 @@ describe('additional prefecture scenery', () => {
     expect(links[0].getAttribute('href')).toBe('/map/kanto?pref=13&area=kanto&find=%E6%9D%B1%E4%BA%AC');
     expect(root.querySelector('.pf-extra-gallery')?.textContent).not.toContain('LIVE CAM');
     mount();
-    expect(root.querySelectorAll('.pf-extra-photo')).toHaveLength(2);
+    expect(root.querySelectorAll('.pf-extra-gallery .pf-extra-photo')).toHaveLength(2);
     expect(root.querySelectorAll('.pf-page')).toHaveLength(1);
   });
 
@@ -181,9 +192,9 @@ describe('additional-photo data boundary', () => {
     const hostile = '<img src=x onerror=alert(1)>';
     sources.photos.mockReturnValue([{ ...photo, caption: hostile, author: hostile }]);
     mount();
-    expect(root.querySelector('.pf-extra-place')?.textContent).toBe(hostile);
-    expect(root.querySelector('.pf-extra-author')?.textContent).toBe(`攝影：${hostile}`);
-    expect(root.querySelectorAll('.pf-extra-photo img')).toHaveLength(1);
+    expect(root.querySelector('.pf-extra-gallery .pf-extra-place')?.textContent).toBe(hostile);
+    expect(root.querySelector('.pf-extra-gallery .pf-extra-author')?.textContent).toBe(`攝影：${hostile}`);
+    expect(root.querySelectorAll('.pf-extra-gallery .pf-extra-photo img')).toHaveLength(1);
     expect(root.querySelector('script, img[onerror]')).toBeNull();
   });
 });

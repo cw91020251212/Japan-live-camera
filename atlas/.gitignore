@@ -3,3 +3,20 @@ dist
 dist-pages
 __pycache__/
 *.pyc
+
+# Web publication rights only: fetch the verified originals at build time.
+/public/photos/article-01-7e06ed0c4288.jpg
+/public/photos/article-01-76569a02c8c5.jpg
+/public/photos/article-01-c6fa207e56f2.jpg
+/public/photos/article-01-6242bd51422b.jpg
+/public/photos/article-01-0d27e8184101.jpg
+/public/photos/article-01-5a555f3742d4.jpg
+/public/photos/article-01-b8abd0fdbd46.jpg
+/public/photos/article-01-0ddc22da2425.jpg
+/public/photos/article-26-2aad68661e33.jpg
+/public/photos/article-26-5670807acdf1.jpg
+/public/photos/article-45-9c67444896c5.jpg
+/public/photos/article-45-fa98ab8111a2.jpg
+/public/photos/article-45-5eae81410767.jpg
+/public/photos/article-45-47b97e3bcecb.jpg
+/public/photos/article-45-3ad1a35edda1.jpg

@@ -15,9 +15,10 @@ describe('Hokkaido regional visitor guide', () => {
   it('shows four named areas with direct, sourced travel guidance; each place appears only once', () => {
     const view = renderLocalGuide(pref, guide)!;
     expect(guide.areas?.map(a => a.id)).toEqual(['central', 'south', 'north', 'east']);
-    expect(view.querySelectorAll('details')).toHaveLength(4);
+    const categories = view.querySelectorAll<HTMLDetailsElement>('details.lg-category');
+    expect(categories).toHaveLength(4);
     for (const [i, area] of guide.areas!.entries()) {
-      const section = view.querySelectorAll('details')[i];
+      const section = categories[i];
       expect(section.open).toBe(false);
       expect(section.querySelector('summary')!.textContent).toContain(area.title);
       expect(section.querySelector('.lg-area-intro a')!.getAttribute('href')).toBe(area.url);
@@ -49,7 +50,8 @@ describe('Hokkaido regional visitor guide', () => {
       history.replaceState({}, '', '/places/01/#' + anchor);
       const view = renderLocalGuide(pref, guide)!; document.body.replaceChildren(view);
       const dispose = bindTravelTargets(document.body, view);
-      expect(view.querySelectorAll('details[open]')).toHaveLength(1);
+      expect(view.querySelectorAll('details.lg-category[open]')).toHaveLength(1);
+      expect(view.querySelector(`#travel-area-${id}`)!.closest<HTMLDetailsElement>('details.lg-category')!.open).toBe(true);
       expect(document.activeElement?.id).toBe(anchor);
       dispose();
     }
