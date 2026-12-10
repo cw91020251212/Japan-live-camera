@@ -107,13 +107,15 @@ describe('nationwide heritage interaction',()=>{
     const moves=state.map.fitBounds.mock.calls.length;
     toggle.focus();toggle.click();
     expect(frame.classList.contains('is-fullscreen')).toBe(true);
-    expect(toggle.textContent).toBe('退出全螢幕');expect(toggle.getAttribute('aria-pressed')).toBe('true');
+    expect(toggle.textContent?.trim()).toBe('');expect(toggle.getAttribute('aria-label')).toBe('退出全螢幕');expect(toggle.getAttribute('aria-pressed')).toBe('true');
+    expect(toggle.querySelectorAll('svg')).toHaveLength(2);
     expect(toggle.getAttribute('aria-controls')).toBe(mapElement?.id);
     expect(state.map.invalidateSize).toHaveBeenCalledWith({pan:true});
     expect(state.map.scrollWheelZoom.enable).toHaveBeenCalledOnce();
     expect(root.querySelector('.wh-controls')?.hasAttribute('inert')).toBe(true);
     toggle.click();
-    expect(frame.classList.contains('is-fullscreen')).toBe(false);expect(toggle.textContent).toBe('全螢幕');
+    expect(frame.classList.contains('is-fullscreen')).toBe(false);expect(toggle.textContent?.trim()).toBe('');expect(toggle.getAttribute('aria-label')).toBe('全螢幕');
+    expect(toggle.querySelectorAll('svg')).toHaveLength(2);
     expect(root.querySelector('.wh-map')).toBe(mapElement);expect(state.cluster.layers).toEqual(markers);
     expect(state.map.fitBounds).toHaveBeenCalledTimes(moves);expect(state.map.setView).not.toHaveBeenCalled();
     expect(state.map.scrollWheelZoom.disable).toHaveBeenCalledOnce();

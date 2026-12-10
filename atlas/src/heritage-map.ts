@@ -29,7 +29,7 @@ export function mountHeritage(root:HTMLElement,params:URLSearchParams,data:Herit
     <label>排列<select class="wh-order"><option value="early">按列入年份（由早到近）</option><option value="late">按列入年份（由近到早）</option></select></label><button type="button" class="wh-reset">日本全圖</button></div>
     <p class="wh-status" role="status" aria-live="polite" aria-atomic="true"></p>
     <div class="wh-workspace"><div class="wh-map-column"><div class="wh-map-frame"><div class="wh-map" id="wh-interactive-map" role="region" aria-label="日本世界遺產互動地圖" aria-describedby="wh-map-help"></div>
-    <button type="button" class="wh-fullscreen" aria-controls="wh-interactive-map" aria-pressed="false">全螢幕</button></div>
+    <button type="button" class="wh-fullscreen" data-icon-only aria-label="全螢幕" aria-controls="wh-interactive-map" aria-pressed="false"><svg class="wh-expand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 9 3 3m0 5V3h5M15 9l6-6m-5 0h5v5M9 15l-6 6m0-5v5h5M15 15l6 6m-5 0h5v-5"/></svg><svg class="wh-collapse" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 3 6 6m-5 0h5V4M21 3l-6 6m0-5v5h5M3 21l6-6m-5 0h5v5M21 21l-6-6m0 5v-5h5"/></svg></button></div>
     <p class="wh-note" id="wh-map-help"><span class="wh-legend-cultural">● 文化遺產</span> <span class="wh-legend-natural">● 自然遺產</span>。數字為聚合地點數；點數字可按名稱選取其中地點，或用加減鍵放大。位置相同的地點也可逐一選取。</p>
     <p class="wh-note">標記為本地組成地點的代表位置，並非整項遺產的邊界。可拖動、雙指或加減鍵縮放。</p></div>
     <div class="wh-reading"><section class="wh-selection" aria-label="選取遺產詳情"><p>選地圖標記或下方目錄，查看遺產與各縣介紹。</p></section>

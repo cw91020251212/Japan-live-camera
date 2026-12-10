@@ -1,20 +1,33 @@
 .wh-map-frame { position: relative; }
 .wh-fullscreen {
   position: absolute;
-  top: 12px;
-  right: 12px;
+  top: 10px;
+  right: 10px;
   z-index: 1000;
-  min-height: 44px;
-  padding: 9px 12px;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: 32px;
+  height: 32px;
+  min-width: 32px;
+  min-height: 32px;
+  max-width: 32px;
+  max-height: 32px;
+  padding: 0;
   border: 1px solid #83988c;
-  border-radius: 12px;
+  border-radius: 4px;
   background: #fff;
   color: #243c34;
-  font: inherit;
-  font-weight: 700;
+  font-size: 0;
+  line-height: 1;
   cursor: pointer;
   box-shadow: 0 1px 5px #23382e30;
 }
+/* Keep the touch target generous without covering more of the visible map. */
+.wh-fullscreen::before { content: ""; position: absolute; inset: -6px; }
+.wh-fullscreen svg { display: block; width: 18px; height: 18px; pointer-events: none; }
+.wh-fullscreen[aria-pressed="false"] .wh-collapse,
+.wh-fullscreen[aria-pressed="true"] .wh-expand { display: none; }
 .wh-map-frame.is-fullscreen .wh-map {
   height: 100%;
   min-height: 0;
@@ -23,8 +36,8 @@
   border-radius: 0;
 }
 .wh-map-frame.is-fullscreen .wh-fullscreen {
-  top: max(12px, env(safe-area-inset-top));
-  right: max(12px, env(safe-area-inset-right));
+  top: max(10px, env(safe-area-inset-top));
+  right: max(10px, env(safe-area-inset-right));
 }
 .wh-map-frame.is-fullscreen .leaflet-top { top: env(safe-area-inset-top); }
 .wh-map-frame.is-fullscreen .leaflet-bottom { bottom: env(safe-area-inset-bottom); }

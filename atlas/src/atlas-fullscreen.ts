@@ -20,7 +20,10 @@ export function bindAtlasFullscreen(
 
   function label() {
     toggle.classList.add('pa-fullscreen');
-    toggle.textContent = active ? '退出全螢幕' : '全螢幕';
+    const name = active ? '退出全螢幕' : '全螢幕';
+    if (!toggle.hasAttribute('data-icon-only')) toggle.textContent = name;
+    toggle.setAttribute('aria-label', name);
+    toggle.title = name;
     toggle.setAttribute('aria-pressed', String(active));
   }
   function listen(target: EventTarget, type: string, listener: EventListener, capture = false) {
