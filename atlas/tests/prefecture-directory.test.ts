@@ -17,6 +17,8 @@ describe('seven north-to-south prefecture chapters',()=>{
   [7,7,9,7,5,4,8].forEach((count,index)=>{
    expect(root.querySelector('h3')!.textContent).toBe(CHAPTERS[index].label);
    expect(links()).toHaveLength(count);
+   expect(root.textContent).not.toMatch(/全國主題|47 都道府縣吉祥物|各地運動員/);
+   expect(root.querySelector('.chapter-content')!.nextElementSibling).toBe(root.querySelector('.chapter-navigation'));
    links().forEach(a=>{const u=new URL(a.href);expect(u.pathname).toMatch(/^\/places\/\d{2}$/);expect(u.searchParams.get('area')).toBe(CHAPTERS[index].id);seen.push(u.pathname.slice(-2));});
    if(index<6)next().click();
   });
