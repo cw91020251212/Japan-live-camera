@@ -1,5 +1,6 @@
 /* A document viewport, not screen.width/height: embedded maps fill their frame. */
-html body .pa-sheet.pa-sheet.pa-sheet.is-fullscreen {
+html body .pa-sheet.pa-sheet.pa-sheet.is-fullscreen,
+html body .wh-map-frame.wh-map-frame.wh-map-frame.is-fullscreen {
   position: fixed !important;
   inset: 0 !important;
   width: 100% !important;

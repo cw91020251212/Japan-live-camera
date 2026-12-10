@@ -6,7 +6,9 @@ import {HERITAGE_DATA, filterHeritageSites, heritageKindLabel, type HeritageData
 import {createHeritageDetails} from './heritage-details';
 import {PREFECTURES} from './regions';
 import {escapeHtml as esc} from './ui';
+import {bindAtlasFullscreen} from './atlas-fullscreen';
 import './heritage.css';
+import './heritage-fullscreen.css';
 
 const mounted=new WeakMap<HTMLElement,()=>void>();
 export function mountHeritage(root:HTMLElement,params:URLSearchParams,data:HeritageData=HERITAGE_DATA):void {
@@ -26,7 +28,8 @@ export function mountHeritage(root:HTMLElement,params:URLSearchParams,data:Herit
     <label>都道府縣<select class="wh-pref"><option value="">全日本</option>${PREFECTURES.map(p=>`<option value="${p.code}">${esc(p.zh)}</option>`).join('')}</select></label>
     <label>排列<select class="wh-order"><option value="early">按列入年份（由早到近）</option><option value="late">按列入年份（由近到早）</option></select></label><button type="button" class="wh-reset">日本全圖</button></div>
     <p class="wh-status" role="status" aria-live="polite" aria-atomic="true"></p>
-    <div class="wh-workspace"><div class="wh-map-column"><div class="wh-map" role="region" aria-label="日本世界遺產互動地圖" aria-describedby="wh-map-help"></div>
+    <div class="wh-workspace"><div class="wh-map-column"><div class="wh-map-frame"><div class="wh-map" id="wh-interactive-map" role="region" aria-label="日本世界遺產互動地圖" aria-describedby="wh-map-help"></div>
+    <button type="button" class="wh-fullscreen" aria-controls="wh-interactive-map" aria-pressed="false">全螢幕</button></div>
     <p class="wh-note" id="wh-map-help"><span class="wh-legend-cultural">● 文化遺產</span> <span class="wh-legend-natural">● 自然遺產</span>。數字為聚合地點數；點數字可按名稱選取其中地點，或用加減鍵放大。位置相同的地點也可逐一選取。</p>
     <p class="wh-note">標記為本地組成地點的代表位置，並非整項遺產的邊界。可拖動、雙指或加減鍵縮放。</p></div>
     <div class="wh-reading"><section class="wh-selection" aria-label="選取遺產詳情"><p>選地圖標記或下方目錄，查看遺產與各縣介紹。</p></section>
@@ -131,6 +134,11 @@ export function mountHeritage(root:HTMLElement,params:URLSearchParams,data:Herit
   sort.addEventListener('change',()=>{order=sort.value;render(false);});
   get<HTMLButtonElement>('.wh-reset').addEventListener('click',national);
   render();if(selected&&selectedPlace)choose(selected,selectedPlace,false);
+  const frame=get<HTMLElement>('.wh-map-frame');
+  const stopFullscreen=bindAtlasFullscreen(frame,get<HTMLButtonElement>('.wh-fullscreen'),()=>{
+    map.invalidateSize({pan:true});
+    if(frame.classList.contains('is-fullscreen'))map.scrollWheelZoom.enable();else map.scrollWheelZoom.disable();
+  },()=>map.closePopup());
   const resize=typeof ResizeObserver!=='undefined'?new ResizeObserver(()=>map.invalidateSize({pan:false})):undefined;
-  resize?.observe(get('.wh-map'));mounted.set(root,()=>{resize?.disconnect();map.remove();});
+  resize?.observe(get('.wh-map'));mounted.set(root,()=>{stopFullscreen();resize?.disconnect();map.remove();});
 }

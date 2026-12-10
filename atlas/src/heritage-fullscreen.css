@@ -1,0 +1,32 @@
+.wh-map-frame { position: relative; }
+.wh-fullscreen {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 1000;
+  min-height: 44px;
+  padding: 9px 12px;
+  border: 1px solid #83988c;
+  border-radius: 12px;
+  background: #fff;
+  color: #243c34;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 1px 5px #23382e30;
+}
+.wh-map-frame.is-fullscreen .wh-map {
+  height: 100%;
+  min-height: 0;
+  max-height: none;
+  border: 0;
+  border-radius: 0;
+}
+.wh-map-frame.is-fullscreen .wh-fullscreen {
+  top: max(12px, env(safe-area-inset-top));
+  right: max(12px, env(safe-area-inset-right));
+}
+.wh-map-frame.is-fullscreen .leaflet-top { top: env(safe-area-inset-top); }
+.wh-map-frame.is-fullscreen .leaflet-bottom { bottom: env(safe-area-inset-bottom); }
+.wh-map-frame.is-fullscreen .leaflet-left { left: env(safe-area-inset-left); }
+.wh-map-frame.is-fullscreen .leaflet-right { right: env(safe-area-inset-right); }
