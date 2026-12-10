@@ -6,6 +6,8 @@ export type CameraScenePhoto = {
   ids: string[];
   file: string;
   caption: string;
+  width?: number;
+  height?: number;
   kind: 'scene' | 'camera' | 'aerial';
   author: string;
   license: string;
@@ -39,6 +41,9 @@ export function normalizeCameraScenePhotos(input: unknown): CameraScenePhoto[] {
     if (!ids.length) continue;
     ids.forEach(id => seen.add(id));
     photos.push({ ids: [...new Set(ids)], file: item.file, caption: (item.caption as string).trim(),
+      ...(typeof item.width === 'number' && Number.isSafeInteger(item.width) && item.width > 0
+        && typeof item.height === 'number' && Number.isSafeInteger(item.height) && item.height > 0
+        ? {width: item.width, height: item.height} : {}),
       kind: item.kind as CameraScenePhoto['kind'], author: (item.author as string).trim(),
       license: (item.license as string).trim(), source: item.source, licenseUrl: item.licenseUrl });
   }
@@ -63,6 +68,8 @@ export function createCameraScenePhoto(camera: Pick<Camera, 'id' | 'name' | 'hid
     photo.kind === 'camera' ? '鏡頭硬照（非即時）' : '場景參考相（非即時）';
   image.alt = `${camera.name}：${label}；${photo.caption}`;
   image.loading = 'lazy'; image.decoding = 'async'; image.referrerPolicy = 'no-referrer';
+  // Give lazy images their real aspect ratio before any network bytes arrive.
+  if (photo.width && photo.height) { image.width = photo.width; image.height = photo.height; }
   image.src = `${import.meta.env.BASE_URL}photos/camera-scenes/${photo.file}`;
   const caption = document.createElement('figcaption');
   const title = document.createElement('p');

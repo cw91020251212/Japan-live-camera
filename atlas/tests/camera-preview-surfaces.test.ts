@@ -76,6 +76,17 @@ describe('truthful reviewed photos on every existing preview entry', () => {
     for (const [kind, label] of [['scene', '場景參考相（非即時）'], ['camera', '鏡頭硬照（非即時）']])
       expect(createCameraScenePhoto(link, normalizeCameraScenePhotos([{ ...photo, kind }]))!.textContent).toContain(label);
   });
+  it('reserves the actual size of each real local scene before a lazy request starts', () => {
+    const rows = normalizeCameraScenePhotos(JSON.parse(readFileSync('data/camera-scene-photos.json', 'utf8')));
+    const credits = JSON.parse(readFileSync('docs/camera-scene-sources.json', 'utf8')) as { file: string; width: number; height: number }[];
+    expect(rows.length).toBeGreaterThan(0);
+    for (const row of rows) {
+      const dimensions = credits.find(credit => credit.file === row.file)!;
+      const img = createCameraScenePhoto({ ...link, id: row.ids[0] }, [row])!.querySelector('img')!;
+      expect([img.width, img.height]).toEqual([dimensions.width, dimensions.height]);
+      expect(img.loading).toBe('lazy');
+    }
+  });
   it('homepage full camera list shows link-only, unconsented images and invalid video local previews; dead YouTube falls back once', () => {
     home();
     const rows = root.querySelectorAll('.match-row');
