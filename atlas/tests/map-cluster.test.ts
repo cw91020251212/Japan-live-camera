@@ -3,7 +3,7 @@ import L from 'leaflet';
 import { readFileSync } from 'node:fs';
 import { afterEach, beforeEach, describe, expect, it, vi, type MockInstance } from 'vitest';
 import { mountMap } from '../src/map-page';
-import { clusterCameras, isNearbyCameraGroup } from '../src/map-cluster';
+import { clusterCameras } from '../src/map-cluster';
 import { createClusterYoutubePreview } from '../src/map-cluster-preview';
 import { setSourceMode } from '../src/memory';
 import { PREFECTURES } from '../src/regions';
@@ -47,9 +47,6 @@ describe('map cluster membership', () => {
   it('uses visible catalog order, stable ID dedupe, exact membership, excluding hidden rows', () => {
     const rows = [video, { ...video, id: 'hidden', hidden: true }, members[1], video, members[2]];
     expect(clusterCameras(rows, [members[1].id, video.id, video.id, 'hidden', 'missing']).map(camera => camera.id)).toEqual([video.id, members[1].id]);
-    expect(isNearbyCameraGroup([video], () => 0)).toBe(false);
-    expect(isNearbyCameraGroup(members, () => 0)).toBe(true);
-    expect(isNearbyCameraGroup(members.slice(0, 2), () => 5001)).toBe(false);
   });
 });
 
@@ -117,44 +114,55 @@ describe('original Leaflet grouped previews', () => {
     open('camera-1'); expect(root.querySelectorAll('.ma-cluster-row')).toHaveLength(42);
     expect(root.querySelector('.ma-cluster-list')?.textContent).not.toContain('鏡頭 0');
   });
-  it('preserves geographic zoom for distant sets rather than opening a huge regional list', () => {
-    const second = { ...video, id: 'remote', latitude: 40, longitude: 140 };
+  it.each(['click', 'touch', 'Enter', 'Space'])('opens distant multi-prefecture members in original order with %s, without map changes', activation => {
+    const second: Camera = { ...video, id: 'remote', name: '遠方鏡頭', place: '遠方地點', prefectureJa: '岩手県', prefectureZh: '岩手縣', latitude: 40, longitude: 140 };
     mountMap(root, { cameras: [video, second], doors: [] }, 'all', null);
     map().setView([38, 139], 3, { animate: false });
-    const marker = cluster().getLayers()[0] as L.Marker;
-    const parent = cluster().getVisibleParent(marker) as L.MarkerCluster;
-    expect(parent).toBeInstanceOf(L.MarkerCluster);
-    const fit = vi.spyOn(map(), 'fitBounds');
-    parent.getElement()!.click();
-    expect(fit).toHaveBeenCalledWith(parent.getBounds(), expect.objectContaining({ padding: L.point(32, 32), animate: false }));
-    expect(root.querySelector<HTMLElement>('.ma-cluster-panel')!.hidden).toBe(true);
+    const parent = cluster().getVisibleParent(cluster().getLayers()[0] as L.Marker) as L.MarkerCluster;
+    const opener = parent.getElement()!;
+    const before = map().getCenter(), zoom = map().getZoom();
+    const fit = vi.spyOn(map(), 'fitBounds'), view = vi.spyOn(map(), 'setView');
+    const spider = vi.spyOn(L.MarkerCluster.prototype, 'spiderfy');
+    expect(opener.title).not.toContain('或放大位置');
+    if (activation === 'Enter') opener.dispatchEvent(new KeyboardEvent('keypress', { key: 'Enter', keyCode: 13, bubbles: true, cancelable: true }));
+    else if (activation === 'Space') opener.dispatchEvent(new KeyboardEvent('keydown', { key: ' ', bubbles: true, cancelable: true }));
+    else if (activation === 'touch') cluster().fire('click', { layer: parent, originalEvent: new MouseEvent('click') });
+    else opener.click();
+    expect(Array.from(root.querySelectorAll<HTMLElement>('.ma-cluster-row')).map(row => row.dataset.cameraId)).toEqual([video.id, second.id]);
+    expect(root.querySelector('.ma-cluster-title')).toBe(document.activeElement);
+    const places = root.querySelectorAll('.ma-cluster-place');
+    expect(places[0].textContent).toContain(video.prefectureZh);
+    expect(places[1].textContent).toContain('岩手縣');
+    expect(places[1].textContent).toContain('遠方地點');
+    close();
+    expect(fit).not.toHaveBeenCalled(); expect(view).not.toHaveBeenCalled(); expect(spider).not.toHaveBeenCalled();
+    expect(map().getZoom()).toBe(zoom); expect(map().project(map().getCenter(), zoom).distanceTo(map().project(before, zoom))).toBeLessThan(1);
+    expect(document.activeElement).toBe(opener);
+    expect(window.scrollTo).toHaveBeenCalledWith(0, 0);
+    expect(root.querySelector('.leaflet-control-zoom-in')).not.toBeNull();
   });
-  it('keeps every broad Gunma subgroup reachable at 320px before opening all 14 genuine members', () => {
+  it('opens the original broad Gunma group of 16 in one activation at 320px without fitting or splitting', () => {
     vi.spyOn(HTMLElement.prototype, 'clientWidth', 'get').mockReturnValue(320);
     mountMap(root, actual, 'kanto', null, gunma);
     map().setView([36.5, 138.8], 8, { animate: false });
     const marker = cluster().getLayers().find(layer => (layer as L.Marker & { cameraId?: string }).cameraId === video.id) as L.Marker;
     const parent = cluster().getVisibleParent(marker) as L.MarkerCluster;
-    expect(parent.getChildCount()).toBeGreaterThan(14);
-    parent.getElement()!.click();
-    expect(root.querySelector<HTMLElement>('.ma-cluster-panel')!.hidden).toBe(true);
-    for (const child of parent.getAllChildMarkers()) {
-      const point = map().latLngToContainerPoint(child.getLatLng());
-      expect(point.x).toBeGreaterThanOrEqual(31);
-      expect(point.x).toBeLessThanOrEqual(289);
-      expect(point.y).toBeGreaterThanOrEqual(31);
-      expect(point.y).toBeLessThanOrEqual(469);
-    }
+    expect(parent.getChildCount()).toBe(16);
+    const expected = clusterCameras(actual.cameras, parent.getAllChildMarkers().map(marker => (marker as L.Marker & { cameraId: string }).cameraId));
+    const fit = vi.spyOn(map(), 'fitBounds'), view = vi.spyOn(map(), 'setView');
     open();
-    expect(Array.from(root.querySelectorAll('.ma-cluster-row')).map(row => (row as HTMLElement).dataset.cameraId)).toEqual(members.map(camera => camera.id));
+    expect(Array.from(root.querySelectorAll<HTMLElement>('.ma-cluster-row')).map(row => row.dataset.cameraId)).toEqual(expected.map(camera => camera.id));
+    expect(root.querySelector('.ma-cluster-title')?.textContent).toBe('本組 16 個鏡頭');
+    close(); expect(fit).not.toHaveBeenCalled(); expect(view).not.toHaveBeenCalled();
   });
-  it('opens complete broad membership if a padded fit cannot make geographic zoom progress', () => {
-    mountMap(root, actual, 'kanto', null, gunma);
-    map().setView([36.5, 138.8], 8, { animate: false });
-    vi.spyOn(map(), 'getBoundsZoom').mockReturnValue(map().getZoom());
-    open();
-    expect(root.querySelectorAll('.ma-cluster-row').length).toBeGreaterThan(14);
-    expect(Array.from(root.querySelectorAll<HTMLElement>('.ma-cluster-row')).filter(row => members.some(camera => camera.id === row.dataset.cameraId))).toHaveLength(14);
+  it.each([5, 6, 120])('opens all %i original members regardless of group count', count => {
+    const cameras = Array.from({ length: count }, (_, i): Camera => ({ ...video, id: `count-${i}`, name: `鏡頭 ${i}`, latitude: video.latitude + i * .00001 }));
+    mountMap(root, { cameras, doors: [] }, 'all', null);
+    map().setView([video.latitude, video.longitude], 12, { animate: false });
+    const fit = vi.spyOn(map(), 'fitBounds'), view = vi.spyOn(map(), 'setView');
+    open('count-0');
+    expect(Array.from(root.querySelectorAll<HTMLElement>('.ma-cluster-row')).map(row => row.dataset.cameraId)).toEqual(cameras.map(camera => camera.id));
+    close(); expect(fit).not.toHaveBeenCalled(); expect(view).not.toHaveBeenCalled();
   });
   it('uses one group image consent, preserves signed original URLs and remembered official/image preferences, never counts links as previews', () => {
     const photo: Camera = { ...video, id: 'photo', name: '來源圖片', kind: 'image', embedUrl: null, pageUrl: 'https://example.jp/camera', mediaUrl: 'https://example.jp/cam.jpg?sig=keep%2Fthis', refreshSeconds: 60 };
@@ -207,7 +215,7 @@ describe('snapshot source safety and finite fallback', () => {
     const image = frame.querySelector<HTMLImageElement>('img')!;
     expect(image.src).toContain('/hqdefault_live.jpg');
     image.dispatchEvent(new Event('error')); expect(image.src).toContain('/hqdefault.jpg');
-    expect(frame.textContent).toBe('影片封面');
+    expect(frame.textContent).toBe('影片封面（非即時）');
     image.dispatchEvent(new Event('error')); expect(image.src).toContain('/mqdefault.jpg');
     image.dispatchEvent(new Event('error')); expect(image.hasAttribute('src')).toBe(false);
     expect(image.hidden).toBe(true); expect(frame.textContent).toBe('未有合適實景相');

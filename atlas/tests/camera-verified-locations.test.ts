@@ -1,0 +1,102 @@
+// @vitest-environment jsdom
+import L from 'leaflet';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { mountMap } from '../src/map-page';
+import { verifiedLocationFor } from '../src/camera-verified-locations';
+import type { Camera } from '../src/classify';
+
+vi.hoisted(() => Object.defineProperty(SVGSVGElement.prototype, 'createSVGRect', { configurable: true, value: () => ({}) }));
+vi.mock('../data/camera-verified-locations.json', () => ({ default: [{ ids: ['verified'], latitude: 36.2, longitude: 138.9, label: '已核實觀景地點' }] }));
+const camera: Camera = { id: 'verified', name: '鏡頭一', place: '群馬', prefectureJa: '群馬県', prefectureZh: '群馬縣', regionId: 'kanto', category: 'tourism', kind: 'link', latitude: 36.5, longitude: 138.5, pageUrl: 'https://example.jp/', mediaUrl: null, embedUrl: null, provider: '來源', refreshSeconds: null, hidden: false };
+let root: HTMLElement;
+let map: L.Map;
+let cluster: L.MarkerClusterGroup;
+beforeEach(() => {
+  localStorage.clear(); history.replaceState({}, '', '/map/kanto?q=群馬');
+  root = document.createElement('main'); document.body.append(root);
+  vi.spyOn(HTMLElement.prototype, 'clientWidth', 'get').mockReturnValue(320);
+  vi.spyOn(HTMLElement.prototype, 'clientHeight', 'get').mockReturnValue(500);
+  vi.spyOn(window, 'scrollTo').mockImplementation(() => {});
+  const maps = vi.spyOn(L, 'map'), clusters = vi.spyOn(L, 'markerClusterGroup');
+  mountMap(root, { cameras: [camera, { ...camera, id: 'unverified', name: '鏡頭二' }], doors: [] }, 'kanto', null);
+  map = maps.mock.results.at(-1)!.value; cluster = clusters.mock.results.at(-1)!.value;
+  map.setView([36.5, 138.5], 10, { animate: false });
+});
+afterEach(async () => { root.replaceChildren(); await Promise.resolve(); root.remove(); vi.restoreAllMocks(); vi.unstubAllGlobals(); });
+function open(): void {
+  const parent = cluster.getVisibleParent(cluster.getLayers()[0] as L.Marker) as L.MarkerCluster;
+  parent.getElement()!.click();
+}
+function locate(): void { root.querySelector<HTMLButtonElement>('.ma-location-button')!.click(); }
+
+describe('verified subject locations only', () => {
+  it('fails closed for missing, invalid or ambiguous records without a camera-coordinate fallback', () => {
+    expect(verifiedLocationFor('unverified')).toBeNull();
+    expect(verifiedLocationFor('verified')?.latitude).toBe(36.2);
+    const valid = { ids: ['a'], latitude: 35, longitude: 139, label: '地點' };
+    expect(verifiedLocationFor('a', [valid])).toEqual(valid);
+    for (const data of [null, [], [{ ...valid, latitude: NaN }], [{ ...valid, longitude: 181 }], [{ ...valid, label: '' }], [valid, valid]]) expect(verifiedLocationFor('a', data)).toBeNull();
+  });
+  it('never moves on group click and adds only one optional verified row button', () => {
+    const view = vi.spyOn(map, 'setView'), fit = vi.spyOn(map, 'fitBounds');
+    open();
+    expect(root.querySelectorAll('.ma-cluster-row')).toHaveLength(2);
+    expect(root.querySelectorAll('.ma-location-button')).toHaveLength(1);
+    expect(root.querySelector('.ma-verified-location-marker')).toBeNull();
+    expect(view).not.toHaveBeenCalled(); expect(fit).not.toHaveBeenCalled();
+    const url = location.href;
+    const memoryWrite = vi.spyOn(Storage.prototype, 'setItem');
+    locate();
+    expect(map.getCenter().lat).toBeCloseTo(36.2); expect(map.getCenter().lng).toBeCloseTo(138.9);
+    expect(map.getZoom()).toBe(10);
+    expect(root.querySelectorAll('.ma-verified-location-marker')).toHaveLength(1);
+    expect(map.getPane('verified-location')!.style.zIndex).toBe('690');
+    expect(root.querySelector('.ma-location-controls')?.textContent).toContain('非鏡頭安裝位置');
+    expect(root.querySelector('.ma-location-return')?.textContent).toBe('返回本組 2 個鏡頭');
+    expect(location.href).toBe(url); expect(memoryWrite).not.toHaveBeenCalled();
+  });
+  it('retains exact full group nodes, scroll and original zoom through return and keyboard Escape', () => {
+    open();
+    const panel = root.querySelector<HTMLElement>('.ma-cluster-panel')!;
+    const row = root.querySelector<HTMLElement>('.ma-cluster-row')!;
+    panel.scrollTop = 123;
+    locate(); map.setZoom(13);
+    root.querySelector<HTMLButtonElement>('.ma-location-return')!.click();
+    expect(panel.hidden).toBe(false); expect(panel.scrollTop).toBe(123);
+    expect(root.querySelector('.ma-cluster-row')).toBe(row);
+    expect(root.querySelectorAll('.ma-cluster-row')).toHaveLength(2);
+    expect(map.getZoom()).toBe(10); expect(map.getCenter().lat).toBeCloseTo(36.5);
+    expect(document.activeElement).toBe(row.querySelector('.ma-location-button'));
+    expect(root.querySelector('.ma-verified-location-marker')).toBeNull();
+    locate();
+    root.querySelector('.ma-location-return')!.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }));
+    expect(panel.hidden).toBe(false); expect(root.querySelector('.ma-verified-location-marker')).toBeNull();
+    expect(root.querySelector('.ma-cluster-header button')?.textContent).toBe('返回地圖');
+  });
+  it('closes mobile modal only for explicit location action and restores its scroll and full snapshot', () => {
+    vi.stubGlobal('matchMedia', () => ({ matches: true }));
+    Object.defineProperty(HTMLDialogElement.prototype, 'showModal', { configurable: true, value() { this.setAttribute('open', ''); } });
+    Object.defineProperty(HTMLDialogElement.prototype, 'close', { configurable: true, value() { this.removeAttribute('open'); } });
+    open();
+    const sheet = root.querySelector<HTMLDialogElement>('.ma-panel-host')!;
+    expect(sheet.open).toBe(true); sheet.scrollTop = 234;
+    locate(); expect(sheet.open).toBe(false);
+    expect(root.querySelector<HTMLElement>('.ma-location-controls')!.hidden).toBe(false);
+    root.querySelector<HTMLButtonElement>('.ma-location-return')!.click();
+    expect(sheet.open).toBe(true); expect(sheet.scrollTop).toBe(234);
+    expect(sheet.querySelectorAll('.ma-cluster-row')).toHaveLength(2);
+  });
+  it('clears highlight on return-to-map, filters and remount without orphan overlays', () => {
+    open(); locate(); root.querySelector<HTMLButtonElement>('.ma-location-clear')!.click();
+    expect(root.querySelector('.ma-verified-location-marker')).toBeNull();
+    expect(root.querySelectorAll('.ma-cluster-row')).toHaveLength(0);
+    expect(map.getCenter().lat).toBeCloseTo(36.5);
+    open(); locate();
+    root.querySelector<HTMLButtonElement>('.ma-filter')!.click();
+    expect(root.querySelector('.ma-verified-location-marker')).toBeNull();
+    open(); locate();
+    mountMap(root, { cameras: [], doors: [] }, 'all', null);
+    expect(root.querySelector('.ma-verified-location-marker')).toBeNull();
+    expect(root.querySelector<HTMLElement>('.ma-location-controls')!.hidden).toBe(true);
+  });
+});

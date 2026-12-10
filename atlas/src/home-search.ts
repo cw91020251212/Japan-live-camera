@@ -1,6 +1,7 @@
 import type { Catalog } from './catalog';
 import { officialWatchUrl, prefersOfficialYoutube } from './youtube-preference';
 import { createYoutubePoster } from './youtube-poster';
+import { createCameraScenePhoto } from './camera-scene-photos';
 import { icon, escapeHtml as esc, mapHref, search, displayName, kindLabel } from './ui';
 import { travelPassageHref } from './travel-anchor';
 
@@ -63,18 +64,29 @@ export function mountHomeSearch(root: HTMLElement, catalog: Catalog,
       '<div class="no-result">找不到相符鏡頭。可改用縣名或較短的地名，例如「東京」。</div>'}`;
     cameraGroup.querySelectorAll<HTMLElement>('.match-row').forEach((row, index) => {
       const camera = visible[index];
-      if (camera.kind !== 'video') return;
       const poster = createYoutubePoster(camera, 'list');
-      if (!poster) return;
+      const showScene = () => {
+        const scene = createCameraScenePhoto(camera);
+        if (!scene) return;
+        scene.classList.add('ma-camera-scene-list');
+        // Credits remain separate from the camera's navigation link.
+        row.prepend(scene);
+        poster?.replaceWith(rowIcon);
+        rowLink.classList.remove('has-poster');
+      };
+      const rowIcon = row.querySelector<HTMLElement>('.match-icon')!;
+      const rowLink = row.querySelector<HTMLAnchorElement>('a')!;
+      if (!poster) { showScene(); return; }
       poster.classList.add('match-poster');
-      row.querySelector('.match-icon')!.replaceWith(poster);
-      row.querySelector('a')!.classList.add('has-poster');
+      rowIcon.replaceWith(poster);
+      rowLink.classList.add('has-poster');
+      poster.addEventListener('youtube-poster-unavailable', showScene, { once: true });
     });
     cameraGroup.querySelector('.more-matches')?.addEventListener('click', () => {
       const previous = cameraShown;
       cameraShown += 10;
       drawCameras();
-      cameraGroup.querySelectorAll<HTMLElement>('.match-row > a:first-child')[previous]?.focus();
+      cameraGroup.querySelectorAll<HTMLElement>('.match-row > a:first-of-type')[previous]?.focus();
     });
   }
 

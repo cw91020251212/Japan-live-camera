@@ -1,16 +1,18 @@
 import type { Camera } from './classify';
 import { posterVideoId } from './youtube-poster';
 import { publisherPosterVideoId } from './camera-publisher-posters';
+import { isUnavailableYoutubePreview } from './youtube-preview-availability';
 
 /** One requested snapshot, not a stream or refresh loop. Same trusted IDs/host as existing posters. */
 export function createClusterYoutubePreview(camera: Camera, onUnavailable?: () => boolean): HTMLElement | null {
   const direct = posterVideoId(camera);
-  const id = direct ?? publisherPosterVideoId(camera);
-  if (!id) return null;
+  const publisher = publisherPosterVideoId(camera);
+  const id = publisher ?? direct;
+  if (!id || isUnavailableYoutubePreview(id)) return null;
   const frame = document.createElement('div');
   frame.className = 'ma-cluster-preview';
   const image = document.createElement('img');
-  image.alt = `${camera.name}：鏡頭預覽`;
+  image.alt = `${camera.name}：${publisher ? '官方影片封面（非即時）' : '鏡頭預覽'}`;
   image.loading = 'lazy';
   image.decoding = 'async';
   image.referrerPolicy = 'no-referrer';
@@ -18,7 +20,7 @@ export function createClusterYoutubePreview(camera: Camera, onUnavailable?: () =
   image.height = 360;
   const label = document.createElement('p');
   label.className = 'ma-cluster-preview-note';
-  const candidates = direct ? ['hqdefault_live', 'hqdefault', 'mqdefault'] : ['hqdefault', 'mqdefault'];
+  const candidates = publisher ? ['hqdefault', 'mqdefault'] : ['hqdefault_live', 'hqdefault', 'mqdefault'];
   let index = 0;
   const next = () => {
     if (index === candidates.length) {
@@ -30,8 +32,8 @@ export function createClusterYoutubePreview(camera: Camera, onUnavailable?: () =
     }
     const candidate = candidates[index++];
     label.textContent = candidate === 'hqdefault_live'
-      ? '鏡頭預覽'
-      : direct ? '影片封面' : '官方影片封面（非即時）';
+      ? '鏡頭硬照（非即時）'
+      : publisher ? '官方影片封面（非即時）' : '影片封面（非即時）';
     image.src = `https://i.ytimg.com/vi/${id}/${candidate}.jpg`;
   };
   image.addEventListener('error', () => { if (image.hasAttribute('src')) next(); });

@@ -1,0 +1,2578 @@
+[
+  {
+    "ids": [
+      "26.212365,127.680975:ライブカメラ | 【公式】ザ･ブセナテラス | 沖縄リゾートホテル"
+    ],
+    "latitude": 26.540494,
+    "longitude": 127.935623,
+    "label": "名護・The Busena Terrace 酒店",
+    "subject": "Hotel property fronting the named beach (not the device installation).",
+    "cameraPage": "https://www.terrace.co.jp/busena/livecam/",
+    "coordinateSource": "https://www.navitime.co.jp/poi?spot=01140-RK5665",
+    "address": "沖縄県名護市喜瀬1808"
+  },
+  {
+    "ids": [
+      "32.790374,130.741134:火山研究センターカメラ"
+    ],
+    "latitude": 32.8835,
+    "longitude": 131.097,
+    "label": "阿蘇中岳",
+    "cameraPage": "https://www.aso.vgs.kyoto-u.ac.jp/camera/avl/index.html",
+    "coordinateSources": [
+      "https://ja.wikipedia.org/wiki/%E4%B8%AD%E5%B2%B3_%28%E9%98%BF%E8%98%87%E5%B1%B1%29"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "32.790374,130.741134:本堂カメラ"
+    ],
+    "latitude": 32.8835,
+    "longitude": 131.097,
+    "label": "阿蘇中岳",
+    "cameraPage": "https://www.aso.vgs.kyoto-u.ac.jp/camera/hondo/index.html",
+    "coordinateSources": [
+      "https://ja.wikipedia.org/wiki/%E4%B8%AD%E5%B2%B3_%28%E9%98%BF%E8%98%87%E5%B1%B1%29",
+      "https://www.asophoto.com/livecamera.html"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "34.266706,134.092133:川島カメラ"
+    ],
+    "latitude": 34.275473,
+    "longitude": 134.089082,
+    "label": "川島",
+    "cameraPage": "https://www.cavy.co.jp/webcam/index.php?id=2",
+    "coordinateSources": [
+      "https://www.cavy.co.jp/camera/",
+      "https://livecam.asia/kagawa/takamatsu/cms-kawashima.html",
+      "https://www.map-navi.com/school/schools/n32723.html"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "34.351236,134.004286:愛染川カメラ"
+    ],
+    "latitude": 34.3501711,
+    "longitude": 134.0010841,
+    "label": "愛染川",
+    "cameraPage": "https://www.cavy.co.jp/camera/",
+    "coordinateSources": [
+      "https://livecam.asia/kagawa/takamatsu/cms-aisomegawa.html",
+      "https://www.mapion.co.jp/phonebook/M51018/37201/4961613_ipcbl/"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "34.348535,134.034463:高松漁港カメラ"
+    ],
+    "latitude": 34.3484394,
+    "longitude": 134.0341947,
+    "label": "高松漁港",
+    "cameraPage": "https://www.cavy.co.jp/webcam/index.php?id=4",
+    "coordinateSources": [
+      "https://www.cavy.co.jp/camera/",
+      "https://livecam.asia/kagawa/takamatsu/cms-takamatsu-gyokou.html"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "34.3396895,134.06781:御坊川カメラ"
+    ],
+    "latitude": 34.339849,
+    "longitude": 134.0657753,
+    "label": "御坊川",
+    "cameraPage": "https://www.cavy.co.jp/webcam/index.php?id=5",
+    "coordinateSources": [
+      "https://www.cavy.co.jp/camera/",
+      "https://livecam.asia/kagawa/takamatsu/cms-gobogawa.html"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "34.328642,134.091682:新川カメラ"
+    ],
+    "latitude": 34.335903,
+    "longitude": 134.093756,
+    "label": "新川",
+    "cameraPage": "https://www.cavy.co.jp/webcam/index.php?id=6",
+    "coordinateSources": [
+      "https://www.cavy.co.jp/camera/",
+      "https://livecam.asia/kagawa/takamatsu/cms-shinkawa.html",
+      "https://www.stnet.co.jp/about/location/",
+      "https://www.navitime.co.jp/poi?spot=00011-070428995"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "34.364798,133.946503:亀水川カメラ"
+    ],
+    "latitude": 34.3744585,
+    "longitude": 133.9434232,
+    "label": "亀水川",
+    "cameraPage": "https://www.cavy.co.jp/webcam/index.php?id=7",
+    "coordinateSources": [
+      "https://www.cavy.co.jp/camera/",
+      "https://www.taka-spo.or.jp/map/map_tar.html",
+      "https://www.mapion.co.jp/phonebook/M04031/37201/ILSP0000142110_ipclm/"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "34.3463588,134.028799:擂鉢谷川カメラ"
+    ],
+    "latitude": 34.3464754,
+    "longitude": 134.028989,
+    "label": "擂鉢谷川",
+    "cameraPage": "https://www.cavy.co.jp/webcam/index.php?id=8",
+    "coordinateSources": [
+      "https://www.cavy.co.jp/camera/",
+      "https://livecam.asia/kagawa/takamatsu/cms-suribachidani.html"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "34.361222,134.109149:屋島東町カメラ"
+    ],
+    "latitude": 34.3540338,
+    "longitude": 134.1161522,
+    "label": "屋島東町",
+    "cameraPage": "https://www.cavy.co.jp/webcam/index.php?id=9",
+    "coordinateSources": [
+      "https://www.cavy.co.jp/camera/",
+      "https://livecam.asia/kagawa/takamatsu/cms-yashimahigashimachi.html"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "34.377396,134.142566:庵治カメラ"
+    ],
+    "latitude": 34.3912942,
+    "longitude": 134.1265534,
+    "label": "庵治",
+    "cameraPage": "https://www.cavy.co.jp/webcam/index.php?id=10",
+    "coordinateSources": [
+      "https://www.cavy.co.jp/camera/",
+      "https://livecam.asia/kagawa/takamatsu/cms-aji.html"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "34.315284,133.966505:国分寺カメラ"
+    ],
+    "latitude": 34.3018402,
+    "longitude": 133.9709412,
+    "label": "国分寺",
+    "cameraPage": "https://www.cavy.co.jp/webcam/index.php?id=11",
+    "coordinateSources": [
+      "https://livecam.asia/kagawa/takamatsu/cms-kokubunji.html",
+      "https://map.yahoo.co.jp/v3/place/2T9ug3cTrJ6/map"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "36.06412,136.219452:ライブカメラ　福井市（福井県）Fukui , Japan - Live Camera - YouTube"
+    ],
+    "latitude": 36.055561,
+    "longitude": 136.21554,
+    "label": "セーレン福井本社",
+    "cameraPage": "https://www.youtube.com/watch?v=Y1tPPc61i2Q",
+    "coordinateSources": [
+      "https://www.navitime.co.jp/poi?name=%E7%A6%8F%E4%BA%95%E7%9C%8C%E7%A6%8F%E4%BA%95%E5%B8%82%E6%AF%9B%E7%9F%A21%E4%B8%81%E7%9B%AE10-1&address=182011390010001000001",
+      "https://www.seiren.com/company/profile/"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "39.0635178,141.718954:【MITライブ配信】 - YouTube"
+    ],
+    "latitude": 39.063592,
+    "longitude": 141.718905,
+    "label": "大船渡駅前郵便局",
+    "cameraPage": "https://www.youtube.com/watch?v=LGK8FmpQGRU",
+    "coordinateSources": [
+      "https://www.postmap.org/map/889340"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "34.686394,135.519994:【LIVE】 大阪　ライブカメラ　北新地本通　ダーリンビル - YouTube"
+    ],
+    "latitude": 34.6970686,
+    "longitude": 135.4996435,
+    "label": "ダーリンビル",
+    "cameraPage": "https://www.youtube.com/watch?v=Xtf16Aa2n3o",
+    "coordinateSources": [
+      "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E5%8C%97%E5%8C%BA%E6%9B%BE%E6%A0%B9%E5%B4%8E%E6%96%B0%E5%9C%B01%E4%B8%81%E7%9B%AE7-12",
+      "https://www.kitashinchiyuki.com/"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "35.161858,136.883249:【ライブカメラ】ささしまライブ/Sasashima Live - YouTube"
+    ],
+    "latitude": 35.161216,
+    "longitude": 136.8842,
+    "label": "愛知大学名古屋キャンパス",
+    "cameraPage": "https://www.youtube.com/watch?v=9etGgTqEA4I",
+    "coordinateSources": [
+      "https://www.navitime.co.jp/poi?spot=02050-4406",
+      "https://www.aichi-u.ac.jp/profile/campus/nagoya"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "32.725902,129.858114:【NCC】長崎港ライブ - YouTube"
+    ],
+    "latitude": 32.7445,
+    "longitude": 129.866583,
+    "label": "長崎港",
+    "cameraPage": "https://www.youtube.com/watch?v=W-rgkFv8azY",
+    "coordinateSources": [
+      "https://ja.wikipedia.org/wiki/%E9%95%B7%E5%B4%8E%E6%B8%AF"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "32.749601,129.867969:【NCC】長崎空港 - YouTube"
+    ],
+    "latitude": 32.9169,
+    "longitude": 129.9136,
+    "label": "長崎空港",
+    "cameraPage": "https://www.youtube.com/watch?v=Q6xrfvPbYkk",
+    "coordinateSources": [
+      "https://ja.wikipedia.org/wiki/%E9%95%B7%E5%B4%8E%E7%A9%BA%E6%B8%AF"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "33.163478,129.724777:【NCC】佐世保港ライブ - YouTube"
+    ],
+    "latitude": 33.15833,
+    "longitude": 129.70833,
+    "label": "佐世保港",
+    "cameraPage": "https://www.youtube.com/watch?v=tGaSspbB8wA",
+    "coordinateSources": [
+      "https://ja.wikipedia.org/wiki/%E4%BD%90%E4%B8%96%E4%BF%9D%E6%B8%AF"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "34.34016,134.04339:綾川町高山航空公園のライブ配信 - YouTube"
+    ],
+    "latitude": 34.2,
+    "longitude": 133.965889,
+    "label": "高山航空公園",
+    "cameraPage": "https://www.youtube.com/watch?v=hEQioVpPGms",
+    "coordinateSources": [
+      "https://ja.wikipedia.org/wiki/%E9%AB%98%E5%B1%B1%E8%88%AA%E7%A9%BA%E5%85%AC%E5%9C%92",
+      "https://www.town.ayagawa.lg.jp/docs/2011071300140/"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "34.34016,134.04339:綾川町高山航空公園のライブ配信２ - YouTube"
+    ],
+    "latitude": 34.2,
+    "longitude": 133.965889,
+    "label": "高山航空公園",
+    "cameraPage": "https://www.youtube.com/watch?v=c2yEmi36pAc",
+    "coordinateSources": [
+      "https://ja.wikipedia.org/wiki/%E9%AB%98%E5%B1%B1%E8%88%AA%E7%A9%BA%E5%85%AC%E5%9C%92",
+      "https://www.town.ayagawa.lg.jp/docs/2011071300140/"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "34.436868,132.909136:【LIVE】広島空港ライブカメラ/Hiroshima Airport Plane Spotting - YouTube"
+    ],
+    "latitude": 34.43611,
+    "longitude": 132.91944,
+    "label": "広島空港",
+    "cameraPage": "https://www.youtube.com/watch?v=UlNoPGKJ_9k",
+    "coordinateSources": [
+      "https://ja.wikipedia.org/wiki/%E5%BA%83%E5%B3%B6%E7%A9%BA%E6%B8%AF"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "34.661759,133.934894:湯原温泉ライブカメラ　砂湯手前・湯原国際観光ホテル菊之湯の対岸にある毘沙門天・伏見稲荷の桜並木　岡山県真庭市 - YouTube"
+    ],
+    "latitude": 35.20111,
+    "longitude": 133.732361,
+    "label": "湯原温泉",
+    "cameraPage": "https://www.youtube.com/watch?v=x_QaChqiMjk",
+    "coordinateSources": [
+      "https://ja.wikipedia.org/wiki/%E6%B9%AF%E5%8E%9F%E6%B8%A9%E6%B3%89"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "34.750058,139.355619:元町港（大島） - YouTube"
+    ],
+    "latitude": 34.751139,
+    "longitude": 139.351472,
+    "label": "元町港",
+    "cameraPage": "https://www.youtube.com/watch?v=fVFhLgVTtQ0",
+    "coordinateSources": [
+      "https://ja.wikipedia.org/wiki/%E5%85%83%E7%94%BA%E6%B8%AF"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "34.976906,138.383023:JR浜松駅南口（新幹線口）24時間ライブカメラ - YouTube"
+    ],
+    "latitude": 34.703425,
+    "longitude": 137.7344028,
+    "label": "浜松駅",
+    "cameraPage": "https://www.youtube.com/watch?v=2RUChKtPxaY",
+    "coordinateSources": [
+      "https://ja.wikipedia.org/wiki/%E6%B5%9C%E6%9D%BE%E9%A7%85"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "34.976906,138.383023:ザザシティ浜松　24時間ライブカメラ　（ワイド固定） - YouTube"
+    ],
+    "latitude": 34.704806,
+    "longitude": 137.729083,
+    "label": "ザザシティ浜松",
+    "cameraPage": "https://www.youtube.com/watch?v=ZpeR0ra_YMY",
+    "coordinateSources": [
+      "https://ja.wikipedia.org/wiki/%E3%82%B6%E3%82%B6%E3%82%B7%E3%83%86%E3%82%A3%E6%B5%9C%E6%9D%BE"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "34.976906,138.383023:天城高原ゴルフコース　ライブカメラ - YouTube"
+    ],
+    "latitude": 34.87167,
+    "longitude": 139.02389,
+    "label": "天城高原ゴルフコース",
+    "cameraPage": "https://www.youtube.com/watch?v=boAL2Q_GXTg",
+    "coordinateSources": [
+      "https://ja.wikipedia.org/wiki/%E5%A4%A9%E5%9F%8E%E9%AB%98%E5%8E%9F%E3%82%B4%E3%83%AB%E3%83%95%E3%82%B3%E3%83%BC%E3%82%B9"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "34.976906,138.383023:浜名湖 舞阪漁港 浜名大橋24hライブカメラ「魚あら」より配信 - YouTube"
+    ],
+    "latitude": 34.678917,
+    "longitude": 137.597528,
+    "label": "浜名大橋",
+    "cameraPage": "https://www.youtube.com/watch?v=ubM5PnMsacc",
+    "coordinateSources": [
+      "https://ja.wikipedia.org/wiki/%E6%B5%9C%E5%90%8D%E5%A4%A7%E6%A9%8B"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "35.021279,135.755635:【LIVE】 京都ライブカメラ 🍁 東山 清水寺ライブカメラ お天気 / Kiyomizu-dera Temple, Kyoto Live camera 24/7 - YouTube"
+    ],
+    "latitude": 34.9948306,
+    "longitude": 135.7850028,
+    "label": "清水寺",
+    "cameraPage": "https://www.youtube.com/watch?v=fi5ysei0Bv4",
+    "coordinateSources": [
+      "https://ja.wikipedia.org/wiki/%E6%B8%85%E6%B0%B4%E5%AF%BA"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "35.021279,135.755635:【LIVE】京都 伏見稲荷大社付近 裏参道ライブ中継カメラ（京都市観光協会公式）／Fushimi Inari Taisha Shrine, Kyoto Live camera - YouTube"
+    ],
+    "latitude": 34.96694,
+    "longitude": 135.77306,
+    "label": "伏見稲荷大社",
+    "cameraPage": "https://www.youtube.com/watch?v=pgqwfZj9HPY",
+    "coordinateSources": [
+      "https://ja.wikipedia.org/wiki/%E4%BC%8F%E8%A6%8B%E7%A8%B2%E8%8D%B7%E5%A4%A7%E7%A4%BE"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "35.021279,135.755635:【LIVE】京都 北野天満宮前付近ライブ中継カメラ（京都市観光協会公式）／Kitano Tenmangu Shrine, Kyoto Live camera - YouTube"
+    ],
+    "latitude": 35.029194,
+    "longitude": 135.735,
+    "label": "北野天満宮",
+    "cameraPage": "https://www.youtube.com/watch?v=KHglGodzQ9g",
+    "coordinateSources": [
+      "https://ja.wikipedia.org/wiki/%E5%8C%97%E9%87%8E%E5%A4%A9%E6%BA%80%E5%AE%AE"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "35.021279,135.755635:【LIVE】京都 哲学の道ライブカメラ（京都市観光協会公式）／The Philosopher’s Path, Kyoto Live camera - YouTube"
+    ],
+    "latitude": 35.0251278,
+    "longitude": 135.796167,
+    "label": "哲学の道",
+    "cameraPage": "https://www.youtube.com/watch?v=S6IkZhhwG4A",
+    "coordinateSources": [
+      "https://ja.wikipedia.org/wiki/%E5%93%B2%E5%AD%A6%E3%81%AE%E9%81%93"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "35.021279,135.755635:【LIVE】京都 嵯峨嵐山 渡月橋北詰ライブ中継カメラ（京都市観光協会公式）／Saga Arashiyama, Kyoto Live camera - YouTube"
+    ],
+    "latitude": 35.012806,
+    "longitude": 135.677722,
+    "label": "渡月橋",
+    "cameraPage": "https://www.youtube.com/watch?v=jqtsC5BYlIk",
+    "coordinateSources": [
+      "https://ja.wikipedia.org/wiki/%E6%B8%A1%E6%9C%88%E6%A9%8B"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "35.021279,135.755635:【LIVE】京都 錦市場ライブ中継カメラ（京都市観光協会公式）／Nishiki Market, Kyoto Live camera - YouTube"
+    ],
+    "latitude": 35.005,
+    "longitude": 135.765,
+    "label": "錦市場",
+    "cameraPage": "https://www.youtube.com/watch?v=wuC8wRvXock",
+    "coordinateSources": [
+      "https://ja.wikipedia.org/wiki/%E9%8C%A6%E5%B8%82%E5%A0%B4"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "35.021279,135.755635:【LIVE】京都駅八条口タクシー乗り場ライブ中継カメラ（京都市観光協会公式）／Kyoto Station Hachijo Taxi Staiotn, Kyoto Live camera - YouTube"
+    ],
+    "latitude": 34.9854583,
+    "longitude": 135.7577556,
+    "label": "京都駅",
+    "cameraPage": "https://www.youtube.com/watch?v=CO_ZjH6N7RE",
+    "coordinateSources": [
+      "https://ja.wikipedia.org/wiki/%E4%BA%AC%E9%83%BD%E9%A7%85"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "35.021279,135.755635:【LIVE】京都駅前バス乗り場ライブカメラ（京都市観光協会公式）／Kyoto Station Bus Terminal, Kyoto Live camera - YouTube"
+    ],
+    "latitude": 34.9854583,
+    "longitude": 135.7577556,
+    "label": "京都駅",
+    "cameraPage": "https://www.youtube.com/watch?v=v9rQqa_VTEY",
+    "coordinateSources": [
+      "https://ja.wikipedia.org/wiki/%E4%BA%AC%E9%83%BD%E9%A7%85"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "35.021279,135.755635:【LIVE】🚅🇯🇵 京都駅 鉄道ライブカメラ JR東海 東海道新幹線カメラ 京都ライブカメラ ドクターイエローライブカメラ - YouTube"
+    ],
+    "latitude": 34.9854583,
+    "longitude": 135.7577556,
+    "label": "京都駅",
+    "cameraPage": "https://www.youtube.com/watch?v=D30itjKa2go",
+    "coordinateSources": [
+      "https://ja.wikipedia.org/wiki/%E4%BA%AC%E9%83%BD%E9%A7%85"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "35.021279,135.755635:🔴【生中継】京都タワー Kyoto Japan Live Camera 🌙京都ライブカメラ 🏢🗼🕯🎑　森信三郎商舗より生中継 🌕 即時影像 LiveCam　天気 京都観光 天体 - YouTube"
+    ],
+    "latitude": 34.987528,
+    "longitude": 135.759361,
+    "label": "京都タワー",
+    "cameraPage": "https://www.youtube.com/watch?v=IQKJPxjnjUw",
+    "coordinateSources": [
+      "https://ja.wikipedia.org/wiki/%E4%BA%AC%E9%83%BD%E3%82%BF%E3%83%AF%E3%83%BC"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "35.021279,135.755635:🔴🎥【LIVE】京都ライブカメラ 東本願寺 (KYOTO JAPAN LIVE CAMERA) 森信三郎商舗から生中継 即時影像 livecam　#nhk紅白歌合戦 #Ado #聖地 - YouTube"
+    ],
+    "latitude": 34.9910167,
+    "longitude": 135.7584556,
+    "label": "東本願寺",
+    "cameraPage": "https://www.youtube.com/watch?v=aT3saBHTTyE",
+    "coordinateSources": [
+      "https://ja.wikipedia.org/wiki/%E6%9D%B1%E6%9C%AC%E9%A1%98%E5%AF%BA"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "35.1718559,136.879505:【ライブカメラ】名古屋駅西口(太閤通口)/Nagoya station　West Gate - YouTube"
+    ],
+    "latitude": 35.1706939,
+    "longitude": 136.8816369,
+    "label": "名古屋駅",
+    "cameraPage": "https://www.youtube.com/watch?v=UDIS1IgYkDo",
+    "coordinateSources": [
+      "https://ja.wikipedia.org/wiki/%E5%90%8D%E5%8F%A4%E5%B1%8B%E9%A7%85"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "35.305393,139.510273:【Shonan Ocean House 屋上カメラ2】江ノ電 134号線ライブカメラ - YouTube"
+    ],
+    "latitude": 35.3017,
+    "longitude": 139.5256,
+    "label": "稲村ヶ崎",
+    "cameraPage": "https://www.youtube.com/watch?v=dpYlaEe9SZc",
+    "coordinateSources": [
+      "https://ja.wikipedia.org/wiki/%E7%A8%B2%E6%9D%91%E3%83%B6%E5%B4%8E"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "35.33894,139.491116:【江の島 ライブカメラ1】🌴海の家建設中 片瀬海岸東浜 ：Enoshima LiveCamera1 24Hours - YouTube"
+    ],
+    "latitude": 35.308647,
+    "longitude": 139.483714,
+    "label": "片瀬海岸",
+    "cameraPage": "https://www.youtube.com/watch?v=YI4uUat34sQ",
+    "coordinateSources": [
+      "https://ja.wikipedia.org/wiki/%E7%89%87%E7%80%AC%E6%B5%B7%E5%B2%B8"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "35.33894,139.491116:【江の島 ライブカメラ2】🏖江ノ島ズーム 湘南港夏季サーフエリア：Enoshima LiveCamera2 24Hours - YouTube"
+    ],
+    "latitude": 35.308647,
+    "longitude": 139.483714,
+    "label": "片瀬海岸",
+    "cameraPage": "https://www.youtube.com/watch?v=oX4lNWun6xU",
+    "coordinateSources": [
+      "https://ja.wikipedia.org/wiki/%E7%89%87%E7%80%AC%E6%B5%B7%E5%B2%B8"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "35.428136,133.330939:【LIVE】野鳥たちで賑わう 米子水鳥公園 - YouTube"
+    ],
+    "latitude": 35.44139,
+    "longitude": 133.2875,
+    "label": "米子水鳥公園",
+    "cameraPage": "https://www.youtube.com/watch?v=ak23Y7YxtEg",
+    "coordinateSources": [
+      "https://ja.wikipedia.org/wiki/%E7%B1%B3%E5%AD%90%E6%B0%B4%E9%B3%A5%E5%85%AC%E5%9C%92"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "35.62885,139.78678:【有明ライブカメラ】 LIVE Scenery overlooking land, sea and sky, Tokyo JAPAN / Tokyo Bay / Live cam - YouTube"
+    ],
+    "latitude": 35.6311,
+    "longitude": 139.7842,
+    "label": "有明ジャンクション",
+    "cameraPage": "https://www.youtube.com/watch?v=_ByNEL0Ton4",
+    "coordinateSources": [
+      "https://ja.wikipedia.org/wiki/%E6%9C%89%E6%98%8E%E3%82%B8%E3%83%A3%E3%83%B3%E3%82%AF%E3%82%B7%E3%83%A7%E3%83%B3"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "35.663935,138.568379:ライブカメラ　身延山　三門前広場 - YouTube"
+    ],
+    "latitude": 35.381917,
+    "longitude": 138.424861,
+    "label": "久遠寺",
+    "cameraPage": "https://www.youtube.com/watch?v=ElrK4VHP1V0",
+    "coordinateSources": [
+      "https://ja.wikipedia.org/wiki/%E4%B9%85%E9%81%A0%E5%AF%BA"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "35.689568,139.691717:【LIVE】新宿猫の目線（新宿駅東口） ライブカメラ - YouTube"
+    ],
+    "latitude": 35.69083,
+    "longitude": 139.70028,
+    "label": "新宿駅",
+    "cameraPage": "https://www.youtube.com/watch?v=2JcOHCCV4MA",
+    "coordinateSources": [
+      "https://ja.wikipedia.org/wiki/%E6%96%B0%E5%AE%BF%E9%A7%85"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "35.689568,139.691717:浅草寺の境内（本堂側）Precincts of Sensoji Temple (to Main Hall) - YouTube"
+    ],
+    "latitude": 35.71472,
+    "longitude": 139.79675,
+    "label": "浅草寺",
+    "cameraPage": "https://www.youtube.com/watch?v=nOk4cd0kkp8",
+    "coordinateSources": [
+      "https://ja.wikipedia.org/wiki/%E6%B5%85%E8%8D%89%E5%AF%BA"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "35.689568,139.691717:浅草寺の境内（雷門側）Precincts of Sensoji Temple (to Kaminarimon) - YouTube"
+    ],
+    "latitude": 35.71472,
+    "longitude": 139.79675,
+    "label": "浅草寺",
+    "cameraPage": "https://www.youtube.com/watch?v=hBiBadOukZA",
+    "coordinateSources": [
+      "https://ja.wikipedia.org/wiki/%E6%B5%85%E8%8D%89%E5%AF%BA"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "36.06412,136.219452:新九頭竜橋 ライブカメラ - YouTube"
+    ],
+    "latitude": 36.109583,
+    "longitude": 136.244639,
+    "label": "新九頭竜橋",
+    "cameraPage": "https://www.youtube.com/watch?v=ogfzNJJlEHo",
+    "coordinateSources": [
+      "https://ja.wikipedia.org/wiki/%E6%96%B0%E4%B9%9D%E9%A0%AD%E7%AB%9C%E6%A9%8B"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "36.325902,139.011623:【ライブ】群馬県・高崎市 高崎駅周辺から24時間LIVE配信中！【LIVE: Takasaki,Gunma Takasaki Station】ANN/テレ朝 - YouTube"
+    ],
+    "latitude": 36.322472,
+    "longitude": 139.012778,
+    "label": "高崎駅",
+    "cameraPage": "https://www.youtube.com/watch?v=YZcRxaKmvU4",
+    "coordinateSources": [
+      "https://ja.wikipedia.org/wiki/%E9%AB%98%E5%B4%8E%E9%A7%85"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "36.56803,136.661039:金沢城公園三の丸広場ライブカメラ - YouTube"
+    ],
+    "latitude": 36.5643,
+    "longitude": 136.6592,
+    "label": "金沢城",
+    "cameraPage": "https://www.youtube.com/watch?v=TjyrhHdTJVY",
+    "coordinateSources": [
+      "https://ja.wikipedia.org/wiki/%E9%87%91%E6%B2%A2%E5%9F%8E"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "36.578194,136.648046:北陸新幹線 金沢駅　ライブカメラ　 Kanazawa Station Live Webcam Ishikawa, Japan - YouTube"
+    ],
+    "latitude": 36.5780444,
+    "longitude": 136.648175,
+    "label": "金沢駅",
+    "cameraPage": "https://www.youtube.com/watch?v=i5ZEjaFK-II",
+    "coordinateSources": [
+      "https://ja.wikipedia.org/wiki/%E9%87%91%E6%B2%A2%E9%A7%85"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "36.780804,137.105892:海王丸ライブカメラ - YouTube"
+    ],
+    "latitude": 36.780129,
+    "longitude": 137.110162,
+    "label": "海王丸パーク",
+    "cameraPage": "https://www.youtube.com/watch?v=-UsW0JsRZXM",
+    "coordinateSources": [
+      "https://ja.wikipedia.org/wiki/%E6%B5%B7%E7%8E%8B%E4%B8%B8%E3%83%91%E3%83%BC%E3%82%AF"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "37.013729,136.978955:【LIVE】七尾城山展望台ライブカメラ - YouTube"
+    ],
+    "latitude": 37.009036,
+    "longitude": 136.983917,
+    "label": "七尾城",
+    "cameraPage": "https://www.youtube.com/watch?v=RedTv9eu_F8",
+    "coordinateSources": [
+      "https://ja.wikipedia.org/wiki/%E4%B8%83%E5%B0%BE%E5%9F%8E"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "37.819095,140.562894:名峰　霊山（福島県伊達市ライブカメラ） - YouTube"
+    ],
+    "latitude": 37.77,
+    "longitude": 140.69,
+    "label": "霊山 (福島県)",
+    "cameraPage": "https://www.youtube.com/watch?v=YSxA8LKv8XA",
+    "coordinateSources": [
+      "https://ja.wikipedia.org/wiki/%E9%9C%8A%E5%B1%B1_%28%E7%A6%8F%E5%B3%B6%E7%9C%8C%29"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "39.716787,140.129255:ABS秋田放送　お天気カメラ　秋田駅前（ABS's Weather Live Cameras in Akita station square ） - YouTube"
+    ],
+    "latitude": 39.7168417,
+    "longitude": 140.1297472,
+    "label": "秋田駅",
+    "cameraPage": "https://www.youtube.com/watch?v=ohs7kq00Vgw",
+    "coordinateSources": [
+      "https://ja.wikipedia.org/wiki/%E7%A7%8B%E7%94%B0%E9%A7%85"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "39.719929,140.102512:ABS秋田放送　お天気カメラ　秋田空港 （ABS's Weather Live Camera in Akita Airport） - YouTube"
+    ],
+    "latitude": 39.61556,
+    "longitude": 140.21861,
+    "label": "秋田空港",
+    "cameraPage": "https://www.youtube.com/watch?v=0WMFElixNQ0",
+    "coordinateSources": [
+      "https://ja.wikipedia.org/wiki/%E7%A7%8B%E7%94%B0%E7%A9%BA%E6%B8%AF"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "42.805036,140.68801:Niseko View Plaza ライブカメラ - YouTube"
+    ],
+    "latitude": 42.79942,
+    "longitude": 140.70233,
+    "label": "道の駅ニセコビュープラザ",
+    "cameraPage": "https://www.youtube.com/watch?v=WDLbFgfPGOI",
+    "coordinateSources": [
+      "https://ja.wikipedia.org/wiki/%E9%81%93%E3%81%AE%E9%A7%85%E3%83%8B%E3%82%BB%E3%82%B3%E3%83%93%E3%83%A5%E3%83%BC%E3%83%97%E3%83%A9%E3%82%B6"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "42.805036,140.68801:ニセコアンヌプリ国際スキー場"
+    ],
+    "latitude": 42.8475057,
+    "longitude": 140.6478791,
+    "label": "ニセコアンヌプリ国際スキー場",
+    "cameraPage": "https://annupuri.info/live/cam-1.jpg",
+    "coordinateSources": [
+      "https://mapfan.com/spots/SCCCH,J,W0"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "43.076242,141.363662:札幌丘珠空港"
+    ],
+    "latitude": 43.1175,
+    "longitude": 141.38139,
+    "label": "札幌丘珠空港",
+    "cameraPage": "https://www.okadama-airport.co.jp/camera_img/webcam.jpg",
+    "coordinateSources": [
+      "https://en.wikipedia.org/wiki/Okadama_Airport"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "43.162152,141.767125:いわみざわ公園バラ園ライブカメラ - YouTube"
+    ],
+    "latitude": 43.159364,
+    "longitude": 141.784651,
+    "label": "いわみざわ公園バラ園",
+    "cameraPage": "https://www.youtube.com/watch?v=PkPoSNnXqBk",
+    "coordinateSources": [
+      "https://www.navitime.co.jp/poi?spot=02301-1503051",
+      "https://iwamizawa-park.com/rose_garden/"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "43.1907527,140.994605:北海道の絶景を詰め込んだ天空の贅沢「小樽天狗山」 - YouTube"
+    ],
+    "latitude": 43.168389,
+    "longitude": 140.969806,
+    "label": "天狗山 (小樽市)",
+    "cameraPage": "https://www.youtube.com/watch?v=X5Ew8btlVbQ",
+    "coordinateSources": [
+      "https://ja.wikipedia.org/wiki/%E5%A4%A9%E7%8B%97%E5%B1%B1_%28%E5%B0%8F%E6%A8%BD%E5%B8%82%29"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "42.985255,141.563165:ライブカメラ 北広島市（STV札幌テレビ放送）北海道北広島市／Live Camera Kitahirosima City, Hokkaido - YouTube"
+    ],
+    "latitude": 42.985495,
+    "longitude": 141.562932,
+    "label": "ライブカメラ 北広島市（STV札幌テレビ放送）北海道北広島市／Live Camera Kitahiro…",
+    "cameraPage": "https://www.youtube.com/watch?v=Qp0Pu-9YAos",
+    "coordinateSources": [
+      "https://www.navitime.co.jp/poi?spot=00004-01100300012"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "33.839157,132.765556:カメラ操作ができます、 夕日3月～10月 が見える堀江マリンハウスライブカメラ You can operate the camera Japan Beach Live Cam - YouTube"
+    ],
+    "latitude": 33.9033889,
+    "longitude": 132.741,
+    "label": "堀江海水浴場",
+    "cameraPage": "https://www.youtube.com/watch?v=4zuNIkJFlvU",
+    "coordinateSources": [
+      "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3311.4664183712703!2d132.7388083155175!3d33.90339343300629!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMzPCsDU0JzEyLjIiTiAxMzLCsDQ0JzI3LjYiRQ!5e0!3m2!1sja!2sjp!4v1554326591576!5m2!1sja!2sjp"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "33.839157,132.765556:堀江マリンハウス　左海面2Kライブカメラ Live Camera - YouTube"
+    ],
+    "latitude": 33.9033889,
+    "longitude": 132.741,
+    "label": "堀江海水浴場",
+    "cameraPage": "https://www.youtube.com/watch?v=8x2ugNQVZNo",
+    "coordinateSources": [
+      "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3311.4664183712703!2d132.7388083155175!3d33.90339343300629!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMzPCsDU0JzEyLjIiTiAxMzLCsDQ0JzI3LjYiRQ!5e0!3m2!1sja!2sjp!4v1554326591576!5m2!1sja!2sjp"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "33.839157,132.765556:堀江マリンハウス　右海面2Kライブカメラ Live Camera - YouTube"
+    ],
+    "latitude": 33.9033889,
+    "longitude": 132.741,
+    "label": "堀江海水浴場",
+    "cameraPage": "https://www.youtube.com/watch?v=lTRrvWkNfEc",
+    "coordinateSources": [
+      "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3311.4664183712703!2d132.7388083155175!3d33.90339343300629!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMzPCsDU0JzEyLjIiTiAxMzLCsDQ0JzI3LjYiRQ!5e0!3m2!1sja!2sjp!4v1554326591576!5m2!1sja!2sjp"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "35.728959,139.294046:【養沢川】小宮ふるさと自然学校映像監視局［あきる野乙津］ - YouTube"
+    ],
+    "latitude": 35.7340278,
+    "longitude": 139.1841667,
+    "label": "養沢川",
+    "cameraPage": "https://www.youtube.com/watch?v=2Hl_YCgM0g8",
+    "coordinateSources": [
+      "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3238.682333588139!2d139.18198831555196!3d35.73403033468142!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMzXCsDQ0JzAyLjUiTiAxMznCsDExJzAzLjAiRQ!5e0!3m2!1sja!2sjp!4v1630907413840!5m2!1sja!2sjp"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "36.862759,136.797557:〈石川県宝達志水町〉今浜海岸ライブカメラ - YouTube"
+    ],
+    "latitude": 36.8384979,
+    "longitude": 136.7496945,
+    "label": "今浜海岸",
+    "cameraPage": "https://www.youtube.com/watch?v=pzmULgVLlQo",
+    "coordinateSources": [
+      "https://www.google.com/maps/place/%E4%BB%8A%E6%B5%9C%E6%B5%B7%E5%B2%B8+%E3%83%A9%E3%82%A4%E3%83%96%E3%82%AB%E3%83%A1%E3%83%A9/@36.8384979,136.7496945,17z/data=!3m1!4b1!4m6!3m5!1s0x5ff76446c10e7871:0xca95c0883d62d81f!8m2!3d36.8384979!4d136.7496945!16s%2Fg%2F11g7z5ctjh?hl=ja&entry=ttu&g_ep=EgoyMDI2MTIwNy4wIKXMDSoASAFQAw%3D%3D"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "36.213368,133.311705:【LIVE】西郷港ライブカメラ　島根県隠岐の島町 - YouTube"
+    ],
+    "latitude": 36.202829,
+    "longitude": 133.334202,
+    "label": "西郷港",
+    "cameraPage": "https://www.youtube.com/watch?v=d8KqEU3mUH4",
+    "coordinateSources": [
+      "https://www.google.com/maps/place/%E9%9A%A0%E5%B2%90%E3%83%93%E3%83%A5%E3%83%BC%E3%83%9D%E3%83%BC%E3%83%88%E3%83%9B%E3%83%86%E3%83%AB/@36.202829,133.334202,17z/data=!3m1!4b1!4m9!3m8!1s0x5ffd77b64693eff1:0x35c4c793d7110a4d!5m2!4m1!1i2!8m2!3d36.202829!4d133.334202!16s%2Fg%2F1tftwtmh?hl=ja&entry=ttu&g_ep=EgoyMDI2MTIwNy4wIKXMDSoASAFQAw%3D%3D"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "39.886721,139.8475:寒風山回転展望台のライブ配信 - YouTube"
+    ],
+    "latitude": 39.9339882,
+    "longitude": 139.8754269,
+    "label": "寒風山回転展望台",
+    "cameraPage": "https://www.youtube.com/watch?v=q4KnvTlsO7Y",
+    "coordinateSources": [
+      "https://www.google.com/maps/place/%E5%AF%92%E9%A2%A8%E5%B1%B1%E5%9B%9E%E8%BB%A2%E5%B1%95%E6%9C%9B%E5%8F%B0/@39.9339882,139.8754269,17z/data=!3m1!4b1!4m6!3m5!1s0x5f9019ca4ada1287:0x31c92bd62e4e721!8m2!3d39.9339882!4d139.8754269!16s%2Fg%2F1q5bm1f21?hl=ja&entry=ttu&g_ep=EgoyMDI2MTIwNy4wIKXMDSoASAFQAw%3D%3D"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "34.976906,138.383023:気田川（けたがわ）24hライブカメラ｜気田川漁業協同組合より配信（音声付）春野町・鮎の故郷・すみれの花咲く頃　　（防災カメラとしてもお役立て下さい） - YouTube"
+    ],
+    "latitude": 34.960788,
+    "longitude": 137.894314,
+    "label": "気田川",
+    "cameraPage": "https://www.youtube.com/watch?v=0lvLYEbuK8A",
+    "coordinateSources": [
+      "https://www.google.com/maps/place/%E6%B0%97%E7%94%B0%E5%B7%9D%E6%BC%81%E5%8D%94/@34.960788,137.894314,17z/data=!3m1!4b1!4m6!3m5!1s0x601b1aefa157bbe9:0x83af39d3390d4505!8m2!3d34.960788!4d137.894314!16s%2Fg%2F1tdds7zy?hl=ja&entry=ttu&g_ep=EgoyMDI2MTIwNy4wIKXMDSoASAFQAw%3D%3D"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "34.976906,138.383023:浜名湖ガーデンパーク　ライブ24h配信　PTZカメラ - YouTube"
+    ],
+    "latitude": 34.7143167,
+    "longitude": 137.6025995,
+    "label": "浜名湖ガーデンパーク",
+    "cameraPage": "https://www.youtube.com/watch?v=ZCssl60VdY0",
+    "coordinateSources": [
+      "https://www.google.com/maps/place/%E6%B5%9C%E5%90%8D%E6%B9%96%E3%82%AC%E3%83%BC%E3%83%87%E3%83%B3%E3%83%91%E3%83%BC%E3%82%AF+%E5%B1%95%E6%9C%9B%E5%A1%94/@34.7143167,137.6025995,17z/data=!3m1!4b1!4m6!3m5!1s0x601ad7fef3059e2d:0x353a1cecbd777ade!8m2!3d34.7143167!4d137.6025995!16s%2Fg%2F11cp9ljhfl?hl=ja&entry=ttu&g_ep=EgoyMDI2MTIwNy4wIKXMDSoASAFQAw%3D%3D"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "34.976906,138.383023:あまぎスカイアドベンチャー　公式ライブ配信 - YouTube"
+    ],
+    "latitude": 34.8903236,
+    "longitude": 139.0302277,
+    "label": "あまぎスカイアドベンチャー　公式ライブ配信",
+    "cameraPage": "https://www.youtube.com/watch?v=BpEsd-iMRlw",
+    "coordinateSources": [
+      "https://www.google.com/maps/place/%E3%81%82%E3%81%BE%E3%81%8E%E3%82%B9%E3%82%AB%E3%82%A4%E3%82%A2%E3%83%89%E3%83%99%E3%83%B3%E3%83%81%E3%83%A3%E3%83%BC/@34.8903236,139.0302277,17z/data=!3m1!4b1!4m6!3m5!1s0x6019e81799623e01:0xc5111b2905ddeb69!8m2!3d34.8903236!4d139.0302277!16s%2Fg%2F1tj2nj8y?hl=ja&entry=ttu&g_ep=EgoyMDI2MTIwNy4wIKXMDSoASAFQAw%3D%3D"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "38.2702177,140.872678:[LIVE]仙台・愛宕上杉通ライブカメラ/Live streaming from Sendai-city,Japan - YouTube"
+    ],
+    "latitude": 38.272592,
+    "longitude": 140.874324,
+    "label": "愛宕上杉通",
+    "cameraPage": "https://www.youtube.com/watch?v=DSR9lyqMVvM",
+    "coordinateSources": [
+      "https://www.google.com/maps/place/%E3%88%B1%E6%B2%B3%E5%8C%97%E4%BB%99%E8%B2%A9+%E4%B8%8A%E6%9D%89%E6%94%AF%E5%BA%97/@38.272592,140.874324,17z/data=!3m1!4b1!4m6!3m5!1s0x5f898780a0fcf207:0x9143885c56b261b8!8m2!3d38.272592!4d140.874324!16s%2Fg%2F1tjdwqlp?hl=ja&entry=ttu&g_ep=EgoyMDI2MTIwNy4wIKXMDSoASAFQAw%3D%3D"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "35.021279,135.755635:【LIVE】ねねの道ライブ中継カメラ（京都市観光協会公式）／Nene no michi(Nene Street), Kyoto Live camera - YouTube"
+    ],
+    "latitude": 35.0011021,
+    "longitude": 135.7799527,
+    "label": "ねねの道",
+    "cameraPage": "https://www.youtube.com/watch?v=Gxt3YCa2Phc",
+    "coordinateSources": [
+      "https://www.google.com/maps/place/%E6%97%A5%E6%9C%AC%E3%80%81%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E6%9D%B1%E5%B1%B1%E5%8C%BA+%E3%81%AD%E3%81%AD%E3%81%AE%E9%81%93/@35.0011021,135.7799527,17z/data=!3m1!4b1!4m6!3m5!1s0x600108c52a07b0bb:0xabbd7bfa1fc76853!8m2!3d35.0011021!4d135.7799527!16s%2Fg%2F11g6mlyq0t?hl=ja&entry=ttu&g_ep=EgoyMDI2MTIwNy4wIKXMDSoASAFQAw%3D%3D"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "34.391937,132.455349:【LIVE】いまの広島本通交差点／Hiroshima City, Japan. The 2023 G7 Summit was held. - YouTube"
+    ],
+    "latitude": 34.3936667,
+    "longitude": 132.4568056,
+    "label": "広島本通交差点",
+    "cameraPage": "https://www.youtube.com/watch?v=Nk5GuZAl6J4",
+    "coordinateSources": [
+      "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3292.3022242544007!2d132.4546293155266!3d34.39366340710716!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0xe1bfaf069e5ba9d1!2zMzTCsDIzJzM3LjIiTiAxMzLCsDI3JzI0LjUiRQ!5e0!3m2!1sja!2sjp!4v1648938557501!5m2!1sja!2sjp"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "31.560185,130.558141:鹿屋体育大学ライブカメラ　大隅湖 - YouTube"
+    ],
+    "latitude": 31.5092778,
+    "longitude": 130.8609444,
+    "label": "大隅湖",
+    "cameraPage": "https://www.youtube.com/watch?v=LcTF-evTuZ0",
+    "coordinateSources": [
+      "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3401.5414749672173!2d130.85875231515033!3d31.509284981373327!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMzHCsDMwJzMzLjQiTiAxMzDCsDUxJzM5LjQiRQ!5e0!3m2!1sja!2sus!4v1457477301243"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "31.560185,130.558141:鹿屋体育大学ライブカメラ　海洋スポーツセンター（高須海岸） - YouTube"
+    ],
+    "latitude": 31.356467,
+    "longitude": 130.791591,
+    "label": "鹿屋体育大学 海洋スポーツセンター",
+    "cameraPage": "https://www.youtube.com/watch?v=GgJ76QDmGEU",
+    "coordinateSources": [
+      "https://www.google.com/maps/place/%E9%B9%BF%E5%B1%8B%E4%BD%93%E8%82%B2%E5%A4%A7%E5%AD%A6+%E6%B5%B7%E6%B4%8B%E3%82%B9%E3%83%9D%E3%83%BC%E3%83%84%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC/@31.356467,130.791591,17z/data=!3m1!4b1!4m6!3m5!1s0x353e8ffb60dbba33:0xd93e6a9dcbfd6db3!8m2!3d31.356467!4d130.791591!16s%2Fg%2F1tdb6lv1?hl=ja&entry=ttu&g_ep=EgoyMDI2MTIwNy4wIKXMDSoASAFQAw%3D%3D"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "35.431451,133.250851:足立美術館庭園ライブカメラ(Live: The Gardens of Adachi Museum) - YouTube"
+    ],
+    "latitude": 35.3804483,
+    "longitude": 133.194708,
+    "label": "足立美術館",
+    "cameraPage": "https://www.youtube.com/watch?v=Roba3d8E1HM",
+    "coordinateSources": [
+      "https://www.google.com/maps/place/%E8%B6%B3%E7%AB%8B%E7%BE%8E%E8%A1%93%E9%A4%A8/@35.3804483,133.194708,17z/data=!3m1!4b1!4m6!3m5!1s0x3556fd355a832e9f:0x2028e8c3b7504227!8m2!3d35.3804483!4d133.194708!16s%2Fm%2F0j26mq5?hl=ja&entry=ttu&g_ep=EgoyMDI2MTIwNy4wIKXMDSoASAFQAw%3D%3D"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "34.996608,139.870085:【館山 ライブカメラ】海辺の遊び屋KNOTS - YouTube"
+    ],
+    "latitude": 35.0025758,
+    "longitude": 139.8591257,
+    "label": "海辺の遊び屋KNOTS",
+    "cameraPage": "https://www.youtube.com/watch?v=VRghhPGjTuA",
+    "coordinateSources": [
+      "https://www.google.com/maps/place/%E3%83%9E%E3%83%AA%E3%83%B3%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97+FUNAGURA/@35.0025758,139.8591257,17z/data=!3m1!4b1!4m6!3m5!1s0x6017f9e0b82319dd:0x9fe428b811046144!8m2!3d35.0025758!4d139.8591257!16s%2Fg%2F11h_r9jldg?hl=ja&entry=ttu&g_ep=EgoyMDI2MTIwNy4wIKXMDSoASAFQAw%3D%3D"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "35.152211,140.320868:部原海岸ライブカメラ（千葉県勝浦市部原） - YouTube"
+    ],
+    "latitude": 35.1686509,
+    "longitude": 140.3367054,
+    "label": "部原海岸",
+    "cameraPage": "https://www.youtube.com/watch?v=z3TH-h6UtsE",
+    "coordinateSources": [
+      "https://www.google.com/maps/place/%E3%82%B5%E3%83%B3%E3%82%BB%E3%83%83%E3%83%88%E3%82%BF%E3%82%A6%E3%83%B3/@35.1686509,140.3367054,17z/data=!3m1!4b1!4m6!3m5!1s0x603d49f74a3ce33f:0x90e9f2684f0f5461!8m2!3d35.1686509!4d140.3367054!16s%2Fg%2F1tcxzz0v?hl=ja&entry=ttu&g_ep=EgoyMDI2MTIwNy4wIKXMDSoASAFQAw%3D%3D"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "34.976906,138.383023:天城高原サービスセンター　公式ライブ配信 - YouTube"
+    ],
+    "latitude": 34.8925343,
+    "longitude": 139.0403154,
+    "label": "天城高原サービスセンター　公式ライブ配信",
+    "cameraPage": "https://www.youtube.com/watch?v=CGShW4uABuQ",
+    "coordinateSources": [
+      "https://www.google.com/maps/place/%E4%BC%8A%E8%B1%86%E5%A4%A9%E5%9F%8E%E3%83%AA%E3%82%BE%E3%83%BC%E3%83%88+%E5%A4%A9%E5%9F%8E%E9%AB%98%E5%8E%9F%E3%82%B5%E3%83%BC%E3%83%93%E3%82%B9%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC/@34.8925343,139.0403154,17z/data=!3m1!4b1!4m6!3m5!1s0x6019e83a25702493:0xa4fd3dfde9c22734!8m2!3d34.8925343!4d139.0403154!16s%2Fg%2F1tgf389h?hl=ja&entry=ttu&g_ep=EgoyMDI2MTIwNy4wIKXMDSoASAFQAw%3D%3D"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "31.560185,130.558141:【４K LIVE】鹿児島より Ocean Hotel Iwato（屋上４Kカメラ) - YouTube"
+    ],
+    "latitude": 31.266593,
+    "longitude": 130.309343,
+    "label": "Ocean Hotel Iwato",
+    "cameraPage": "https://www.youtube.com/watch?v=vaKOG2K-MVc",
+    "coordinateSources": [
+      "https://www.navitime.co.jp/poi?spot=01140-RK50792",
+      "https://hotel-iwato.com/"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "35.689568,139.691717:(13) 【神田川】番屋橋映像監視局［杉並区和泉4］ - YouTube"
+    ],
+    "latitude": 35.6778968,
+    "longitude": 139.649958,
+    "label": "番屋橋",
+    "cameraPage": "https://www.youtube.com/watch?v=LVj4Pt1_q9I",
+    "coordinateSources": [
+      "https://map.yahoo.co.jp/v3/place/QRSrPb0tz6M"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "36.719861,139.698204:エーデルワイススキーリゾート"
+    ],
+    "latitude": 36.92222,
+    "longitude": 139.75,
+    "label": "Edelweiss 滑雪場",
+    "cameraPage": "https://edelsnow.com/live_camera.php",
+    "coordinateSources": [
+      "https://ja.wikipedia.org/wiki/エーデルワイス_スキーリゾート",
+      "https://edelsnow.com/access/"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "33.841646,132.766103:えひめの道ライブカメラ(（国）319号（四国中央市新宮町馬立）)"
+    ],
+    "latitude": 33.96428,
+    "longitude": 133.62307,
+    "label": "（国）319号（四国中央市新宮町馬立）",
+    "cameraPage": "https://www.pref.ehime.jp/dkanri/details.html?1_15",
+    "coordinateSources": [
+      "https://www.pref.ehime.jp/dkanri/json/ehime_maps.json",
+      "https://www.pref.ehime.jp/dkanri/js/details.js?ver=1"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "33.841646,132.766103:えひめの道ライブカメラ(法皇トンネル（金砂町平野山側）)"
+    ],
+    "latitude": 33.93636,
+    "longitude": 133.53059,
+    "label": "法皇トンネル（金砂町平野山側）",
+    "cameraPage": "https://www.pref.ehime.jp/dkanri/details.html?1_13",
+    "coordinateSources": [
+      "https://www.pref.ehime.jp/dkanri/json/ehime_maps.json",
+      "https://www.pref.ehime.jp/dkanri/js/details.js?ver=1"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "33.841646,132.766103:えひめの道ライブカメラ(（主）高知伊予三島線（富郷町津根山）)"
+    ],
+    "latitude": 33.86669,
+    "longitude": 133.45816,
+    "label": "高知伊予三島線（富郷町津根山）",
+    "cameraPage": "https://www.pref.ehime.jp/dkanri/details.html?1_41",
+    "coordinateSources": [
+      "https://www.pref.ehime.jp/dkanri/json/ehime_maps.json",
+      "https://www.pref.ehime.jp/dkanri/js/details.js?ver=1"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "33.841646,132.766103:えひめの道ライブカメラ(壬生川新居浜野田線JRアンダー南側)"
+    ],
+    "latitude": 33.96912,
+    "longitude": 133.47681,
+    "label": "壬生川新居浜野田線JRアンダー南側",
+    "cameraPage": "https://www.pref.ehime.jp/dkanri/details.html?1_18",
+    "coordinateSources": [
+      "https://www.pref.ehime.jp/dkanri/json/ehime_maps.json",
+      "https://www.pref.ehime.jp/dkanri/js/details.js?ver=1"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "33.841646,132.766103:えひめの道ライブカメラ(壬生川新居浜野田線JRアンダー北側)"
+    ],
+    "latitude": 33.97114,
+    "longitude": 133.47513,
+    "label": "壬生川新居浜野田線JRアンダー北側",
+    "cameraPage": "https://www.pref.ehime.jp/dkanri/details.html?1_17",
+    "coordinateSources": [
+      "https://www.pref.ehime.jp/dkanri/json/ehime_maps.json",
+      "https://www.pref.ehime.jp/dkanri/js/details.js?ver=1"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "33.841646,132.766103:えひめの道ライブカメラ(寒風山トンネル（西条市側）)"
+    ],
+    "latitude": 33.81282,
+    "longitude": 133.2321,
+    "label": "寒風山トンネル（西条市側）",
+    "cameraPage": "https://www.pref.ehime.jp/dkanri/details.html?2_19",
+    "coordinateSources": [
+      "https://www.pref.ehime.jp/dkanri/json/ehime_maps.json",
+      "https://www.pref.ehime.jp/dkanri/js/details.js?ver=1"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "33.841646,132.766103:えひめの道ライブカメラ(新居浜別子山線（新居浜市大永山)"
+    ],
+    "latitude": 33.84888,
+    "longitude": 133.30634,
+    "label": "新居浜別子山線（新居浜市大永山",
+    "cameraPage": "https://www.pref.ehime.jp/dkanri/details.html?2_14",
+    "coordinateSources": [
+      "https://www.pref.ehime.jp/dkanri/json/ehime_maps.json",
+      "https://www.pref.ehime.jp/dkanri/js/details.js?ver=1"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "33.841646,132.766103:えひめの道ライブカメラ(壬生川新居浜野田線（新居浜市一宮）)"
+    ],
+    "latitude": 33.95948,
+    "longitude": 133.27676,
+    "label": "壬生川新居浜野田線（新居浜市一宮）",
+    "cameraPage": "https://www.pref.ehime.jp/dkanri/details.html?2_40",
+    "coordinateSources": [
+      "https://www.pref.ehime.jp/dkanri/json/ehime_maps.json",
+      "https://www.pref.ehime.jp/dkanri/js/details.js?ver=1"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "33.841646,132.766103:えひめの道ライブカメラ(新居浜角野線JRアンダー南側)"
+    ],
+    "latitude": 33.94341,
+    "longitude": 133.29194,
+    "label": "新居浜角野線JRアンダー南側",
+    "cameraPage": "https://www.pref.ehime.jp/dkanri/details.html?2_21",
+    "coordinateSources": [
+      "https://www.pref.ehime.jp/dkanri/json/ehime_maps.json",
+      "https://www.pref.ehime.jp/dkanri/js/details.js?ver=1"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "33.841646,132.766103:えひめの道ライブカメラ(新居浜角野線JRアンダー北側)"
+    ],
+    "latitude": 33.94605,
+    "longitude": 133.29079,
+    "label": "新居浜角野線JRアンダー北側",
+    "cameraPage": "https://www.pref.ehime.jp/dkanri/details.html?2_20",
+    "coordinateSources": [
+      "https://www.pref.ehime.jp/dkanri/json/ehime_maps.json",
+      "https://www.pref.ehime.jp/dkanri/js/details.js?ver=1"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "33.841646,132.766103:えひめの道ライブカメラ(西条久万線（西条市西之川）)"
+    ],
+    "latitude": 33.80476,
+    "longitude": 133.14781,
+    "label": "西条久万線（西条市西之川）",
+    "cameraPage": "https://www.pref.ehime.jp/dkanri/details.html?2_42",
+    "coordinateSources": [
+      "https://www.pref.ehime.jp/dkanri/json/ehime_maps.json",
+      "https://www.pref.ehime.jp/dkanri/js/details.js?ver=1"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "33.841646,132.766103:えひめの道ライブカメラ(西条港線JRアンダー南側)"
+    ],
+    "latitude": 33.90817,
+    "longitude": 133.18372,
+    "label": "西条港線JRアンダー南側",
+    "cameraPage": "https://www.pref.ehime.jp/dkanri/details.html?2_23",
+    "coordinateSources": [
+      "https://www.pref.ehime.jp/dkanri/json/ehime_maps.json",
+      "https://www.pref.ehime.jp/dkanri/js/details.js?ver=1"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "33.841646,132.766103:えひめの道ライブカメラ(西条港線JRアンダー北側)"
+    ],
+    "latitude": 33.9095,
+    "longitude": 133.18191,
+    "label": "西条港線JRアンダー北側",
+    "cameraPage": "https://www.pref.ehime.jp/dkanri/details.html?2_22",
+    "coordinateSources": [
+      "https://www.pref.ehime.jp/dkanri/json/ehime_maps.json",
+      "https://www.pref.ehime.jp/dkanri/js/details.js?ver=1"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "33.839157,132.765556:えひめの道ライブカメラ(水ヶ峠トンネル(今治市側))"
+    ],
+    "latitude": 33.95361,
+    "longitude": 132.91102,
+    "label": "水ヶ峠トンネル(今治市側)",
+    "cameraPage": "https://www.pref.ehime.jp/dkanri/details.html?3_2",
+    "coordinateSources": [
+      "https://www.pref.ehime.jp/dkanri/json/ehime_maps.json",
+      "https://www.pref.ehime.jp/dkanri/js/details.js?ver=1"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "33.841646,132.766103:えひめの道ライブカメラ(（国）494号（東温市河之内）)"
+    ],
+    "latitude": 33.773497,
+    "longitude": 132.970653,
+    "label": "（国）494号（東温市河之内）",
+    "cameraPage": "https://www.pref.ehime.jp/dkanri/details.html?4_46",
+    "coordinateSources": [
+      "https://www.pref.ehime.jp/dkanri/json/ehime_maps.json",
+      "https://www.pref.ehime.jp/dkanri/js/details.js?ver=1"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "33.839157,132.765556:えひめの道ライブカメラ(水ヶ峠トンネル(松山市側))"
+    ],
+    "latitude": 33.93082,
+    "longitude": 132.89858,
+    "label": "水ヶ峠トンネル(松山市側)",
+    "cameraPage": "https://www.pref.ehime.jp/dkanri/details.html?4_1",
+    "coordinateSources": [
+      "https://www.pref.ehime.jp/dkanri/json/ehime_maps.json",
+      "https://www.pref.ehime.jp/dkanri/js/details.js?ver=1"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "33.839157,132.765556:えひめの道ライブカメラ(（国）440号（松山市久谷町）)"
+    ],
+    "latitude": 33.70543,
+    "longitude": 132.85637,
+    "label": "（国）440号（松山市久谷町）",
+    "cameraPage": "https://www.pref.ehime.jp/dkanri/details.html?4_24",
+    "coordinateSources": [
+      "https://www.pref.ehime.jp/dkanri/json/ehime_maps.json",
+      "https://www.pref.ehime.jp/dkanri/js/details.js?ver=1"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "33.839157,132.765556:えひめの道ライブカメラ(（一）湯山北条線JRアンダー東側)"
+    ],
+    "latitude": 33.93637,
+    "longitude": 132.77012,
+    "label": "（一）湯山北条線JRアンダー東側",
+    "cameraPage": "https://www.pref.ehime.jp/dkanri/details.html?4_26",
+    "coordinateSources": [
+      "https://www.pref.ehime.jp/dkanri/json/ehime_maps.json",
+      "https://www.pref.ehime.jp/dkanri/js/details.js?ver=1"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "33.839157,132.765556:えひめの道ライブカメラ(（一）湯山北条線JRアンダー西側)"
+    ],
+    "latitude": 33.93746,
+    "longitude": 132.76738,
+    "label": "（一）湯山北条線JRアンダー西側",
+    "cameraPage": "https://www.pref.ehime.jp/dkanri/details.html?4_25",
+    "coordinateSources": [
+      "https://www.pref.ehime.jp/dkanri/json/ehime_maps.json",
+      "https://www.pref.ehime.jp/dkanri/js/details.js?ver=1"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "33.841646,132.766103:えひめの道ライブカメラ(（国）379号（伊予郡砥部町玉谷）)"
+    ],
+    "latitude": 33.68233,
+    "longitude": 132.80227,
+    "label": "（国）379号（伊予郡砥部町玉谷）",
+    "cameraPage": "https://www.pref.ehime.jp/dkanri/details.html?4_12",
+    "coordinateSources": [
+      "https://www.pref.ehime.jp/dkanri/json/ehime_maps.json",
+      "https://www.pref.ehime.jp/dkanri/js/details.js?ver=1"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "33.841646,132.766103:えひめの道ライブカメラ(峠御堂隧道（久万高原町側）)"
+    ],
+    "latitude": 33.66716,
+    "longitude": 132.91195,
+    "label": "峠御堂隧道（久万高原町側）",
+    "cameraPage": "https://www.pref.ehime.jp/dkanri/details.html?5_38",
+    "coordinateSources": [
+      "https://www.pref.ehime.jp/dkanri/json/ehime_maps.json",
+      "https://www.pref.ehime.jp/dkanri/js/details.js?ver=1"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "33.841646,132.766103:えひめの道ライブカメラ(真弓トンネル（内子町側)"
+    ],
+    "latitude": 33.60061,
+    "longitude": 132.84148,
+    "label": "真弓トンネル（内子町側)",
+    "cameraPage": "https://www.pref.ehime.jp/dkanri/details.html?6_39",
+    "coordinateSources": [
+      "https://www.pref.ehime.jp/dkanri/json/ehime_maps.json",
+      "https://www.pref.ehime.jp/dkanri/js/details.js?ver=1"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "33.841646,132.766103:えひめの道ライブカメラ(（国）379号（内子町吉野川）)"
+    ],
+    "latitude": 33.57956,
+    "longitude": 132.76673,
+    "label": "（国）379号（内子町吉野川）",
+    "cameraPage": "https://www.pref.ehime.jp/dkanri/details.html?6_288",
+    "coordinateSources": [
+      "https://www.pref.ehime.jp/dkanri/json/ehime_maps.json",
+      "https://www.pref.ehime.jp/dkanri/js/details.js?ver=1"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "33.841646,132.766103:えひめの道ライブカメラ(（国）197号（大洲市肱川町宇和川）)"
+    ],
+    "latitude": 33.44666,
+    "longitude": 132.6858,
+    "label": "（国）197号（大洲市肱川町宇和川）",
+    "cameraPage": "https://www.pref.ehime.jp/dkanri/details.html?6_7",
+    "coordinateSources": [
+      "https://www.pref.ehime.jp/dkanri/json/ehime_maps.json",
+      "https://www.pref.ehime.jp/dkanri/js/details.js?ver=1"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "33.841646,132.766103:えひめの道ライブカメラ(（国）197号（大洲市鹿野川大橋付近））"
+    ],
+    "latitude": 33.45394,
+    "longitude": 132.68024,
+    "label": "（国）197号（大洲市鹿野川大橋付近））",
+    "cameraPage": "https://www.pref.ehime.jp/dkanri/details.html?6_49",
+    "coordinateSources": [
+      "https://www.pref.ehime.jp/dkanri/json/ehime_maps.json",
+      "https://www.pref.ehime.jp/dkanri/js/details.js?ver=1"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "33.841646,132.766103:えひめの道ライブカメラ(（国）197号（大洲市菅田小学校付近）)"
+    ],
+    "latitude": 33.50944,
+    "longitude": 132.59153,
+    "label": "（国）197号（大洲市菅田小学校付近）",
+    "cameraPage": "https://www.pref.ehime.jp/dkanri/details.html?6_52",
+    "coordinateSources": [
+      "https://www.pref.ehime.jp/dkanri/json/ehime_maps.json",
+      "https://www.pref.ehime.jp/dkanri/js/details.js?ver=1"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "33.841646,132.766103:えひめの道ライブカメラ(（国）197号（大洲市肱東中学校付近）)"
+    ],
+    "latitude": 33.51087,
+    "longitude": 132.58507,
+    "label": "国）197号（大洲市肱東中学校付近）",
+    "cameraPage": "https://www.pref.ehime.jp/dkanri/details.html?6_51",
+    "coordinateSources": [
+      "https://www.pref.ehime.jp/dkanri/json/ehime_maps.json",
+      "https://www.pref.ehime.jp/dkanri/js/details.js?ver=1"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "33.841646,132.766103:えひめの道ライブカメラ(（主）大洲長浜線（大洲市春賀）)"
+    ],
+    "latitude": 33.55832,
+    "longitude": 132.54678,
+    "label": "（主）大洲長浜線（大洲市春賀）",
+    "cameraPage": "https://www.pref.ehime.jp/dkanri/details.html?6_500",
+    "coordinateSources": [
+      "https://www.pref.ehime.jp/dkanri/json/ehime_maps.json",
+      "https://www.pref.ehime.jp/dkanri/js/details.js?ver=1"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "33.841646,132.766103:えひめの道ライブカメラ(（主）長浜中村線（大洲市多田）)"
+    ],
+    "latitude": 33.54889,
+    "longitude": 132.54934,
+    "label": "（主）長浜中村線（大洲市多田）",
+    "cameraPage": "https://www.pref.ehime.jp/dkanri/details.html?6_47",
+    "coordinateSources": [
+      "https://www.pref.ehime.jp/dkanri/json/ehime_maps.json",
+      "https://www.pref.ehime.jp/dkanri/js/details.js?ver=1"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "33.841646,132.766103:えひめの道ライブカメラ(（一）大洲保内線（大洲市西大洲）)"
+    ],
+    "latitude": 33.50515,
+    "longitude": 132.5298,
+    "label": "（一）大洲保内線（大洲市西大洲）",
+    "cameraPage": "https://www.pref.ehime.jp/dkanri/details.html?6_48",
+    "coordinateSources": [
+      "https://www.pref.ehime.jp/dkanri/json/ehime_maps.json",
+      "https://www.pref.ehime.jp/dkanri/js/details.js?ver=1"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "33.841646,132.766103:えひめの道ライブカメラ(（国）441号（大洲市梅川）)"
+    ],
+    "latitude": 33.45282,
+    "longitude": 132.56746,
+    "label": "（国）441号（大洲市梅川）",
+    "cameraPage": "https://www.pref.ehime.jp/dkanri/details.html?6_43",
+    "coordinateSources": [
+      "https://www.pref.ehime.jp/dkanri/json/ehime_maps.json",
+      "https://www.pref.ehime.jp/dkanri/js/details.js?ver=1"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "33.841646,132.766103:えひめの道ライブカメラ(八幡浜道路八幡浜東IC)"
+    ],
+    "latitude": 33.469548,
+    "longitude": 132.465239,
+    "label": "八幡浜道路八幡浜東IC",
+    "cameraPage": "https://www.pref.ehime.jp/dkanri/details.html?7_56",
+    "coordinateSources": [
+      "https://www.pref.ehime.jp/dkanri/json/ehime_maps.json",
+      "https://www.pref.ehime.jp/dkanri/js/details.js?ver=1"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "33.841646,132.766103:えひめの道ライブカメラ(八幡浜道路千丈トンネル（八幡浜IC側）)"
+    ],
+    "latitude": 33.467888,
+    "longitude": 132.442676,
+    "label": "八幡浜道路千丈トンネル（八幡浜IC側）",
+    "cameraPage": "https://www.pref.ehime.jp/dkanri/details.html?7_55",
+    "coordinateSources": [
+      "https://www.pref.ehime.jp/dkanri/json/ehime_maps.json",
+      "https://www.pref.ehime.jp/dkanri/js/details.js?ver=1"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "33.841646,132.766103:えひめの道ライブカメラ(八幡浜道路八幡浜IC)"
+    ],
+    "latitude": 33.469688,
+    "longitude": 132.426398,
+    "label": "八幡浜道路八幡浜IC",
+    "cameraPage": "https://www.pref.ehime.jp/dkanri/details.html?7_54",
+    "coordinateSources": [
+      "https://www.pref.ehime.jp/dkanri/json/ehime_maps.json",
+      "https://www.pref.ehime.jp/dkanri/js/details.js?ver=1"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "33.841646,132.766103:えひめの道ライブカメラ(名坂道路保内IC)"
+    ],
+    "latitude": 33.480456,
+    "longitude": 132.40688,
+    "label": "名坂道路保内IC",
+    "cameraPage": "https://www.pref.ehime.jp/dkanri/details.html?7_53",
+    "coordinateSources": [
+      "https://www.pref.ehime.jp/dkanri/json/ehime_maps.json",
+      "https://www.pref.ehime.jp/dkanri/js/details.js?ver=1"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "33.841646,132.766103:えひめの道ライブカメラ(夜昼トンネル(大洲市側))"
+    ],
+    "latitude": 33.47606,
+    "longitude": 132.50401,
+    "label": "夜昼トンネル(大洲市側)",
+    "cameraPage": "https://www.pref.ehime.jp/dkanri/details.html?6_3",
+    "coordinateSources": [
+      "https://www.pref.ehime.jp/dkanri/json/ehime_maps.json",
+      "https://www.pref.ehime.jp/dkanri/js/details.js?ver=1"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "33.841646,132.766103:えひめの道ライブカメラ(夜昼トンネル(八幡浜市側))"
+    ],
+    "latitude": 33.46604,
+    "longitude": 132.48416,
+    "label": "夜昼トンネル(八幡浜市側)",
+    "cameraPage": "https://www.pref.ehime.jp/dkanri/details.html?7_4",
+    "coordinateSources": [
+      "https://www.pref.ehime.jp/dkanri/json/ehime_maps.json",
+      "https://www.pref.ehime.jp/dkanri/js/details.js?ver=1"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "33.841646,132.766103:えひめの道ライブカメラ(笠置トンネル(八幡浜市側釜倉トンネル向き))"
+    ],
+    "latitude": 33.41102,
+    "longitude": 132.466,
+    "label": "笠置トンネル(八幡浜市側釜倉トンネル向き)",
+    "cameraPage": "https://www.pref.ehime.jp/dkanri/details.html?7_6",
+    "coordinateSources": [
+      "https://www.pref.ehime.jp/dkanri/json/ehime_maps.json",
+      "https://www.pref.ehime.jp/dkanri/js/details.js?ver=1"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "33.841646,132.766103:えひめの道ライブカメラ(名坂トンネル（大平側）)"
+    ],
+    "latitude": 33.4703,
+    "longitude": 132.42335,
+    "label": "名坂トンネル（大平側）",
+    "cameraPage": "https://www.pref.ehime.jp/dkanri/details.html?7_333",
+    "coordinateSources": [
+      "https://www.pref.ehime.jp/dkanri/json/ehime_maps.json",
+      "https://www.pref.ehime.jp/dkanri/js/details.js?ver=1"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "33.841646,132.766103:えひめの道ライブカメラ(（国）378号（八幡浜市保内町磯崎）)"
+    ],
+    "latitude": 33.53797,
+    "longitude": 132.40503,
+    "label": "（国）378号（八幡浜市保内町磯崎）",
+    "cameraPage": "https://www.pref.ehime.jp/dkanri/details.html?7_8",
+    "coordinateSources": [
+      "https://www.pref.ehime.jp/dkanri/json/ehime_maps.json",
+      "https://www.pref.ehime.jp/dkanri/js/details.js?ver=1"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "33.841646,132.766103:えひめの道ライブカメラ(横平トンネル（布喜川側）)"
+    ],
+    "latitude": 33.42237,
+    "longitude": 132.43671,
+    "label": "横平トンネル（布喜川側）",
+    "cameraPage": "https://www.pref.ehime.jp/dkanri/details.html?7_34",
+    "coordinateSources": [
+      "https://www.pref.ehime.jp/dkanri/json/ehime_maps.json",
+      "https://www.pref.ehime.jp/dkanri/js/details.js?ver=1"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "33.841646,132.766103:えひめの道ライブカメラ(大峠トンネル（八幡浜市側）)"
+    ],
+    "latitude": 33.48973,
+    "longitude": 132.38676,
+    "label": "大峠トンネル（八幡浜市側）",
+    "cameraPage": "https://www.pref.ehime.jp/dkanri/details.html?7_35",
+    "coordinateSources": [
+      "https://www.pref.ehime.jp/dkanri/json/ehime_maps.json",
+      "https://www.pref.ehime.jp/dkanri/js/details.js?ver=1"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "33.841646,132.766103:えひめの道ライブカメラ(（国）197号（伊方町河内）)"
+    ],
+    "latitude": 33.49766,
+    "longitude": 132.37057,
+    "label": "（国）197号（伊方町河内）",
+    "cameraPage": "https://www.pref.ehime.jp/dkanri/details.html?7_31",
+    "coordinateSources": [
+      "https://www.pref.ehime.jp/dkanri/json/ehime_maps.json",
+      "https://www.pref.ehime.jp/dkanri/js/details.js?ver=1"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "33.841646,132.766103:えひめの道ライブカメラ(大久東トンネル（三崎側）)"
+    ],
+    "latitude": 33.41937,
+    "longitude": 132.19902,
+    "label": "大久東トンネル（三崎側）",
+    "cameraPage": "https://www.pref.ehime.jp/dkanri/details.html?7_32",
+    "coordinateSources": [
+      "https://www.pref.ehime.jp/dkanri/json/ehime_maps.json",
+      "https://www.pref.ehime.jp/dkanri/js/details.js?ver=1"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "33.841646,132.766103:えひめの道ライブカメラ(（国）197号（西予市城川町高野子）)"
+    ],
+    "latitude": 33.34411,
+    "longitude": 132.79151,
+    "label": "（国）197号（西予市城川町高野子）",
+    "cameraPage": "https://www.pref.ehime.jp/dkanri/details.html?8_10",
+    "coordinateSources": [
+      "https://www.pref.ehime.jp/dkanri/json/ehime_maps.json",
+      "https://www.pref.ehime.jp/dkanri/js/details.js?ver=1"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "33.841646,132.766103:えひめの道ライブカメラ(（主）宇和野村線（西予市野村町河西）)"
+    ],
+    "latitude": 33.36212,
+    "longitude": 132.61527,
+    "label": "（主）宇和野村線（西予市野村町河西）",
+    "cameraPage": "https://www.pref.ehime.jp/dkanri/details.html?8_9",
+    "coordinateSources": [
+      "https://www.pref.ehime.jp/dkanri/json/ehime_maps.json",
+      "https://www.pref.ehime.jp/dkanri/js/details.js?ver=1"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "33.841646,132.766103:えひめの道ライブカメラ(歯長隧道（西予市側）)"
+    ],
+    "latitude": 33.32867,
+    "longitude": 132.56375,
+    "label": "歯長隧道（西予市側）",
+    "cameraPage": "https://www.pref.ehime.jp/dkanri/details.html?8_300",
+    "coordinateSources": [
+      "https://www.pref.ehime.jp/dkanri/json/ehime_maps.json",
+      "https://www.pref.ehime.jp/dkanri/js/details.js?ver=1"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "33.841646,132.766103:えひめの道ライブカメラ(笠置トンネル(西予市側))"
+    ],
+    "latitude": 33.39889,
+    "longitude": 132.46913,
+    "label": "笠置トンネル(西予市側)",
+    "cameraPage": "https://www.pref.ehime.jp/dkanri/details.html?8_5",
+    "coordinateSources": [
+      "https://www.pref.ehime.jp/dkanri/json/ehime_maps.json",
+      "https://www.pref.ehime.jp/dkanri/js/details.js?ver=1"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "33.841646,132.766103:えひめの道ライブカメラ(（主）広見三間宇和島線（三間町務田）)"
+    ],
+    "latitude": 33.27889,
+    "longitude": 132.59319,
+    "label": "（主）広見三間宇和島線（三間町務田）",
+    "cameraPage": "https://www.pref.ehime.jp/dkanri/details.html?9_44",
+    "coordinateSources": [
+      "https://www.pref.ehime.jp/dkanri/json/ehime_maps.json",
+      "https://www.pref.ehime.jp/dkanri/js/details.js?ver=1"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "33.841646,132.766103:えひめの道ライブカメラ(（国）197号（北宇和郡鬼北町日向谷）)"
+    ],
+    "latitude": 33.37663,
+    "longitude": 132.84819,
+    "label": "（国）197号（北宇和郡鬼北町日向谷）",
+    "cameraPage": "https://www.pref.ehime.jp/dkanri/details.html?9_11",
+    "coordinateSources": [
+      "https://www.pref.ehime.jp/dkanri/json/ehime_maps.json",
+      "https://www.pref.ehime.jp/dkanri/js/details.js?ver=1"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "33.841646,132.766103:えひめの道ライブカメラ(（国）381号（北宇和郡鬼北町大字出目）)"
+    ],
+    "latitude": 33.24751,
+    "longitude": 132.69485,
+    "label": "（国）381号（北宇和郡鬼北町大字出目）",
+    "cameraPage": "https://www.pref.ehime.jp/dkanri/details.html?9_45",
+    "coordinateSources": [
+      "https://www.pref.ehime.jp/dkanri/json/ehime_maps.json",
+      "https://www.pref.ehime.jp/dkanri/js/details.js?ver=1"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "33.841646,132.766103:えひめの道ライブカメラ(（国）320号（鬼北町水分）)"
+    ],
+    "latitude": 33.24156,
+    "longitude": 132.62428,
+    "label": "（国）320号（鬼北町水分）",
+    "cameraPage": "https://www.pref.ehime.jp/dkanri/details.html?9_27",
+    "coordinateSources": [
+      "https://www.pref.ehime.jp/dkanri/json/ehime_maps.json",
+      "https://www.pref.ehime.jp/dkanri/js/details.js?ver=1"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "41.9162651,140.223951:厚沢部町ライブカメラ Assabu.Hokkaidou - YouTube"
+    ],
+    "latitude": 41.9163215,
+    "longitude": 140.2239862,
+    "label": "厚沢部町本町27-1・本町交差点付近（國道227號）",
+    "cameraPage": "https://www.youtube.com/watch?v=_oPs95Sb4Rc",
+    "coordinateSources": [
+      "https://mapfan.com/spots/SA53,J,MFU8Y",
+      "https://map.yahoo.co.jp/v3/place/SqaZu7XEKpE/map",
+      "https://route01.com/r227p2.html"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "35.503704,134.238174:【LIVE】鳥取市街地カメラ - YouTube"
+    ],
+    "latitude": 35.515088,
+    "longitude": 134.223167,
+    "label": "日本海テレビジョン放送本社（鳥取市田園町4丁目360）",
+    "cameraPage": "https://www.youtube.com/watch?v=pStPoy_tnGM",
+    "coordinateSources": [
+      "https://www.navitime.co.jp/poi?spot=00004-31105500002",
+      "https://www.nkt-tv.co.jp/live/",
+      "https://www.nkt-tv.co.jp/plan/entry/01076.html"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "43.771404,142.365314:HBC情報カメラ・いまの旭川"
+    ],
+    "latitude": 43.7701667,
+    "longitude": 142.3641111,
+    "label": "旭川の市街地北側",
+    "cameraPage": "https://www.hbc.co.jp/info-cam/asahikawa.html",
+    "coordinateSources": [
+      "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d737563.6071219287!2d141.80377729704912!3d43.77062022382455!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNDPCsDQ2JzEyLjYiTiAxNDLCsDIxJzUwLjgiRQ!5e0!3m2!1sja!2sjp!4v1540874641083"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "42.980407,140.611175:HBC情報カメラ・いまの稲穂峠"
+    ],
+    "latitude": 43.0618056,
+    "longitude": 140.6869444,
+    "label": "北海道余市郡仁木町字稲穂峠",
+    "cameraPage": "https://www.hbc.co.jp/info-cam/inahotoge.html",
+    "coordinateSources": [
+      "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d373123.31175374286!2d140.4067844216506!3d43.06192339046707!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNDPCsDAzJzQyLjUiTiAxNDDCsDQxJzEzLjAiRQ!5e0!3m2!1sja!2sjp!4v1540884556362"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "43.203852,141.759587:HBC情報カメラ・いまの岩見沢"
+    ],
+    "latitude": 43.2034444,
+    "longitude": 141.759,
+    "label": "ＪＲ岩見沢駅中央口前の広場",
+    "cameraPage": "https://www.hbc.co.jp/info-cam/iwamizawa.html",
+    "coordinateSources": [
+      "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d744516.1949185831!2d141.19867095078376!3d43.203901748421934!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNDPCsDEyJzEyLjQiTiAxNDHCsDQ1JzMyLjQiRQ!5e0!3m2!1sja!2sjp!4v1540873501147"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "42.984856,144.38167:HBC情報カメラ・いまの釧路"
+    ],
+    "latitude": 42.978,
+    "longitude": 144.3860556,
+    "label": "幣舞橋",
+    "cameraPage": "https://www.hbc.co.jp/info-cam/kushiro.html",
+    "coordinateSources": [
+      "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d747261.8384335329!2d143.8257228163287!3d42.97845150657919!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNDLCsDU4JzQwLjgiTiAxNDTCsDIzJzA5LjgiRQ!5e0!3m2!1sja!2sjp!4v1540877004504"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "42.285841,143.311498:HBC情報カメラ・いまの広尾｜HBC北海道放送"
+    ],
+    "latitude": 42.28575,
+    "longitude": 143.3181667,
+    "label": "十勝港",
+    "cameraPage": "https://www.hbc.co.jp/info-cam/hiroo.html",
+    "coordinateSources": [
+      "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d755619.8749413809!2d142.75783680202713!3d42.28620459742686!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNDLCsDE3JzA4LjciTiAxNDPCsDE5JzA1LjQiRQ!5e0!3m2!1sja!2sjp!4v1540875766675"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "41.869244,140.12756:HBC情報カメラ・いまの江差"
+    ],
+    "latitude": 41.8654167,
+    "longitude": 140.1229444,
+    "label": "江差港",
+    "cameraPage": "https://www.hbc.co.jp/info-cam/esashi.html",
+    "coordinateSources": [
+      "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d380322.61110844614!2d139.8427933002845!3d41.86552844923668!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNDHCsDUxJzU1LjUiTiAxNDDCsDA3JzIyLjYiRQ!5e0!3m2!1sja!2sjp!4v1540872476724"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "43.330036,145.582903:HBC情報カメラ・いまの根室花咲港"
+    ],
+    "latitude": 43.2868611,
+    "longitude": 145.5851389,
+    "label": "根室花咲港",
+    "cameraPage": "https://www.hbc.co.jp/info-cam/nemuro.html",
+    "coordinateSources": [
+      "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d743497.32805528!2d145.02479600289664!3d43.28732282828883!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNDPCsDE3JzEyLjciTiAxNDXCsDM1JzA2LjUiRQ!5e0!3m2!1sja!2sjp!4v1540877321114"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "43.232615,143.296243:HBC情報カメラ・いまの三国峠帯広側"
+    ],
+    "latitude": 43.5793611,
+    "longitude": 143.1293333,
+    "label": "三国峠帯広側",
+    "cameraPage": "https://www.hbc.co.jp/info-cam/mikuni.html",
+    "coordinateSources": [
+      "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d739912.4512360673!2d142.56899670532363!3d43.57982107271396!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNDPCsDM0JzQ1LjciTiAxNDPCsDA3JzQ1LjYiRQ!5e0!3m2!1sja!2sjp!4v1540885044106"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "42.333853,140.937252:HBC情報カメラ・いまの室蘭｜HBC北海道放送"
+    ],
+    "latitude": 42.335,
+    "longitude": 140.9351667,
+    "label": "室蘭港",
+    "cameraPage": "https://www.hbc.co.jp/info-cam/muroran.html",
+    "coordinateSources": [
+      "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d377516.4284547806!2d140.65501636589886!3d42.335122637637994!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNDLCsDIwJzA2LjAiTiAxNDDCsDU2JzA2LjYiRQ!5e0!3m2!1sja!2sjp!4v1540873841675"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "44.0720219,145.000412:HBC情報カメラ・いまの斜里町ウトロ｜HBC北海道放送"
+    ],
+    "latitude": 44.0718056,
+    "longitude": 145.0005,
+    "label": "斜里町ウトロ",
+    "cameraPage": "https://www.hbc.co.jp/info-cam/utoro.html",
+    "coordinateSources": [
+      "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d366918.94550894544!2d144.72034961413914!3d44.071912071066016!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNDTCsDA0JzE4LjUiTiAxNDXCsDAwJzAxLjgiRQ!5e0!3m2!1sja!2sjp!4v1540877503307"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "43.164088,142.568522:HBC情報カメラ・いまの狩勝峠"
+    ],
+    "latitude": 43.1355556,
+    "longitude": 142.7644444,
+    "label": "狩勝峠",
+    "cameraPage": "https://www.hbc.co.jp/info-cam/karikachi.html",
+    "coordinateSources": [
+      "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d745344.2132377183!2d142.20410931161175!3d43.13601127931979!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNDPCsDA4JzA4LjAiTiAxNDLCsDQ1JzUyLjAiRQ!5e0!3m2!1sja!2sjp!4v1540878120199"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "42.783915,141.695934:HBC情報カメラ・いまの新千歳空港"
+    ],
+    "latitude": 42.7904444,
+    "longitude": 141.6994167,
+    "label": "新千歳空港",
+    "cameraPage": "https://www.hbc.co.jp/info-cam/shinchitose.html",
+    "coordinateSources": [
+      "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d23423.213421152734!2d141.6818995166591!3d42.79042840467569!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNDLCsDQ3JzI1LjYiTiAxNDHCsDQxJzU3LjkiRQ!5e0!3m2!1sja!2sjp!4v1540863619656"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "43.847128,142.770459:HBC情報カメラ・いまの石北峠"
+    ],
+    "latitude": 43.6534444,
+    "longitude": 143.1606667,
+    "label": "石北峠",
+    "cameraPage": "https://www.hbc.co.jp/info-cam/sekihoku.html",
+    "coordinateSources": [
+      "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d739001.4167785808!2d142.60033015279112!3d43.65390442698699!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNDPCsDM5JzEyLjQiTiAxNDPCsDA5JzM4LjQiRQ!5e0!3m2!1sja!2sjp!4v1540880733896"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "42.919751,143.204013:HBC情報カメラ・いまの帯広"
+    ],
+    "latitude": 42.9197222,
+    "longitude": 143.20425,
+    "label": "ＪＲ帯広駅北口",
+    "cameraPage": "https://www.hbc.co.jp/info-cam/obihiro.html",
+    "coordinateSources": [
+      "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d747969.5901791902!2d142.6439146820044!3d42.920182243797186!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNDLCsDU1JzExLjAiTiAxNDPCsDEyJzE1LjMiRQ!5e0!3m2!1sja!2sjp!4v1540876116244"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "45.418418,141.674318:HBC情報カメラ・いまの稚内"
+    ],
+    "latitude": 45.4183611,
+    "longitude": 141.6750278,
+    "label": "ＪＲ稚内駅",
+    "cameraPage": "https://www.hbc.co.jp/info-cam/wakkanai.html",
+    "coordinateSources": [
+      "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1433836.9192090335!2d140.55429938532436!3d45.420172698169196!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNDXCsDI1JzA2LjEiTiAxNDHCsDQwJzMwLjEiRQ!5e0!3m2!1sja!2sjp!4v1540875364714"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "42.795439,140.934532:HBC情報カメラ・いまの中山峠"
+    ],
+    "latitude": 42.8573889,
+    "longitude": 141.0986389,
+    "label": "中山峠",
+    "cameraPage": "https://www.hbc.co.jp/info-cam/nakayama.html",
+    "coordinateSources": [
+      "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d374364.9910519128!2d140.81846734000914!3d42.85750801386106!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNDLCsDUxJzI2LjYiTiAxNDHCsDA1JzU1LjEiRQ!5e0!3m2!1sja!2sjp!4v1540879931538"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "42.795439,140.934532:HBC情報カメラ・いまの日勝峠9合目"
+    ],
+    "latitude": 42.9701389,
+    "longitude": 142.7548889,
+    "label": "日勝峠9合目",
+    "cameraPage": "https://www.hbc.co.jp/info-cam/nissyo.html",
+    "coordinateSources": [
+      "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d747357.2756423877!2d142.194551951803!3d42.970597864359874!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNDLCsDU4JzEyLjUiTiAxNDLCsDQ1JzE3LjYiRQ!5e0!3m2!1sja!2sjp!4v1540880211083"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "41.768712,140.729108:HBC情報カメラ・いまの函館"
+    ],
+    "latitude": 41.7594167,
+    "longitude": 140.70475,
+    "label": "陸繋島・トンボロ",
+    "cameraPage": "https://www.hbc.co.jp/info-cam/hakodate.html",
+    "coordinateSources": [
+      "https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d47294.63111592899!2d140.6686144297455!3d41.760626658063714!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zNDHCsDQ1JzMzLjkiTiAxNDDCsDQyJzE3LjEiRQ!5e0!3m2!1sja!2sjp!4v1685518474824!5m2!1sja!2sjp"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "41.7661401,140.713669:HBC情報カメラ・いまの函館ベイエリア"
+    ],
+    "latitude": 41.7662778,
+    "longitude": 140.7137778,
+    "label": "函館ベイエリア",
+    "cameraPage": "https://www.hbc.co.jp/info-cam/hakodatebayarea.html",
+    "coordinateSources": [
+      "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d5951.756195194641!2d140.70941163174024!3d41.76628600000104!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNDHCsDQ1JzU4LjYiTiAxNDDCsDQyJzQ5LjYiRQ!5e0!3m2!1sja!2sjp!4v1540864282931"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "43.260397,140.529642:HBC情報カメラ・いまの美国峠"
+    ],
+    "latitude": 43.2921667,
+    "longitude": 140.5854444,
+    "label": "美国峠",
+    "cameraPage": "https://www.hbc.co.jp/info-cam/bikuni.html",
+    "coordinateSources": [
+      "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d743432.498821245!2d140.02510762311655!3d43.292626443265235!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNDPCsDE3JzMxLjgiTiAxNDDCsDM1JzA3LjYiRQ!5e0!3m2!1sja!2sjp!4v1540885209329"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "42.821124,141.651139:HBC情報カメラ・いまの美笛峠"
+    ],
+    "latitude": 42.7046944,
+    "longitude": 141.1720833,
+    "label": "美笛峠",
+    "cameraPage": "https://www.hbc.co.jp/info-cam/bifue.html",
+    "coordinateSources": [
+      "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d375289.40267802466!2d140.89192326898527!3d42.70481210873521!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNDLCsDQyJzE2LjkiTiAxNDHCsDEwJzE5LjUiRQ!5e0!3m2!1sja!2sjp!4v1540882513593"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "43.8052715,143.896082:HBC情報カメラ・いまの北見"
+    ],
+    "latitude": 43.804865,
+    "longitude": 143.897167,
+    "label": "北見駅",
+    "cameraPage": "https://www.hbc.co.jp/info-cam/kitami.html",
+    "coordinateSources": [
+      "https://commons.wikimedia.org/wiki/File:Kitami_station01.JPG",
+      "https://livecam.asia/hokkaido/kitami/hbc-kitami.html"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "44.061947,143.527726:HBC情報カメラ・いまの北見峠"
+    ],
+    "latitude": 43.8816944,
+    "longitude": 143.0213889,
+    "label": "北見峠",
+    "cameraPage": "https://www.hbc.co.jp/info-cam/kitamitoge.html",
+    "coordinateSources": [
+      "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d736186.8711202902!2d142.461056598131!3d43.8821461663923!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNDPCsDUyJzU0LjEiTiAxNDPCsDAxJzE3LjAiRQ!5e0!3m2!1sja!2sjp!4v1540884912714"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "43.940987,141.637009:HBC情報カメラ・いまの留萌"
+    ],
+    "latitude": 43.9409444,
+    "longitude": 141.637,
+    "label": "留萌市",
+    "cameraPage": "https://www.hbc.co.jp/info-cam/rumoi.html",
+    "coordinateSources": [
+      "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d735454.4379610026!2d141.07666290182416!3d43.94138683072421!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNDPCsDU2JzI3LjQiTiAxNDHCsDM4JzEzLjIiRQ!5e0!3m2!1sja!2sjp!4v1540875188779"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "34.66631,136.178221:I.C.T ライブカメラ(阿保（戎橋）)"
+    ],
+    "latitude": 34.6695098,
+    "longitude": 136.1774206,
+    "label": "阿保（戎橋）",
+    "cameraPage": "https://www.igaportal.co.jp/livecamera/kasen/01.html",
+    "coordinateSources": [
+      "https://livecombs.com/mieken/igashi/kizugawa-ao-ebisu-bridge/"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "34.758086,136.232617:I.C.T ライブカメラ（平田（大山田橋））"
+    ],
+    "latitude": 34.7635277,
+    "longitude": 136.2191944,
+    "label": "平田（大山田橋）",
+    "cameraPage": "https://www.igaportal.co.jp/livecamera/kasen/02.html",
+    "coordinateSources": [
+      "https://livecombs.com/mieken/igashi/hattirugawa-hirata-oyamada-bridge/"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "34.679255,136.138288:I.C.T ライブカメラ（上神戸（暗崎橋））"
+    ],
+    "latitude": 34.6891111,
+    "longitude": 136.1512222,
+    "label": "上神戸（暗崎橋）",
+    "cameraPage": "https://www.igaportal.co.jp/livecamera/kasen/03.html",
+    "coordinateSources": [
+      "https://livecamera.fujiyamasan.com/mie-iga-kamikanbe-kizu-river-kurasaki-bridge.html"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "34.8050552,136.169254:I.C.T ライブカメラ(佐那具町（佐那具橋) )"
+    ],
+    "latitude": 34.8061407,
+    "longitude": 136.1683143,
+    "label": "佐那具町（佐那具橋)",
+    "cameraPage": "https://www.igaportal.co.jp/livecamera/kasen/04.html",
+    "coordinateSources": [
+      "https://livecombs.com/mieken/igashi/tsugegawa-sanagucho-sanagu-bridge/"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "34.76715,136.093566:I.C.T ライブカメラ(長田三軒家交差点)"
+    ],
+    "latitude": 34.7594988,
+    "longitude": 136.0886328,
+    "label": "長田三軒家交差点",
+    "cameraPage": "https://www.igaportal.co.jp/livecamera/shinai/02.html",
+    "coordinateSources": [
+      "https://livecombs.com/mieken/igashi/route163-sangenya-crossroad/"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "34.794361,136.127279:I.C.T ライブカメラ(国道422号線（高砂交差点）)"
+    ],
+    "latitude": 34.7872614,
+    "longitude": 136.1238061,
+    "label": "国道422号線（高砂交差点）",
+    "cameraPage": "https://www.igaportal.co.jp/livecamera/shinai/03.html",
+    "coordinateSources": [
+      "https://livecombs.com/mieken/igashi/route422-takasago-crossroad/"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "34.774187,136.119149:I.C.T ライブカメラ(県道138号線（小田西交差点）)"
+    ],
+    "latitude": 34.7750082,
+    "longitude": 136.1236671,
+    "label": "県道138号線（小田西交差点）",
+    "cameraPage": "https://www.igaportal.co.jp/livecamera/shinai/04.html",
+    "coordinateSources": [
+      "https://livecombs.com/mieken/igashi/route422-otanishi-crossroad/"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "34.770733,136.05433:I.C.T ライブカメラ(国道163号線（島ヶ原町区交差点）)"
+    ],
+    "latitude": 34.7639444,
+    "longitude": 136.0484167,
+    "label": "国道163号線（島ヶ原町区交差点）",
+    "cameraPage": "https://www.igaportal.co.jp/livecamera/shinai/index.html",
+    "coordinateSources": [
+      "https://livecamera.fujiyamasan.com/mie-iga-shimagahara-r163.html"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "36.302669,136.314685:国土交通省　片山津海岸塩浜地区"
+    ],
+    "latitude": 36.3588738,
+    "longitude": 136.3341737,
+    "label": "片山津海岸塩浜地区",
+    "cameraPage": "https://www.hrr.mlit.go.jp/kanazawa/bousai-info-ishikawa/bousai/camera/camera_jpeg/camera_frame.html?id=419",
+    "coordinateSources": [
+      "https://www.river.go.jp/kawabou/pc/tm?zm=15&clat=36.3588738294336&clon=136.33417367935184&fld=0&mapType=0&viewGrpStg=0&viewRd=1&viewRW=1&viewRiver=1&viewPoint=1&ext=0&itmkndCd=100&scamId=221565002&ownCd=21565&sysCamId=17010002",
+      "https://livecam.asia/ishikawa/kaga/katayamazukaigan-shiohama.html",
+      "https://livecamera.fujiyamasan.com/ishikawa-kaga-shiohama-katayamazu-coast.html"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "37.570606,140.260121:岩代グラウンドから見る安達太良山 - YouTube"
+    ],
+    "latitude": 37.6333,
+    "longitude": 140.2833,
+    "label": "安達太良山",
+    "cameraPage": "https://www.youtube.com/watch?v=f5RKS6V9esI",
+    "coordinateSources": [
+      "https://ja.wikipedia.org/wiki/%E5%AE%89%E9%81%94%E5%A4%AA%E8%89%AF%E5%B1%B1"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "34.3523966,134.047797:サンポート高松ライブカメラ - YouTube"
+    ],
+    "latitude": 34.3525,
+    "longitude": 134.04667,
+    "label": "高松シンボルタワー",
+    "cameraPage": "https://www.youtube.com/watch?v=SQkm4hLoRb0",
+    "coordinateSources": [
+      "https://ja.wikipedia.org/wiki/%E9%AB%98%E6%9D%BE%E3%82%B7%E3%83%B3%E3%83%9C%E3%83%AB%E3%82%BF%E3%83%AF%E3%83%BC"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "43.061972,141.354374:【LIVE】札幌藻岩山 山頂展望台ライブカメラ／Live camera of SAPPORO Mt.MOIWA summit observation deck - YouTube"
+    ],
+    "latitude": 43.02211,
+    "longitude": 141.322294,
+    "label": "札幌藻岩山山頂展望台",
+    "cameraPage": "https://www.youtube.com/watch?v=_AzhRg67CCk",
+    "coordinateSources": [
+      "https://www.navitime.co.jp/poi?spot=02301-pn0001161"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "43.085565,145.059243:浜中町霧多布湿原センターからのMGロード - YouTube"
+    ],
+    "latitude": 43.0861603,
+    "longitude": 145.060062,
+    "label": "霧多布濕原中心和附近道路",
+    "cameraPage": "https://www.youtube.com/watch?v=9FXQRplaWc8",
+    "coordinateSources": [
+      "https://rurubu.jp/andmore/spot/80001860",
+      "https://livejapan.fujiyamasan.com/hokkaido-hamanaka-kiritappu-wetland-center/"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "34.065728,134.559484:【美馬市】観光サイト(穴吹川（二又の瀬）)"
+    ],
+    "latitude": 34.0225781,
+    "longitude": 134.1499611,
+    "label": "穴吹川・二又之瀨",
+    "cameraPage": "https://www.city.mima.lg.jp/kanko/livecamera/anabukigawa/",
+    "coordinateSources": [
+      "https://map.yahoo.co.jp/route/walk?from=%E7%8F%BE%E5%9C%A8%E5%9C%B0&to=%E3%83%A9%E3%83%83%E3%82%AD%E3%83%BC%E6%A9%8B&toGid=1MBuNvZgSRE&toLat=34.0225780883265&toLon=134.14996110352237"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "36.589843,138.841075:四万温泉 柏屋カフェ周辺（新湯地区、桐木平商店街）のライブ映像"
+    ],
+    "latitude": 36.6839134,
+    "longitude": 138.7763197,
+    "label": "四萬溫泉・柏屋咖啡",
+    "cameraPage": "https://www.onsen-cafe.com/camera",
+    "coordinateSources": [
+      "https://www.onsen-cafe.com/access",
+      "https://maps.app.goo.gl/3QyoCzdAxLBK89hR7"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "36.589843,138.841075:ライブカメラ | 群馬 四万温泉柏屋旅館【公式サイト】"
+    ],
+    "latitude": 36.674536,
+    "longitude": 138.785204,
+    "label": "四萬溫泉・柏屋旅館",
+    "cameraPage": "https://www.kashiwaya.org/live/",
+    "coordinateSources": [
+      "https://www.navitime.co.jp/poi?spot=01140-RK2948"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "35.995571,138.158896:ライブカメラ | 長野の別荘地ならアルピコ蓼科高原リゾート【公式】"
+    ],
+    "latitude": 36.0734679,
+    "longitude": 138.2897015,
+    "label": "蓼科高原・入口管理事務所",
+    "cameraPage": "https://www.alpico.co.jp/tateshina/livecamera/",
+    "coordinateSources": [
+      "https://www.alpico.co.jp/tateshina/livecamera/images/img_map.png",
+      "https://www.alpico.co.jp/tateshina/service/management_office/",
+      "https://map.yahoo.co.jp/v3/place/rmm8wqmRRCg/map"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "35.400765,139.592237:Camera1 貞昌院庭カメラ"
+    ],
+    "latitude": 35.403778,
+    "longitude": 139.57015,
+    "label": "橫濱・貞昌院",
+    "cameraPage": "https://www.myspotcam.com/onair/embedded/ozqT5hLQ/igXOXq",
+    "coordinateSources": [
+      "https://ja.wikipedia.org/wiki/%E8%B2%9E%E6%98%8C%E9%99%A2",
+      "https://teishoin.net/",
+      "https://teishoin.net/live.html"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "35.400765,139.592237:Camera2 貞昌院裏庭　池カメラ"
+    ],
+    "latitude": 35.403778,
+    "longitude": 139.57015,
+    "label": "橫濱・貞昌院",
+    "cameraPage": "https://www.myspotcam.com/onair/embedded/ozqT5hLQ/oM5z4g",
+    "coordinateSources": [
+      "https://ja.wikipedia.org/wiki/%E8%B2%9E%E6%98%8C%E9%99%A2",
+      "https://teishoin.net/",
+      "https://teishoin.net/live.html"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "35.400765,139.592237:Camera 3 貞昌院モノレール「まいれ～る」カメラ"
+    ],
+    "latitude": 35.403778,
+    "longitude": 139.57015,
+    "label": "橫濱・貞昌院",
+    "cameraPage": "https://www.myspotcam.com/onair/embedded/ozqT5hLQ/wq7N8F",
+    "coordinateSources": [
+      "https://ja.wikipedia.org/wiki/%E8%B2%9E%E6%98%8C%E9%99%A2",
+      "https://teishoin.net/",
+      "https://teishoin.net/live.html"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "35.400765,139.592237:Camera 4 貞昌院 茶室カメラ"
+    ],
+    "latitude": 35.403778,
+    "longitude": 139.57015,
+    "label": "橫濱・貞昌院",
+    "cameraPage": "https://www.myspotcam.com/onair/embedded/ozqT5hLQ/XOAJkn",
+    "coordinateSources": [
+      "https://ja.wikipedia.org/wiki/%E8%B2%9E%E6%98%8C%E9%99%A2",
+      "https://teishoin.net/",
+      "https://teishoin.net/live.html"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "41.869244,140.12756:STV札幌テレビ(江差)"
+    ],
+    "latitude": 41.865385,
+    "longitude": 140.1229978,
+    "label": "STV札幌テレビ(江差)",
+    "cameraPage": "https://www.stv.jp/webcam/esashi/index.html",
+    "coordinateSources": [
+      "https://www.mapion.co.jp/phonebook/M51015/01361/125509164_ipcbl/"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "42.783915,141.695934:STV札幌テレビ(新千歳空港滑走路)"
+    ],
+    "latitude": 42.77528,
+    "longitude": 141.6925,
+    "label": "新千歳空港滑走路の東側",
+    "cameraPage": "https://www.stv.jp/webcam/shinchitose2/index.html",
+    "coordinateSources": [
+      "https://en.wikipedia.org/wiki/New_Chitose_Airport"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "43.090599,140.95299:STV札幌テレ(赤井川)"
+    ],
+    "latitude": 43.0674,
+    "longitude": 140.9891,
+    "label": "キロロリゾート・マウンテンセンター",
+    "cameraPage": "https://www.stv.jp/webcam/yoichi/index.html",
+    "coordinateSources": [
+      "https://outmap.pro/waypoint/kiroro-mountain-center-encTsPJRV2her6zx4JBYyF"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "43.771404,142.365314:STV札幌テレビ(旭川)"
+    ],
+    "latitude": 43.778147,
+    "longitude": 142.353507,
+    "label": "新橋",
+    "cameraPage": "https://www.stv.jp/webcam/asahikawa/index.html",
+    "coordinateSources": [
+      "https://www.navitime.co.jp/poi?spot=02037-0080090"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  },
+  {
+    "ids": [
+      "42.985255,141.563165:STV札幌テレビ(北広島)"
+    ],
+    "latitude": 42.985495,
+    "longitude": 141.562932,
+    "label": "STV札幌テレビ(北広島)",
+    "cameraPage": "https://www.stv.jp/webcam/kitahiroshima/index.html",
+    "coordinateSources": [
+      "https://www.navitime.co.jp/poi?spot=00004-01100300012"
+    ],
+    "subject": "Named site or feature in source, not a device installation."
+  }
+]

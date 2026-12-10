@@ -6,3 +6,26 @@
 .ma-camera-scene-credit a { display: inline-block; padding-block: .2rem; text-decoration: underline; text-underline-offset: .15em; }
 .ma-camera-scene-credit a:focus-visible { outline: 3px solid #153fa4; outline-offset: 2px; }
 .ma-camera-card-scene .ma-card-info { order: 0; }
+
+/* Same reviewed figures as the detail card, sized for existing result rows. */
+.ma-camera-scene-photo.ma-camera-scene-list {
+  display: grid; grid-template-columns: 8rem minmax(0, 1fr); align-items: start;
+  gap: .5rem; flex: 1 1 100%; grid-column: 1 / -1; width: 100%;
+  margin: .4rem 0; padding: .35rem .4rem; box-sizing: border-box;
+}
+.ma-camera-scene-list img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.ma-camera-scene-list figcaption { min-width: 0; padding-top: 0; }
+.home-main .match-list .ma-camera-scene-credit a,
+.home-main .featured-covers .featured-cover-grid .ma-camera-scene-credit a {
+  display: inline-block; min-height: 0; padding: .2rem 0; margin: 0;
+  border: 0; border-radius: 0; background: transparent; box-shadow: none;
+  font-size: .85rem; line-height: 1.5; overflow: visible;
+}
+.home-main .featured-local-cover { min-width: 0; }
+.home-main .featured-local-cover .ma-camera-scene-photo { margin: 0; }
+.home-main .featured-local-cover .ma-camera-scene-photo img { max-height: 12rem; object-fit: cover; }
+.home-main .featured-local-cover .ma-camera-scene-photo p { margin: 0; }
+.home-main .featured-local-cover figcaption { padding: .3rem .45rem; }
+@media (max-width: 480px) {
+  .ma-camera-scene-photo.ma-camera-scene-list { grid-template-columns: 5.5rem minmax(0, 1fr); }
+}

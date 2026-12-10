@@ -22,5 +22,25 @@
     "videoId": "ExxzkHh4bUY",
     "officialPage": "https://www.yado-musashi.co.jp/camera/",
     "evidence": "Official Musashi camera page offers exactly one CamStreamer live-camera iframe /embed/QovQIk3iBx7T3BJTu8zuEU97zpRvpx1ZTb30ZcmF. Public wrapper identifies one explicit YouTube ID ExxzkHh4bUY. oEmbed title 紀州・白浜温泉むさし ライブカメラの配信; author 紀州・白浜温泉むさし ライブカメラ. Official description says current 白良浜 camera. Inspected complete 1280x720 maxresdefault: curved Shirarahama sandy beach, bay and beachfront buildings. The separately linked tourism video SCqwZpMlOrE is unrelated to this live camera and excluded."
+  },
+  {
+    "ids": [
+      "35.689568,139.691717:【LIVE】東京・板橋仲宿交差点下り TOKYO LIVE CAMERA"
+    ],
+    "videoId": "BjnW7HbGuYE",
+    "officialPage": "https://www.houtoku-net.co.jp/live.html",
+    "cameraPage": "https://www.youtube.com/watch?v=-2E9g8flQNM",
+    "originalVideoId": "-2E9g8flQNM",
+    "evidence": "Exact public/catalog.json ID, original watch page and embed identify the downbound 東京・板橋仲宿交差点 camera; original -2E9g8flQNM is in the audited unavailable-preview set. Official Houtoku page embeds BjnW7HbGuYE for this exact downbound camera, not another direction or a generic Tokyo scene. New YouTube oEmbed title 【LIVE】東京・板橋仲宿交差点下り TOKYO LIVE CAMERA; author ほうとくねっと. Supplied visual review inspected complete 480x360 hqdefault: genuine road ramps and car, not a placeholder. Use HTTPS native hosted static cover only, labelled official video cover (not real-time); original catalog watch/embed and every playback identity remain unchanged."
+  },
+  {
+    "ids": [
+      "37.819095,140.562894:桃畑（福島県伊達市ライブカメラ） - YouTube"
+    ],
+    "videoId": "uPRbpcXOyM4",
+    "officialPage": "https://www.city.fukushima-date.lg.jp/soshiki/20/66094.html",
+    "cameraPage": "https://www.youtube.com/watch?v=PmdMkEqJu5A",
+    "originalVideoId": "PmdMkEqJu5A",
+    "evidence": "Exact public/catalog.json ID, original watch page and embed identify 桃畑（福島県伊達市）; original PmdMkEqJu5A is in the audited unavailable-preview set. Exact camera directory https://livecam.asia/fukushima/date/date-momobatake.html links this same named orchard camera to uPRbpcXOyM4 and the 伊達市 municipal channel. Municipal page https://www.city.fukushima-date.lg.jp/soshiki/20/66094.html documents seasonal operation. Supplied visual review inspected the complete native 1280x720 cover: genuine orchard rows with the same 桃畑（福島県伊達市） location-name overlay; darker archival static image. This is an exact-location hosted archival cover, not evidence of current live operation; no oEmbed author claim is made. Use HTTPS native hosted static cover only, no local copy or image editing; original catalog watch/embed and every playback identity remain unchanged."
   }
 ]

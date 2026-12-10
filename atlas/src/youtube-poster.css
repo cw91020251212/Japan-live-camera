@@ -4,3 +4,7 @@
 .yt-poster img{display:block;width:100%;height:100%;object-fit:cover;}
 .yt-poster .yt-poster-fallback{position:absolute;inset:0;display:grid;place-content:center;padding:.25rem;text-align:center;font-size:.9rem;line-height:1.4;font-weight:650;white-space:normal;}
 .yt-poster [hidden]{display:none!important;}
+.yt-poster.yt-poster-missing,.home-main .match-poster.yt-poster-missing{aspect-ratio:auto;background:transparent;}
+.yt-poster.yt-poster-missing .yt-poster-fallback{position:static;display:block;}
+.ma-map-poster:has(.yt-poster-missing) > :first-child{background:transparent;}
+.ma-map-poster:has(.yt-poster-missing) .ma-map-poster-label{display:none;}

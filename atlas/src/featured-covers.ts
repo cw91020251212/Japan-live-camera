@@ -1,5 +1,6 @@
 import type {Catalog} from './catalog';
 import {createYoutubePoster,posterVideoId} from './youtube-poster';
+import {createCameraScenePhoto} from './camera-scene-photos';
 import {mapHref} from './ui';
 const featured=[['r74OyneNmg8','東京彩虹大橋'],['54NpKx_efis','富士山'],['PaV9QIXFcEQ','北海道釧路港']] as const;
 
@@ -16,6 +17,12 @@ export function mountFeaturedCovers(root:HTMLElement,catalog:Catalog){
     const label=document.createElement('strong');label.textContent=title;
     const arrow=document.createElement('span');arrow.setAttribute('aria-hidden','true');arrow.textContent='→';
     caption.append(label,arrow);a.append(poster,caption);grid.append(a);
+    poster.addEventListener('youtube-poster-unavailable',()=>{
+      const scene=createCameraScenePhoto(c);if(!scene)return;
+      const item=document.createElement('div');item.className='featured-local-cover';
+      // Keep source/license links outside the camera's navigation link.
+      a.replaceWith(item);poster.remove();item.append(scene,a);
+    },{once:true});
   }
   if(!grid.childElementCount)return;section.append(h,help,grid);root.append(section);
 }

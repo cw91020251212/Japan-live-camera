@@ -6,7 +6,7 @@ export type CameraScenePhoto = {
   ids: string[];
   file: string;
   caption: string;
-  kind: 'scene' | 'camera';
+  kind: 'scene' | 'camera' | 'aerial';
   author: string;
   license: string;
   source: string;
@@ -32,7 +32,7 @@ export function normalizeCameraScenePhotos(input: unknown): CameraScenePhoto[] {
     if (!Array.isArray(item.ids) || !item.ids.length
       || !item.ids.every(id => typeof id === 'string' && id.trim() === id && id.length > 0)
       || typeof item.file !== 'string' || !/^[A-Za-z0-9][A-Za-z0-9_-]*\.webp$/.test(item.file)
-      || !['scene', 'camera'].includes(item.kind as string)
+      || !['scene', 'camera', 'aerial'].includes(item.kind as string)
       || !['caption', 'author', 'license'].every(key => typeof item[key] === 'string' && (item[key] as string).trim())
       || !creditUrl(item.source) || !creditUrl(item.licenseUrl)) continue;
     const ids = (item.ids as string[]).filter(id => !seen.has(id));
@@ -59,7 +59,8 @@ export function createCameraScenePhoto(camera: Pick<Camera, 'id' | 'name' | 'hid
   const figure = document.createElement('figure');
   figure.className = 'ma-camera-scene-photo';
   const image = document.createElement('img');
-  const label = photo.kind === 'camera' ? '鏡頭硬照（非即時）' : '場景參考相（非即時）';
+  const label = photo.kind === 'aerial' ? '現地航拍（非鏡頭視角）' :
+    photo.kind === 'camera' ? '鏡頭硬照（非即時）' : '場景參考相（非即時）';
   image.alt = `${camera.name}：${label}；${photo.caption}`;
   image.loading = 'lazy'; image.decoding = 'async'; image.referrerPolicy = 'no-referrer';
   image.src = `${import.meta.env.BASE_URL}photos/camera-scenes/${photo.file}`;

@@ -25,11 +25,11 @@ import { addLiveBoundary, fetchLiveBoundary, liveBoundaryBounds } from "./live-b
 import { getPrefectureResource } from "./prefecture-resources";
 import { mapRouteHref, singleRegionPrefecture } from "./place-route";
 import "./map-corners.css";
-import { clusterCameras, isNearbyCameraGroup } from "./map-cluster";
+import { clusterCameras } from "./map-cluster";
 import { createClusterYoutubePreview } from "./map-cluster-preview";
 import { createCameraScenePhoto } from "./camera-scene-photos";
-import { publisherPosterVideoId } from "./camera-publisher-posters";
 import { appPathname } from "./pages-path";
+import { verifiedLocationFor, highlightVerifiedLocation, type VerifiedLocation } from "./camera-verified-locations";
 
 /** Geographic prefecture vectors and catalog cameras use the same real-world
  * coordinates at every zoom. No raster tiles, road or railway network, geocoding,
@@ -113,11 +113,7 @@ function button(text: string, className = "ma-button"): HTMLButtonElement {
   return element;
 }
 function mapPoster(camera: Camera, context: "list" | "detail"): HTMLElement | null {
-  // Curated link-only sources get a static cover, never a playable mediaFor() entry.
-  const publisherId = context === "detail" ? publisherPosterVideoId(camera) : null;
-  const posterCamera: Camera = publisherId
-    ? { ...camera, kind: "video", embedUrl: `https://www.youtube.com/embed/${publisherId}` } : camera;
-  const poster = createYoutubePoster(posterCamera, context);
+  const poster = createYoutubePoster(camera, context);
   if (!poster) return null;
   const wrap = el("span", `ma-map-poster ma-map-poster-${context}`);
   wrap.append(poster, el("span", "ma-map-poster-label", "YouTube 影片封面 · 非即時畫面"));
@@ -241,7 +237,7 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
   cue.id = "camera-map-cue";
   cue.append(document.createRange().createContextualFragment(icon('video',20)),
     el("span", "ma-live-cam-label", "LIVE CAM"),
-    el("span", "", "數字＝收錄鏡頭，非在線數"));
+    el("span", "", "撳數字睇全組。數字＝收錄鏡頭，非在線數"));
   controls.append(cue);
   const mapAlert = el("div", "ma-map-alert");
   mapAlert.hidden = true;
@@ -338,6 +334,19 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
   let resultLimit = 80;
   let groupMembers: Camera[] = [];
   let groupReturn: { opener: HTMLElement; center: L.LatLng; zoom: number; x: number; y: number } | null = null;
+  let locationMarker: L.Marker | null = null;
+  let locationReturn: { row: HTMLElement; scroll: number; sheetScroll: number } | null = null;
+  const locationControls = el('section', 'ma-location-controls');
+  locationControls.hidden = true;
+  locationControls.setAttribute('aria-label', '地點標示與返回本組鏡頭');
+  const locationLabel = el('p');
+  locationLabel.setAttribute('role', 'status');
+  const locationActions = el('div', 'ma-location-controls-actions');
+  const returnLocation = button('', 'ma-button ma-location-return');
+  const clearLocation = button('清除標示・返回地圖', 'ma-text-button ma-location-clear');
+  locationActions.append(returnLocation, clearLocation);
+  locationControls.append(locationLabel, locationActions);
+  page.append(locationControls);
   const allCameras = clusterCameras(catalog.cameras, catalog.cameras.map(camera => camera.id)).filter((camera) => isMappableCamera(camera)
     && (region === "all" || camera.regionId === region)
     && (!pref || (camera.prefectureJa === pref.ja && camera.regionId === pref.regionId)));
@@ -434,9 +443,61 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
       });
     } else element.scrollIntoView?.({ block: "nearest", inline: "nearest", behavior: "instant" });
   }
+  function clearLocationHighlight(): void {
+    locationMarker?.remove();
+    locationMarker = null;
+    locationReturn = null;
+    locationControls.hidden = true;
+  }
+  function showGroupLocation(location: VerifiedLocation, row: HTMLElement): void {
+    if (!map || !groupReturn) return;
+    locationReturn = { row, scroll: groupPanel.scrollTop, sheetScroll: sheet.scrollTop };
+    cancelAnimationFrame(revealFrame);
+    groupPanel.hidden = true;
+    closeSmallSheet();
+    locationMarker?.remove();
+    locationMarker = highlightVerifiedLocation(map, location);
+    locationLabel.textContent = `地點：${location.label}（非鏡頭安裝位置）`;
+    returnLocation.textContent = `返回本組 ${groupMembers.length} 個鏡頭`;
+    locationControls.hidden = false;
+    sizePage();
+    // Only this explicit row action moves the map; clusters never fit or zoom.
+    map.setView([location.latitude, location.longitude], map.getZoom(), { animate: false });
+    returnLocation.focus({ preventScroll: true });
+  }
+  function returnToLocationGroup(): void {
+    const previous = locationReturn, viewport = groupReturn;
+    if (!previous || !viewport || !map) return;
+    clearLocationHighlight();
+    groupPanel.hidden = false;
+    showSmallSheet(groupPanel);
+    sizePage();
+    // Same-zoom setView otherwise pans by rounded pixels, which can drift the
+    // original viewport at fractional fitBounds zooms. Reset the native view.
+    const restoreView = { animate: false, reset: true };
+    map.setView(viewport.center, viewport.zoom, restoreView);
+    groupPanel.scrollTop = previous.scroll;
+    sheet.scrollTop = previous.sheetScroll;
+    previous.row.querySelector<HTMLElement>('.ma-location-button')?.focus({ preventScroll: true });
+    window.scrollTo?.(viewport.x, viewport.y);
+    revealFrame = requestAnimationFrame(() => {
+      if (!alive || groupPanel.hidden) return;
+      groupPanel.scrollTop = previous.scroll;
+      sheet.scrollTop = previous.sheetScroll;
+      window.scrollTo?.(viewport.x, viewport.y);
+    });
+  }
+  returnLocation.addEventListener('click', returnToLocationGroup);
+  clearLocation.addEventListener('click', () => closeGroup());
+  page.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && locationReturn) {
+      event.preventDefault(); event.stopPropagation(); returnToLocationGroup();
+    }
+  });
   function closeGroup(restore = true): void {
-    if (groupPanel.hidden) return;
+    if (!groupReturn) { clearLocationHighlight(); return; }
     const previous = groupReturn, first = groupMembers[0];
+    clearLocationHighlight();
     groupPanel.querySelectorAll('img').forEach(image => image.removeAttribute('src'));
     groupPanel.replaceChildren();
     groupPanel.hidden = true;
@@ -446,7 +507,10 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
     cancelAnimationFrame(revealFrame);
     sizePage();
     if (restore && previous && map) {
-      map.setView(previous.center, previous.zoom, { animate: false });
+      if (map.project(map.getCenter(), previous.zoom).distanceTo(map.project(previous.center, previous.zoom)) >= 1 || map.getZoom() !== previous.zoom) {
+        const restoreView = { animate: false, reset: true };
+        map.setView(previous.center, previous.zoom, restoreView);
+      }
       const marker = first && markers.get(first.id);
       const parent = marker && cluster?.getVisibleParent(marker);
       const target = previous.opener.isConnected ? previous.opener : parent?.getElement() ?? mapElement;
@@ -481,13 +545,14 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
     const note = el('p', 'ma-cluster-note', '預覽及參考相，非連續直播。載入來源圖片會向來源傳送 IP；本地參考相不會。');
     const list = el('ol', 'ma-cluster-list');
     const pendingImages: (() => void)[] = [];
+    const multiPrefecture = new Set(cameras.map(camera => camera.prefectureJa)).size > 1;
     for (const camera of cameras) {
       const row = el('li', 'ma-cluster-row');
       row.dataset.cameraId = camera.id;
       const name = el('h3', 'ma-cluster-name', camera.name);
       name.tabIndex = 0;
       row.append(name);
-      const placeCredit = cameraPlaceCredit(camera);
+      const placeCredit = [multiPrefecture ? camera.prefectureZh || camera.prefectureJa : '', cameraPlaceCredit(camera)].filter(Boolean).join(' · ');
       if (placeCredit) row.append(el('p', 'ma-cluster-place', placeCredit));
       let scene: HTMLElement | null = null;
       const showScene = () => {
@@ -532,6 +597,13 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
         else if (mode !== 'official') pendingImages.push(load);
       } else if (!showScene()) row.append(el('p', 'ma-cluster-preview-note', '未有合適實景相'));
       row.append(externalLink('在原站觀看', officialWatchUrl(camera.embedUrl) ?? camera.pageUrl));
+      const location = verifiedLocationFor(camera.id);
+      if (location) {
+        const locate = button('在地圖標示地點', 'ma-text-button ma-location-button');
+        locate.setAttribute('aria-label', `在地圖標示地點：${location.label}；非鏡頭安裝位置`);
+        locate.addEventListener('click', () => showGroupLocation(location, row));
+        row.append(locate);
+      }
       list.append(row);
     }
     groupPanel.append(header, note);
@@ -951,11 +1023,21 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
         item.setAttribute("aria-pressed", String(selected?.id === camera.id));
         item.setAttribute("aria-label", `${camera.place || camera.name}，${camera.name}，${camera.prefectureZh}，${kindNames[camera.kind]}；選取鏡頭並定位`);
         item.title = `${camera.name} · ${camera.provider.trim() || "來源機構未標示"}`;
-        const poster = camera.kind === "video" ? mapPoster(camera, "list") : null;
+        const poster = mapPoster(camera, "list");
+        const showScene = () => {
+          const scene = createCameraScenePhoto(camera);
+          if (!scene) return;
+          scene.classList.add("ma-camera-scene-list");
+          // A credit-bearing figure must not be nested inside the selection button.
+          li.prepend(scene);
+          poster?.remove();
+          item.setAttribute("aria-label", `${camera.place || camera.name}，${camera.name}，${camera.prefectureZh}，${kindNames[camera.kind]}；選取鏡頭並定位`);
+        };
         if (poster) {
           item.append(poster);
           item.setAttribute("aria-label", `${item.getAttribute("aria-label")}；YouTube 影片封面，非即時畫面`);
-        }
+          poster.querySelector('.yt-poster')?.addEventListener('youtube-poster-unavailable', showScene, { once: true });
+        } else showScene();
         const text = el("span", "ma-result-text");
         text.append(el("span", "ma-result-place", camera.place || camera.name));
         if (camera.name !== camera.place) text.append(el("span", "ma-result-name", camera.name));
@@ -1127,7 +1209,8 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
       maxClusterRadius: 48, spiderfyOnMaxZoom: false, showCoverageOnHover: false,
       zoomToBoundsOnClick: false, removeOutsideVisibleBounds: true, animate: false,
       iconCreateFunction: (group: L.MarkerCluster) => {
-        group.options.title = `本組 ${group.getChildCount()} 個鏡頭：查看預覽或放大位置`;
+        group.options.autoPanOnFocus = false;
+        group.options.title = `本組 ${group.getChildCount()} 個鏡頭：查看全部鏡頭與預覽`;
         return L.divIcon({
         className: "ma-cluster-marker", html: `<span>${group.getChildCount()}</span>`, iconSize: [48, 48], iconAnchor: [24, 24],
         });
@@ -1137,17 +1220,8 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
       if (event.type === 'clusterkeypress' && event.originalEvent?.key !== 'Enter') return;
       const ids = event.layer.getAllChildMarkers().map((marker: L.Marker) => (marker as L.Marker & { cameraId?: string }).cameraId ?? '');
       const members = clusterCameras(visibleCameras, ids);
-      if (isNearbyCameraGroup(members, (a, b) => L.latLng(a.latitude, a.longitude).distanceTo([b.latitude, b.longitude]))) {
-        event.originalEvent?.preventDefault();
-        openGroup(members, event.layer.getElement());
-      } else if (map) {
-        // Plugin zoomToBounds can zoom around a weighted centroid, pushing an
-        // entire subgroup off a narrow map. Fit every member and its 48px target.
-        const bounds = event.layer.getBounds(), padding = L.point(32, 32);
-        if (map.getBoundsZoom(bounds, false, padding.multiplyBy(2)) <= map.getZoom()) {
-          openGroup(members, event.layer.getElement());
-        } else map.fitBounds(bounds, { padding, animate: false });
-      }
+      event.originalEvent?.preventDefault();
+      openGroup(members, event.layer.getElement());
     };
     cluster.on('clusterclick clusterkeypress', activateCluster);
     mapElement.addEventListener('keydown', event => {
