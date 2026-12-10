@@ -116,7 +116,7 @@ export function createPronunciationPlayer(sample: Pronunciation): HTMLElement | 
     }
     let observer: MutationObserver | undefined;
     let session: Playback;
-    const finish = (message: string) => {
+    const finish = (message = '') => {
       if (active !== session) return;
       active = undefined;
       observer?.disconnect();
@@ -127,7 +127,7 @@ export function createPronunciationPlayer(sample: Pronunciation): HTMLElement | 
       audio.removeAttribute('src');
       update('replay', message);
     };
-    const stop = () => finish('已停止，可再次播放。');
+    const stop = () => finish();
     const failed = (error?: unknown) => {
       const blocked = typeof error === 'object' && error !== null
         && 'name' in error && error.name === 'NotAllowedError';
@@ -135,12 +135,12 @@ export function createPronunciationPlayer(sample: Pronunciation): HTMLElement | 
     };
     session = { audio, host, stop };
     active = session;
-    audio.onended = () => finish('播放完畢，可再次播放。');
+    audio.onended = () => finish();
     audio.onerror = () => failed();
     window.addEventListener('pagehide', stop);
     observer = new MutationObserver(() => { if (!host.isConnected) stop(); });
     observer.observe(document.documentElement, { childList: true, subtree: true });
-    update('playing', '正在播放日文讀音；再次點選可停止。');
+    update('playing');
     // Call play synchronously in the user's activation; a stale rejection must not
     // change a newer session, even when the same button was clicked again.
     try { void audio.play().catch(failed); } catch (error) { failed(error); }

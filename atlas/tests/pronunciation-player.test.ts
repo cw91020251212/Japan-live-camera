@@ -107,14 +107,15 @@ describe('bundled Japanese pronunciation player', () => {
     expect(document.activeElement).toBe(button(host));
     expect(button(host).getAttribute('aria-pressed')).toBe('true');
     expect(button(host).getAttribute('aria-label')).toContain('停止');
-    expect(feedback(host)).toContain('正在播放');
+    expect(button(host).textContent).toContain('停止');
+    expect(feedback(host)).toBe('');
     button(host).click();
     expect(audio.pause).toHaveBeenCalledOnce();
     expect(audio.currentTime).toBe(0);
     expect(audio.src).toBe('');
     expect(button(host).getAttribute('aria-pressed')).toBe('false');
     expect(button(host).textContent).toContain('重播');
-    expect(feedback(host)).toContain('已停止');
+    expect(feedback(host)).toBe('');
   });
 
   it('prevents overlap and ignores stale callbacks/rejections from a superseded request', async () => {
@@ -128,8 +129,9 @@ describe('bundled Japanese pronunciation player', () => {
     expect(old.onended).toBeNull(); expect(old.onerror).toBeNull();
     expect(current.play).toHaveBeenCalledOnce();
     ended(); errored(); old.reject(new Error('stale')); await flush();
-    expect(feedback(first)).toContain('已停止');
-    expect(feedback(second)).toContain('正在播放');
+    expect(button(first).getAttribute('aria-pressed')).toBe('false');
+    expect(feedback(first)).toBe('');
+    expect(feedback(second)).toBe('');
     expect(button(second).getAttribute('aria-pressed')).toBe('true');
     expect(current.pause).not.toHaveBeenCalled();
   });
@@ -138,14 +140,18 @@ describe('bundled Japanese pronunciation player', () => {
     const host = control(); button(host).click();
     const first = MockAudio.instances[0]; const ended = first.onended!;
     first.onended!();
-    expect(feedback(host)).toContain('播放完畢');
+    expect(button(host).getAttribute('aria-pressed')).toBe('false');
+    expect(button(host).textContent).toContain('重播');
+    expect(feedback(host)).toBe('');
     expect(first.pause).toHaveBeenCalledOnce();
     button(host).click();
     const second = MockAudio.instances[1];
     expect(second.currentTime).toBe(0);
     first.reject(new Error('late')); ended(); await flush();
-    expect(feedback(host)).toContain('正在播放');
+    expect(button(host).getAttribute('aria-pressed')).toBe('true');
+    expect(feedback(host)).toBe('');
     second.onended!();
+    expect(feedback(host)).toBe('');
     button(host).click();
     expect(MockAudio.instances).toHaveLength(3);
   });
@@ -307,18 +313,21 @@ describe('local guide pronunciation hooks', () => {
     expect(audio.pause).toHaveBeenCalledOnce();
     expect(audio.src).toBe('');
     expect(audio.onended).toBeNull(); expect(audio.onerror).toBeNull();
-    expect(feedback(inside)).toContain('已停止');
+    expect(button(inside).getAttribute('aria-pressed')).toBe('false');
+    expect(feedback(inside)).toBe('');
     const facts = root.querySelector<HTMLElement>('.lg-facts .pronunciation-player')!;
     button(facts).click();
     toggle(first, true); toggle(first, false);
     expect(MockAudio.instances[1].pause).not.toHaveBeenCalled();
-    expect(feedback(facts)).toContain('正在播放');
+    expect(button(facts).getAttribute('aria-pressed')).toBe('true');
+    expect(feedback(facts)).toBe('');
     toggle(second, true);
     const elsewhere = second.querySelector<HTMLElement>('.pronunciation-player')!;
     button(elsewhere).click();
     toggle(first, true); toggle(first, false);
     expect(MockAudio.instances[2].pause).not.toHaveBeenCalled();
-    expect(feedback(elsewhere)).toContain('正在播放');
+    expect(button(elsewhere).getAttribute('aria-pressed')).toBe('true');
+    expect(feedback(elsewhere)).toBe('');
   });
 
   it('omits invalid term IDs or empty Japanese readings rather than treating Chinese as Japanese', () => {
