@@ -48,11 +48,21 @@ describe('日本百名山專區',()=>{
     for(const m of videos){expect(m.videoId).toMatch(/^[\w-]{11}$/);expect(m.videoTitle).toBeTruthy();}
     expect(JAPAN_100_MOUNTAINS.find(m=>m.name==='富士山')?.videoId).toBe('wlvH7Y_-ETU');
     const kahoVideos=JAPAN_100_MOUNTAINS.flatMap(m=>m.additionalVideos||[]);
-    expect(kahoVideos.map(video=>video.videoId).sort()).toEqual(['38Ktn3ZwMMU','3mET8e2FPOU','GaAvbe55VrA','J1LIl8P8Si4','NH4fIOUqqbY','O1BnevEfUWs','vbtOyCejmMQ'].sort());
+    const expectedNewKahoIds=['-2Y4ODzYWx0','0cKINdSg9vc','18GNvcu59yg','1kd_cYgqUDM','2EFz2QvcKEs','40skMHYA1KA','5-X08E8MFrw','56t0VPKbibQ','5VaTlmAGSHc','6WZ-iRQnSUw','6t1DHcHAKtQ','7Rxu6QHWpUs','9qItETp-TfA','B3FSwxCxmJ0','BS6gFy0BWdc','CJpaVEZC6os','C_VREOI_L9I','DKq_Q-9pzoA','EF-MRa6K3Dw','EN-weKtaePE','G9v2JXpqAaU','H4RIc3NQBnU','HbjRfbJsRp0','I_N8Do9I018','IvRlnuG9pt4','M18i_TjixUc','MKHv5F_BCh4','MSl0ulqRFLA','MreEc-8oSWw','N0IYlrLBGp8','N3KOFdCV-co','NoXqYQ2EVMk','ONV7cJ3gCNY','OPU5d6-uXAI','OoI9A_0YPAw','P0-rTYn4wjw','Rm25vaI-cp4','Udto-z5KgF4','V6xGFByWXrQ','WdM5pxz7yYw','Wi4L4JvXuYA','X9Pzc6HnpLc','_TpDg_ntn9o','aG5NvhDb3T0','bhaJ6PXdDyM','dCZxkm_MlYQ','dirK6RjXSOc','f1uiSQbk4VM','f6fStfyFpSo','fnsZnV6-G_g','gavSNhY7xoc','iEkcK-m_u0E','l_GbGSCkFHA','o44_CqZmzkg','ohffmRjJ87c','pUYwpicH1Kw','pY-SAq8GoVQ','pxvw7E8JFyM','q6v0o-l0yFI','r_nnvztcaYc','t6O0qY6F-po','u1T9nDJxdhw','u_tbrKEaZUA','ucMLduKL-yE','uzchDv31RVw','vSwbcLS8IVE','xy9s03rJ1pY','ya7uPb055wQ','ymQJtFzS_PA','z9Zt_WN0MFw','zR9fH1HEQX0'];
+    const existingKahoIds=['38Ktn3ZwMMU','3mET8e2FPOU','GaAvbe55VrA','J1LIl8P8Si4','NH4fIOUqqbY','O1BnevEfUWs','vbtOyCejmMQ'];
+    expect([...new Set(kahoVideos.map(video=>video.videoId))].sort()).toEqual([...existingKahoIds,...expectedNewKahoIds].sort());
+    expect(kahoVideos).toHaveLength(79);
     for(const video of kahoVideos){expect(video.videoId).toMatch(/^[\w-]{11}$/);expect(video.videoTitle).toBeTruthy();expect(video.channelName).toBe('かほの登山日記');expect(video.channelUrl).toBe('https://www.youtube.com/@kaho_tozan');}
     for(const [id,videoId] of [['m015','0_8gXuFd-Bc'],['m036','q416hiSHEiM'],['m040','-AGUZM5HVVI'],['m077','3ZHshczV-YA'],['m091','ZhzH_MGLt2I'],['m097','PiWI1qzGpzM']] as const){expect(JAPAN_100_MOUNTAINS.find(m=>m.id===id)?.videoId).toBe(videoId);}
     expect(JAPAN_100_MOUNTAINS.find(m=>m.id==='m047')?.videoId).toBeUndefined();
     const source=readFileSync('src/mountain-map.ts','utf8');
     for(const text of ['登山口','山屋','纜車','yamap.com/magazine/13715','kikakuchousei40182'])expect(source).toContain(text);
+  });
+  it('maps verified multi-summit hikes to each peak without carrying over the next episode',()=>{
+    const mountainsForVideo=(videoId:string)=>JAPAN_100_MOUNTAINS.filter(m=>m.additionalVideos?.some(video=>video.videoId===videoId)).map(m=>m.id).sort();
+    expect(mountainsForVideo('u1T9nDJxdhw')).toEqual(['m080','m081']);
+    expect(mountainsForVideo('M18i_TjixUc')).toEqual(['m034']);
+    expect(mountainsForVideo('G9v2JXpqAaU')).toEqual(['m047']);
+    expect(mountainsForVideo('18GNvcu59yg')).toEqual(['m079']);
   });
 });
