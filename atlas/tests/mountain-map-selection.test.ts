@@ -6,7 +6,7 @@ const state=vi.hoisted(()=>({map:undefined as any,markers:[] as any[],cluster:un
 vi.mock('leaflet',()=>({default:{
   map:()=>{
     const map={attributionControl:{setPrefix:vi.fn()},handlers:{} as Record<string,()=>void>,
-      createPane:vi.fn(),getPane:()=>({style:{}}),addLayer:vi.fn(),fitBounds:vi.fn(),setView:vi.fn(),
+      createPane:vi.fn(),getPane:()=>({style:{}}),addLayer:vi.fn(),fitBounds:vi.fn(),setView:vi.fn(),getContainer:()=>document.querySelector('.mt-map') as HTMLElement,
       getZoom:()=>state.zoom,on(event:string,handler:()=>void){this.handlers[event]=handler;return this;},
       invalidateSize:vi.fn(),remove:vi.fn()};
     state.map=map;return map;
@@ -14,7 +14,8 @@ vi.mock('leaflet',()=>({default:{
   tileLayer:()=>({addTo:vi.fn()}),latLng:(lat:number,lon:number)=>[lat,lon],latLngBounds:(points:any)=>points,
   divIcon:(options:any)=>options,
   marker:(point:any,options:any)=>{
-    const marker={point,options,handlers:{} as Record<string,()=>void>,element:document.createElement('div'),popupOptions:undefined as any,
+    const element=document.createElement('div');element.innerHTML=options.icon.html;
+    const marker={point,options,handlers:{} as Record<string,()=>void>,element,popupOptions:undefined as any,
       on(event:string,handler:()=>void){this.handlers[event]=handler;return this;},
       bindTooltip:vi.fn(function(this:any){return this;}),
       bindPopup:vi.fn(function(this:any,_content:string,popupOptions:any){this.popupOptions=popupOptions;return this;}),
@@ -100,5 +101,12 @@ describe('日本百名山清單選峰',()=>{
     expect(state.map.setView).not.toHaveBeenCalled();
     expect(state.markers[0].popupOptions).toMatchObject({autoPan:false});
     expect(root.querySelector('.mt-detail-title')?.textContent).toBe('富士山');
+  });
+  it('將精確山名嵌在對應圖釘內，並於縮放及平移後重算標籤',()=>{
+    mountJapaneseMountains(root,new URLSearchParams(),[fuji]);
+    expect(state.markers[0].options.icon.html).toContain('class="mt-mountain-label" aria-hidden="true">富士山</span>');
+    expect(state.markers[0].bindTooltip).not.toHaveBeenCalled();
+    expect(state.map.handlers).toHaveProperty('zoomend');
+    expect(state.map.handlers).toHaveProperty('moveend');
   });
 });

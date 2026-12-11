@@ -118,7 +118,7 @@ describe('compact homepage header',()=>{
     expect(css).toContain('@media (max-width: 360px)');
     expect(css).toContain('.site-header.home-site-header .brand img { display: none; }');
     expect(css).toMatch(/\.site-header\.home-site-header \.brand b\s*\{[^}]*font-size: 1\.1rem;/);
-    expect(css).not.toMatch(/\.map-main|@media\s*\(min-width/);
+    expect(css).not.toMatch(/\.map-main/);
   });
 });
 

@@ -120,3 +120,33 @@
   .site-header.map-site-header .brand img { display: none; }
   .site-header.map-site-header .header-inner { gap: 6px; }
 }
+
+
+/* Keep every primary destination legible in two rows at common desktop widths. */
+@media (min-width: 769px) {
+  .site-header.map-site-header { height: 104px; min-height: 104px; }
+  .site-header.map-site-header .header-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto auto;
+    grid-template-rows: 52px 52px;
+    grid-template-areas: 'brand reading share guide' 'nav nav nav nav';
+    column-gap: 18px;
+    row-gap: 0;
+    height: 104px;
+    min-height: 104px;
+    padding: 0;
+  }
+  .site-header.map-site-header .brand { grid-area: brand; }
+  .site-header.map-site-header .reading-trigger { grid-area: reading; margin: 0; white-space: nowrap; }
+  .site-header.map-site-header .share-trigger { grid-area: share; white-space: nowrap; }
+  .site-header.map-site-header .guide-trigger { grid-area: guide; margin: 0; white-space: nowrap; }
+  .site-header.map-site-header .nav-row { grid-area: nav; min-width: 0; width: 100%; height: 52px; }
+  .site-header.map-site-header .header-inner nav {
+    justify-content: center;
+    gap: clamp(18px, 2vw, 28px);
+    width: 100%;
+    height: 52px;
+    margin: 0;
+  }
+  .site-header.map-site-header nav a { white-space: nowrap; }
+}
