@@ -25,3 +25,53 @@
 .mt-video-actions .mt-play-video .yt-poster-fallback{display:grid;place-items:center;width:100%;min-height:104px;height:100%;color:#fff}
 .mt-video-actions .mt-play-video-label{display:block;padding:10px 12px;line-height:1.4;text-align:center}
 .mt-video-actions .mt-play-video:disabled{cursor:default}
+
+
+/* Mountain map: compact controls, symmetric summit pins, and an icon-only fullscreen toggle. */
+.mt-map-frame{position:relative;}
+.mt-fullscreen{position:absolute;z-index:500;top:9px;right:9px;display:grid;place-items:center;width:34px;height:34px;padding:0;border:1px solid #87988d;border-radius:7px;background:#fffef4eF;color:#294d3e;box-shadow:0 1px 4px #1c2d2638;cursor:pointer;}
+.mt-fullscreen:hover{background:#e8efe6;color:#183e2f;}
+.mt-fullscreen svg{display:block;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+.mt-map .leaflet-control-zoom a{width:34px!important;height:34px!important;line-height:32px!important;font-size:21px!important;}
+.mt-map .mt-marker{overflow:visible!important;}
+.mt-map .mt-marker>span.mt-pin-wrap{display:block;width:32px;height:40px;border:0;border-radius:0;transform:none;background:transparent;color:transparent;font-size:0;box-shadow:none;overflow:visible;}
+.mt-pin-wrap svg{display:block;width:32px;height:40px;overflow:visible;filter:drop-shadow(0 1px 2px #16231f75);}
+.mt-pin-path{fill:#b44730;stroke:#fff;stroke-width:2;stroke-linejoin:round;}
+.mt-pin-wrap circle{fill:#fff;stroke:#b44730;stroke-width:1;}
+.mt-map .mt-marker.mt-active>span.mt-pin-wrap{background:transparent;outline:0;}
+.mt-marker.mt-active .mt-pin-path{fill:#244f40;stroke:#efca59;stroke-width:3;}
+.mt-mountain-label{padding:5px 8px;border:1px solid #96a496;border-radius:6px;background:#fffef4;color:#243c34;font-size:13px;font-weight:750;line-height:1.3;white-space:nowrap;box-shadow:0 1px 5px #16231f50;}
+.mt-map .leaflet-tooltip-bottom.mt-mountain-label:before{border-bottom-color:#96a496;}
+.mt-map-popup{display:grid;gap:4px;min-width:130px;color:#263b38;}
+.mt-map-popup strong{font-size:1rem;line-height:1.35;}
+.mt-map-popup span{font-size:.88rem;line-height:1.4;color:#52645b;}
+.mt-jump-label{display:grid;gap:6px;padding:12px 14px;color:#334c40;font-size:.92rem;font-weight:750;line-height:1.4;}
+.mt-jump{width:100%;min-height:46px;padding:9px 11px;border:1px solid #83988c;border-radius:8px;background:#fff;color:#243c34;font-size:1rem;font-weight:500;}
+.mt-jump:focus-visible{outline:3px solid #a95919;outline-offset:2px;}
+.mt-map-frame:fullscreen,.mt-map-frame.mt-map-expanded{position:fixed!important;inset:0!important;z-index:12000!important;width:100vw!important;height:100dvh!important;max-width:none!important;margin:0!important;border:0!important;border-radius:0!important;background:#dcece9;}
+.mt-map-frame:fullscreen .mt-map,.mt-map-frame.mt-map-expanded .mt-map{width:100%!important;height:100dvh!important;min-height:0!important;max-height:none!important;border:0!important;border-radius:0!important;}
+.mt-map-frame:fullscreen .mt-fullscreen,.mt-map-frame.mt-map-expanded .mt-fullscreen{top:max(9px,env(safe-area-inset-top));right:max(9px,env(safe-area-inset-right));}
+body.mt-mountain-fullscreen{overflow:hidden!important;}
+@media(max-width:760px){
+  .mt-page{display:flex;flex-direction:column;gap:0;padding:8px 10px 16px;}
+  .mt-workspace{order:1;width:100%;grid-template-columns:minmax(0,1fr);gap:10px;}
+  .mt-heading{order:2;margin:14px 0 10px;}
+  .mt-controls{order:3;}
+  .mt-status{order:4;margin:9px 0;}
+  .mt-climbers{order:5;}
+  .mt-sources{order:6;}
+  .mt-map-column{position:static;}
+  .mt-map-frame{scroll-margin-top:60px;}
+  .mt-map{height:calc(100svh - 118px);height:calc(100dvh - 118px);min-height:460px;max-height:none;}
+  .mt-side{display:flex;flex-direction:column;gap:10px;}
+  .mt-directory{order:1;margin:0;}
+  .mt-detail{order:2;padding:15px;}
+  .mt-note{font-size:.9rem;}
+  .mt-controls .mt-search-label{flex-basis:100%;min-width:100%;}
+}
+@media(max-width:375px){
+  .mt-page{padding-left:8px;padding-right:8px;}
+  .mt-map{height:calc(100svh - 110px);height:calc(100dvh - 110px);}
+  .mt-fullscreen{width:32px;height:32px;}
+}
+@media(prefers-reduced-motion:reduce){.mt-fullscreen{scroll-behavior:auto;}}
