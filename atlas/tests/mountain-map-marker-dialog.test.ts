@@ -22,14 +22,31 @@ describe('mountain marker two-step details UX',()=>{
     expect(source).toContain('renderDetail(mountain);paintSelection();updateUrl()');
     expect(source).toContain("if(event.key==='Escape')");
     expect(source).toContain('dialogClose.addEventListener');
+    expect(source).toContain("document.body.classList.add('mt-mountain-detail-open')");
+    expect(source).toContain("document.body.classList.remove('mt-mountain-detail-open')");
     expect(css).toContain('.mt-detail-dialog-panel');
     expect(css).toContain('max-height:min(82dvh,900px)');
+  });
+
+  it('makes mobile mountain details an opaque, full-viewport screen with a reachable close control',()=>{
+    expect(css).toContain('height:100dvh');
+    expect(css).toContain('background:#f8f6ef');
+    expect(css).toContain('border-radius:0');
+    expect(css).toContain('min-height:48px;margin:max(8px,env(safe-area-inset-top))');
+    expect(css).toContain('flex:1;min-height:0');
+    expect(css).toContain('body.mt-mountain-detail-open{overflow:hidden!important');
   });
 
   it('restores the prior map center, zoom, page scroll and popup focus on close',()=>{
     expect(source).toContain('center:L.latLng(center.lat,center.lng)');
     expect(source).toContain('zoom:map.getZoom(),x:window.scrollX,y:window.scrollY');
     expect(source).toContain('map.setView(snapshot.center,snapshot.zoom,{animate:false})');
+    expect(source).toContain('if(map.getZoom()!==snapshot.zoom||!center.equals(snapshot.center))');
+    expect(source).toContain('previewMarker&&!previewMarker.isPopupOpen()');
+    expect(source).toContain('previewMarker.openPopup()');
+    expect(source).toContain('paintSelection();refreshMountainLabels()');
+    expect(source).toContain('window.requestAnimationFrame(()=>window.requestAnimationFrame(');
+    expect(source).toContain('if(!map.getContainer().isConnected)return');
     expect(source).toContain('window.scrollTo(snapshot.x,snapshot.y)');
     expect(source).toContain('(snapshot?.returnFocus||get<HTMLElement>(\'.mt-map\')).focus({preventScroll:true})');
   });

@@ -94,3 +94,13 @@ body.mt-mountain-fullscreen{overflow:hidden!important;}
 .mt-detail-dialog :is(button,a):focus-visible{outline:3px solid #a95919;outline-offset:2px;}
 @media(max-width:760px){.mt-detail-dialog{align-items:end;padding:0;background:rgb(18 31 27 / 46%);}.mt-detail-dialog-panel{width:100%;max-height:min(82dvh,900px);border-radius:16px 16px 0 0;padding-bottom:env(safe-area-inset-bottom);}.mt-dialog-close{margin:9px 12px 0;}.mt-dialog-detail{padding:9px 16px 22px;}}
 @media(prefers-reduced-motion:reduce){.mt-detail-dialog *{scroll-behavior:auto!important;}}
+
+
+/* Mobile mountain details use the entire visible phone viewport, not a sheet over the map. */
+@media(max-width:760px){
+  .mt-detail-dialog{align-items:stretch;justify-items:stretch;width:100vw;height:100vh;height:100dvh;max-height:none;overflow:hidden;padding:0;background:#f8f6ef;}
+  .mt-detail-dialog-panel{width:100%;height:100%;min-height:100%;max-height:none;padding:0;border:0;border-radius:0;box-shadow:none;}
+  .mt-dialog-close{min-height:48px;margin:max(8px,env(safe-area-inset-top)) 12px 0;}
+  .mt-dialog-detail{flex:1;min-height:0;padding:9px 16px calc(22px + env(safe-area-inset-bottom));}
+  body.mt-mountain-detail-open{overflow:hidden!important;overscroll-behavior:none;}
+}
