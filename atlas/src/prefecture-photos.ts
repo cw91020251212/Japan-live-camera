@@ -1,6 +1,6 @@
 export type PrefecturePhoto = { url: string; alt: string; credit: string; creditUrl: string; licenseUrl?: string };
 
-// Verified Commons photo provenance and modifications: /prefecture-photo-sources.json
+// Visitor-facing photo credits and license references.
 const PHOTOS: Record<string, PrefecturePhoto> = {
   "11": {
     "url": "/photos/prefectures/11.webp",

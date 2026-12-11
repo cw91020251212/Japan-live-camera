@@ -33,7 +33,7 @@ describe('intact normalized approval registration', () => {
     const normalized = getArticlePhotos(raw.code)[0];
     expect(normalized).toBeDefined();
     expect(normalized.photo.author).toBe(raw.photo.author.trim());
-    expect(normalized.rights.evidence).toBe(raw.rights.evidence.trim());
+    expect(normalized.rights).not.toHaveProperty('evidence');
     expect(normalized).not.toEqual(raw);
     expect(normalizeArticlePhotos([normalized])).toEqual([normalized]);
     for (const group of ['photo', 'rights'] as const) {

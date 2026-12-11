@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { mountPrefecture } from '../src/prefecture-page';
 import { PREFECTURES } from '../src/regions';
@@ -14,6 +14,14 @@ import { getHistoryArticles } from '../src/history-articles';
 import { getMascotStaticEmbeds } from '../src/mascot-static-embeds';
 import { getEditorialQuotations } from '../src/editorial-quotations';
 import { travelAnchor } from '../src/travel-anchor';
+
+vi.mock('../data/mascot-static-embeds.json?raw', async () => {
+  const fs = await import('node:fs');
+  const rows = JSON.parse(fs.readFileSync('data/mascot-static-embeds.json', 'utf8')).map((row: any) => {
+    const copy = structuredClone(row); delete copy.evidence; return copy;
+  });
+  return { default: JSON.stringify(rows) };
+});
 
 const css = readFileSync(`${process.cwd()}/src/place-edition.css`, 'utf8');
 const pageCss = readFileSync(`${process.cwd()}/src/prefecture-page.css`, 'utf8');

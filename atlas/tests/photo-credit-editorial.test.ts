@@ -60,7 +60,7 @@ function expectExactDirectory(list: Element): void {
       if (rights.creditLine) expect(row.textContent).toContain(rights.creditLine);
       if (rights.characterCredit) expect(row.textContent).toContain(rights.characterCredit);
       if (rights.characterRightsUrl) expect(row.querySelector(`a[href="${rights.characterRightsUrl}"]`)).not.toBeNull();
-      expect(row.textContent).not.toContain(rights.evidence);
+      if ((rights as any).evidence) expect(row.textContent).not.toContain((rights as any).evidence);
     }
     row.querySelectorAll<HTMLAnchorElement>('a').forEach(link => {
       expect(link.target).toBe('_blank');

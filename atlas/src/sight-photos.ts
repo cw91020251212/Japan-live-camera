@@ -8,7 +8,6 @@ export type SightPhotoBinding = {
   sightName: string;
   sightUrl: string;
   matchTitle: string;
-  evidence: string;
 } & ({ photoUrl: string; photo?: never } | { photo: ExtraPhoto; photoUrl?: never });
 
 type Sight = { name: string; url: string };
@@ -31,11 +30,11 @@ export function normalizeSightPhotos(input: unknown): SightPhotoBinding[] {
     if (typeof item.code !== 'string' || !Object.hasOwn(canonicalSights, item.code)
       || !canonicalSights[item.code].some(sight => sight.name === item.sightName && sight.url === item.sightUrl)
       || typeof item.matchTitle !== 'string' || !item.matchTitle.trim()
-      || typeof item.evidence !== 'string' || !item.evidence.trim()) continue;
+      || Object.hasOwn(item, 'evidence') && (typeof item.evidence !== 'string' || !item.evidence.trim())) continue;
     const key = `${item.code}:${item.sightUrl}`;
     if (seen.has(key)) continue;
     const identity = { code: item.code, sightName: item.sightName as string, sightUrl: item.sightUrl as string,
-      matchTitle: item.matchTitle, evidence: item.evidence };
+      matchTitle: item.matchTitle };
     if (typeof item.photoUrl === 'string' && item.photo === undefined) {
       // Resolution below requires an actual same-county photo, not merely a safe-looking URL.
       result.push({ ...identity, photoUrl: item.photoUrl });

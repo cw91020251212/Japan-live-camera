@@ -81,3 +81,16 @@ body.mt-mountain-fullscreen{overflow:hidden!important;}
   .mt-fullscreen{width:32px;height:32px;}
 }
 @media(prefers-reduced-motion:reduce){.mt-fullscreen{scroll-behavior:auto;}}
+
+/* Two-step summit interaction: concise marker preview, then map-context detail sheet. */
+.mt-map-popup{min-width:190px;max-width:250px;}
+.mt-popup-detail{display:block;width:100%;min-height:42px;margin-top:5px;padding:8px 10px;border:1px solid #8aa193;border-radius:7px;background:#edf3eb;color:#234a38;font:700 .92rem/1.35 system-ui,sans-serif;cursor:pointer;}
+.mt-popup-detail:hover{background:#dce9dc;}
+.mt-detail-dialog[hidden]{display:none!important;}
+.mt-detail-dialog{position:fixed;z-index:14000;inset:0;display:grid;place-items:center;padding:clamp(12px,4vw,36px);background:rgb(18 31 27 / 56%);}
+.mt-detail-dialog-panel{position:relative;display:flex;flex-direction:column;width:min(680px,100%);max-height:min(88dvh,900px);overflow:hidden;border:1px solid #b9c9bd;border-radius:14px;background:#f8f6ef;box-shadow:0 18px 60px rgb(0 0 0 / 30%);}
+.mt-dialog-close{align-self:flex-end;flex:none;min-height:44px;margin:10px 12px 0;padding:8px 15px;border:1px solid #87998c;border-radius:8px;background:#fff;color:#294d3e;font:700 .96rem/1.3 system-ui,sans-serif;cursor:pointer;}
+.mt-dialog-detail{overflow:auto;overscroll-behavior:contain;border:0;border-radius:0;padding:10px 22px 24px;}
+.mt-detail-dialog :is(button,a):focus-visible{outline:3px solid #a95919;outline-offset:2px;}
+@media(max-width:760px){.mt-detail-dialog{align-items:end;padding:0;background:rgb(18 31 27 / 46%);}.mt-detail-dialog-panel{width:100%;max-height:min(82dvh,900px);border-radius:16px 16px 0 0;padding-bottom:env(safe-area-inset-bottom);}.mt-dialog-close{margin:9px 12px 0;}.mt-dialog-detail{padding:9px 16px 22px;}}
+@media(prefers-reduced-motion:reduce){.mt-detail-dialog *{scroll-behavior:auto!important;}}

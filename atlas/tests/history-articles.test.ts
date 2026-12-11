@@ -74,7 +74,7 @@ describe('history belongs to the exact existing native article', () => {
       photos: [{ distinct: true, article: { code: '09', kind: 'sight', title: '日光東照宮',
         photo: { url: '/photos/article-09-historytest.jpg', caption: '測試用建築細節。', alt: '測試用神社建築細節', author: 'Fixture photographer', width: 1200, height: 800,
           sourceUrl: 'https://example.org/fixture-original', license: 'CC BY 4.0', licenseUrl: 'https://creativecommons.org/licenses/by/4.0/' },
-        rights: { basis: 'attribution', evidence: 'Synthetic test fixture; not a published photo.', termsUrl: 'https://creativecommons.org/licenses/by/4.0/' } } }] });
+        rights: ({ basis: 'attribution', evidence: 'Synthetic test fixture; not a published photo.', termsUrl: 'https://creativecommons.org/licenses/by/4.0/' } as any) } }] });
     bindHistoryArticles(page, '09', [record]); bindHistoryArticles(page, '09', [record]);
     const image = entry.querySelector<HTMLImageElement>('img[src="/photos/article-09-historytest.jpg"]');
     expect(image).not.toBeNull(); expect(page.querySelectorAll('img[src="/photos/article-09-historytest.jpg"]')).toHaveLength(1);

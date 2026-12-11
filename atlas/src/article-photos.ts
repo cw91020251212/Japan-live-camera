@@ -1,5 +1,6 @@
 import articleJson from '../data/article-photos.json?raw';
 import intactApprovalsJson from '../data/article-intact-photo-approvals.json?raw';
+import historyArticlesJson from '../data/history-articles.json?raw';
 import guidesJson from '../data/local-guides.json?raw';
 import sightsJson from '../data/prefecture-sights.json?raw';
 import { createExtraPhoto, type PhotoCreditDescriptor } from './extra-photos';
@@ -15,7 +16,6 @@ export type ArticlePhoto = {
   context?: { place: string; sourceUrl: string };
   rights: {
     basis: 'open' | 'attribution' | 'official';
-    evidence: string;
     termsUrl: string;
     creditLine?: string;
     characterRightsUrl?: string;
@@ -86,6 +86,7 @@ const intactSignatures = new Set(approvedIntact.filter(item => object(item)
 // Populated only from immutable imported rows that passed the exact raw proof.
 // Never register caller input: every normalized field remains bound to that proof.
 const normalizedIntactSignatures = new Set<string>();
+const normalizedPhotoSignatures = new Set<string>();
 function approvedIntactPhoto(item: Record<string, unknown>, p: Record<string, unknown>, r: Record<string, unknown>): boolean {
   const license = restrictedCodes[item.code as string];
   return Boolean(license && item.kind === 'guide' && category(item.code as string, 'guide', item.title as string) === 'mascot'
@@ -120,7 +121,7 @@ function pairedLicense(license: string, url: string, basis: ArticlePhoto['rights
 
 /** Only reviewed original works belong here. This validates records, not remote grants;
  * editors must verify the original work, location and quoted permission before import. */
-export function normalizeArticlePhotos(input: unknown): ArticlePhoto[] {
+function normalizeArticlePhotosInternal(input: unknown, allowSanitizedSource = false): ArticlePhoto[] {
   if (!Array.isArray(input)) return [];
   const result: ArticlePhoto[] = [];
   const targets = new Set<string>();
@@ -150,7 +151,9 @@ export function normalizeArticlePhotos(input: unknown): ArticlePhoto[] {
     if (!text(p.url) || !new RegExp(`^/photos/article-${item.code}-[a-z0-9]+(?:-[a-z0-9]+)*\\.(?:webp|jpg|png)$(?![\\s\\S])`).test(p.url)
       || !['caption', 'alt', 'author', 'license'].every(key => text(p[key]))
       || !['width', 'height'].every(key => typeof p[key] === 'number' && Number.isSafeInteger(p[key]) && (p[key] as number) > 0)
-      || !['open', 'attribution', 'official'].includes(r.basis as string) || !text(r.evidence)) continue;
+      || !['open', 'attribution', 'official'].includes(r.basis as string)
+      || Object.hasOwn(r, 'evidence') && !text(r.evidence)
+      || !Object.hasOwn(r, 'evidence') && !allowSanitizedSource && !normalizedPhotoSignatures.has(signature(item))) continue;
     if (context && (!(p.caption as string).includes(context.place) || !(p.alt as string).includes(context.place) || p.media === 'illustration')) continue;
     if (['attributionNote', 'originalTitle'].some(key => p[key] !== undefined && !text(p[key]))
       || p.media !== undefined && !['photo', 'illustration'].includes(p.media as string)
@@ -181,7 +184,7 @@ export function normalizeArticlePhotos(input: unknown): ArticlePhoto[] {
         ...(p.attributionNote ? { attributionNote: (p.attributionNote as string).trim() } : {}),
         ...(p.originalTitle ? { originalTitle: (p.originalTitle as string).trim() } : {}),
         ...(p.media ? { media: p.media as 'photo' | 'illustration' } : {}) },
-      rights: { basis: r.basis as ArticlePhoto['rights']['basis'], evidence: r.evidence.trim(), termsUrl,
+      rights: { basis: r.basis as ArticlePhoto['rights']['basis'], termsUrl,
         ...(r.creditLine ? { creditLine: (r.creditLine as string).trim() } : {}),
         ...(needsCharacter ? { characterRightsUrl: characterRightsUrl!, characterCredit: (r.characterCredit as string).trim() } : {}),
         ...(typeof r.grantVerified === 'boolean' ? { grantVerified: r.grantVerified } : {}),
@@ -191,8 +194,28 @@ export function normalizeArticlePhotos(input: unknown): ArticlePhoto[] {
   }
   return result;
 }
-const photos = normalizeArticlePhotos(JSON.parse(articleJson));
+export function normalizeArticlePhotos(input: unknown): ArticlePhoto[] {
+  return normalizeArticlePhotosInternal(input);
+}
+const photos = normalizeArticlePhotosInternal(JSON.parse(articleJson), true);
+photos.forEach(item => normalizedPhotoSignatures.add(signature(item)));
 photos.filter(item => item.rights.intactPhoto).forEach(item => normalizedIntactSignatures.add(signature(item)));
+const historyRows: unknown = JSON.parse(historyArticlesJson);
+function registerHistoryPhotoSignatures(value: unknown): void {
+  if (Array.isArray(value)) { value.forEach(registerHistoryPhotoSignatures); return; }
+  if (!object(value)) return;
+  if (Array.isArray(value.photos)) for (const photo of value.photos) {
+    if (object(photo) && object(photo.article)) {
+      const normalized = normalizeArticlePhotosInternal([photo.article], true);
+      normalized.forEach(item => {
+        normalizedPhotoSignatures.add(signature(item));
+        if (item.rights.intactPhoto) normalizedIntactSignatures.add(signature(item));
+      });
+    }
+  }
+  Object.values(value).forEach(registerHistoryPhotoSignatures);
+}
+registerHistoryPhotoSignatures(historyRows);
 export function getArticlePhotos(code: string): ArticlePhoto[] {
   return photos.filter(item => item.code === code).map(item => ({ ...item, photo: { ...item.photo }, rights: { ...item.rights }, ...(item.context ? { context: { ...item.context } } : {}) }));
 }

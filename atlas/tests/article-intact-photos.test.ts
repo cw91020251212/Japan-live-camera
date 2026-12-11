@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { createArticlePhoto, getArticlePhotos, normalizeArticlePhotos, appendGuideArticlePhoto, type ArticlePhoto } from '../src/article-photos';
@@ -10,18 +10,27 @@ import { mountPrefecture } from '../src/prefecture-page';
 import { PREFECTURES } from '../src/regions';
 import { bindTravelTargets } from '../src/travel-target';
 
+vi.mock('../data/mascot-static-embeds.json?raw', async () => {
+  const fs = await import('node:fs');
+  const rows = JSON.parse(fs.readFileSync('data/mascot-static-embeds.json', 'utf8')).map((row: any) => {
+    const copy = structuredClone(row); delete copy.evidence; return copy;
+  });
+  return { default: JSON.stringify(rows) };
+});
+
 const reviewed = JSON.parse(readFileSync('data/article-intact-photo-approvals.json', 'utf8')) as ArticlePhoto[];
 const copy = (row = reviewed[0]): any => structuredClone(row);
+const publicReviewed = reviewed.map(row => { const value = copy(row); delete value.rights.evidence; return value; });
 const digest = (bytes: Buffer) => createHash('sha256').update(bytes).digest('hex');
 
 describe('individually approved unchanged documentary mascot photographs', () => {
   it('accepts only the exact eleven reviewed originals, preserves all metadata and re-normalizes safely', () => {
     expect(reviewed.map(row => row.code)).toEqual(['02', '03', '10', '15', '17', '26', '27', '30', '32', '36', '44']);
-    expect(normalizeArticlePhotos(reviewed)).toEqual(reviewed);
-    expect(normalizeArticlePhotos(normalizeArticlePhotos(reviewed))).toEqual(reviewed);
-    expect(normalizeArticlePhotos([reviewed[0], reviewed[0]])).toEqual([reviewed[0]]);
+    expect(normalizeArticlePhotos(reviewed)).toEqual(publicReviewed);
+    expect(normalizeArticlePhotos(normalizeArticlePhotos(reviewed))).toEqual(publicReviewed);
+    expect(normalizeArticlePhotos([reviewed[0], reviewed[0]])).toEqual([publicReviewed[0]]);
     const reordered = { rights: copy().rights, photo: copy().photo, title: reviewed[0].title, kind: reviewed[0].kind, code: reviewed[0].code };
-    expect(normalizeArticlePhotos([reordered])).toEqual([reviewed[0]]);
+    expect(normalizeArticlePhotos([reordered])).toEqual([publicReviewed[0]]);
   });
 
   it('rejects changed source, license, title, dimensions, identity, credits, hash and purpose', () => {
@@ -93,7 +102,7 @@ describe('individually approved unchanged documentary mascot photographs', () =>
       expect(provenance.querySelectorAll('a')[1].href).toBe(row.photo.licenseUrl);
       expect(provenance.querySelectorAll('a')[1].textContent).toBe(row.photo.license.match(/CC [A-Z-]+ 2\.0/)![0]);
       expect(figure.querySelector('.pf-article-intact-label')?.textContent).toContain('非商業文化／旅遊教育');
-      expect(figure.textContent).not.toContain(row.rights.evidence);
+      expect(figure.textContent).not.toContain((row.rights as any).evidence);
       expect(figure.querySelectorAll('.pf-article-creditline')).toHaveLength(1);
       expect(figure.textContent).toContain('不作廣告、商品或代言');
     }

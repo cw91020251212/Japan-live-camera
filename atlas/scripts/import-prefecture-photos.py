@@ -5,7 +5,6 @@ Usage: python3 scripts/import-prefecture-photos.py [--cache-dir /tmp]
 Cache is an optional local development optimization; default queries live APIs.
 """
 from concurrent.futures import ThreadPoolExecutor
-from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import unquote
 import argparse, html, io, json, re, threading, time, unicodedata
@@ -206,15 +205,11 @@ def main():
     for stale in out.glob('*.webp'):
         if re.fullmatch(r'\d{2}', stale.stem) and stale.stem not in available_codes:
             stale.unlink()
-    payload = {'schemaVersion': 1, 'retrievedAt': datetime.now(timezone.utc).isoformat(),
-        'source': 'Wikidata wbgetentities: jawiki prefecture articles → P948 → Commons imageinfo extmetadata',
-        'policy': 'Same algorithm for 47 prefectures; at most one Credit-linked original; explicit matching prefecture in original description/categories; no open-ended searches. License and author gate before thumbnail download. Concurrency 2, global spacing 650ms, no HTTP retries; 429 halts downloads. No originals retained.',
-        'documentation': ['https://www.mediawiki.org/wiki/Extension:WikidataPageBanner', 'https://www.mediawiki.org/wiki/Extension:CommonsMetadata'],
-        'prefectures': results}
-    (ROOT/'public/prefecture-photo-sources.json').write_text(json.dumps(payload, ensure_ascii=False, indent=2)+'\n')
+    # Candidate rejection notes, location evidence, and retrieval policy stay
+    # build-time review material; the app receives only visitor-facing credits.
     photos = {p['code']: {k:p['photo'][k] for k in ('url','alt','credit','creditUrl','licenseUrl')} for p in results if p['photo']}
     module = 'export type PrefecturePhoto = { url: string; alt: string; credit: string; creditUrl: string; licenseUrl?: string };\n\n'
-    module += '// Verified Commons photo provenance and modifications: /prefecture-photo-sources.json\n'
+    module += '// Visitor-facing photo credits and license references.\n'
     module += 'const PHOTOS: Record<string, PrefecturePhoto> = '+json.dumps(photos, ensure_ascii=False, indent=2)+';\n\n'
     module += 'export function getPrefecturePhoto(code: string): PrefecturePhoto | undefined {\n  return Object.prototype.hasOwnProperty.call(PHOTOS, code) ? PHOTOS[code] : undefined;\n}\n'
     (ROOT/'src/prefecture-photos.ts').write_text(module)

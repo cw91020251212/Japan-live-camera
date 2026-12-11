@@ -9,13 +9,12 @@ export type MascotStaticEmbed = {
   imageUrl: string; href: string; sourcePage: string; termsUrl: string;
   publisher: string; credit: string; alt: string; caption: string; width: number; height: number;
   publishing: { imageHost: string; hrefHost: string; sourceHost: string; termsHost: string };
-  evidence: { permissionQuote: string; identityQuote: string; checkedAt: string; reviewed: true };
   photoId?: string; author?: string; authorUrl?: string; oembedUrl?: string;
   videoId?: string; originalImageUrl?: string; mandatoryHref?: string;
   localAsset?: { path: string; sha256: string; unmodified: true };
   characterRightsUrl?: string; characterCredit?: string; copyright?: string;
 };
-const common = ['code', 'title', 'category', 'subjects', 'mode', 'media', 'imageUrl', 'href', 'sourcePage', 'termsUrl', 'publisher', 'credit', 'alt', 'caption', 'width', 'height', 'publishing', 'evidence'];
+const common = ['code', 'title', 'category', 'subjects', 'mode', 'media', 'imageUrl', 'href', 'sourcePage', 'termsUrl', 'publisher', 'credit', 'alt', 'caption', 'width', 'height', 'publishing'];
 const optional = ['characterRightsUrl', 'characterCredit', 'copyright'];
 const modeKeys = { flickr: ['photoId', 'author', 'authorUrl', 'oembedUrl'], banner: ['originalImageUrl', 'mandatoryHref', 'localAsset'], 'official-cover': ['videoId', 'oembedUrl'] };
 function object(value: unknown): value is Record<string, unknown> { return Boolean(value && typeof value === 'object' && !Array.isArray(value)); }
@@ -35,7 +34,7 @@ function oembed(value: unknown, hostname: string, pathname: string, href: string
     && url.searchParams.get('url') === href && url.searchParams.get('format') === 'json'
     && [...url.searchParams].length === 2);
 }
-/** Structural review checks do not grant reuse rights. The checked-in evidence is the grant. */
+/** Runtime structural checks do not create or expand image reuse rights. */
 function reviewed(value: unknown): value is MascotStaticEmbed {
   if (!object(value) || !['flickr', 'banner', 'official-cover'].includes(value.mode as string)) return false;
   const mode = value.mode as MascotStaticEmbed['mode'];
@@ -50,14 +49,9 @@ function reviewed(value: unknown): value is MascotStaticEmbed {
   const matches = guide && guide.code === value.code ? guide.items.filter(item => item.title === value.title) : [];
   if (matches.length !== 1 || matches[0].category !== 'mascot') return false;
   const subjects = value.subjects;
-  const evidence = value.evidence;
   const publishing = value.publishing;
   if (!Array.isArray(subjects) || !subjects.length || !subjects.every(text) || new Set(subjects).size !== subjects.length
     || !subjects.some(subject => (value.title as string).includes(subject))
-    || !object(evidence) || !keys(evidence, ['permissionQuote', 'identityQuote', 'checkedAt', 'reviewed'])
-    || evidence.reviewed !== true || !text(evidence.permissionQuote) || !text(evidence.identityQuote)
-    || !/^\d{4}-\d{2}-\d{2}$/.test(evidence.checkedAt as string)
-    || !subjects.every(subject => (evidence.identityQuote as string).includes(subject) && (value.alt as string).includes(subject))
     || !object(publishing) || !keys(publishing, ['imageHost', 'hrefHost', 'sourceHost', 'termsHost'])
     || !host(value.href, publishing.hrefHost) || !host(value.sourcePage, publishing.sourceHost) || !host(value.termsUrl, publishing.termsHost)) return false;
   if ((value.characterRightsUrl !== undefined || value.characterCredit !== undefined)
@@ -96,7 +90,9 @@ function signature(value: unknown): string {
   if (object(value)) return `{${Object.keys(value).sort().map(key => `${JSON.stringify(key)}:${signature(value[key])}`).join(',')}}`;
   return JSON.stringify(value);
 }
-function copy(value: MascotStaticEmbed): MascotStaticEmbed { return JSON.parse(JSON.stringify(value)) as MascotStaticEmbed; }
+function copy(value: MascotStaticEmbed): MascotStaticEmbed {
+  return JSON.parse(JSON.stringify(value)) as MascotStaticEmbed;
+}
 const supplied: unknown = JSON.parse(manifestJson);
 const reviewedRecords = Array.isArray(supplied) ? supplied.filter(reviewed).map(copy) : [];
 // Ambiguous bindings or reused works fail closed, including duplicate checked-in records.

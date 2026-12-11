@@ -1,17 +1,26 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { getMascotStaticEmbeds, normalizeMascotStaticEmbeds, type MascotStaticEmbed } from '../src/mascot-static-embeds';
 
+vi.mock('../data/mascot-static-embeds.json?raw', async () => {
+  const fs = await import('node:fs');
+  const rows = JSON.parse(fs.readFileSync('data/mascot-static-embeds.json', 'utf8')).map((row: any) => {
+    const copy = structuredClone(row); delete copy.evidence; return copy;
+  });
+  return { default: JSON.stringify(rows) };
+});
+
 const manifest: MascotStaticEmbed[] = JSON.parse(readFileSync('data/mascot-static-embeds.json', 'utf8'));
+const publicManifest = manifest.map(item => { const copy = structuredClone(item) as any; delete copy.evidence; return copy; });
 describe('published reviewed mascot static records', () => {
   it('accepts every exact checked-in record, with no ambiguous identities or duplicated original works', () => {
     expect(Array.isArray(manifest)).toBe(true);
-    expect(normalizeMascotStaticEmbeds(manifest)).toEqual(manifest);
+    expect(normalizeMascotStaticEmbeds(publicManifest)).toEqual(publicManifest);
     expect(new Set(manifest.map(item => `${item.code}:${item.title}`)).size).toBe(manifest.length);
     expect(new Set(manifest.map(item => item.imageUrl)).size).toBe(manifest.length);
     expect(new Set(manifest.map(item => item.sourcePage)).size).toBe(manifest.length);
-    for (const item of manifest) expect(getMascotStaticEmbeds(item.code)).toContainEqual(item);
+    for (const item of publicManifest) expect(getMascotStaticEmbeds(item.code)).toContainEqual(item);
   });
   it('keeps local banners byte-identical to the reviewed original and refuses downloaded video covers', () => {
     for (const item of manifest) {

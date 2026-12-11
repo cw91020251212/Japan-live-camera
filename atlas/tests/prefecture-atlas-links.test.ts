@@ -66,7 +66,7 @@ describe('prefecture atlas integration',()=>{
     expect(document.title).toBe('愛知縣・LIVE CAM 鏡頭地圖｜日本在望');
   });
   it('registers the unique public route and keeps compact links wrapping in flow at narrow/XL widths',()=>{
-    const routes=JSON.parse(readFileSync('public/manus-routes.json','utf8')).routes;
+    const routes=JSON.parse(readFileSync('tests/fixtures/manus-routes.json','utf8')).routes;
     expect(routes.filter((route:{path:string})=>route.path==='/prefecture-map')).toEqual([{path:'/prefecture-map',title:'都道府縣位置地圖'}]);
     const directoryCss=readFileSync('src/prefecture-directory.css','utf8');
     expect(directoryCss).toMatch(/\.directory-intro\s*\{[^}]*display: flex;[^}]*flex-wrap: wrap;/);

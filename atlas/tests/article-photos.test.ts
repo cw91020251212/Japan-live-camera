@@ -40,8 +40,8 @@ afterEach(() => { vi.restoreAllMocks(); document.body.replaceChildren(); window.
 describe('article-only reviewed original photos', () => {
   it('returns independent nested fixture records', () => {
     expect(articlePhotos.getArticlePhotos('01')).toHaveLength(2);
-    const records = articlePhotos.getArticlePhotos('01'); records[0].rights.evidence = 'changed'; records[0].photo.author = 'changed';
-    expect(articlePhotos.getArticlePhotos('01')[0].photo.author).toBe('測試作者');
+    const records = articlePhotos.getArticlePhotos('01'); records[0].rights.termsUrl = 'https://changed.example/'; records[0].photo.author = 'changed';
+    expect(articlePhotos.getArticlePhotos('01')[0]).toMatchObject({ rights: { termsUrl: 'https://creativecommons.org/publicdomain/zero/1.0/' }, photo: { author: '測試作者' } });
     expect(articlePhotos.getArticlePhotos('48')).toEqual([]);
   });
   it('checks actual raw guide/sight targets, counties and exact categories', () => {
@@ -52,6 +52,12 @@ describe('article-only reviewed original photos', () => {
       (x: any) => { x.code = '10'; x.title = '上野由岐子：高崎站的金色郵筒'; x.photo.url = '/photos/article-10-athlete.jpg'; },
       (x: any) => x.role = 'portrait', (x: any) => x.photo.role = 'portrait', (x: any) => x.status = 'candidate',
     ]) { const x = copy(); change(x); expect(articlePhotos.normalizeArticlePhotos([x])).toEqual([]); }
+  });
+  it('accepts evidence-free copies only when their exact photo is registered from static source data', () => {
+    const registered = copy(); delete registered.rights.evidence;
+    expect(articlePhotos.normalizeArticlePhotos([registered])).toHaveLength(1);
+    const unknown = copy(); delete unknown.rights.evidence; unknown.photo.caption += ' 未核准變更';
+    expect(articlePhotos.normalizeArticlePhotos([unknown])).toEqual([]);
   });
   it('rejects external/traversal/foreign-county images and unsafe source links', () => {
     for (const url of ['https://example.org/photo.jpg', '//example.org/photo.jpg', '/photos/article-02-wrong.webp', '/photos/article-01-../a.webp', '/photos/article-01-test.webp\n', '/photos/extra-test.webp']) {
@@ -156,7 +162,7 @@ describe('article-only reviewed original photos', () => {
     expect(articlePhotos.createArticlePhoto(normalized).querySelector('.pf-article-creditline')).toBeNull();
     const central = document.createElement('li'); articlePhotos.appendArticleRightsCredits(central, normalized);
     expect(central.querySelector('.pf-article-creditline')).toBeNull();
-    expect(central.textContent).not.toContain(normalized.rights.evidence);
+    expect(normalized.rights).not.toHaveProperty('evidence');
   });
   it('shows furnished official credit once beside the image, keeps full disclosures, and hides editor evidence everywhere', async () => {
     const x = mascot(); x.photo.media = 'illustration'; x.photo.attributionNote = '原圖無改動，保留原字樣。'; x.photo.originalTitle = '模擬原作名稱';
@@ -164,7 +170,7 @@ describe('article-only reviewed original photos', () => {
     x.rights.evidence = 'HTTP 403；編輯原始引文；/tmp/private-review/source-notes.txt';
     x.photo.license = '官方原圖展示許可'; x.photo.licenseUrl = x.rights.termsUrl = 'https://example.org/photo/permission';
     const normalized = articlePhotos.normalizeArticlePhotos([x])[0]; const figure = articlePhotos.createArticlePhoto(normalized);
-    expect(normalized.rights.evidence).toBe(x.rights.evidence);
+    expect(normalized.rights).not.toHaveProperty('evidence');
     expect(figure.querySelector('details')?.open).toBe(false); expect(figure.querySelector('summary')?.textContent).toBe('圖片出處');
     expect(figure.querySelector('.pf-extra-author')?.textContent).toBe(`作者：${x.photo.author}`);
     expect(figure.textContent).toContain(x.rights.characterCredit); expect(figure.textContent).toContain(x.photo.attributionNote);

@@ -46,6 +46,7 @@ export function mountJapaneseMountains(root:HTMLElement,params:URLSearchParams,d
       <p class="mt-note" id="mt-map-help">放大地圖可查看各山名稱；使用左上角「選百名山」或下方目錄選山，即可查看標高、所在地、登山路線與影片。縮小地圖時，數字代表附近山峰數。</p></div>
       <div class="mt-side"><section class="mt-detail" aria-label="所選山峰資訊"><p class="mt-placeholder">從地圖或下方目錄選一座山，查看標高、所在地、登山指南及影片。</p></section>
         <section class="mt-directory" aria-labelledby="mt-list-title"><div class="mt-list-heading"><h2 id="mt-list-title">山峰目錄</h2><span class="mt-list-count"></span></div><ul class="mt-list"></ul></section></div></div>
+    <div class="mt-detail-dialog" hidden role="dialog" aria-modal="true" aria-label="山峰詳細資料"><div class="mt-detail-dialog-panel"><button type="button" class="mt-dialog-close" aria-label="關閉山峰詳細資料">關閉</button><section class="mt-dialog-detail mt-detail" aria-label="山峰詳細資料"></section></div></div>
     <section class="mt-climbers" aria-labelledby="mt-climbers-title"><div class="mt-section-heading"><div><p class="mt-eyebrow">HIKING STORIES</p><h2 id="mt-climbers-title">女性登山者的百名山紀錄</h2></div><p>只列出有來源可核實的進度；其他登山影片不代表已完登。</p></div>
       <div class="mt-climber-grid">
         <article class="mt-climber"><h3>安涼奈（アリョーナ）</h3><p>山と溪谷Online訪談記載，她從開始登山約兩年半完成日本百名山，之後再挑戰其他名山。</p><p><a href="https://www.yamakei-online.com/yk/issue/columbia_enjoymountain3-3/" target="_blank" rel="noopener noreferrer">閱讀訪談</a><a href="https://www.youtube.com/@aryon_yama" target="_blank" rel="noopener noreferrer">YouTube 頻道</a></p></article>
@@ -70,7 +71,7 @@ export function mountJapaneseMountains(root:HTMLElement,params:URLSearchParams,d
   });
   const get=<T extends Element>(selector:string)=>root.querySelector<T>(selector)!;
   const search=get<HTMLInputElement>('.mt-search'),areaSelect=get<HTMLSelectElement>('.mt-area'),sort=get<HTMLSelectElement>('.mt-sort');
-  const status=get<HTMLElement>('.mt-status'),detail=get<HTMLElement>('.mt-detail'),list=get<HTMLUListElement>('.mt-list'),listCount=get<HTMLElement>('.mt-list-count');
+  const status=get<HTMLElement>('.mt-status'),detail=get<HTMLElement>('.mt-detail'),dialog=get<HTMLElement>('.mt-detail-dialog'),dialogDetail=get<HTMLElement>('.mt-dialog-detail'),dialogClose=get<HTMLButtonElement>('.mt-dialog-close'),list=get<HTMLUListElement>('.mt-list'),listCount=get<HTMLElement>('.mt-list-count');
   const mapFrame=get<HTMLElement>('.mt-map-frame'),fullscreenButton=get<HTMLButtonElement>('.mt-fullscreen');
   let picker:MountainPicker|undefined;
   search.value=query;areaSelect.value=area;sort.value=order;
@@ -134,7 +135,7 @@ export function mountJapaneseMountains(root:HTMLElement,params:URLSearchParams,d
     }
     list.querySelectorAll<HTMLButtonElement>('[data-mountain]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.mountain===selected?.id)));
   }
-  function renderDetail(mountain:JapaneseMountain){
+  function renderDetail(mountain:JapaneseMountain,target:HTMLElement=detail){
     const mapUrl=`https://www.google.com/maps/search/?api=1&query=${mountain.latitude},${mountain.longitude}`;
     const videos:JapaneseMountainVideo[]=[...(mountain.videoId?[{videoId:mountain.videoId,videoTitle:mountain.videoTitle||mountain.name}]:[]),...(mountain.additionalVideos||[])].filter(video=>VIDEO_ID.test(video.videoId));
     const videoMarkup=videos.length?videos.map((video,index)=>{
@@ -142,11 +143,11 @@ export function mountJapaneseMountains(root:HTMLElement,params:URLSearchParams,d
       const channel=video.channelName&&video.channelUrl?`<p class="mt-video-channel">頻道：<a href="${esc(video.channelUrl)}" target="_blank" rel="noopener noreferrer">${esc(video.channelName)}（YouTube）</a></p>`:'';
       return `<div class="mt-video-entry"><p class="mt-video-title">${esc(title)}</p>${channel}<div class="mt-video-actions"><button type="button" class="mt-play-video" data-video-index="${index}">載入影片</button><a href="https://www.youtube.com/watch?v=${encodeURIComponent(video.videoId)}" target="_blank" rel="noopener noreferrer">在 YouTube 開啟</a></div><div class="mt-player-slot" aria-live="polite"></div></div>`;
     }).join(''):`<p class="mt-no-video">目前沒有核實到標題明確對應這座山的影片。</p><a class="mt-playlist-link" href="https://www.youtube.com/results?search_query=${encodeURIComponent(mountain.name+' 登山')}" target="_blank" rel="noopener noreferrer">搜尋此山的登山影片</a><a class="mt-playlist-link" href="https://www.youtube.com/playlist?list=PLZ96RvWv81zvc5DROKMkHHcVCQmmAjYa5" target="_blank" rel="noopener noreferrer">瀏覽あどちゃんねる百名山播放清單</a>`;
-    detail.innerHTML=`<p class="mt-detail-kicker">${esc(mountain.region)} · ${esc(mountain.prefecture)}</p><h2 class="mt-detail-title" tabindex="-1">${esc(mountain.name)}</h2><p class="mt-elevation">${mountain.heightMeters.toLocaleString('zh-Hant')}<span> 公尺</span></p>
+    target.innerHTML=`<p class="mt-detail-kicker">${esc(mountain.region)} · ${esc(mountain.prefecture)}</p><h2 class="mt-detail-title" tabindex="-1">${esc(mountain.name)}</h2><p class="mt-elevation">${mountain.heightMeters.toLocaleString('zh-Hant')}<span> 公尺</span></p>
       <p class="mt-coordinate">山頂座標：${mountain.latitude.toFixed(5)}°N, ${mountain.longitude.toFixed(5)}°E</p>
       <div class="mt-actions"><a href="${mapUrl}" target="_blank" rel="noopener noreferrer">地圖定位</a><a href="${GUIDE_SEARCH(mountain.name)}" target="_blank" rel="noopener noreferrer">查路線、交通、山屋及纜車</a></div>
       <section class="mt-video"><h3>對應登山影片</h3>${videoMarkup}</section>`;
-    detail.querySelectorAll<HTMLButtonElement>('.mt-play-video').forEach((play,index)=>{
+    target.querySelectorAll<HTMLButtonElement>('.mt-play-video').forEach((play,index)=>{
       const video=videos[index];
       const slot=play.closest<HTMLElement>('.mt-video-entry')?.querySelector<HTMLElement>('.mt-player-slot');
       if(!video||!slot)return;
@@ -155,6 +156,33 @@ export function mountJapaneseMountains(root:HTMLElement,params:URLSearchParams,d
       if(poster){const label=document.createElement('span');label.className='mt-play-video-label';label.textContent='點擊封面載入播放';play.replaceChildren(poster,label);play.setAttribute('aria-label',`點擊封面載入並播放${title}`);}
       bindMountainPlayer(play,slot,video.videoId,title);
     });
+  }
+  let dialogSnapshot:{center:L.LatLng;zoom:number;x:number;y:number;returnFocus:HTMLElement|null}|undefined;
+  function closeDetailDialog(){
+    if(dialog.hidden)return;
+    dialog.hidden=true;
+    const snapshot=dialogSnapshot;dialogSnapshot=undefined;
+    if(snapshot){map.setView(snapshot.center,snapshot.zoom,{animate:false});window.scrollTo(snapshot.x,snapshot.y);}
+    (snapshot?.returnFocus||get<HTMLElement>('.mt-map')).focus({preventScroll:true});
+  }
+  dialogClose.addEventListener('click',closeDetailDialog);
+  dialog.addEventListener('click',event=>{if(event.target===dialog)closeDetailDialog();});
+  const onDialogKey=(event:KeyboardEvent)=>{
+    if(dialog.hidden)return;
+    if(event.key==='Escape'){event.preventDefault();closeDetailDialog();}
+    else if(event.key==='Tab'){
+      const focusables=Array.from(dialog.querySelectorAll<HTMLElement>('button,a[href],input,select,[tabindex]:not([tabindex="-1"])')).filter(el=>!el.hasAttribute('disabled'));
+      if(!focusables.length)return;
+      const first=focusables[0],last=focusables[focusables.length-1];
+      if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus();}
+      else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus();}
+    }
+  };
+  document.addEventListener('keydown',onDialogKey);
+  function openDetailDialog(mountain:JapaneseMountain,trigger:HTMLElement){
+    const center=map.getCenter();dialogSnapshot={center:L.latLng(center.lat,center.lng),zoom:map.getZoom(),x:window.scrollX,y:window.scrollY,returnFocus:trigger};
+    renderDetail(mountain,dialogDetail);dialog.hidden=false;
+    dialog.querySelector<HTMLElement>('.mt-detail-title')?.focus({preventScroll:true});
   }
   function choose(mountain:JapaneseMountain,source:'list'|'marker',focus:boolean){
     selected=mountain;
@@ -192,8 +220,17 @@ export function mountJapaneseMountains(root:HTMLElement,params:URLSearchParams,d
       const marker=L.marker([mountain.latitude,mountain.longitude],{keyboard:true,title:`${mountain.name} · ${mountain.heightMeters.toLocaleString()}公尺`,alt:`${mountain.name}，標高${mountain.heightMeters}公尺`,
         icon:L.divIcon({className:'mt-marker',html:'<span class="mt-pin-wrap" aria-hidden="true"><svg viewBox="0 0 32 40" focusable="false"><path class="mt-pin-path" d="M16 39S3 22.7 3 14a13 13 0 1 1 26 0c0 8.7-13 25-13 25Z"/><circle cx="16" cy="14" r="4.5"/></svg></span>',iconSize:[32,40],iconAnchor:[16,39]})});
       marker.bindTooltip(mountain.name,{permanent:false,direction:'bottom',offset:[0,10],className:'mt-mountain-label',opacity:1});
-      marker.bindPopup(`<div class="mt-map-popup"><strong>${esc(mountain.name)}</strong><span>標高 ${mountain.heightMeters.toLocaleString('zh-Hant')} m · ${esc(mountain.region)}</span></div>`,{closeButton:true,autoPan:false});
-      marker.on('click',()=>choose(mountain,'marker',true));markers.set(mountain.id,marker);clusters.addLayer(marker);
+      marker.bindPopup(`<div class="mt-map-popup"><strong>${esc(mountain.name)}</strong><span>標高 ${mountain.heightMeters.toLocaleString('zh-Hant')} m · ${esc(mountain.region)}</span><button type="button" class="mt-popup-detail">查看完整山峰資料</button></div>`,{closeButton:true,autoPan:false});
+      marker.on('click',()=>{
+        // A distinct pin must remain usable at the user's pinch-zoomed scale. Leaflet markercluster
+        // only expands clusters, but preserve the exact view here as a guard against future handlers.
+        const center=typeof map.getCenter==='function'?map.getCenter():undefined;
+        const zoom=map.getZoom();
+        choose(mountain,'marker',false);
+        if(center)map.setView(center,zoom,{animate:false});
+      });
+      marker.on('popupopen',(event:any)=>{const button=(event.popup?.getElement?.()||document).querySelector('.mt-popup-detail') as HTMLButtonElement|null;button?.addEventListener('click',()=>openDetailDialog(mountain,button),{once:true});});
+      markers.set(mountain.id,marker);clusters.addLayer(marker);
     }
     listCount.textContent=`${mountains.length} / ${data.length} 座`;
     status.textContent=`顯示 ${mountains.length} 座名山${selected&& !mountains.includes(selected)?'；所選山峰不在目前篩選結果內':''}`;
@@ -209,5 +246,5 @@ export function mountJapaneseMountains(root:HTMLElement,params:URLSearchParams,d
   if(selected){renderDetail(selected);paintSelection();map.setView([selected.latitude,selected.longitude],9,{animate:false});markers.get(selected.id)?.openPopup();refreshMountainLabels();}
   else fitJapan();
   const resize=typeof ResizeObserver!=='undefined'?new ResizeObserver(()=>map.invalidateSize({pan:false})):undefined;
-  resize?.observe(get('.mt-map'));mounted.set(root,()=>{resize?.disconnect();picker?.destroy();document.removeEventListener('fullscreenchange',onFullscreenChange);document.removeEventListener('keydown',onFullscreenKey);if(mapFrame.classList.contains('mt-map-expanded'))setFallbackFullscreen(false);map.remove();});
+  resize?.observe(get('.mt-map'));mounted.set(root,()=>{resize?.disconnect();picker?.destroy();document.removeEventListener('fullscreenchange',onFullscreenChange);document.removeEventListener('keydown',onFullscreenKey);document.removeEventListener('keydown',onDialogKey);if(mapFrame.classList.contains('mt-map-expanded'))setFallbackFullscreen(false);map.remove();});
 }

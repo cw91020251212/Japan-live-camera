@@ -56,7 +56,7 @@ describe('independently verified physical places in people stories', () => {
     expect(figure.querySelector('.pf-extra-place')?.textContent).toBe(row.photo.caption);
     expect(figure.querySelector('.pf-extra-source')?.getAttribute('href')).toBe(row.photo.sourceUrl);
     expect(figure.querySelector('.pf-extra-license')?.getAttribute('href')).toBe(row.photo.licenseUrl);
-    expect(figure.textContent).not.toContain(row.rights.evidence);
+    expect(getArticlePhotos(row.code).find(item => item.title === row.title)!.rights).not.toHaveProperty('evidence');
   });
   it('returns independent context metadata rather than allowing callers to alter a venue binding', () => {
     const row = contexts[0];

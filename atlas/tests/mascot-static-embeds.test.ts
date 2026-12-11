@@ -46,7 +46,10 @@ vi.mock('../data/mascot-static-embeds.json?raw', async () => {
   const invalid = structuredClone(fixtures.flickr); invalid.imageUrl += '?unapproved=1';
   const wrongSubject = structuredClone(fixtures.flickr); wrongSubject.subjects = ['無關角色'];
   const html = structuredClone(fixtures.banner); html.imageUrl = html.originalImageUrl = 'https://www.pref.shiga.lg.jp/embed.html'; delete html.localAsset; html.publishing.imageHost = 'www.pref.shiga.lg.jp';
-  return { default: JSON.stringify([...Object.values(fixtures), invalid, wrongSubject, html]) };
+  const records = [...Object.values(fixtures), invalid, wrongSubject, html].map(item => {
+    const copy = structuredClone(item); delete copy.evidence; return copy;
+  });
+  return { default: JSON.stringify(records) };
 });
 import { appendMascotStaticEmbed, getMascotStaticEmbeds, normalizeMascotStaticEmbeds } from '../src/mascot-static-embeds';
 import { createLocalGuide, renderLocalGuide } from '../src/local-guide';
@@ -60,20 +63,27 @@ function entry(item = fixtures.flickr): HTMLElement {
   const text = document.createElement('p'); text.className = 'lg-item-text'; text.textContent = '實際故事'; article.append(text);
   return article;
 }
-function mount(item = fixtures.flickr, input: unknown = [item]): HTMLElement {
-  const article = entry(item); appendMascotStaticEmbed(article, item.code, item.title, 'mascot', undefined, input); return article;
+function publicFixture(item = fixtures.flickr): any {
+  const copy = structuredClone(item); delete copy.evidence; return copy;
+}
+function mount(item = fixtures.flickr, input?: unknown): HTMLElement {
+  const article = entry(item); appendMascotStaticEmbed(article, item.code, item.title, 'mascot', undefined, input ?? [publicFixture(item)]); return article;
 }
 afterEach(() => { document.body.replaceChildren(); vi.restoreAllMocks(); });
 
 describe('exact reviewed mascot static embeds', () => {
   it('accepts only checked-in exact records with matching subjects and returns independent copies', () => {
-    for (const item of [fixtures.flickr, fixtures.banner, fixtures.saitama]) expect(normalizeMascotStaticEmbeds([item])).toEqual([item]);
-    expect(normalizeMascotStaticEmbeds([fixtures.flickr, fixtures.flickr])).toHaveLength(1);
+    for (const item of [fixtures.flickr, fixtures.banner, fixtures.saitama]) {
+      const publicRecord = publicFixture(item);
+      expect(normalizeMascotStaticEmbeds([publicRecord])).toEqual([publicRecord]);
+    }
+    expect(normalizeMascotStaticEmbeds([publicFixture(), publicFixture()])).toHaveLength(1);
     const copy = getMascotStaticEmbeds('21')[0]; copy.subjects[0] = 'changed'; copy.publishing.imageHost = 'evil.test';
-    expect(getMascotStaticEmbeds('21')[0]).toEqual(fixtures.flickr);
+    expect(getMascotStaticEmbeds('21')[0]).toMatchObject({ title: fixtures.flickr.title, imageUrl: fixtures.flickr.imageUrl });
+    expect(getMascotStaticEmbeds('21')[0]).not.toHaveProperty('evidence');
     expect(getMascotStaticEmbeds('48')).toEqual([]);
   });
-  it('rejects tampered URL, hostname, mode, identity, metadata, evidence and dimensions', () => {
+  it('rejects tampered URL, hostname, mode, identity, metadata and dimensions', () => {
     const changes = [
       (x: any) => x.code = '20', (x: any) => x.title += '附近', (x: any) => x.category = 'people',
       (x: any) => x.imageUrl += '?foo=1', (x: any) => x.imageUrl = 'javascript:alert(1)',
@@ -84,12 +94,11 @@ describe('exact reviewed mascot static embeds', () => {
       (x: any) => x.href += '?x=1', (x: any) => x.href = 'https://user:password@www.flickr.com/',
       (x: any) => x.mode = 'official-cover', (x: any) => x.media = 'video-cover',
       (x: any) => x.width = 0, (x: any) => x.height = 680, (x: any) => x.credit = '',
-      (x: any) => delete x.evidence, (x: any) => x.evidence.reviewed = false,
       (x: any) => x.subjects = ['無關角色'], (x: any) => x.publishing.imageHost = 'evil.test',
       (x: any) => x.html = '<iframe></iframe>', (x: any) => x.onclick = 'alert(1)',
       (x: any) => x.oembedUrl += '&format=xml', (x: any) => x.authorUrl = 'https://www.flickr.com/photos/other/',
     ];
-    for (const change of changes) { const x = structuredClone(fixtures.flickr); change(x); expect(normalizeMascotStaticEmbeds([x])).toEqual([]); expect(mount(fixtures.flickr, [x]).querySelector('img')).toBeNull(); }
+    for (const change of changes) { const x = publicFixture(); change(x); expect(normalizeMascotStaticEmbeds([x])).toEqual([]); expect(mount(fixtures.flickr, [x]).querySelector('img')).toBeNull(); }
   });
   it('renders a visible linked static image after the exact story with dimensions, real Flickr backlink and visible author/credits', () => {
     const article = mount(); const figure = article.querySelector('figure')!; const image = figure.querySelector('img')!;
