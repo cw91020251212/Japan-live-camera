@@ -16,6 +16,15 @@ describe('日本百名山專區',()=>{
     expect(scopePagesSource("const route='/mountains/';",'fixture.ts',base,readdirSync('public'))).toContain(`${base}mountains/`);
     expect(main).toContain('日本百名山互動地圖｜日本在望');
   });
+  it('uses layered GSI terrain tiles and gives their source and processing credit',()=>{
+    const source=readFileSync('src/mountain-map.ts','utf8');
+    expect(source).toContain('https://cyberjapandata.gsi.go.jp/xyz/relief/{z}/{x}/{y}.png');
+    expect(source).toContain('https://cyberjapandata.gsi.go.jp/xyz/hillshademap/{z}/{x}/{y}.png');
+    expect(source).toContain('https://cyberjapandata.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png');
+    expect(source).toContain('海上保安廳海洋情報部資料');
+    expect(source).toContain('透明度疊加顯示');
+    expect(source).not.toContain('tile.openstreetmap.org');
+  });
   it('資料固定為100座，識別碼與座標均不重複，標高座標有效',()=>{
     expect(JAPAN_100_MOUNTAINS).toHaveLength(100);
     expect(new Set(JAPAN_100_MOUNTAINS.map(m=>m.id)).size).toBe(100);

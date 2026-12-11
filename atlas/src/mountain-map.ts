@@ -28,8 +28,8 @@ export function mountJapaneseMountains(root:HTMLElement,params:URLSearchParams,d
       <label>排序<select class="mt-sort"><option value="name">山名順序</option><option value="high">標高由高至低</option></select></label>
       <button type="button" class="mt-reset">重設日本全圖</button></div>
     <p class="mt-status" role="status" aria-live="polite" aria-atomic="true"></p>
-    <div class="mt-workspace"><div class="mt-map-column"><div class="mt-map-frame"><div class="mt-map" role="region" aria-label="日本百名山互動地圖" aria-describedby="mt-map-help"></div></div>
-      <p class="mt-note" id="mt-map-help"><span class="mt-legend-dot" aria-hidden="true">●</span> 山峰標記；數字表示附近標記數。點選聚合圓可放大，再選單一山峰。可拖曳或雙指縮放。</p></div>
+    <div class="mt-workspace"><div class="mt-map-column"><div class="mt-map-frame"><div class="mt-map" role="region" aria-label="日本百名山地形互動地圖" aria-describedby="mt-map-help"></div></div>
+      <p class="mt-note" id="mt-map-help"><span class="mt-legend-dot" aria-hidden="true">●</span> 山峰標記；數字表示附近標記數。點選聚合圓可放大，再選單一山峰。底圖以彩色標高與陰影起伏為主；放大後淡淡疊出等高線與地名。可拖曳或雙指縮放。</p></div>
       <div class="mt-side"><section class="mt-detail" aria-label="所選山峰資訊"><p class="mt-placeholder">從地圖或下方目錄選一座山，查看標高、所在地、登山指南及影片。</p></section>
         <section class="mt-directory" aria-labelledby="mt-list-title"><div class="mt-list-heading"><h2 id="mt-list-title">山峰目錄</h2><span class="mt-list-count"></span></div><ul class="mt-list"></ul></section></div></div>
     <section class="mt-climbers" aria-labelledby="mt-climbers-title"><div class="mt-section-heading"><div><p class="mt-eyebrow">HIKING STORIES</p><h2 id="mt-climbers-title">女性登山者的百名山紀錄</h2></div><p>只列出有來源可核實的進度；其他登山影片不代表已完登。</p></div>
@@ -42,7 +42,8 @@ export function mountJapaneseMountains(root:HTMLElement,params:URLSearchParams,d
       <p>百名山名單依 <a href="${YAMAP_LIST}" target="_blank" rel="noopener noreferrer">YAMAP「日本百名山一覧」</a>。這是深田久彌選定的固定100座，不是即時排行榜。</p>
       <p>山頂標高、座標與都道府縣以 <a href="${GSI_PAGE}" target="_blank" rel="noopener noreferrer">日本國土地理院 2026年3月31日版山岳資料</a>核對（<a href="${GSI_TERMS}" target="_blank" rel="noopener noreferrer">資料使用條款</a>）。</p>
       <p>逐山按鈕連到<a href="${GUIDE_INDEX}" target="_blank" rel="noopener noreferrer">百名山登山指南索引</a>及該山搜尋結果，查看登山口、不同路線、交通、山屋與適用時的纜車資訊。路線管制、天候、山屋營業和交通時刻會隨季節改變，出發前請再查當地營運單位或主管機關公告。</p>
-      <p>逐山影片僅在播放清單標題明確提到該山時才附上；沒有核實影片時提供的是 YouTube 搜尋入口，不代表已核實對應影片。按「載入影片」後才會向 YouTube 連線。底圖為 OpenStreetMap。</p>
+      <p>逐山影片僅在播放清單標題明確提到該山時才附上；沒有核實影片時提供的是 YouTube 搜尋入口，不代表已核實對應影片。按「載入影片」後才會向 YouTube 連線。</p>
+      <p>地形底圖使用<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener noreferrer">國土地理院地理院圖磚</a>的色別標高圖（縮放5–15）和<a href="https://www.gsi.go.jp/bousaichiri/hillshademap.html" target="_blank" rel="noopener noreferrer">陰影起伏圖</a>，並在較近比例尺以淡色地圖線條輔助呈現等高線和地名；圖層經透明度疊加顯示，並非地理院原始成圖。色別標高圖的海域部使用海上保安廳海洋情報部資料。利用規則見<a href="${GSI_TERMS}" target="_blank" rel="noopener noreferrer">國土地理院內容利用規約</a>。</p>
       <p>人物進度來源：<a href="https://www.instagram.com/ad.nyan/" target="_blank" rel="noopener noreferrer">あど公開Instagram自介</a>記載2023年9月完登；她的官方影片以「女ひとり」介紹日本縱走。<a href="https://www.youtube.com/watch?v=WhUFqOpC1mE" target="_blank" rel="noopener noreferrer">日本縱走影片</a>。<a href="https://www.youtube.com/watch?v=FR5Bdz647NA" target="_blank" rel="noopener noreferrer">ちょまる的甲武信岳影片</a>只支持該次登山紀錄，沒有宣稱她已完登百名山。</p>
     </details>
   </section>`;
@@ -51,7 +52,14 @@ export function mountJapaneseMountains(root:HTMLElement,params:URLSearchParams,d
   const status=get<HTMLElement>('.mt-status'),detail=get<HTMLElement>('.mt-detail'),list=get<HTMLUListElement>('.mt-list'),listCount=get<HTMLElement>('.mt-list-count');
   search.value=query;areaSelect.value=area;sort.value=order;
   const map=L.map(get<HTMLElement>('.mt-map'),{scrollWheelZoom:false,minZoom:4,maxZoom:17,zoomControl:true});
-  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);
+  map.attributionControl.setPrefix(false);
+  const gsiAttribution='<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener noreferrer">出典：國土地理院・地理院圖磚</a>';
+  map.createPane('mt-relief-pane');map.getPane('mt-relief-pane')!.style.zIndex='200';
+  map.createPane('mt-shade-pane');map.getPane('mt-shade-pane')!.style.zIndex='205';
+  map.createPane('mt-contour-pane');map.getPane('mt-contour-pane')!.style.zIndex='210';
+  L.tileLayer('https://cyberjapandata.gsi.go.jp/xyz/relief/{z}/{x}/{y}.png',{pane:'mt-relief-pane',minZoom:5,maxZoom:17,maxNativeZoom:15,attribution:gsiAttribution}).addTo(map);
+  L.tileLayer('https://cyberjapandata.gsi.go.jp/xyz/hillshademap/{z}/{x}/{y}.png',{pane:'mt-shade-pane',minZoom:4,maxZoom:17,maxNativeZoom:16,opacity:0.38,attribution:gsiAttribution}).addTo(map);
+  L.tileLayer('https://cyberjapandata.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png',{pane:'mt-contour-pane',minZoom:9,maxZoom:17,maxNativeZoom:18,opacity:0.24,attribution:gsiAttribution}).addTo(map);
   const clusters=L.markerClusterGroup({showCoverageOnHover:false,spiderfyOnMaxZoom:true,zoomToBoundsOnClick:false,animate:false,disableClusteringAtZoom:8,maxClusterRadius:34,
     iconCreateFunction:cluster=>L.divIcon({className:'mt-cluster',html:`<span>${cluster.getChildCount()}</span>`,iconSize:[42,42]})});
   map.addLayer(clusters);
