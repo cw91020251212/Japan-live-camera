@@ -25,6 +25,15 @@ describe('日本百名山專區',()=>{
     expect(source).toContain('透明度疊加顯示');
     expect(source).not.toContain('tile.openstreetmap.org');
   });
+  it('keeps the symmetric summit pin unchanged and adds a soft translucent ground shadow',()=>{
+    const source=readFileSync('src/mountain-map.ts','utf8');
+    const style=readFileSync('src/mountain-map.css','utf8');
+    expect(source).toContain('viewBox="0 0 32 40"');
+    expect(source).toContain('iconSize:[32,40],iconAnchor:[16,39]');
+    expect(style).toContain('.mt-pin-wrap::before');
+    expect(style).toContain('background:rgb(66 73 69 / 32%)');
+    expect(style).toContain('filter:blur(2.2px)');
+  });
   it('資料固定為100座，識別碼與座標均不重複，標高座標有效',()=>{
     expect(JAPAN_100_MOUNTAINS).toHaveLength(100);
     expect(new Set(JAPAN_100_MOUNTAINS.map(m=>m.id)).size).toBe(100);
