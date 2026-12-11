@@ -2,8 +2,9 @@ import L from 'leaflet';
 import 'leaflet.markercluster';
 import 'leaflet/dist/leaflet.css';
 import 'leaflet.markercluster/dist/MarkerCluster.css';
-import {JAPAN_100_MOUNTAINS, type JapaneseMountain} from './mountain-data';
+import {JAPAN_100_MOUNTAINS, type JapaneseMountain, type JapaneseMountainVideo} from './mountain-data';
 import {escapeHtml as esc, normalize} from './ui';
+import {createStaticYoutubeThumbnail} from './youtube-poster';
 import './mountain-map.css';
 
 const mounted=new WeakMap<HTMLElement,()=>void>();
@@ -13,6 +14,18 @@ const GSI_PAGE='https://www.gsi.go.jp/kihonjohochousa/kihonjohochousa41139.html'
 const GSI_TERMS='https://www.gsi.go.jp/kikakuchousei/kikakuchousei40182.html';
 const GUIDE_SEARCH=(name:string)=>`https://tozangoods.com/?s=${encodeURIComponent(name.replace(/[（(].*?[）)]/g,''))}`;
 const VIDEO_ID=/^[\w-]{11}$/;
+
+export function bindMountainPlayer(button:HTMLButtonElement,slot:HTMLElement,videoId:string,title:string):void{
+  if(!VIDEO_ID.test(videoId))return;
+  button.addEventListener('click',()=>{
+    if(slot.querySelector('iframe'))return;
+    const iframe=document.createElement('iframe');iframe.title=`${title} 登山影片`;
+    iframe.src=`https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1`;
+    iframe.loading='lazy';iframe.referrerPolicy='strict-origin-when-cross-origin';
+    iframe.allow='accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share';iframe.allowFullscreen=true;
+    slot.append(iframe);button.disabled=true;button.textContent='影片已載入';
+  });
+}
 
 export function mountJapaneseMountains(root:HTMLElement,params:URLSearchParams,data:readonly JapaneseMountain[]=JAPAN_100_MOUNTAINS):void{
   mounted.get(root)?.();
@@ -35,8 +48,8 @@ export function mountJapaneseMountains(root:HTMLElement,params:URLSearchParams,d
     <section class="mt-climbers" aria-labelledby="mt-climbers-title"><div class="mt-section-heading"><div><p class="mt-eyebrow">HIKING STORIES</p><h2 id="mt-climbers-title">女性登山者的百名山紀錄</h2></div><p>只列出有來源可核實的進度；其他登山影片不代表已完登。</p></div>
       <div class="mt-climber-grid">
         <article class="mt-climber"><h3>安涼奈（アリョーナ）</h3><p>山と溪谷Online訪談記載，她從開始登山約兩年半完成日本百名山，之後再挑戰其他名山。</p><p><a href="https://www.yamakei-online.com/yk/issue/columbia_enjoymountain3-3/" target="_blank" rel="noopener noreferrer">閱讀訪談</a><a href="https://www.youtube.com/@aryon_yama" target="_blank" rel="noopener noreferrer">YouTube 頻道</a></p></article>
-        <article class="mt-climber"><h3>あどちゃんねる</h3><p>她在2023年以富士山作為日本百名山完登的最後一座；播放清單內亦有可對照山名的登山影片。</p><p><a href="https://www.youtube.com/watch?v=wlvH7Y_-ETU" target="_blank" rel="noopener noreferrer">完登富士山影片</a><a href="https://www.youtube.com/playlist?list=PLZ96RvWv81zvc5DROKMkHHcVCQmmAjYa5" target="_blank" rel="noopener noreferrer">百名山播放清單</a><a href="https://www.instagram.com/ad.nyan/" target="_blank" rel="noopener noreferrer">Instagram 自介</a></p></article>
-        <article class="mt-climber"><h3>ちょまるの登山ちゃんねる</h3><p>已核實到她的百名山甲武信岳登山影片；沒有足夠來源證明她已完成百名山。</p><p><a href="https://www.youtube.com/watch?v=FR5Bdz647NA" target="_blank" rel="noopener noreferrer">甲武信岳登山影片</a><a href="https://www.youtube.com/@chomayama" target="_blank" rel="noopener noreferrer">YouTube 頻道</a></p></article>
+        <article class="mt-climber"><h3>あどちゃんねる</h3><p>她在2023年以富士山作為日本百名山完登的最後一座；播放清單內亦有可對照山名的登山影片。</p><p><a class="mt-story-video" data-preview-id="wlvH7Y_-ETU" href="https://www.youtube.com/watch?v=wlvH7Y_-ETU" target="_blank" rel="noopener noreferrer">完登富士山影片</a><a class="mt-story-video" data-preview-id="QiIlCIpYHcw" href="https://www.youtube.com/playlist?list=PLZ96RvWv81zvc5DROKMkHHcVCQmmAjYa5" target="_blank" rel="noopener noreferrer">百名山播放清單（首片封面）</a><a class="mt-story-video" data-preview-id="WhUFqOpC1mE" href="https://www.youtube.com/watch?v=WhUFqOpC1mE" target="_blank" rel="noopener noreferrer">日本縱走影片</a><a href="https://www.instagram.com/ad.nyan/" target="_blank" rel="noopener noreferrer">Instagram 自介</a></p></article>
+        <article class="mt-climber"><h3>ちょまるの登山ちゃんねる</h3><p>已核實到她的百名山甲武信岳登山影片；沒有足夠來源證明她已完成百名山。</p><p><a class="mt-story-video" data-preview-id="FR5Bdz647NA" href="https://www.youtube.com/watch?v=FR5Bdz647NA" target="_blank" rel="noopener noreferrer">甲武信岳登山影片</a><a href="https://www.youtube.com/@chomayama" target="_blank" rel="noopener noreferrer">YouTube 頻道</a></p></article>
       </div></section>
     <details class="mt-sources"><summary>名單、地圖與登山資料來源</summary>
       <p>百名山名單依 <a href="${YAMAP_LIST}" target="_blank" rel="noopener noreferrer">YAMAP「日本百名山一覧」</a>。這是深田久彌選定的固定100座，不是即時排行榜。</p>
@@ -47,6 +60,13 @@ export function mountJapaneseMountains(root:HTMLElement,params:URLSearchParams,d
       <p>人物進度來源：<a href="https://www.instagram.com/ad.nyan/" target="_blank" rel="noopener noreferrer">あど公開Instagram自介</a>記載2023年9月完登；她的官方影片以「女ひとり」介紹日本縱走。<a href="https://www.youtube.com/watch?v=WhUFqOpC1mE" target="_blank" rel="noopener noreferrer">日本縱走影片</a>。<a href="https://www.youtube.com/watch?v=FR5Bdz647NA" target="_blank" rel="noopener noreferrer">ちょまる的甲武信岳影片</a>只支持該次登山紀錄，沒有宣稱她已完登百名山。</p>
     </details>
   </section>`;
+  root.querySelectorAll<HTMLAnchorElement>('.mt-story-video').forEach(link=>{
+    const title=link.textContent?.trim()||'YouTube 影片';
+    const poster=createStaticYoutubeThumbnail(link.dataset.previewId||'',title);
+    if(!poster)return;
+    const label=document.createElement('span');label.className='mt-story-video-label';label.textContent=title;
+    link.replaceChildren(poster,label);
+  });
   const get=<T extends Element>(selector:string)=>root.querySelector<T>(selector)!;
   const search=get<HTMLInputElement>('.mt-search'),areaSelect=get<HTMLSelectElement>('.mt-area'),sort=get<HTMLSelectElement>('.mt-sort');
   const status=get<HTMLElement>('.mt-status'),detail=get<HTMLElement>('.mt-detail'),list=get<HTMLUListElement>('.mt-list'),listCount=get<HTMLElement>('.mt-list-count');
@@ -83,23 +103,25 @@ export function mountJapaneseMountains(root:HTMLElement,params:URLSearchParams,d
   }
   function renderDetail(mountain:JapaneseMountain){
     const mapUrl=`https://www.google.com/maps/search/?api=1&query=${mountain.latitude},${mountain.longitude}`;
-    const video=mountain.videoId&&VIDEO_ID.test(mountain.videoId)?`<div class="mt-video-actions"><button type="button" class="mt-play-video">載入影片</button><a href="https://www.youtube.com/watch?v=${encodeURIComponent(mountain.videoId)}" target="_blank" rel="noopener noreferrer">在 YouTube 開啟</a></div><div class="mt-player-slot" aria-live="polite"></div>`:`<p class="mt-no-video">目前沒有核實到標題明確對應這座山的影片。</p>`;
+    const videos:JapaneseMountainVideo[]=[...(mountain.videoId?[{videoId:mountain.videoId,videoTitle:mountain.videoTitle||mountain.name}]:[]),...(mountain.additionalVideos||[])].filter(video=>VIDEO_ID.test(video.videoId));
+    const videoMarkup=videos.length?videos.map((video,index)=>{
+      const title=video.videoTitle||mountain.name;
+      const channel=video.channelName&&video.channelUrl?`<p class="mt-video-channel">頻道：<a href="${esc(video.channelUrl)}" target="_blank" rel="noopener noreferrer">${esc(video.channelName)}（YouTube）</a></p>`:'';
+      return `<div class="mt-video-entry"><p class="mt-video-title">${esc(title)}</p>${channel}<div class="mt-video-actions"><button type="button" class="mt-play-video" data-video-index="${index}">載入影片</button><a href="https://www.youtube.com/watch?v=${encodeURIComponent(video.videoId)}" target="_blank" rel="noopener noreferrer">在 YouTube 開啟</a></div><div class="mt-player-slot" aria-live="polite"></div></div>`;
+    }).join(''):`<p class="mt-no-video">目前沒有核實到標題明確對應這座山的影片。</p><a class="mt-playlist-link" href="https://www.youtube.com/results?search_query=${encodeURIComponent(mountain.name+' 登山')}" target="_blank" rel="noopener noreferrer">搜尋此山的登山影片</a><a class="mt-playlist-link" href="https://www.youtube.com/playlist?list=PLZ96RvWv81zvc5DROKMkHHcVCQmmAjYa5" target="_blank" rel="noopener noreferrer">瀏覽あどちゃんねる百名山播放清單</a>`;
     detail.innerHTML=`<p class="mt-detail-kicker">${esc(mountain.region)} · ${esc(mountain.prefecture)}</p><h2 class="mt-detail-title" tabindex="-1">${esc(mountain.name)}</h2><p class="mt-elevation">${mountain.heightMeters.toLocaleString('zh-Hant')}<span> 公尺</span></p>
       <p class="mt-coordinate">山頂座標：${mountain.latitude.toFixed(5)}°N, ${mountain.longitude.toFixed(5)}°E</p>
       <div class="mt-actions"><a href="${mapUrl}" target="_blank" rel="noopener noreferrer">地圖定位</a><a href="${GUIDE_SEARCH(mountain.name)}" target="_blank" rel="noopener noreferrer">查路線、交通、山屋及纜車</a></div>
-      <section class="mt-video"><h3>對應登山影片</h3>${mountain.videoId?`<p class="mt-video-title">${esc(mountain.videoTitle||mountain.name)}</p>${video}`:`${video}<a class="mt-playlist-link" href="https://www.youtube.com/results?search_query=${encodeURIComponent(mountain.name+' 登山')}" target="_blank" rel="noopener noreferrer">搜尋此山的登山影片</a><a class="mt-playlist-link" href="https://www.youtube.com/playlist?list=PLZ96RvWv81zvc5DROKMkHHcVCQmmAjYa5" target="_blank" rel="noopener noreferrer">瀏覽あどちゃんねる百名山播放清單</a>`}</section>`;
-    const play=detail.querySelector<HTMLButtonElement>('.mt-play-video');
-    if(play&&mountain.videoId){
-      play.addEventListener('click',()=>{
-        const slot=detail.querySelector<HTMLElement>('.mt-player-slot')!;
-        if(slot.querySelector('iframe'))return;
-        const iframe=document.createElement('iframe');iframe.title=`${mountain.name} 登山影片`;
-        iframe.src=`https://www.youtube-nocookie.com/embed/${mountain.videoId}?autoplay=1`;
-        iframe.loading='lazy';iframe.referrerPolicy='strict-origin-when-cross-origin';
-        iframe.allow='accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share';iframe.allowFullscreen=true;
-        slot.append(iframe);play.disabled=true;play.textContent='影片已載入';
-      });
-    }
+      <section class="mt-video"><h3>對應登山影片</h3>${videoMarkup}</section>`;
+    detail.querySelectorAll<HTMLButtonElement>('.mt-play-video').forEach((play,index)=>{
+      const video=videos[index];
+      const slot=play.closest<HTMLElement>('.mt-video-entry')?.querySelector<HTMLElement>('.mt-player-slot');
+      if(!video||!slot)return;
+      const title=video.videoTitle||mountain.name;
+      const poster=createStaticYoutubeThumbnail(video.videoId,title);
+      if(poster){const label=document.createElement('span');label.className='mt-play-video-label';label.textContent='點擊封面載入播放';play.replaceChildren(poster,label);play.setAttribute('aria-label',`點擊封面載入並播放${title}`);}
+      bindMountainPlayer(play,slot,video.videoId,title);
+    });
   }
   function choose(mountain:JapaneseMountain,focus:boolean){
     selected=mountain;renderDetail(mountain);paintSelection();updateUrl();

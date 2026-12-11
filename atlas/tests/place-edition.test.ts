@@ -56,8 +56,11 @@ describe('prefecture reading edition content and semantics', () => {
         ...(profile.photo ? [profile.photo.url] : []), ...extraPhotos.map(photo => photo.url),
       ])];
       // The complete original library is present once, whether in articles, hero or gallery.
-      const originals = Array.from(page.querySelectorAll('img')).filter(image => !image.closest('.pf-sight-photo, .pf-article-photo, .lg-mascot-static-embed, .lg-design-quotation'));
+      const originals = Array.from(page.querySelectorAll('img')).filter(image => !image.closest('.pf-sight-photo, .pf-article-photo, .lg-mascot-static-embed, .lg-design-quotation, .lg-official-media'));
       expect(originals.map(image => image.getAttribute('src')).sort()).toEqual(expectedPhotos.sort());
+      const countyVideos = OFFICIAL_GUIDE_MEDIA.filter(media => media.code === pref.code);
+      expect(Array.from(page.querySelectorAll<HTMLImageElement>('.lg-official-media-load img'), image => image.getAttribute('src')).sort())
+        .toEqual(countyVideos.map(media => `https://i.ytimg.com/vi/${media.previewVideoId}/hqdefault.jpg`).sort());
       const quotations = getEditorialQuotations(pref.code);
       expect(page.querySelectorAll('.lg-design-quotation img')).toHaveLength(quotations.length);
       for (const q of quotations) {
@@ -89,7 +92,8 @@ describe('prefecture reading edition content and semantics', () => {
       expect(page.querySelectorAll('.pf-sight-photo-link')).toHaveLength(sightPhotos.filter(photo => photo.code === pref.code).length);
       expect(page.querySelectorAll('.pf-sight-photo:not(.pf-article-photo) img')).toHaveLength(legacySightCount);
       expect(page.querySelectorAll('.pf-sight-photo.pf-article-photo img')).toHaveLength(articlePhotos.filter(article => article.code === pref.code && article.kind === 'sight').length);
-      expect(page.querySelectorAll('img')).toHaveLength(expectedPhotos.length + legacySightCount + expectedArticles.length + staticEmbeds.length + quotations.length);
+      const officialYoutubePosterCount = page.querySelectorAll('.lg-official-media-load img').length;
+      expect(page.querySelectorAll('img')).toHaveLength(expectedPhotos.length + legacySightCount + expectedArticles.length + staticEmbeds.length + quotations.length + officialYoutubePosterCount);
       expect(page.querySelector('.pf-hero .pf-article-photo, .pf-extra-gallery .pf-article-photo')).toBeNull();
       const hero = page.querySelector('.pf-hero')!;
       const lead = profile.photo ? undefined : extraPhotos[0];
@@ -187,9 +191,13 @@ describe('prefecture reading edition content and semantics', () => {
       expect(page.querySelector<HTMLAnchorElement>('.pf-location-link')?.getAttribute('href')).toBe(`/prefecture-map?pref=${pref.code}&area=kanto&find=%E6%9D%B1%E4%BA%AC`);
       expect(page.querySelector('video, canvas, iframe:not(.lg-official-media-player)')).toBeNull();
       const officialMedia = OFFICIAL_GUIDE_MEDIA.filter(media => media.code === pref.code);
-      expect(Array.from(page.querySelectorAll('iframe'), player => player.getAttribute('src'))).toEqual(officialMedia.map(media => media.embedUrl));
+      expect(page.querySelectorAll('.lg-official-media-player')).toHaveLength(0);
       for (const media of officialMedia) {
-        expect(page.querySelector(`iframe[src="${media.embedUrl}"]`)?.closest('.lg-item')?.getAttribute('aria-label')).toBe(media.articleTitle);
+        const item = page.querySelector<HTMLElement>(`.lg-item[aria-label="${media.articleTitle}"]`)!;
+        const poster = item.querySelector<HTMLImageElement>('.lg-official-media-load img');
+        expect(item.getAttribute('aria-label')).toBe(media.articleTitle);
+        expect(poster?.getAttribute('src')).toBe(`https://i.ytimg.com/vi/${media.previewVideoId}/hqdefault.jpg`);
+        expect(item.querySelector('iframe')).toBeNull();
       }
       page.querySelectorAll<HTMLAnchorElement>('a[target="_blank"]').forEach(link => {
         expect(link.rel).toContain('noopener');

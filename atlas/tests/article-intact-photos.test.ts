@@ -113,7 +113,7 @@ describe('individually approved unchanged documentary mascot photographs', () =>
         const entry = root.querySelector<HTMLElement>(`#${travelAnchor('guide', row.title)}`)!;
         expect(entry.getAttribute('aria-label')).toBe(row.title);
         const figure = entry.querySelector('.pf-article-intact-photo')!;
-        expect(entry.querySelectorAll('img')).toHaveLength(1);
+        expect(entry.querySelectorAll('.pf-article-intact-photo img')).toHaveLength(1);
         expect(root.querySelectorAll(`img[src="${row.photo.url}"]`)).toHaveLength(1);
         expect(figure.previousElementSibling?.className).toBe('lg-item-text');
         const details = figure.querySelector('details')!;

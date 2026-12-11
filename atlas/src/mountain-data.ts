@@ -1,8 +1,9 @@
-/** Fixed 100-peak list: YAMAP's Fukada Kyūya selection; height and summit coordinates from Geospatial Information Authority of Japan (2026-03-31). Videos are linked only when a playlist title clearly names one listed mountain. */
+/** Fixed 100-peak list: YAMAP's Fukada Kyūya selection; height and summit coordinates from Geospatial Information Authority of Japan (2026-03-31). Videos are linked only when a public title or description clearly names one listed mountain. */
 export type JapaneseMountain = {
   id: string; name: string; sourceName: string; region: string; prefecture: string;
-  heightMeters: number; latitude: number; longitude: number; videoId?: string; videoTitle?: string;
+  heightMeters: number; latitude: number; longitude: number; videoId?: string; videoTitle?: string; additionalVideos?: readonly JapaneseMountainVideo[];
 };
+export type JapaneseMountainVideo = { videoId: string; videoTitle: string; channelName?: string; channelUrl?: string };
 export const JAPAN_100_MOUNTAINS: readonly JapaneseMountain[] = [
   {
     "id": "m001",
@@ -176,7 +177,10 @@ export const JAPAN_100_MOUNTAINS: readonly JapaneseMountain[] = [
     "latitude": 39.099369,
     "longitude": 140.048885,
     "videoId": "0_8gXuFd-Bc",
-    "videoTitle": "【この絶景はクセになる】まもなく秋本番を迎える鳥海山に登ってきました"
+    "videoTitle": "【この絶景はクセになる】まもなく秋本番を迎える鳥海山に登ってきました",
+    "additionalVideos": [
+      { "videoId": "3mET8e2FPOU", "videoTitle": "【百名山 鳥海山】山小屋に泊まり1泊2日の登山！稜線歩きと外輪山の迫力に圧倒される✨", "channelName": "かほの登山日記", "channelUrl": "https://www.youtube.com/@kaho_tozan" }
+    ]
   },
   {
     "id": "m016",
@@ -414,7 +418,10 @@ export const JAPAN_100_MOUNTAINS: readonly JapaneseMountain[] = [
     "latitude": 36.764951,
     "longitude": 139.490684,
     "videoId": "q416hiSHEiM",
-    "videoTitle": "【GW遠征登山】百名山カウントダウン！やっと行けた！日本百名山94座目の男体山"
+    "videoTitle": "【GW遠征登山】百名山カウントダウン！やっと行けた！日本百名山94座目の男体山",
+    "additionalVideos": [
+      { "videoId": "O1BnevEfUWs", "videoTitle": "【百名山の男体山を登る!!】二荒山神社からの急登を登った景色はいかに…？？", "channelName": "かほの登山日記", "channelUrl": "https://www.youtube.com/@kaho_tozan" }
+    ]
   },
   {
     "id": "m037",
@@ -458,7 +465,10 @@ export const JAPAN_100_MOUNTAINS: readonly JapaneseMountain[] = [
     "latitude": 36.560367,
     "longitude": 139.19327,
     "videoId": "-AGUZM5HVVI",
-    "videoTitle": "【初心者オススメ】雪山シーズンインを日本百名山の赤城山でしてきました"
+    "videoTitle": "【初心者オススメ】雪山シーズンインを日本百名山の赤城山でしてきました",
+    "additionalVideos": [
+      { "videoId": "GaAvbe55VrA", "videoTitle": "百名山の赤城山-1828m-に徳井さんと登る！！ドン曇りからの奇跡の大逆転✨", "channelName": "かほの登山日記", "channelUrl": "https://www.youtube.com/@kaho_tozan" }
+    ]
   },
   {
     "id": "m041",
@@ -532,7 +542,10 @@ export const JAPAN_100_MOUNTAINS: readonly JapaneseMountain[] = [
     "prefecture": "富山縣・長野縣",
     "heightMeters": 2889,
     "latitude": 36.624553,
-    "longitude": 137.747058
+    "longitude": 137.747058,
+    "additionalVideos": [
+      { "videoId": "J1LIl8P8Si4", "videoTitle": "【鹿島槍ヶ岳・前編】山頂往復16時間⚠️柏原新道で1泊2日！初日は冷池山荘へ…！", "channelName": "かほの登山日記", "channelUrl": "https://www.youtube.com/@kaho_tozan" }
+    ]
   },
   {
     "id": "m048",
@@ -872,7 +885,10 @@ export const JAPAN_100_MOUNTAINS: readonly JapaneseMountain[] = [
     "latitude": 35.758009,
     "longitude": 138.236688,
     "videoId": "3ZHshczV-YA",
-    "videoTitle": "【日本縦走116-117日目】南アルプス編《2》諦めなくて良かった！まさかこんな景色が見られるとは思っていなかった甲斐駒ヶ岳"
+    "videoTitle": "【日本縦走116-117日目】南アルプス編《2》諦めなくて良かった！まさかこんな景色が見られるとは思っていなかった甲斐駒ヶ岳",
+    "additionalVideos": [
+      { "videoId": "38Ktn3ZwMMU", "videoTitle": "【日本三大急登の黒戸尾根】百名山の甲斐駒ヶ岳を花谷ガイドと一緒に登ってみた！", "channelName": "かほの登山日記", "channelUrl": "https://www.youtube.com/@kaho_tozan" }
+    ]
   },
   {
     "id": "m078",
@@ -1036,7 +1052,10 @@ export const JAPAN_100_MOUNTAINS: readonly JapaneseMountain[] = [
     "latitude": 34.173586,
     "longitude": 135.90755,
     "videoId": "ZhzH_MGLt2I",
-    "videoTitle": "【登山】天然記念物！オオヤマレンゲに会いに日本百名山の八経ヶ岳へ"
+    "videoTitle": "【登山】天然記念物！オオヤマレンゲに会いに日本百名山の八経ヶ岳へ",
+    "additionalVideos": [
+      { "videoId": "NH4fIOUqqbY", "videoTitle": "【大峰山・八経ヶ岳】弥山小屋に泊まって１泊２日で百名山を登る！", "channelName": "かほの登山日記", "channelUrl": "https://www.youtube.com/@kaho_tozan" }
+    ]
   },
   {
     "id": "m092",
@@ -1106,7 +1125,10 @@ export const JAPAN_100_MOUNTAINS: readonly JapaneseMountain[] = [
     "latitude": 32.884318,
     "longitude": 131.103918,
     "videoId": "PiWI1qzGpzM",
-    "videoTitle": "【日本縦走17-19日目】九州編《11》歓喜！私の判断は間違ってなかった！感動の阿蘇山"
+    "videoTitle": "【日本縦走17-19日目】九州編《11》歓喜！私の判断は間違ってなかった！感動の阿蘇山",
+    "additionalVideos": [
+      { "videoId": "vbtOyCejmMQ", "videoTitle": "【百名山⛰️阿蘇山】噴煙が上がる活きる火山！最高峰の高岳へ！", "channelName": "かほの登山日記", "channelUrl": "https://www.youtube.com/@kaho_tozan" }
+    ]
   },
   {
     "id": "m098",

@@ -158,6 +158,20 @@ function paintSelection(): void {
   map.setPaintProperty("points", "circle-stroke-width", ["case", ["==", ["get", "id"], id], 3, 2]);
 }
 
+function bindVideoPreviewFallbacks(root: HTMLElement): void {
+  root.querySelectorAll<HTMLAnchorElement>(".video-preview").forEach((anchor) => {
+    const image = anchor.querySelector<HTMLImageElement>("img");
+    const badge = anchor.querySelector<HTMLElement>(".video-preview-badge");
+    const fallback = anchor.querySelector<HTMLElement>(".video-preview-fallback");
+    if (!image || !fallback) return;
+    image.addEventListener("error", () => {
+      image.hidden = true;
+      if (badge) badge.hidden = true;
+      fallback.hidden = false;
+    }, { once: true });
+  });
+}
+
 function bindCameraButtons(root: HTMLElement): void {
   root.querySelectorAll<HTMLButtonElement>("[data-camera-id]").forEach((button) => {
     button.addEventListener("click", () => {
@@ -215,6 +229,7 @@ function draw(): void {
     bindCameraButtons(root);
     bindListToggle(root);
   }
+  bindVideoPreviewFallbacks(root);
   armRefresh();
 }
 

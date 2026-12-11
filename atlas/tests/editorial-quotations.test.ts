@@ -64,10 +64,14 @@ describe('tightly scoped editorial quotation', () => {
   it('removes failed image-dependent added criticism and preserves original story plus old closed optional video', () => {
     const article = story(); const fallback = vi.fn(); appendOfficialGuideMedia(article, '21', fixture.title, 'mascot');
     appendEditorialQuotation(article, '21', fixture.title, 'mascot', fallback);
-    article.querySelector('img')!.dispatchEvent(new Event('error'));
+    article.querySelector('.lg-design-quotation img')!.dispatchEvent(new Event('error'));
     expect(article.querySelector('.lg-design-criticism')).toBeNull(); expect(fallback).toHaveBeenCalledOnce();
     expect(article.querySelector('.lg-item-text')!.textContent).toBe('保留的原故事');
     expect(article.querySelector<HTMLDetailsElement>('.lg-official-media-supplement')!.open).toBe(false);
+    const preview = article.querySelector<HTMLButtonElement>('.lg-official-media-load')!;
+    expect(preview.querySelector('img')?.alt).toContain('非即時');
+    expect(article.querySelector('iframe')).toBeNull();
+    preview.click();
     expect(article.querySelector('iframe')).not.toBeNull();
   });
   it('keeps all 47 original IDs and has no quotation assets or public navigation import', () => {

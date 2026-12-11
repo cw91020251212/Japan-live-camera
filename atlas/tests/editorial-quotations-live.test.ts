@@ -7,6 +7,7 @@ import { prepareEditorialQuotations } from '../scripts/editorial-quotations-plug
 import { createLocalGuide } from '../src/local-guide';
 import { getLocalGuide } from '../src/local-guide-data';
 import { getEditorialQuotations } from '../src/editorial-quotations';
+import { OFFICIAL_GUIDE_MEDIA } from '../src/official-guide-media';
 import { PREFECTURES } from '../src/regions';
 import { travelAnchor } from '../src/travel-anchor';
 const codes = ['05', '07', '08', '12', '14', '21', '24', '33', '34', '35', '37', '40', '43', '46', '47'];
@@ -42,7 +43,10 @@ describe('fifteen actual case-reviewed native design quotations', () => {
     expect(quote.subjects.every(s => native.title.includes(s) && image.alt.includes(s))).toBe(true);
     expect(image.getAttribute('src')).toBe(quote.dataUri);
     expect(Math.max(image.width, image.height)).toBeLessThanOrEqual(320);
-    expect(article.querySelectorAll('img')).toHaveLength(1);
+    const officialVideo = OFFICIAL_GUIDE_MEDIA.find(media => media.code === code && media.articleTitle === native.title);
+    expect(article.querySelectorAll('img')).toHaveLength(1 + Number(Boolean(officialVideo)));
+    expect(article.querySelectorAll('.lg-official-media-load img')).toHaveLength(Number(Boolean(officialVideo)));
+    expect(article.querySelector('iframe')).toBeNull();
     expect(article.querySelectorAll('.lg-design-analysis')).toHaveLength(quote.paragraphs.length);
     expect(article.querySelectorAll('.lg-design-analysis a').length).toBeGreaterThanOrEqual(2);
     expect(article.querySelector('.lg-mascot-image-fallback')).toBeNull();

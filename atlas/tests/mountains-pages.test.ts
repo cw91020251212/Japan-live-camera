@@ -47,6 +47,11 @@ describe('日本百名山專區',()=>{
     expect(videos.length).toBeGreaterThanOrEqual(50);
     for(const m of videos){expect(m.videoId).toMatch(/^[\w-]{11}$/);expect(m.videoTitle).toBeTruthy();}
     expect(JAPAN_100_MOUNTAINS.find(m=>m.name==='富士山')?.videoId).toBe('wlvH7Y_-ETU');
+    const kahoVideos=JAPAN_100_MOUNTAINS.flatMap(m=>m.additionalVideos||[]);
+    expect(kahoVideos.map(video=>video.videoId).sort()).toEqual(['38Ktn3ZwMMU','3mET8e2FPOU','GaAvbe55VrA','J1LIl8P8Si4','NH4fIOUqqbY','O1BnevEfUWs','vbtOyCejmMQ'].sort());
+    for(const video of kahoVideos){expect(video.videoId).toMatch(/^[\w-]{11}$/);expect(video.videoTitle).toBeTruthy();expect(video.channelName).toBe('かほの登山日記');expect(video.channelUrl).toBe('https://www.youtube.com/@kaho_tozan');}
+    for(const [id,videoId] of [['m015','0_8gXuFd-Bc'],['m036','q416hiSHEiM'],['m040','-AGUZM5HVVI'],['m077','3ZHshczV-YA'],['m091','ZhzH_MGLt2I'],['m097','PiWI1qzGpzM']] as const){expect(JAPAN_100_MOUNTAINS.find(m=>m.id===id)?.videoId).toBe(videoId);}
+    expect(JAPAN_100_MOUNTAINS.find(m=>m.id==='m047')?.videoId).toBeUndefined();
     const source=readFileSync('src/mountain-map.ts','utf8');
     for(const text of ['登山口','山屋','纜車','yamap.com/magazine/13715','kikakuchousei40182'])expect(source).toContain(text);
   });

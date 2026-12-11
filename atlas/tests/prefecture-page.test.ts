@@ -92,9 +92,10 @@ describe('prefecture tourism page with one scoped camera destination', () => {
     expect(mascotTarget?.matches('article.lg-item[data-mascot-story][data-travel-target]')).toBe(true);
     expect(mascotTarget?.getAttribute('aria-label')).toBe(mascot.title);
     expect(root.querySelector('.pf-cameras, .pf-camera-list, .pf-camera-poster, .pf-map-section, .pf-more, [data-camera-id]')).toBeNull();
-    expect(root.querySelector('video, iframe:not(.lg-official-media-player)')).toBeNull();
-    expect(Array.from(root.querySelectorAll('iframe'), frame => [frame.getAttribute('src'), frame.closest('.lg-item')?.getAttribute('aria-label')]))
-      .toEqual(OFFICIAL_GUIDE_MEDIA.filter(media => media.code === pref.code).map(media => [media.embedUrl, media.articleTitle]));
+    expect(root.querySelector('video, iframe')).toBeNull();
+    const countyMedia = OFFICIAL_GUIDE_MEDIA.filter(media => media.code === pref.code);
+    expect(Array.from(root.querySelectorAll<HTMLImageElement>('.lg-official-media-load img'), image => image.getAttribute('src')))
+      .toEqual(countyMedia.map(media => `https://i.ytimg.com/vi/${media.previewVideoId}/hqdefault.jpg`));
   });
 
   it('keeps Saitama original official destinations and mascot story unique after source additions', async () => {

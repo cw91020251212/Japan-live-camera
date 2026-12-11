@@ -34,11 +34,19 @@ describe("render", () => {
   it("renders a photo, a video, and a compact official card", () => {
     expect(renderSheet(photo)).toContain("<img");
     expect(renderSheet(photo)).toContain("京都駅");
-    const video = renderSheet({ ...photo, kind: "video", embedUrl: "https://www.youtube.com/embed/abc" });
+    const video = renderSheet({
+      ...photo,
+      kind: "video",
+      pageUrl: "https://www.youtube.com/watch?v=abcdefghijk",
+      embedUrl: "https://www.youtube.com/embed/abcdefghijk",
+    });
     expect(video).not.toContain("<iframe");
     expect(video).toContain("在 YouTube 開啟");
-    expect(video).toContain("這段要在 YouTube 看。");
-    expect(video).toContain('href="https://example.jp/k.jpg"');
+    expect(video).toContain("靜態預覽，非即時畫面");
+    expect(video).toContain('src="https://i.ytimg.com/vi/abcdefghijk/hqdefault.jpg"');
+    expect(video).toContain('class="video-preview"');
+    expect(video).toContain('loading="lazy"');
+    expect(video).toContain('href="https://www.youtube.com/watch?v=abcdefghijk"');
     const link = renderSheet({ ...photo, kind: "link", mediaUrl: null, embedUrl: null, name: "E4 東北道" });
     expect(link).toContain("前往官方頁面");
     expect(link).toContain("本站不存放影像");

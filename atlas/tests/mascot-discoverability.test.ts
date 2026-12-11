@@ -80,7 +80,10 @@ describe('mascot story discoverability', () => {
         });
         if (images.length) expect(article.querySelector('.lg-mascot-image-fallback')).toBeNull();
         else expect(article.querySelector('.pf-article-photo')).toBeNull();
-        expect(article.querySelector('.lg-official-media img')).toBeNull();
+        const officialVideo = OFFICIAL_GUIDE_MEDIA.find(media => media.code === county.code && media.articleTitle === title);
+        const preview = article.querySelector<HTMLImageElement>('.lg-official-media-load img');
+        if (officialVideo) expect(preview?.src).toBe(`https://i.ytimg.com/vi/${officialVideo.previewVideoId}/hqdefault.jpg`);
+        else expect(preview).toBeNull();
       }
     }
     const saitama = createLocalGuide(pref)!;
@@ -103,8 +106,11 @@ describe('mascot story discoverability', () => {
       const supplement = guide.querySelector<HTMLDetailsElement>('.lg-official-media-supplement')!;
       expect(supplement.open).toBe(false);
       expect(supplement.querySelector('summary')?.textContent).toBe('補充：官方影片（非照片）');
+      const preview = supplement.querySelector<HTMLButtonElement>('.lg-official-media-load')!;
+      expect(preview.querySelector('img')?.alt).toContain('非即時');
+      expect(supplement.querySelector('figure, iframe')).toBeNull();
+      preview.click();
       expect(supplement.querySelector('iframe')?.title).toContain('官方影片');
-      expect(supplement.querySelector('figure, img')).toBeNull();
     }
   });
 

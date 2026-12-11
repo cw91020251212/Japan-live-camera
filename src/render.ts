@@ -17,6 +17,18 @@ const CATEGORY_LABEL = {
   other: "其他",
 } as const;
 
+function youtubeVideoId(embedUrl: string | null): string | null {
+  if (!embedUrl) return null;
+  try {
+    const url = new URL(embedUrl);
+    if (!['youtube.com', 'www.youtube.com'].includes(url.hostname)) return null;
+    const match = url.pathname.match(/^\/embed\/([A-Za-z0-9_-]{11})$/);
+    return match?.[1] ?? null;
+  } catch {
+    return null;
+  }
+}
+
 export function renderHome(counts: { id: string; label: string; live: number; doors: number }[]): string {
   const cards = counts
     .map(
@@ -38,7 +50,11 @@ export function renderSheet(camera: Camera): string {
   }
   if (camera.kind === "video" && camera.embedUrl) {
     const href = escapeHtml(camera.pageUrl);
-    return `<article class="card video"><h2>${place}</h2><p>${prefecture}</p><p>${meta}</p><p>這段要在 YouTube 看。</p><p><a href="${href}" target="_blank" rel="noopener noreferrer">在 YouTube 開啟</a></p></article>`;
+    const id = youtubeVideoId(camera.embedUrl);
+    const poster = id
+      ? `<a class="video-preview" href="${href}" target="_blank" rel="noopener noreferrer" aria-label="${name}：YouTube 影片封面（非即時），點擊後開啟播放"><img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="${name}：YouTube 影片靜態封面（非即時畫面）" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="480" height="360"><span class="video-preview-badge">YouTube 影片封面 · 非即時</span><span class="video-preview-fallback" hidden>影片封面暫不可用<br>仍可點擊在 YouTube 開啟</span></a>`
+      : "";
+    return `<article class="card video"><h2>${place}</h2><p>${prefecture}</p><p>${meta}</p>${poster}<p>封面是靜態預覽，非即時畫面；點擊縮圖後在 YouTube 開啟。</p><p><a href="${href}" target="_blank" rel="noopener noreferrer">在 YouTube 開啟</a></p></article>`;
   }
   const href = escapeHtml(camera.pageUrl);
   return `<article class="card link"><h2>${name}</h2><p>${prefecture}</p><p>畫面在官方網站觀看。本站不存放影像。</p><p><a href="${href}" target="_blank" rel="noopener noreferrer">前往官方頁面</a></p></article>`;

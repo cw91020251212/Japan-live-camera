@@ -129,7 +129,9 @@ describe('exact reviewed mascot static embeds', () => {
     }
     const guide = createLocalGuide(PREFECTURES.find(p => p.code === '14')!)!;
     const supplement = guide.querySelector<HTMLDetailsElement>('.lg-official-media-supplement')!;
-    expect(supplement.open).toBe(false); expect(supplement.querySelector('img')).toBeNull(); expect(supplement.querySelector('summary')!.textContent).toContain('非照片');
+    expect(supplement.open).toBe(false); expect(supplement.querySelector('iframe')).toBeNull();
+    expect(supplement.querySelector('.lg-official-media-load img')).not.toBeNull();
+    expect(supplement.querySelector('summary')!.textContent).toContain('非照片');
   });
   it('omits redundant official source shortcut while displayed, restores original fallback on failure, retains provenance without image box', () => {
     const guide = createLocalGuide(PREFECTURES.find(p => p.code === '21')!)!; const article = guide.querySelector('article[data-mascot-story]')!;
