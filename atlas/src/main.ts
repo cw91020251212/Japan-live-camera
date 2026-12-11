@@ -10,7 +10,7 @@ import './interface-corners.css';
 import './heritage.css';
 import './mountain-map.css';
 import {bindSiteShare,registerShareCameraIds,registerShareHeritageSites,shareButtonMarkup} from './share-site';
-import {getGalleryPreferences,markContentViewed} from './memory';
+import {getGalleryPreferences} from './memory';
 import {bindMemoryControls} from './memory-controls';
 import {bindReadingSize} from './reading-size';
 import type {Catalog} from './catalog';
@@ -167,7 +167,6 @@ async function run(){
       const {mountMap}=await import('./map-page');mountMap(root,catalog,route.region,params.get('camera'),route.pref);
     }else if(route.kind==='place'){
       document.title=`${route.pref.zh}・景點與鏡頭｜日本在望`;
-      markContentViewed('prefecture',route.pref.code);
       const {mountPrefecture}=await import('./prefecture-page');mountPrefecture(root,catalog,route.pref);
       // DOM-only reciprocal links preserve the article's own photo handling and lazy directory data.
       for(const article of Array.from(root.querySelectorAll<HTMLElement>('article[data-mascot-story]'))){

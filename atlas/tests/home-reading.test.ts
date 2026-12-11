@@ -32,7 +32,7 @@ describe('homepage reading and keyboard access', () => {
     expect(root.querySelectorAll('.hero-inner [data-directory-entry]')).toHaveLength(0);
     expect(root.querySelectorAll('h2#regions')).toHaveLength(1);
     expect(root.querySelectorAll('.directory-atlas-link')).toHaveLength(1);
-    expect(root.querySelectorAll('.prefecture-list a[href^="/places/01"]')).toHaveLength(1);
+    expect(root.querySelectorAll('a[href^="/places/01"]')).toHaveLength(1);
     expect(root.querySelector('.hero-inner .home-map-entry')?.getAttribute('href')).toBe('/map/all');
     expect(root.querySelector('.directory-map')).toBeNull();
     expect(root.querySelectorAll('.home-start a')).toHaveLength(1);

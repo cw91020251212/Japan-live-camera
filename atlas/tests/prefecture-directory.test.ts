@@ -2,7 +2,6 @@
 import {beforeEach,afterEach,describe,expect,it,vi} from 'vitest';
 import {readFileSync} from 'node:fs';
 import {CHAPTERS,findPrefectures,mountPrefectureDirectory,chapterForPrefecture} from '../src/prefecture-directory';
-import {markContentViewed} from '../src/memory';
 import {PREFECTURES} from '../src/regions';
 let root:HTMLElement,cleanup:()=>void;
 const links=()=>Array.from(root.querySelectorAll<HTMLAnchorElement>('.prefecture-list a'));
@@ -10,7 +9,7 @@ const next=()=>root.querySelector<HTMLButtonElement>('[data-chapter-next]')!;
 const prev=()=>root.querySelector<HTMLButtonElement>('[data-chapter-prev]')!;
 function submit(value:string){root.querySelector<HTMLInputElement>('input')!.value=value;root.querySelector('form')!.dispatchEvent(new Event('submit',{cancelable:true}));}
 function restore(path:string){history.replaceState(null,'',path);window.dispatchEvent(new PopStateEvent('popstate'));}
-beforeEach(()=>{localStorage.clear();history.replaceState(null,'','/');document.body.innerHTML='<main class="home-main"><div id="directory"></div></main>';root=document.querySelector('#directory')!;cleanup=mountPrefectureDirectory(root);});
+beforeEach(()=>{history.replaceState(null,'','/');document.body.innerHTML='<main class="home-main"><div id="directory"></div></main>';root=document.querySelector('#directory')!;cleanup=mountPrefectureDirectory(root);});
 afterEach(()=>{cleanup();vi.restoreAllMocks();});
 describe('seven north-to-south prefecture chapters',()=>{
  it('contains all 47 codes once, in the required seven groups, without image cards',()=>{
@@ -25,14 +24,6 @@ describe('seven north-to-south prefecture chapters',()=>{
   });
   expect(seen).toEqual(PREFECTURES.map(p=>p.code));expect(new Set(seen).size).toBe(47);
   expect(next().disabled).toBe(true);expect(root.querySelector('img,.region-card,[data-view]')).toBeNull();
- });
- it('marks visited prefectures, updates the 47-page progress, and offers the next unread place',()=>{
-  expect(root.querySelector('[data-reading-count]')?.textContent).toBe('地方頁已看 0 / 47');
-  markContentViewed('prefecture',PREFECTURES[0].code);
-  window.dispatchEvent(new Event('atlas-memory-change'));
-  expect(root.querySelector('[data-reading-count]')?.textContent).toBe('地方頁已看 1 / 47');
-  expect(root.querySelector('.prefecture-list li.is-read .prefecture-visit-status')?.textContent).toBe('已看');
-  expect(new URL(root.querySelector<HTMLAnchorElement>('[data-next-unread-prefecture]')!.href).pathname).toBe(`/places/${PREFECTURES[1].code}`);
  });
  it('starts north, bounds navigation, pushes the URL and restores keyboard focus without scroll',()=>{
   expect(prev().disabled).toBe(true);expect(root.querySelector<HTMLDetailsElement>('details')!.open).toBe(false);expect(root.querySelector('.prefecture-list')!.nextElementSibling?.classList.contains('directory-clear')).toBe(true);expect(root.querySelectorAll('.prefecture-code')).toHaveLength(0);expect(root.querySelectorAll('.prefecture-name [lang="ja"]')).toHaveLength(7);const focus=vi.spyOn(HTMLElement.prototype,'focus');next().click();

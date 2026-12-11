@@ -12,7 +12,7 @@ type Last = {region:string;cameraId:string|null;prefCode?:string};
 // Keep the original storage tokens: 'large' is today's middle, 'xl' the largest.
 export type ReadingSize = 'small'|'large'|'xl';
 export type GallerySeason = 'all'|'fuji'|'spring'|'summer'|'autumn'|'winter';
-type State = {gallerySeason?:GallerySeason;galleryPaused?:boolean;last?:Last;filters?:Record<string,Filter>;sources?:Record<string,Mode>;view?:'grid'|'list';readingSize?:ReadingSize;largeMapLabels?:boolean;viewedContent?:string[]};
+type State = {gallerySeason?:GallerySeason;galleryPaused?:boolean;last?:Last;filters?:Record<string,Filter>;sources?:Record<string,Mode>;view?:'grid'|'list';readingSize?:ReadingSize;largeMapLabels?:boolean};
 export function getLargeMapLabels():boolean {return read().largeMapLabels!==false;}
 export function saveLargeMapLabels(on:boolean):boolean {return change(s=>{s.largeMapLabels=on;});}
 export function normalizeReadingSize(value:unknown):ReadingSize {return value==='small'||value==='xl'?value:'large';}
@@ -61,19 +61,6 @@ export function sourceMode(host:string):Mode {const k=keyFor(host),table=read().
 export function setSourceMode(host:string,mode:Mode):boolean {const k=keyFor(host);if(!k||!['ask','image','official'].includes(mode))return false;return change(s=>{s.sources=object(s.sources)?s.sources:{};if(mode==='ask')delete s.sources[k];else s.sources[k]=mode;});}
 export function lastView():'list'|'grid'{return read().view==='list'?'list':'grid';}
 export function saveView(view:'list'|'grid'):void{change(s=>{s.view=view;});}
-
-const contentGroups=new Set(['prefecture','mountain','heritage']);
-const contentToken=(group:string,id:string):string|null=>contentGroups.has(group)&&/^[a-z0-9][a-z0-9_-]{0,95}$/i.test(id)?`${group}:${id}`:null;
-function viewedTokens():string[]{const values=read().viewedContent;return Array.isArray(values)?values.filter((value):value is string=>typeof value==='string'&&/^(prefecture|mountain|heritage):[a-z0-9][a-z0-9_-]{0,95}$/i.test(value)):[];}
-export function isContentViewed(group:string,id:string):boolean{const token=contentToken(group,id);return !!token&&viewedTokens().includes(token);}
-export function countViewedContent(group:string,ids:readonly string[]):number{return ids.filter(id=>isContentViewed(group,id)).length;}
-export function markContentViewed(group:string,id:string):boolean{
-  const token=contentToken(group,id);if(!token)return false;
-  let changed=false;
-  const saved=change(state=>{const values=viewedTokens();if(values.includes(token))return;state.viewedContent=[...values.slice(-2999),token];changed=true;});
-  if(saved&&changed)window.dispatchEvent(new CustomEvent('atlas-memory-change',{detail:{contentViewed:token}}));
-  return saved;
-}
 
 export function getGalleryPreferences(): {season:GallerySeason; paused:boolean} {
   const state=read();

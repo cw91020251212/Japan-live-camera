@@ -5,11 +5,6 @@
 .home-main .prefecture-directory h2#regions { font: 700 clamp(1.5rem, 3vw, 2rem)/1.4 var(--serif); margin: 0; scroll-margin-top: 1rem; }
 .home-main .directory-sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .home-main .directory-controls { display: flex; flex-wrap: wrap; align-items: start; gap: .6rem; margin-bottom: .55rem; }
-.home-main .directory-reading-progress { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem .8rem; margin: .25rem 0 .7rem; padding: .55rem .7rem; border: 1px solid #c5d2c4; border-radius: .35rem; background: #f0f4ed; color: #294435; }
-.home-main .directory-reading-count { font-weight: 700; }
-.home-main .directory-reading-progress progress { width: min(100%, 10rem); height: .7rem; accent-color: #39714c; }
-.home-main .directory-reading-progress a { color: #245d44; font-weight: 700; text-underline-offset: .18em; }
-.home-main .directory-reading-progress a[hidden] { display: none; }
 .home-main .chapter-picker { flex: 1 1 11rem; min-width: 0; max-width: 20rem; }
 .home-main .chapter-picker select { width: 100%; min-height: max(44px, 2.3rem); padding: .35rem .6rem; color: var(--ink); background: #fffefa; border: 1px solid #879380; border-radius: .3rem; font: inherit; font-size: .95rem; }
 .home-main .directory-search-disclosure { flex: 0 1 auto; min-width: 0; }
@@ -24,9 +19,6 @@
 .home-main .prefecture-list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 1.7rem; }
 .home-main .prefecture-list li { min-width: 0; display: flex; align-items: center; gap: .5rem; border-bottom: 1px solid var(--home-border); }
 .home-main .prefecture-list a { display: flex; flex: 0 1 auto; min-width: 0; align-items: center; gap: .65rem; min-height: max(44px, 3.2rem); padding: .55rem .25rem; color: var(--ink); }
-.home-main .prefecture-list li.is-read > a { color: #53675a; background: #f1f4ef; }
-.home-main .prefecture-visit-status { flex: none; padding: .12rem .42rem; border: 1px solid #aeb9ae; border-radius: 999px; color: #704f2d; background: #f7f0e6; font-size: .72rem; font-weight: 700; white-space: nowrap; }
-.home-main .prefecture-list li.is-read .prefecture-visit-status { border-color: #9bb5a0; color: #245d44; background: #e5efe5; }
 .home-main .prefecture-list a:hover { color: var(--home-accent); background: #f1f1e9; }
 .home-main .prefecture-name { flex: 1; min-width: 0; }
 .home-main .prefecture-name strong { font: 600 1.1rem/1.6 var(--serif); overflow-wrap: anywhere; }
@@ -70,5 +62,3 @@
 }
 
 .home-main .directory-text-search:not([hidden]) { display: inline-flex; align-items: center; min-height: 44px; margin-inline-start: .6rem; font-size: .85rem; color: var(--home-accent); text-decoration: underline; text-underline-offset: .15em; }
-
-.home-main .prefecture-visit-status { font-size: .875rem; }

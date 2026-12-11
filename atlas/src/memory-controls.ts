@@ -8,7 +8,7 @@ export function bindMemoryControls(dialog:HTMLDialogElement):void {
   }
   const panel=document.createElement('section');panel.className='memory-controls';
   panel.setAttribute('aria-label','本機紀錄設定');
-  panel.innerHTML=`<label><input type="checkbox" aria-describedby="memory-note"> 記住我的偏好</label><p id="memory-note">只保存於這個瀏覽器：字級、相簿與播放偏好、上次鏡頭和篩選，以及地方、山峰和遺產的已看進度。</p><button type="button" class="clear-open" aria-expanded="false" aria-controls="memory-clear-prompt">清除全部紀錄</button><div class="clear-prompt" id="memory-clear-prompt" hidden><p class="clear-message"></p><div class="clear-choice"><button type="button" class="clear-cancel">保留紀錄</button><button type="button" class="clear-confirm">清除並返回首頁</button></div></div><p role="status" class="memory-status"></p>`;
+  panel.innerHTML=`<label><input type="checkbox" aria-describedby="memory-note"> 記住我的偏好</label><p id="memory-note">只保存於這個瀏覽器：字級、相簿與播放偏好、上次鏡頭和篩選。</p><button type="button" class="clear-open" aria-expanded="false" aria-controls="memory-clear-prompt">清除全部紀錄</button><div class="clear-prompt" id="memory-clear-prompt" hidden><p class="clear-message"></p><div class="clear-choice"><button type="button" class="clear-cancel">保留紀錄</button><button type="button" class="clear-confirm">清除並返回首頁</button></div></div><p role="status" class="memory-status"></p>`;
   disclosure.append(panel);
   const checkbox=panel.querySelector('input')!,status=panel.querySelector<HTMLElement>('.memory-status')!;
   const open=panel.querySelector<HTMLButtonElement>('.clear-open')!,prompt=panel.querySelector<HTMLElement>('.clear-prompt')!,cancel=panel.querySelector<HTMLButtonElement>('.clear-cancel')!,confirm=panel.querySelector<HTMLButtonElement>('.clear-confirm')!;
