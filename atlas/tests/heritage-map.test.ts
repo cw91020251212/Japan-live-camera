@@ -14,9 +14,19 @@ vi.mock('leaflet.markercluster',()=>({}));
 import {mountHeritage} from '../src/heritage-map';
 let root:HTMLElement;
 const select=(css:string,value:string)=>{const el=root.querySelector<HTMLSelectElement>(css)!;el.value=value;el.dispatchEvent(new Event('change'));};
-beforeEach(()=>{state.markers=[];history.replaceState({},'','/heritage/');root=document.createElement('main');document.body.append(root);});
+beforeEach(()=>{localStorage.clear();state.markers=[];history.replaceState({},'','/heritage/');root=document.createElement('main');document.body.append(root);});
 afterEach(()=>{root.remove();document.querySelectorAll('.wh-cluster-choices').forEach(el=>el.remove());vi.restoreAllMocks();});
 describe('nationwide heritage interaction',()=>{
+  it('marks selected heritage as read and follows the next unread item',()=>{
+    mountHeritage(root,new URLSearchParams(),fixture);
+    expect(root.querySelector('.wh-read-progress')?.textContent).toBe('已看 0 / 3 項');
+    root.querySelector<HTMLButtonElement>('.wh-next-unread')!.click();
+    expect(root.querySelector('.wh-read-progress')?.textContent).toBe('已看 1 / 3 項');
+    expect(root.querySelector('.wh-list-item.is-read .wh-visit-status')?.textContent).toBe('已看');
+    expect(root.querySelector('.wh-detail-title')).not.toBeNull();
+    root.querySelector<HTMLButtonElement>('.wh-next-unread')!.click();
+    expect(root.querySelector('.wh-read-progress')?.textContent).toBe('已看 2 / 3 項');
+  });
   it('gives every verified component a marker and a list button with cultural/natural distinction',()=>{
     mountHeritage(root,new URLSearchParams(),fixture);
     expect(root.querySelectorAll('.wh-site-select')).toHaveLength(3);

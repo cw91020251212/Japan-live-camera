@@ -4,6 +4,7 @@ import {PREFECTURES} from './regions';
 import {escapeHtml as esc, icon} from './ui';
 import {directoryContext, prefectureAtlasHref} from './directory-context';
 import {createJapaneseReading, createPronunciationPlayer, getPrefecturePronunciation, stopPronunciationWithin} from './pronunciation-player';
+import {countViewedContent, isContentViewed} from './memory';
 
 export const CHAPTERS = [
   {id:'north', label:'北海道・東北', regions:['hokkaido','tohoku'], note:'從北海道出發，沿東北一路向南。'},
@@ -43,6 +44,7 @@ export function mountPrefectureDirectory(container:HTMLElement){
     <div class="directory-intro"><h2 id="regions">選都道府縣</h2><a class="directory-atlas-link" href="/prefecture-map" aria-label="從地圖選都道府縣">從地圖選</a><a class="directory-heritage-link" href="/heritage/">日本世界遺產地圖</a><a class="directory-mascot-link directory-heritage-link" href="${import.meta.env.BASE_URL}mascots/">日本吉祥物目錄</a></div>
     <div class="directory-controls"><label class="chapter-picker"><span class="directory-sr-only">地方篇章</span><select aria-label="直接跳至地方篇章">${CHAPTERS.map(c=>`<option value="${c.id}">${c.label}</option>`).join('')}</select></label>
     <details class="directory-search-disclosure"><summary>找縣名</summary><form class="prefecture-search" role="search" aria-label="搜尋都道府縣"><label for="prefecture-query">搜尋全 47 縣</label><div>${icon('search',20)}<input id="prefecture-query" type="search" placeholder="縣名，例如東京、沖繩" autocomplete="off" aria-controls="prefecture-list"><button type="submit">搜尋</button></div></form></details></div>
+    <div class="directory-reading-progress" aria-label="地方頁閱讀進度"><span class="directory-reading-count" data-reading-count></span><progress max="47" value="0" aria-label="已看地方頁數"></progress><a data-next-unread-prefecture></a></div>
     <div class="chapter-content"><h3 class="directory-sr-only" tabindex="-1"></h3><ul id="prefecture-list" class="prefecture-list"></ul><button type="button" class="directory-clear" hidden>返回地方篇章</button><a class="directory-text-search" hidden>改搜旅遊內文</a></div>
     <div class="chapter-navigation"><p class="directory-status" role="status" aria-live="polite" aria-atomic="true"></p><div><button type="button" data-chapter-prev aria-label="上一地方篇章">${icon('prev',18)} 上一篇</button><button type="button" data-chapter-next aria-label="下一地方篇章">下一篇 ${icon('next',18)}</button></div></div>
   </section>`;
@@ -53,6 +55,9 @@ export function mountPrefectureDirectory(container:HTMLElement){
   const prev=container.querySelector<HTMLButtonElement>('[data-chapter-prev]')!;
   const next=container.querySelector<HTMLButtonElement>('[data-chapter-next]')!;
   const clear=container.querySelector<HTMLButtonElement>('.directory-clear')!;
+  const readingCount=container.querySelector<HTMLElement>('[data-reading-count]')!;
+  const readingBar=container.querySelector<HTMLProgressElement>('.directory-reading-progress progress')!;
+  const nextUnread=container.querySelector<HTMLAnchorElement>('[data-next-unread-prefecture]')!;
   const render=()=>{
     const index=CHAPTERS.findIndex(c=>c.id===area), chapter=CHAPTERS[index];
     select.value=area;input.value=query;
@@ -62,7 +67,7 @@ export function mountPrefectureDirectory(container:HTMLElement){
     container.querySelector<HTMLDetailsElement>('details')!.open=!!query.trim();
     prev.disabled=index===0;next.disabled=index===CHAPTERS.length-1;
     stopPronunciationWithin(list);
-    list.innerHTML=matches.map(p=>`<li><a href="/places/${p.code}?${esc(new URLSearchParams({area,...(query.trim()?{find:query}: {})}).toString())}"><span class="prefecture-name"><strong>${esc(p.zh)}</strong></span></a><span class="prefecture-chevron" aria-hidden="true">${icon('right',20)}</span></li>`).join('');
+    list.innerHTML=matches.map(p=>{const viewed=isContentViewed('prefecture',p.code);return `<li class="${viewed?'is-read':'is-unread'}"><a href="/places/${p.code}?${esc(new URLSearchParams({area,...(query.trim()?{find:query}: {})}).toString())}"><span class="prefecture-name"><strong>${esc(p.zh)}</strong></span><span class="prefecture-visit-status" aria-label="${viewed?'已看':'未看'}">${viewed?'已看':'未看'}</span></a><span class="prefecture-chevron" aria-hidden="true">${icon('right',20)}</span></li>`;}).join('');
     matches.forEach((p,index)=>{
       const row=list.children[index] as HTMLElement;
       const sample=getPrefecturePronunciation(p.code);
@@ -72,6 +77,12 @@ export function mountPrefectureDirectory(container:HTMLElement){
       if(player){player.classList.add('pronunciation-compact');row.querySelector('.prefecture-chevron')!.before(player);}
     });
     if(!matches.length)list.innerHTML='<li class="directory-empty">找不到相符縣名。試試「東京」或「沖繩」。</li>';
+    const viewed=countViewedContent('prefecture',PREFECTURES.map(p=>p.code));
+    readingCount.textContent=`地方頁已看 ${viewed} / ${PREFECTURES.length}`;readingBar.value=viewed;
+    const remaining=PREFECTURES.find(p=>!isContentViewed('prefecture',p.code));
+    nextUnread.hidden=!remaining;
+    if(remaining){nextUnread.href=`/places/${remaining.code}?${new URLSearchParams({area:chapterForPrefecture(remaining.code)})}`;nextUnread.textContent=`下一個未看：${remaining.zh}（由北至南）`;}
+    else{nextUnread.removeAttribute('href');nextUnread.textContent='47 個地方頁都看過了';}
     const textSearch=container.querySelector<HTMLAnchorElement>('.directory-text-search')!;
     textSearch.hidden=!!matches.length || !query.trim();
     if(textSearch.hidden) textSearch.removeAttribute('href');
@@ -102,7 +113,9 @@ export function mountPrefectureDirectory(container:HTMLElement){
   const pop=()=>{if(!container.isConnected)return;readLocation();render();};
   window.addEventListener('popstate',pop);
   window.addEventListener('pageshow',pop);
-  cleanups.set(container,()=>{window.removeEventListener('popstate',pop);window.removeEventListener('pageshow',pop);});
+  window.addEventListener('storage',pop);
+  window.addEventListener('atlas-memory-change',pop);
+  cleanups.set(container,()=>{window.removeEventListener('popstate',pop);window.removeEventListener('pageshow',pop);window.removeEventListener('storage',pop);window.removeEventListener('atlas-memory-change',pop);});
   render();
   return ()=>{cleanups.get(container)?.();cleanups.delete(container);};
 }
