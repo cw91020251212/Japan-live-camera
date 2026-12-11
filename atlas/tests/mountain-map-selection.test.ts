@@ -38,6 +38,7 @@ let previousMatchMedia:PropertyDescriptor|undefined;
 let previousScrollIntoView:PropertyDescriptor|undefined;
 
 beforeEach(()=>{
+  localStorage.clear();
   state.markers=[];state.zoom=13;history.replaceState({},'','/atlas/mountains/');
   root=document.createElement('main');document.body.append(root);scrolled=[];
   previousMatchMedia=Object.getOwnPropertyDescriptor(window,'matchMedia');
@@ -67,6 +68,19 @@ function expectFullCardAndUnchangedMap(){
 }
 
 describe('日本百名山清單選峰',()=>{
+  it('keeps read status and opens the next unseen summit in sequence',()=>{
+    const next=JAPAN_100_MOUNTAINS.find(mountain=>mountain.id!==fuji.id)!;
+    mountJapaneseMountains(root,new URLSearchParams(),[fuji,next]);
+    expect(root.querySelector('.mt-read-progress')?.textContent).toBe('已看 0 / 2 座');
+    root.querySelector<HTMLButtonElement>('.mt-next-unread')!.click();
+    expect(root.querySelector('.mt-detail-title')?.textContent).toBe(fuji.name);
+    expect(root.querySelector('.mt-read-progress')?.textContent).toBe('已看 1 / 2 座');
+    expect(root.querySelector('.mt-list-item.is-read .mt-list-visit')?.textContent).toBe('已看');
+    root.querySelector<HTMLButtonElement>('.mt-next-unread')!.click();
+    expect(root.querySelector('.mt-detail-title')?.textContent).toBe(next.name);
+    expect(root.querySelector('.mt-read-progress')?.textContent).toBe('已看 2 / 2 座');
+    expect(root.querySelector<HTMLButtonElement>('.mt-next-unread')?.disabled).toBe(true);
+  });
   it.each(['地圖內山名選單','下方山峰目錄'])('手機從%s選取時直接顯示完整資料卡並保留地圖視野',source=>{
     mountJapaneseMountains(root,new URLSearchParams(),[fuji]);
     state.map.fitBounds.mockClear();state.map.setView.mockClear();scrolled=[];
