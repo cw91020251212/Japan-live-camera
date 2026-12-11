@@ -43,7 +43,7 @@ export function mountJapaneseMountains(root:HTMLElement,params:URLSearchParams,d
       <button type="button" class="mt-reset">重設日本全圖</button></div>
     <p class="mt-status" role="status" aria-live="polite" aria-atomic="true"></p>
     <div class="mt-workspace"><div class="mt-map-column"><div class="mt-map-frame"><button type="button" class="mt-fullscreen" aria-label="展開地圖" title="展開地圖" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M3 16v5h5M21 16v5h-5"/></svg></button><div class="mt-picker-slot"><div class="mt-picker"></div></div><div class="mt-map" role="region" aria-label="日本百名山地形互動地圖" aria-describedby="mt-map-help" tabindex="0"></div></div>
-      <p class="mt-note" id="mt-map-help"><span class="mt-legend-dot" aria-hidden="true">●</span> 每座山使用對稱水滴標記；放大到山峰附近會顯示山名，點選山峰會開啟名稱與標高。地圖左上角「選百名山」可開啟 100 座清單，選山後會定位並顯示資料。縮小時數字代表附近標記數。</p></div>
+      <p class="mt-note" id="mt-map-help">放大地圖可查看各山名稱；使用左上角「選百名山」或下方目錄選山，即可查看標高、所在地、登山路線與影片。縮小地圖時，數字代表附近山峰數。</p></div>
       <div class="mt-side"><section class="mt-detail" aria-label="所選山峰資訊"><p class="mt-placeholder">從地圖或下方目錄選一座山，查看標高、所在地、登山指南及影片。</p></section>
         <section class="mt-directory" aria-labelledby="mt-list-title"><div class="mt-list-heading"><h2 id="mt-list-title">山峰目錄</h2><span class="mt-list-count"></span></div><ul class="mt-list"></ul></section></div></div>
     <section class="mt-climbers" aria-labelledby="mt-climbers-title"><div class="mt-section-heading"><div><p class="mt-eyebrow">HIKING STORIES</p><h2 id="mt-climbers-title">女性登山者的百名山紀錄</h2></div><p>只列出有來源可核實的進度；其他登山影片不代表已完登。</p></div>
@@ -156,17 +156,25 @@ export function mountJapaneseMountains(root:HTMLElement,params:URLSearchParams,d
       bindMountainPlayer(play,slot,video.videoId,title);
     });
   }
-  function choose(mountain:JapaneseMountain,focus:boolean){
+  function choose(mountain:JapaneseMountain,source:'list'|'marker',focus:boolean){
     selected=mountain;
     if(!markers.has(mountain.id)){query='';search.value='';area='全部區域';areaSelect.value=area;render();}
     picker?.setCurrent(mountain.id);renderDetail(mountain);paintSelection();updateUrl();
-    map.setView([mountain.latitude,mountain.longitude],9,{animate:false});markers.get(mountain.id)?.openPopup();refreshMountainLabels();
+    // Choosing information from either list must not alter the user's map view.
+    // Marker clicks already open their own popup; disabling popup auto-pan keeps that view too.
+    refreshMountainLabels();
     if(focus){
-      if(window.matchMedia('(max-width:760px)').matches){mapFrame.scrollIntoView({block:'start',behavior:'smooth'});get<HTMLElement>('.mt-map').focus({preventScroll:true});}
-      else{const heading=detail.querySelector<HTMLElement>('.mt-detail-title')!;heading.focus({preventScroll:true});heading.scrollIntoView?.({block:'nearest'});}
+      const heading=detail.querySelector<HTMLElement>('.mt-detail-title')!;
+      const mobile=window.matchMedia('(max-width:760px)').matches;
+      if(source==='list'){
+        heading.focus({preventScroll:true});
+        if(mobile)detail.scrollIntoView?.({block:'start',behavior:'smooth'});
+        else heading.scrollIntoView?.({block:'nearest'});
+      }else if(mobile){mapFrame.scrollIntoView({block:'start',behavior:'smooth'});get<HTMLElement>('.mt-map').focus({preventScroll:true});}
+      else{heading.focus({preventScroll:true});heading.scrollIntoView?.({block:'nearest'});}
     }
   }
-  picker=bindMountainPicker(get<HTMLElement>('.mt-picker'),data,id=>{const mountain=data.find(item=>item.id===id);if(mountain)choose(mountain,true);});
+  picker=bindMountainPicker(get<HTMLElement>('.mt-picker'),data,id=>{const mountain=data.find(item=>item.id===id);if(mountain)choose(mountain,'list',true);});
   picker.setCurrent(selected?.id??null);
   clusters.on('clusterclick',event=>{
     const cluster=event.layer as L.MarkerCluster;
@@ -180,12 +188,12 @@ export function mountJapaneseMountains(root:HTMLElement,params:URLSearchParams,d
     for(const mountain of mountains){
       const button=document.createElement('button');button.type='button';button.className='mt-list-item';button.dataset.mountain=mountain.id;button.setAttribute('aria-pressed',String(mountain.id===selected?.id));
       button.innerHTML=`<span class="mt-list-name">${esc(mountain.name)}</span><span class="mt-list-meta">${esc(mountain.region)} · ${mountain.heightMeters.toLocaleString('zh-Hant')} m</span>`;
-      button.addEventListener('click',()=>choose(mountain,true));const li=document.createElement('li');li.append(button);list.append(li);
+      button.addEventListener('click',()=>choose(mountain,'list',true));const li=document.createElement('li');li.append(button);list.append(li);
       const marker=L.marker([mountain.latitude,mountain.longitude],{keyboard:true,title:`${mountain.name} · ${mountain.heightMeters.toLocaleString()}公尺`,alt:`${mountain.name}，標高${mountain.heightMeters}公尺`,
         icon:L.divIcon({className:'mt-marker',html:'<span class="mt-pin-wrap" aria-hidden="true"><svg viewBox="0 0 32 40" focusable="false"><path class="mt-pin-path" d="M16 39S3 22.7 3 14a13 13 0 1 1 26 0c0 8.7-13 25-13 25Z"/><circle cx="16" cy="14" r="4.5"/></svg></span>',iconSize:[32,40],iconAnchor:[16,39]})});
       marker.bindTooltip(mountain.name,{permanent:false,direction:'bottom',offset:[0,10],className:'mt-mountain-label',opacity:1});
-      marker.bindPopup(`<div class="mt-map-popup"><strong>${esc(mountain.name)}</strong><span>標高 ${mountain.heightMeters.toLocaleString('zh-Hant')} m · ${esc(mountain.region)}</span></div>`,{closeButton:true,autoPan:true});
-      marker.on('click',()=>choose(mountain,true));markers.set(mountain.id,marker);clusters.addLayer(marker);
+      marker.bindPopup(`<div class="mt-map-popup"><strong>${esc(mountain.name)}</strong><span>標高 ${mountain.heightMeters.toLocaleString('zh-Hant')} m · ${esc(mountain.region)}</span></div>`,{closeButton:true,autoPan:false});
+      marker.on('click',()=>choose(mountain,'marker',true));markers.set(mountain.id,marker);clusters.addLayer(marker);
     }
     listCount.textContent=`${mountains.length} / ${data.length} 座`;
     status.textContent=`顯示 ${mountains.length} 座名山${selected&& !mountains.includes(selected)?'；所選山峰不在目前篩選結果內':''}`;
