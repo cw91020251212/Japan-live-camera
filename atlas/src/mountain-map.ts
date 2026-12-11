@@ -3,6 +3,7 @@ import 'leaflet.markercluster';
 import 'leaflet/dist/leaflet.css';
 import 'leaflet.markercluster/dist/MarkerCluster.css';
 import {JAPAN_100_MOUNTAINS, type JapaneseMountain, type JapaneseMountainVideo} from './mountain-data';
+import {bindMountainPicker,type MountainPicker} from './mountain-map-picker';
 import {escapeHtml as esc, normalize} from './ui';
 import {createStaticYoutubeThumbnail} from './youtube-poster';
 import './mountain-map.css';
@@ -41,10 +42,10 @@ export function mountJapaneseMountains(root:HTMLElement,params:URLSearchParams,d
       <label>排序<select class="mt-sort"><option value="name">山名順序</option><option value="high">標高由高至低</option></select></label>
       <button type="button" class="mt-reset">重設日本全圖</button></div>
     <p class="mt-status" role="status" aria-live="polite" aria-atomic="true"></p>
-    <div class="mt-workspace"><div class="mt-map-column"><div class="mt-map-frame"><button type="button" class="mt-fullscreen" aria-label="展開地圖" title="展開地圖" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M3 16v5h5M21 16v5h-5"/></svg></button><div class="mt-map" role="region" aria-label="日本百名山地形互動地圖" aria-describedby="mt-map-help" tabindex="0"></div></div>
-      <p class="mt-note" id="mt-map-help"><span class="mt-legend-dot" aria-hidden="true">●</span> 每座山使用對稱水滴標記；放大到山峰附近會顯示山名，點選山峰會開啟名稱與標高。縮小時數字代表附近標記數。也可用山峰目錄選山，地圖會定位並顯示資料。可拖曳或雙指縮放。</p></div>
+    <div class="mt-workspace"><div class="mt-map-column"><div class="mt-map-frame"><button type="button" class="mt-fullscreen" aria-label="展開地圖" title="展開地圖" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M3 16v5h5M21 16v5h-5"/></svg></button><div class="mt-picker-slot"><div class="mt-picker"></div></div><div class="mt-map" role="region" aria-label="日本百名山地形互動地圖" aria-describedby="mt-map-help" tabindex="0"></div></div>
+      <p class="mt-note" id="mt-map-help"><span class="mt-legend-dot" aria-hidden="true">●</span> 每座山使用對稱水滴標記；放大到山峰附近會顯示山名，點選山峰會開啟名稱與標高。地圖左上角「選百名山」可開啟 100 座清單，選山後會定位並顯示資料。縮小時數字代表附近標記數。</p></div>
       <div class="mt-side"><section class="mt-detail" aria-label="所選山峰資訊"><p class="mt-placeholder">從地圖或下方目錄選一座山，查看標高、所在地、登山指南及影片。</p></section>
-        <section class="mt-directory" aria-labelledby="mt-list-title"><div class="mt-list-heading"><h2 id="mt-list-title">山峰目錄</h2><span class="mt-list-count"></span></div><label class="mt-jump-label">直達山岳（100 座）<select class="mt-jump" aria-label="選擇百名山並定位"><option value="">選擇一座山</option>${[...data].sort((a,b)=>a.name.localeCompare(b.name,'ja')).map(m=>`<option value="${esc(m.id)}">${esc(m.name)} · ${esc(m.region)}</option>`).join('')}</select></label><ul class="mt-list"></ul></section></div></div>
+        <section class="mt-directory" aria-labelledby="mt-list-title"><div class="mt-list-heading"><h2 id="mt-list-title">山峰目錄</h2><span class="mt-list-count"></span></div><ul class="mt-list"></ul></section></div></div>
     <section class="mt-climbers" aria-labelledby="mt-climbers-title"><div class="mt-section-heading"><div><p class="mt-eyebrow">HIKING STORIES</p><h2 id="mt-climbers-title">女性登山者的百名山紀錄</h2></div><p>只列出有來源可核實的進度；其他登山影片不代表已完登。</p></div>
       <div class="mt-climber-grid">
         <article class="mt-climber"><h3>安涼奈（アリョーナ）</h3><p>山と溪谷Online訪談記載，她從開始登山約兩年半完成日本百名山，之後再挑戰其他名山。</p><p><a href="https://www.yamakei-online.com/yk/issue/columbia_enjoymountain3-3/" target="_blank" rel="noopener noreferrer">閱讀訪談</a><a href="https://www.youtube.com/@aryon_yama" target="_blank" rel="noopener noreferrer">YouTube 頻道</a></p></article>
@@ -68,11 +69,11 @@ export function mountJapaneseMountains(root:HTMLElement,params:URLSearchParams,d
     link.replaceChildren(poster,label);
   });
   const get=<T extends Element>(selector:string)=>root.querySelector<T>(selector)!;
-  const search=get<HTMLInputElement>('.mt-search'),areaSelect=get<HTMLSelectElement>('.mt-area'),sort=get<HTMLSelectElement>('.mt-sort'),jumpSelect=get<HTMLSelectElement>('.mt-jump');
+  const search=get<HTMLInputElement>('.mt-search'),areaSelect=get<HTMLSelectElement>('.mt-area'),sort=get<HTMLSelectElement>('.mt-sort');
   const status=get<HTMLElement>('.mt-status'),detail=get<HTMLElement>('.mt-detail'),list=get<HTMLUListElement>('.mt-list'),listCount=get<HTMLElement>('.mt-list-count');
   const mapFrame=get<HTMLElement>('.mt-map-frame'),fullscreenButton=get<HTMLButtonElement>('.mt-fullscreen');
+  let picker:MountainPicker|undefined;
   search.value=query;areaSelect.value=area;sort.value=order;
-  jumpSelect.value=selected?.id||'';
   const map=L.map(get<HTMLElement>('.mt-map'),{scrollWheelZoom:false,minZoom:4,maxZoom:17,zoomControl:true});
   map.attributionControl.setPrefix(false);
   const gsiAttribution='<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener noreferrer">出典：國土地理院・地理院圖磚</a>';
@@ -89,7 +90,7 @@ export function mountJapaneseMountains(root:HTMLElement,params:URLSearchParams,d
   const allBounds=L.latLngBounds(data.map(m=>L.latLng(m.latitude,m.longitude)));
   const fitJapan=()=>map.fitBounds(allBounds,{padding:[18,18],maxZoom:5,animate:false});
   const refreshMountainLabels=()=>{
-    const showAll=map.getZoom()>=10;
+    const showAll=map.getZoom()>=9;
     for(const [id,marker] of markers){
       const visible=clusters.getVisibleParent(marker)===marker;
       if(visible&&(showAll||id===selected?.id))marker.openTooltip();else marker.closeTooltip();
@@ -110,6 +111,7 @@ export function mountJapaneseMountains(root:HTMLElement,params:URLSearchParams,d
   const onFullscreenChange=()=>syncFullscreen();
   const onFullscreenKey=(event:KeyboardEvent)=>{if(event.key==='Escape'&&mapFrame.classList.contains('mt-map-expanded'))setFallbackFullscreen(false);};
   fullscreenButton.addEventListener('click',async()=>{
+    picker?.close();
     if(document.fullscreenElement===mapFrame){await document.exitFullscreen();return;}
     if(mapFrame.classList.contains('mt-map-expanded')){setFallbackFullscreen(false);return;}
     if(mapFrame.requestFullscreen){try{await mapFrame.requestFullscreen();return;}catch{/* Use the CSS fallback when fullscreen is unavailable or denied. */}}
@@ -155,13 +157,17 @@ export function mountJapaneseMountains(root:HTMLElement,params:URLSearchParams,d
     });
   }
   function choose(mountain:JapaneseMountain,focus:boolean){
-    selected=mountain;jumpSelect.value=mountain.id;renderDetail(mountain);paintSelection();updateUrl();
+    selected=mountain;
+    if(!markers.has(mountain.id)){query='';search.value='';area='全部區域';areaSelect.value=area;render();}
+    picker?.setCurrent(mountain.id);renderDetail(mountain);paintSelection();updateUrl();
     map.setView([mountain.latitude,mountain.longitude],9,{animate:false});markers.get(mountain.id)?.openPopup();refreshMountainLabels();
     if(focus){
       if(window.matchMedia('(max-width:760px)').matches){mapFrame.scrollIntoView({block:'start',behavior:'smooth'});get<HTMLElement>('.mt-map').focus({preventScroll:true});}
       else{const heading=detail.querySelector<HTMLElement>('.mt-detail-title')!;heading.focus({preventScroll:true});heading.scrollIntoView?.({block:'nearest'});}
     }
   }
+  picker=bindMountainPicker(get<HTMLElement>('.mt-picker'),data,id=>{const mountain=data.find(item=>item.id===id);if(mountain)choose(mountain,true);});
+  picker.setCurrent(selected?.id??null);
   clusters.on('clusterclick',event=>{
     const cluster=event.layer as L.MarkerCluster;
     if(map.getZoom()<8)map.fitBounds(cluster.getBounds(),{padding:[28,28],maxZoom:10,animate:false});
@@ -187,7 +193,6 @@ export function mountJapaneseMountains(root:HTMLElement,params:URLSearchParams,d
     if(fit&&mountains.length)map.fitBounds(L.latLngBounds(mountains.map(m=>L.latLng(m.latitude,m.longitude))),{padding:[20,20],maxZoom:7,animate:false});
     paintSelection();updateUrl();
   }
-  jumpSelect.addEventListener('change',()=>{const mountain=data.find(item=>item.id===jumpSelect.value);if(mountain)choose(mountain,true);});
   search.addEventListener('input',()=>{query=search.value.trim();render(true);});
   areaSelect.addEventListener('change',()=>{area=areaSelect.value;render(true);});
   sort.addEventListener('change',()=>{order=sort.value;render(false);});
@@ -196,5 +201,5 @@ export function mountJapaneseMountains(root:HTMLElement,params:URLSearchParams,d
   if(selected){renderDetail(selected);paintSelection();map.setView([selected.latitude,selected.longitude],9,{animate:false});markers.get(selected.id)?.openPopup();refreshMountainLabels();}
   else fitJapan();
   const resize=typeof ResizeObserver!=='undefined'?new ResizeObserver(()=>map.invalidateSize({pan:false})):undefined;
-  resize?.observe(get('.mt-map'));mounted.set(root,()=>{resize?.disconnect();document.removeEventListener('fullscreenchange',onFullscreenChange);document.removeEventListener('keydown',onFullscreenKey);if(mapFrame.classList.contains('mt-map-expanded'))setFallbackFullscreen(false);map.remove();});
+  resize?.observe(get('.mt-map'));mounted.set(root,()=>{resize?.disconnect();picker?.destroy();document.removeEventListener('fullscreenchange',onFullscreenChange);document.removeEventListener('keydown',onFullscreenKey);if(mapFrame.classList.contains('mt-map-expanded'))setFallbackFullscreen(false);map.remove();});
 }

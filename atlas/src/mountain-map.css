@@ -45,9 +45,14 @@
 .mt-map-popup{display:grid;gap:4px;min-width:130px;color:#263b38;}
 .mt-map-popup strong{font-size:1rem;line-height:1.35;}
 .mt-map-popup span{font-size:.88rem;line-height:1.4;color:#52645b;}
-.mt-jump-label{display:grid;gap:6px;padding:12px 14px;color:#334c40;font-size:.92rem;font-weight:750;line-height:1.4;}
-.mt-jump{width:100%;min-height:46px;padding:9px 11px;border:1px solid #83988c;border-radius:8px;background:#fff;color:#243c34;font-size:1rem;font-weight:500;}
-.mt-jump:focus-visible{outline:3px solid #a95919;outline-offset:2px;}
+.mt-picker-slot{position:absolute;z-index:600;top:9px;left:52px;max-width:calc(100% - 64px);}
+.mt-picker .pa-picker-toggle{max-width:min(230px,calc(100vw - 100px));overflow:hidden;text-overflow:ellipsis;}
+.mt-picker-search{position:sticky;top:-4px;z-index:2;display:block;margin:-4px -4px 4px;padding:4px;background:#fffef9;}
+.mt-picker-search input{display:block;box-sizing:border-box;width:100%;min-height:38px;padding:7px 10px;border:1px solid #96a99e;border-radius:5px;background:#fff;color:#284b3a;font:500 .95rem/1.3 system-ui,sans-serif;}
+.mt-picker-list{display:grid;gap:0;}
+.mt-picker .pa-picker-option[hidden]{display:none!important;}
+.mt-picker-empty{margin:0;padding:12px;color:#536458;font-size:.92rem;line-height:1.5;}
+.mt-picker :is(.pa-picker-toggle,.pa-picker-option,.mt-picker-search input):focus-visible{outline:3px solid #145c80;outline-offset:-3px;}
 .mt-map-frame:fullscreen,.mt-map-frame.mt-map-expanded{position:fixed!important;inset:0!important;z-index:12000!important;width:100vw!important;height:100dvh!important;max-width:none!important;margin:0!important;border:0!important;border-radius:0!important;background:#dcece9;}
 .mt-map-frame:fullscreen .mt-map,.mt-map-frame.mt-map-expanded .mt-map{width:100%!important;height:100dvh!important;min-height:0!important;max-height:none!important;border:0!important;border-radius:0!important;}
 .mt-map-frame:fullscreen .mt-fullscreen,.mt-map-frame.mt-map-expanded .mt-fullscreen{top:max(9px,env(safe-area-inset-top));right:max(9px,env(safe-area-inset-right));}
