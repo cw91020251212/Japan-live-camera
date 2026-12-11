@@ -35,7 +35,7 @@
 .mt-map .leaflet-control-zoom a{width:34px!important;height:34px!important;line-height:32px!important;font-size:21px!important;}
 .mt-map .mt-marker{overflow:visible!important;}
 .mt-map .mt-marker>span.mt-pin-wrap{position:relative;display:block;width:32px;height:40px;border:0;border-radius:0;transform:none;background:transparent;color:transparent;font-size:0;box-shadow:none;overflow:visible;}
-.mt-pin-wrap::before{content:"";position:absolute;z-index:0;left:50%;bottom:-3px;width:15px;height:5px;transform:translateX(-50%);border-radius:50%;background:rgb(66 73 69 / 32%);filter:blur(2.2px);pointer-events:none;}
+.mt-pin-wrap::before{content:"";position:absolute;z-index:0;left:50%;bottom:-10px;width:26px;height:8px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(ellipse at center,rgb(76 81 80 / 42%) 0%,rgb(76 81 80 / 27%) 48%,rgb(76 81 80 / 0%) 100%);pointer-events:none;}
 .mt-pin-wrap svg{position:relative;z-index:1;display:block;width:32px;height:40px;overflow:visible;filter:drop-shadow(0 1px 1.5px rgb(72 78 74 / 30%));}
 .mt-pin-path{fill:#b44730;stroke:#fff;stroke-width:2;stroke-linejoin:round;}
 .mt-pin-wrap circle{fill:#fff;stroke:#b44730;stroke-width:1;}

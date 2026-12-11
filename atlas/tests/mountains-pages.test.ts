@@ -31,8 +31,10 @@ describe('日本百名山專區',()=>{
     expect(source).toContain('viewBox="0 0 32 40"');
     expect(source).toContain('iconSize:[32,40],iconAnchor:[16,39]');
     expect(style).toContain('.mt-pin-wrap::before');
-    expect(style).toContain('background:rgb(66 73 69 / 32%)');
-    expect(style).toContain('filter:blur(2.2px)');
+    expect(style).toContain('bottom:-10px;width:26px;height:8px');
+    expect(style).toContain('border-radius:50%;background:radial-gradient(ellipse at center');
+    expect(style).toContain('rgb(76 81 80 / 42%)');
+    expect(style).toContain('rgb(76 81 80 / 0%)');
   });
   it('資料固定為100座，識別碼與座標均不重複，標高座標有效',()=>{
     expect(JAPAN_100_MOUNTAINS).toHaveLength(100);
