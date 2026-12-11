@@ -5,6 +5,7 @@ import 'leaflet.markercluster/dist/MarkerCluster.css';
 import {HERITAGE_DATA, filterHeritageSites, heritageKindLabel, type HeritageData, type HeritageSite, type HeritagePlace} from './heritage-data';
 import {createHeritageDetails} from './heritage-details';
 import {PREFECTURES} from './regions';
+import {countViewedContent, isContentViewed, markContentViewed} from './memory';
 import {escapeHtml as esc} from './ui';
 import {bindAtlasFullscreen} from './atlas-fullscreen';
 import './heritage.css';
@@ -33,7 +34,7 @@ export function mountHeritage(root:HTMLElement,params:URLSearchParams,data:Herit
     <p class="wh-note" id="wh-map-help"><span class="wh-legend-cultural">● 文化遺產</span> <span class="wh-legend-natural">● 自然遺產</span>。數字為聚合地點數；點數字可按名稱選取其中地點，或用加減鍵放大。位置相同的地點也可逐一選取。</p>
     <p class="wh-note">標記為本地組成地點的代表位置，並非整項遺產的邊界。可拖動、雙指或加減鍵縮放。</p></div>
     <div class="wh-reading"><section class="wh-selection" aria-label="選取遺產詳情"><p>選地圖標記或下方目錄，查看遺產與各縣介紹。</p></section>
-    <section class="wh-directory" aria-labelledby="wh-list-title"><h2 id="wh-list-title">遺產文字目錄</h2><ul class="wh-list"></ul></section></div></div>
+    <section class="wh-directory" aria-labelledby="wh-list-title"><h2 id="wh-list-title">遺產文字目錄</h2><div class="wh-reading-progress"><span class="wh-read-progress" role="status" aria-live="polite"></span><button type="button" class="wh-next-unread">下一項未看</button></div><ul class="wh-list"></ul></section></div></div>
     <p class="wh-note wh-data-note">資料：UNESCO 世界遺產名錄${data.asOf?` · 更新至 ${esc(data.asOf)}`:''}。列入年份為首次列入名錄的年份；擴展另列。</p>
     <details class="wh-sources"><summary>地圖資料出處與授權</summary>
     <p>遺產名稱、列入年份、標準與組成地點資料來自 <a href="https://data.unesco.org/explore/assets/whc001/export/" target="_blank" rel="noopener noreferrer">UNESCO World Heritage Centre／UNESCO Data</a>（<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>）。本站將價值說明整理為中文摘要，並選取本地代表座標。</p>
@@ -59,7 +60,19 @@ export function mountHeritage(root:HTMLElement,params:URLSearchParams,data:Herit
     }
     history.replaceState(history.state,'',url);
   }
+  function updateReadProgress(){
+    const viewed=countViewedContent('heritage',data.sites.map(site=>site.id));
+    get<HTMLElement>('.wh-read-progress').textContent=`已看 ${viewed} / ${data.sites.length} 項`;
+    const nextButton=get<HTMLButtonElement>('.wh-next-unread');nextButton.disabled=viewed>=data.sites.length;
+    nextButton.textContent=viewed>=data.sites.length?`已看完 ${data.sites.length} 項`:'下一項未看';
+  }
   function paintSelection(){
+    list.querySelectorAll<HTMLElement>('.wh-list-item').forEach(row=>{
+      const button=row.querySelector<HTMLButtonElement>('.wh-site-select');if(!button)return;
+      const viewed=isContentViewed('heritage',button.dataset.site||'');
+      row.classList.toggle('is-read',viewed);button.classList.toggle('is-read',viewed);
+      const badge=button.querySelector<HTMLElement>('.wh-visit-status');if(badge)badge.textContent=viewed?'已看':'未看';
+    });
     list.querySelectorAll<HTMLButtonElement>('[data-site]').forEach(button=>{
       const active=button.dataset.site===selected?.id && (!button.dataset.place || button.dataset.place===String(selected?.places.indexOf(selectedPlace!)));
       button.setAttribute('aria-pressed',String(active));
@@ -68,12 +81,14 @@ export function mountHeritage(root:HTMLElement,params:URLSearchParams,data:Herit
       const active=!!selected&&!!selectedPlace&&id===key(selected,selectedPlace);
       marker.getElement()?.classList.toggle('is-selected',active);marker.setZIndexOffset(active?1000:0);
     }
+    updateReadProgress();
   }
   function choose(site:HeritageSite,place:HeritagePlace,focus:boolean){
     const frame=get<HTMLElement>('.wh-map-frame');
     const wasFullscreen=focus&&frame.classList.contains('is-fullscreen');
     if(wasFullscreen)get<HTMLButtonElement>('.wh-fullscreen').click();
     selected=site;selectedPlace=place;
+    markContentViewed('heritage',site.id);
     detail.replaceChildren(createHeritageDetails(site,place.code));
     detail.prepend(Object.assign(document.createElement('p'),{className:'wh-selected-place',textContent:`目前定位：${PREFECTURES.find(p=>p.code===place.code)!.zh} · ${place.label}`}));
     // Fixed close view guarantees the named county component, not the property's first point.
@@ -112,7 +127,7 @@ export function mountHeritage(root:HTMLElement,params:URLSearchParams,data:Herit
     for(const site of sites){
       const row=document.createElement('li');row.className='wh-list-item';
       const button=document.createElement('button');button.type='button';button.className='wh-site-select';button.dataset.site=site.id;
-      button.textContent=`${site.zh} · ${heritageKindLabel(site.kind)} · 列入年份：${site.year}`;
+      button.innerHTML=`<span class="wh-site-label">${esc(site.zh)} · ${esc(heritageKindLabel(site.kind))} · 列入年份：${site.year}</span><span class="wh-visit-status">${isContentViewed('heritage',site.id)?'已看':'未看'}</span>`;
       const places=site.places.filter(place=>!pref||place.code===pref);
       button.addEventListener('click',()=>choose(site,places.find(place=>place===selectedPlace)??places[0],true));row.append(button);
       const localList=document.createElement('ul');localList.className='wh-local-list';
@@ -144,6 +159,13 @@ export function mountHeritage(root:HTMLElement,params:URLSearchParams,data:Herit
   // Sort changes only list order. Keep the current county, details, view and focused control.
   sort.addEventListener('change',()=>{order=sort.value;render(false);});
   get<HTMLButtonElement>('.wh-reset').addEventListener('click',national);
+  get<HTMLButtonElement>('.wh-next-unread').addEventListener('click',()=>{
+    const visible=filterHeritageSites(data,kind,pref,order);
+    let site=visible.find(item=>!isContentViewed('heritage',item.id));
+    if(!site){site=data.sites.find(item=>!isContentViewed('heritage',item.id));if(!site)return;kind='all';pref='';kindSelect.value=kind;prefSelect.value=pref;render(false);}
+    const place=site.places.find(item=>!pref||item.code===pref)??site.places[0];if(!place)return;
+    choose(site,place,true);
+  });
   render();if(selected&&selectedPlace)choose(selected,selectedPlace,false);
   const frame=get<HTMLElement>('.wh-map-frame');
   const stopFullscreen=bindAtlasFullscreen(frame,get<HTMLButtonElement>('.wh-fullscreen'),()=>{
@@ -151,5 +173,5 @@ export function mountHeritage(root:HTMLElement,params:URLSearchParams,data:Herit
     if(frame.classList.contains('is-fullscreen'))map.scrollWheelZoom.enable();else map.scrollWheelZoom.disable();
   },()=>map.closePopup());
   const resize=typeof ResizeObserver!=='undefined'?new ResizeObserver(()=>map.invalidateSize({pan:false})):undefined;
-  resize?.observe(get('.wh-map'));mounted.set(root,()=>{stopFullscreen();resize?.disconnect();map.remove();});
+  resize?.observe(get('.wh-map'));const onMemoryChange=()=>paintSelection();window.addEventListener('atlas-memory-change',onMemoryChange);mounted.set(root,()=>{stopFullscreen();resize?.disconnect();window.removeEventListener('atlas-memory-change',onMemoryChange);map.remove();});
 }
