@@ -28,10 +28,8 @@ export function mountFeaturedCovers(root:HTMLElement,catalog:Catalog){
     if(id==='54NpKx_efis'){
       const coverImage=poster.querySelector('img');
       if(coverImage){coverImage.src=`${import.meta.env.BASE_URL}photos/seasons/fuji-summer.webp`;coverImage.alt='山中湖夏季富士山倒影';}
-      const wrapper=document.createElement('div');wrapper.className='featured-fuji-card';
-      const details=document.createElement('details');details.className='featured-fuji-details';
-      const summary=document.createElement('summary');summary.textContent=`展開富士山影片專輯（${fujiVideos.length} 個直播）`;
-      a.append(poster,caption);details.append(summary);buildFujiAlbum(details);wrapper.append(a,details);grid.append(wrapper);
+      const details=document.createElement('details');details.className='featured-fuji-card featured-fuji-details';
+      const summary=document.createElement('summary');summary.append(poster,caption);details.append(summary);buildFujiAlbum(details);grid.append(details);
     }else{
       a.append(poster,caption);grid.append(a);
     }
@@ -57,8 +55,8 @@ export function mountFeaturedCovers(root:HTMLElement,catalog:Catalog){
 function buildFujiAlbum(details:HTMLDetailsElement){
   const fuji=document.createElement('div');fuji.className='fuji-video-album';fuji.setAttribute('aria-labelledby','fuji-video-title');
   const intro=document.createElement('div');intro.className='fuji-video-intro';
-  const title=document.createElement('h2');title.id='fuji-video-title';title.textContent='富士山影片專輯';
-  const note=document.createElement('p');note.textContent='按觀景地區整理 spotnow 的公開富士山直播；影片由原頻道及 spotnow 播放。';
+  const title=document.createElement('h2');title.id='fuji-video-title';title.textContent=`富士山直播（${fujiVideos.length} 個觀景入口）`;
+  const note=document.createElement('p');note.textContent='按觀景地區整理；選取下方縮圖即可開啟香港繁體中文直播頁面。';
   const all=document.createElement('a');all.className='fuji-video-all';all.href=fujiThemeHref;all.target='_blank';all.rel='noopener noreferrer';all.textContent='查看 spotnow 全部富士山直播 ↗';
   intro.append(title,note,all);fuji.append(intro);
   const list=document.createElement('div');list.className='fuji-video-list';
