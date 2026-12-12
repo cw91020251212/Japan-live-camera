@@ -1,7 +1,7 @@
 import './prefecture-atlas.css';
 import {PREFECTURES, REGIONS, prefectureByCode, type Prefecture} from './regions';
 import {backToDirectory, backToPlace} from './directory-context';
-import {PREF_GEOMETRY, MAP_FRAME} from './prefecture-geometry';
+import {PREF_GEOMETRY, MAP_FRAME, PREF_COASTLINE} from './prefecture-map-geometry';
 import {PREFECTURE_ATLAS_LABELS} from './prefecture-atlas-labels';
 import {PREFECTURE_LABEL_FONT,visibleMapLabels} from './map-label-layout';
 import {bindAtlasViewport, type AtlasView} from './atlas-viewport';
@@ -39,7 +39,7 @@ export function mountPrefectureAtlas(root:HTMLElement,params:URLSearchParams):vo
   root.innerHTML=`<section class="pa-atlas" aria-labelledby="pa-title">
     <div class="pa-heading"><h1 id="pa-title">都道府縣位置圖</h1><a class="pa-directory" href="${esc(backToDirectory(origin,params))}">${icon('list',17)}文字目錄</a></div>
     <div class="pa-sheet"><div class="pa-toolbar" role="group" aria-label="位置圖工具"><div class="pa-picker"></div><div class="pa-actions"><div class="pa-zoom" role="group" aria-label="地圖縮放"><button type="button" class="pa-out" aria-label="縮小地圖" title="縮小">−</button><button type="button" class="pa-in" aria-label="放大地圖" title="放大">+</button></div><button type="button" class="pa-reset" hidden aria-label="還原日本全圖">全圖</button><button type="button" class="pa-fullscreen" data-icon-only aria-label="全螢幕" aria-controls="pa-svg" aria-pressed="false"><svg class="wh-expand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 9 3 3m0 5V3h5M15 9l6-6m-5 0h5v5M9 15l-6 6m0-5v5h5M15 15l6 6m-5 0v-5h5"/></svg><svg class="wh-collapse" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 3 6 6m-5 0h5V4M21 3l-6 6m0-5v5h5M3 21l6-6m-5 0h5v5M21 21l-6-6m0 5v-5h5"/></svg></button></div></div>
-      <svg id="pa-svg" class="pa-svg${selected?' pa-locator':''}" xmlns="http://www.w3.org/2000/svg" role="group" tabindex="0" aria-labelledby="pa-svg-title pa-svg-desc"><title id="pa-svg-title">日本都道府縣位置圖</title><desc id="pa-svg-desc">地圖標示都道府縣名稱，放大後可查看更多。選單可定位都道府縣。雙指或加減鍵縮放，方向鍵移動。點縣或縣名可開啟內頁。</desc><g class="pa-world"><rect class="pa-inset" x="${ix}" y="${iy}" width="${iw}" height="${ih}" rx="4" vector-effect="non-scaling-stroke"/>${PREFECTURES.filter(p=>p!==selected).map(shape).join('')}${selected?shape(selected):''}<g class="pa-label-layer" aria-hidden="true" pointer-events="none">${PREFECTURES.map(p=>{const l=PREFECTURE_ATLAS_LABELS[p.code];return `<a class="pa-label-link" data-map-code="${p.code}" href="${esc(backToPlace(p,params))}" tabindex="-1" aria-hidden="true"><text class="pa-name${p===selected?' is-chosen':''}" data-map-code="${p.code}" x="${l.x}" y="${l.y}" font-size="${PREFECTURE_LABEL_FONT}" text-anchor="middle" dominant-baseline="central">${esc(p.zh)}</text></a>`;}).join('')}</g></g></svg>
+      <svg id="pa-svg" class="pa-svg${selected?' pa-locator':''}" xmlns="http://www.w3.org/2000/svg" role="group" tabindex="0" aria-labelledby="pa-svg-title pa-svg-desc"><title id="pa-svg-title">日本都道府縣位置圖</title><desc id="pa-svg-desc">地圖標示都道府縣名稱，放大後可查看更多。選單可定位都道府縣。雙指或加減鍵縮放，方向鍵移動。點縣或縣名可開啟內頁。</desc><g class="pa-world"><rect class="pa-inset" x="${ix}" y="${iy}" width="${iw}" height="${ih}" rx="4" vector-effect="non-scaling-stroke"/>${PREFECTURES.filter(p=>p!==selected).map(shape).join('')}${selected?shape(selected):''}<path class="pa-coastline" d="${PREF_COASTLINE}" vector-effect="non-scaling-stroke" aria-hidden="true"/><g class="pa-label-layer" aria-hidden="true" pointer-events="none">${PREFECTURES.map(p=>{const l=PREFECTURE_ATLAS_LABELS[p.code];return `<a class="pa-label-link" data-map-code="${p.code}" href="${esc(backToPlace(p,params))}" tabindex="-1" aria-hidden="true"><text class="pa-name${p===selected?' is-chosen':''}" data-map-code="${p.code}" x="${l.x}" y="${l.y}" font-size="${PREFECTURE_LABEL_FONT}" text-anchor="middle" dominant-baseline="central">${esc(p.zh)}</text></a>`;}).join('')}</g></g></svg>
       <p class="pa-sr pa-status" role="status" aria-live="polite" aria-atomic="true"></p>
     </div><div class="pa-foot"><p class="pa-note"><span class="pa-touch">雙指縮放，單指拖動。</span><span class="pa-mouse">滾輪縮放，拖動地圖。</span>點縣可看詳情。沖繩以小框另示。</p>
       <details class="pa-more"><summary>按地區查看</summary><label class="pa-view">地區 <select aria-label="選擇地區範圍"><option value="" disabled>選擇地區</option>${areas.map(r=>`<option value="${r.id}">${esc(r.id==='kyushu'?'九州':r.label)}</option>`).join('')}</select></label></details>
@@ -61,7 +61,7 @@ export function mountPrefectureAtlas(root:HTMLElement,params:URLSearchParams):vo
       a.querySelector('path')!.setAttribute('fill',active?'#df9656':'#fff');
     }
     // Stroke shared with a neighbouring polygon must remain visible.
-    world.append(shapes.get(pref.code)!);
+    world.insertBefore(shapes.get(pref.code)!,world.querySelector('.pa-coastline'));
   }
   function syncCaption(){
     picker.setCurrent(selected?.code??null);region.value=regionBounds.has(scope)?scope:'';

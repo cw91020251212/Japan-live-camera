@@ -62,3 +62,19 @@ Generation and a second `--check` run passed all embedded assertions: exact ID/n
 ## Interactive scale and names
 
 The vector view supports finger pan and two-finger zoom as well as +/− buttons, consistent with the [Fukushima Prefecture mobile map controls](https://dmap.pref.fukushima.lg.jp/help/manual_sp_basic.html). Choosing a region fits its bounds; this preset is separate from free pan and zoom. As in [MapLibre’s zoom/overlap rules](https://maplibre.org/maplibre-style-spec/layers/), labels may be omitted at small scales. This locator adds a stricter condition: its readable label footprint must fit inside the originating prefecture polygon. No external leaders are drawn.
+
+
+## Detailed geometry for the interactive atlases
+
+The prefecture locator and history map use the separate generated module `src/prefecture-map-geometry.ts`; the original `src/prefecture-geometry.ts` remains unchanged for the live-camera map and other consumers. Both modules use the same Natural Earth 5.1.1 source features, prefecture ID/name mapping, retained islands, projection, frame, and color graph. The interactive version jointly simplifies the 47-prefecture coverage at 500 metres rather than 2,000 metres, and rounds final canvas coordinates to 0.01 units. Its 9,296 vertices are preserved as shared boundaries, and the rounded coverage remains valid with all 86 shared land-border edges coincident.
+
+`PREF_COASTLINE` is the union of the retained prefecture polygons after projection and layout. It removes internal seams and draws a separate closed outer outline around each retained island; it is an overlay and does not change fills, hit targets, or the historical year layers. The map's documented island omissions still apply. The detailed module is about 199 KB before compression.
+
+Regenerate and validate the dedicated module with the same checksum-pinned Natural Earth archive:
+
+```sh
+python3 scripts/generate-prefecture-geometry.py --archive /path/to/ne_10m_admin_1_states_provinces.zip --detailed
+python3 scripts/generate-prefecture-geometry.py --archive /path/to/ne_10m_admin_1_states_provinces.zip --detailed --check
+```
+
+Running the generator without `--detailed` still targets the original geometry module and its existing 2,000-metre simplification. Both generation modes passed their embedded geometry and shared-boundary checks.

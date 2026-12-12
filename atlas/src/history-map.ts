@@ -1,6 +1,6 @@
 import type {Feature, FeatureCollection, MultiPolygon, Polygon} from 'geojson';
 import {PREFECTURES, REGIONS} from './regions';
-import {PREF_GEOMETRY, MAP_FRAME} from './prefecture-geometry';
+import {PREF_GEOMETRY, MAP_FRAME, PREF_COASTLINE} from './prefecture-map-geometry';
 import {PREFECTURE_LABELS} from './prefecture-labels';
 import {PREFECTURE_LABEL_FONT,visibleMapLabels} from './map-label-layout';
 import {bindAtlasViewport, type AtlasView} from './atlas-viewport';
@@ -112,20 +112,19 @@ function prefectureLabelMarkup(prefCode: string): string {
   const pref=PREFECTURES.find(item=>item.code===prefCode);
   const label=PREFECTURE_LABELS[prefCode];
   if(!pref||!label)return '';
-  return `<text class="hm-overlay-label hm-current-label" data-name="${esc(pref.zh)}" data-code="${pref.code}" data-focus="${pref.code==='20'}" x="${label.x}" y="${label.y}" font-size="${PREFECTURE_LABEL_FONT}" text-anchor="middle" dominant-baseline="central">${esc(pref.zh)}</text>`;
+  return `<text class="hm-overlay-label hm-current-label" data-name="${esc(pref.zh)}" data-code="${pref.code}" x="${label.x}" y="${label.y}" font-size="${PREFECTURE_LABEL_FONT}" text-anchor="middle" dominant-baseline="central">${esc(pref.zh)}</text>`;
 }
 function featureMarkup(feature: AreaFeature, index: number, layer: 'old'|'domain'): string {
   const p=feature.properties??{};
   const name=layer==='old'?historicalName(p):text(p.name,'藩名未標示');
-  const focus=layer==='old'&&name==='信濃';
   const group=GROUPS[text(p.g)]??'未分類';
   const d=pathForGeometry(feature.geometry);
   const [x,y]=centerOf(feature.geometry);
   const label=layer==='old'?name:text(p.name);
   const historicColor=keyColor(text(p.kuni68)||text(p.kuni));
-  const fill=layer==='old'?(focus?'#d7653e':historicColor):'none';
-  const stroke=focus?'#a63f27':layer==='old'?'#594638':keyColor(text(p.g));
-  return `<path class="hm-${layer}-boundary${focus?' is-focus':''}" data-name="${esc(name)}" data-index="${index}" d="${d}" fill="${fill}" fill-opacity="${layer==='old'?'0.96':'0'}" stroke="${stroke}" stroke-width="${focus?'2.8':layer==='old'?'1.15':'1.4'}" stroke-linejoin="round" vector-effect="non-scaling-stroke"><title>${esc(layer==='old'?`${name}${focus?'國':''}・1868 舊國資料切片`:`${name}・早 1868 年藩領分組：${group}（非全日本完整藩界）`)}</title></path>${label?`<text class="hm-overlay-label hm-${layer}-label" data-name="${esc(label)}" data-index="${index}" data-focus="${focus}" x="${x.toFixed(2)}" y="${y.toFixed(2)}" text-anchor="middle">${esc(label)}</text>`:''}`;
+  const fill=layer==='old'?historicColor:'none';
+  const stroke=layer==='old'?'#594638':keyColor(text(p.g));
+  return `<path class="hm-${layer}-boundary" data-name="${esc(name)}" data-index="${index}" d="${d}" fill="${fill}" fill-opacity="${layer==='old'?'0.96':'0'}" stroke="${stroke}" stroke-width="${layer==='old'?'1.15':'1.4'}" stroke-linejoin="round" vector-effect="non-scaling-stroke"><title>${esc(layer==='old'?`${name}・1868 舊國資料切片`:`${name}・早 1868 年藩領分組：${group}（非全日本完整藩界）`)}</title></path>${label?`<text class="hm-overlay-label hm-${layer}-label" data-name="${esc(label)}" data-index="${index}" x="${x.toFixed(2)}" y="${y.toFixed(2)}" text-anchor="middle">${esc(label)}</text>`:''}`;
 }
 function prefectureShape(prefCode: string): string {
   const pref=PREFECTURES.find(item=>item.code===prefCode)!;
@@ -152,6 +151,7 @@ export function mountHistory(root: HTMLElement): void {
             <g class="hm-domain-layer" aria-hidden="true"><g class="hm-domain-shapes" clip-path="url(#hm-mainland-clip)"></g><g class="hm-domain-names"></g></g>
             <g class="hm-current-layer" aria-hidden="true"><g class="hm-current-shapes" clip-path="url(#hm-mainland-clip)"></g><g class="hm-current-names"></g></g>
             <g class="hm-current-okinawa-layer" aria-hidden="true"><g class="hm-current-okinawa-shapes" clip-path="url(#hm-okinawa-inset-clip)"></g><g class="hm-current-okinawa-names"></g></g>
+            <path class="hm-coastline" d="${PREF_COASTLINE}" vector-effect="non-scaling-stroke" aria-hidden="true"/>
           </g>
         </svg>
           <div class="hm-zoom-controls" role="group" aria-label="地圖縮放"><button type="button" class="hm-zoom-in" aria-label="放大地圖" title="放大">+</button><button type="button" class="hm-zoom-out" aria-label="縮小地圖" title="縮小">−</button></div>
@@ -160,7 +160,7 @@ export function mountHistory(root: HTMLElement): void {
             <div class="hm-year-buttons" role="group" aria-label="年份與沿革事件">
               <button type="button" data-year="1868" aria-label="1868・舊國" aria-pressed="true"><strong>1868</strong><span>舊國</span></button>
               <button type="button" data-year="1871" aria-label="1871 廢藩置縣" aria-pressed="false"><strong>1871</strong><span>廢藩置縣</span></button>
-              <button type="button" data-year="1876" aria-label="1876 筑摩縣廢止" aria-pressed="false"><strong>1876</strong><span>筑摩縣廢止</span></button>
+              <button type="button" data-year="1876" aria-label="1876 過渡預覽" aria-pressed="false"><strong>1876</strong><span>過渡預覽</span></button>
               <button type="button" data-year="2019" aria-label="2019・都道府縣" aria-pressed="false"><strong>2019</strong><span>都道府縣</span></button>
             </div>
             <label class="hm-range-label" for="hm-year-range"><span>拖動時間軸</span><output class="hm-year-output" for="hm-year-range">1868 年</output></label>
@@ -174,19 +174,14 @@ export function mountHistory(root: HTMLElement): void {
           <label><input type="checkbox" data-label-layer checked> 地名標籤</label>
           <label><input type="checkbox" data-domain-layer> 1868 藩領分組示意</label>
         </div>
-        <div class="hm-legend" aria-label="地圖顏色圖例"><span><i style="--swatch:#d97842"></i>1868 舊國色塊與界線</span><span><i style="--swatch:#a6cdb2"></i>2019 都道府縣色塊與界線</span><span><i class="hm-legend-focus"></i>信濃國／長野縣對照</span></div>
+        <div class="hm-legend" aria-label="地圖顏色圖例"><span><i style="--swatch:#d97842"></i>1868 舊國色塊與界線</span><span><i style="--swatch:#a6cdb2"></i>2019 都道府縣色塊與界線</span></div>
       </div>
-      <aside class="hm-reading" aria-label="信濃國與長野縣沿革">
-        <section class="hm-comparison"><p class="hm-section-kicker">重點比較</p><h2>信濃國 → 長野縣</h2>
-          <p><strong>信濃國</strong>：長野縣官方記載，律令制的科野國在 7 世紀後半成立，713 年改稱「信濃國」。地圖以 1868 年舊國資料凸顯信濃；其邊界是後期近世村界復原，不是 713 年逐點測繪。</p>
-          <p><strong>長野縣</strong>：1871 年後，信濃分屬長野縣與筑摩縣；1876 年筑摩縣廢止，飛驒分出後，信濃全域歸長野縣統治。2019 年資料層以長野縣加粗標示。</p>
-          <p class="hm-event-current" aria-live="polite"></p>
-        </section>
+      <aside class="hm-reading" aria-label="地圖資料來源">
         <details class="hm-sources"><summary>資料來源與授權</summary>
           <p>47 縣色塊及縣形沿用本站既有位置圖，幾何來自 <a href="https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-1-states-provinces/" target="_blank" rel="noopener noreferrer">Natural Earth 5.1.1</a>，採公有領域資料；本站既有幾何簡化方式與島嶼取捨見<a href="https://github.com/cw91020251212/Japan-live-camera/blob/main/atlas/docs/prefecture-geometry.md" target="_blank" rel="noopener noreferrer">製圖說明</a>。</p>
           <p>舊國與早 1868 年藩領資料來自 <a href="https://www.historyomakase.com/en/sources/" target="_blank" rel="noopener noreferrer">History Omakase 資料來源說明</a>，使用本田健一幕末期近世村領域及農林水產省 2015 年農業集落界復原；衍生 GeoJSON 依 <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a> 提供。顯示時依來源的 1868 舊國名稱合併陸奧與出羽的同名分割地物（修復無效多邊形後合併），去除同國內的分割線。舊國幾何為後期歷史重建，不是古代測量界線。藩領檔以群組呈現，並非全數藩界。</p>
           <p>2019 都道府縣界採用本站既有的 MLIT N03 GeoJSON，資料日期為 2019-01-01，來源授權 <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>；署名：「國土數值情報（行政區域資料）」（國土交通省、2019年1月1日時點）を加工して作成。中間派生署名：<a href="https://github.com/piuccio/open-data-jp-prefectures-geojson/tree/513fb852832c99470e16b95a30ddd68bf3469dc0" target="_blank" rel="noopener noreferrer">Prefecture dissolve: © 2019 Fabio Crisci, open-data-jp-prefectures-geojson, MIT</a>；<a href="https://raw.githubusercontent.com/piuccio/open-data-jp-prefectures-geojson/513fb852832c99470e16b95a30ddd68bf3469dc0/LICENSE" target="_blank" rel="noopener noreferrer">MIT 授權聲明</a>。<a href="https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N03-2019.html" target="_blank" rel="noopener noreferrer">MLIT N03-2019 官方資料頁</a>。</p>
-          <p>信濃國沿革參考<a href="https://www.pref.nagano.lg.jp/tokei/tyousa/documents/1_sousetsu.pdf" target="_blank" rel="noopener noreferrer">長野縣官方總說</a>；廢藩置縣初設 3 府 302 縣參考<a href="https://www.archives.go.jp/ayumi/kobetsu/m04_1871_04.html" target="_blank" rel="noopener noreferrer">國立公文書館</a>。Geoshape 的 1889 切片目前只含栃木、群馬兩縣，因此沒有拿來代表全國疆界。</p>
+          <p>廢藩置縣初設 3 府 302 縣參考<a href="https://www.archives.go.jp/ayumi/kobetsu/m04_1871_04.html" target="_blank" rel="noopener noreferrer">國立公文書館</a>。Geoshape 的 1889 切片目前只含栃木、群馬兩縣，因此沒有拿來代表全國疆界。</p>
         </details>
       </aside>
     </div>
@@ -196,7 +191,7 @@ export function mountHistory(root: HTMLElement): void {
   const svg=get<SVGSVGElement>('#hm-interactive-map'), world=get<SVGGElement>('.hm-world');
   const frame=get<HTMLElement>('.hm-map-frame'), fullscreen=get<HTMLButtonElement>('.wh-fullscreen');
   const range=get<HTMLInputElement>('.hm-year-range'), output=get<HTMLOutputElement>('.hm-year-output');
-  const status=get<HTMLElement>('.hm-timeline-status'), currentEvent=get<HTMLElement>('.hm-event-current');
+  const status=get<HTMLElement>('.hm-timeline-status');
   const oldToggle=get<HTMLInputElement>('[data-old-layer]'), currentToggle=get<HTMLInputElement>('[data-current-layer]');
   const labelToggle=get<HTMLInputElement>('[data-label-layer]'), domainToggle=get<HTMLInputElement>('[data-domain-layer]');
   const oldGroup=get<SVGGElement>('.hm-old-layer'), domainGroup=get<SVGGElement>('.hm-domain-layer');
@@ -256,8 +251,7 @@ export function mountHistory(root: HTMLElement): void {
       const w=Array.from(label.textContent||'').length*PREFECTURE_LABEL_FONT*1.25;
       return {code:keyOf(label),left:x-w/2,top:y-PREFECTURE_LABEL_FONT*.72,right:x+w/2,bottom:y+PREFECTURE_LABEL_FONT*.72};
     });
-    const priority=eligible.find(label=>label.dataset.focus==='true')??eligible.find(label=>label.dataset.code==='20');
-    const visible=visibleMapLabels(boxes,priority?keyOf(priority):null);
+    const visible=visibleMapLabels(boxes,null);
     for(const label of labels){
       label.style.fontSize=`${PREFECTURE_LABEL_FONT/k}px`;label.style.strokeWidth=`${1.7/k}px`;
       label.style.display=visible.has(keyOf(label))?'':'none';
@@ -276,10 +270,10 @@ export function mountHistory(root: HTMLElement): void {
     updateLabels();
   }
   function eventText(value:number):string {
-    if(value===1871)return '1871 年：長野縣官方沿革記載，廢藩置縣及第一次統廢合後，信濃分屬長野縣與筑摩縣。地圖為視覺過場，非該年精確疆界。';
-    if(value===1876)return '1876 年：筑摩縣廢止，除飛驒外併入長野縣；信濃全域由長野縣統治。地圖為視覺過場，非該年精確疆界。';
+    if(value===1871)return '1871 年廢藩置縣。地圖為兩個資料切片之間的視覺過場，非該年精確疆界。';
+    if(value===1876)return '1876 年：地圖為兩個資料切片之間的視覺過場，非該年精確疆界。';
     if(value===1868)return oldFailed?'1868 年舊國資料暫時無法載入。':'';
-    if(value===2019)return currentFailed?'2019 縣界資料暫時無法載入，請稍後重新整理。':currentReady?'2019 年 MLIT 都道府縣切片：填色與地名顯示各縣域，長野縣以藍綠色加粗標示。':'正在載入 2019 年都道府縣資料…';
+    if(value===2019)return currentFailed?'2019 縣界資料暫時無法載入，請稍後重新整理。':currentReady?'2019 年 MLIT 都道府縣切片：填色與地名顯示各縣域。':'正在載入 2019 年都道府縣資料…';
     return '目前是 1868 與 2019 兩個資料切片之間的淡入淡出預覽；此年份沒有獨立的全國疆界圖層。';
   }
   function updateYear(value:number):void {
@@ -287,7 +281,6 @@ export function mountHistory(root: HTMLElement): void {
     range.value=String(year);output.value=yearText(year);output.textContent=yearText(year);
     yearButtons.forEach(button=>button.setAttribute('aria-pressed',String(Number(button.dataset.year)===year)));
     status.textContent=eventText(year);
-    currentEvent.textContent=year===1871||year===1876?eventText(year):'';
     updateBlend();
   }
   range.addEventListener('input',()=>updateYear(Number(range.value)));
@@ -316,7 +309,7 @@ export function mountHistory(root: HTMLElement): void {
       for(const feature of features){
         const code=text(feature.properties?.code),d=pathForGeometry(feature.geometry,code==='47');
         const fill=code==='01'?'#82b58e':PREFECTURE_PALETTE[PREF_GEOMETRY[code].color];
-        const path=svgElement<SVGPathElement>('path',{class:`hm-current-boundary${code==='20'?' is-focus':''}`,'data-code':code,d,fill,'fill-opacity':'1',stroke:code==='20'?'#2f91a8':'#53665b','stroke-width':code==='20'?'3.4':'1.2','stroke-linejoin':'round','vector-effect':'non-scaling-stroke'});
+        const path=svgElement<SVGPathElement>('path',{class:'hm-current-boundary','data-code':code,d,fill,'fill-opacity':'1',stroke:'#53665b','stroke-width':'1.2','stroke-linejoin':'round','vector-effect':'non-scaling-stroke'});
         const name=modernName(feature.properties??{});path.append(svgElement<SVGTitleElement>('title'));path.querySelector('title')!.textContent=`${name}・MLIT N03 2019`;
         const labelWrapper=document.createElementNS(svgNS,'g');labelWrapper.innerHTML=prefectureLabelMarkup(code);
         const label=labelWrapper.querySelector<SVGTextElement>('.hm-current-label');

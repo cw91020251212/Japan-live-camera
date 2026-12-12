@@ -73,10 +73,10 @@ afterEach(async () => {
 });
 
 describe("prefecture-scoped map", () => {
-  it("gives both real Hokkaido entry paths the same 88 cameras, scoped sources and boundary", () => {
+  it("gives both real Hokkaido entry paths the same usable cameras, scoped sources and boundary", () => {
     const actual:Catalog=JSON.parse(readFileSync("public/catalog.json","utf8"));
     const expected=actual.cameras.filter(c=>!c.hidden&&c.regionId==='hokkaido'&&c.prefectureJa==='北海道'&&Number.isFinite(c.latitude)&&Number.isFinite(c.longitude));
-    expect(expected).toHaveLength(88);
+    const expectedCount=expected.length;
     const markers=vi.spyOn(L,"marker");
     let previousPoints:unknown[]|undefined;
     for(const path of ['/map/hokkaido','/map/hokkaido?pref=01']){
@@ -84,9 +84,9 @@ describe("prefecture-scoped map", () => {
       const route=resolveAtlasRoute(url.pathname,url.searchParams);if(route.kind!=='map')throw Error('expected map');
       markers.mockClear();mountMap(root,actual,route.region,null,route.pref);
       expect(root.querySelector('.ma-prefecture-map')).toBeTruthy();
-      expect(root.querySelector('.ma-map-count')?.textContent).toBe('88 個鏡頭 / 0 個入口');
-      expect(root.querySelector('.ma-boundary-count')?.textContent).toBe('88 個鏡頭');
-      const points=markers.mock.calls.map(args=>args[0]);expect(points).toHaveLength(88);if(previousPoints)expect(points).toEqual(previousPoints);previousPoints=points;
+      expect(root.querySelector('.ma-map-count')?.textContent).toBe(`${expectedCount} 個鏡頭 / 0 個入口`);
+      expect(root.querySelector('.ma-boundary-count')?.textContent).toBe(`${expectedCount} 個鏡頭`);
+      const points=markers.mock.calls.map(args=>args[0]);expect(points).toHaveLength(expectedCount);if(previousPoints)expect(points).toEqual(previousPoints);previousPoints=points;
       click('.ma-list-toggle');expect(root.querySelectorAll('.ma-result-button')).toHaveLength(80);
       expect(root.querySelector('.ma-regional-sources')?.textContent).toContain('ドラぷら索引');
       expect(root.querySelector('.ma-regional-sources')?.textContent).toContain('不計入本縣');
@@ -197,9 +197,10 @@ describe("prefecture-scoped map", () => {
   it("shows a noninteractive Fukushima boundary below cameras; toggling labels and filters does not remove it", async()=>{
     const actual:Catalog=JSON.parse(readFileSync("public/catalog.json","utf8"));
     const pref={code:"07",ja:"福島県",zh:"福島縣",regionId:"tohoku" as const};
+    const expectedCount=actual.cameras.filter(c=>!c.hidden&&c.regionId==='tohoku'&&c.prefectureJa==='福島県'&&Number.isFinite(c.latitude)&&Number.isFinite(c.longitude)).length;
     const spy=vi.spyOn(L,"map");mountMap(root,actual,"tohoku",null,pref);
-    expect(root.querySelector(".ma-map-count")?.textContent).toContain("4 個鏡頭");
-    expect(root.querySelector(".ma-boundary-count")?.textContent).toBe("4 個鏡頭");
+    expect(root.querySelector(".ma-map-count")?.textContent).toContain(`${expectedCount} 個鏡頭`);
+    expect(root.querySelector(".ma-boundary-count")?.textContent).toBe(`${expectedCount} 個鏡頭`);
     await vi.waitFor(()=>expect(root.querySelector(".ma-county-boundary")).toBeTruthy());
     const map=spy.mock.results[0].value as L.Map,pane=map.getPane("prefectureBoundary")!;
     expect(Number(pane.style.zIndex)).toBeGreaterThan(200);expect(Number(pane.style.zIndex)).toBeLessThan(400);

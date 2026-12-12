@@ -22,7 +22,28 @@
 .hm-map-frame.is-fullscreen .hm-timeline{padding-bottom:max(5px,env(safe-area-inset-bottom))}
 @media(max-width:640px){.hm-map-frame{height:72dvh;min-height:510px;max-height:700px}.hm-timeline{gap:2px;margin:0;padding:7px 8px 5px}.hm-year-buttons button{flex:auto;padding:3px 1px}.hm-range-label,.hm-year-range{grid-column:1}}
 @media(max-height:500px) and (orientation:landscape){.hm-map-frame{height:calc(100dvh - 32px);min-height:160px;max-height:none}.hm-timeline{grid-template-columns:1fr 1fr;gap:2px 8px}.hm-year-buttons{grid-column:1;grid-row:1/3;align-self:center}.hm-range-label{grid-column:2;grid-row:1}.hm-year-range{grid-column:2;grid-row:2}}
+@media(max-height:500px) and (orientation:landscape){.hm-map-frame:not(.is-fullscreen){height:max(170px,calc(100svh - 180px));min-height:170px}}
 
 /* The era polygons own their fills; neutral puzzle pieces never draw modern borders. */
 .hm-old-boundary,.hm-current-boundary{fill-rule:evenodd}
 .hm-current-label{font-weight:550}
+.hm-coastline{fill:none;stroke:#536b5e;stroke-width:1px;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+/* Keep the year choices readable while combining the year and slider into one row. */
+.hm-heading h1{font-size:clamp(1.2rem,2vw,1.55rem);line-height:1.3}
+.hm-timeline{grid-template-columns:auto minmax(0,1fr);column-gap:10px;row-gap:2px;padding:5px 8px}
+.hm-year-buttons{grid-column:1/-1}
+.hm-range-label{grid-column:1;margin:0;white-space:nowrap}
+.hm-range-label span{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.hm-year-range{grid-column:2;min-width:0;height:30px;min-height:30px}
+/* Keep the full map and timeline in the initial viewport on short phones. */
+@media(max-width:640px) and (orientation:portrait){
+  .hm-map-frame:not(.is-fullscreen){height:min(72svh,calc(100svh - 165px));min-height:0;max-height:700px}
+  .hm-timeline{grid-template-columns:auto minmax(0,1fr);padding:5px 8px;gap:2px 8px}
+  .hm-range-label{grid-column:1}.hm-year-range{grid-column:2}
+}
+@media(max-height:500px) and (orientation:landscape){
+  .hm-timeline{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:2px 8px}
+  .hm-year-buttons{grid-column:1;grid-row:1}
+  .hm-range-label{grid-column:2;grid-row:1}
+  .hm-year-range{grid-column:3;grid-row:1}
+}

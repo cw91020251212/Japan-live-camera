@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import {beforeEach,afterEach,describe,expect,it,vi} from 'vitest';
 import {PREFECTURES,REGIONS} from '../src/regions';
-import {PREF_GEOMETRY,MAP_FRAME} from '../src/prefecture-geometry';
+import {PREF_GEOMETRY,MAP_FRAME,PREF_COASTLINE} from '../src/prefecture-map-geometry';
 import {PREFECTURE_ATLAS_LABELS} from '../src/prefecture-atlas-labels';
 import {PREFECTURE_LABEL_FONT} from '../src/map-label-layout';
 import {mountPrefectureAtlas} from '../src/prefecture-atlas';
@@ -68,6 +68,8 @@ describe('continuously zoomable prefecture geography',()=>{
     expect(shapes().map(s=>s.dataset.mapCode)).toEqual(PREFECTURES.map(p=>p.code));
     expect(new Set(shapes().map(fill)).size).toBeGreaterThanOrEqual(4);
     expect(root.querySelectorAll('.pa-name')).toHaveLength(47);
+    expect(root.querySelector('.pa-coastline')?.getAttribute('d')).toBe(PREF_COASTLINE);
+    expect(PREF_COASTLINE.match(/M/g)?.length).toBe(PREF_COASTLINE.match(/Z/g)?.length);
     expect(visible().length).toBeLessThan(47);
     expect(root.querySelector('.pa-name.is-chosen')).toBeNull();
     expect(root.querySelector('.pa-label-layer')!.compareDocumentPosition(root.querySelector('.pa-shape-link')!)&Node.DOCUMENT_POSITION_PRECEDING).toBeTruthy();
