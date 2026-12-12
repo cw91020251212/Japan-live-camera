@@ -6,12 +6,8 @@ import {PREF_GEOMETRY,PREF_COASTLINE} from '../src/prefecture-map-geometry';
 import {PREFECTURES} from '../src/regions';
 import {HISTORY_LAND_UNDERLAYS} from '../src/history-land-underlay';
 
-function readJson(path:string):unknown {
-  return JSON.parse(readFileSync(`public/${path}`,'utf8'));
-}
-function featureCount(path:string):number {
-  return (readJson(path) as {features:unknown[]}).features.length;
-}
+function readJson(path:string):unknown{return JSON.parse(readFileSync(`public/${path}`,'utf8'));}
+function featureCount(path:string):number{return(readJson(path) as{features:unknown[]}).features.length;}
 let root:HTMLElement;
 
 beforeEach(()=>{
@@ -21,163 +17,164 @@ beforeEach(()=>{
     const url=String(input);
     const asset=url.match(/(?:prefecture-boundaries\/(?:\d{2}\.json|internal-borders\.geojson)|history-data\/[^/]+\.geojson)$/)?.[0];
     if(!asset)throw new Error(`Unexpected map asset: ${url}`);
-    return {ok:true,json:async()=>readJson(asset)} as unknown as Response;
+    return{ok:true,json:async()=>readJson(asset)} as unknown as Response;
   }));
   mountHistory(root);
 });
 
-afterEach(()=>{
-  root?.remove();
-  document.body.innerHTML='';
-  vi.unstubAllGlobals();
-  vi.restoreAllMocks();
-});
+afterEach(()=>{root?.remove();document.body.innerHTML='';vi.unstubAllGlobals();vi.restoreAllMocks();});
 
-async function waitForLayers():Promise<void> {
+async function waitForLayers():Promise<void>{
   await vi.waitFor(()=>{
     expect(root.querySelectorAll('.hm-current-boundary')).toHaveLength(47);
-    expect(root.querySelectorAll('.hm-old-boundary').length).toBeGreaterThan(0);
+    expect(root.querySelectorAll('.hm-old-boundary')).toHaveLength(68);
+    expect(root.querySelectorAll('.hm-static-1868 .hm-slice-boundary')).toHaveLength(73);
+    for(const year of ['1920','1950','2000'])expect(root.querySelectorAll(`.hm-static-${year} .hm-slice-boundary`)).toHaveLength(47);
   });
 }
 
-describe('history map reused prefecture atlas and boundary overlays',()=>{
-  it('uses the exact 47-piece atlas geometry as a neutral base with the fullscreen arrow, without a road basemap',()=>{
+describe('Japan historical map slices and five-capitals/seven-circuits overlay',()=>{
+  it('preserves the exact 47-piece atlas, Okinawa inset, fullscreen arrow, and compact six-slice timeline',()=>{
     const svg=root.querySelector<SVGSVGElement>('.hm-svg')!;
     const pieces=Array.from(svg.querySelectorAll<SVGGElement>('.hm-prefecture'));
     expect(pieces).toHaveLength(47);
     for(const pref of PREFECTURES){
-      const piece=svg.querySelector<SVGGElement>(`.hm-prefecture[data-code="${pref.code}"]`)!;
-      const shape=piece.querySelector<SVGPathElement>('.hm-pref-shape')!;
+      const shape=svg.querySelector<SVGPathElement>(`.hm-prefecture[data-code="${pref.code}"] .hm-pref-shape`)!;
       expect(shape.getAttribute('d')).toBe(PREF_GEOMETRY[pref.code].d);
-      expect(piece.getAttribute('role')).toBe('button');
-      expect(piece.getAttribute('tabindex')).toBe('0');
       expect(shape.getAttribute('fill')).toBe('#d3ded5');
       expect(shape.hasAttribute('stroke')).toBe(false);
     }
-    expect(svg.querySelectorAll('.hm-pref-label')).toHaveLength(0);
+    expect(svg.querySelector('#hm-okinawa-inset-clip path')?.getAttribute('d')).toBe(PREF_GEOMETRY['47'].d);
+    expect(svg.querySelector('.hm-land-underlay')?.getAttribute('d')).toBe(PREF_COASTLINE);
     expect(svg.querySelector('.leaflet-tile-pane, .leaflet-control-attribution, image')).toBeNull();
-    expect(root.textContent).not.toContain('OpenStreetMap');
     const fullscreen=root.querySelector<HTMLButtonElement>('.wh-fullscreen')!;
     expect(fullscreen.hasAttribute('data-icon-only')).toBe(true);
     expect(fullscreen.querySelectorAll('svg')).toHaveLength(2);
-    const frame=root.querySelector('.hm-map-frame')!;
-    expect(frame.contains(root.querySelector('.hm-year-range'))).toBe(true);
-    expect(frame.querySelectorAll('[data-year]')).toHaveLength(4);
-    expect(root.querySelector('[data-year="1871"]')).not.toBeNull();
-    expect(root.querySelector('[data-year="1876"]')).not.toBeNull();
-    expect(root.querySelector('.hm-comparison')).toBeNull();
-    expect(svg.querySelector('.hm-coastline')?.getAttribute('d')).toBe(PREF_COASTLINE);
-    expect(root.querySelector('.hm-heading h1')?.textContent).toBe('日本歷史疆界地圖');
-    expect(root.querySelector('.hm-heading div > p:not(.hm-kicker)')).toBeNull();
-    expect(root.querySelector('.hm-map-help, .hm-domain-note, .hm-data-note')).toBeNull();
-    expect(root.querySelector('.hm-legend')).not.toBeNull();
-    expect(root.querySelector('.hm-sources')?.textContent).toContain('資料來源與授權');
-    expect(root.querySelector('.hm-sources')?.textContent).toContain('CC BY-SA 4.0');
-    expect(svg.hasAttribute('aria-describedby')).toBe(false);
+    expect(root.querySelector('.hm-map-frame')?.contains(root.querySelector('.hm-timeline'))).toBe(true);
+    expect(Array.from(root.querySelectorAll<HTMLButtonElement>('[data-year]')).map(b=>b.dataset.year)).toEqual(['bakumatsu','1868','1920','1950','2000','2019']);
+    expect(root.querySelector('.hm-year-range')?.getAttribute('max')).toBe('5');
+    expect(root.querySelector('[data-year="1886"]')).toBeNull();
+    expect(root.querySelector('[data-year="1871"], [data-year="1876"]')).toBeNull();
+    expect(root.querySelector('.hm-roads')).not.toBeNull();
+    expect(root.querySelector('.hm-heading h1')?.textContent).toContain('五畿七道');
+    expect(root.querySelector('.hm-legend')?.textContent).toContain('舊國按各國分色');
+    expect(root.querySelectorAll('.hm-year-buttons button')).toHaveLength(7);
+    expect(root.querySelector('[data-map-view="roads"]')?.getAttribute('aria-pressed')).toBe('false');
+    expect(root.querySelector<HTMLElement>('.hm-roads')?.hidden).toBe(true);
   });
 
-  it('fills the dissolved land silhouette and paints only stroke-free underlays below the era polygons',async()=>{
-    await waitForLayers();
-    const land=root.querySelector<SVGPathElement>('.hm-land-underlay')!;
-    expect(land.getAttribute('d')).toBe(PREF_COASTLINE);
-    expect(land.getAttribute('fill-rule')).toBe('evenodd');
-    expect(land.getAttribute('stroke')).toBe('none');
-    expect(land.getAttribute('pointer-events')).toBe('none');
-    expect(land.compareDocumentPosition(root.querySelector('.hm-old-layer')!)&Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-    const mainClip=root.querySelector<SVGPathElement>('#hm-mainland-clip path')!;
-    expect(mainClip.getAttribute('d')).toBe(PREF_COASTLINE);
-    expect(mainClip.getAttribute('clip-rule')).toBe('evenodd');
-    expect(root.querySelector('#hm-okinawa-inset-clip path')?.getAttribute('d')).toBe(PREF_GEOMETRY['47'].d);
-    expect(root.querySelector('#hm-okinawa-inset-clip rect')).toBeNull();
-    const old=Array.from(root.querySelectorAll<SVGPathElement>('.hm-old-underlays path'));
-    expect(old).toHaveLength(HISTORY_LAND_UNDERLAYS.length);
-    for(const path of old){expect(path.getAttribute('stroke')).toBe('none');expect(path.getAttribute('fill')).not.toBe('none');}
-    expect(root.querySelector('.hm-old-underlays')!.compareDocumentPosition(root.querySelector('.hm-old-boundary')!)&Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-    expect(root.querySelectorAll('.hm-current-underlays path')).toHaveLength(46);
-    expect(root.querySelector('.hm-current-okinawa-underlay')?.getAttribute('d')).toBe(PREF_GEOMETRY['47'].d);
-    expect(root.querySelectorAll('.hm-current-underlays path:not([stroke="none"]),.hm-current-okinawa-underlay:not([stroke="none"])')).toHaveLength(0);
-    expect(root.querySelector('.hm-current-underlays')!.compareDocumentPosition(root.querySelector('.hm-current-boundary')!)&Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-  });
-
-  it('loads filled and labelled 1868 and 2019 layers over the shared atlas',async()=>{
+  it('loads 68 Bakumatsu countries, 73 original 1868 features, and all 47 prefectures in each later slice',async()=>{
     await waitForLayers();
     const svg=root.querySelector<SVGSVGElement>('.hm-svg')!;
-    expect(svg.querySelectorAll('.hm-current-boundary')).toHaveLength(47);
-    expect(svg.querySelectorAll('.hm-old-boundary')).toHaveLength(featureCount('history-data/provinces-1868-dissolved.geojson'));
-    expect(svg.querySelectorAll('.hm-current-boundaries')).toHaveLength(1);
+    expect(svg.querySelectorAll('.hm-old-boundary')).toHaveLength(68);
     expect(svg.querySelectorAll('.hm-old-boundaries')).toHaveLength(1);
-    expect(svg.querySelector('.hm-current-boundaries')?.getAttribute('d')?.length).toBeGreaterThan(0);
-    expect(svg.querySelector('.hm-old-boundaries')?.getAttribute('d')?.length).toBeGreaterThan(0);
-    expect(svg.querySelectorAll('.hm-current-boundary[stroke],.hm-old-boundary[stroke]')).toHaveLength(0);
-    expect(svg.querySelector('.hm-current-borders')?.getAttribute('clip-path')).toBe('url(#hm-mainland-clip)');
-    expect(svg.querySelector('.hm-old-borders')?.getAttribute('clip-path')).toBe('url(#hm-mainland-clip)');
-    expect(svg.querySelector('.hm-current-shapes')?.getAttribute('clip-path')).toBe('url(#hm-mainland-clip)');
-    expect(svg.querySelector('.hm-current-okinawa-shapes')?.getAttribute('clip-path')).toBe('url(#hm-okinawa-inset-clip)');
-    expect(svg.querySelector('.hm-old-shapes')?.getAttribute('clip-path')).toBe('url(#hm-mainland-clip)');
-    expect(svg.querySelector('.hm-old-names')?.hasAttribute('clip-path')).toBe(false);
-    expect(svg.querySelector('.hm-current-names')?.hasAttribute('clip-path')).toBe(false);
-    expect(svg.querySelectorAll('.hm-old-boundary[data-name="陸奥"]')).toHaveLength(1);
-    expect(svg.querySelectorAll('.hm-old-boundary[data-name="出羽"]')).toHaveLength(1);
-    expect(svg.querySelectorAll('.hm-current-boundary.is-focus, .hm-old-boundary.is-focus')).toHaveLength(0);
-    expect(svg.querySelector('.hm-old-boundary[data-name="信濃"]')).not.toBeNull();
-    expect(svg.querySelectorAll('.hm-current-label')).toHaveLength(47);
-    expect(svg.querySelectorAll('.hm-old-label')).toHaveLength(featureCount('history-data/provinces-1868-dissolved.geojson'));
-    expect(svg.querySelector('.hm-old-boundary:not(.is-focus)')?.getAttribute('fill')).not.toBe('none');
+    expect(svg.querySelectorAll('.hm-static-1868 .hm-slice-boundary')).toHaveLength(featureCount('history-data/provinces-1868.geojson'));
+    expect(svg.querySelector('.hm-static-1868 [data-name="陸中"]')).not.toBeNull();
+    expect(svg.querySelectorAll('.hm-static-1920 .hm-slice-boundary')).toHaveLength(47);
+    expect(svg.querySelector('.hm-static-1920 [data-code="13"]')?.getAttribute('data-name')).toBe('東京府');
+    expect(svg.querySelector('.hm-static-1950 [data-code="13"]')?.getAttribute('data-name')).toBe('東京都');
+    expect(svg.querySelector('.hm-static-2000 [data-code="47"]')?.getAttribute('data-name')).toBe('沖繩県');
+    expect(svg.querySelectorAll('.hm-current-boundary')).toHaveLength(47);
+    expect(svg.querySelectorAll('.hm-current-boundaries')).toHaveLength(1);
     expect(svg.querySelector('.hm-current-boundary[data-code="20"]')?.getAttribute('fill')).not.toBe('none');
-    expect(svg.querySelector('.hm-old-layer')?.getAttribute('style')).toContain('opacity: 1');
-    expect(svg.querySelector('.hm-current-layer')?.getAttribute('style')).toContain('display: none');
-    expect(svg.querySelector('.hm-current-label[data-name="東京都"]')?.getAttribute('style')).toContain('display: none');
-    expect(svg.querySelectorAll('.hm-old-label')).not.toHaveLength(0);
   });
 
-  it('keeps the draggable year control, 1871/1876 events, and transitions boundaries, fills and names together',async()=>{
+  it('makes the ancient road/circuit grouping explicit while retaining individual country outlines and labels',async()=>{
+    await waitForLayers();
+    const fill=(name:string)=>root.querySelector(`.hm-old-boundary[data-name="${name}"]`)!.getAttribute('fill');
+    const separateHistory=[fill('伊賀'),fill('伊勢')];
+    expect(separateHistory[0]).not.toBe(separateHistory[1]);
+    expect(root.querySelector<SVGGElement>('.hm-road-names')?.style.display).toBe('none');
+    root.querySelector<HTMLButtonElement>('[data-map-view="roads"]')!.click();
+    expect(root.querySelector<HTMLElement>('.hm-timeline')?.hidden).toBe(false);
+    const slider=root.querySelector<HTMLInputElement>('.hm-year-range')!;
+    expect(slider.disabled).toBe(true);
+    slider.value='2';slider.dispatchEvent(new Event('input',{bubbles:true}));
+    expect(root.querySelector('[data-map-view="roads"]')?.getAttribute('aria-pressed')).toBe('true');
+    expect(root.querySelector<HTMLElement>('.hm-roads')?.hidden).toBe(false);
+    expect(root.querySelector('[data-map-view="roads"]')?.getAttribute('aria-pressed')).toBe('true');
+    expect(fill('伊賀')).toBe(fill('伊勢'));
+    expect(fill('伊賀')).not.toBe(fill('信濃'));
+    const rows=Array.from(root.querySelectorAll<HTMLElement>('.hm-road-item'));
+    expect(rows).toHaveLength(8);
+    for(const label of ['五畿','東海道','東山道','北陸道','山陰道','山陽道','南海道','西海道'])expect(root.querySelector('.hm-road-list')?.textContent).toContain(label);
+    expect(root.querySelector('.hm-road-list')?.textContent).toContain('陸奧、出羽');
+    expect(root.querySelector('.hm-road-list')?.textContent).toContain('武藏');
+    expect(root.querySelector('.hm-road-list')?.textContent).toContain('壹岐、對馬');
+    const routeFills=new Set(Array.from(root.querySelectorAll<SVGPathElement>('.hm-old-boundary')).map(p=>p.getAttribute('fill')));
+    expect(routeFills.size).toBe(8);
+    const routeLabels=Array.from(root.querySelectorAll<SVGTextElement>('.hm-road-label'));
+    expect(routeLabels).toHaveLength(8);
+    for(const label of routeLabels){expect(label.getAttribute('transform')).toBeNull();expect(label.textContent).toBeTruthy();}
+    expect(root.querySelectorAll('.hm-old-boundary[data-name="陸奥"]')).toHaveLength(1);
+    expect(root.querySelectorAll('.hm-old-boundary[data-name="信濃"]')).toHaveLength(1);
+    expect(rows.every(row=>row.querySelector('a[href]'))).toBe(true);
+    root.querySelector<HTMLButtonElement>('[data-year="bakumatsu"]')!.click();
+    expect(root.querySelector<HTMLElement>('.hm-timeline')?.hidden).toBe(false);
+    expect(slider.disabled).toBe(false);
+    expect([fill('伊賀'),fill('伊勢')]).toEqual(separateHistory);
+    expect(root.querySelector<SVGGElement>('.hm-road-names')?.style.display).toBe('none');
+  });
+
+  it('credits actual data dates, full-country coverage, old-country exclusions, and the 1886 licensing decision',()=>{
+    const sources=root.querySelector('.hm-sources')!.textContent!;
+    expect(sources).toContain('1886年切片省略');
+    expect(sources).toContain('CC BY-SA 4.0');
+    expect(sources).toContain('CC BY-NC');
+    expect(sources).toContain('1920-01-01');
+    expect(sources).toContain('1950-10-01');
+    expect(sources).toContain('美國軍政管理');
+    expect(sources).toContain('2000-10-01');
+    expect(sources).toContain('不含北海道');
+    expect(sources).toContain('北海道至沖繩');
+    expect(sources).toContain('退化');
+    expect(sources).toContain('幕末期近世村領域');
+    expect(sources).toContain('1600年');
+    expect(sources).toContain('1603年');
+    expect(sources).toContain('不是同期實測疆界');
+    expect(root.querySelector('.hm-sources a[href="https://www.archives.go.jp/exhibition/digital/ieyasu/history.html"]')).not.toBeNull();
+    expect(root.querySelector('[data-year="bakumatsu"]')?.textContent).toContain('68國');
+    expect(root.querySelector('[data-year="1868"]')?.textContent).toContain('部分');
+  });
+
+  it('switches only between discrete, sourced slices and preserves map, boundary, and label controls',async()=>{
     await waitForLayers();
     const range=root.querySelector<HTMLInputElement>('.hm-year-range')!;
     const output=root.querySelector<HTMLOutputElement>('.hm-year-output')!;
-    const status=root.querySelector<HTMLElement>('.hm-timeline-status')!;
-    range.value='1871';range.dispatchEvent(new Event('input',{bubbles:true}));
-    expect(output.value).toBe('1871 年');
-    expect(status.textContent).toContain('廢藩置縣');
-    expect(status.textContent).not.toContain('長野');
-    root.querySelector<HTMLButtonElement>('[data-year="1876"]')!.click();
-    expect(output.value).toBe('1876 年');
-    expect(status.textContent).toContain('視覺過場');
+    range.value='3';range.dispatchEvent(new Event('input',{bubbles:true}));
+    expect(output.value).toBe('1950');
+    expect(root.querySelector('.hm-timeline-status')?.textContent).toContain('1950-10-01');
+    expect(root.querySelector('.hm-timeline-status')?.textContent).toContain('美國軍政');
+    expect(root.querySelector<HTMLElement>('.hm-static-1950')?.style.display).toBe('');
+    expect(root.querySelector<HTMLElement>('.hm-static-1920')?.style.display).toBe('none');
     root.querySelector<HTMLButtonElement>('[data-year="2019"]')!.click();
-    expect(output.value).toBe('2019 年');
-    expect(status.textContent).toContain('MLIT 都道府縣切片');
+    expect(output.value).toBe('2019');
+    expect(root.querySelector('.hm-timeline-status')?.textContent).toContain('2019-01-01');
     expect(root.querySelector<SVGGElement>('.hm-current-layer')?.style.display).toBe('');
-    expect(root.querySelector<SVGGElement>('.hm-current-layer')?.style.opacity).toBe('1');
     expect(root.querySelector<SVGGElement>('.hm-old-layer')?.style.display).toBe('none');
-    expect(root.querySelector<SVGPathElement>('.hm-current-boundary[data-code="20"]')?.getAttribute('fill')).not.toBe('none');
-    const currentNames=Array.from(root.querySelectorAll<SVGTextElement>('.hm-current-label'));
-    expect(currentNames).toHaveLength(47);
-    expect(currentNames.filter(label=>label.style.display!=='none').length).toBeLessThan(47);
-    for(const label of currentNames){
-      expect(Number(label.getAttribute('font-size'))).toBe(15);
-      expect(label.getAttribute('transform')).toBeNull();expect(label.querySelector('tspan')).toBeNull();
-      expect(label.style.fontSize).toBe(currentNames[0].style.fontSize);
-    }
-    expect(currentNames.some(label=>label.style.display!== 'none')).toBe(true);
-    expect(Array.from(root.querySelectorAll<SVGTextElement>('.hm-old-label')).every(label=>label.style.display==='none')).toBe(true);
-    range.value='1943';range.dispatchEvent(new Event('input',{bubbles:true}));
-    expect(root.querySelector<SVGGElement>('.hm-old-layer')?.style.display).toBe('');
-    expect(Number(root.querySelector<SVGGElement>('.hm-old-layer')?.style.opacity)).toBeCloseTo(1-75/151,5);
-    expect(Number(root.querySelector<SVGGElement>('.hm-current-layer')?.style.opacity)).toBeCloseTo(75/151,5);
-    expect(Array.from(root.querySelectorAll<SVGTextElement>('.hm-old-label')).some(label=>label.style.display!== 'none')).toBe(true);
-    expect(currentNames.every(label=>label.style.display==='none')).toBe(true);
-    range.value='1944';range.dispatchEvent(new Event('input',{bubbles:true}));
-    expect(Array.from(root.querySelectorAll<SVGTextElement>('.hm-old-label')).every(label=>label.style.display==='none')).toBe(true);
-    expect(currentNames.some(label=>label.style.display!== 'none')).toBe(true);
-    const currentToggle=root.querySelector<HTMLInputElement>('[data-current-layer]')!;
-    currentToggle.checked=false;currentToggle.dispatchEvent(new Event('change',{bubbles:true}));
+    root.querySelector<HTMLButtonElement>('[data-map-view="roads"]')!.click();
     expect(root.querySelector<SVGGElement>('.hm-current-layer')?.style.display).toBe('none');
-    expect(currentNames.every(label=>label.style.display==='none')).toBe(true);
+    expect(root.querySelector<SVGGElement>('.hm-old-layer')?.style.display).toBe('');
+    root.querySelector<HTMLButtonElement>('[data-year="2019"]')!.click();
+    expect(output.value).toBe('2019');
+    expect(root.querySelector<SVGGElement>('.hm-current-layer')?.style.display).toBe('');
+    const boundary=root.querySelector<HTMLInputElement>('[data-boundary-layer]')!;
+    boundary.click();
+    expect(root.querySelector('.hm-slices')?.classList.contains('hm-boundaries-hidden')).toBe(true);
+    const labels=root.querySelector<HTMLInputElement>('[data-label-layer]')!;
+    labels.click();
+    expect(root.querySelector('.hm-slices')?.classList.contains('hm-labels-hidden')).toBe(true);
+    expect(root.querySelector('.hm-zoom-in')).not.toBeNull();
+    expect(root.querySelector('.hm-zoom-out')).not.toBeNull();
+    expect(root.querySelector('.wh-fullscreen')?.querySelector('svg')).not.toBeNull();
+    const css=readFileSync('src/history-map.css','utf8');
+    expect(css).toContain('#30343a');
+    expect(root.querySelector('.hm-static-1920 .hm-slice-boundary')?.getAttribute('stroke')).toBe('#30343a');
   });
 
-  it('keeps names at 15px during continuous zoom before the gesture commits',async()=>{
+  it('keeps country and road labels horizontal, collision-aware, and the same screen size while zooming',async()=>{
     await waitForLayers();
-    const svg=root.querySelector<SVGSVGElement>('.hm-svg')!;
-    const world=root.querySelector<SVGGElement>('.hm-world')!;
+    const svg=root.querySelector<SVGSVGElement>('.hm-svg')!,world=root.querySelector<SVGGElement>('.hm-world')!;
     const assertCounterScaled=()=>{
       const scale=Number(world.getAttribute('transform')!.match(/^matrix\(([^ ]+)/)![1]);
       for(const label of Array.from(root.querySelectorAll<SVGTextElement>('.hm-overlay-label'))){
@@ -186,7 +183,7 @@ describe('history map reused prefecture atlas and boundary overlays',()=>{
         expect(label.querySelector('tspan')).toBeNull();
       }
     };
-    for(const year of [1868,2019]){
+    for(const year of ['bakumatsu','2019']){
       root.querySelector<HTMLButtonElement>(`[data-year="${year}"]`)!.click();
       svg.dispatchEvent(new WheelEvent('wheel',{deltaY:-500,clientX:100,clientY:100,bubbles:true,cancelable:true}));
       svg.dispatchEvent(new WheelEvent('wheel',{deltaY:-500,clientX:100,clientY:100,bubbles:true,cancelable:true}));
@@ -195,12 +192,20 @@ describe('history map reused prefecture atlas and boundary overlays',()=>{
     }
   });
 
-  it('loads the optional partial 1868 domain grouping only when selected',async()=>{
+  it('loads the optional early-1868 domain grouping only when selected',async()=>{
+    await waitForLayers();
+    root.querySelector<HTMLButtonElement>('[data-year="1868"]')!.click();
     const toggle=root.querySelector<HTMLInputElement>('[data-domain-layer]')!;
+    expect(toggle.disabled).toBe(false);
     toggle.checked=true;toggle.dispatchEvent(new Event('change',{bubbles:true}));
     await vi.waitFor(()=>expect(root.querySelectorAll('.hm-domain-boundary')).toHaveLength(featureCount('history-data/domains-1868.geojson')));
-    expect(root.querySelector('.hm-domain-note')).toBeNull();
     expect(root.querySelector<SVGGElement>('.hm-domain-layer')?.style.display).toBe('');
     expect(root.querySelector('.hm-domain-shapes')?.getAttribute('clip-path')).toBe('url(#hm-mainland-clip)');
+  });
+
+  it('shows a direct load-failure state without blocking the page',async()=>{
+    const fetch=vi.mocked(globalThis.fetch);fetch.mockRejectedValue(new Error('offline'));
+    root.innerHTML='';mountHistory(root);
+    await vi.waitFor(()=>expect(root.querySelector('.hm-timeline-status')?.textContent).toContain('載入失敗'));
   });
 });

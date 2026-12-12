@@ -19,6 +19,19 @@ type LineCollection = FeatureCollection<LineGeometry, Record<string, unknown>>;
 type XY = [number, number];
 
 const BASE = import.meta.env.BASE_URL;
+const SLICES=[
+  {key:'bakumatsu',label:'幕末六十八國',short:'幕末',sub:'68國',date:'幕末',file:'provinces-1868-dissolved.geojson'},
+  {key:'1868',label:'1868',short:'1868',sub:'部分',date:'1868',file:'provinces-1868.geojson'},
+  {key:'1920',label:'1920',short:'1920',sub:'全國',date:'1920-01-01',file:'prefectures-1920.geojson'},
+  {key:'1950',label:'1950',short:'1950',sub:'全國',date:'1950-10-01',file:'prefectures-1950.geojson'},
+  {key:'2000',label:'2000',short:'2000',sub:'全國',date:'2000-10-01',file:'prefectures-2000.geojson'},
+  {key:'2019',label:'2019',short:'2019',sub:'全國',date:'2019-01-01',file:''},
+] as const;
+const PALETTES:Record<string,string[]>={
+  1920:['#cf855e','#edc77f','#87a9a0','#bb8d9f'],
+  1950:['#668ea8','#9bbd75','#d9a35b','#b27683'],
+  2000:['#927bb4','#61a99d','#e6a56c','#7295c4'],
+};
 // This is the exact palette and 47-piece geometry used by the existing prefecture atlas.
 const PREFECTURE_PALETTE = ['#a6cdb2','#f1b5a2','#e5ce88','#a8c8e4'];
 const HISTORY_PALETTE = ['#d97842','#527ea7','#6b965c','#ab6e9b','#d0a633','#3d8c83','#bf5960','#7667b2','#8b7b55','#4f8795'];
@@ -26,6 +39,20 @@ const GROUPS: Record<string,string> = {
   alliance:'同盟分組', aizu:'會津', bakufu:'幕府', choshu:'長州', hizen:'肥前',
   other:'其他', satsuma:'薩摩', shonai:'庄內', tosa:'土佐',
 };
+type RoadGroup={key:string,label:string,subtitle:string,kuni:string[],members:string,color:string,anchor:[number,number],source:string,sourceTitle:string};
+const ROAD_GROUPS:RoadGroup[]=[
+ {key:'kinai',label:'五畿',subtitle:'畿內五國',kuni:['山城','大和','河内','和泉','摂津'],members:'山城國、大和國、河內國、和泉國、攝津國',color:'#d97842',anchor:[135.5,34.95],source:'https://d-museum.kokugakuin.ac.jp/jinja/stateindex/',sourceTitle:'國學院大學數位博物館'},
+ {key:'tokaido',label:'東海道',subtitle:'15國',kuni:['伊賀','伊勢','志摩','尾張','三河','遠江','駿河','伊豆','甲斐','相模','武蔵','安房','上総','下総','常陸'],members:'伊賀、伊勢、志摩、尾張、三河、遠江、駿河、伊豆、甲斐、相模、武藏、安房、上總、下總、常陸',color:'#527ea7',anchor:[139.1,35.55],source:'https://sitereports.nabunken.go.jp/files/attach/50/50392/130385_1_%E7%AC%AC22%E5%9B%9E%E6%8E%9B%E5%B7%9D%E8%80%83%E5%8F%A4%E5%B1%95.pdf',sourceTitle:'掛川市考古展（奈良文化財研究所收錄）'},
+ {key:'tosando',label:'東山道',subtitle:'8國',kuni:['近江','美濃','飛騨','信濃','上野','下野','陸奥','出羽'],members:'近江、美濃、飛驒、信濃、上野、下野、陸奧、出羽',color:'#6b965c',anchor:[138.35,37.55],source:'https://www2.kokugakuin.ac.jp/frontier/publication/h14-uno.html',sourceTitle:'國學院大學：古代東山道'},
+ {key:'hokurikudo',label:'北陸道',subtitle:'7國',kuni:['若狭','越前','加賀','能登','越中','越後','佐渡'],members:'若狹、越前、加賀、能登、越中、越後、佐渡',color:'#ab6e9b',anchor:[136.65,38.95],source:'https://www.hrr.mlit.go.jp/library/hokuriku2003/s1/1-02/01kodai/01kodai.html',sourceTitle:'國土交通省北陸地方整備局'},
+ {key:'sanyindo',label:'山陰道',subtitle:'8國',kuni:['丹波','丹後','但馬','因幡','伯耆','出雲','石見','隠岐'],members:'丹波、丹後、但馬、因幡、伯耆、出雲、石見、隱岐',color:'#d0a633',anchor:[133.15,36.55],source:'https://www.izm.ed.jp/tenpu/news/news54.pdf',sourceTitle:'島根縣立古代出雲歷史博物館'},
+ {key:'sanyodo',label:'山陽道',subtitle:'8國',kuni:['播磨','美作','備前','備中','備後','安芸','周防','長門'],members:'播磨、美作、備前、備中、備後、安藝、周防、長門',color:'#3d8c83',anchor:[132.0,35.05],source:'https://kotobank.jp/word/%E5%B1%B1%E9%99%BD%E9%81%93-71575',sourceTitle:'Kotobank百科辭典'},
+ {key:'nankaido',label:'南海道',subtitle:'6國',kuni:['紀伊','淡路','阿波','讃岐','伊予','土佐'],members:'紀伊、淡路、阿波、讚岐、伊予、土佐',color:'#bf5960',anchor:[134.15,33.45],source:'https://kotobank.jp/word/%E5%8D%97%E6%B5%B7%E9%81%93-108731',sourceTitle:'Kotobank歷史地名大系'},
+ {key:'saikaido',label:'西海道',subtitle:'9國＋2島',kuni:['筑前','筑後','豊前','豊後','肥前','肥後','日向','大隅','薩摩','壱岐','対馬'],members:'筑前、筑後、豐前、豐後、肥前、肥後、日向、大隅、薩摩、壹岐、對馬',color:'#7667b2',anchor:[130.5,33.35],source:'https://kotobank.jp/word/%E8%A5%BF%E6%B5%B7%E9%81%93-67730',sourceTitle:'Kotobank日本歷史地名大系'},
+];
+const ROAD_BY_KUNI=new Map<string,RoadGroup>(ROAD_GROUPS.flatMap(group=>group.kuni.map(name=>[name,group] as [string,RoadGroup])));
+function historicFill(kuni:string):string{return ROAD_BY_KUNI.get(kuni)?.color||keyColor(kuni);}
+
 const mounted = new WeakMap<HTMLElement, () => void>();
 const svgNS = 'http://www.w3.org/2000/svg';
 const EARTH_RADIUS = 6378137;
@@ -97,22 +124,20 @@ function pathForLineGeometry(geometry: LineGeometry): string {
   const lines=geometry.type==='LineString'?[geometry.coordinates]:geometry.coordinates;
   return lines.map(line=>`M${line.map(position=>{const [x,y]=mapPoint(position);return `${x.toFixed(2)},${y.toFixed(2)}`;}).join('L')}`).join('');
 }
-function centerOf(geometry: AreaGeometry): XY {
+function centerOf(geometry: AreaGeometry, inset = false): XY {
   const polygons = geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.coordinates;
   let bestArea = 0, best: XY = [340,350];
   for (const polygon of polygons) {
     const ring = polygon[0];
     if (!ring || ring.length < 4) continue;
-    const points = ring.map(position => mapPoint(position));
+    const points = ring.map(position => mapPoint(position, inset));
     let twiceArea = 0, cx = 0, cy = 0;
     for (let i=0;i<points.length-1;i++) {
       const [x1,y1]=points[i], [x2,y2]=points[i+1], cross=x1*y2-x2*y1;
       twiceArea+=cross; cx+=(x1+x2)*cross; cy+=(y1+y2)*cross;
     }
     const area=Math.abs(twiceArea/2);
-    if (area>bestArea && Math.abs(twiceArea)>1e-10) {
-      bestArea=area; best=[cx/(3*twiceArea),cy/(3*twiceArea)];
-    }
+    if (area>bestArea && Math.abs(twiceArea)>1e-10) { bestArea=area; best=[cx/(3*twiceArea),cy/(3*twiceArea)]; }
   }
   return best;
 }
@@ -156,249 +181,111 @@ function svgElement<T extends SVGElement>(tag: string, attrs: Record<string,stri
 export function mountHistory(root: HTMLElement): void {
   mounted.get(root)?.();
   root.innerHTML = `<section class="hm-page" aria-labelledby="hm-title">
-    <header class="hm-heading"><div><p class="hm-kicker">從舊國到都道府縣</p><h1 id="hm-title">日本歷史疆界地圖</h1></div></header>
+    <header class="hm-heading"><div><p class="hm-kicker">古道分區・舊國歸屬・歷史切片</p><h1 id="hm-title">日本歷史疆界與五畿七道</h1></div></header>
     <div class="hm-workspace">
       <div class="hm-map-column">
         <div class="wh-map-frame hm-map-frame"><svg class="hm-svg" id="hm-interactive-map" role="region" aria-label="日本歷史疆界互動地圖" viewBox="0 0 ${MAP_FRAME.width} ${MAP_FRAME.height}">
           <defs><clipPath id="hm-mainland-clip" clipPathUnits="userSpaceOnUse">${MAINLAND_CLIP}</clipPath>${PREFECTURE_CLIPS}<clipPath id="hm-okinawa-inset-clip" clipPathUnits="userSpaceOnUse"><path d="${PREF_GEOMETRY['47'].d}" clip-rule="evenodd"/></clipPath></defs>
           <g class="hm-world"><rect class="hm-inset" x="470" y="565" width="186" height="111" rx="4"/><path class="hm-land-underlay" d="${PREF_COASTLINE}" fill="#d3ded5" fill-rule="evenodd" stroke="none" pointer-events="none" aria-hidden="true"/>${PREFECTURES.map(pref=>prefectureShape(pref.code)).join('')}
-            <g class="hm-old-layer" aria-hidden="true"><g class="hm-old-shapes" clip-path="url(#hm-mainland-clip)"><g class="hm-old-underlays" pointer-events="none">${HISTORY_LAND_UNDERLAYS.map(item=>`<path d="${item.d}" fill="${keyColor(item.name)}" fill-rule="evenodd" stroke="none"/>`).join('')}</g></g><g class="hm-old-borders" clip-path="url(#hm-mainland-clip)"></g><g class="hm-old-names"></g></g>
-            <g class="hm-domain-layer" aria-hidden="true"><g class="hm-domain-shapes" clip-path="url(#hm-mainland-clip)"></g><g class="hm-domain-names"></g></g>
-            <g class="hm-current-layer" aria-hidden="true"><g class="hm-current-shapes" clip-path="url(#hm-mainland-clip)"><g class="hm-current-underlays" pointer-events="none">${PREFECTURES.filter(pref=>pref.code!=='47').map(pref=>`<path d="${PREF_GEOMETRY[pref.code].d}" fill="${pref.code==='01'?'#82b58e':PREFECTURE_PALETTE[PREF_GEOMETRY[pref.code].color]}" fill-rule="evenodd" stroke="none"/>`).join('')}</g></g><g class="hm-current-borders" clip-path="url(#hm-mainland-clip)"></g><g class="hm-current-names"></g></g>
-            <g class="hm-current-okinawa-layer" aria-hidden="true"><g class="hm-current-okinawa-shapes" clip-path="url(#hm-okinawa-inset-clip)"><path class="hm-current-okinawa-underlay" d="${PREF_GEOMETRY['47'].d}" fill="${PREFECTURE_PALETTE[PREF_GEOMETRY['47'].color]}" fill-rule="evenodd" stroke="none" pointer-events="none"/></g><g class="hm-current-okinawa-names"></g></g>
-            <path class="hm-coastline" d="${PREF_COASTLINE}" vector-effect="non-scaling-stroke" aria-hidden="true"/>
+            <g class="hm-slices"><g class="hm-old-layer hm-year-slice hm-year-bakumatsu" data-slice="bakumatsu" aria-hidden="true"><g class="hm-old-shapes" clip-path="url(#hm-mainland-clip)"><g class="hm-old-underlays" pointer-events="none">${HISTORY_LAND_UNDERLAYS.map(item=>`<path data-kuni="${esc(item.name)}" d="${item.d}" fill="${keyColor(item.name)}" fill-rule="evenodd" stroke="none"/>`).join('')}</g></g><g class="hm-old-borders" clip-path="url(#hm-mainland-clip)"></g><g class="hm-old-names"></g></g>
+            ${SLICES.filter(s=>s.key==='1868'||s.key==='1920'||s.key==='1950'||s.key==='2000').map(s=>`<g class="hm-static-layer hm-year-slice hm-static-${s.key}" data-slice="${s.key}" aria-hidden="true" style="display:none"><g class="hm-static-shapes"></g><g class="hm-static-names"></g></g>`).join('')}
+            <g class="hm-domain-layer" aria-hidden="true" style="display:none"><g class="hm-domain-shapes" clip-path="url(#hm-mainland-clip)"></g><g class="hm-domain-names"></g></g>
+            <g class="hm-road-names" aria-hidden="true"></g>
+            <g class="hm-current-era hm-year-slice" data-slice="2019" aria-hidden="true"><g class="hm-current-layer" aria-hidden="true" style="display:none"><g class="hm-current-shapes" clip-path="url(#hm-mainland-clip)"><g class="hm-current-underlays" pointer-events="none">${PREFECTURES.filter(pref=>pref.code!=='47').map(pref=>`<path d="${PREF_GEOMETRY[pref.code].d}" fill="${pref.code==='01'?'#82b58e':PREFECTURE_PALETTE[PREF_GEOMETRY[pref.code].color]}" fill-rule="evenodd" stroke="none"/>`).join('')}</g></g><g class="hm-current-borders" clip-path="url(#hm-mainland-clip)"></g><g class="hm-current-names"></g></g>
+            <g class="hm-current-okinawa-layer" aria-hidden="true" style="display:none"><g class="hm-current-okinawa-shapes" clip-path="url(#hm-okinawa-inset-clip)"><path class="hm-current-okinawa-underlay" d="${PREF_GEOMETRY['47'].d}" fill="${PREFECTURE_PALETTE[PREF_GEOMETRY['47'].color]}" fill-rule="evenodd" stroke="none" pointer-events="none"/></g><g class="hm-current-okinawa-names"></g></g>
+            <path class="hm-coastline" d="${PREF_COASTLINE}" vector-effect="non-scaling-stroke" aria-hidden="true"/></g>
           </g>
         </svg>
           <div class="hm-zoom-controls" role="group" aria-label="地圖縮放"><button type="button" class="hm-zoom-in" aria-label="放大地圖" title="放大">+</button><button type="button" class="hm-zoom-out" aria-label="縮小地圖" title="縮小">−</button></div>
           <button type="button" class="wh-fullscreen" data-icon-only aria-label="全螢幕" aria-controls="hm-interactive-map" aria-pressed="false"><svg class="wh-expand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 9 3 3m0 5V3h5M15 9l6-6m-5 0h5v5M9 15l-6 6m0-5v5h5M15 15l6 6m-5 0v-5h5"/></svg><svg class="wh-collapse" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 3 6 6m-5 0h5V4M21 3l-6 6m0-5v5h5M3 21l6-6m-5 0h5v5M21 21l-6-6m0 5v-5h5"/></svg></button>
-          <section class="hm-timeline" aria-label="地圖時間軸">
-            <div class="hm-year-buttons" role="group" aria-label="年份與沿革事件">
-              <button type="button" data-year="1868" aria-label="1868・舊國" aria-pressed="true"><strong>1868</strong><span>舊國</span></button>
-              <button type="button" data-year="1871" aria-label="1871 廢藩置縣" aria-pressed="false"><strong>1871</strong><span>廢藩置縣</span></button>
-              <button type="button" data-year="1876" aria-label="1876 過渡預覽" aria-pressed="false"><strong>1876</strong><span>過渡預覽</span></button>
-              <button type="button" data-year="2019" aria-label="2019・都道府縣" aria-pressed="false"><strong>2019</strong><span>都道府縣</span></button>
-            </div>
-            <label class="hm-range-label" for="hm-year-range"><span>拖動時間軸</span><output class="hm-year-output" for="hm-year-range">1868 年</output></label>
-            <input class="hm-year-range" id="hm-year-range" type="range" min="1868" max="2019" step="1" value="1868" aria-label="拖動選擇地圖轉場年份">
-          </section>
+          <section class="hm-timeline" aria-label="地圖年份切片"><div class="hm-year-buttons" role="group" aria-label="已核實年份切片">${SLICES.map((s,i)=>`<button type="button" data-year="${s.key}" aria-label="${esc(s.label)}" aria-pressed="${i===0}"><strong>${esc(s.short)}</strong><span>${esc(s.sub)}</span></button>`).join('')}<button type="button" data-map-view="roads" aria-label="五畿七道地圖" aria-pressed="false"><strong>五畿<br>七道</strong></button></div><label class="hm-range-label" for="hm-year-range"><span>選擇年份切片</span><output class="hm-year-output" for="hm-year-range">${esc(SLICES[0].label)}</output></label><input class="hm-year-range" id="hm-year-range" type="range" min="0" max="${SLICES.length-1}" step="1" value="0" aria-label="選擇地圖年份切片"></section>
         </div>
         <p class="hm-timeline-status" role="status" aria-live="polite"></p>
-        <div class="hm-layer-controls" role="group" aria-label="地圖圖層切換">
-          <label><input type="checkbox" data-old-layer checked> 1868 舊國圖層（色塊／界線／地名）</label>
-          <label><input type="checkbox" data-current-layer checked> 2019 縣域圖層（色塊／界線／地名）</label>
-          <label><input type="checkbox" data-label-layer checked> 地名標籤</label>
-          <label><input type="checkbox" data-domain-layer> 1868 藩領分組示意</label>
-        </div>
-        <div class="hm-legend" aria-label="地圖顏色圖例"><span><i style="--swatch:#d97842"></i>1868 舊國色塊與界線</span><span><i style="--swatch:#a6cdb2"></i>2019 都道府縣色塊與界線</span></div>
+        <div class="hm-layer-controls" role="group" aria-label="地圖圖層切換"><label><input type="checkbox" data-boundary-layer checked> 區域填色與疆界</label><label><input type="checkbox" data-label-layer checked> 地名標籤</label><label><input type="checkbox" data-domain-layer> 1868 藩領分組示意</label></div>
+        <div class="hm-legend" aria-label="地圖色彩圖例"><span class="hm-history-legend"><i class="hm-year-swatch"></i>舊國按各國分色，保留國界與名稱</span><span class="hm-roads-legend" hidden><i class="hm-year-swatch"></i>同一道各國同色，深色線為國界</span></div>
       </div>
-      <aside class="hm-reading" aria-label="地圖資料來源">
-        <details class="hm-sources"><summary>資料來源與授權</summary>
-          <p>47 縣色塊及縣形沿用本站既有位置圖，幾何來自 <a href="https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-1-states-provinces/" target="_blank" rel="noopener noreferrer">Natural Earth 5.1.1</a>，採公有領域資料；本站既有幾何簡化方式與島嶼取捨見<a href="https://github.com/cw91020251212/Japan-live-camera/blob/main/atlas/docs/prefecture-geometry.md" target="_blank" rel="noopener noreferrer">製圖說明</a>。海岸外框使用這套簡化縣圖；舊國及 2019 縣域來自不同來源，海岸接合處可能有細小偏差。沿岸缺口以鄰近色塊補色，僅供視覺銜接，並非新增疆界資料。</p>
-          <p>舊國與早 1868 年藩領資料來自 <a href="https://www.historyomakase.com/en/sources/" target="_blank" rel="noopener noreferrer">History Omakase 資料來源說明</a>，使用本田健一幕末期近世村領域及農林水產省 2015 年農業集落界復原；衍生 GeoJSON 依 <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a> 提供。顯示時依來源的 1868 舊國名稱合併陸奧與出羽的同名分割地物（修復無效多邊形後合併），去除同國內的分割線。舊國幾何為後期歷史重建，不是古代測量界線。藩領檔以群組呈現，並非全數藩界。</p>
-          <p>2019 都道府縣界採用本站既有的 MLIT N03 GeoJSON，資料日期為 2019-01-01，來源授權 <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>；署名：「國土數值情報（行政區域資料）」（國土交通省、2019年1月1日時點）を加工して作成。中間派生署名：<a href="https://github.com/piuccio/open-data-jp-prefectures-geojson/tree/513fb852832c99470e16b95a30ddd68bf3469dc0" target="_blank" rel="noopener noreferrer">Prefecture dissolve: © 2019 Fabio Crisci, open-data-jp-prefectures-geojson, MIT</a>；<a href="https://raw.githubusercontent.com/piuccio/open-data-jp-prefectures-geojson/513fb852832c99470e16b95a30ddd68bf3469dc0/LICENSE" target="_blank" rel="noopener noreferrer">MIT 授權聲明</a>。<a href="https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N03-2019.html" target="_blank" rel="noopener noreferrer">MLIT N03-2019 官方資料頁</a>。</p>
-          <p>廢藩置縣初設 3 府 302 縣參考<a href="https://www.archives.go.jp/ayumi/kobetsu/m04_1871_04.html" target="_blank" rel="noopener noreferrer">國立公文書館</a>。Geoshape 的 1889 切片目前只含栃木、群馬兩縣，因此沒有拿來代表全國疆界。</p>
+      <aside class="hm-reading" aria-label="古道分區、國名歸屬及資料來源">
+        <section class="hm-roads" aria-labelledby="hm-roads-title" hidden><h2 id="hm-roads-title">古代五畿七道・國名歸屬</h2><p class="hm-road-note">以《延喜式》成熟期令制國（約10世紀初）分類；彩色標示套用於幕末復原舊國幾何，非古代實測疆界。</p><div class="hm-road-list">${ROAD_GROUPS.map(group=>`<div class="hm-road-item"><i style="--road-color:${group.color}" aria-hidden="true"></i><strong>${esc(group.label)}<small>${esc(group.subtitle)}</small></strong><span>${esc(group.members)}</span><a href="${group.source}" target="_blank" rel="noopener noreferrer" aria-label="${esc(group.label)}名單來源：${esc(group.sourceTitle)}">來源</a></div>`).join('')}</div><p class="hm-road-note">東海道名單採771年武藏由東山道改隸後配置；西海道為九國與壹岐、對馬二島。</p></section>
+        <details class="hm-sources"><summary>歷史切片來源、署名與授權</summary>
+          <p>幕末六十八國與1868年73區：五畿七道獨立視圖以 <code>kuni68</code> 對照各道；底圖由History Omakase依本田健一氏「幕末期近世村領域」及農林水產省2015年農業集落界復原。幕末圖合併成68國並疊加舊國內界線；1868切片使用來源原始73區圖層，採 <code>kuni</code> 名稱。幾何不含北海道；資料及衍生圖層依 CC BY-SA 4.0 授權。<a href="https://www.historyomakase.com/en/sources/" target="_blank" rel="noopener noreferrer">資料來源與授權</a>。</p>
+          <p>1886年切片省略：NIHU候選資料標示 CC BY-NC，無法確認符合公開網站使用條件，因此不納入。</p>
+          <p>1920-01-01、1950-10-01及2000-10-01：國土交通省MLIT N03 v2.2，CODH加工TopoJSON各含47縣（北海道至沖繩）；CODH metadata標示 CC BY-SA 4.0。署名：CODH歷史行政區域資料集β版（<a href="https://doi.org/10.20676/00000447" target="_blank" rel="noopener noreferrer">doi:10.20676/00000447</a>），以及國土交通省「国土数値情報 行政区域データ N03-v2_2」。<a href="https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N03-v2_2.html" target="_blank" rel="noopener noreferrer">MLIT資料頁</a>。</p>
+          <p>1950年資料包含沖繩縣及奄美地區以便比較，但當時兩地實際由美國軍政管理，並非日本政府直接施政；此切片不是當時施政權界線。<a href="https://ndlsearch.ndl.go.jp/rnavi/politics/Okinawa1945_1972" target="_blank" rel="noopener noreferrer">國立國會圖書館說明</a>。</p>
+          <p>官方重建方法：1920年以1950年N03及舊版地圖回溯；1950年依1995年邊界與沿革回推；2000年依1:25,000地形圖整備。此低解析歷史資料的微小飛地可能退化或缺漏；轉換時移除無面積的線／點片段。</p>
+          <p>2019-01-01沿用本站既有47縣圖層。署名：「国土数値情報（行政区域データ）」（國土交通省、2019年1月1日時點）を加工して作成；<a href="https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N03-2019.html" target="_blank" rel="noopener noreferrer">MLIT N03-2019</a>。縣形沿用本站既有Natural Earth 5.1.1幾何；中間派生署名：<a href="https://github.com/piuccio/open-data-jp-prefectures-geojson/tree/513fb852832c99470e16b95a30ddd68bf3469dc0" target="_blank" rel="noopener noreferrer">Prefecture dissolve: © 2019 Fabio Crisci, open-data-jp-prefectures-geojson, MIT</a>（<a href="https://raw.githubusercontent.com/piuccio/open-data-jp-prefectures-geojson/513fb852832c99470e16b95a30ddd68bf3469dc0/LICENSE" target="_blank" rel="noopener noreferrer">MIT授權</a>）；<a href="https://github.com/cw91020251212/Japan-live-camera/blob/main/atlas/docs/prefecture-geometry.md" target="_blank" rel="noopener noreferrer">製圖說明</a>。</p>
+          <p>家康年代未列入目前切片：國立公文書館年表將關原之戰定於1600年、家康受任征夷大將軍定於1603年（<a href="https://www.archives.go.jp/exhibition/digital/ieyasu/history.html" target="_blank" rel="noopener noreferrer">年表</a>）。Miru Lab提供1600年戰國勢力復原圖，但將勢力近似分配至633郡，屬作者依史料整理的推估，不是同期實測疆界；<a href="https://miru-lab.jp/contents/sengoku-map" target="_blank" rel="noopener noreferrer">1600年復原圖與方法</a>。</p>
         </details>
       </aside>
     </div>
   </section>`;
 
-  const get = <T extends Element>(selector: string): T => root.querySelector<T>(selector)!;
-  const svg=get<SVGSVGElement>('#hm-interactive-map'), world=get<SVGGElement>('.hm-world');
-  const frame=get<HTMLElement>('.hm-map-frame'), fullscreen=get<HTMLButtonElement>('.wh-fullscreen');
-  const range=get<HTMLInputElement>('.hm-year-range'), output=get<HTMLOutputElement>('.hm-year-output');
+  const get=<T extends Element>(selector:string):T=>root.querySelector<T>(selector)!;
+  const svg=get<SVGSVGElement>('#hm-interactive-map'),world=get<SVGGElement>('.hm-world');
+  const frame=get<HTMLElement>('.hm-map-frame'),fullscreen=get<HTMLButtonElement>('.wh-fullscreen'),eraSlices=get<SVGGElement>('.hm-slices');
+  const range=get<HTMLInputElement>('.hm-year-range'),output=get<HTMLOutputElement>('.hm-year-output');
   const status=get<HTMLElement>('.hm-timeline-status');
-  const oldToggle=get<HTMLInputElement>('[data-old-layer]'), currentToggle=get<HTMLInputElement>('[data-current-layer]');
-  const labelToggle=get<HTMLInputElement>('[data-label-layer]'), domainToggle=get<HTMLInputElement>('[data-domain-layer]');
-  const oldGroup=get<SVGGElement>('.hm-old-layer'), domainGroup=get<SVGGElement>('.hm-domain-layer');
-  const currentGroup=get<SVGGElement>('.hm-current-layer'), currentOkinawaGroup=get<SVGGElement>('.hm-current-okinawa-layer');
-  const oldShapes=get<SVGGElement>('.hm-old-shapes'),oldBorders=get<SVGGElement>('.hm-old-borders'),oldNames=get<SVGGElement>('.hm-old-names');
+  const boundaryToggle=get<HTMLInputElement>('[data-boundary-layer]'),labelToggle=get<HTMLInputElement>('[data-label-layer]'),domainToggle=get<HTMLInputElement>('[data-domain-layer]');
+  const oldGroup=get<SVGGElement>('.hm-old-layer'),domainGroup=get<SVGGElement>('.hm-domain-layer');
+  const currentGroup=get<SVGGElement>('.hm-current-layer'),currentOkinawaGroup=get<SVGGElement>('.hm-current-okinawa-layer');
+  const oldShapes=get<SVGGElement>('.hm-old-shapes'),oldBorders=get<SVGGElement>('.hm-old-borders'),oldNames=get<SVGGElement>('.hm-old-names'),roadNameLayer=get<SVGGElement>('.hm-road-names');
   const domainShapes=get<SVGGElement>('.hm-domain-shapes'),domainNames=get<SVGGElement>('.hm-domain-names');
   const currentShapes=get<SVGGElement>('.hm-current-shapes'),currentBorders=get<SVGGElement>('.hm-current-borders'),currentNames=get<SVGGElement>('.hm-current-names');
   const currentOkinawaShapes=get<SVGGElement>('.hm-current-okinawa-shapes'),currentOkinawaNames=get<SVGGElement>('.hm-current-okinawa-names');
-  const yearButtons=Array.from(root.querySelectorAll<HTMLButtonElement>('[data-year]'));
-  const oldLabels:SVGTextElement[]=[],domainLabels:SVGTextElement[]=[],currentLabels:SVGTextElement[]=[];
+  const staticGroups=new Map<string,SVGGElement>(),staticShapes=new Map<string,SVGGElement>(),staticNames=new Map<string,SVGGElement>();
+  for(const slice of SLICES.filter(item=>['1868','1920','1950','2000'].includes(item.key))){staticGroups.set(slice.key,get<SVGGElement>(`.hm-static-${slice.key}`));staticShapes.set(slice.key,staticGroups.get(slice.key)!.querySelector<SVGGElement>('.hm-static-shapes')!);staticNames.set(slice.key,staticGroups.get(slice.key)!.querySelector<SVGGElement>('.hm-static-names')!);}
+  const roadLabels=ROAD_GROUPS.map(group=>{const[x,y]=mapPoint(group.anchor);const label=svgElement<SVGTextElement>('text',{class:'hm-overlay-label hm-road-label','data-road':group.key,'data-name':group.label,x:x.toFixed(2),y:y.toFixed(2),'text-anchor':'middle','dominant-baseline':'central','font-size':String(PREFECTURE_LABEL_FONT)});label.textContent=group.label;roadNameLayer.append(label);return label;}),oldLabels:SVGTextElement[]=[],domainLabels:SVGTextElement[]=[],currentLabels:SVGTextElement[]=[],staticLabels=new Map<string,SVGTextElement[]>(SLICES.map(s=>[s.key,[]]));
   const controller=new AbortController();
-  let year=1868, currentReady=false, currentFailed=false, domainLoading=false, domainReady=false;
-  let oldReady=false, oldFailed=false, width=0,height=0,minK=0,layoutFrame=0;
-  let paintFrame=0, pendingView:AtlasView|null=null;
-  const viewport=bindAtlasViewport(svg,{onChange:paint,onCommit:next=>{
-    if(paintFrame){window.cancelAnimationFrame(paintFrame);paintFrame=0;pendingView=null;draw(next);}
-    else updateLabels(next.k);
-  }});
-
-  function draw(next:AtlasView):void {
-    const tx=width/2-next.cx*next.k,ty=height/2-next.cy*next.k;
-    world.setAttribute('transform',`matrix(${next.k} 0 0 ${next.k} ${tx} ${ty})`);
-    // Counter-scale names on every painted frame, not just when a gesture ends.
-    updateLabels(next.k);
-  }
-  function paint(next:AtlasView,continuous=false):void {
-    if(!continuous){
-      if(paintFrame)window.cancelAnimationFrame(paintFrame);
-      paintFrame=0;pendingView=null;draw(next);return;
-    }
-    pendingView=next;
-    if(!paintFrame)paintFrame=window.requestAnimationFrame(()=>{
-      paintFrame=0;const latest=pendingView;pendingView=null;if(latest)draw(latest);
-    });
-  }
-  function scheduleLayout(force=false):void {
-    if(layoutFrame)window.cancelAnimationFrame(layoutFrame);
-    layoutFrame=window.requestAnimationFrame(()=>{layoutFrame=0;layout(force);});
-  }
-  function layout(force=false):void {
-    const rect=svg.getBoundingClientRect();
-    const w=Math.round(rect.width)||375,h=Math.round(rect.height)||450;
-    if(!force&&w===width&&h===height)return;
-    const first=width===0,oldMin=minK,previous=viewport.getView();
-    width=w;height=h;minK=Math.min((w-24)/MAP_FRAME.width,(h-24)/MAP_FRAME.height);
-    const nextMin=Math.max(0.12,minK);
-    viewport.setFrame(w,h,nextMin,Math.max(20,nextMin*48));
-    if(first)viewport.setView({k:nextMin,cx:MAP_FRAME.width/2,cy:MAP_FRAME.height/2});
-    else viewport.setView({k:previous.k/Math.max(oldMin,0.001)*nextMin,cx:previous.cx,cy:previous.cy});
-    updateLabels();
-  }
-  function blend():number{return Math.max(0,Math.min(1,(year-1868)/(2019-1868)));}
+  let view:'history'|'roads'='history';
+  let selected=0,currentReady=false,currentFailed=false,domainLoading=false,domainReady=false,oldReady=false,oldFailed=false,width=0,height=0,minK=0,layoutFrame=0;
+  let paintFrame=0,pendingView:AtlasView|null=null;
+  const viewport=bindAtlasViewport(svg,{onChange:paint,onCommit:next=>{if(paintFrame){window.cancelAnimationFrame(paintFrame);paintFrame=0;pendingView=null;draw(next);}else updateLabels(next.k);}});
+  function draw(next:AtlasView):void {const tx=width/2-next.cx*next.k,ty=height/2-next.cy*next.k;world.setAttribute('transform',`matrix(${next.k} 0 0 ${next.k} ${tx} ${ty})`);updateLabels(next.k);}
+  function paint(next:AtlasView,continuous=false):void {if(!continuous){if(paintFrame)window.cancelAnimationFrame(paintFrame);paintFrame=0;pendingView=null;draw(next);return;}pendingView=next;if(!paintFrame)paintFrame=window.requestAnimationFrame(()=>{paintFrame=0;const latest=pendingView;pendingView=null;if(latest)draw(latest);});}
+  function scheduleLayout(force=false):void {if(layoutFrame)window.cancelAnimationFrame(layoutFrame);layoutFrame=window.requestAnimationFrame(()=>{layoutFrame=0;layout(force);});}
+  function layout(force=false):void {const rect=svg.getBoundingClientRect(),w=Math.round(rect.width)||375,h=Math.round(rect.height)||450;if(!force&&w===width&&h===height)return;const first=width===0,oldMin=minK,previous=viewport.getView();width=w;height=h;minK=Math.min((w-24)/MAP_FRAME.width,(h-24)/MAP_FRAME.height);const nextMin=Math.max(.12,minK);viewport.setFrame(w,h,nextMin,Math.max(20,nextMin*48));if(first)viewport.setView({k:nextMin,cx:MAP_FRAME.width/2,cy:MAP_FRAME.height/2});else viewport.setView({k:previous.k/Math.max(oldMin,.001)*nextMin,cx:previous.cx,cy:previous.cy});updateLabels();}
   function updateLabels(k=viewport.getView().k):void {
-    const zoom=k/Math.max(minK,0.001);
-    const amount=blend(),oldEra=amount<0.5;
-    const showOld=oldReady&&oldToggle.checked&&oldEra;
-    const showCurrent=currentReady&&currentToggle.checked&&!oldEra;
-    const showDomains=domainReady&&domainToggle.checked&&oldEra;
-    // Every place name shares the same horizontal screen size. Hide collisions
-    // at national scale and progressively admit them as the reader zooms in.
-    const labels=[...oldLabels,...domainLabels,...currentLabels];
-    const eligible=labels.filter(label=>{
-      if(!labelToggle.checked)return false;
-      if(label.classList.contains('hm-current-label'))return showCurrent;
-      if(label.classList.contains('hm-domain-label'))return showDomains&&zoom>=2.2;
-      return showOld;
-    });
-    const keyOf=(label:SVGTextElement)=>label.classList.contains('hm-current-label')?`c-${label.dataset.code}`:`${label.classList.contains('hm-domain-label')?'d':'o'}-${label.dataset.index}`;
-    const boxes=eligible.map(label=>{
-      const x=Number(label.getAttribute('x'))*k,y=Number(label.getAttribute('y'))*k;
-      const w=Array.from(label.textContent||'').length*PREFECTURE_LABEL_FONT*1.25;
-      return {code:keyOf(label),left:x-w/2,top:y-PREFECTURE_LABEL_FONT*.72,right:x+w/2,bottom:y+PREFECTURE_LABEL_FONT*.72};
-    });
-    const visible=visibleMapLabels(boxes,null);
-    for(const label of labels){
-      label.style.fontSize=`${PREFECTURE_LABEL_FONT/k}px`;label.style.strokeWidth=`${1.7/k}px`;
-      label.style.display=visible.has(keyOf(label))?'':'none';
-    }
+    const key=SLICES[selected].key,zoom=k/Math.max(minK,.001),candidates:SVGTextElement[]=[];
+    if(labelToggle.checked){if(view==='roads')candidates.push(...roadLabels);if((view==='roads'||key==='bakumatsu')&&oldReady)candidates.push(...oldLabels);if(view==='history'&&key==='2019'&&currentReady)candidates.push(...currentLabels);if(view==='history')candidates.push(...(staticLabels.get(key)||[]));if(view==='history'&&key==='1868'&&domainReady&&domainToggle.checked&&zoom>=2.2)candidates.push(...domainLabels);}
+    const keyOf=(label:SVGTextElement)=>`${label.dataset.slice||label.classList.contains('hm-current-label')?'current':''}-${label.dataset.code||label.dataset.index||label.dataset.name}`;
+    const boxes=candidates.map(label=>{const x=Number(label.getAttribute('x'))*k,y=Number(label.getAttribute('y'))*k,w=Array.from(label.textContent||'').length*PREFECTURE_LABEL_FONT*1.25;return{code:keyOf(label),left:x-w/2,top:y-PREFECTURE_LABEL_FONT*.72,right:x+w/2,bottom:y+PREFECTURE_LABEL_FONT*.72};});
+    const visible=visibleMapLabels(boxes,null),all=[...roadLabels,...oldLabels,...domainLabels,...currentLabels,...Array.from(staticLabels.values()).flat()];
+    for(const label of all){label.style.fontSize=`${PREFECTURE_LABEL_FONT/k}px`;label.style.strokeWidth=`${1.7/k}px`;label.style.display=visible.has(keyOf(label))?'':'none';}
   }
-  function updateBlend():void {
-    const amount=blend();
-    oldGroup.style.opacity=String(oldToggle.checked&&amount<1?1-amount:0);
-    currentGroup.style.opacity=String(currentToggle.checked?amount:0);
-    currentOkinawaGroup.style.opacity=String(currentToggle.checked?amount:0);
-    domainGroup.style.opacity=String(domainToggle.checked?Math.max(0,1-amount*2):0);
-    oldGroup.style.display=oldReady&&oldToggle.checked&&amount<1?'':'none';
-    currentGroup.style.display=currentReady&&currentToggle.checked&&amount>0?'':'none';
-    currentOkinawaGroup.style.display=currentReady&&currentToggle.checked&&amount>0?'':'none';
-    domainGroup.style.display=domainReady&&domainToggle.checked&&amount<0.5?'':'none';
+  function statusText(key:string):string {if(key==='bakumatsu')return oldFailed?'幕末六十八國資料載入失敗。':'幕末六十八國復原圖：不含北海道。';if(key==='1868')return `1868年73區切片：不含北海道。${domainToggle.checked?'藩領分組僅為局部示意，非完整藩界。':''}`;const slice=SLICES.find(s=>s.key===key)!;if(key==='1950')return '1950-10-01：47區資料；沖繩及奄美當時由美國軍政管理。';if(key==='2019')return currentFailed?'2019年縣界資料載入失敗。':currentReady?'2019-01-01：47都道府縣，含北海道。':'正在載入2019年都道府縣資料…';return `${slice.date}：47都道府縣，含北海道。`;}
+  function updateSlice():void {
+    const slice=SLICES[selected],key=slice.key,roads=view==='roads';
+    range.value=String(selected);range.disabled=roads;output.value=roads?'五畿七道':slice.label;output.textContent=roads?'五畿七道':slice.label;
+    root.querySelectorAll<HTMLButtonElement>('[data-year]').forEach(button=>button.setAttribute('aria-pressed',String(!roads&&button.dataset.year===key)));
+    root.querySelectorAll<HTMLButtonElement>('[data-map-view]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.mapView===view)));
+    get<HTMLElement>('.hm-roads').hidden=!roads;
+    get<HTMLElement>('.hm-history-legend').hidden=roads;
+    get<HTMLElement>('.hm-roads-legend').hidden=!roads;
+    oldGroup.style.display=(roads||key==='bakumatsu')&&oldReady?'':'none';
+    for(const path of Array.from(oldShapes.querySelectorAll<SVGPathElement>('.hm-old-boundary,.hm-old-underlays path'))){const name=path.dataset.kuni||path.dataset.name||'';path.setAttribute('fill',roads?historicFill(name):keyColor(name));}
+    for(const [name,group] of staticGroups)group.style.display=!roads&&name===key?'':'none';
+    currentGroup.style.display=!roads&&key==='2019'&&currentReady?'':'none';
+    currentOkinawaGroup.style.display=!roads&&key==='2019'&&currentReady?'':'none';
+    domainGroup.style.display=!roads&&key==='1868'&&domainToggle.checked&&domainReady?'':'none';
+    roadNameLayer.style.display=roads?'':'none';
+    domainToggle.disabled=roads||key!=='1868';
+    eraSlices.classList.toggle('hm-boundaries-hidden',!boundaryToggle.checked);
+    eraSlices.classList.toggle('hm-labels-hidden',!labelToggle.checked);
+    svg.setAttribute('aria-label',roads?'五畿七道分區互動地圖':'日本歷史疆界互動地圖');
+    status.textContent=roads?(oldFailed?'五畿七道資料載入失敗。':'五畿七道：同道同色，深色國界；不含北海道。按年份返回疆界圖。'):statusText(key);
     updateLabels();
   }
-  function eventText(value:number):string {
-    if(value===1871)return '1871 年廢藩置縣。地圖為兩個資料切片之間的視覺過場，非該年精確疆界。';
-    if(value===1876)return '1876 年：地圖為兩個資料切片之間的視覺過場，非該年精確疆界。';
-    if(value===1868)return oldFailed?'1868 年舊國資料暫時無法載入。':'';
-    if(value===2019)return currentFailed?'2019 縣界資料暫時無法載入，請稍後重新整理。':currentReady?'2019 年 MLIT 都道府縣切片：填色、單次繪製界線與地名顯示各縣域。':'正在載入 2019 年都道府縣資料…';
-    return '目前是 1868 與 2019 兩個資料切片之間的淡入淡出預覽；此年份沒有獨立的全國疆界圖層。';
-  }
-  function updateYear(value:number):void {
-    year=Math.max(1868,Math.min(2019,value));
-    range.value=String(year);output.value=yearText(year);output.textContent=yearText(year);
-    yearButtons.forEach(button=>button.setAttribute('aria-pressed',String(Number(button.dataset.year)===year)));
-    status.textContent=eventText(year);
-    updateBlend();
-  }
-  range.addEventListener('input',()=>updateYear(Number(range.value)));
-  yearButtons.forEach(button=>button.addEventListener('click',()=>updateYear(Number(button.dataset.year))));
-  oldToggle.addEventListener('change',updateBlend);currentToggle.addEventListener('change',updateBlend);
-  labelToggle.addEventListener('change',()=>updateLabels());
-  domainToggle.addEventListener('change',()=>{
-    updateBlend();
-    if(domainToggle.checked&&!domainReady&&!domainLoading)void loadDomains();
-  });
-  get<HTMLButtonElement>('.hm-zoom-in').addEventListener('click',()=>viewport.zoomBy(1.35));
-  get<HTMLButtonElement>('.hm-zoom-out').addEventListener('click',()=>viewport.zoomBy(1/1.35));
-  root.querySelectorAll<SVGGElement>('.hm-prefecture').forEach(group=>{
-    group.addEventListener('click',()=>{const pref=PREFECTURES.find(item=>item.code===group.dataset.code);if(pref)status.textContent=`都道府縣：${pref.zh}。`;} );
-    group.addEventListener('keydown',event=>{if((event as KeyboardEvent).key==='Enter'||(event as KeyboardEvent).key===' '){event.preventDefault();group.dispatchEvent(new MouseEvent('click',{bubbles:true}));}});
-  });
-
-  async function loadCurrent():Promise<void>{
-    try {
-      const [features,borders]=await Promise.all([
-        Promise.all(PREFECTURES.map(async pref=>{
-          const feature=await fetchJson<AreaFeature>(`${BASE}prefecture-boundaries/${pref.code}.json`,controller.signal);
-          if(feature.type!=='Feature'||feature.properties?.code!==pref.code||!feature.geometry)throw new Error(`Invalid prefecture boundary ${pref.code}`);
-          return feature;
-        })),
-        fetchJson<LineCollection>(`${BASE}prefecture-boundaries/internal-borders.geojson`,controller.signal),
-      ]);
-      if(!validLineCollection(borders))throw new Error('Invalid 2019 prefecture internal border GeoJSON');
-      if(controller.signal.aborted)return;
-      for(const feature of features){
-        const code=text(feature.properties?.code),d=pathForGeometry(feature.geometry,code==='47');
-        const fill=code==='01'?'#82b58e':PREFECTURE_PALETTE[PREF_GEOMETRY[code].color];
-        const path=svgElement<SVGPathElement>('path',{class:'hm-current-boundary','data-code':code,d,fill,'fill-opacity':'1','vector-effect':'non-scaling-stroke'});
-        const name=modernName(feature.properties??{});path.append(svgElement<SVGTitleElement>('title'));path.querySelector('title')!.textContent=`${name}・MLIT N03 2019`;
-        const labelWrapper=document.createElementNS(svgNS,'g');labelWrapper.innerHTML=prefectureLabelMarkup(code);
-        const label=labelWrapper.querySelector<SVGTextElement>('.hm-current-label');
-        (code==='47'?currentOkinawaShapes:currentShapes).append(path);
-        if(label){(code==='47'?currentOkinawaNames:currentNames).append(label);currentLabels.push(label);}
-      }
-      const currentLinePath=svgElement<SVGPathElement>('path',{class:'hm-boundary-network hm-current-boundaries',d:borders.features.map(feature=>pathForLineGeometry(feature.geometry)).join(''),fill:'none','vector-effect':'non-scaling-stroke','aria-hidden':'true'});
-      currentBorders.append(currentLinePath);
-      currentReady=true;updateYear(year);
-    }catch(error){
-      if(controller.signal.aborted)return;currentFailed=true;console.error('Historical map modern boundary data failed',error);updateYear(year);
-    }
-  }
-  async function loadDomains():Promise<void>{
-    domainLoading=true;
-    try{
-      const data=await fetchJson<AreaCollection>(`${BASE}history-data/domains-1868.geojson`,controller.signal);
-      if(!validCollection(data))throw new Error('Invalid 1868 domains GeoJSON');
-      if(controller.signal.aborted)return;
-      data.features.forEach((feature,index)=>{
-        const wrapper=document.createElementNS(svgNS,'g');wrapper.innerHTML=featureMarkup(feature,index,'domain');
-        const boundary=wrapper.querySelector<SVGPathElement>('.hm-domain-boundary');if(boundary)domainShapes.append(boundary);
-        const label=wrapper.querySelector<SVGTextElement>('.hm-domain-label');if(label){domainNames.append(label);domainLabels.push(label);}
-      });
-      domainReady=true;updateBlend();
-    }catch(error){
-      if(!controller.signal.aborted){domainToggle.checked=false;status.textContent='1868 藩領示意圖層暫時無法載入。';console.error('Historical map domains data failed',error);}
-    }finally{domainLoading=false;}
-  }
-  async function loadOld():Promise<void>{
-    try{
-      const [data,borders]=await Promise.all([
-        fetchJson<AreaCollection>(`${BASE}history-data/provinces-1868-dissolved.geojson`,controller.signal),
-        fetchJson<LineCollection>(`${BASE}history-data/provinces-1868-internal-borders.geojson`,controller.signal),
-      ]);
-      if(!validCollection(data))throw new Error('Invalid 1868 province GeoJSON');
-      if(!validLineCollection(borders))throw new Error('Invalid 1868 province internal border GeoJSON');
-      if(controller.signal.aborted)return;
-      data.features.forEach((feature,index)=>{
-        const wrapper=document.createElementNS(svgNS,'g');wrapper.innerHTML=featureMarkup(feature,index,'old');
-        const boundary=wrapper.querySelector<SVGPathElement>('.hm-old-boundary');if(boundary)oldShapes.append(boundary);
-        const label=wrapper.querySelector<SVGTextElement>('.hm-old-label');if(label){oldNames.append(label);oldLabels.push(label);}
-      });
-      const oldLinePath=svgElement<SVGPathElement>('path',{class:'hm-boundary-network hm-old-boundaries',d:borders.features.map(feature=>pathForLineGeometry(feature.geometry)).join(''),fill:'none','vector-effect':'non-scaling-stroke','aria-hidden':'true'});
-      oldBorders.append(oldLinePath);
-      oldReady=true;updateYear(year);
-    }catch(error){
-      if(!controller.signal.aborted){oldFailed=true;status.textContent='1868 年舊國疆界資料暫時無法載入。';console.error('Historical map old province data failed',error);updateYear(year);}
-    }
-  }
-
-  const stopFullscreen=bindAtlasFullscreen(frame,fullscreen,()=>scheduleLayout(true),()=>{});
-  const resize=typeof ResizeObserver!=='undefined'?new ResizeObserver(()=>scheduleLayout()):undefined;
-  const onWindowResize=()=>scheduleLayout();
-  resize?.observe(svg);window.addEventListener('resize',onWindowResize);
-  const cleanup=()=>{controller.abort();stopFullscreen();resize?.disconnect();viewport.destroy();window.removeEventListener('resize',onWindowResize);if(layoutFrame)window.cancelAnimationFrame(layoutFrame);if(paintFrame)window.cancelAnimationFrame(paintFrame);};
-  mounted.set(root,cleanup);
-  layout(true);updateYear(year);void loadOld();void loadCurrent();
+  function select(index:number):void {view='history';selected=Math.max(0,Math.min(SLICES.length-1,Math.round(index)));updateSlice();}
+  range.addEventListener('input',()=>{if(view==='roads'){range.value=String(selected);return;}select(Number(range.value));});root.querySelectorAll<HTMLButtonElement>('[data-year]').forEach(button=>button.addEventListener('click',()=>select(SLICES.findIndex(s=>s.key===button.dataset.year))));
+  root.querySelector<HTMLButtonElement>('[data-map-view="roads"]')!.addEventListener('click',()=>{view='roads';updateSlice();});
+  boundaryToggle.addEventListener('change',updateSlice);labelToggle.addEventListener('change',updateSlice);domainToggle.addEventListener('change',()=>{updateSlice();if(domainToggle.checked&&!domainReady&&!domainLoading)void loadDomains();});
+  get<HTMLButtonElement>('.hm-zoom-in').addEventListener('click',()=>viewport.zoomBy(1.35));get<HTMLButtonElement>('.hm-zoom-out').addEventListener('click',()=>viewport.zoomBy(1/1.35));
+  root.querySelectorAll<SVGGElement>('.hm-prefecture').forEach(group=>{group.addEventListener('click',()=>{const pref=PREFECTURES.find(item=>item.code===group.dataset.code);if(pref)status.textContent=`都道府縣：${pref.zh}。`;});group.addEventListener('keydown',event=>{if((event as KeyboardEvent).key==='Enter'||(event as KeyboardEvent).key===' '){event.preventDefault();group.dispatchEvent(new MouseEvent('click',{bubbles:true}));}});});
+  for(const group of [...Array.from(staticGroups.values()),oldGroup,currentGroup])group.addEventListener('click',event=>{const target=event.target as SVGElement,name=target.dataset.name;if(name)status.textContent=`${SLICES[selected].label}・${name}`;});
+  async function loadCurrent():Promise<void>{try{const[features,borders]=await Promise.all([Promise.all(PREFECTURES.map(async pref=>{const feature=await fetchJson<AreaFeature>(`${BASE}prefecture-boundaries/${pref.code}.json`,controller.signal);if(feature.type!=='Feature'||feature.properties?.code!==pref.code||!feature.geometry)throw new Error(`Invalid prefecture boundary ${pref.code}`);return feature;})),fetchJson<LineCollection>(`${BASE}prefecture-boundaries/internal-borders.geojson`,controller.signal)]);if(!validLineCollection(borders))throw new Error('Invalid 2019 prefecture internal border GeoJSON');if(controller.signal.aborted)return;for(const feature of features){const code=text(feature.properties?.code),d=pathForGeometry(feature.geometry,code==='47'),fill=code==='01'?'#82b58e':PREFECTURE_PALETTE[PREF_GEOMETRY[code].color],path=svgElement<SVGPathElement>('path',{class:'hm-current-boundary','data-code':code,d,fill,'fill-opacity':'1','vector-effect':'non-scaling-stroke'});path.dataset.name=modernName(feature.properties??{});path.append(svgElement<SVGTitleElement>('title'));path.querySelector('title')!.textContent=`${path.dataset.name}・MLIT N03 2019`;const wrapper=document.createElementNS(svgNS,'g');wrapper.innerHTML=prefectureLabelMarkup(code);const label=wrapper.querySelector<SVGTextElement>('.hm-current-label');(code==='47'?currentOkinawaShapes:currentShapes).append(path);if(label){(code==='47'?currentOkinawaNames:currentNames).append(label);currentLabels.push(label);}}const network=svgElement<SVGPathElement>('path',{class:'hm-boundary-network hm-current-boundaries',d:borders.features.map(feature=>pathForLineGeometry(feature.geometry)).join(''),fill:'none','vector-effect':'non-scaling-stroke','aria-hidden':'true'});currentBorders.append(network);currentReady=true;updateSlice();}catch(error){if(controller.signal.aborted)return;currentFailed=true;console.error('Historical map modern boundary data failed',error);updateSlice();}}
+  async function loadOld():Promise<void>{try{const[data,borders]=await Promise.all([fetchJson<AreaCollection>(`${BASE}history-data/provinces-1868-dissolved.geojson`,controller.signal),fetchJson<LineCollection>(`${BASE}history-data/provinces-1868-internal-borders.geojson`,controller.signal)]);if(!validCollection(data))throw new Error('Invalid Bakumatsu old-country GeoJSON');const unclassified=data.features.map(feature=>text(feature.properties?.kuni68)||text(feature.properties?.kuni)).filter(name=>!ROAD_BY_KUNI.has(name));if(unclassified.length)throw new Error(`Unclassified Bakumatsu countries: ${unclassified.join(', ')}`);if(!validLineCollection(borders))throw new Error('Invalid Bakumatsu internal-border GeoJSON');if(controller.signal.aborted)return;data.features.forEach((feature,index)=>{const wrapper=document.createElementNS(svgNS,'g');wrapper.innerHTML=featureMarkup(feature,index,'old');const boundary=wrapper.querySelector<SVGPathElement>('.hm-old-boundary');if(boundary){boundary.dataset.slice='bakumatsu';oldShapes.append(boundary);}const label=wrapper.querySelector<SVGTextElement>('.hm-old-label');if(label){label.dataset.slice='bakumatsu';oldNames.append(label);oldLabels.push(label);}});const network=svgElement<SVGPathElement>('path',{class:'hm-boundary-network hm-old-boundaries',d:borders.features.map(feature=>pathForLineGeometry(feature.geometry)).join(''),fill:'none','vector-effect':'non-scaling-stroke','aria-hidden':'true'});oldBorders.append(network);oldReady=true;updateSlice();}catch(error){if(!controller.signal.aborted){oldFailed=true;console.error('Historical map Bakumatsu data failed',error);updateSlice();}}}
+  async function loadDomains():Promise<void>{domainLoading=true;try{const data=await fetchJson<AreaCollection>(`${BASE}history-data/domains-1868.geojson`,controller.signal);if(!validCollection(data))throw new Error('Invalid 1868 domains GeoJSON');if(controller.signal.aborted)return;data.features.forEach((feature,index)=>{const wrapper=document.createElementNS(svgNS,'g');wrapper.innerHTML=featureMarkup(feature,index,'domain');const boundary=wrapper.querySelector<SVGPathElement>('.hm-domain-boundary');if(boundary){boundary.dataset.name=text(feature.properties?.name);domainShapes.append(boundary);}const label=wrapper.querySelector<SVGTextElement>('.hm-domain-label');if(label){label.dataset.slice='domain';domainNames.append(label);domainLabels.push(label);}});domainReady=true;updateSlice();}catch(error){if(!controller.signal.aborted){domainToggle.checked=false;console.error('Historical map domains data failed',error);updateSlice();}}finally{domainLoading=false;}}
+  async function loadStaticSlices():Promise<void>{try{await Promise.all(SLICES.filter(slice=>['1868','1920','1950','2000'].includes(slice.key)).map(async slice=>{const data=await fetchJson<AreaCollection>(`${BASE}history-data/${slice.file}`,controller.signal),expected=slice.key==='1868'?73:47;if(!validCollection(data)||data.features.length!==expected)throw new Error(`Invalid ${slice.key} history collection`);if(slice.key==='1868'&&data.features.some(feature=>!ROAD_BY_KUNI.has(text(feature.properties?.kuni68)||text(feature.properties?.kuni))))throw new Error('Unclassified 1868 province in route system');if(slice.key!=='1868'&&data.features.some(feature=>feature.properties?.dataDate!==slice.date))throw new Error(`Wrong source date for ${slice.key}`);const shapes=staticShapes.get(slice.key)!,names=staticNames.get(slice.key)!,labels=staticLabels.get(slice.key)!;data.features.forEach((feature,index)=>{const p=feature.properties??{},code=text(p.code),old=slice.key==='1868',name=old?text(p.kuni)||text(p.kuni68,'名稱未標示'):text(p.name)||modernName(p),inset=code==='47',color=old?keyColor(name):PALETTES[slice.key][Number(code||index)%PALETTES[slice.key].length],path=svgElement<SVGPathElement>('path',{class:'hm-slice-boundary','data-name':name,'data-code':code||String(index),d:pathForGeometry(feature.geometry!,inset),fill:color,'fill-opacity':'1',stroke:'#30343a','stroke-width':old?'1.15':'1.05','stroke-linejoin':'round','vector-effect':'non-scaling-stroke'});path.dataset.slice=slice.key;path.append(svgElement<SVGTitleElement>('title'));path.querySelector('title')!.textContent=`${name}・${slice.date}・${old?'原始73區圖層':'MLIT N03歷史都道府縣'}`;shapes.append(path);const[x,y]=centerOf(feature.geometry!,inset),label=svgElement<SVGTextElement>('text',{class:'hm-overlay-label hm-slice-label','data-name':name,'data-code':code||String(index),'data-slice':slice.key,x:x.toFixed(2),y:y.toFixed(2),'text-anchor':'middle','dominant-baseline':'central','font-size':String(PREFECTURE_LABEL_FONT)});label.textContent=name;names.append(label);labels.push(label);});}));updateSlice();}catch(error){if(!controller.signal.aborted){console.error('Historical map source slice failed',error);status.textContent=`${SLICES[selected].label}資料載入失敗，請重新整理。`;}}}
+  const stopFullscreen=bindAtlasFullscreen(frame,fullscreen,()=>scheduleLayout(true),()=>{}),resize=typeof ResizeObserver!=='undefined'?new ResizeObserver(()=>scheduleLayout()):undefined,onWindowResize=()=>scheduleLayout();resize?.observe(svg);window.addEventListener('resize',onWindowResize);
+  const cleanup=()=>{controller.abort();stopFullscreen();resize?.disconnect();viewport.destroy();window.removeEventListener('resize',onWindowResize);if(layoutFrame)window.cancelAnimationFrame(layoutFrame);if(paintFrame)window.cancelAnimationFrame(paintFrame);};mounted.set(root,cleanup);
+  layout(true);select(0);void loadOld();void loadCurrent();void loadStaticSlices();
 }
