@@ -2,7 +2,8 @@
 import {beforeEach,afterEach,describe,expect,it,vi} from 'vitest';
 import {PREFECTURES,REGIONS} from '../src/regions';
 import {PREF_GEOMETRY,MAP_FRAME} from '../src/prefecture-geometry';
-import {PREFECTURE_LABELS} from '../src/prefecture-labels';
+import {PREFECTURE_ATLAS_LABELS} from '../src/prefecture-atlas-labels';
+import {PREFECTURE_LABEL_FONT} from '../src/map-label-layout';
 import {mountPrefectureAtlas} from '../src/prefecture-atlas';
 
 // Reuse the host so remounting disposes the previous atlas's browser listeners.
@@ -62,17 +63,25 @@ const key=(target:Element,key:string)=>target.dispatchEvent(new KeyboardEvent('k
 const rect=(width:number,height:number)=>({x:0,y:0,left:0,top:0,right:width,bottom:height,width,height,toJSON(){}} as DOMRect);
 
 describe('continuously zoomable prefecture geography',()=>{
-  it('starts with all 47 full names displayed on their navigable real silhouettes',()=>{
+  it('starts with 47 full, uniformly sized horizontal labels that reveal progressively as the map zooms',()=>{
     mount();
     expect(shapes().map(s=>s.dataset.mapCode)).toEqual(PREFECTURES.map(p=>p.code));
     expect(new Set(shapes().map(fill)).size).toBeGreaterThanOrEqual(4);
-    expect(visible()).toHaveLength(47);
-    expect(visible().map(t=>t.textContent)).toEqual(PREFECTURES.map(p=>p.zh));
-    for(const t of visible()){
-      const l=PREFECTURE_LABELS[t.dataset.mapCode!];
-      expect(t.closest('.pa-shape-link')?.getAttribute('data-map-code')).toBe(t.dataset.mapCode);
+    expect(root.querySelectorAll('.pa-name')).toHaveLength(47);
+    expect(visible().length).toBeLessThan(47);
+    expect(root.querySelector('.pa-name.is-chosen')).toBeNull();
+    expect(root.querySelector('.pa-label-layer')!.compareDocumentPosition(root.querySelector('.pa-shape-link')!)&Node.DOCUMENT_POSITION_PRECEDING).toBeTruthy();
+    const fullscreen=button('.pa-fullscreen');
+    expect(fullscreen.hasAttribute('data-icon-only')).toBe(true);expect(fullscreen.querySelectorAll('svg')).toHaveLength(2);
+    expect(fullscreen.textContent).toBe('');expect(fullscreen.getAttribute('aria-label')).toBe('全螢幕');
+    for(const t of Array.from(root.querySelectorAll<SVGTextElement>('.pa-name'))){
+      const l=PREFECTURE_ATLAS_LABELS[t.dataset.mapCode!];
+      expect(t.closest('.pa-label-link')?.getAttribute('data-map-code')).toBe(t.dataset.mapCode);
+      expect(t.closest('.pa-label-link')?.getAttribute('href')).toBe(shapes().find(a=>a.dataset.mapCode===t.dataset.mapCode)?.getAttribute('href'));
+      expect(t.closest('.pa-label-link')?.getAttribute('tabindex')).toBe('-1');
       expect(Number(t.getAttribute('x'))).toBe(l.x);expect(Number(t.getAttribute('y'))).toBe(l.y);
-      expect(Number(t.getAttribute('font-size'))).toBe(l.font);
+      expect(Number(t.getAttribute('font-size'))).toBe(PREFECTURE_LABEL_FONT);
+      expect(t.getAttribute('transform')).toBeNull();expect(t.querySelector('tspan')).toBeNull();
     }
     expect(root.querySelector('.pa-leader,line,polyline,img,iframe,video,canvas,.leaflet-container')).toBeNull();
     for(const s of shapes()){
@@ -119,11 +128,13 @@ describe('continuously zoomable prefecture geography',()=>{
     expect(location.href).toBe(url);expect(region().value).toBe('');
     expect(panel().hidden).toBe(true);expect(button('.pa-picker-toggle').getAttribute('aria-expanded')).toBe('false');
     for(const a of shapes())expect(a).toBe(anchors.get(a.dataset.mapCode));
-    // Names stay world-scaled and rendered, even when the camera pans them offscreen.
-    expect(visible()).toHaveLength(47);
-    expect(visible().map(t=>t.textContent).sort()).toEqual(PREFECTURES.map(p=>p.zh).sort());
+    // Every name remains available in its county link; only readable names
+    // are painted, and the selected county always wins collision filtering.
+    expect(root.querySelectorAll('.pa-name')).toHaveLength(47);
+    expect(visible().map(t=>t.dataset.mapCode)).toContain(pref.code);
     const fitted=matrix(),close=zoom();expect(close).toBeGreaterThan(1);
     button('.pa-in').click();expect(zoom()).toBeGreaterThan(close);expect(matrix()).not.toEqual(fitted);
+    expect(visible().length).toBeGreaterThan(1);
     button('.pa-out').click();expect(zoom()).toBeCloseTo(close,3);expectSelection(pref.code);
     button('.pa-in').click();
     pick(pref.code);expect(matrix()).toEqual(fitted);expectFit(pref.code);expectSelection(pref.code);
@@ -188,6 +199,15 @@ describe('continuously zoomable prefecture geography',()=>{
     key(option('47'),'Enter');expectSelection('47');expectFit('47');expect(document.activeElement).toBe(toggle);expect(panel().hidden).toBe(true);
     toggle.click();key(option('47'),'Escape');expect(document.activeElement).toBe(toggle);expect(panel().hidden).toBe(true);
     button('.pa-reset').click();expect(document.activeElement).toBe(map());expectFit('all');expectSelection('47');
+  });
+
+  it('toggles the atlas fullscreen control with corner arrows and an accessible label',()=>{
+    mount();const toggle=button('.pa-fullscreen'),sheet=root.querySelector('.pa-sheet')!;
+    toggle.click();expect(sheet.classList.contains('is-fullscreen')).toBe(true);
+    expect(toggle.getAttribute('aria-label')).toBe('退出全螢幕');expect(toggle.getAttribute('aria-pressed')).toBe('true');
+    toggle.click();expect(sheet.classList.contains('is-fullscreen')).toBe(false);
+    expect(toggle.getAttribute('aria-label')).toBe('全螢幕');expect(toggle.getAttribute('aria-pressed')).toBe('false');
+    expect(toggle.textContent).toBe('');
   });
 
   it('brings an offscreen keyboard-focused SVG anchor into view without changing selection or navigation',()=>{

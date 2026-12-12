@@ -16,13 +16,20 @@
 .pa-svg .pa-shape-link:focus-visible .pa-shape {stroke:#065e91;stroke-width:3px;}
 @media(hover:hover){.pa-svg .pa-shape-link:hover .pa-shape {stroke:#274a44;stroke-width:1.65px;}}
 .pa-inset {fill:#f3f7f4;stroke:#91a39a;stroke-width:.8px;stroke-dasharray:4 4;pointer-events:none;}
-.pa-name {font-family:'Noto Sans CJK TC',system-ui,sans-serif;font-weight:500;fill:#192e24;stroke:none;pointer-events:visiblePainted;cursor:pointer;}
+.pa-label-layer {pointer-events:none;}
+.pa-label-link {pointer-events:visiblePainted;}
+.pa-name {font-family:'Noto Sans CJK TC',system-ui,sans-serif;font-weight:550;fill:#192e24;stroke:#e9f1ef;stroke-width:1.7px;stroke-linejoin:round;paint-order:stroke fill;pointer-events:visiblePainted;cursor:pointer;}
 .pa-name.is-chosen {fill:#42240f;}
 .pa-toolbar {position:absolute;z-index:2;top:7px;left:7px;right:7px;display:flex;align-items:flex-start;justify-content:space-between;gap:4px;pointer-events:none;}
 .pa-toolbar .pa-picker,.pa-actions>button,.pa-zoom {pointer-events:auto;}
 .pa-actions {display:flex;align-items:center;gap:5px;}
 .pa-sheet .pa-actions button {display:inline-grid;place-items:center;min-width:0;min-height:0;margin:0;border:1px solid #96a99e;border-radius:6px;background:#fffef9;color:#284b3a;line-height:1.2;cursor:pointer;touch-action:manipulation;box-shadow:0 1px 3px #283c3222;white-space:nowrap;}
 .pa-actions :is(.pa-reset,.pa-fullscreen) {height:38px;padding:0 .5em;font:650 clamp(14px,.82rem,19px)/1.2 system-ui,sans-serif;}
+.pa-actions .pa-fullscreen[data-icon-only] {width:38px;padding:0;}
+.pa-fullscreen svg {width:19px;height:19px;}
+.pa-fullscreen .wh-collapse {display:none;}
+.pa-fullscreen[aria-pressed="true"] .wh-expand {display:none;}
+.pa-fullscreen[aria-pressed="true"] .wh-collapse {display:block;}
 .pa-actions .pa-reset[hidden] {display:inline-grid!important;visibility:hidden;pointer-events:none;}
 .pa-actions .pa-zoom {display:flex;gap:2px;}
 .pa-actions .pa-zoom button {width:26px;height:26px;padding:0;font:550 17px/1 system-ui,sans-serif;border-radius:4px;}
@@ -45,7 +52,7 @@
   .pa-heading .pa-directory {font-size:.77rem;gap:.12em;}
   .pa-sheet {height:clamp(210px,calc(100svh - 101px),900px);}
   .pa-actions .pa-zoom button {width:28px;height:38px;}
-  .pa-actions .pa-fullscreen {font-size:12px;padding:0 .3em;}
+  .pa-actions .pa-fullscreen[data-icon-only] {width:38px;padding:0;}
 }
 @media(max-height:500px) and (orientation:landscape){.pa-sheet{height:max(156px,calc(100svh - 95px));}}
 @media(max-width:350px){.pa-heading h1{font-size:1.04rem;}.pa-heading .pa-directory svg{display:none;}.pa-actions{gap:3px;}}

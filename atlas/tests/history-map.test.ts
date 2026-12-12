@@ -65,8 +65,13 @@ describe('history map reused prefecture atlas and boundary overlays',()=>{
     expect(root.querySelector('[data-year="1871"]')).not.toBeNull();
     expect(root.querySelector('[data-year="1876"]')).not.toBeNull();
     expect(root.textContent).toContain('信濃國 → 長野縣');
-    expect(root.textContent).toContain('不是逐年精確疆界');
-    expect(root.textContent).toContain('不以現代縣界代替');
+    expect(root.querySelector('.hm-heading h1')?.textContent).toBe('日本歷史疆界地圖');
+    expect(root.querySelector('.hm-heading div > p:not(.hm-kicker)')).toBeNull();
+    expect(root.querySelector('.hm-map-help, .hm-domain-note, .hm-data-note')).toBeNull();
+    expect(root.querySelector('.hm-legend')).not.toBeNull();
+    expect(root.querySelector('.hm-sources')?.textContent).toContain('資料來源與授權');
+    expect(root.querySelector('.hm-sources')?.textContent).toContain('CC BY-SA 4.0');
+    expect(svg.hasAttribute('aria-describedby')).toBe(false);
   });
 
   it('loads filled and labelled 1868 and 2019 layers over the shared atlas',async()=>{
@@ -116,6 +121,14 @@ describe('history map reused prefecture atlas and boundary overlays',()=>{
     expect(root.querySelector<SVGGElement>('.hm-current-layer')?.style.opacity).toBe('1');
     expect(root.querySelector<SVGGElement>('.hm-old-layer')?.style.display).toBe('none');
     expect(root.querySelector<SVGPathElement>('.hm-current-boundary[data-code="20"]')?.getAttribute('fill')).not.toBe('none');
+    const currentNames=Array.from(root.querySelectorAll<SVGTextElement>('.hm-current-label'));
+    expect(currentNames).toHaveLength(47);
+    expect(currentNames.filter(label=>label.style.display!=='none').length).toBeLessThan(47);
+    for(const label of currentNames){
+      expect(Number(label.getAttribute('font-size'))).toBe(15);
+      expect(label.getAttribute('transform')).toBeNull();expect(label.querySelector('tspan')).toBeNull();
+      expect(label.style.fontSize).toBe(currentNames[0].style.fontSize);
+    }
     expect(root.querySelector<SVGTextElement>('.hm-current-label[data-name="長野縣"]')?.style.display).toBe('');
     expect(root.querySelector<SVGTextElement>('.hm-old-label[data-focus="true"]')?.style.display).toBe('none');
     range.value='1943';range.dispatchEvent(new Event('input',{bubbles:true}));
@@ -137,7 +150,8 @@ describe('history map reused prefecture atlas and boundary overlays',()=>{
     const toggle=root.querySelector<HTMLInputElement>('[data-domain-layer]')!;
     toggle.checked=true;toggle.dispatchEvent(new Event('change',{bubbles:true}));
     await vi.waitFor(()=>expect(root.querySelectorAll('.hm-domain-boundary')).toHaveLength(featureCount('history-data/domains-1868.geojson')));
-    expect(root.querySelector('.hm-domain-note')?.hasAttribute('hidden')).toBe(false);
+    expect(root.querySelector('.hm-domain-note')).toBeNull();
+    expect(root.querySelector<SVGGElement>('.hm-domain-layer')?.style.display).toBe('');
     expect(root.querySelector('.hm-domain-shapes')?.getAttribute('clip-path')).toBe('url(#hm-mainland-clip)');
   });
 });
