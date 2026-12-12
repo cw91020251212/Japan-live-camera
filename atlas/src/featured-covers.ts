@@ -2,6 +2,8 @@ import type {Catalog} from './catalog';
 import {createYoutubePoster,createStaticYoutubeThumbnail,posterVideoId} from './youtube-poster';
 import {createCameraScenePhoto} from './camera-scene-photos';
 import {mapHref} from './ui';
+import {fujiThemeHref,fujiVideos} from './fuji-video-album';
+import './fuji-video-album.css';
 
 const featured=[['r74OyneNmg8','東京彩虹大橋'],['54NpKx_efis','富士山'],['PaV9QIXFcEQ','北海道釧路港']] as const;
 const nationwideCollection={
@@ -40,4 +42,21 @@ export function mountFeaturedCovers(root:HTMLElement,catalog:Catalog){
     caption.append(label,arrow);a.append(collectionPoster,caption);grid.append(a);
   }
   if(!grid.childElementCount)return;section.append(h,help,grid);root.append(section);
+  const fuji=document.createElement('section');fuji.className='fuji-video-album';fuji.setAttribute('aria-labelledby','fuji-video-title');
+  const cover=document.createElement('img');cover.src=`${import.meta.env.BASE_URL}photos/seasons/fuji-summer.webp`;cover.alt='山中湖夏季富士山倒影';cover.loading='lazy';
+  const intro=document.createElement('div');intro.className='fuji-video-intro';
+  const title=document.createElement('h2');title.id='fuji-video-title';title.textContent='富士山影片專輯';
+  const note=document.createElement('p');note.textContent='按觀景地區整理 spotnow 的公開富士山直播；影片由原頻道及 spotnow 播放。';
+  const all=document.createElement('a');all.className='fuji-video-all';all.href=fujiThemeHref;all.target='_blank';all.rel='noopener noreferrer';all.textContent='查看 spotnow 全部富士山直播 ↗';
+  intro.append(title,note,all);fuji.append(cover,intro);
+  const list=document.createElement('div');list.className='fuji-video-list';
+  for(const video of fujiVideos){
+    const a=document.createElement('a');a.href=video.href;a.target='_blank';a.rel='noopener noreferrer';a.setAttribute('aria-label',`${video.region}・${video.title}（開啟 spotnow）`);
+    const thumbnail=document.createElement('img');thumbnail.src=video.thumbnail;thumbnail.alt=`${video.title}影片縮圖`;thumbnail.loading='lazy';
+    const region=document.createElement('span');region.className='fuji-video-region';region.textContent=video.region;
+    const label=document.createElement('strong');label.textContent=video.title;
+    const source=document.createElement('span');source.className='fuji-video-source';source.textContent='spotnow 直播 ↗';
+    a.append(thumbnail,region,label,source);list.append(a);
+  }
+  fuji.append(list);root.append(fuji);
 }

@@ -20,10 +20,20 @@ it('keeps the three location cameras first and puts the nationwide YouTube colle
   expect(collection.querySelector('img')!.src).toContain('/vi/jL6x2Bfqdak/');
   expect(collection.querySelector('.featured-caption strong')!.textContent).toBe('日本多鏡頭 Live Camera 合集');
   expect(root.querySelector('iframe')).toBeNull();
+  const album=root.querySelector<HTMLElement>('.fuji-video-album')!;
+  expect(album).not.toBeNull();
+  expect(album.previousElementSibling).toBe(root.querySelector('.featured-covers'));
+  expect(album.querySelector('img')?.getAttribute('src')).toContain('/photos/seasons/fuji-summer.webp');
+  expect(album.querySelectorAll('.fuji-video-list a')).toHaveLength(14);
+  expect(album.querySelectorAll('.fuji-video-list a img')).toHaveLength(14);
+  expect(album.querySelector('.fuji-video-list a img')?.getAttribute('src')).toContain('i.ytimg.com/vi/');
+  expect(album.querySelector<HTMLAnchorElement>('.fuji-video-all')?.href).toBe('https://spotnow.net/theme/fuji');
+  expect(album.querySelector('.fuji-video-list a')?.getAttribute('target')).toBe('_blank');
 });
 it('keeps the nationwide collection visible when featured location cameras are absent',()=>{
   const root=document.createElement('main');root.innerHTML='<section class="regional"></section>';mountFeaturedCovers(root,{cameras:[],doors:[]});
   const links=Array.from(root.querySelectorAll<HTMLAnchorElement>('.featured-cover-grid a'));
   expect(links).toHaveLength(1);
   expect(links[0]!.href).toBe('https://www.youtube.com/live/jL6x2Bfqdak?si=LsZYyhp_sZdq6txL');
+  expect(root.querySelectorAll('.fuji-video-list a')).toHaveLength(14);
 });
