@@ -54,8 +54,16 @@ export function mountHome(root:HTMLElement,catalog:Catalog){
 	  </div></div></section>
 	 <div class="directory-mount"></div>`;
 	 mountPrefectureDirectory(root.querySelector<HTMLElement>('.directory-mount')!);
- mountHomeSearch(root,catalog);
- const resume=document.createElement('div');resume.className='resume-last';root.querySelector('.directory-mount')!.after(resume);
+	 mountHomeSearch(root,catalog);
+	 root.querySelector('.directory-mount')!.insertAdjacentHTML('afterend',`<section class="home-feature-links" aria-labelledby="home-feature-links-heading">
+	  <h2 id="home-feature-links-heading">更多探索功能</h2>
+	  <nav aria-label="更多探索功能">
+	   <a href="${import.meta.env.BASE_URL}heritage/">日本世界遺產地圖</a>
+	   <a href="${import.meta.env.BASE_URL}mascots/">日本吉祥物目錄</a>
+	   <a href="${import.meta.env.BASE_URL}mountains/">日本百名山</a>
+	  </nav>
+	 </section>`);
+	 const resume=document.createElement('div');resume.className='resume-last';root.querySelector('.home-feature-links')!.after(resume);
  const refreshResume=()=>{const last=lastMap();resume.replaceChildren();resume.hidden=!last;if(!last)return;
  const prefecture=PREFECTURES.find(p=>p.code===last.prefCode&&(last.region==='all'||p.regionId===last.region));
  const camera=last.cameraId?catalog.cameras.find(c=>rememberedCameraKey(c.id)===last.cameraId&&!c.hidden&&(last.region==='all'||c.regionId===last.region)&&(!prefecture||c.prefectureJa===prefecture.ja)):null;

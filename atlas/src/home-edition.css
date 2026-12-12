@@ -158,6 +158,38 @@
 .home-main .prefecture-directory .prefecture-list a:hover { background: var(--edition-paper); }
 .home-main .prefecture-directory .chapter-navigation { gap: .4rem .8rem; }
 .home-main .prefecture-directory .chapter-navigation > div { flex-wrap: wrap; }
+.home-main .home-feature-links {
+  margin: 1.6rem 0 1.8rem;
+  padding-top: .9rem;
+  border-top: 2px solid var(--edition-ink);
+}
+.home-main .home-feature-links h2 {
+  margin: 0 0 .5rem;
+  font-family: var(--serif);
+  font-size: clamp(1.25rem, 2.5vw, 1.65rem);
+  font-weight: 650;
+  line-height: 1.5;
+  letter-spacing: .045em;
+}
+.home-main .home-feature-links nav {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: .2rem clamp(.75rem, 2vw, 1.4rem);
+}
+.home-main .home-feature-links a {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  min-height: 44px;
+  padding: .45rem .25rem;
+  border-bottom: 1px solid var(--edition-rule);
+  color: #294435;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+  overflow-wrap: anywhere;
+}
+.home-main .home-feature-links a:hover { color: var(--home-accent); background: var(--edition-paper); }
 .home-main .featured-covers {
   margin: 1.6rem 0 2rem;
   padding-top: .9rem;
@@ -196,6 +228,8 @@
   .home-main .hero-inner .home-start { margin: .15rem 0 .4rem; }
   .home-main .hero-inner .home-start .home-map-entry { font-size: .85rem; }
   .home-main .prefecture-directory.regional { margin-top: 1.15rem; padding-top: .65rem; }
+  .home-main .home-feature-links { margin: 1.15rem 0 1.35rem; padding-top: .65rem; }
+  .home-main .home-feature-links h2 { font-size: 1.25rem; }
 }
 @media (max-width: 380px) {
   /* Long captions and XL type get a full row rather than squeezing the label. */

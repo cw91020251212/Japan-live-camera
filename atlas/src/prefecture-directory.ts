@@ -40,7 +40,7 @@ export function mountPrefectureDirectory(container:HTMLElement){
   };
   readLocation();
   container.innerHTML=`<section class="prefecture-directory regional" aria-labelledby="regions">
-    <div class="directory-intro"><h2 id="regions">選都道府縣</h2><a class="directory-atlas-link" href="/prefecture-map" aria-label="從地圖選都道府縣">從地圖選</a><a class="directory-heritage-link" href="/heritage/">日本世界遺產地圖</a><a class="directory-mascot-link directory-heritage-link" href="${import.meta.env.BASE_URL}mascots/">日本吉祥物目錄</a></div>
+    <div class="directory-intro"><h2 id="regions">選都道府縣</h2><a class="directory-atlas-link" href="/prefecture-map" aria-label="從地圖選都道府縣">從地圖選</a></div>
     <div class="directory-controls"><label class="chapter-picker"><span class="directory-sr-only">地方篇章</span><select aria-label="直接跳至地方篇章">${CHAPTERS.map(c=>`<option value="${c.id}">${c.label}</option>`).join('')}</select></label>
     <details class="directory-search-disclosure"><summary>找縣名</summary><form class="prefecture-search" role="search" aria-label="搜尋都道府縣"><label for="prefecture-query">搜尋全 47 縣</label><div>${icon('search',20)}<input id="prefecture-query" type="search" placeholder="縣名，例如東京、沖繩" autocomplete="off" aria-controls="prefecture-list"><button type="submit">搜尋</button></div></form></details></div>
     <div class="chapter-content"><h3 class="directory-sr-only" tabindex="-1"></h3><ul id="prefecture-list" class="prefecture-list"></ul><button type="button" class="directory-clear" hidden>返回地方篇章</button><a class="directory-text-search" hidden>改搜旅遊內文</a></div>

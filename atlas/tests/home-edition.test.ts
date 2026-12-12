@@ -52,8 +52,9 @@ describe('photo-first homepage edition', () => {
     expect(root.querySelector('#home-search-results')?.parentElement?.className).toBe('hero-inner');
     expect(root.querySelector('.directory-atlas-link')?.getAttribute('href')).toBe('/prefecture-map?area=north');
     expect(root.querySelectorAll('.hero-caption :is(button,select)')).toHaveLength(5);
-    expect(root.querySelectorAll('h2')).toHaveLength(2);
+    expect(root.querySelectorAll('h2')).toHaveLength(3);
     expect(root.querySelector('#regions')?.textContent).toBe('選都道府縣');
+    expect(root.querySelector('.home-feature-links')?.querySelectorAll('a')).toHaveLength(3);
     expect(root.querySelector('#cover-heading')?.textContent).toBe('幾個街頭片刻');
   });
 

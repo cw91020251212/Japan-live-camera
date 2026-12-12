@@ -35,11 +35,12 @@ describe('heritage stays in original deployment',()=>{
     expect(html).toContain('日本世界遺產地圖｜日本在望');
     expect(html).toContain('href="https://example.test/repo/heritage/"');
   });
-  it('keeps the original county directory and camera entry, with prominent adjacent heritage navigation',()=>{
-    const main=readFileSync('src/main.ts','utf8');const directory=readFileSync('src/prefecture-directory.ts','utf8');
+  it('keeps the county directory separate from the independent heritage and feature navigation',()=>{
+    const main=readFileSync('src/main.ts','utf8');const directory=readFileSync('src/prefecture-directory.ts','utf8');const home=readFileSync('src/home.ts','utf8');
     expect(main).toContain('href="/map/all"');expect(main).toContain('href="/heritage/"');
-    expect(directory).toMatch(/directory-atlas-link[^\n]+directory-heritage-link[^\n]+日本世界遺產地圖/);
-    for(const file of ['main.ts','heritage-map.ts','heritage-details.ts','prefecture-directory.ts']){
+    expect(directory).not.toContain('directory-heritage-link');
+    expect(home).toMatch(/home-feature-links[\s\S]*日本世界遺產地圖[\s\S]*日本吉祥物目錄[\s\S]*日本百名山/);
+    for(const file of ['main.ts','home.ts','heritage-map.ts','heritage-details.ts','prefecture-directory.ts']){
       const result=scopePagesSource(readFileSync(`src/${file}`,'utf8'),file,'/repo/',readdirSync('public'));
       expect(result).not.toMatch(/(?:href|src)=["']\/(?!repo)/);
     }

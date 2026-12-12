@@ -11,8 +11,10 @@ describe('mascot directory original deployment integration',()=>{
     expect(url.searchParams.get('q')).toBe('Kumamon');expect(url.searchParams.get('pref')).toBe('43');
     const main=scopePagesSource(readFileSync('src/main.ts','utf8'),'main.ts',base,readdirSync('public'));
     expect(main).toContain('href="${import.meta.env.BASE_URL}mascots/"');expect(main).toContain(`href="${base}heritage/"`);expect(main).toContain(`href="${base}map/all"`);
-    const directory=scopePagesSource(readFileSync('src/prefecture-directory.ts','utf8'),'prefecture-directory.ts',base,readdirSync('public'));
-    expect(directory).toContain('href="${import.meta.env.BASE_URL}mascots/"');
+    const home=scopePagesSource(readFileSync('src/home.ts','utf8'),'home.ts',base,readdirSync('public'));
+    expect(home).toContain('href="${import.meta.env.BASE_URL}heritage/"');
+    expect(home).toContain('href="${import.meta.env.BASE_URL}mascots/"');
+    expect(home).toContain('href="${import.meta.env.BASE_URL}mountains/"');
     const module=scopePagesSource(readFileSync('src/mascot-directory.ts','utf8'),'mascot-directory.ts',base,readdirSync('public'));
     expect(module).toContain("${import.meta.env.BASE_URL}mascots/");expect(module).toContain("travelPassageHref(entry.code,travelAnchor('guide',entry.articleTitle))");
   });
@@ -23,6 +25,9 @@ describe('mascot directory original deployment integration',()=>{
   it('lazily imports large directory only on dedicated route before camera catalogue fetch',()=>{
     const main=readFileSync('src/main.ts','utf8');expect(main).toContain("await import('./mascot-directory')");expect(main.indexOf("if(route.kind==='mascots')")).toBeLessThan(main.indexOf("const response=await fetch"));
     expect(readFileSync('src/home.ts','utf8')).not.toContain("from './mascot-directory'");
-    expect(readFileSync('src/prefecture-directory.ts','utf8')).toMatch(/選都道府縣[^\n]+日本世界遺產地圖[^\n]+日本吉祥物目錄/);
+    const directory=readFileSync('src/prefecture-directory.ts','utf8');
+    expect(directory).not.toMatch(/directory-(?:heritage|mascot)-link/);
+    const home=readFileSync('src/home.ts','utf8');
+    expect(home).toMatch(/home-feature-links[\s\S]*日本世界遺產地圖[\s\S]*日本吉祥物目錄[\s\S]*日本百名山/);
   });
 });

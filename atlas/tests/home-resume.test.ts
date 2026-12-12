@@ -11,7 +11,7 @@ beforeEach(()=>{localStorage.clear();history.replaceState(null,'','/');document.
 function resume(){const root=document.querySelector<HTMLElement>('main')!;mountHome(root,catalog);return root.querySelector<HTMLAnchorElement>('.resume-last a')!;}
 it('restores the same prefecture and matching camera, after the directory',()=>{
  rememberMap('kanto',tokyo.id,'13');const a=resume(),u=new URL(a.href);
- expect(u.pathname).toBe('/map/kanto');expect(u.searchParams.get('pref')).toBe('13');expect(u.searchParams.get('camera')).toBe(tokyo.id);expect(a.closest('.resume-last')!.previousElementSibling?.className).toBe('directory-mount');
+ expect(u.pathname).toBe('/map/kanto');expect(u.searchParams.get('pref')).toBe('13');expect(u.searchParams.get('camera')).toBe(tokyo.id);expect(a.closest('.resume-last')!.previousElementSibling?.className).toBe('home-feature-links');
 });
 it('never pairs a saved prefecture with a camera from another prefecture in the same region',()=>{
  rememberMap('kanto',other.id,'13');const a=resume(),u=new URL(a.href);

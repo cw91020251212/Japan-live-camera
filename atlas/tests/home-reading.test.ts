@@ -32,6 +32,15 @@ describe('homepage reading and keyboard access', () => {
     expect(root.querySelectorAll('.hero-inner [data-directory-entry]')).toHaveLength(0);
     expect(root.querySelectorAll('h2#regions')).toHaveLength(1);
     expect(root.querySelectorAll('.directory-atlas-link')).toHaveLength(1);
+    expect(root.querySelectorAll('.directory-mount .directory-heritage-link, .directory-mount .directory-mascot-link')).toHaveLength(0);
+    const featureSection = root.querySelector<HTMLElement>('.home-feature-links')!;
+    expect(featureSection.previousElementSibling).toBe(root.querySelector('.directory-mount'));
+    expect(featureSection.querySelector('h2')?.textContent).toBe('更多探索功能');
+    expect(Array.from(featureSection.querySelectorAll('a')).map(link => [link.textContent, link.getAttribute('href')])).toEqual([
+      ['日本世界遺產地圖', `${import.meta.env.BASE_URL}heritage/`],
+      ['日本吉祥物目錄', `${import.meta.env.BASE_URL}mascots/`],
+      ['日本百名山', `${import.meta.env.BASE_URL}mountains/`],
+    ]);
     expect(root.querySelectorAll('a[href^="/places/01"]')).toHaveLength(1);
     expect(root.querySelector('.hero-inner .home-map-entry')?.getAttribute('href')).toBe('/map/all');
     expect(root.querySelector('.directory-map')).toBeNull();
@@ -39,10 +48,6 @@ describe('homepage reading and keyboard access', () => {
     expect(root.querySelectorAll('.home-start .home-map-entry')).toHaveLength(1);
     expect(root.querySelector('.home-mascot-entry')).toBeNull();
     expect(root.querySelector('.hero-inner a[href$="mascots/"]')).toBeNull();
-    expect(root.querySelectorAll('.directory-mascot-link')).toHaveLength(1);
-    const mascotEntry=root.querySelector<HTMLAnchorElement>('.directory-mount .directory-mascot-link')!;
-    expect(mascotEntry.getAttribute('href')).toBe(`${import.meta.env.BASE_URL}mascots/`);
-    expect(mascotEntry.textContent).toBe('日本吉祥物目錄');
     expect(root.querySelectorAll('.regional .prefecture-list a')).toHaveLength(7);
     expect(root.querySelector('.regional')?.getAttribute('aria-labelledby')).toBe('regions');
     expect(root.querySelector('.map-banner')).toBeNull();
@@ -97,11 +102,13 @@ describe('homepage reading and keyboard access', () => {
     expect(document.activeElement).toBe(input);
   });
 
-  it('puts the directory before secondary featured covers and revisit links', () => {
+  it('puts independent features below the directory before secondary covers and revisit links', () => {
     const directory = root.querySelector('.directory-mount')!;
+    const features = root.querySelector('.home-feature-links')!;
     const resume = root.querySelector('.resume-last')!;
     const covers = root.querySelector('.featured-covers')!;
-    expect(directory.nextElementSibling).toBe(resume);
+    expect(directory.nextElementSibling).toBe(features);
+    expect(features.nextElementSibling).toBe(resume);
     expect(resume.nextElementSibling).toBe(covers);
     expect(root.querySelector('.popular,[data-view],.region-grid')).toBeNull();
   });

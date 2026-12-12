@@ -42,7 +42,6 @@
 .mascot-pagination button:disabled { opacity: .45; cursor: default; }
 .mascot-empty { grid-column: 1 / -1; padding: 1rem 0; }
 .mascot-directory :is(a,button,input,select):focus-visible, .mascot-results-title:focus-visible { outline: 3px solid #145c80; outline-offset: 3px; }
-.home-main .directory-mascot-link { display: inline-flex; align-items: center; min-height: 44px; padding: .2rem .15rem; color: #294435; font-size: .85rem; text-decoration: underline; text-underline-offset: .2em; }
 @media (max-width: 900px) { .mascot-results { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 600px) {
   .mascot-directory { margin-top: 1rem; }
