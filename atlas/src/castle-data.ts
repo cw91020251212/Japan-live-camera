@@ -11,11 +11,29 @@ export interface CastlePhoto {
   sourceUrl: string;
   note?: string;
 }
+export interface CastlePortrait {
+  src: string;
+  alt: string;
+  author: string;
+  license: string;
+  licenseUrl: string;
+  sourceUrl: string;
+  identitySourceUrl: string;
+  kind: string;
+  note?: string;
+}
+export interface CastleFigureSubject {
+  name: string;
+  portrait?: CastlePortrait;
+  note?: string;
+  identitySourceUrl?: string;
+}
 export interface CastleFigure {
   name: string;
   role: string;
   kind: CastleRelationKind;
   relationship: string;
+  subjects?: readonly CastleFigureSubject[];
 }
 export interface CastleRecord {
   id: string;
@@ -112,9 +130,9 @@ export const CASTLES: readonly CastleRecord[] = [
     id: 'matsue', name: '松江城', reading: 'まつえじょう', prefecture: '島根縣', city: '松江市', coordinates: [35.476202, 133.049723], group: 'keep', type: '國寶・現存天守',
     status: '現存天守於 2015 年指定為國寶；堀尾家、京極家及松平家先後領有。',
     introduction: '松江城是山陰地區代表性平山城。其黑板牆天守、堀與水城景觀保存至今。',
-    history: ['堀尾吉晴與忠晴自 1607 年起築城，1611 年完成。', '松平直政入封後，松平家治城約 230 年。1907 年皇太子曾短期住在城內興雲閣，並非住在天守。'],
+    history: ['堀尾吉晴後見年幼的孫子忠晴，自 1607 年起興建松江城，1611 年完成。', '松平直政入封後，松平家治城約 230 年。1907 年皇太子曾短期住在城內興雲閣，並非住在天守。'],
     figures: [
-      {name: '堀尾吉晴・忠晴', role: '築城者・初代城主', kind: 'build', relationship: '父子主持築城並於 1611 年完成。'},
+      {name: '堀尾吉晴・忠晴', role: '築城者・初代城主', kind: 'build', relationship: '吉晴是忠晴的祖父及後見人；吉晴主持築城，城池於 1611 年完成。'},
       {name: '松平直政及松平家歷代藩主', role: '領主・藩主家', kind: 'lord', relationship: '松平家長期以松江為藩政中心；來源確認領主沿革，不把城主身分自動等同個人實住。'},
       {name: '皇太子嘉仁親王（後大正天皇）', role: '皇太子', kind: 'shortStay', relationship: '1907 年短期住在城內的興雲閣；不是居住於天守，也不是幕府將軍。'},
     ],

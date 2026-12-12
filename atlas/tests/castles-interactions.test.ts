@@ -1,0 +1,72 @@
+// @vitest-environment jsdom
+import L from 'leaflet';
+import {afterEach, beforeEach, describe, expect, it, vi, type MockInstance} from 'vitest';
+import {CASTLES} from '../src/castle-data';
+import {CASTLE_FIGURE_SUBJECTS, CASTLE_HISTORY_SUPPLEMENTS} from '../src/castle-research';
+import {mountJapaneseCastles} from '../src/castles';
+
+vi.hoisted(() => Object.defineProperty(SVGSVGElement.prototype, 'createSVGRect', {configurable:true, value:()=>({})}));
+let root:HTMLElement;
+let maps:MockInstance<typeof L.map>;
+let clusters:MockInstance<typeof L.markerClusterGroup>;
+beforeEach(()=>{
+  root=document.createElement('main');document.body.append(root);
+  vi.spyOn(HTMLElement.prototype,'clientWidth','get').mockReturnValue(390);
+  vi.spyOn(HTMLElement.prototype,'clientHeight','get').mockReturnValue(500);
+  Object.defineProperty(HTMLElement.prototype,'scrollIntoView',{configurable:true,value:vi.fn()});
+  maps=vi.spyOn(L,'map');clusters=vi.spyOn(L,'markerClusterGroup');
+});
+afterEach(()=>{root.remove();vi.restoreAllMocks();document.body.classList.remove('castle-portrait-open');});
+const map=()=>maps.mock.results.at(-1)!.value;
+const cluster=()=>clusters.mock.results.at(-1)!.value;
+
+describe('名城互動地圖與人物',()=>{
+  it('列出全部名城並各自建立正確坐標的標記；列表搜尋選取後定位與開啟摘要',()=>{
+    mountJapaneseCastles(root);
+    expect(cluster().getLayers()).toHaveLength(16);
+    expect(root.querySelectorAll('.castle-picker-option')).toHaveLength(16);
+    for(const castle of CASTLES){
+      const marker=cluster().getLayers().find((layer:L.Layer)=>(layer as L.Marker).options.title===castle.name) as L.Marker;
+      expect(marker).toBeTruthy();expect([marker.getLatLng().lat,marker.getLatLng().lng]).toEqual(castle.coordinates);
+    }
+    root.querySelector<HTMLButtonElement>('.castle-picker-toggle')!.click();
+    const input=root.querySelector<HTMLInputElement>('.castle-picker-search')!;input.value='姬路';input.dispatchEvent(new Event('input',{bubbles:true}));
+    const visible=Array.from(root.querySelectorAll<HTMLButtonElement>('.castle-picker-option')).filter(b=>!b.hidden);
+    expect(visible).toHaveLength(1);expect(visible[0].textContent).toContain('姬路城');visible[0].click();
+    expect(map().getZoom()).toBeGreaterThanOrEqual(11);
+    expect(map().getCenter().distanceTo(L.latLng(...CASTLES[0].coordinates))).toBeLessThan(10);
+    expect(root.querySelector('.castle-map-popup h3')?.textContent).toBe('姬路城');
+    expect(root.querySelector<HTMLElement>('.castle-picker-panel')!.hidden).toBe(true);
+    expect(root.querySelector('.castle-map-status')?.textContent).toContain('姬路城');
+    root.querySelector<HTMLButtonElement>('[data-castle-filter="ruins"]')!.click();
+    expect(root.querySelector<HTMLElement>('#castle-himeji')!.hidden).toBe(true);
+    root.querySelector<HTMLButtonElement>('.castle-map-open-card')!.click();
+    expect(root.querySelector<HTMLElement>('#castle-himeji')!.hidden).toBe(false);
+    expect(document.activeElement?.id).toBe('castle-title-himeji');
+    expect(HTMLElement.prototype.scrollIntoView).toHaveBeenCalled();
+  });
+  it('人物縮圖及姓名開啟肖像和授權，關閉後返回按鈕；無圖人物說明原因',()=>{
+    mountJapaneseCastles(root);
+    const btn=root.querySelector<HTMLButtonElement>('#castle-himeji .castle-person-open')!;
+    expect(btn.querySelector('img')).not.toBeNull();btn.click();
+    const dialog=root.querySelector<HTMLElement>('.castle-portrait-dialog')!;
+    expect(dialog.hidden).toBe(false);expect(dialog.textContent).toContain('池田輝政');
+    expect(dialog.querySelector('img')?.getAttribute('src')).toContain('Terumasa_Ikeda');
+    expect(dialog.textContent).toContain('授權');expect(dialog.textContent).toContain('肖像原頁');
+    document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true}));
+    expect(dialog.hidden).toBe(true);expect(document.activeElement).toBe(btn);
+    root.querySelector<HTMLButtonElement>('#castle-matsumoto .castle-person-open')!.click();
+    expect(dialog.hidden).toBe(false);expect(dialog.textContent).toContain('小笠原貞慶');
+    expect(dialog.textContent).toContain('沒有找到');expect(dialog.querySelector('img')).toBeNull();
+    root.querySelector<HTMLButtonElement>('.castle-portrait-close')!.click();expect(dialog.hidden).toBe(true);
+  });
+  it('所有人物有來源或缺圖說明，所有城堡有補充史料',()=>{
+    for(const castle of CASTLES){
+      expect(CASTLE_HISTORY_SUPPLEMENTS[castle.id]?.length,castle.name).toBeGreaterThan(0);
+      for(const figure of castle.figures){
+        const subjects=CASTLE_FIGURE_SUBJECTS[castle.id]?.[figure.name];expect(subjects?.length,figure.name).toBeGreaterThan(0);
+        for(const s of subjects!){if(s.portrait){expect(s.portrait.src).toMatch(/^https:\/\//);expect(s.portrait.sourceUrl).toMatch(/^https:\/\//);expect(s.portrait.license).toBeTruthy();expect(s.portrait.identitySourceUrl).toMatch(/^https?:\/\//);}else{expect(s.note).toBeTruthy();expect(s.identitySourceUrl).toMatch(/^https?:\/\//);}}
+      }
+    }
+  });
+});

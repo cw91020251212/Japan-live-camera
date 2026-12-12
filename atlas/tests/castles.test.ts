@@ -27,6 +27,15 @@ describe('日本名城專題資料', () => {
     }
   });
 
+  it('正確記載松江城堀尾吉晴為忠晴祖父及後見人', () => {
+    const matsue = CASTLES.find(castle => castle.id === 'matsue')!;
+    const horio = matsue.figures.find(figure => figure.name === '堀尾吉晴・忠晴')!;
+    expect(horio.relationship).toContain('祖父');
+    expect(horio.relationship).toContain('後見人');
+    expect(horio.relationship).not.toContain('父子');
+    expect(matsue.history.join(' ')).toContain('孫子忠晴');
+  });
+
   it('包含可直接開啟的 castles Pages 深層路由與專屬分享 metadata', () => {
     expect(pagesRoutes()).toContain('castles');
     const html = buildSocialPage('<html><head><title>old</title><meta name="description" content="old"/></head></html>', 'castles', 'https://cw91020251212.github.io/Japan-live-camera/atlas/');
