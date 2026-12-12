@@ -278,7 +278,7 @@ export function mountHistory(root: HTMLElement): void {
   function eventText(value:number):string {
     if(value===1871)return '1871 年：長野縣官方沿革記載，廢藩置縣及第一次統廢合後，信濃分屬長野縣與筑摩縣。地圖為視覺過場，非該年精確疆界。';
     if(value===1876)return '1876 年：筑摩縣廢止，除飛驒外併入長野縣；信濃全域由長野縣統治。地圖為視覺過場，非該年精確疆界。';
-    if(value===1868)return oldFailed?'1868 年舊國資料暫時無法載入。':'1868 年舊國資料切片：信濃國以橘紅色邊界標出。';
+    if(value===1868)return oldFailed?'1868 年舊國資料暫時無法載入。':'';
     if(value===2019)return currentFailed?'2019 縣界資料暫時無法載入，請稍後重新整理。':currentReady?'2019 年 MLIT 都道府縣切片：填色與地名顯示各縣域，長野縣以藍綠色加粗標示。':'正在載入 2019 年都道府縣資料…';
     return '目前是 1868 與 2019 兩個資料切片之間的淡入淡出預覽；此年份沒有獨立的全國疆界圖層。';
   }
