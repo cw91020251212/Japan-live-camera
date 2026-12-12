@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { applyLinkChecks, buildCatalog, parseCsv } from "../src/catalog";
+import { applyLinkChecks, buildCatalog, parseCsv, withCuratedCameras } from "../src/catalog";
 import type { OfficialDoor } from "../src/select";
 
 const csv = [
@@ -42,5 +42,16 @@ describe("catalog", () => {
     const catalog = buildCatalog(csv, [hiddenDoor]);
     const next = applyLinkChecks(catalog, [{ url: hiddenDoor.pageUrl, status: 200 }]);
     expect(next.doors[0].hidden).toBe(false);
+  });
+
+  it("merges curated cameras without duplicating page URLs", () => {
+    const catalog = buildCatalog(csv, doors);
+    const existing = catalog.cameras[0];
+    const extra = { ...existing, id: "curated:extra", name: "額外鏡頭", pageUrl: "https://example.jp/extra" };
+    const duplicateFeed = { ...extra, id: "curated:duplicate", pageUrl: existing.pageUrl };
+    const duplicateCurated = { ...extra, id: "curated:duplicate-again" };
+    const next = withCuratedCameras(catalog, [duplicateFeed, extra, duplicateCurated]);
+
+    expect(next.cameras.map((camera) => camera.pageUrl)).toEqual([existing.pageUrl, extra.pageUrl]);
   });
 });

@@ -18,7 +18,7 @@ jobs:
       - run: npm test
       - name: Commit catalog when it changes
         run: |
-          git add public/catalog.json
+          git add public/catalog.json atlas/public/catalog.json
           git diff --cached --quiet && exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

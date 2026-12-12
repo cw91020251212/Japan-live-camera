@@ -1,8 +1,10 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { applyLinkChecks, buildCatalog } from "../src/catalog";
+import { applyLinkChecks, buildCatalog, withCuratedCameras } from "../src/catalog";
+import type { Camera } from "../src/classify";
 import type { OfficialDoor } from "../src/select";
 
 const doors = JSON.parse(readFileSync(new URL("../data/official-doors.json", import.meta.url), "utf8")) as OfficialDoor[];
+const curated = JSON.parse(readFileSync(new URL("../data/curated-cameras.json", import.meta.url), "utf8")) as Camera[];
 const source = process.env.LIVE_CAMERA_CSV;
 const csv = source
   ? readFileSync(source, "utf8")
@@ -36,13 +38,14 @@ async function checkLinks(urls: string[]): Promise<{ url: string; status: number
   return results;
 }
 
-const catalog = buildCatalog(csv, doors);
+const catalog = withCuratedCameras(buildCatalog(csv, doors), curated);
 const checked = await checkLinks([
   ...catalog.cameras.map((camera) => camera.pageUrl),
   ...catalog.doors.map((door) => door.pageUrl),
 ]);
-mkdirSync(new URL("../public", import.meta.url), { recursive: true });
-writeFileSync(
-  new URL("../public/catalog.json", import.meta.url),
-  JSON.stringify(applyLinkChecks(catalog, checked)),
-);
+const output = JSON.stringify(applyLinkChecks(catalog, checked));
+for (const path of ["../public/catalog.json", "../atlas/public/catalog.json"]) {
+  const target = new URL(path, import.meta.url);
+  mkdirSync(new URL(".", target), { recursive: true });
+  writeFileSync(target, output);
+}

@@ -58,6 +58,17 @@ export function buildCatalog(csvText: string, doors: OfficialDoor[]): Catalog {
   return { cameras, doors };
 }
 
+export function withCuratedCameras(catalog: Catalog, curated: Camera[]): Catalog {
+  const seenPageUrls = new Set(catalog.cameras.map((camera) => camera.pageUrl));
+  const additions: Camera[] = [];
+  for (const camera of curated) {
+    if (seenPageUrls.has(camera.pageUrl)) continue;
+    seenPageUrls.add(camera.pageUrl);
+    additions.push(camera);
+  }
+  return { ...catalog, cameras: [...catalog.cameras, ...additions] };
+}
+
 export function applyLinkChecks(catalog: Catalog, results: { url: string; status: number }[]): Catalog {
   const status = new Map(results.map((result) => [result.url, result.status]));
   const hiddenFor = (url: string, hidden: boolean) => {
