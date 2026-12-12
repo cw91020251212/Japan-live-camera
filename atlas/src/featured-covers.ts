@@ -58,7 +58,9 @@ function buildFujiAlbum(details:HTMLDetailsElement){
   const title=document.createElement('h2');title.id='fuji-video-title';title.textContent=`富士山直播（${fujiVideos.length} 個觀景入口）`;
   const note=document.createElement('p');note.textContent='按觀景地區整理；選取下方縮圖即可開啟香港繁體中文直播頁面。';
   const all=document.createElement('a');all.className='fuji-video-all';all.href=fujiThemeHref;all.target='_blank';all.rel='noopener noreferrer';all.textContent='查看 spotnow 全部富士山直播 ↗';
-  intro.append(title,note,all);fuji.append(intro);
+  const close=document.createElement('button');close.type='button';close.className='fuji-video-close';close.textContent='關閉富士山專輯';
+  close.addEventListener('click',event=>{event.preventDefault();event.stopPropagation();details.open=false;details.querySelector('summary')?.focus();});
+  intro.append(title,note,all,close);fuji.append(intro);
   const list=document.createElement('div');list.className='fuji-video-list';
   for(const video of fujiVideos){
     const a=document.createElement('a');a.href=spotnowChineseHref(video.href);a.target='_blank';a.rel='noopener noreferrer';a.setAttribute('aria-label',`${video.region}・${video.title}（開啟繁體中文 spotnow）`);

@@ -29,6 +29,9 @@ it('keeps the three location cameras first and puts the nationwide YouTube colle
   expect(album.closest('.featured-fuji-card')).not.toBeNull();
   expect(root.querySelector('.fuji-video-album > img')).toBeNull();
   expect(album.closest('.featured-fuji-details')?.hasAttribute('open')).toBe(false);
+  const details=album.closest<HTMLDetailsElement>('.featured-fuji-details')!;
+  const close=album.querySelector<HTMLButtonElement>('.fuji-video-close')!;
+  details.open=true;close.click();expect(details.open).toBe(false);
   expect(album.querySelectorAll('.fuji-video-list a')).toHaveLength(14);
   expect(album.querySelectorAll('.fuji-video-list a img')).toHaveLength(14);
   expect(album.querySelector('.fuji-video-list a img')?.getAttribute('src')).toContain('i.ytimg.com/vi/');

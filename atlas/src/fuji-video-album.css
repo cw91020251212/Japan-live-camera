@@ -1,4 +1,4 @@
-.home-main .featured-fuji-card { grid-column: 1 / -1; min-width: 0; border: 1px solid #a8b0a4; border-radius: .45rem; background: #fffef9; overflow: hidden; }
+.home-main .featured-fuji-card { min-width: 0; border: 1px solid #a8b0a4; border-radius: .45rem; background: #fffef9; overflow: hidden; }
 .home-main .featured-fuji-details > summary { display: block; padding: 0; cursor: pointer; list-style: none; }
 .home-main .featured-fuji-details > summary::-webkit-details-marker { display: none; }
 .home-main .featured-fuji-details > summary:hover { border-color: var(--home-accent); }
@@ -9,6 +9,8 @@
 .home-main .fuji-video-intro h2 { grid-column: 1 / -1; margin: 0; font: 700 clamp(1.2rem, 2.4vw, 1.55rem)/1.4 var(--serif); }
 .home-main .fuji-video-intro p { margin: 0; color: var(--home-muted); font-size: .85rem; line-height: 1.55; }
 .home-main .fuji-video-all { align-self: end; min-height: 44px; padding: .55rem .1rem; color: var(--home-accent); font-size: .85rem; text-decoration: underline; text-underline-offset: .2em; white-space: nowrap; }
+.home-main .fuji-video-close { grid-column: 1 / -1; justify-self: start; min-height: 44px; padding: .55rem .8rem; border: 1px solid var(--home-border); border-radius: .2rem; background: transparent; color: var(--home-accent); cursor: pointer; font: inherit; }
+.home-main .fuji-video-close:hover { background: #f1f1e9; }
 .home-main .fuji-video-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .55rem .8rem; }
 .home-main .fuji-video-list a { display: grid; grid-template-columns: 7rem auto minmax(0, 1fr) auto; align-items: center; gap: .35rem .6rem; min-width: 0; min-height: 3.25rem; padding: .55rem .65rem; border: 1px solid var(--home-border); border-radius: .2rem; background: var(--edition-paper, rgba(255,254,250,.72)); color: var(--ink); }
 .home-main .fuji-video-list img { display: block; width: 7rem; aspect-ratio: 16 / 9; object-fit: cover; border-radius: .15rem; background: var(--home-border); }
