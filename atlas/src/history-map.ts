@@ -238,7 +238,7 @@ export function mountHistory(root: HTMLElement): void {
   let view:'history'|'roads'='history';
   let selected=0,currentReady=false,currentFailed=false,domainLoading=false,domainReady=false,oldReady=false,oldFailed=false,width=0,height=0,minK=0,layoutFrame=0;
   let paintFrame=0,pendingView:AtlasView|null=null;
-  const viewport=bindAtlasViewport(svg,{onChange:paint,onCommit:next=>{if(paintFrame){window.cancelAnimationFrame(paintFrame);paintFrame=0;pendingView=null;draw(next);}else updateLabels(next.k);}});
+  const viewport=bindAtlasViewport(svg,{extent:{width:960,height:960},onChange:paint,onCommit:next=>{if(paintFrame){window.cancelAnimationFrame(paintFrame);paintFrame=0;pendingView=null;draw(next);}else updateLabels(next.k);}});
   function draw(next:AtlasView):void {const tx=width/2-next.cx*next.k,ty=height/2-next.cy*next.k;world.setAttribute('transform',`matrix(${next.k} 0 0 ${next.k} ${tx} ${ty})`);updateLabels(next.k);}
   function paint(next:AtlasView,continuous=false):void {if(!continuous){if(paintFrame)window.cancelAnimationFrame(paintFrame);paintFrame=0;pendingView=null;draw(next);return;}pendingView=next;if(!paintFrame)paintFrame=window.requestAnimationFrame(()=>{paintFrame=0;const latest=pendingView;pendingView=null;if(latest)draw(latest);});}
   function scheduleLayout(force=false):void {if(layoutFrame)window.cancelAnimationFrame(layoutFrame);layoutFrame=window.requestAnimationFrame(()=>{layoutFrame=0;layout(force);});}

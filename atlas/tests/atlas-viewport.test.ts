@@ -74,6 +74,13 @@ describe('atlas viewport geometry and event contract', () => {
     controller.zoomBy(0.001);
     expect(commit).not.toHaveBeenCalled();
   });
+  it('allows a specific map to opt into an extended geographic extent', () => {
+    controller.destroy();
+    controller = bindAtlasViewport(svg, { onChange: change, extent: { width: 960, height: 960 } });
+    controller.setFrame(680, 700, 1, 8);
+    controller.setView({ k: 8, cx: 914, cy: 932 });
+    expect(controller.getView()).toEqual({ k: 8, cx: 914, cy: 932 });
+  });
   it('allows local fit to zoom out without snapping, and an explicit country reset', () => {
     controller.setView({ k: 5, cx: 450, cy: 500 });
     controller.zoomBy(0.01);

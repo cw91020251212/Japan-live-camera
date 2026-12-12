@@ -14,7 +14,7 @@ type Mapping = { left: number; top: number; sx: number; sy: number };
  */
 export function bindAtlasViewport(
   svg: SVGSVGElement,
-  options: { onChange: (v: AtlasView, continuous?: boolean) => void; onCommit?: (v: AtlasView) => void },
+  options: { onChange: (v: AtlasView, continuous?: boolean) => void; onCommit?: (v: AtlasView) => void; extent?: { width: number; height: number } },
 ): {
   setFrame(w: number, h: number, minK: number, maxK: number): void;
   setView(v: AtlasView): void;
@@ -37,6 +37,7 @@ export function bindAtlasViewport(
   const win = svg.ownerDocument.defaultView ?? window;
   const clamp = (n: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, n));
   const copy = () => ({ ...view });
+  const extentWidth = options.extent?.width || 680, extentHeight = options.extent?.height || 700;
   const center = (n: number, extent: number, pixels: number, k: number) => {
     const half = pixels / (2 * k);
     // Permit a quarter of the visible geography as overscroll, even at fit.
@@ -48,7 +49,7 @@ export function bindAtlasViewport(
   function apply(next: AtlasView, force = false, continuous = false): boolean {
     if (destroyed || ![next.k, next.cx, next.cy].every(Number.isFinite)) return false;
     const k = clamp(next.k, min, max);
-    const bounded = { k, cx: center(next.cx, 680, width, k), cy: center(next.cy, 700, height, k) };
+    const bounded = { k, cx: center(next.cx, extentWidth, width, k), cy: center(next.cy, extentHeight, height, k) };
     const changed = bounded.k !== view.k || bounded.cx !== view.cx || bounded.cy !== view.cy;
     view = bounded;
     if (changed || force) {
