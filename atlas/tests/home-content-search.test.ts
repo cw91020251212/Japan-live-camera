@@ -52,7 +52,8 @@ describe('unified homepage content search', () => {
     mountHome(root, { cameras: [], doors: [] });
     expect(root.querySelectorAll('.hero-wrap [role="search"]')).toHaveLength(1);
     expect(root.querySelector('label[for="spot"]')?.textContent).toContain('鏡頭與旅遊內文');
-    expect(root.querySelector('#spot')?.getAttribute('placeholder')).toContain('旅遊內文');
+    expect(root.querySelector('#spot')?.getAttribute('placeholder')).toBe('搜地名或關鍵詞');
+    expect(readFileSync('src/home-reading.css','utf8')).toContain('.home-main .spot-search input::placeholder { color: #858d86; opacity: 1; }');
     expect(root.querySelector('.hero')?.firstElementChild?.className).toBe('hero-scene');
     expect(root.querySelector('.hero-scene [role="search"]')).toBeNull();
   });

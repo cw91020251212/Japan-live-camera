@@ -115,10 +115,19 @@
 .home-main .hero-inner .home-start { margin: .25rem 0 0; }
 .home-main .hero-inner .home-start .home-map-entry {
   color: var(--home-accent);
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   justify-content: flex-start;
   max-width: 100%;
-  text-decoration-thickness: 1px;
+  text-decoration: none;
+}
+.home-main .hero-inner .home-start .home-map-entry-label {
+  display: inline-flex;
+  align-items: baseline;
+  flex-wrap: nowrap;
+  gap: .28rem;
+  padding-bottom: .04em;
+  border-bottom: 1px solid currentColor;
+  line-height: 1.4;
 }
 .home-main .hero .spot-search { border-color: #9b9e90; border-radius: .2rem; }
 .home-main .hero .spot-search button { border-radius: .12rem; }

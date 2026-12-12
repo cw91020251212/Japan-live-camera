@@ -87,7 +87,7 @@
   line-height: 1.5;
   padding: .3rem 0;
 }
-.home-main .spot-search input::placeholder { color: #536053; opacity: 1; }
+.home-main .spot-search input::placeholder { color: #858d86; opacity: 1; }
 .home-main .spot-search button {
   height: auto;
   min-height: 2.4rem;

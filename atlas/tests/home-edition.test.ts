@@ -46,7 +46,13 @@ describe('photo-first homepage edition', () => {
 
   it('preserves map entrances, IDs, labels and gallery controls without new copy', () => {
     expect(root.querySelector('.home-editorial-intro h1')?.id).toBe('hero-title');
-    expect(root.querySelector('.home-editorial-intro .home-map-entry')?.getAttribute('href')).toBe('/map/all');
+    const mapEntry=root.querySelector<HTMLAnchorElement>('.home-editorial-intro .home-map-entry')!;
+    expect(mapEntry.getAttribute('href')).toBe('/map/all');
+    expect(Array.from(mapEntry.querySelector('.home-map-entry-label')!.children).map(child=>child.textContent)).toEqual(['LIVE CAM','全國鏡頭地圖']);
+    expect(css).toContain('flex-wrap: nowrap;');
+    expect(css).toContain('align-items: baseline;');
+    expect(css).toContain('border-bottom: 1px solid currentColor;');
+    expect(css).toContain('text-decoration: none;');
     expect(root.querySelector('.home-camera-search label')?.getAttribute('for')).toBe('spot');
     expect(root.querySelector('#spot')?.getAttribute('aria-describedby')).toBe('search-hint');
     expect(root.querySelector('#home-search-results')?.parentElement?.className).toBe('hero-inner');
