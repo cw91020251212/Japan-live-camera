@@ -67,7 +67,7 @@ describe('portable GitHub Pages release', () => {
     }
   });
   it('covers current app URL boundaries without editing components', () => {
-    for (const file of ['main.ts','home.ts','map-page.ts','memory-controls.ts','live-boundary.ts','seasonal-photos.ts','directory-context.ts']) {
+    for (const file of ['main.ts','home.ts','history-map.ts','map-page.ts','memory-controls.ts','live-boundary.ts','seasonal-photos.ts','directory-context.ts']) {
       const result = scope(readFileSync(`src/${file}`, 'utf8'));
       expect(result).not.toMatch(/(?:href|src)=["']\/(?!Japan-live-camera)/);
       expect(() => ts.transpileModule(result, {compilerOptions:{target:ts.ScriptTarget.ES2022}, reportDiagnostics:true})).not.toThrow();

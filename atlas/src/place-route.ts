@@ -3,6 +3,7 @@ import {appPathname} from './pages-path';
 
 export type AtlasRoute =
   | {kind: 'home'}
+  | {kind: 'history'}
   | {kind: 'heritage'}
   | {kind: 'castles'}
   | {kind: 'mascots'}
@@ -37,6 +38,7 @@ export function canonicalAtlasUrl(url: URL): URL {
 export function resolveAtlasRoute(pathname: string, query: URLSearchParams): AtlasRoute {
   const parts = appPathname(pathname).split('/').filter(Boolean);
   if (!parts.length) return {kind:'home'};
+  if (parts.length === 1 && parts[0] === 'history') return {kind:'history'};
   if (parts.length === 1 && parts[0] === 'heritage') return {kind:'heritage'};
   if (parts.length === 1 && parts[0] === 'castles') return {kind:'castles'};
   if (parts.length === 1 && parts[0] === 'mascots') return {kind:'mascots'};

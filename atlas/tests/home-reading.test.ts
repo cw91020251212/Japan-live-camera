@@ -38,6 +38,7 @@ describe('homepage reading and keyboard access', () => {
     expect(featureSection.querySelector('h2')?.textContent).toBe('更多探索功能');
     expect(Array.from(featureSection.querySelectorAll('a')).map(link => [link.textContent, link.getAttribute('href')])).toEqual([
       ['日本世界遺產地圖', `${import.meta.env.BASE_URL}heritage/`],
+      ['日本歷史疆界地圖', `${import.meta.env.BASE_URL}history/`],
       ['日本吉祥物目錄', `${import.meta.env.BASE_URL}mascots/`],
       ['日本百名山', `${import.meta.env.BASE_URL}mountains/`],
       ['日本名城', `${import.meta.env.BASE_URL}castles/`],

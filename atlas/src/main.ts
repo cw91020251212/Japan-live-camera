@@ -24,13 +24,14 @@ const canonicalUrl=canonicalAtlasUrl(new URL(location.href));
 if(canonicalUrl.href!==location.href)history.replaceState(history.state,'',canonicalUrl);
 const params=new URLSearchParams(canonicalUrl.search);
 const route=resolveAtlasRoute(location.pathname,params);
+const historyPage=route.kind==='history';
 const atlasPage=route.kind==='prefecture-map';
-const mapPage=route.kind==='map'||atlasPage;
+const mapPage=route.kind==='map'||atlasPage||historyPage;
 const mountainPage=route.kind==='mountains';
 const castlePage=route.kind==='castles';
 const placePage=route.kind==='place';
 const compactHeader=mapPage||placePage||mountainPage||castlePage;
-const mapLabel=mountainPage?'日本百名山':castlePage?'日本名城':route.kind==='prefecture-map'?(route.pref?.zh??'都道府縣地圖'):route.kind==='map'?(route.pref?.zh??(REGIONS.find(r=>r.id===route.region)?.label||'全國地圖')):'';
+const mapLabel=historyPage?'日本歷史疆界':mountainPage?'日本百名山':castlePage?'日本名城':route.kind==='prefecture-map'?(route.pref?.zh??'都道府縣地圖'):route.kind==='map'?(route.pref?.zh??(REGIONS.find(r=>r.id===route.region)?.label||'全國地圖')):'';
 const placeLabel=route.kind==='place'?route.pref.zh:'';
 const indexHref=route.kind==='prefecture-map'?backToDirectory(route.pref,params):route.kind==='place'||(route.kind==='map'&&route.pref)?backToDirectory(route.pref!,params):'/';
 const byline='資料整理：<bdi lang="en" dir="ltr">Wong wai</bdi>';
@@ -51,7 +52,7 @@ app.innerHTML=`<header class="site-header ${compactHeader?'map-site-header':'hom
   ${compactHeader?`<span class="map-header-place" aria-label="${mapPage?'目前地圖':(castlePage||mountainPage)?'目前專題':'目前地方'}：${mapLabel||placeLabel}">${mapLabel||placeLabel}</span>`:readingButton}
   ${shareButtonMarkup}
   <button type="button" class="${compactHeader?'map-menu-trigger':'home-menu-trigger'}" aria-expanded="false" aria-controls="${compactHeader?'map-navigation':'home-navigation'}">選單</button>
-  <div class="nav-row" id="${compactHeader?'map-navigation':'home-navigation'}"><nav aria-label="主要導覽"><a href="/" class="${route.kind==='home'?'active':''}" ${route.kind==='home'?'aria-current="page"':''}>${icon('compass',20)} <span>地方探索</span></a><a href="/map/all" aria-label="LIVE CAM 全國鏡頭地圖" class="${route.kind==='map'?'active':''}" ${route.kind==='map'&&route.region==='all'?'aria-current="page"':''}>${icon('video',24)} <span><span lang="en">LIVE CAM</span> 鏡頭地圖</span></a><a href="/heritage/" class="${route.kind==='heritage'?'active':''}" ${route.kind==='heritage'?'aria-current="page"':''}><span>世界遺產地圖</span></a><a href="${import.meta.env.BASE_URL}mountains/" class="${mountainPage?'active':''}" ${mountainPage?'aria-current="page"':''}><span>日本百名山</span></a><a href="${import.meta.env.BASE_URL}mascots/" class="${route.kind==='mascots'?'active':''}" ${route.kind==='mascots'?'aria-current="page"':''}><span>吉祥物目錄</span></a><a href="${import.meta.env.BASE_URL}phrasebook/" class="${route.kind==='phrasebook'?'active':''}" ${route.kind==='phrasebook'?'aria-current="page"':''}><span>旅日一句通</span></a>${shareHomeButtonMarkup}</nav>
+  <div class="nav-row" id="${compactHeader?'map-navigation':'home-navigation'}"><nav aria-label="主要導覽"><a href="/" class="${route.kind==='home'?'active':''}" ${route.kind==='home'?'aria-current="page"':''}>${icon('compass',20)} <span>地方探索</span></a><a href="/map/all" aria-label="LIVE CAM 全國鏡頭地圖" class="${route.kind==='map'?'active':''}" ${route.kind==='map'&&route.region==='all'?'aria-current="page"':''}>${icon('video',24)} <span><span lang="en">LIVE CAM</span> 鏡頭地圖</span></a><a href="/heritage/" class="${route.kind==='heritage'?'active':''}" ${route.kind==='heritage'?'aria-current="page"':''}><span>世界遺產地圖</span></a><a href="${import.meta.env.BASE_URL}history/" class="${historyPage?'active':''}" ${historyPage?'aria-current="page"':''}><span>日本歷史疆界</span></a><a href="${import.meta.env.BASE_URL}mountains/" class="${mountainPage?'active':''}" ${mountainPage?'aria-current="page"':''}><span>日本百名山</span></a><a href="${import.meta.env.BASE_URL}mascots/" class="${route.kind==='mascots'?'active':''}" ${route.kind==='mascots'?'aria-current="page"':''}><span>吉祥物目錄</span></a><a href="${import.meta.env.BASE_URL}phrasebook/" class="${route.kind==='phrasebook'?'active':''}" ${route.kind==='phrasebook'?'aria-current="page"':''}><span>旅日一句通</span></a>${shareHomeButtonMarkup}</nav>
   ${compactHeader?readingButton:''}
   <button type="button" class="guide-trigger" aria-label="使用指南" aria-haspopup="dialog">${icon('book',20)} <span>指南</span></button></div>
 </div></header><main id="main" class="${mapPage||mountainPage?'map-main':castlePage?'castle-main':placePage?'place-main':'home-main'}${route.kind==='phrasebook'?' phrasebook-main':''}" tabindex="-1"></main>
@@ -174,6 +175,12 @@ async function run(){
       const {HERITAGE_DATA}=await import('./heritage-data');registerShareHeritageSites(HERITAGE_DATA.sites);
       const {mountHeritage}=await import('./heritage-map');
       mountHeritage(root,params);
+      return;
+    }
+    if(route.kind==='history'){
+      document.title='日本歷史疆界互動地圖｜日本在望';
+      const {mountHistory}=await import('./history-map');
+      mountHistory(root);
       return;
     }
     if(route.kind==='prefecture-map'){

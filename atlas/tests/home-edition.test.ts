@@ -55,8 +55,10 @@ describe('photo-first homepage edition', () => {
     expect(root.querySelectorAll('h2')).toHaveLength(4);
     expect(root.querySelector('#regions')?.textContent).toBe('選都道府縣');
     const featureLinks = root.querySelector('.home-feature-links')?.querySelectorAll('a');
-    expect(featureLinks).toHaveLength(4);
-    expect(featureLinks?.[3].getAttribute('href')).toBe(`${import.meta.env.BASE_URL}castles/`);
+    expect(featureLinks).toHaveLength(5);
+    expect(featureLinks?.[1].textContent).toBe('日本歷史疆界地圖');
+    expect(featureLinks?.[1].getAttribute('href')).toBe(`${import.meta.env.BASE_URL}history/`);
+    expect(featureLinks?.[4].getAttribute('href')).toBe(`${import.meta.env.BASE_URL}castles/`);
     expect(root.querySelector('#cover-heading')?.textContent).toBe('幾個街頭片刻');
   });
 

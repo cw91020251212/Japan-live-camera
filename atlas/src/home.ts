@@ -56,10 +56,11 @@ export function mountHome(root:HTMLElement,catalog:Catalog){
 	 mountPrefectureDirectory(root.querySelector<HTMLElement>('.directory-mount')!);
 	 mountHomeSearch(root,catalog);
 	 root.querySelector('.directory-mount')!.insertAdjacentHTML('afterend',`<section class="home-feature-links" aria-labelledby="home-feature-links-heading">
-	  <h2 id="home-feature-links-heading">更多探索功能</h2>
-	  <nav aria-label="更多探索功能">
-	   <a href="${import.meta.env.BASE_URL}heritage/">日本世界遺產地圖</a>
-	   <a href="${import.meta.env.BASE_URL}mascots/">日本吉祥物目錄</a>
+		  <h2 id="home-feature-links-heading">更多探索功能</h2>
+		  <nav aria-label="更多探索功能">
+		   <a href="${import.meta.env.BASE_URL}heritage/">日本世界遺產地圖</a>
+		   <a href="${import.meta.env.BASE_URL}history/">日本歷史疆界地圖</a>
+		   <a href="${import.meta.env.BASE_URL}mascots/">日本吉祥物目錄</a>
 	   <a href="${import.meta.env.BASE_URL}mountains/">日本百名山</a>
 	   <a href="${import.meta.env.BASE_URL}castles/">日本名城</a>
 	  </nav>

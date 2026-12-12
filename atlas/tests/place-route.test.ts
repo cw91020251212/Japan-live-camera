@@ -15,6 +15,7 @@ describe('47 independently addressable prefectures',()=>{
       expect(route(`/prefecture-map?pref=${p.code}&area=kanto&find=東京`)).toEqual({kind:'prefecture-map',pref:p});
     }
     expect(route('/phrasebook/?source=menu')).toEqual({kind:'phrasebook'});
+    expect(route('/history/')).toEqual({kind:'history'});
     expect(prefectureByCode('13')?.zh).toBe('東京都');
     expect(prefectureByCode('20')?.zh).toBe('長野縣');
     expect(prefectureByCode('47')?.zh).toBe('沖繩縣');
