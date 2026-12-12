@@ -5,7 +5,6 @@ import {mountHistory} from '../src/history-map';
 import {PREF_GEOMETRY} from '../src/prefecture-geometry';
 import {PREFECTURES} from '../src/regions';
 
-const PALETTE=['#a6cdb2','#f1b5a2','#e5ce88','#a8c8e4'];
 function readJson(path:string):unknown {
   return JSON.parse(readFileSync(`public/${path}`,'utf8'));
 }
@@ -41,7 +40,7 @@ async function waitForLayers():Promise<void> {
 }
 
 describe('history map reused prefecture atlas and boundary overlays',()=>{
-  it('uses the exact 47-piece atlas geometry, regional colors, labels and fullscreen arrow, without a road basemap',()=>{
+  it('uses the exact 47-piece atlas geometry as a neutral base with the fullscreen arrow, without a road basemap',()=>{
     const svg=root.querySelector<SVGSVGElement>('.hm-svg')!;
     const pieces=Array.from(svg.querySelectorAll<SVGGElement>('.hm-prefecture'));
     expect(pieces).toHaveLength(47);
@@ -51,9 +50,10 @@ describe('history map reused prefecture atlas and boundary overlays',()=>{
       expect(shape.getAttribute('d')).toBe(PREF_GEOMETRY[pref.code].d);
       expect(piece.getAttribute('role')).toBe('button');
       expect(piece.getAttribute('tabindex')).toBe('0');
-      expect(shape.getAttribute('fill')).toBe(pref.code==='01'?'#82b58e':PALETTE[PREF_GEOMETRY[pref.code].color]);
+      expect(shape.getAttribute('fill')).toBe('#d3ded5');
+      expect(shape.hasAttribute('stroke')).toBe(false);
     }
-    expect(new Set(pieces.map(piece=>piece.querySelector('.hm-pref-shape')?.getAttribute('fill')))).toEqual(new Set(['#82b58e',...PALETTE]));
+    expect(svg.querySelectorAll('.hm-pref-label')).toHaveLength(0);
     expect(svg.querySelector('.leaflet-tile-pane, .leaflet-control-attribution, image')).toBeNull();
     expect(root.textContent).not.toContain('OpenStreetMap');
     const fullscreen=root.querySelector<HTMLButtonElement>('.wh-fullscreen')!;
@@ -66,22 +66,35 @@ describe('history map reused prefecture atlas and boundary overlays',()=>{
     expect(root.querySelector('[data-year="1876"]')).not.toBeNull();
     expect(root.textContent).toContain('信濃國 → 長野縣');
     expect(root.textContent).toContain('不是逐年精確疆界');
+    expect(root.textContent).toContain('不以現代縣界代替');
   });
 
-  it('loads and clips the 1868 historic and 2019 prefecture boundaries over the same atlas',async()=>{
+  it('loads filled and labelled 1868 and 2019 layers over the shared atlas',async()=>{
     await waitForLayers();
     const svg=root.querySelector<SVGSVGElement>('.hm-svg')!;
     expect(svg.querySelectorAll('.hm-current-boundary')).toHaveLength(47);
-    expect(svg.querySelectorAll('.hm-old-boundary')).toHaveLength(featureCount('history-data/provinces-1868.geojson'));
-    expect(svg.querySelector('.hm-current-layer')?.getAttribute('clip-path')).toBe('url(#hm-mainland-clip)');
-    expect(svg.querySelector('.hm-current-okinawa-layer')?.getAttribute('clip-path')).toBe('url(#hm-okinawa-inset-clip)');
-    expect(svg.querySelector('.hm-old-layer')?.getAttribute('clip-path')).toBe('url(#hm-mainland-clip)');
+    expect(svg.querySelectorAll('.hm-old-boundary')).toHaveLength(featureCount('history-data/provinces-1868-dissolved.geojson'));
+    expect(svg.querySelector('.hm-current-shapes')?.getAttribute('clip-path')).toBe('url(#hm-mainland-clip)');
+    expect(svg.querySelector('.hm-current-okinawa-shapes')?.getAttribute('clip-path')).toBe('url(#hm-okinawa-inset-clip)');
+    expect(svg.querySelector('.hm-old-shapes')?.getAttribute('clip-path')).toBe('url(#hm-mainland-clip)');
+    expect(svg.querySelector('.hm-old-names')?.hasAttribute('clip-path')).toBe(false);
+    expect(svg.querySelector('.hm-current-names')?.hasAttribute('clip-path')).toBe(false);
+    expect(svg.querySelectorAll('.hm-old-boundary[data-name="陸奥"]')).toHaveLength(1);
+    expect(svg.querySelectorAll('.hm-old-boundary[data-name="出羽"]')).toHaveLength(1);
     expect(svg.querySelector('.hm-current-boundary[data-code="20"]')?.classList.contains('is-focus')).toBe(true);
     expect(svg.querySelector('.hm-old-boundary.is-focus')?.getAttribute('data-name')).toBe('信濃');
-    expect(svg.querySelector('.hm-old-boundary.is-focus')?.getAttribute('stroke')).toBe('#b94d2d');
+    expect(svg.querySelector('.hm-old-boundary.is-focus')?.getAttribute('stroke')).toBe('#a63f27');
+    expect(svg.querySelectorAll('.hm-current-label')).toHaveLength(47);
+    expect(svg.querySelectorAll('.hm-old-label')).toHaveLength(featureCount('history-data/provinces-1868-dissolved.geojson'));
+    expect(svg.querySelector('.hm-old-boundary:not(.is-focus)')?.getAttribute('fill')).not.toBe('none');
+    expect(svg.querySelector('.hm-current-boundary[data-code="20"]')?.getAttribute('fill')).not.toBe('none');
+    expect(svg.querySelector('.hm-old-layer')?.getAttribute('style')).toContain('opacity: 1');
+    expect(svg.querySelector('.hm-current-layer')?.getAttribute('style')).toContain('display: none');
+    expect(svg.querySelector('.hm-current-label[data-name="東京都"]')?.getAttribute('style')).toContain('display: none');
+    expect(svg.querySelector('.hm-old-label[data-focus="true"]')?.getAttribute('style')).not.toContain('display: none');
   });
 
-  it('keeps the draggable year control, 1871/1876 events, and correct 2019 layer state',async()=>{
+  it('keeps the draggable year control, 1871/1876 events, and transitions boundaries, fills and names together',async()=>{
     await waitForLayers();
     const range=root.querySelector<HTMLInputElement>('.hm-year-range')!;
     const output=root.querySelector<HTMLOutputElement>('.hm-year-output')!;
@@ -94,13 +107,30 @@ describe('history map reused prefecture atlas and boundary overlays',()=>{
     root.querySelector<HTMLButtonElement>('[data-year="1876"]')!.click();
     expect(output.value).toBe('1876 年');
     expect(status.textContent).toContain('筑摩縣廢止');
+    expect(status.textContent).toContain('視覺過場');
     expect(event.textContent).toContain('信濃全域由長野縣統治');
     root.querySelector<HTMLButtonElement>('[data-year="2019"]')!.click();
     expect(output.value).toBe('2019 年');
-    expect(status.textContent).toContain('MLIT 都道府縣資料切片');
+    expect(status.textContent).toContain('MLIT 都道府縣切片');
     expect(root.querySelector<SVGGElement>('.hm-current-layer')?.style.display).toBe('');
     expect(root.querySelector<SVGGElement>('.hm-current-layer')?.style.opacity).toBe('1');
     expect(root.querySelector<SVGGElement>('.hm-old-layer')?.style.display).toBe('none');
+    expect(root.querySelector<SVGPathElement>('.hm-current-boundary[data-code="20"]')?.getAttribute('fill')).not.toBe('none');
+    expect(root.querySelector<SVGTextElement>('.hm-current-label[data-name="長野縣"]')?.style.display).toBe('');
+    expect(root.querySelector<SVGTextElement>('.hm-old-label[data-focus="true"]')?.style.display).toBe('none');
+    range.value='1943';range.dispatchEvent(new Event('input',{bubbles:true}));
+    expect(root.querySelector<SVGGElement>('.hm-old-layer')?.style.display).toBe('');
+    expect(Number(root.querySelector<SVGGElement>('.hm-old-layer')?.style.opacity)).toBeCloseTo(1-75/151,5);
+    expect(Number(root.querySelector<SVGGElement>('.hm-current-layer')?.style.opacity)).toBeCloseTo(75/151,5);
+    expect(root.querySelector<SVGTextElement>('.hm-old-label[data-focus="true"]')?.style.display).toBe('');
+    expect(root.querySelector<SVGTextElement>('.hm-current-label[data-name="長野縣"]')?.style.display).toBe('none');
+    range.value='1944';range.dispatchEvent(new Event('input',{bubbles:true}));
+    expect(root.querySelector<SVGTextElement>('.hm-old-label[data-focus="true"]')?.style.display).toBe('none');
+    expect(root.querySelector<SVGTextElement>('.hm-current-label[data-name="長野縣"]')?.style.display).toBe('');
+    const currentToggle=root.querySelector<HTMLInputElement>('[data-current-layer]')!;
+    currentToggle.checked=false;currentToggle.dispatchEvent(new Event('change',{bubbles:true}));
+    expect(root.querySelector<SVGGElement>('.hm-current-layer')?.style.display).toBe('none');
+    expect(root.querySelector<SVGTextElement>('.hm-current-label[data-name="長野縣"]')?.style.display).toBe('none');
   });
 
   it('loads the optional partial 1868 domain grouping only when selected',async()=>{
@@ -108,6 +138,6 @@ describe('history map reused prefecture atlas and boundary overlays',()=>{
     toggle.checked=true;toggle.dispatchEvent(new Event('change',{bubbles:true}));
     await vi.waitFor(()=>expect(root.querySelectorAll('.hm-domain-boundary')).toHaveLength(featureCount('history-data/domains-1868.geojson')));
     expect(root.querySelector('.hm-domain-note')?.hasAttribute('hidden')).toBe(false);
-    expect(root.querySelector('.hm-domain-layer')?.getAttribute('clip-path')).toBe('url(#hm-mainland-clip)');
+    expect(root.querySelector('.hm-domain-shapes')?.getAttribute('clip-path')).toBe('url(#hm-mainland-clip)');
   });
 });
