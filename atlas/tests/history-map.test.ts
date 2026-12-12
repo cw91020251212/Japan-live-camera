@@ -2,7 +2,6 @@
 import {afterEach,beforeEach,describe,expect,it,vi} from 'vitest';
 import {readFileSync} from 'node:fs';
 import {mountHistory} from '../src/history-map';
-import {PREF_GEOMETRY,PREF_COASTLINE} from '../src/prefecture-map-geometry';
 import {PREFECTURES} from '../src/regions';
 import {HISTORY_LAND_UNDERLAYS} from '../src/history-land-underlay';
 
@@ -15,7 +14,7 @@ beforeEach(()=>{
   root=document.querySelector<HTMLElement>('#history-test')!;
   vi.stubGlobal('fetch',vi.fn(async(input:RequestInfo|URL)=>{
     const url=String(input);
-    const asset=url.match(/(?:prefecture-boundaries\/(?:\d{2}\.json|internal-borders\.geojson)|history-data\/[^/]+\.geojson)$/)?.[0];
+    const asset=url.match(/(?:prefecture-boundaries\/(?:\d{2}\.json|internal-borders\.geojson|coastline-2019\.geojson)|history-data\/[^/]+\.geojson)$/)?.[0];
     if(!asset)throw new Error(`Unexpected map asset: ${url}`);
     return{ok:true,json:async()=>readJson(asset)} as unknown as Response;
   }));
@@ -34,18 +33,22 @@ async function waitForLayers():Promise<void>{
 }
 
 describe('Japan historical map slices and five-capitals/seven-circuits overlay',()=>{
-  it('preserves the exact 47-piece atlas, Okinawa inset, fullscreen arrow, and compact six-slice timeline',()=>{
+  it('preserves the exact 47-piece atlas, Okinawa inset, fullscreen arrow, and compact six-slice timeline',async()=>{
+    await waitForLayers();
     const svg=root.querySelector<SVGSVGElement>('.hm-svg')!;
     const pieces=Array.from(svg.querySelectorAll<SVGGElement>('.hm-prefecture'));
     expect(pieces).toHaveLength(47);
     for(const pref of PREFECTURES){
       const shape=svg.querySelector<SVGPathElement>(`.hm-prefecture[data-code="${pref.code}"] .hm-pref-shape`)!;
-      expect(shape.getAttribute('d')).toBe(PREF_GEOMETRY[pref.code].d);
+      expect(shape.getAttribute('d')).toBe(svg.querySelector<SVGPathElement>(`.hm-current-boundary[data-code="${pref.code}"]`)?.getAttribute('d'));
       expect(shape.getAttribute('fill')).toBe('#d3ded5');
       expect(shape.hasAttribute('stroke')).toBe(false);
     }
-    expect(svg.querySelector('#hm-okinawa-inset-clip path')?.getAttribute('d')).toBe(PREF_GEOMETRY['47'].d);
-    expect(svg.querySelector('.hm-land-underlay')?.getAttribute('d')).toBe(PREF_COASTLINE);
+    expect(svg.querySelectorAll('#hm-mainland-clip path')).toHaveLength(46);
+    expect(svg.querySelector('#hm-okinawa-inset-clip path')?.getAttribute('d')).toBe(svg.querySelector('.hm-prefecture[data-code="47"] .hm-pref-shape')?.getAttribute('d'));
+    expect(svg.querySelector('.hm-land-underlay')?.getAttribute('d')).not.toBe('');
+    expect(svg.querySelectorAll('.hm-coastline')).toHaveLength(2);
+    expect(svg.querySelector('.hm-coastline')?.getAttribute('d')).toBeTruthy();
     expect(svg.querySelector('.leaflet-tile-pane, .leaflet-control-attribution, image')).toBeNull();
     const fullscreen=root.querySelector<HTMLButtonElement>('.wh-fullscreen')!;
     expect(fullscreen.hasAttribute('data-icon-only')).toBe(true);
@@ -79,6 +82,38 @@ describe('Japan historical map slices and five-capitals/seven-circuits overlay',
     expect(svg.querySelector('.hm-current-boundary[data-code="20"]')?.getAttribute('fill')).not.toBe('none');
   });
 
+  it('keeps one 2019 modern coastline and land mask across every year and the five-circuits view',async()=>{
+    await waitForLayers();
+    const svg=root.querySelector<SVGSVGElement>('.hm-svg')!;
+    const mask=()=>Array.from(svg.querySelectorAll<SVGPathElement>('#hm-mainland-clip path')).map(path=>path.getAttribute('d'));
+    const coast=()=>Array.from(svg.querySelectorAll<SVGPathElement>('.hm-coastline')).map(path=>path.getAttribute('d'));
+    const base=svg.querySelector<SVGPathElement>('.hm-land-underlay')!.getAttribute('d');
+    const initialMask=mask(),initialCoast=coast();
+    expect(initialMask).toHaveLength(46);
+    expect(initialCoast).toHaveLength(2);
+    expect(svg.querySelector('.hm-old-shapes')?.getAttribute('clip-path')).toBe('url(#hm-mainland-clip)');
+    expect(svg.querySelector('.hm-old-borders')?.getAttribute('clip-path')).toBe('url(#hm-mainland-clip)');
+    for(const year of ['bakumatsu','1868','1920','1950','2000','2019']){
+      root.querySelector<HTMLButtonElement>(`[data-year="${year}"]`)!.click();
+      expect(mask()).toEqual(initialMask);
+      expect(coast()).toEqual(initialCoast);
+      expect(svg.querySelector('.hm-land-underlay')?.getAttribute('d')).toBe(base);
+    }
+    for(const year of ['1920','1950','2000']){
+      expect(svg.querySelector(`.hm-static-${year} .hm-slice-boundary[data-code="47"]`)?.getAttribute('clip-path')).toBe('url(#hm-okinawa-inset-clip)');
+      expect(svg.querySelector(`.hm-static-${year} .hm-static-borders .hm-boundary-network`)).not.toBeNull();
+      expect(svg.querySelector(`.hm-static-${year} .hm-slice-boundary[data-code="01"]`)?.getAttribute('clip-path')).toBe('url(#hm-mainland-clip)');
+    }
+    root.querySelector<HTMLButtonElement>('[data-year="bakumatsu"]')!.click();
+    expect(svg.querySelector('.hm-old-boundary[data-name="北海道"]')).toBeNull();
+    expect(svg.querySelector('.hm-prefecture[data-code="01"] .hm-pref-shape')?.getAttribute('fill')).toBe('#d3ded5');
+    root.querySelector<HTMLButtonElement>('[data-year="1868"]')!.click();
+    expect(svg.querySelector('.hm-static-1868 .hm-slice-boundary[data-code="01"]')).toBeNull();
+    root.querySelector<HTMLButtonElement>('[data-map-view="roads"]')!.click();
+    expect(mask()).toEqual(initialMask);
+    expect(coast()).toEqual(initialCoast);
+  });
+
   it('makes the ancient road/circuit grouping explicit while retaining individual country outlines and labels',async()=>{
     await waitForLayers();
     const fill=(name:string)=>root.querySelector(`.hm-old-boundary[data-name="${name}"]`)!.getAttribute('fill');
@@ -103,9 +138,16 @@ describe('Japan historical map slices and five-capitals/seven-circuits overlay',
     expect(root.querySelector('.hm-road-list')?.textContent).toContain('壹岐、對馬');
     const routeFills=new Set(Array.from(root.querySelectorAll<SVGPathElement>('.hm-old-boundary')).map(p=>p.getAttribute('fill')));
     expect(routeFills.size).toBe(8);
-    const routeLabels=Array.from(root.querySelectorAll<SVGTextElement>('.hm-road-label'));
-    expect(routeLabels).toHaveLength(8);
-    for(const label of routeLabels){expect(label.getAttribute('transform')).toBeNull();expect(label.textContent).toBeTruthy();}
+    expect(root.querySelectorAll('.hm-road-label, .hm-road-names text')).toHaveLength(0);
+    const roadKey=root.querySelector<HTMLElement>('.hm-road-key')!;
+    expect(roadKey.hidden).toBe(false);
+    expect(root.querySelector('.hm-map-frame')?.contains(roadKey)).toBe(true);
+    const legendItems=Array.from(roadKey.querySelectorAll<HTMLElement>('.hm-road-key-item'));
+    expect(legendItems.map(item=>item.textContent?.trim())).toEqual(['五畿','東海道','東山道','北陸道','山陰道','山陽道','南海道','西海道']);
+    const routeKuni:Record<string,string[]>={五畿:['山城','大和','河内','和泉','摂津'],東海道:['伊賀','伊勢','志摩','尾張','三河','遠江','駿河','伊豆','甲斐','相模','武蔵','安房','上総','下総','常陸'],東山道:['近江','美濃','飛騨','信濃','上野','下野','陸奥','出羽'],北陸道:['若狭','越前','加賀','能登','越中','越後','佐渡'],山陰道:['丹波','丹後','但馬','因幡','伯耆','出雲','石見','隠岐'],山陽道:['播磨','美作','備前','備中','備後','安芸','周防','長門'],南海道:['紀伊','淡路','阿波','讃岐','伊予','土佐'],西海道:['筑前','筑後','豊前','豊後','肥前','肥後','日向','大隅','薩摩','壱岐','対馬']};
+    for(const item of legendItems){const name=item.textContent!.trim(),swatch=item.querySelector<HTMLElement>('i')!,country=routeKuni[name][0];expect(swatch.style.getPropertyValue('--road-color')).toBe(fill(country));}
+    expect(root.querySelectorAll('.hm-road-key-item i')).toHaveLength(8);
+    expect(root.querySelector('.hm-map-frame .wh-fullscreen')).not.toBeNull();
     expect(root.querySelectorAll('.hm-old-boundary[data-name="陸奥"]')).toHaveLength(1);
     expect(root.querySelectorAll('.hm-old-boundary[data-name="信濃"]')).toHaveLength(1);
     expect(rows.every(row=>row.querySelector('a[href]'))).toBe(true);
@@ -114,6 +156,7 @@ describe('Japan historical map slices and five-capitals/seven-circuits overlay',
     expect(slider.disabled).toBe(false);
     expect([fill('伊賀'),fill('伊勢')]).toEqual(separateHistory);
     expect(root.querySelector<SVGGElement>('.hm-road-names')?.style.display).toBe('none');
+    expect(root.querySelector<HTMLElement>('.hm-road-key')?.hidden).toBe(true);
   });
 
   it('credits actual data dates, full-country coverage, old-country exclusions, and the 1886 licensing decision',()=>{
@@ -169,7 +212,8 @@ describe('Japan historical map slices and five-capitals/seven-circuits overlay',
     expect(root.querySelector('.wh-fullscreen')?.querySelector('svg')).not.toBeNull();
     const css=readFileSync('src/history-map.css','utf8');
     expect(css).toContain('#30343a');
-    expect(root.querySelector('.hm-static-1920 .hm-slice-boundary')?.getAttribute('stroke')).toBe('#30343a');
+    expect(root.querySelector('.hm-static-1920 .hm-slice-boundary')?.getAttribute('stroke')).toBe('none');
+    expect(root.querySelector('.hm-static-1920 .hm-boundary-network')).not.toBeNull();
   });
 
   it('keeps country and road labels horizontal, collision-aware, and the same screen size while zooming',async()=>{

@@ -25,6 +25,7 @@ const sample = (): LocalGuide => ({
   code: '13', reading: '', capital: '',
   access: { text: '', sourceLabel: '', url: '' },
   population: { persons: 0, asOf: '', sourceLabel: '', url: '' },
+  area: { squareKilometers: 2199.94, asOf: '2026-07-01', sourceLabel: '國土地理院面積調', url: 'https://www.gsi.go.jp/KOKUJYOHO/MENCHO/backnumber/GSI-menseki20260701.pdf', isReferenceValue: true },
   items: Array.from({ length: 5 }, (_, index) => ({
     category: index === 4 ? 'craft' : 'walk', title: `文章 ${index + 1}`, text: `介紹 ${index + 1}`,
     sourceLabel: `官方 ${index + 1}`, url: `https://example.jp/guide-${index + 1}`,

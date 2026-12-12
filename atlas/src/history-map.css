@@ -55,7 +55,7 @@
 .hm-year-buttons button{min-width:0;padding:3px 1px}
 .hm-year-buttons button strong{font-size:clamp(.62rem,1vw,.82rem);white-space:nowrap}
 .hm-year-buttons button span{font-size:.58rem;white-space:nowrap}
-.hm-static-layer .hm-slice-boundary{stroke:#30343a;stroke-width:1.05px;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.hm-static-layer .hm-slice-boundary{stroke:none!important;stroke-width:0;vector-effect:non-scaling-stroke}
 .hm-boundaries-hidden .hm-slice-boundary,.hm-boundaries-hidden .hm-old-boundary,.hm-boundaries-hidden .hm-current-boundary,.hm-boundaries-hidden .hm-boundary-network,.hm-boundaries-hidden .hm-coastline{display:none}
 .hm-labels-hidden .hm-overlay-label{display:none}
 .hm-road-label{fill:#203330;font-weight:800}
@@ -66,6 +66,11 @@
 .hm-year-buttons{grid-template-columns:repeat(7,minmax(0,1fr))}
 .hm-timeline [data-map-view][aria-pressed="true"]{background:#2e665e;border-color:#2e665e;color:#fff}
 .hm-year-range:disabled{opacity:.35;cursor:not-allowed}
+.hm-road-key[hidden]{display:none}
+.hm-road-key{flex:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px 8px;padding:7px 10px;background:#f8f6ef;border-top:1px solid #c0d0c6;color:#263b38}
+.hm-road-key-item{display:flex;align-items:center;gap:6px;min-width:0;font:650 14px/1.25 system-ui,sans-serif;white-space:nowrap}
+.hm-road-key-item i{flex:none;width:16px;height:16px;border:1px solid #34463f;border-radius:2px;background:var(--road-color)}
+.hm-map-frame.is-fullscreen .hm-road-key{padding-bottom:max(7px,env(safe-area-inset-bottom))}
 .hm-roads[hidden],.hm-legend span[hidden]{display:none}
 .hm-roads{padding:14px;background:#f8f6ef;border:1px solid #cecdbb;border-radius:8px}
 .hm-roads h2{font:800 1.18rem/1.35 var(--serif,serif);margin:0 0 8px}
@@ -76,5 +81,6 @@
 .hm-road-item strong{font-size:.95rem}.hm-road-item small{display:block;font-size:.72rem;color:#62756a;font-weight:500}
 .hm-road-item a{color:#315c48;white-space:nowrap;text-decoration:underline;text-underline-offset:3px}
 @media(max-width:640px){.hm-year-buttons{grid-template-columns:repeat(7,minmax(0,1fr))}}
+@media(max-width:640px){.hm-road-key{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px 4px;padding:6px 7px}.hm-road-key-item{font-size:14px;gap:4px}.hm-road-key-item i{width:16px;height:16px}}
 
 @media(max-width:640px){.hm-year-buttons button strong{font-size:.74rem}.hm-year-buttons [data-map-view] strong{font-size:.76rem;line-height:1.15}}

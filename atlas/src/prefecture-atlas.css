@@ -11,9 +11,9 @@
 .pa-svg:focus-visible { outline:3px solid #216293;outline-offset:-3px; }
 .pa-svg .pa-shape-link { cursor:pointer;outline:none;-webkit-tap-highlight-color:rgba(38,78,59,.13); }
 .pa-shape { stroke:none;fill-rule:evenodd; }
-.pa-internal-boundaries,.pa-coastline {fill:none;stroke:#536b5e;stroke-linecap:round;stroke-linejoin:round;pointer-events:none;}
+.pa-internal-boundaries,.pa-coastline {fill:none;stroke:#000;stroke-linecap:round;stroke-linejoin:round;pointer-events:none;}
 .pa-internal-boundaries {stroke-width:.8px;}
-.pa-coastline {stroke-width:1.3px;}
+.pa-coastline {stroke-width:1px;}
 .pa-boundary-layer {pointer-events:none;}
 .pa-svg .pa-shape-link:focus-visible .pa-shape {filter:brightness(.8);}
 @media(hover:hover){.pa-svg .pa-shape-link:hover .pa-shape {filter:brightness(.92);}}

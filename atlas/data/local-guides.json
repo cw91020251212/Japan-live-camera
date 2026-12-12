@@ -5557,7 +5557,7 @@
   },
   "47": {
     "code": "47",
-    "checkedOn": "2026-12-09",
+    "checkedOn": "2026-12-13",
     "reading": "おきなわけん",
     "capital": "那霸市",
     "access": {
@@ -5679,6 +5679,37 @@
         "extraSource": {
           "sourceLabel": "八重山觀光渡輪・碼頭銅像",
           "url": "https://yaeyama.co.jp/news/detail.php?id=156"
+        }
+      },
+      {
+        "category": "walk",
+        "title": "與那國島最西端・西崎",
+        "text": "與那國島位於日本最西端，距台灣約111公里。與那國町觀光協會說，天候條件很合適時，一年偶爾能從西崎遠望台灣山脈；能否看見仍要看當日天氣與海況。",
+        "sourceLabel": "與那國町觀光協會｜西崎",
+        "url": "https://welcome-yonaguni.jp/guide/426/",
+        "checkedOn": "2026-12-13",
+        "destination": true
+      },
+      {
+        "category": "history",
+        "title": "《Dr.コトー診療所》開放拍攝片場",
+        "text": "日劇《Dr.コトー診療所》與2022年電影在與那國島取景，島上保留劇中的診療所開放片場，至今仍可入內參觀。可把它排進與那國島行程，出發前先查看觀光協會的開放資訊。",
+        "sourceLabel": "與那國町觀光協會｜診療所開放片場",
+        "url": "https://welcome-yonaguni.jp/guide/458/",
+        "checkedOn": "2026-12-13",
+        "destination": true
+      },
+      {
+        "category": "history",
+        "title": "與那國海底地形潛點與「海底城」傳說",
+        "text": "與那國島周邊的海底地形可參加潛水或半潛水觀光船行程近看，常以「海底遺跡」稱呼，階梯狀岩面也流傳「海底城」傳說。地質學者與支持古代人工作用者有不同判讀，尚未證實為古代城市；當作神秘海底地景與傳說欣賞最合適。出航會受海況影響，須先確認當日安排。",
+        "sourceLabel": "與那國町觀光協會｜潛水服務",
+        "url": "https://welcome-yonaguni.jp/guide/1318/",
+        "checkedOn": "2026-12-13",
+        "destination": true,
+        "extraSource": {
+          "sourceLabel": "National Geographic｜遺址成因的不同觀點",
+          "url": "https://www.nationalgeographic.com/history/article/yonaguni-jima-japan-underwater-city"
         }
       }
     ]

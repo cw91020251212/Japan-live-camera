@@ -60,6 +60,10 @@ describe('synchronous vector camera basemap',()=>{
     expect(container.querySelectorAll('.leaflet-interactive')).toHaveLength(0);
     const fills=new Set(Array.from(container.querySelectorAll('.ma-camera-land')).map(el=>el.getAttribute('fill')));
     expect(fills.size).toBeGreaterThan(2);
+    for(const path of Array.from(container.querySelectorAll<SVGPathElement>('.ma-camera-land'))){
+      expect(path.getAttribute('stroke')).toBe('#000000');
+      expect(path.getAttribute('stroke-width')).toBe('0.4');
+    }
   });
   it('shows useful default Miyazaki names even without any camera layers',()=>{
     centerMiyazaki();basemap=mountCameraBasemap(map,'45',false);
@@ -77,7 +81,8 @@ describe('synchronous vector camera basemap',()=>{
   it('hides only coarse selected geometry on detail success and restores its teal highlight',()=>{
     centerMiyazaki();basemap=mountCameraBasemap(map,'45',false);
     const selected=container.querySelector('.ma-camera-land.is-selected')!;
-    expect(selected.getAttribute('stroke')).toBe('#006d72');expect(selected.getAttribute('fill')).toBe('#c8e7df');
+    expect(selected.getAttribute('stroke')).toBe('#006d72');expect(selected.getAttribute('stroke-width')).toBe('2.75');
+    expect(selected.getAttribute('fill')).toBe('#c8e7df');
     const other=container.querySelector('.ma-camera-land:not(.is-selected)')!;
     expect(other.getAttribute('fill')).toBe('#fcfcf8');
     basemap.setSelectedDetail(true);expect(container.querySelectorAll('.ma-camera-land')).toHaveLength(46);

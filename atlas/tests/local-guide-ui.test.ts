@@ -20,6 +20,7 @@ const photo = { url: '/photos/sample.webp', alt: '原有實景照片', credit: '
 const sample = (): LocalGuide => ({
   code: '13', reading: 'とうきょうと', capital: '新宿區',
   population: { persons: 14000000, asOf: '2025-10-01', sourceLabel: '人口統計原表', url: 'https://example.jp/population' },
+  area: { squareKilometers: 2199.94, asOf: '2026-07-01', sourceLabel: '國土地理院面積調', url: 'https://www.gsi.go.jp/KOKUJYOHO/MENCHO/backnumber/GSI-menseki20260701.pdf', isReferenceValue: true },
   access: { text: '從機場搭鐵路前往市中心，再轉乘當地路線。', sourceLabel: '官方交通指南', url: 'https://example.jp/access' },
   items: ['food', 'history', 'walk', 'festival', 'season', 'food', 'craft', 'castle', 'history', 'people', 'walk'].map((category, index) => ({
     category, title: `樣本特色 ${index + 1}`, text: `這是第 ${index + 1} 則簡短地方介紹。`, sourceLabel: `樣本來源 ${index + 1}`, url: `https://example.jp/item-${index + 1}`,
@@ -41,6 +42,16 @@ afterEach(() => { root.remove(); document.documentElement.removeAttribute('data-
 function render(guide = sample()): HTMLElement { const result = renderLocalGuide(pref, guide)!; root.append(result); return result; }
 
 describe('local guide visitor UI', () => {
+  it('shows area, official baseline and asterisk explanation for reference values', () => {
+    render();
+    const row = Array.from(root.querySelectorAll<HTMLElement>('.lg-fact')).find(item => item.querySelector('.lg-fact-label')?.textContent === '面積')!;
+    expect(row.textContent).toContain('2,199.94 km²＊');
+    expect(row.textContent).toContain('平方公里');
+    expect(row.textContent).toContain('2026-07-01');
+    expect(row.textContent).toContain('縣界未定區域');
+    expect(row.querySelector('a')?.href).toBe('https://www.gsi.go.jp/KOKUJYOHO/MENCHO/backnumber/GSI-menseki20260701.pdf');
+    expect(row.querySelector('a')?.target).toBe('_blank');
+  });
   it('shows the first three curated items in full with sources beside each item', () => {
     render();
     const visible = Array.from(root.querySelectorAll('.lg-highlight-list .lg-item'));
@@ -143,7 +154,9 @@ describe('local guide visitor UI', () => {
     expect(root.textContent).toContain('<script>alert(1)</script>');
     expect(root.textContent).not.toContain('樣本特色 2');
     expect(root.textContent).not.toContain('樣本特色 3');
-    expect(root.querySelector('.lg-measurement, .lg-arrival')).toBeNull();
+    expect(Array.from(root.querySelectorAll('.lg-fact')).find(row => row.querySelector('.lg-fact-label')?.textContent === '人口')).toBeUndefined();
+    expect(Array.from(root.querySelectorAll('.lg-fact')).find(row => row.querySelector('.lg-fact-label')?.textContent === '面積')?.querySelector('a')?.href).toBe('https://www.gsi.go.jp/KOKUJYOHO/MENCHO/backnumber/GSI-menseki20260701.pdf');
+    expect(root.querySelector('.lg-arrival')).toBeNull();
     for (const url of ['http://example.jp', '//example.jp', 'data:text/html,a', 'https://user@example.jp', 'https://example.jp\\evil', 'https://example.jp/\n', '']) expect(localGuideHttpsUrl(url)).toBeNull();
     expect(localGuideHttpsUrl('https://example.jp/path?q=1')).toBe('https://example.jp/path?q=1');
   });
@@ -155,7 +168,7 @@ describe('local guide visitor UI', () => {
     Object.freeze(guide.population); Object.freeze(guide.access); Object.freeze(guide);
     expect(() => render(guide)).not.toThrow();
     expect(JSON.stringify(guide)).toBe(original);
-    expect(root.querySelector('.lg-measurement')).toBeNull();
+    expect(Array.from(root.querySelectorAll('.lg-fact')).find(row => row.querySelector('.lg-fact-label')?.textContent === '人口')?.querySelector('.lg-measurement') ?? null).toBeNull();
   });
 
   it('omits absent or mismatched data', () => {

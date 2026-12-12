@@ -73,8 +73,8 @@ export function mountCameraBasemap(map:L.Map,selectedCode:string|undefined,large
       const properties = feature!.properties as LandProperties;
       const selected = properties.code===selectedCode;
       return {className:`ma-camera-land${selected?' is-selected':''}`,interactive:false,
-        color:selected?'#006d72':selectedCode?'#aebdb9':'#819d96',
-        weight:selected?2.75:1,opacity:1,
+        color:selected?'#006d72':'#000000',
+        weight:selected?2.75:0.4,opacity:1,
         fillColor:selected?'#c8e7df':selectedCode?'#fcfcf8':palette[properties.color] ?? palette[0],
         fillOpacity:1,lineCap:'round',lineJoin:'round'};
     },

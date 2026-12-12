@@ -52,7 +52,7 @@ app.innerHTML=`<header class="site-header ${compactHeader?'map-site-header':'hom
   ${compactHeader?`<span class="map-header-place" aria-label="${mapPage?'目前地圖':(castlePage||mountainPage)?'目前專題':'目前地方'}：${mapLabel||placeLabel}">${mapLabel||placeLabel}</span>`:readingButton}
   ${shareButtonMarkup}
   <button type="button" class="${compactHeader?'map-menu-trigger':'home-menu-trigger'}" aria-expanded="false" aria-controls="${compactHeader?'map-navigation':'home-navigation'}">選單</button>
-  <div class="nav-row" id="${compactHeader?'map-navigation':'home-navigation'}"><nav aria-label="主要導覽"><a href="/" class="${route.kind==='home'?'active':''}" ${route.kind==='home'?'aria-current="page"':''}>${icon('compass',20)} <span>地方探索</span></a><a href="/map/all" aria-label="LIVE CAM 全國鏡頭地圖" class="${route.kind==='map'?'active':''}" ${route.kind==='map'&&route.region==='all'?'aria-current="page"':''}>${icon('video',24)} <span><span lang="en">LIVE CAM</span> 鏡頭地圖</span></a><a href="/heritage/" class="${route.kind==='heritage'?'active':''}" ${route.kind==='heritage'?'aria-current="page"':''}><span>世界遺產地圖</span></a><a href="${import.meta.env.BASE_URL}history/" class="${historyPage?'active':''}" ${historyPage?'aria-current="page"':''}><span>日本歷史疆界</span></a><a href="${import.meta.env.BASE_URL}mountains/" class="${mountainPage?'active':''}" ${mountainPage?'aria-current="page"':''}><span>日本百名山</span></a><a href="${import.meta.env.BASE_URL}mascots/" class="${route.kind==='mascots'?'active':''}" ${route.kind==='mascots'?'aria-current="page"':''}><span>吉祥物目錄</span></a><a href="${import.meta.env.BASE_URL}phrasebook/" class="${route.kind==='phrasebook'?'active':''}" ${route.kind==='phrasebook'?'aria-current="page"':''}><span>旅日一句通</span></a>${shareHomeButtonMarkup}</nav>
+  <div class="nav-row" id="${compactHeader?'map-navigation':'home-navigation'}"><nav aria-label="主要導覽"><a href="/" class="${route.kind==='home'?'active':''}" ${route.kind==='home'?'aria-current="page"':''}>${icon('compass',20)} <span>地方探索</span></a><a href="/map/all" aria-label="LIVE CAM 全國鏡頭地圖" class="${route.kind==='map'?'active':''}" ${route.kind==='map'&&route.region==='all'?'aria-current="page"':''}>${icon('video',24)} <span><span lang="en">LIVE CAM</span> 鏡頭地圖</span></a><a href="/heritage/" class="${route.kind==='heritage'?'active':''}" ${route.kind==='heritage'?'aria-current="page"':''}><span>世界遺產地圖</span></a><a href="${import.meta.env.BASE_URL}history/" class="${historyPage?'active':''}" ${historyPage?'aria-current="page"':''}><span>日本歷史疆界</span></a><a href="${import.meta.env.BASE_URL}mountains/" class="${mountainPage?'active':''}" ${mountainPage?'aria-current="page"':''}><span>日本百名山</span></a><a href="${import.meta.env.BASE_URL}mascots/" class="${route.kind==='mascots'?'active':''}" ${route.kind==='mascots'?'aria-current="page"':''}><span>吉祥物目錄</span></a><a href="${import.meta.env.BASE_URL}phrasebook/" class="${route.kind==='phrasebook'?'active':''}" ${route.kind==='phrasebook'?'aria-current="page"':''}><span>旅日一句通</span></a>${shareHomeButtonMarkup}<button type="button" class="trip-trigger" aria-haspopup="dialog">行前資料</button><details class="holiday-folder"><summary>日本公眾假期</summary><a href="https://www8.cao.go.jp/chosei/shukujitsu/gaiyou.html" target="_blank" rel="noopener noreferrer">日本內閣府：國民祝日（按年更新）</a></details></nav>
   ${compactHeader?readingButton:''}
   <button type="button" class="guide-trigger" aria-label="使用指南" aria-haspopup="dialog">${icon('book',20)} <span>指南</span></button></div>
 </div></header><main id="main" class="${mapPage||mountainPage?'map-main':castlePage?'castle-main':placePage?'place-main':'home-main'}${route.kind==='phrasebook'?' phrasebook-main':''}" tabindex="-1"></main>
@@ -64,6 +64,7 @@ ${mapPage||mountainPage?'':siteFooter}
 <details><summary>哪些畫面不是即時？</summary><p>首頁相簿、地方照片與 YouTube 影片封面都不是即時畫面。360° 街景是 Google Maps 過往拍下的全景；部分地點沒有街景。</p></details>
 <details class="guide-privacy"><summary>私隱與播放器載入</summary><p>本站整理公開鏡頭，不儲存直播影像。影片及相片由原站提供。</p><p>瀏覽 YouTube 鏡頭時，瀏覽器會向 YouTube 取得影片封面。只有按「開啟播放器」才載入站內播放器；沒有封面仍可到原站觀看。</p></details>
 <details class="guide-memory"><summary>這部裝置的紀錄</summary></details>
+<details class="guide-trip"><summary>行前資料</summary><p>出發前可查閱以下官方資料；大型活動及選舉的安排請再確認實際地區與日期。</p><ul><li><a href="https://www8.cao.go.jp/chosei/shukujitsu/gaiyou.html" target="_blank" rel="noopener noreferrer">日本內閣府：國民祝日（按年更新）</a></li><li><a href="https://www.japan.travel/en/events/" target="_blank" rel="noopener noreferrer">日本政府觀光局 JNTO：Japan Events（節慶與大型活動）</a></li><li><a href="https://www.soumu.go.jp/senkyo/senkyo_s/data/" target="_blank" rel="noopener noreferrer">日本總務省：選舉資料</a></li><li><a href="https://www.soumu.go.jp/senkyo/senkyo_s/links/senkan/index.html" target="_blank" rel="noopener noreferrer">日本總務省：47 都道府縣選舉管理委員會</a></li></ul></details>
 <details class="guide-sources"><summary>鏡頭資料與攝影出處</summary><p><a href="/photo-credits.html">所有照片的來源與授權</a></p><p>本目錄沿用 Japan-live-camera 整理的<a href="https://github.com/w16y/opendata-livecamera-jp" target="_blank" rel="noopener noreferrer">日本公開鏡頭資料</a>。沒有座標的官方網站另列於各地方。數目來自目錄，非在線狀態。</p></details>
 ${mapPage?`<p class="edition-map-byline">${byline}</p>`:''}</div></dialog>`;
 
@@ -84,8 +85,10 @@ if(menu){
   const exploreLink=navigation.querySelector<HTMLAnchorElement>('a')!;
   const mobile=window.matchMedia(compactHeader?'(max-width: 768px)':'(max-width: 760px)');
   let expanded=false;
+  const holidayFolder=navigation.querySelector<HTMLDetailsElement>('.holiday-folder');
   const setExpanded=(open:boolean,restoreFocus=false)=>{
     expanded=mobile.matches&&open;
+    if(mobile.matches&&!expanded&&holidayFolder)holidayFolder.open=false;
     menu.setAttribute('aria-expanded',String(expanded));
     navigation.hidden=mobile.matches&&!expanded;
     exploreLink.setAttribute('href',route.kind==='home'&&mobile.matches?'#regions':indexHref);
@@ -127,12 +130,14 @@ if(compactHeader)document.getElementById('reading-options')?.addEventListener('c
 const modal=document.querySelector<HTMLDialogElement>('.guide')!;
 const sources=modal.querySelector<HTMLDetailsElement>('.guide-sources')!;
 let opener:HTMLElement|null=null;
-document.querySelectorAll<HTMLButtonElement>('.guide-trigger,.sources-trigger').forEach(b=>b.addEventListener('click',()=>{
-  const fromMobileMenu=b.classList.contains('guide-trigger')&&menu.getAttribute('aria-expanded')==='true';
+document.querySelectorAll<HTMLButtonElement>('.guide-trigger,.sources-trigger,.trip-trigger').forEach(b=>b.addEventListener('click',()=>{
+  const fromMobileMenu=(b.classList.contains('guide-trigger')||b.classList.contains('trip-trigger'))&&menu.getAttribute('aria-expanded')==='true';
   opener=b;
   closeMenu?.(fromMobileMenu);
   if(b.classList.contains('sources-trigger'))sources.open=true;
-  modal.showModal();if(b.classList.contains('sources-trigger'))sources.querySelector('summary')?.focus();
+  const trip=modal.querySelector<HTMLDetailsElement>('.guide-trip')!;
+  if(b.classList.contains('trip-trigger'))trip.open=true;
+  modal.showModal();if(b.classList.contains('sources-trigger'))sources.querySelector('summary')?.focus();else if(b.classList.contains('trip-trigger'))trip.querySelector('summary')?.focus();
 }));
 modal.querySelector<HTMLButtonElement>('.guide-close')!.onclick=()=>modal.close();
 modal.onclick=e=>{if(e.target===modal)modal.close();};

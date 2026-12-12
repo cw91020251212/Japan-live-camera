@@ -11,6 +11,57 @@ body:has(.home-main, .place-main) {
   border-bottom-color: #c7c7be;
 }
 .site-header .brand b { color: #203749; }
+.site-header nav .trip-trigger {
+  display: inline-flex;
+  align-items: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #63675e;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.site-header nav .trip-trigger:hover,
+.site-header nav .trip-trigger:focus-visible { color: var(--red); }
+.site-header nav .holiday-folder {
+  position: relative;
+  color: #63675e;
+  font-size: 14px;
+  font-weight: 600;
+}
+.site-header nav .holiday-folder summary {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+.site-header nav .holiday-folder summary:hover,
+.site-header nav .holiday-folder summary:focus-visible { color: var(--red); }
+.site-header nav .holiday-folder > a {
+  display: block;
+  padding: .65rem .8rem;
+  color: #203749;
+  background: #fbfaf6;
+  border: 1px solid #c7c7be;
+  border-radius: 6px;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+@media (min-width: 761px) {
+  .site-header nav .holiday-folder[open] > a {
+    position: absolute;
+    z-index: 20;
+    top: 100%;
+    left: 0;
+    box-shadow: 0 5px 16px rgb(25 42 48 / 16%);
+  }
+}
+@media (max-width: 760px) {
+  .site-header nav .holiday-folder { width: 100%; }
+  .site-header nav .holiday-folder > a { margin: 0 0 .5rem 1rem; white-space: normal; }
+}
 @media (min-width: 761px) {
   .site-header .brand b { font-size: 1.36rem; }
 }

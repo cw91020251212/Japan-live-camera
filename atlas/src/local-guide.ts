@@ -224,6 +224,15 @@ export function renderLocalGuide(pref: Prefecture, guide: LocalGuide, existingSo
     const value = fact('人口', `${new Intl.NumberFormat('zh-TW').format(population.persons)} 人`);
     value.append(node('span', 'lg-measurement', `統計日期：${clean(population.asOf)}`), source(clean(population.sourceLabel), populationUrl));
   }
+  const area = guide.area;
+  const areaUrl = localGuideHttpsUrl(area?.url);
+  if (area && Number.isFinite(area.squareKilometers) && area.squareKilometers > 0
+    && Math.abs(Math.round(area.squareKilometers * 100) - area.squareKilometers * 100) <= 1e-7
+    && clean(area.asOf) && clean(area.sourceLabel) && areaUrl) {
+    const value = fact('面積', `${new Intl.NumberFormat('zh-TW', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(area.squareKilometers)} km²${area.isReferenceValue ? '＊' : ''}`);
+    value.append(node('span', 'lg-measurement', `平方公里 · 基準日：${clean(area.asOf)}`), source(clean(area.sourceLabel), areaUrl));
+    if (area.isReferenceValue) value.append(node('span', 'lg-measurement', '＊參考值：含縣界未定區域。'));
+  }
   if (definition.childElementCount) facts.append(factsHeading, definition);
   const access = guide.access;
   const accessUrl = localGuideHttpsUrl(access?.url);

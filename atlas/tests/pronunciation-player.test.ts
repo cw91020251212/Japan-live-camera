@@ -200,6 +200,7 @@ const pref: Prefecture = { code: '13', ja: '東京都', zh: '東京都', regionI
 const guide = (): LocalGuide => ({
   code: '13', reading: 'とうきょうと', capital: '新宿區',
   population: { persons: 14000000, asOf: '2025-10-01', sourceLabel: '統計', url: 'https://example.jp/population' },
+  area: { squareKilometers: 2199.94, asOf: '2026-07-01', sourceLabel: '國土地理院面積調', url: 'https://www.gsi.go.jp/KOKUJYOHO/MENCHO/backnumber/GSI-menseki20260701.pdf', isReferenceValue: true },
   access: { text: '交通說明', sourceLabel: '交通', url: 'https://example.jp/access' },
   items: ['地方中文一', '地方中文二', '地方中文三', '地方中文四'].map(title => ({ category: 'food', title, text: `${title}介紹`, sourceLabel: '官方來源', url: 'https://example.jp/item' })),
 });

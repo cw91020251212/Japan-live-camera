@@ -26,6 +26,7 @@ const photo = { url: '/photos/sample.webp', alt: '原有實景照片', credit: '
 const sample = (): LocalGuide => ({
   code: '13', reading: 'とうきょうと', capital: '新宿區',
   population: { persons: 14000000, asOf: '2025-10-01', sourceLabel: '人口原表', url: 'https://example.jp/population' },
+  area: { squareKilometers: 2199.94, asOf: '2026-07-01', sourceLabel: '國土地理院面積調', url: 'https://www.gsi.go.jp/KOKUJYOHO/MENCHO/backnumber/GSI-menseki20260701.pdf', isReferenceValue: true },
   access: { text: '搭鐵路前往市中心。', sourceLabel: '官方交通', url: 'https://example.jp/access' },
   items: ['food', 'history', 'walk', 'festival', 'season', 'craft'].map((category, index) => ({
     category, title: `樣本特色 ${index + 1}`, text: `地方介紹 ${index + 1}。`, sourceLabel: `來源 ${index + 1}`, url: `https://example.jp/item-${index + 1}`,
