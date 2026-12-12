@@ -33,6 +33,8 @@ export const SCENES: Scene[] = [
     id: 'airport', title: '機場與入境', phrases: [
       phrase('checkin-counter', 'チェックインカウンターはどこですか。', 'チェックインカウンターはどこですか。', 'chekkuin kauntaa wa doko desu ka', '登機報到櫃位在哪裡？'),
       phrase('boarding-gate', '搭乗口はどこですか。', 'とうじょうぐちはどこですか。', 'toujouguchi wa doko desu ka', '登機閘口在哪裡？'),
+      phrase('duty-free-counter', '免税カウンターはどこですか。', 'めんぜいカウンターはどこですか。', 'menzei kauntaa wa doko desu ka', '免稅櫃檯在哪裡？'),
+      phrase('directions-to-duty-free-counter', '免税カウンターへはどう行けばいいですか。', 'めんぜいカウンターへはどういけばいいですか。', 'menzei kauntaa e wa dou ikeba ii desu ka', '請問免稅櫃檯怎麼走？'),
       phrase('check-baggage', 'この荷物を預けたいです。', 'このにもつをあずけたいです。', 'kono nimotsu o azuketai desu', '我想托運這件行李。'),
       phrase('transfer', '乗り継ぎがあります。', 'のりつぎがあります。', 'noritsugi ga arimasu', '我需要轉機。'),
       phrase('immigration', '入国審査はどこですか。', 'にゅうこくしんさはどこですか。', 'nyuukoku shinsa wa doko desu ka', '入境審查在哪裡？'),
@@ -145,6 +147,8 @@ export const SCENES: Scene[] = [
       phrase('feel-sick', '気分が悪いです。', 'きぶんがわるいです。', 'kibun ga warui desu', '我不舒服。'),
       phrase('headache', '頭が痛いです。', 'あたまがいたいです。', 'atama ga itai desu', '我頭痛。'),
       phrase('stomachache', 'お腹が痛いです。', 'おなかがいたいです。', 'onaka ga itai desu', '我肚子痛。'),
+      phrase('sore-throat', '喉が痛いです。', 'のどがいたいです。', 'nodo ga itai desu', '我喉嚨痛。'),
+      phrase('eye-pain', '目が痛いです。', 'めがいたいです。', 'me ga itai desu', '我眼睛痛。'),
       phrase('fever', '熱があります。', 'ねつがあります。', 'netsu ga arimasu', '我發燒了。'),
       phrase('point-pain', 'ここが痛いです。', 'ここがいたいです。', 'koko ga itai desu', '這裡痛。（可同時指著不舒服的位置）'),
       phrase('ambulance', '救急車を呼んでください。', 'きゅうきゅうしゃをよんでください。', 'kyuukyuusha o yonde kudasai', '請幫我叫救護車。'),
@@ -241,15 +245,37 @@ export const FOOD_AVOID_OPTIONS: FoodOption[] = [
 ];
 
 export const FOOD_REPLACEMENT_OPTIONS: FoodOption[] = [
+  {ja: '鶏肉', kana: 'とりにく', romaji: 'toriniku', zh: '雞肉'},
+  {ja: '豚肉', kana: 'ぶたにく', romaji: 'butaniku', zh: '豬肉'},
+  {ja: '牛肉', kana: 'ぎゅうにく', romaji: 'gyuuniku', zh: '牛肉'},
   {ja: '野菜', kana: 'やさい', romaji: 'yasai', zh: '蔬菜'},
+  {ja: 'パン', kana: 'ぱん', romaji: 'pan', zh: '麵包'},
+  {ja: '麺類', kana: 'めんるい', romaji: 'menrui', zh: '麵條'},
+  {ja: 'ご飯', kana: 'ごはん', romaji: 'gohan', zh: '米飯'},
   {ja: '豆腐', kana: 'とうふ', romaji: 'toufu', zh: '豆腐'},
   {ja: 'きのこ', kana: 'きのこ', romaji: 'kinoko', zh: '菇類'},
   {ja: '豆類', kana: 'まめるい', romaji: 'mamerui', zh: '豆類'},
-  {ja: '鶏肉', kana: 'とりにく', romaji: 'toriniku', zh: '雞肉'},
-  {ja: '牛肉', kana: 'ぎゅうにく', romaji: 'gyuuniku', zh: '牛肉'},
   {ja: '魚', kana: 'さかな', romaji: 'sakana', zh: '魚'},
   {ja: '魚介類', kana: 'ぎょかいるい', romaji: 'gyokairui', zh: '海鮮'},
-  {ja: 'しっかり火を通した料理', kana: 'しっかりひをとおしたりょうり', romaji: 'shikkari hi o tooshita ryouri', zh: '充分煮熟的食物'},
+];
+
+export type FoodCookOption = {
+  id: 'any' | 'raw' | 'cooked' | 'well-done';
+  zh: string;
+  ja: string;
+  kana: string;
+  romaji: string;
+  actionJa: string;
+  actionKana: string;
+  actionRomaji: string;
+  actionZh: string;
+};
+
+export const FOOD_COOK_OPTIONS: FoodCookOption[] = [
+  {id: 'any', zh: '不指定熟度', ja: '不限', kana: 'ふつう', romaji: 'futsuu', actionJa: '', actionKana: '', actionRomaji: '', actionZh: ''},
+  {id: 'raw', zh: '生（生食）', ja: '生', kana: 'なま', romaji: 'nama', actionJa: '生で出していただけますか。', actionKana: 'なまでだしていただけますか。', actionRomaji: 'nama de dashite itadakemasu ka', actionZh: '以生食方式上桌'},
+  {id: 'cooked', zh: '熟（請煮熟）', ja: '火を通す', kana: 'ひをとおす', romaji: 'hi o toosu', actionJa: '火を通していただけますか。', actionKana: 'ひをとおしていただけますか。', actionRomaji: 'hi o tooshite itadakemasu ka', actionZh: '加熱煮熟'},
+  {id: 'well-done', zh: '充分煮熟', ja: 'しっかり火を通す', kana: 'しっかりひをとおす', romaji: 'shikkari hi o toosu', actionJa: 'しっかり火を通していただけますか。', actionKana: 'しっかりひをとおしていただけますか。', actionRomaji: 'shikkari hi o tooshite itadakemasu ka', actionZh: '充分煮熟'},
 ];
 
 export const DRINK_COUNTS = [
