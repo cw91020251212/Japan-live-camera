@@ -205,13 +205,27 @@ export function mountHistory(root: HTMLElement): void {
   const controller=new AbortController();
   let year=1868, currentReady=false, currentFailed=false, domainLoading=false, domainReady=false;
   let oldReady=false, oldFailed=false, width=0,height=0,minK=0,layoutFrame=0;
-  let view:AtlasView={k:1,cx:MAP_FRAME.width/2,cy:MAP_FRAME.height/2};
-  const viewport=bindAtlasViewport(svg,{onChange:(next,continuous)=>{view=next;paint(next,continuous);},onCommit:()=>updateLabels()});
+  let paintFrame=0, pendingView:AtlasView|null=null;
+  const viewport=bindAtlasViewport(svg,{onChange:paint,onCommit:next=>{
+    if(paintFrame){window.cancelAnimationFrame(paintFrame);paintFrame=0;pendingView=null;draw(next);}
+    else updateLabels(next.k);
+  }});
 
-  function paint(next:AtlasView,continuous=false):void {
+  function draw(next:AtlasView):void {
     const tx=width/2-next.cx*next.k,ty=height/2-next.cy*next.k;
-    const draw=()=>world.setAttribute('transform',`matrix(${next.k} 0 0 ${next.k} ${tx} ${ty})`);
-    if(continuous)window.requestAnimationFrame(draw);else draw();
+    world.setAttribute('transform',`matrix(${next.k} 0 0 ${next.k} ${tx} ${ty})`);
+    // Counter-scale names on every painted frame, not just when a gesture ends.
+    updateLabels(next.k);
+  }
+  function paint(next:AtlasView,continuous=false):void {
+    if(!continuous){
+      if(paintFrame)window.cancelAnimationFrame(paintFrame);
+      paintFrame=0;pendingView=null;draw(next);return;
+    }
+    pendingView=next;
+    if(!paintFrame)paintFrame=window.requestAnimationFrame(()=>{
+      paintFrame=0;const latest=pendingView;pendingView=null;if(latest)draw(latest);
+    });
   }
   function scheduleLayout(force=false):void {
     if(layoutFrame)window.cancelAnimationFrame(layoutFrame);
@@ -230,8 +244,8 @@ export function mountHistory(root: HTMLElement): void {
     updateLabels();
   }
   function blend():number{return Math.max(0,Math.min(1,(year-1868)/(2019-1868)));}
-  function updateLabels():void {
-    const k=viewport.getView().k,zoom=k/Math.max(minK,0.001);
+  function updateLabels(k=viewport.getView().k):void {
+    const zoom=k/Math.max(minK,0.001);
     const amount=blend(),oldEra=amount<0.5;
     const showOld=oldReady&&oldToggle.checked&&oldEra;
     const showCurrent=currentReady&&currentToggle.checked&&!oldEra;
@@ -286,7 +300,7 @@ export function mountHistory(root: HTMLElement): void {
   range.addEventListener('input',()=>updateYear(Number(range.value)));
   yearButtons.forEach(button=>button.addEventListener('click',()=>updateYear(Number(button.dataset.year))));
   oldToggle.addEventListener('change',updateBlend);currentToggle.addEventListener('change',updateBlend);
-  labelToggle.addEventListener('change',updateLabels);
+  labelToggle.addEventListener('change',()=>updateLabels());
   domainToggle.addEventListener('change',()=>{
     updateBlend();
     if(domainToggle.checked&&!domainReady&&!domainLoading)void loadDomains();
@@ -357,7 +371,7 @@ export function mountHistory(root: HTMLElement): void {
   const resize=typeof ResizeObserver!=='undefined'?new ResizeObserver(()=>scheduleLayout()):undefined;
   const onWindowResize=()=>scheduleLayout();
   resize?.observe(svg);window.addEventListener('resize',onWindowResize);
-  const cleanup=()=>{controller.abort();stopFullscreen();resize?.disconnect();viewport.destroy();window.removeEventListener('resize',onWindowResize);if(layoutFrame)window.cancelAnimationFrame(layoutFrame);};
+  const cleanup=()=>{controller.abort();stopFullscreen();resize?.disconnect();viewport.destroy();window.removeEventListener('resize',onWindowResize);if(layoutFrame)window.cancelAnimationFrame(layoutFrame);if(paintFrame)window.cancelAnimationFrame(paintFrame);};
   mounted.set(root,cleanup);
   layout(true);updateYear(year);void loadOld();void loadCurrent();
 }

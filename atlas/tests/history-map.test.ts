@@ -143,6 +143,27 @@ describe('history map reused prefecture atlas and boundary overlays',()=>{
     expect(currentNames.every(label=>label.style.display==='none')).toBe(true);
   });
 
+  it('keeps names at 15px during continuous zoom before the gesture commits',async()=>{
+    await waitForLayers();
+    const svg=root.querySelector<SVGSVGElement>('.hm-svg')!;
+    const world=root.querySelector<SVGGElement>('.hm-world')!;
+    const assertCounterScaled=()=>{
+      const scale=Number(world.getAttribute('transform')!.match(/^matrix\(([^ ]+)/)![1]);
+      for(const label of Array.from(root.querySelectorAll<SVGTextElement>('.hm-overlay-label'))){
+        expect(parseFloat(label.style.fontSize)*scale).toBeCloseTo(15,4);
+        expect(label.getAttribute('transform')).toBeNull();
+        expect(label.querySelector('tspan')).toBeNull();
+      }
+    };
+    for(const year of [1868,2019]){
+      root.querySelector<HTMLButtonElement>(`[data-year="${year}"]`)!.click();
+      svg.dispatchEvent(new WheelEvent('wheel',{deltaY:-500,clientX:100,clientY:100,bubbles:true,cancelable:true}));
+      svg.dispatchEvent(new WheelEvent('wheel',{deltaY:-500,clientX:100,clientY:100,bubbles:true,cancelable:true}));
+      await new Promise<void>(resolve=>window.requestAnimationFrame(()=>resolve()));
+      assertCounterScaled();
+    }
+  });
+
   it('loads the optional partial 1868 domain grouping only when selected',async()=>{
     const toggle=root.querySelector<HTMLInputElement>('[data-domain-layer]')!;
     toggle.checked=true;toggle.dispatchEvent(new Event('change',{bubbles:true}));
