@@ -75,6 +75,12 @@ describe('continuously zoomable prefecture geography',()=>{
     expect(root.querySelector('.pa-coastline')?.getAttribute('d')).toBe(PREF_COASTLINE);
     expect(PREF_COASTLINE.match(/M/g)?.length).toBe(PREF_COASTLINE.match(/Z/g)?.length);
     expect(visible().length).toBeLessThan(47);
+    const underlay=root.querySelector<SVGPathElement>('.pa-land-underlay')!;
+    expect(underlay.getAttribute('d')).toBe(PREF_COASTLINE);
+    expect(underlay.getAttribute('fill-rule')).toBe('evenodd');
+    expect(underlay.getAttribute('stroke')).toBe('none');
+    expect(underlay.getAttribute('pointer-events')).toBe('none');
+    expect(underlay.compareDocumentPosition(root.querySelector('.pa-shape-link')!)&Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(root.querySelector('.pa-name.is-chosen')).toBeNull();
     expect(root.querySelector('.pa-label-layer')!.compareDocumentPosition(root.querySelector('.pa-shape-link')!)&Node.DOCUMENT_POSITION_PRECEDING).toBeTruthy();
     const fullscreen=button('.pa-fullscreen');
@@ -155,7 +161,9 @@ describe('continuously zoomable prefecture geography',()=>{
   });
 
   it('regains the original origin highlight on locate while reset preserves the newly chosen prefecture',()=>{
-    mount('pref=23&area=kanto&find=爱知&unwanted=https://example.com');pick('47');expectSelection('47');
+    mount('pref=23&area=kanto&find=爱知&unwanted=https://example.com');
+    expect(root.querySelector('.pa-land-underlay')?.getAttribute('fill')).toBe('#fff');
+    pick('47');expectSelection('47');
     expect(root.querySelector('.pa-back')!.textContent).toContain('愛知縣');expect(button('.pa-locate').textContent).toContain('愛知縣');
     button('.pa-reset').click();expectSelection('47');expectFit('all');
     button('.pa-locate').click();expectSelection('23');expectFit('23');

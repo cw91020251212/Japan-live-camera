@@ -1,6 +1,7 @@
 import type {Feature, FeatureCollection, LineString, MultiLineString, MultiPolygon, Polygon} from 'geojson';
 import {PREFECTURES, REGIONS} from './regions';
 import {PREF_GEOMETRY, MAP_FRAME, PREF_COASTLINE} from './prefecture-map-geometry';
+import {HISTORY_LAND_UNDERLAYS} from './history-land-underlay';
 import {PREFECTURE_LABELS} from './prefecture-labels';
 import {PREFECTURE_LABEL_FONT,visibleMapLabels} from './map-label-layout';
 import {bindAtlasViewport, type AtlasView} from './atlas-viewport';
@@ -36,8 +37,8 @@ const EQC_X_FACTOR = EARTH_RADIUS * Math.cos(LATITUDE_OF_TRUE_SCALE) /
 // Natural Earth 5.1.1 source archive. They place GeoJSON on the same 680 x 700 atlas.
 const MAINLAND = {scale:0.000384177288, tx:332.726443351015, ty:1961.127488351825};
 const OKINAWA = {scale:0.000312564634, tx:868.747403723149, ty:1504.889727792512};
-const MAINLAND_CLIP = PREFECTURES.filter(pref => pref.code !== '47')
-  .map(pref => `<path d="${PREF_GEOMETRY[pref.code].d}" clip-rule="evenodd"/>`).join('');
+// One dissolved silhouette avoids independent clip edges at prefecture seams.
+const MAINLAND_CLIP = `<path d="${PREF_COASTLINE}" clip-rule="evenodd"/>`;
 const PREFECTURE_CLIPS = PREFECTURES.map(pref =>
   `<clipPath id="hm-clip-${pref.code}" clipPathUnits="userSpaceOnUse"><path d="${PREF_GEOMETRY[pref.code].d}" clip-rule="evenodd"/></clipPath>`).join('');
 
@@ -159,12 +160,12 @@ export function mountHistory(root: HTMLElement): void {
     <div class="hm-workspace">
       <div class="hm-map-column">
         <div class="wh-map-frame hm-map-frame"><svg class="hm-svg" id="hm-interactive-map" role="region" aria-label="日本歷史疆界互動地圖" viewBox="0 0 ${MAP_FRAME.width} ${MAP_FRAME.height}">
-          <defs><clipPath id="hm-mainland-clip" clipPathUnits="userSpaceOnUse">${MAINLAND_CLIP}</clipPath>${PREFECTURE_CLIPS}<clipPath id="hm-okinawa-inset-clip" clipPathUnits="userSpaceOnUse"><rect x="470" y="565" width="186" height="111" rx="4"/></clipPath></defs>
-          <g class="hm-world"><rect class="hm-inset" x="470" y="565" width="186" height="111" rx="4"/>${PREFECTURES.map(pref=>prefectureShape(pref.code)).join('')}
-            <g class="hm-old-layer" aria-hidden="true"><g class="hm-old-shapes" clip-path="url(#hm-mainland-clip)"></g><g class="hm-old-borders" clip-path="url(#hm-mainland-clip)"></g><g class="hm-old-names"></g></g>
+          <defs><clipPath id="hm-mainland-clip" clipPathUnits="userSpaceOnUse">${MAINLAND_CLIP}</clipPath>${PREFECTURE_CLIPS}<clipPath id="hm-okinawa-inset-clip" clipPathUnits="userSpaceOnUse"><path d="${PREF_GEOMETRY['47'].d}" clip-rule="evenodd"/></clipPath></defs>
+          <g class="hm-world"><rect class="hm-inset" x="470" y="565" width="186" height="111" rx="4"/><path class="hm-land-underlay" d="${PREF_COASTLINE}" fill="#d3ded5" fill-rule="evenodd" stroke="none" pointer-events="none" aria-hidden="true"/>${PREFECTURES.map(pref=>prefectureShape(pref.code)).join('')}
+            <g class="hm-old-layer" aria-hidden="true"><g class="hm-old-shapes" clip-path="url(#hm-mainland-clip)"><g class="hm-old-underlays" pointer-events="none">${HISTORY_LAND_UNDERLAYS.map(item=>`<path d="${item.d}" fill="${keyColor(item.name)}" fill-rule="evenodd" stroke="none"/>`).join('')}</g></g><g class="hm-old-borders" clip-path="url(#hm-mainland-clip)"></g><g class="hm-old-names"></g></g>
             <g class="hm-domain-layer" aria-hidden="true"><g class="hm-domain-shapes" clip-path="url(#hm-mainland-clip)"></g><g class="hm-domain-names"></g></g>
-            <g class="hm-current-layer" aria-hidden="true"><g class="hm-current-shapes" clip-path="url(#hm-mainland-clip)"></g><g class="hm-current-borders" clip-path="url(#hm-mainland-clip)"></g><g class="hm-current-names"></g></g>
-            <g class="hm-current-okinawa-layer" aria-hidden="true"><g class="hm-current-okinawa-shapes" clip-path="url(#hm-okinawa-inset-clip)"></g><g class="hm-current-okinawa-names"></g></g>
+            <g class="hm-current-layer" aria-hidden="true"><g class="hm-current-shapes" clip-path="url(#hm-mainland-clip)"><g class="hm-current-underlays" pointer-events="none">${PREFECTURES.filter(pref=>pref.code!=='47').map(pref=>`<path d="${PREF_GEOMETRY[pref.code].d}" fill="${pref.code==='01'?'#82b58e':PREFECTURE_PALETTE[PREF_GEOMETRY[pref.code].color]}" fill-rule="evenodd" stroke="none"/>`).join('')}</g></g><g class="hm-current-borders" clip-path="url(#hm-mainland-clip)"></g><g class="hm-current-names"></g></g>
+            <g class="hm-current-okinawa-layer" aria-hidden="true"><g class="hm-current-okinawa-shapes" clip-path="url(#hm-okinawa-inset-clip)"><path class="hm-current-okinawa-underlay" d="${PREF_GEOMETRY['47'].d}" fill="${PREFECTURE_PALETTE[PREF_GEOMETRY['47'].color]}" fill-rule="evenodd" stroke="none" pointer-events="none"/></g><g class="hm-current-okinawa-names"></g></g>
             <path class="hm-coastline" d="${PREF_COASTLINE}" vector-effect="non-scaling-stroke" aria-hidden="true"/>
           </g>
         </svg>
@@ -192,7 +193,7 @@ export function mountHistory(root: HTMLElement): void {
       </div>
       <aside class="hm-reading" aria-label="地圖資料來源">
         <details class="hm-sources"><summary>資料來源與授權</summary>
-          <p>47 縣色塊及縣形沿用本站既有位置圖，幾何來自 <a href="https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-1-states-provinces/" target="_blank" rel="noopener noreferrer">Natural Earth 5.1.1</a>，採公有領域資料；本站既有幾何簡化方式與島嶼取捨見<a href="https://github.com/cw91020251212/Japan-live-camera/blob/main/atlas/docs/prefecture-geometry.md" target="_blank" rel="noopener noreferrer">製圖說明</a>。海岸外框使用這套簡化縣圖；舊國及 2019 縣域來自不同來源，海岸接合處可能有細小偏差。</p>
+          <p>47 縣色塊及縣形沿用本站既有位置圖，幾何來自 <a href="https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-1-states-provinces/" target="_blank" rel="noopener noreferrer">Natural Earth 5.1.1</a>，採公有領域資料；本站既有幾何簡化方式與島嶼取捨見<a href="https://github.com/cw91020251212/Japan-live-camera/blob/main/atlas/docs/prefecture-geometry.md" target="_blank" rel="noopener noreferrer">製圖說明</a>。海岸外框使用這套簡化縣圖；舊國及 2019 縣域來自不同來源，海岸接合處可能有細小偏差。沿岸缺口以鄰近色塊補色，僅供視覺銜接，並非新增疆界資料。</p>
           <p>舊國與早 1868 年藩領資料來自 <a href="https://www.historyomakase.com/en/sources/" target="_blank" rel="noopener noreferrer">History Omakase 資料來源說明</a>，使用本田健一幕末期近世村領域及農林水產省 2015 年農業集落界復原；衍生 GeoJSON 依 <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a> 提供。顯示時依來源的 1868 舊國名稱合併陸奧與出羽的同名分割地物（修復無效多邊形後合併），去除同國內的分割線。舊國幾何為後期歷史重建，不是古代測量界線。藩領檔以群組呈現，並非全數藩界。</p>
           <p>2019 都道府縣界採用本站既有的 MLIT N03 GeoJSON，資料日期為 2019-01-01，來源授權 <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>；署名：「國土數值情報（行政區域資料）」（國土交通省、2019年1月1日時點）を加工して作成。中間派生署名：<a href="https://github.com/piuccio/open-data-jp-prefectures-geojson/tree/513fb852832c99470e16b95a30ddd68bf3469dc0" target="_blank" rel="noopener noreferrer">Prefecture dissolve: © 2019 Fabio Crisci, open-data-jp-prefectures-geojson, MIT</a>；<a href="https://raw.githubusercontent.com/piuccio/open-data-jp-prefectures-geojson/513fb852832c99470e16b95a30ddd68bf3469dc0/LICENSE" target="_blank" rel="noopener noreferrer">MIT 授權聲明</a>。<a href="https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N03-2019.html" target="_blank" rel="noopener noreferrer">MLIT N03-2019 官方資料頁</a>。</p>
           <p>廢藩置縣初設 3 府 302 縣參考<a href="https://www.archives.go.jp/ayumi/kobetsu/m04_1871_04.html" target="_blank" rel="noopener noreferrer">國立公文書館</a>。Geoshape 的 1889 切片目前只含栃木、群馬兩縣，因此沒有拿來代表全國疆界。</p>

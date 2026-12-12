@@ -4,6 +4,7 @@ import {readFileSync} from 'node:fs';
 import {mountHistory} from '../src/history-map';
 import {PREF_GEOMETRY,PREF_COASTLINE} from '../src/prefecture-map-geometry';
 import {PREFECTURES} from '../src/regions';
+import {HISTORY_LAND_UNDERLAYS} from '../src/history-land-underlay';
 
 function readJson(path:string):unknown {
   return JSON.parse(readFileSync(`public/${path}`,'utf8'));
@@ -73,6 +74,29 @@ describe('history map reused prefecture atlas and boundary overlays',()=>{
     expect(root.querySelector('.hm-sources')?.textContent).toContain('資料來源與授權');
     expect(root.querySelector('.hm-sources')?.textContent).toContain('CC BY-SA 4.0');
     expect(svg.hasAttribute('aria-describedby')).toBe(false);
+  });
+
+  it('fills the dissolved land silhouette and paints only stroke-free underlays below the era polygons',async()=>{
+    await waitForLayers();
+    const land=root.querySelector<SVGPathElement>('.hm-land-underlay')!;
+    expect(land.getAttribute('d')).toBe(PREF_COASTLINE);
+    expect(land.getAttribute('fill-rule')).toBe('evenodd');
+    expect(land.getAttribute('stroke')).toBe('none');
+    expect(land.getAttribute('pointer-events')).toBe('none');
+    expect(land.compareDocumentPosition(root.querySelector('.hm-old-layer')!)&Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    const mainClip=root.querySelector<SVGPathElement>('#hm-mainland-clip path')!;
+    expect(mainClip.getAttribute('d')).toBe(PREF_COASTLINE);
+    expect(mainClip.getAttribute('clip-rule')).toBe('evenodd');
+    expect(root.querySelector('#hm-okinawa-inset-clip path')?.getAttribute('d')).toBe(PREF_GEOMETRY['47'].d);
+    expect(root.querySelector('#hm-okinawa-inset-clip rect')).toBeNull();
+    const old=Array.from(root.querySelectorAll<SVGPathElement>('.hm-old-underlays path'));
+    expect(old).toHaveLength(HISTORY_LAND_UNDERLAYS.length);
+    for(const path of old){expect(path.getAttribute('stroke')).toBe('none');expect(path.getAttribute('fill')).not.toBe('none');}
+    expect(root.querySelector('.hm-old-underlays')!.compareDocumentPosition(root.querySelector('.hm-old-boundary')!)&Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(root.querySelectorAll('.hm-current-underlays path')).toHaveLength(46);
+    expect(root.querySelector('.hm-current-okinawa-underlay')?.getAttribute('d')).toBe(PREF_GEOMETRY['47'].d);
+    expect(root.querySelectorAll('.hm-current-underlays path:not([stroke="none"]),.hm-current-okinawa-underlay:not([stroke="none"])')).toHaveLength(0);
+    expect(root.querySelector('.hm-current-underlays')!.compareDocumentPosition(root.querySelector('.hm-current-boundary')!)&Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
 
   it('loads filled and labelled 1868 and 2019 layers over the shared atlas',async()=>{
