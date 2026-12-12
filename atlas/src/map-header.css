@@ -88,6 +88,7 @@
     margin: 0;
   }
   .site-header.map-site-header nav a,
+  .site-header.map-site-header nav .share-home-trigger,
   .site-header.map-site-header .reading-trigger,
   .site-header.map-site-header .guide-trigger {
     display: flex;
@@ -143,10 +144,11 @@
   .site-header.map-site-header .nav-row { grid-area: nav; min-width: 0; width: 100%; height: 52px; }
   .site-header.map-site-header .header-inner nav {
     justify-content: center;
-    gap: clamp(18px, 2vw, 28px);
+    gap: clamp(10px, 1.6vw, 24px);
     width: 100%;
     height: 52px;
     margin: 0;
   }
-  .site-header.map-site-header nav a { white-space: nowrap; }
+  .site-header.map-site-header nav a,
+  .site-header.map-site-header nav .share-home-trigger { white-space: nowrap; }
 }

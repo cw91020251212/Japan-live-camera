@@ -9,7 +9,7 @@ import './site-edition.css';
 import './interface-corners.css';
 import './heritage.css';
 import './mountain-map.css';
-import {bindSiteShare,registerShareCameraIds,registerShareHeritageSites,shareButtonMarkup} from './share-site';
+import {bindSiteShare,homepageShareUrl,registerShareCameraIds,registerShareHeritageSites,shareButtonMarkup,shareHomeButtonMarkup} from './share-site';
 import {getGalleryPreferences} from './memory';
 import {bindMemoryControls} from './memory-controls';
 import {bindReadingSize} from './reading-size';
@@ -50,7 +50,7 @@ app.innerHTML=`<header class="site-header ${compactHeader?'map-site-header':'hom
   ${compactHeader?`<span class="map-header-place" aria-label="${mapPage?'目前地圖':'目前地方'}：${mapLabel||placeLabel}">${mapLabel||placeLabel}</span>`:readingButton}
   ${shareButtonMarkup}
   <button type="button" class="${compactHeader?'map-menu-trigger':'home-menu-trigger'}" aria-expanded="false" aria-controls="${compactHeader?'map-navigation':'home-navigation'}">選單</button>
-  <div class="nav-row" id="${compactHeader?'map-navigation':'home-navigation'}"><nav aria-label="主要導覽"><a href="/" class="${route.kind==='home'?'active':''}" ${route.kind==='home'?'aria-current="page"':''}>${icon('compass',20)} <span>地方探索</span></a><a href="/map/all" aria-label="LIVE CAM 全國鏡頭地圖" class="${route.kind==='map'?'active':''}" ${route.kind==='map'&&route.region==='all'?'aria-current="page"':''}>${icon('video',24)} <span><span lang="en">LIVE CAM</span> 鏡頭地圖</span></a><a href="/heritage/" class="${route.kind==='heritage'?'active':''}" ${route.kind==='heritage'?'aria-current="page"':''}><span>世界遺產地圖</span></a><a href="${import.meta.env.BASE_URL}mountains/" class="${mountainPage?'active':''}" ${mountainPage?'aria-current="page"':''}><span>日本百名山</span></a><a href="${import.meta.env.BASE_URL}mascots/" class="${route.kind==='mascots'?'active':''}" ${route.kind==='mascots'?'aria-current="page"':''}><span>吉祥物目錄</span></a><a href="${import.meta.env.BASE_URL}phrasebook/" class="${route.kind==='phrasebook'?'active':''}" ${route.kind==='phrasebook'?'aria-current="page"':''}><span>旅日一句通</span></a></nav>
+  <div class="nav-row" id="${compactHeader?'map-navigation':'home-navigation'}"><nav aria-label="主要導覽"><a href="/" class="${route.kind==='home'?'active':''}" ${route.kind==='home'?'aria-current="page"':''}>${icon('compass',20)} <span>地方探索</span></a><a href="/map/all" aria-label="LIVE CAM 全國鏡頭地圖" class="${route.kind==='map'?'active':''}" ${route.kind==='map'&&route.region==='all'?'aria-current="page"':''}>${icon('video',24)} <span><span lang="en">LIVE CAM</span> 鏡頭地圖</span></a><a href="/heritage/" class="${route.kind==='heritage'?'active':''}" ${route.kind==='heritage'?'aria-current="page"':''}><span>世界遺產地圖</span></a><a href="${import.meta.env.BASE_URL}mountains/" class="${mountainPage?'active':''}" ${mountainPage?'aria-current="page"':''}><span>日本百名山</span></a><a href="${import.meta.env.BASE_URL}mascots/" class="${route.kind==='mascots'?'active':''}" ${route.kind==='mascots'?'aria-current="page"':''}><span>吉祥物目錄</span></a><a href="${import.meta.env.BASE_URL}phrasebook/" class="${route.kind==='phrasebook'?'active':''}" ${route.kind==='phrasebook'?'aria-current="page"':''}><span>旅日一句通</span></a>${shareHomeButtonMarkup}</nav>
   ${compactHeader?readingButton:''}
   <button type="button" class="guide-trigger" aria-label="使用指南" aria-haspopup="dialog">${icon('book',20)} <span>指南</span></button></div>
 </div></header><main id="main" class="${mapPage||mountainPage?'map-main':placePage?'place-main':'home-main'}${route.kind==='phrasebook'?' phrasebook-main':''}" tabindex="-1"></main>
@@ -106,6 +106,12 @@ if(menu){
 }
 
 bindSiteShare(document.querySelector<HTMLButtonElement>('.share-trigger')!,()=>closeMenu?.());
+bindSiteShare(document.querySelector<HTMLButtonElement>('.share-home-trigger')!,()=>closeMenu?.(menu.getAttribute('aria-expanded')==='true'),{
+  url:homepageShareUrl,
+  dialogTitle:'分享首頁',
+  shareTitle:'日本在望',
+  dialogId:'share-home',
+});
 const readingTrigger=document.querySelector<HTMLButtonElement>('.reading-trigger')!;
 bindReadingSize(readingTrigger);
 // Run after the existing reading dialog's own return-focus handler.

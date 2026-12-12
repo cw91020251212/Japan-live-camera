@@ -11,10 +11,11 @@ describe('responsive desktop primary navigation',()=>{
     expect(map).toContain('@media (min-width: 769px)');
     for(const css of [home,map]){
       expect(css).toContain("grid-template-areas: 'brand reading share guide' 'nav nav nav nav'");
-      expect(css).toContain('nav a { white-space: nowrap; }');
+      expect(css).toContain('nav .share-home-trigger { white-space: nowrap; }');
     }
     expect(main).toContain('<a href="/heritage/"');
     expect(main).toContain("href=\"${import.meta.env.BASE_URL}mountains/\"");
+    expect(main).toContain('shareHomeButtonMarkup');
   });
   it('preserves the existing mobile collapse breakpoints and font sizes',()=>{
     expect(home).toContain('@media (max-width: 760px)');

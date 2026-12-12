@@ -79,6 +79,7 @@
     margin: 0;
   }
   .site-header.home-site-header nav a,
+  .site-header.home-site-header nav .share-home-trigger,
   .site-header.home-site-header .guide-trigger {
     display: flex;
     justify-content: flex-start;
@@ -93,6 +94,8 @@
     margin: 0;
     border: 0;
     border-radius: 4px;
+    color: var(--ink);
+    background: transparent;
   }
   .site-header.home-site-header nav a.active { background: #f5eae0; }
   .site-header.home-site-header nav a.active:after { display: none; }
@@ -132,10 +135,11 @@
   .site-header.home-site-header .nav-row { grid-area: nav; min-width: 0; width: 100%; height: 52px; }
   .site-header.home-site-header .header-inner nav {
     justify-content: center;
-    gap: clamp(18px, 2vw, 28px);
+    gap: clamp(10px, 1.6vw, 24px);
     width: 100%;
     height: 52px;
     margin: 0;
   }
-  .site-header.home-site-header nav a { white-space: nowrap; }
+  .site-header.home-site-header nav a,
+  .site-header.home-site-header nav .share-home-trigger { white-space: nowrap; }
 }
