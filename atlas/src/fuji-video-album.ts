@@ -18,4 +18,9 @@ export const fujiVideos: FujiVideo[] = [
   { region: '遠眺富士山', title: '東京遠望富士山直播', href: 'https://spotnow.net/live/2155c17ecdcb', thumbnail: 'https://i.ytimg.com/vi/rHbVqrM_pZs/maxresdefault.jpg' },
 ];
 
-export const fujiThemeHref = 'https://spotnow.net/theme/fuji';
+export function spotnowChineseHref(href: string): string {
+  const url = new URL(href);
+  return `https://spotnow-net.translate.goog${url.pathname}?_x_tr_sl=ja&_x_tr_tl=zh-TW&_x_tr_hl=zh-TW`;
+}
+
+export const fujiThemeHref = spotnowChineseHref('https://spotnow.net/theme/fuji');

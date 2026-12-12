@@ -6,13 +6,14 @@ import type {Catalog} from '../src/catalog';
 const catalog=JSON.parse(readFileSync('public/catalog.json','utf8')) as Catalog;
 it('keeps the three location cameras first and puts the nationwide YouTube collection last',()=>{
   const root=document.createElement('main');root.innerHTML='<section class="regional"></section>';mountFeaturedCovers(root,catalog);
-  const links=Array.from(root.querySelectorAll<HTMLAnchorElement>('.featured-cover-grid a'));
+  const links=Array.from(root.querySelectorAll<HTMLAnchorElement>('.featured-cover-grid > a, .featured-fuji-card > a'));
   expect(links).toHaveLength(4);
   expect(root.querySelector('.regional')!.nextElementSibling).toBe(root.querySelector('.featured-covers'));
   links.slice(0,3).forEach(a=>{
     const c=catalog.cameras.find(c=>c.id===new URL(a.href).searchParams.get('camera'))!;
     expect(c.hidden).toBe(false);
-    expect(a.querySelector('img')!.src).toContain(c.embedUrl!.split('/').pop());
+    if(a.querySelector('.featured-caption strong')?.textContent==='富士山') expect(a.querySelector('img')!.src).toContain('/photos/seasons/fuji-summer.webp');
+    else expect(a.querySelector('img')!.src).toContain(c.embedUrl!.split('/').pop());
   });
   const collection=links[3]!;
   expect(collection.href).toBe('https://www.youtube.com/live/jL6x2Bfqdak?si=LsZYyhp_sZdq6txL');
@@ -22,18 +23,22 @@ it('keeps the three location cameras first and puts the nationwide YouTube colle
   expect(root.querySelector('iframe')).toBeNull();
   const album=root.querySelector<HTMLElement>('.fuji-video-album')!;
   expect(album).not.toBeNull();
-  expect(album.previousElementSibling).toBe(root.querySelector('.featured-covers'));
-  expect(album.querySelector('img')?.getAttribute('src')).toContain('/photos/seasons/fuji-summer.webp');
+  expect(album.closest('.featured-fuji-card')).not.toBeNull();
+  expect(root.querySelector('.fuji-video-album > img')).toBeNull();
+  expect(album.closest('.featured-fuji-details')?.hasAttribute('open')).toBe(false);
   expect(album.querySelectorAll('.fuji-video-list a')).toHaveLength(14);
   expect(album.querySelectorAll('.fuji-video-list a img')).toHaveLength(14);
   expect(album.querySelector('.fuji-video-list a img')?.getAttribute('src')).toContain('i.ytimg.com/vi/');
-  expect(album.querySelector<HTMLAnchorElement>('.fuji-video-all')?.href).toBe('https://spotnow.net/theme/fuji');
+  expect(album.querySelector<HTMLAnchorElement>('.fuji-video-all')?.href).toContain('spotnow-net.translate.goog/theme/fuji');
+  expect(album.querySelector<HTMLAnchorElement>('.fuji-video-all')?.href).toContain('_x_tr_tl=zh-TW');
+  expect(album.querySelector<HTMLAnchorElement>('.fuji-video-list a')?.href).toContain('spotnow-net.translate.goog/live/');
+  expect(album.querySelector<HTMLAnchorElement>('.fuji-video-list a')?.href).toContain('_x_tr_tl=zh-TW');
   expect(album.querySelector('.fuji-video-list a')?.getAttribute('target')).toBe('_blank');
 });
 it('keeps the nationwide collection visible when featured location cameras are absent',()=>{
   const root=document.createElement('main');root.innerHTML='<section class="regional"></section>';mountFeaturedCovers(root,{cameras:[],doors:[]});
-  const links=Array.from(root.querySelectorAll<HTMLAnchorElement>('.featured-cover-grid a'));
+  const links=Array.from(root.querySelectorAll<HTMLAnchorElement>('.featured-cover-grid > a, .featured-fuji-card > a'));
   expect(links).toHaveLength(1);
   expect(links[0]!.href).toBe('https://www.youtube.com/live/jL6x2Bfqdak?si=LsZYyhp_sZdq6txL');
-  expect(root.querySelectorAll('.fuji-video-list a')).toHaveLength(14);
+  expect(root.querySelectorAll('.fuji-video-list a')).toHaveLength(0);
 });

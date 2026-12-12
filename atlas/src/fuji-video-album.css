@@ -1,18 +1,9 @@
-.home-main .fuji-video-album {
-  margin: 1.8rem 0 2.2rem;
-  padding-top: 1rem;
-  border-top: 2px solid var(--home-border);
-}
-.home-main .fuji-video-album > img {
-  display: block;
-  width: 100%;
-  height: clamp(9rem, 24vw, 15rem);
-  object-fit: cover;
-  object-position: center 55%;
-  border-radius: .25rem;
-}
-.home-main .fuji-video-intro { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .25rem 1rem; align-items: end; margin: .75rem 0 .9rem; }
-.home-main .fuji-video-intro h2 { grid-column: 1 / -1; margin: 0; font: 700 clamp(1.35rem, 2.8vw, 1.8rem)/1.4 var(--serif); }
+.home-main .featured-fuji-card { grid-column: 1 / -1; min-width: 0; }
+.home-main .featured-fuji-details { margin-top: .55rem; border-top: 1px solid var(--home-border); }
+.home-main .featured-fuji-details > summary { min-height: 44px; padding: .65rem .1rem; color: var(--home-accent); cursor: pointer; font-size: .9rem; }
+.home-main .fuji-video-album { padding: .35rem 0 1rem; }
+.home-main .fuji-video-intro { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .25rem 1rem; align-items: end; margin: .4rem 0 .9rem; }
+.home-main .fuji-video-intro h2 { grid-column: 1 / -1; margin: 0; font: 700 clamp(1.2rem, 2.4vw, 1.55rem)/1.4 var(--serif); }
 .home-main .fuji-video-intro p { margin: 0; color: var(--home-muted); font-size: .85rem; line-height: 1.55; }
 .home-main .fuji-video-all { align-self: end; min-height: 44px; padding: .55rem .1rem; color: var(--home-accent); font-size: .85rem; text-decoration: underline; text-underline-offset: .2em; white-space: nowrap; }
 .home-main .fuji-video-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .55rem .8rem; }
