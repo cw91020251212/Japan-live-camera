@@ -23,15 +23,15 @@ export function mountCastleMap(host:HTMLElement,castles:readonly CastleRecord[],
   mounted.get(host)?.();
   host.innerHTML=`<section class="castle-map-section" aria-labelledby="castle-map-title">
     <div class="castle-map-heading"><div><p class="castle-map-eyebrow">CASTLES OF JAPAN</p><h2 id="castle-map-title">日本名城互動地圖</h2><p>點擊圓點看城址；用城名選單定位。</p></div><button type="button" class="castle-map-reset">日本全圖</button></div>
-    <div class="castle-map-frame"><div class="castle-map" role="region" aria-label="日本名城互動地圖" aria-describedby="castle-map-help" tabindex="0"></div>
+    <div class="castle-map-frame"><div class="castle-map" id="castle-interactive-map" role="region" aria-label="日本名城互動地圖" aria-describedby="castle-map-help" tabindex="0"></div>
       <div class="castle-picker-slot"><button type="button" class="castle-picker-toggle" aria-haspopup="listbox" aria-expanded="false">選擇城名</button>
         <div class="castle-picker-panel" hidden><label class="castle-picker-search-label"><span>搜尋城名</span><input type="search" class="castle-picker-search" placeholder="例如：姬路城" autocomplete="off" aria-label="搜尋日本名城"></label>
           <div class="castle-picker-options" role="listbox" aria-label="日本名城列表"></div><p class="castle-picker-empty" hidden>沒有符合條件的城名。</p>
         </div>
       </div>
-      <button type="button" class="castle-map-expand" aria-pressed="false">全螢幕</button>
+      <button type="button" class="castle-map-expand" data-icon-only aria-label="全螢幕" aria-controls="castle-interactive-map" aria-pressed="false"><svg class="castle-expand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 9 3 3m0 5V3h5M15 9l6-6m-5 0h5v5M9 15l-6 6m0-5v5h5M15 15l6 6m-5 0h5v-5"/></svg><svg class="castle-collapse-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 3 6 6m-5 0h5V4M21 3l-6 6m0-5v5h5M3 21l6-6m-5 0h5v5M21 21l-6-6m0 5v-5h5"/></svg></button>
     </div>
-    <p class="castle-map-help" id="castle-map-help">底色只顯示都道府縣與海岸；圓點及數字標示城址。放大後可看城名，點圓點看摘要；按「全螢幕」展開地圖。</p><p class="castle-map-credit">底圖界線依國土交通省 <a href="https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N03-2019.html" target="_blank" rel="noopener noreferrer">國土數值資訊・行政區域資料（2019）</a> 簡化製作。</p><p class="castle-map-status" role="status" aria-live="polite" aria-atomic="true"></p>
+    <p class="castle-map-help" id="castle-map-help">底色只顯示都道府縣與海岸；圓點及數字標示城址。放大後可看城名，點圓點看摘要；按右上角四角箭頭展開地圖。</p><p class="castle-map-credit">底圖界線依國土交通省 <a href="https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N03-2019.html" target="_blank" rel="noopener noreferrer">國土數值資訊・行政區域資料（2019）</a> 簡化製作。</p><p class="castle-map-status" role="status" aria-live="polite" aria-atomic="true"></p>
   </section>`;
   const get=<T extends Element>(selector:string)=>host.querySelector<T>(selector)!;
   const mapEl=get<HTMLElement>('.castle-map');

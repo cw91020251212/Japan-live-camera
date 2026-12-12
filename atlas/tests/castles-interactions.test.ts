@@ -56,13 +56,20 @@ describe('名城互動地圖與人物',()=>{
   it('地圖展開至全螢幕並可用 Escape 還原',()=>{
     mountJapaneseCastles(root);
     const frame=root.querySelector<HTMLElement>('.castle-map-frame')!,toggle=root.querySelector<HTMLButtonElement>('.castle-map-expand')!;
+    expect(toggle.textContent?.trim()).toBe('');
+    expect(toggle.getAttribute('aria-label')).toBe('全螢幕');
+    expect(toggle.querySelector('.castle-expand-icon path')).not.toBeNull();
+    expect(toggle.querySelector('.castle-collapse-icon path')).not.toBeNull();
     expect(toggle.getAttribute('aria-pressed')).toBe('false');
     toggle.click();
     expect(frame.classList.contains('is-fullscreen')).toBe(true);
-    expect(toggle.textContent).toContain('退出全螢幕');
+    expect(toggle.textContent?.trim()).toBe('');
+    expect(toggle.getAttribute('aria-label')).toBe('退出全螢幕');
+    expect(toggle.getAttribute('aria-pressed')).toBe('true');
     window.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true}));
     expect(frame.classList.contains('is-fullscreen')).toBe(false);
     expect(toggle.getAttribute('aria-pressed')).toBe('false');
+    expect(toggle.getAttribute('aria-label')).toBe('全螢幕');
   });
   it('人物縮圖及姓名開啟肖像和授權，關閉後返回按鈕；無圖人物說明原因',()=>{
     mountJapaneseCastles(root);
