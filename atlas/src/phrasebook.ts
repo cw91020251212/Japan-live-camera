@@ -30,11 +30,29 @@ const DESTINATIONS = [
   {ja: '東京駅', kana: 'とうきょうえき', romaji: 'Tokyo eki', zh: '東京站'},
   {ja: '新宿駅', kana: 'しんじゅくえき', romaji: 'Shinjuku eki', zh: '新宿站'},
   {ja: '渋谷駅', kana: 'しぶやえき', romaji: 'Shibuya eki', zh: '澀谷站'},
-  {ja: '京都駅', kana: 'きょうとえき', romaji: 'Kyoto eki', zh: '京都站'},
-  {ja: '大阪駅', kana: 'おおさかえき', romaji: 'Osaka eki', zh: '大阪站'},
-  {ja: '羽田空港', kana: 'はねだくうこう', romaji: 'Haneda kuukou', zh: '羽田機場'},
-  {ja: '関西空港', kana: 'かんさいくうこう', romaji: 'Kansai kuukou', zh: '關西機場'},
+  {ja: '上野駅', kana: 'うえのえき', romaji: 'Ueno eki', zh: '上野站'},
+  {ja: '品川駅', kana: 'しながわえき', romaji: 'Shinagawa eki', zh: '品川站'},
+  {ja: '池袋駅', kana: 'いけぶくろえき', romaji: 'Ikebukuro eki', zh: '池袋站'},
   {ja: '浅草', kana: 'あさくさ', romaji: 'Asakusa', zh: '淺草'},
+  {ja: '浅草寺', kana: 'せんそうじ', romaji: 'Sensouji', zh: '淺草寺'},
+  {ja: '東京スカイツリー', kana: 'とうきょうスカイツリー', romaji: 'Tokyo Skytree', zh: '東京晴空塔'},
+  {ja: '東京タワー', kana: 'とうきょうタワー', romaji: 'Tokyo Tower', zh: '東京鐵塔'},
+  {ja: '東京ディズニーリゾート', kana: 'とうきょうディズニーリゾート', romaji: 'Tokyo Disney Resort', zh: '東京迪士尼度假區'},
+  {ja: '京都駅', kana: 'きょうとえき', romaji: 'Kyoto eki', zh: '京都站'},
+  {ja: '清水寺', kana: 'きよみずでら', romaji: 'Kiyomizudera', zh: '清水寺'},
+  {ja: '祇園', kana: 'ぎおん', romaji: 'Gion', zh: '祇園'},
+  {ja: '金閣寺', kana: 'きんかくじ', romaji: 'Kinkakuji', zh: '金閣寺'},
+  {ja: '嵐山', kana: 'あらしやま', romaji: 'Arashiyama', zh: '嵐山'},
+  {ja: '大阪駅', kana: 'おおさかえき', romaji: 'Osaka eki', zh: '大阪站'},
+  {ja: '新大阪駅', kana: 'しんおおさかえき', romaji: 'Shin-Osaka eki', zh: '新大阪站'},
+  {ja: '道頓堀', kana: 'どうとんぼり', romaji: 'Doutonbori', zh: '道頓堀'},
+  {ja: 'ユニバーサル・スタジオ・ジャパン', kana: 'ユニバーサル・スタジオ・ジャパン', romaji: 'Universal Studios Japan', zh: '日本環球影城'},
+  {ja: '羽田空港', kana: 'はねだくうこう', romaji: 'Haneda kuukou', zh: '羽田機場'},
+  {ja: '成田空港', kana: 'なりたくうこう', romaji: 'Narita kuukou', zh: '成田機場'},
+  {ja: '関西空港', kana: 'かんさいくうこう', romaji: 'Kansai kuukou', zh: '關西機場'},
+  {ja: '奈良公園', kana: 'ならこうえん', romaji: 'Nara kouen', zh: '奈良公園'},
+  {ja: '札幌駅', kana: 'さっぽろえき', romaji: 'Sapporo eki', zh: '札幌站'},
+  {ja: '広島駅', kana: 'ひろしまえき', romaji: 'Hiroshima eki', zh: '廣島站'},
   {ja: 'ホテル', kana: 'ほてる', romaji: 'hoteru', zh: '酒店'},
 ];
 
@@ -77,18 +95,16 @@ export function mountPhrasebook(root: HTMLElement): void {
       <section class="pb-builder-group" aria-labelledby="pb-transport-build-title"><h3 id="pb-transport-build-title">交通目的地</h3>
         <article class="pb-builder-card pb-destination-card" aria-labelledby="pb-destination-title"><h4 id="pb-destination-title">跟的士司機說目的地</h4>
           <div class="pb-builder-fields pb-destination-fields">
-            <label>目的地（日文地名，可從建議選擇或自行輸入）<input id="pb-destination" type="text" list="pb-destination-options" value="東京駅" autocomplete="off" aria-describedby="pb-destination-hint"></label>
+            <label>目的地（在選單中選擇）<select id="pb-destination" aria-describedby="pb-destination-hint">${DESTINATIONS.map((item, index) => `<option value="${index}">${escapeHtml(item.zh)}（${escapeHtml(item.ja)}）</option>`).join('')}</select></label>
             <label>句型<select id="pb-taxi-pattern" aria-label="選擇目的地句型"><option value="ride">請送我到這裡</option><option value="time">詢問車程</option><option value="stop">請在附近下車</option></select></label>
-            <label>目的地假名（選填）<input id="pb-destination-kana" type="text" value="とうきょうえき" placeholder="例如：しぶやえき" lang="ja" autocomplete="off"></label>
           </div>
-          <datalist id="pb-destination-options">${DESTINATIONS.map(item => `<option value="${item.ja}">${item.zh}</option>`).join('')}</datalist>
-          <p class="pb-field-hint" id="pb-destination-hint">建議輸入日文地名；常用地點會自動帶出假名。自訂地名可在假名欄補上讀音，再按「聽發音」。</p>
+          <p class="pb-field-hint" id="pb-destination-hint">點按選單後捲動選擇目的地；日文和假名會自動帶入，無需輸入。</p>
           <div id="pb-taxi-result"></div>
         </article>
       </section>
     </section>
     <p id="pb-speech-status" class="pb-speech-status" role="status" aria-live="polite">語音使用裝置的日語朗讀功能。</p>
-    <p class="pb-note">若按下後沒有聲音，請確認裝置已安裝日語語音。自組目的地的語音會按你輸入的文字朗讀。</p>
+    <p class="pb-note">若按下後沒有聲音，請確認裝置已安裝日語語音。自組目的地的語音會按所選地點朗讀。</p>
   </section>`;
 
   const search = root.querySelector<HTMLInputElement>('#pb-search')!;
@@ -134,11 +150,9 @@ export function mountPhrasebook(root: HTMLElement): void {
   const foodItem = root.querySelector<HTMLSelectElement>('#pb-food-item')!;
   const drinkResult = root.querySelector<HTMLElement>('#pb-drink-result')!;
   const foodResult = root.querySelector<HTMLElement>('#pb-food-result')!;
-  const destination = root.querySelector<HTMLInputElement>('#pb-destination')!;
-  const destinationKana = root.querySelector<HTMLInputElement>('#pb-destination-kana')!;
+  const destination = root.querySelector<HTMLSelectElement>('#pb-destination')!;
   const taxiPattern = root.querySelector<HTMLSelectElement>('#pb-taxi-pattern')!;
   const taxiResult = root.querySelector<HTMLElement>('#pb-taxi-result')!;
-  let destinationKanaAutomatic = true;
 
   const updateDrink = (): void => {
     const item = DRINKS[Number(drinkItem.value)] ?? DRINKS[0];
@@ -151,20 +165,11 @@ export function mountPhrasebook(root: HTMLElement): void {
     foodResult.innerHTML = builderResult('pb-food-generated', `${item.ja}を${count.kanji}ください。`, `${item.kana}を${count.kana}ください。`, `${item.romaji} o ${count.romaji} kudasai`, `請給我${count.zh}${item.zh}。`);
   };
   const updateTaxi = (): void => {
-    const place = destination.value.trim();
-    if (!place) {
-      taxiResult.innerHTML = '<p class="pb-empty">請輸入目的地，句子便會在這裡出現。</p>';
-      return;
-    }
-    const known = DESTINATIONS.find(item => item.ja === place);
-    if (known && destinationKanaAutomatic) destinationKana.value = known.kana;
-    else if (!known && destinationKanaAutomatic) destinationKana.value = '';
+    const place = DESTINATIONS[Number(destination.value)] ?? DESTINATIONS[0];
     const pattern = TAXI_PATTERNS[taxiPattern.value as TaxiPattern] ?? TAXI_PATTERNS.ride;
-    const spokenKana = destinationKana.value.trim();
-    const romaji = known ? `${known.romaji} ${pattern.romaji}` : '';
-    const translation = taxiPattern.value === 'time' ? `到「${place}」大約要多久？`
-      : taxiPattern.value === 'stop' ? `麻煩在「${place}」附近讓我下車。` : `請送我到「${place}」。`;
-    taxiResult.innerHTML = makeGenerated(`${place}${pattern.ja}`, spokenKana ? `${spokenKana}${pattern.kana}` : '', romaji, translation, 'pb-taxi-generated');
+    const translation = taxiPattern.value === 'time' ? `到「${place.zh}」大約要多久？`
+      : taxiPattern.value === 'stop' ? `麻煩在「${place.zh}」附近讓我下車。` : `請送我到「${place.zh}」。`;
+    taxiResult.innerHTML = makeGenerated(`${place.ja}${pattern.ja}`, `${place.kana}${pattern.kana}`, `${place.romaji} ${pattern.romaji}`, translation, 'pb-taxi-generated');
   };
 
   root.querySelectorAll<HTMLButtonElement>('[data-scene]').forEach(button => button.addEventListener('click', () => {
@@ -181,15 +186,7 @@ export function mountPhrasebook(root: HTMLElement): void {
   drinkItem.addEventListener('change', updateDrink);
   foodCount.addEventListener('change', updateFood);
   foodItem.addEventListener('change', updateFood);
-  destination.addEventListener('input', () => {
-    const match = DESTINATIONS.find(item => item.ja === destination.value.trim());
-    if (match) {
-      destinationKanaAutomatic = true;
-      destinationKana.value = match.kana;
-    } else if (destinationKanaAutomatic) destinationKana.value = '';
-    updateTaxi();
-  });
-  destinationKana.addEventListener('input', () => { destinationKanaAutomatic = false; updateTaxi(); });
+  destination.addEventListener('change', updateTaxi);
   taxiPattern.addEventListener('change', updateTaxi);
   root.addEventListener('click', event => {
     const button = (event.target as HTMLElement).closest<HTMLButtonElement>('[data-speak]');

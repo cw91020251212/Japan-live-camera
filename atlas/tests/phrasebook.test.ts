@@ -80,21 +80,27 @@ describe('旅日一句通', () => {
     expect(document.querySelector('#pb-food-generated')?.textContent).toContain('請給我三份壽司。');
   });
 
-  it('accepts a suggested or custom taxi destination and optional kana', () => {
-    expect(document.querySelector('#pb-taxi-generated')?.textContent).toContain('東京駅までお願いします。');
-    const destination = field<HTMLInputElement>('#pb-destination');
-    destination.value = '札幌駅';
-    destination.dispatchEvent(new Event('input', {bubbles: true}));
-    expect(document.querySelector('#pb-taxi-generated')?.textContent).toContain('札幌駅までお願いします。');
-    expect(document.querySelector('#pb-taxi-generated')?.textContent).toContain('請補上目的地假名');
+  it('offers common destinations in a native select without destination text inputs', () => {
+    const destination = field<HTMLSelectElement>('#pb-destination');
+    expect(destination.tagName).toBe('SELECT');
+    expect(destination.options.length).toBeGreaterThanOrEqual(24);
+    expect(Array.from(destination.options).map(option => option.textContent).join(' ')).toContain('東京站（東京駅）');
+    expect(Array.from(destination.options).map(option => option.textContent).join(' ')).toContain('清水寺（清水寺）');
+    expect(document.querySelector('#pb-destination-kana')).toBeNull();
+    expect(document.querySelector('#pb-destination-options')).toBeNull();
+  });
 
-    const kana = field<HTMLInputElement>('#pb-destination-kana');
-    kana.value = 'さっぽろえき';
-    kana.dispatchEvent(new Event('input', {bubbles: true}));
+  it('generates taxi phrases, kana and romaji from a selected destination', () => {
+    expect(document.querySelector('#pb-taxi-generated')?.textContent).toContain('東京駅までお願いします。');
+    const destination = field<HTMLSelectElement>('#pb-destination');
+    const sapporo = Array.from(destination.options).find(option => option.textContent?.includes('札幌駅'))!;
+    changeSelect('#pb-destination', sapporo.value);
+    expect(document.querySelector('#pb-taxi-generated')?.textContent).toContain('札幌駅までお願いします。');
     expect(document.querySelector('#pb-taxi-generated')?.textContent).toContain('さっぽろえきまでおねがいします。');
+    expect(document.querySelector('#pb-taxi-generated')?.textContent).toContain('Sapporo eki made onegaishimasu');
     changeSelect('#pb-taxi-pattern', 'time');
     expect(document.querySelector('#pb-taxi-generated')?.textContent).toContain('札幌駅までどれくらいかかりますか。');
-    expect(document.querySelector('#pb-taxi-generated')?.textContent).toContain('到「札幌駅」大約要多久？');
+    expect(document.querySelector('#pb-taxi-generated')?.textContent).toContain('到「札幌站」大約要多久？');
   });
 
   it('uses the selected Japanese device voice for playback', () => {
