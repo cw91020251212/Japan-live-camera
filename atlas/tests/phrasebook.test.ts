@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import {beforeEach, describe, expect, it, vi} from 'vitest';
-import {DRINKS, FOODS, SCENES} from '../src/phrasebook-data';
+import {DRINKS, FOOD_AVOID_OPTIONS, FOOD_REPLACEMENT_OPTIONS, FOODS, SCENES} from '../src/phrasebook-data';
 import {mountPhrasebook} from '../src/phrasebook';
 
 class FakeUtterance {
@@ -78,6 +78,38 @@ describe('旅日一句通', () => {
     expect(document.querySelector('#pb-food-generated')?.textContent).toContain('寿司を三人前ください。');
     expect(document.querySelector('#pb-food-generated')?.textContent).toContain('すしをさんにんまえください。');
     expect(document.querySelector('#pb-food-generated')?.textContent).toContain('請給我三份壽司。');
+  });
+
+  it('builds separate no-food and substitution sentences from scrollable selectors', () => {
+    const avoid = field<HTMLSelectElement>('#pb-food-avoid');
+    const replacement = field<HTMLSelectElement>('#pb-food-replacement');
+    expect(avoid.tagName).toBe('SELECT');
+    expect(replacement.tagName).toBe('SELECT');
+    expect(avoid.options.length).toBe(FOOD_AVOID_OPTIONS.length);
+    expect(replacement.options.length).toBe(FOOD_REPLACEMENT_OPTIONS.length);
+    expect(document.querySelector('.pb-food-swap-card')).not.toBeNull();
+    expect(document.querySelector('#pb-phrase-list')?.textContent).not.toContain('不吃的食材');
+    expect(document.querySelector('.pb-self-build')?.textContent).toContain('不吃的食材');
+    expect(document.querySelector('#pb-food-avoid-generated')?.textContent).toContain('魚は食べません。');
+    expect(document.querySelector('#pb-food-avoid-generated')?.textContent).toContain('さかなはたべません。');
+    expect(document.querySelector('#pb-food-replacement-generated')?.textContent).toContain('魚の代わりに、野菜にしていただけますか。');
+    expect(document.querySelector('#pb-food-replacement-generated')?.textContent).toContain('さかなのかわりに、やさいにしていただけますか。');
+    expect(document.querySelector('#pb-food-replacement-generated')?.textContent).toContain('可以把魚改成蔬菜嗎？');
+
+    const seafoodIndex = String(FOOD_AVOID_OPTIONS.findIndex(item => item.ja === '魚介類'));
+    const cookedFoodIndex = String(FOOD_REPLACEMENT_OPTIONS.findIndex(item => item.zh === '充分煮熟的食物'));
+    changeSelect('#pb-food-avoid', seafoodIndex);
+    changeSelect('#pb-food-replacement', cookedFoodIndex);
+    expect(document.querySelector('#pb-food-avoid-generated')?.textContent).toContain('魚介類は食べません。');
+    expect(document.querySelector('#pb-food-avoid-generated')?.textContent).toContain('我不吃海鮮。');
+    expect(document.querySelector('#pb-food-replacement-generated')?.textContent).toContain('魚介類の代わりに、しっかり火を通した料理にしていただけますか。');
+    expect(document.querySelector('#pb-food-replacement-generated')?.textContent).toContain('ぎょかいるいのかわりに、しっかりひをとおしたりょうりにしていただけますか。');
+    expect(document.querySelector('#pb-food-replacement-generated')?.textContent).toContain('可以把海鮮改成充分煮熟的食物嗎？');
+
+    document.querySelector<HTMLButtonElement>('[data-speak="魚介類は食べません。"]')!.click();
+    expect(utterances.at(-1)?.text).toBe('魚介類は食べません。');
+    document.querySelector<HTMLButtonElement>('[data-speak="魚介類の代わりに、しっかり火を通した料理にしていただけますか。"]')!.click();
+    expect(utterances.at(-1)?.text).toBe('魚介類の代わりに、しっかり火を通した料理にしていただけますか。');
   });
 
   it('offers common destinations in a native select without destination text inputs', () => {

@@ -175,6 +175,12 @@
 .pb-destination-fields { grid-template-columns: minmax(12rem, 1.3fr) minmax(10rem, .8fr) minmax(12rem, 1fr); }
 .pb-destination-fields label:first-child { grid-column: span 1; }
 .pb-field-hint { margin: 9px 0 12px; }
+.pb-food-swap-card { margin-top: 12px; }
+.pb-swap-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.pb-food-swap-sentences { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.pb-food-swap-sentence { min-width: 0; }
+.pb-sentence-label { margin: 14px 0 6px; color: #37473e; font-weight: 750; }
+.pb-food-swap-sentence .pb-generated { margin-top: 0; }
 .pb-generated { margin-top: 13px; padding-top: 11px; border-top: 1px solid #e2e3dc; }
 .pb-generated .pb-phrase-card { min-height: auto; padding: 0; border: 0; background: transparent; }
 .pb-generated-zh { margin: 0 0 6px; color: #4e5c52; font-size: .92rem; }
@@ -196,6 +202,8 @@
   .pb-phrase-card { min-height: 108px; }
   .pb-self-build { margin-top: 32px; padding: 16px 12px; }
   .pb-builder-grid { grid-template-columns: minmax(0, 1fr); }
+  .pb-food-swap-sentences { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .pb-food-swap-sentence + .pb-food-swap-sentence { border-top: 1px solid #e2e3dc; }
   .pb-destination-fields { grid-template-columns: minmax(0, 1fr); }
   .pb-destination-fields label:first-child { grid-column: auto; }
 }

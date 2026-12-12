@@ -225,6 +225,33 @@ export const FOODS: FoodOption[] = [
   {ja: 'お弁当', kana: 'おべんとう', romaji: 'obentou', zh: '便當'},
 ];
 
+export const FOOD_AVOID_OPTIONS: FoodOption[] = [
+  {ja: '魚', kana: 'さかな', romaji: 'sakana', zh: '魚'},
+  {ja: '鶏肉', kana: 'とりにく', romaji: 'toriniku', zh: '雞肉'},
+  {ja: '牛肉', kana: 'ぎゅうにく', romaji: 'gyuuniku', zh: '牛肉'},
+  {ja: '豚肉', kana: 'ぶたにく', romaji: 'butaniku', zh: '豬肉'},
+  {ja: '肉類', kana: 'にくるい', romaji: 'nikurui', zh: '肉類'},
+  {ja: '魚介類', kana: 'ぎょかいるい', romaji: 'gyokairui', zh: '海鮮'},
+  {ja: '生もの', kana: 'なまもの', romaji: 'namamono', zh: '生食／生的食物'},
+  {ja: '加熱していない食べ物', kana: 'かねつしていないたべもの', romaji: 'kanetsu shite inai tabemono', zh: '未經加熱的食物'},
+  {ja: '卵', kana: 'たまご', romaji: 'tamago', zh: '雞蛋'},
+  {ja: '乳製品', kana: 'にゅうせいひん', romaji: 'nyuuseihin', zh: '乳製品'},
+  {ja: '辛い食べ物', kana: 'からいたべもの', romaji: 'karai tabemono', zh: '辣的食物'},
+  {ja: 'ナッツ類', kana: 'ナッツるい', romaji: 'nattsu-rui', zh: '堅果類'},
+];
+
+export const FOOD_REPLACEMENT_OPTIONS: FoodOption[] = [
+  {ja: '野菜', kana: 'やさい', romaji: 'yasai', zh: '蔬菜'},
+  {ja: '豆腐', kana: 'とうふ', romaji: 'toufu', zh: '豆腐'},
+  {ja: 'きのこ', kana: 'きのこ', romaji: 'kinoko', zh: '菇類'},
+  {ja: '豆類', kana: 'まめるい', romaji: 'mamerui', zh: '豆類'},
+  {ja: '鶏肉', kana: 'とりにく', romaji: 'toriniku', zh: '雞肉'},
+  {ja: '牛肉', kana: 'ぎゅうにく', romaji: 'gyuuniku', zh: '牛肉'},
+  {ja: '魚', kana: 'さかな', romaji: 'sakana', zh: '魚'},
+  {ja: '魚介類', kana: 'ぎょかいるい', romaji: 'gyokairui', zh: '海鮮'},
+  {ja: 'しっかり火を通した料理', kana: 'しっかりひをとおしたりょうり', romaji: 'shikkari hi o tooshita ryouri', zh: '充分煮熟的食物'},
+];
+
 export const DRINK_COUNTS = [
   {kanji: '一杯', kana: 'いっぱい', romaji: 'ippai', zh: '一杯'},
   {kanji: '二杯', kana: 'にはい', romaji: 'nihai', zh: '兩杯'},

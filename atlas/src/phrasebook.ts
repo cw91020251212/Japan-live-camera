@@ -1,5 +1,5 @@
 import './phrasebook.css';
-import {DRINK_COUNTS, DRINKS, FOODS, SCENES, SERVING_COUNTS, type Phrase, type Scene} from './phrasebook-data';
+import {DRINK_COUNTS, DRINKS, FOOD_AVOID_OPTIONS, FOOD_REPLACEMENT_OPTIONS, FOODS, SCENES, SERVING_COUNTS, type Phrase, type Scene} from './phrasebook-data';
 
 const escapeHtml = (value: string): string => value.replace(/[&<>"']/g, char => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[char]!));
 const normalize = (value: string): string => value.normalize('NFKC').toLocaleLowerCase().trim();
@@ -81,7 +81,7 @@ export function mountPhrasebook(root: HTMLElement): void {
       <div id="pb-phrase-list" class="pb-phrase-list"></div>
     </section>
     <section class="pb-self-build" aria-labelledby="pb-self-build-title">
-      <div class="pb-self-build-heading"><p class="pb-eyebrow">另一個獨立工具</p><h2 id="pb-self-build-title">自己製造句子</h2><p>選好詞語和數量，日文、假名與中文意思會即時組合。這一欄和上面的情境短句分開。</p></div>
+      <div class="pb-self-build-heading"><p class="pb-eyebrow">另一個獨立工具</p><h2 id="pb-self-build-title">自己製造句子</h2><p>選好詞語、食材和數量，日文、假名與中文意思會即時組合。這一欄和上面的情境短句分開。</p></div>
       <section class="pb-builder-group" aria-labelledby="pb-order-build-title"><h3 id="pb-order-build-title">點餐配搭</h3><div class="pb-builder-grid">
         <article class="pb-builder-card" aria-labelledby="pb-drink-title"><h4 id="pb-drink-title">飲品：選杯數和飲料</h4><div class="pb-builder-fields">
           <label>杯數<select id="pb-drink-count" aria-label="選擇飲品杯數">${DRINK_COUNTS.map((item, index) => `<option value="${index}">${item.zh}</option>`).join('')}</select></label>
@@ -91,7 +91,15 @@ export function mountPhrasebook(root: HTMLElement): void {
           <label>份數<select id="pb-food-count" aria-label="選擇餐點份數">${SERVING_COUNTS.map((item, index) => `<option value="${index}">${item.zh}</option>`).join('')}</select></label>
           <label>餐點<select id="pb-food-item" aria-label="選擇餐點">${FOODS.map((item, index) => `<option value="${index}">${escapeHtml(item.zh)}（${escapeHtml(item.ja)}）</option>`).join('')}</select></label>
         </div><div id="pb-food-result"></div></article>
-      </div></section>
+      </div>
+      <article class="pb-builder-card pb-food-swap-card" aria-labelledby="pb-food-swap-title"><h4 id="pb-food-swap-title">不吃的食材：選一項，再選替代品</h4>
+        <p class="pb-field-hint">用選單挑選，不用輸入文字；下面會分別生成「說明不吃」和「詢問能否替換」兩句。</p>
+        <div class="pb-builder-fields pb-swap-fields">
+          <label>我不吃<select id="pb-food-avoid" aria-label="選擇不吃的食材">${FOOD_AVOID_OPTIONS.map((item, index) => `<option value="${index}">${escapeHtml(item.zh)}（${escapeHtml(item.ja)}）</option>`).join('')}</select></label>
+          <label>可以改成<select id="pb-food-replacement" aria-label="選擇替代食材">${FOOD_REPLACEMENT_OPTIONS.map((item, index) => `<option value="${index}">${escapeHtml(item.zh)}（${escapeHtml(item.ja)}）</option>`).join('')}</select></label>
+        </div>
+        <div id="pb-food-swap-result"></div>
+      </article></section>
       <section class="pb-builder-group" aria-labelledby="pb-transport-build-title"><h3 id="pb-transport-build-title">交通目的地</h3>
         <article class="pb-builder-card pb-destination-card" aria-labelledby="pb-destination-title"><h4 id="pb-destination-title">跟的士司機說目的地</h4>
           <div class="pb-builder-fields pb-destination-fields">
@@ -104,7 +112,7 @@ export function mountPhrasebook(root: HTMLElement): void {
       </section>
     </section>
     <p id="pb-speech-status" class="pb-speech-status" role="status" aria-live="polite">語音使用裝置的日語朗讀功能。</p>
-    <p class="pb-note">若按下後沒有聲音，請確認裝置已安裝日語語音。自組目的地的語音會按所選地點朗讀。</p>
+    <p class="pb-note">若按下後沒有聲音，請確認裝置已安裝日語語音。自組句子的語音會按所選內容朗讀。</p>
   </section>`;
 
   const search = root.querySelector<HTMLInputElement>('#pb-search')!;
@@ -148,8 +156,11 @@ export function mountPhrasebook(root: HTMLElement): void {
   const drinkItem = root.querySelector<HTMLSelectElement>('#pb-drink-item')!;
   const foodCount = root.querySelector<HTMLSelectElement>('#pb-food-count')!;
   const foodItem = root.querySelector<HTMLSelectElement>('#pb-food-item')!;
+  const foodAvoid = root.querySelector<HTMLSelectElement>('#pb-food-avoid')!;
+  const foodReplacement = root.querySelector<HTMLSelectElement>('#pb-food-replacement')!;
   const drinkResult = root.querySelector<HTMLElement>('#pb-drink-result')!;
   const foodResult = root.querySelector<HTMLElement>('#pb-food-result')!;
+  const foodSwapResult = root.querySelector<HTMLElement>('#pb-food-swap-result')!;
   const destination = root.querySelector<HTMLSelectElement>('#pb-destination')!;
   const taxiPattern = root.querySelector<HTMLSelectElement>('#pb-taxi-pattern')!;
   const taxiResult = root.querySelector<HTMLElement>('#pb-taxi-result')!;
@@ -163,6 +174,20 @@ export function mountPhrasebook(root: HTMLElement): void {
     const item = FOODS[Number(foodItem.value)] ?? FOODS[0];
     const count = SERVING_COUNTS[Number(foodCount.value)] ?? SERVING_COUNTS[0];
     foodResult.innerHTML = builderResult('pb-food-generated', `${item.ja}を${count.kanji}ください。`, `${item.kana}を${count.kana}ください。`, `${item.romaji} o ${count.romaji} kudasai`, `請給我${count.zh}${item.zh}。`);
+  };
+  const updateFoodSwap = (): void => {
+    const avoided = FOOD_AVOID_OPTIONS[Number(foodAvoid.value)] ?? FOOD_AVOID_OPTIONS[0];
+    const replacement = FOOD_REPLACEMENT_OPTIONS[Number(foodReplacement.value)] ?? FOOD_REPLACEMENT_OPTIONS[0];
+    foodSwapResult.innerHTML = `<div class="pb-food-swap-sentences">
+      <section class="pb-food-swap-sentence" aria-label="第一句：說明不吃">
+        <p class="pb-field-hint pb-sentence-label">第一句｜說明不吃</p>
+        ${makeGenerated(`${avoided.ja}は食べません。`, `${avoided.kana}はたべません。`, `${avoided.romaji} wa tabemasen`, `我不吃${avoided.zh}。`, 'pb-food-avoid-generated')}
+      </section>
+      <section class="pb-food-swap-sentence" aria-label="第二句：詢問替代品">
+        <p class="pb-field-hint pb-sentence-label">第二句｜詢問替代品</p>
+        ${makeGenerated(`${avoided.ja}の代わりに、${replacement.ja}にしていただけますか。`, `${avoided.kana}のかわりに、${replacement.kana}にしていただけますか。`, `${avoided.romaji} no kawari ni, ${replacement.romaji} ni shite itadakemasu ka`, `可以把${avoided.zh}改成${replacement.zh}嗎？`, 'pb-food-replacement-generated')}
+      </section>
+    </div>`;
   };
   const updateTaxi = (): void => {
     const place = DESTINATIONS[Number(destination.value)] ?? DESTINATIONS[0];
@@ -186,6 +211,8 @@ export function mountPhrasebook(root: HTMLElement): void {
   drinkItem.addEventListener('change', updateDrink);
   foodCount.addEventListener('change', updateFood);
   foodItem.addEventListener('change', updateFood);
+  foodAvoid.addEventListener('change', updateFoodSwap);
+  foodReplacement.addEventListener('change', updateFoodSwap);
   destination.addEventListener('change', updateTaxi);
   taxiPattern.addEventListener('change', updateTaxi);
   root.addEventListener('click', event => {
@@ -225,5 +252,6 @@ export function mountPhrasebook(root: HTMLElement): void {
   renderResults();
   updateDrink();
   updateFood();
+  updateFoodSwap();
   updateTaxi();
 }
