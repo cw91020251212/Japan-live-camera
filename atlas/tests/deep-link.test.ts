@@ -27,7 +27,7 @@ describe('real catalog to interactive map',()=>{
      expect(url.pathname).toBe(`/map/${pref.regionId}`);expect(url.searchParams.get('pref')).toBe(pref.code);expect(url.searchParams.get('camera')).toBe(camera.id);
    }
    mountFeaturedCovers(root,catalog);
-   const links=Array.from(root.querySelectorAll<HTMLAnchorElement>('.featured-cover-grid a'));expect(links).toHaveLength(3);
+   const links=Array.from(root.querySelectorAll<HTMLAnchorElement>('.featured-cover-grid a')).filter(link=>new URL(link.href).searchParams.has('camera'));expect(links).toHaveLength(3);
    for(const link of links){const url=new URL(link.href),camera=catalog.cameras.find(c=>c.id===url.searchParams.get('camera'))!;expect(url.searchParams.get('pref')).toBe(PREFECTURES.find(p=>p.regionId===camera.regionId&&p.ja===camera.prefectureJa)?.code);}
    const camera=search(catalog.cameras,'新宿')[0],id='raw / & ? # <鏡頭> "';
    const safe=mapHref({...camera,id});expect(safe).not.toContain('<鏡頭>');expect(new URL(safe,location.origin).searchParams.get('camera')).toBe(id);

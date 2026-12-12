@@ -1,8 +1,14 @@
 import type {Catalog} from './catalog';
-import {createYoutubePoster,posterVideoId} from './youtube-poster';
+import {createYoutubePoster,createStaticYoutubeThumbnail,posterVideoId} from './youtube-poster';
 import {createCameraScenePhoto} from './camera-scene-photos';
 import {mapHref} from './ui';
+
 const featured=[['r74OyneNmg8','東京彩虹大橋'],['54NpKx_efis','富士山'],['PaV9QIXFcEQ','北海道釧路港']] as const;
+const nationwideCollection={
+  videoId:'jL6x2Bfqdak',
+  title:'日本多鏡頭 Live Camera 合集',
+  href:'https://www.youtube.com/live/jL6x2Bfqdak?si=LsZYyhp_sZdq6txL',
+} as const;
 
 export function mountFeaturedCovers(root:HTMLElement,catalog:Catalog){
   const section=document.createElement('section');section.className='featured-covers';section.setAttribute('aria-labelledby','cover-heading');
@@ -23,6 +29,15 @@ export function mountFeaturedCovers(root:HTMLElement,catalog:Catalog){
       // Keep source/license links outside the camera's navigation link.
       a.replaceWith(item);poster.remove();item.append(scene,a);
     },{once:true});
+  }
+  const collectionPoster=createStaticYoutubeThumbnail(nationwideCollection.videoId,nationwideCollection.title,'list');
+  if(collectionPoster){
+    const a=document.createElement('a');a.href=nationwideCollection.href;a.target='_blank';a.rel='noopener noreferrer';
+    a.setAttribute('aria-describedby','cover-note');a.setAttribute('aria-label',`${nationwideCollection.title}・開啟 YouTube 直播合集`);
+    const caption=document.createElement('span');caption.className='featured-caption';
+    const label=document.createElement('strong');label.textContent=nationwideCollection.title;
+    const arrow=document.createElement('span');arrow.setAttribute('aria-hidden','true');arrow.textContent='→';
+    caption.append(label,arrow);a.append(collectionPoster,caption);grid.append(a);
   }
   if(!grid.childElementCount)return;section.append(h,help,grid);root.append(section);
 }

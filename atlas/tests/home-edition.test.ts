@@ -80,6 +80,6 @@ describe('photo-first homepage edition', () => {
     // Top-level selector lists use line breaks; commas in :is() are not lists.
     rules.forEach(selector => selector.split(/,\s*\n/).forEach(part => expect(part).toContain('.home-main')));
     expect(root.querySelector('.hero-picture')?.getAttribute('style')).toContain('/photos/hero-shinjuku');
-    expect(root.querySelectorAll('.featured-cover-grid a')).toHaveLength(3);
+    expect(root.querySelectorAll('.featured-cover-grid a')).toHaveLength(4);
   });
 });

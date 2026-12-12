@@ -211,7 +211,7 @@ describe('audited bad YouTube previews never request or present gray/black cover
     const badPoster = createYoutubePoster({ ...video, embedUrl: 'https://www.youtube.com/embed/Y1tPPc61i2Q' }, 'list')!;
     badPoster.addEventListener('youtube-poster-unavailable', () => galleryPoster.dispatchEvent(new Event('youtube-poster-unavailable')));
     await Promise.resolve(); assertLocal(root.querySelector('.featured-local-cover')!);
-    expect(root.querySelector('.yt-poster img')).toBeNull();
+    expect(root.querySelector('.featured-local-cover .yt-poster img')).toBeNull();
   });
   it('does not create a fake photo where no approved local binding exists', async () => {
     home({ cameras: [{ ...video, id: 'unbound', embedUrl: 'https://www.youtube.com/embed/Y1tPPc61i2Q' }], doors: [] });
