@@ -2,13 +2,15 @@ import L from 'leaflet';
 import 'leaflet.markercluster';
 import 'leaflet/dist/leaflet.css';
 import 'leaflet.markercluster/dist/MarkerCluster.css';
+import {mountCameraBasemap} from './camera-basemap';
+import {bindAtlasFullscreen} from './atlas-fullscreen';
 import {CASTLE_RELATION_LABELS, type CastleRecord} from './castle-data';
+import {JAPAN_BOUNDS} from './regions';
 import {escapeHtml as esc} from './ui';
 import './castle-map.css';
 
 const mounted=new WeakMap<HTMLElement,()=>void>();
 const normalize=(value:string)=>value.normalize('NFKC').toLocaleLowerCase('ja').trim();
-const castleIcon=`<svg viewBox="0 0 40 44" aria-hidden="true" focusable="false"><path class="cm-castle-shadow" d="M5 41h30"/><path class="cm-castle-shape" d="M8 39V20l6-5v5l6-5v5l6-5v5l6 5v19H8Z"/><path class="cm-castle-roof" d="m6 20 4-8h4l3-5 3 5h4l3-5 3 5h4l4 8-8-3-5 3-5-3-5 3-5-3-5 3Z"/><path class="cm-castle-detail" d="M15 26h4v5h-4zm8 0h4v5h-4zm-7 13V33h8v6"/></svg>`;
 
 function popupMarkup(castle:CastleRecord):string{
   const [lat,lon]=castle.coordinates;
@@ -20,24 +22,24 @@ function popupMarkup(castle:CastleRecord):string{
 export function mountCastleMap(host:HTMLElement,castles:readonly CastleRecord[],openCard:(castle:CastleRecord)=>void):()=>void{
   mounted.get(host)?.();
   host.innerHTML=`<section class="castle-map-section" aria-labelledby="castle-map-title">
-    <div class="castle-map-heading"><div><p class="castle-map-eyebrow">CASTLES OF JAPAN</p><h2 id="castle-map-title">日本名城互動地圖</h2><p>使用左上角城名選單，或點擊地圖上的城堡圖示查看位置與歷史摘要。</p></div><button type="button" class="castle-map-reset">日本全圖</button></div>
+    <div class="castle-map-heading"><div><p class="castle-map-eyebrow">CASTLES OF JAPAN</p><h2 id="castle-map-title">日本名城互動地圖</h2><p>點擊圓點看城址；用城名選單定位。</p></div><button type="button" class="castle-map-reset">日本全圖</button></div>
     <div class="castle-map-frame"><div class="castle-map" role="region" aria-label="日本名城互動地圖" aria-describedby="castle-map-help" tabindex="0"></div>
       <div class="castle-picker-slot"><button type="button" class="castle-picker-toggle" aria-haspopup="listbox" aria-expanded="false">選擇城名</button>
         <div class="castle-picker-panel" hidden><label class="castle-picker-search-label"><span>搜尋城名</span><input type="search" class="castle-picker-search" placeholder="例如：姬路城" autocomplete="off" aria-label="搜尋日本名城"></label>
           <div class="castle-picker-options" role="listbox" aria-label="日本名城列表"></div><p class="castle-picker-empty" hidden>沒有符合條件的城名。</p>
         </div>
       </div>
+      <button type="button" class="castle-map-expand" aria-pressed="false">全螢幕</button>
     </div>
-    <p class="castle-map-help" id="castle-map-help">縮小可查看日本全圖，放大後顯示城名；聚合數字代表附近城址數量。點圖示查看城址摘要，再點彈窗按鈕跳到完整史料。標記是城郭代表點，不是城址邊界。</p><p class="castle-map-status" role="status" aria-live="polite" aria-atomic="true"></p>
+    <p class="castle-map-help" id="castle-map-help">底色只顯示都道府縣與海岸；圓點及數字標示城址。放大後可看城名，點圓點看摘要；按「全螢幕」展開地圖。</p><p class="castle-map-credit">底圖界線依國土交通省 <a href="https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N03-2019.html" target="_blank" rel="noopener noreferrer">國土數值資訊・行政區域資料（2019）</a> 簡化製作。</p><p class="castle-map-status" role="status" aria-live="polite" aria-atomic="true"></p>
   </section>`;
   const get=<T extends Element>(selector:string)=>host.querySelector<T>(selector)!;
   const mapEl=get<HTMLElement>('.castle-map');
   const toggle=get<HTMLButtonElement>('.castle-picker-toggle'),panel=get<HTMLElement>('.castle-picker-panel'),search=get<HTMLInputElement>('.castle-picker-search'),options=get<HTMLElement>('.castle-picker-options'),empty=get<HTMLElement>('.castle-picker-empty'),status=get<HTMLElement>('.castle-map-status');
-  const map=L.map(mapEl,{scrollWheelZoom:false,minZoom:4,maxZoom:18,zoomControl:false,keyboard:true});
+  const map=L.map(mapEl,{scrollWheelZoom:false,minZoom:3,maxZoom:18,zoomControl:false,keyboard:true}).setView([36,138],3);
   L.control.zoom({position:'topright'}).addTo(map);
   map.attributionControl.setPrefix(false);
-  const attribution='<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener noreferrer">地理院圖磚（國土地理院）</a>　<a href="https://maps.gsi.go.jp/help/termsofuse.html" target="_blank" rel="noopener noreferrer">利用規約</a>';
-  L.tileLayer('https://cyberjapandata.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png',{minZoom:4,maxZoom:18,maxNativeZoom:18,attribution}).addTo(map);
+  const basemap=mountCameraBasemap(map,undefined,false);
   const clusters=L.markerClusterGroup({showCoverageOnHover:false,spiderfyOnMaxZoom:true,zoomToBoundsOnClick:true,animate:false,disableClusteringAtZoom:7,maxClusterRadius:34,iconCreateFunction:cluster=>L.divIcon({className:'castle-map-cluster',html:`<span>${cluster.getChildCount()}</span>`,iconSize:[42,42]})});
   map.addLayer(clusters);
   const markers=new Map<string,L.Marker>();
@@ -65,11 +67,11 @@ export function mountCastleMap(host:HTMLElement,castles:readonly CastleRecord[],
     if(markerLabelFrame.id)cancelAnimationFrame(markerLabelFrame.id);
     markerLabelFrame.id=requestAnimationFrame(()=>{
       markerLabelFrame.id=0;const zoom=map.getZoom();
-      for(const [id,marker] of markers){const label=marker.getElement()?.querySelector<HTMLElement>('.cm-marker-label');label?.classList.toggle('is-visible',zoom>=7||id===selected?.id);}
+      for(const [id,marker] of markers){const label=marker.getElement()?.querySelector<HTMLElement>('.cm-marker-label');label?.classList.toggle('is-visible',zoom>=9||id===selected?.id);}
     });
   }
   for(const castle of castles){
-    const marker=L.marker([castle.coordinates[0],castle.coordinates[1]],{keyboard:true,title:castle.name,alt:`${castle.name}位置`,icon:L.divIcon({className:'castle-map-marker',html:`<span class="cm-marker-icon">${castleIcon}</span><span class="cm-marker-label">${esc(castle.name)}</span>`,iconSize:[42,48],iconAnchor:[21,43]})});
+    const marker=L.marker([castle.coordinates[0],castle.coordinates[1]],{keyboard:true,title:castle.name,alt:`${castle.name}位置`,icon:L.divIcon({className:'castle-map-marker',html:`<span class="cm-marker-dot" aria-hidden="true"></span><span class="cm-marker-label">${esc(castle.name)}</span>`,iconSize:[32,34],iconAnchor:[16,16]})});
     marker.bindPopup(popupMarkup(castle),{maxWidth:330,minWidth:240,autoPan:true,keepInView:true});
     marker.on('click',()=>setSelected(castle));
     marker.on('popupopen',(event:L.PopupEvent)=>{
@@ -78,8 +80,9 @@ export function mountCastleMap(host:HTMLElement,castles:readonly CastleRecord[],
     });
     markers.set(castle.id,marker);clusters.addLayer(marker);
   }
-  const bounds=L.latLngBounds(castles.map(castle=>L.latLng(castle.coordinates[0],castle.coordinates[1])));
-  const fitJapan=()=>map.fitBounds(bounds,{padding:[38,38],maxZoom:5,animate:false});
+  const [west,south,east,north]=JAPAN_BOUNDS;
+  const bounds=L.latLngBounds([[south,west],[north,east]]);
+  const fitJapan=()=>map.fitBounds(bounds,{padding:[20,24],maxZoom:5,animate:false});
   toggle.addEventListener('click',event=>{event.stopPropagation();const open=panel.hidden;panel.hidden=!open;toggle.setAttribute('aria-expanded',String(open));if(open){filterPicker();search.focus({preventScroll:true});}});
   panel.addEventListener('click',event=>{
     event.stopPropagation();const button=(event.target as Element).closest<HTMLButtonElement>('[data-castle-id]');if(!button)return;
@@ -91,7 +94,8 @@ export function mountCastleMap(host:HTMLElement,castles:readonly CastleRecord[],
   L.DomEvent.disableClickPropagation(host.querySelector<HTMLElement>('.castle-picker-slot')!);L.DomEvent.disableScrollPropagation(panel);
   map.on('zoomend moveend',refreshLabels);
   get<HTMLButtonElement>('.castle-map-reset').addEventListener('click',()=>{selected=undefined;map.closePopup();toggle.textContent='選擇城名';toggle.setAttribute('aria-label','選擇城名');status.textContent=`日本全圖 · 共 ${castles.length} 座名城`;for(const button of pickerButtons)button.setAttribute('aria-selected','false');for(const marker of markers.values()){marker.getElement()?.classList.remove('is-selected');marker.setZIndexOffset(0);}refreshLabels();fitJapan();});
+  const unbindFullscreen=bindAtlasFullscreen(get<HTMLElement>('.castle-map-frame'),get<HTMLButtonElement>('.castle-map-expand'),()=>map.invalidateSize({pan:false}),()=>closePicker());
   fitJapan();refreshLabels();
   const resize=typeof ResizeObserver!=='undefined'?new ResizeObserver(()=>map.invalidateSize({pan:false})):undefined;resize?.observe(mapEl);
-  const cleanup=()=>{if(markerLabelFrame.id)cancelAnimationFrame(markerLabelFrame.id);resize?.disconnect();document.removeEventListener('pointerdown',outside,true);map.remove();mounted.delete(host);};mounted.set(host,cleanup);return cleanup;
+  const cleanup=()=>{if(markerLabelFrame.id)cancelAnimationFrame(markerLabelFrame.id);resize?.disconnect();unbindFullscreen();document.removeEventListener('pointerdown',outside,true);basemap.destroy();map.remove();mounted.delete(host);};mounted.set(host,cleanup);return cleanup;
 }

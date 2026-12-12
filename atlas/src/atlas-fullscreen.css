@@ -49,3 +49,28 @@ html body .pa-fullscreen-hidden.pa-fullscreen-hidden * {
 }
 
 /* Only the sheet changes geometry; safe-area positioning belongs to its overlays. */
+
+
+/* Japanese castles map reuses the same accessible fullscreen controller. */
+html body .castle-map-frame.castle-map-frame.castle-map-frame.is-fullscreen {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100% !important;
+  width: 100vw !important;
+  height: 100% !important;
+  height: 100vh !important;
+  height: 100dvh !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  max-width: none !important;
+  max-height: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-sizing: border-box !important;
+  overflow: hidden !important;
+  visibility: visible !important;
+  z-index: 2147483647 !important;
+  overscroll-behavior: none;
+}

@@ -2,10 +2,11 @@
   min-height: 60vh;
 }
 .castle-page {
-  max-width: 1480px;
+  max-width: 1080px;
   margin: 0 auto;
-  padding: clamp(16px, 3vw, 38px);
+  padding: clamp(12px, 2vw, 26px);
   color: #263b38;
+  font-size: .94rem;
 }
 .castle-heading {
   display: flex;
@@ -25,15 +26,15 @@
 }
 .castle-heading h1 {
   margin: 0;
-  font: 750 clamp(1.8rem, 3.6vw, 2.7rem)/1.3 var(--serif, serif);
+  font: 750 clamp(1.55rem, 3vw, 2.2rem)/1.3 var(--serif, serif);
   letter-spacing: .04em;
 }
 .castle-lead {
-  max-width: 760px;
+  max-width: 620px;
   margin: 8px 0 0;
   color: #4e5b52;
-  font-size: 1.05rem;
-  line-height: 1.75;
+  font-size: .94rem;
+  line-height: 1.6;
 }
 .castle-back {
   display: flex;
@@ -85,14 +86,14 @@
   gap: 6px;
 }
 .castle-filters button {
-  min-height: 44px;
-  padding: 8px 13px;
+  min-height: 40px;
+  padding: 7px 10px;
   border: 1px solid #9ba99e;
   border-radius: 999px;
   background: #fff;
   color: #33483c;
   font-family: inherit;
-  font-size: .95rem;
+  font-size: .87rem;
   font-weight: 600;
   line-height: 1.35;
   cursor: pointer;
@@ -118,7 +119,7 @@
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   align-items: start;
-  gap: 18px;
+  gap: 14px;
 }
 .castle-card {
   min-width: 0;
@@ -142,7 +143,7 @@
 .castle-photo img {
   display: block;
   width: 100%;
-  height: clamp(190px, 19vw, 260px);
+  height: clamp(160px, 17vw, 220px);
   object-fit: cover;
   background: #e9eee6;
 }
@@ -167,7 +168,7 @@
   color: #6a5138;
 }
 .castle-card-body {
-  padding: 16px;
+  padding: 13px;
 }
 .castle-title-row {
   display: flex;
@@ -183,7 +184,7 @@
 }
 .castle-title-row h2 {
   margin: 0;
-  font: 750 1.5rem/1.35 var(--serif, serif);
+  font: 750 1.3rem/1.35 var(--serif, serif);
   letter-spacing: .025em;
 }
 .castle-type {
@@ -215,13 +216,13 @@
   border-left: 3px solid #9a7048;
   background: #f8f5ee;
   color: #4b463c;
-  font-size: .92rem;
+  font-size: .86rem;
   line-height: 1.65;
 }
 .castle-introduction {
   margin: 10px 0;
   color: #364a3e;
-  line-height: 1.75;
+  line-height: 1.6;
 }
 .castle-facts,
 .castle-people {
@@ -270,18 +271,18 @@
 .castle-people li p {
   margin: 3px 0 0;
   color: #45554a;
-  font-size: .9rem;
+  font-size: .86rem;
   line-height: 1.6;
 }
 .castle-relation {
   display: inline-flex;
   align-items: center;
-  min-height: 26px;
-  padding: 3px 7px;
+  min-height: 24px;
+  padding: 3px 6px;
   border-radius: 4px;
   background: #e7eee7;
   color: #315743;
-  font-size: .76rem;
+  font-size: .73rem;
   font-weight: 750;
   line-height: 1.35;
   white-space: nowrap;
@@ -336,17 +337,17 @@
   font-size: .88rem;
   line-height: 1.7;
 }
-@media (max-width: 1120px) {
+@media (max-width: 900px) {
   .castle-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .castle-photo img {
-    height: clamp(190px, 27vw, 250px);
+    height: clamp(150px, 24vw, 210px);
   }
 }
 @media (max-width: 760px) {
   .castle-page {
-    padding: 16px 12px;
+    padding: 13px 10px;
   }
   .castle-heading {
     display: block;
@@ -354,11 +355,11 @@
     padding-bottom: 12px;
   }
   .castle-heading h1 {
-    font-size: 1.75rem;
+    font-size: 1.5rem;
   }
   .castle-lead {
-    font-size: .98rem;
-    line-height: 1.7;
+    font-size: .9rem;
+    line-height: 1.55;
   }
   .castle-back {
     margin-top: 6px;
@@ -378,21 +379,22 @@
     gap: 5px;
   }
   .castle-filters button {
-    padding: 7px 10px;
-    font-size: .88rem;
+    min-height: 38px;
+    padding: 6px 9px;
+    font-size: .82rem;
   }
   .castle-grid {
     grid-template-columns: minmax(0, 1fr);
-    gap: 14px;
+    gap: 11px;
   }
   .castle-photo img {
     height: clamp(190px, 58vw, 280px);
   }
   .castle-card-body {
-    padding: 14px;
+    padding: 12px;
   }
   .castle-title-row h2 {
-    font-size: 1.4rem;
+    font-size: 1.25rem;
   }
   .castle-type {
     max-width: 44%;

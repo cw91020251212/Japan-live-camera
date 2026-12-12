@@ -9,21 +9,29 @@ vi.hoisted(() => Object.defineProperty(SVGSVGElement.prototype, 'createSVGRect',
 let root:HTMLElement;
 let maps:MockInstance<typeof L.map>;
 let clusters:MockInstance<typeof L.markerClusterGroup>;
+let scrollToDescriptor:PropertyDescriptor|undefined;
 beforeEach(()=>{
+  scrollToDescriptor=Object.getOwnPropertyDescriptor(window,'scrollTo');Object.defineProperty(window,'scrollTo',{configurable:true,value:vi.fn()});
   root=document.createElement('main');document.body.append(root);
   vi.spyOn(HTMLElement.prototype,'clientWidth','get').mockReturnValue(390);
   vi.spyOn(HTMLElement.prototype,'clientHeight','get').mockReturnValue(500);
   Object.defineProperty(HTMLElement.prototype,'scrollIntoView',{configurable:true,value:vi.fn()});
   maps=vi.spyOn(L,'map');clusters=vi.spyOn(L,'markerClusterGroup');
 });
-afterEach(()=>{root.remove();vi.restoreAllMocks();document.body.classList.remove('castle-portrait-open');});
+afterEach(()=>{root.remove();vi.restoreAllMocks();if(scrollToDescriptor)Object.defineProperty(window,'scrollTo',scrollToDescriptor);document.body.classList.remove('castle-portrait-open');});
 const map=()=>maps.mock.results.at(-1)!.value;
 const cluster=()=>clusters.mock.results.at(-1)!.value;
 
 describe('名城互動地圖與人物',()=>{
   it('列出全部名城並各自建立正確坐標的標記；列表搜尋選取後定位與開啟摘要',()=>{
+    const tileLayer=vi.spyOn(L,'tileLayer');
     mountJapaneseCastles(root);
+    expect(tileLayer).not.toHaveBeenCalled();
+    expect(root.querySelectorAll('.castle-map .ma-camera-land')).toHaveLength(47);
+    expect(root.querySelector('.castle-map .leaflet-tile')).toBeNull();
+    expect(root.querySelector('.castle-map-credit')?.textContent).toContain('國土交通省');
     expect(cluster().getLayers()).toHaveLength(16);
+    expect(cluster().getLayers().every((layer:L.Layer)=>{const icon=(layer as L.Marker).options.icon;return icon instanceof L.DivIcon&&typeof icon.options.html==='string'&&icon.options.html.includes('cm-marker-dot');})).toBe(true);
     expect(root.querySelectorAll('.castle-picker-option')).toHaveLength(16);
     for(const castle of CASTLES){
       const marker=cluster().getLayers().find((layer:L.Layer)=>(layer as L.Marker).options.title===castle.name) as L.Marker;
@@ -44,6 +52,17 @@ describe('名城互動地圖與人物',()=>{
     expect(root.querySelector<HTMLElement>('#castle-himeji')!.hidden).toBe(false);
     expect(document.activeElement?.id).toBe('castle-title-himeji');
     expect(HTMLElement.prototype.scrollIntoView).toHaveBeenCalled();
+  });
+  it('地圖展開至全螢幕並可用 Escape 還原',()=>{
+    mountJapaneseCastles(root);
+    const frame=root.querySelector<HTMLElement>('.castle-map-frame')!,toggle=root.querySelector<HTMLButtonElement>('.castle-map-expand')!;
+    expect(toggle.getAttribute('aria-pressed')).toBe('false');
+    toggle.click();
+    expect(frame.classList.contains('is-fullscreen')).toBe(true);
+    expect(toggle.textContent).toContain('退出全螢幕');
+    window.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true}));
+    expect(frame.classList.contains('is-fullscreen')).toBe(false);
+    expect(toggle.getAttribute('aria-pressed')).toBe('false');
   });
   it('人物縮圖及姓名開啟肖像和授權，關閉後返回按鈕；無圖人物說明原因',()=>{
     mountJapaneseCastles(root);
