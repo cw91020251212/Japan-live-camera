@@ -33,7 +33,7 @@ export function renderHome(counts: { id: string; label: string; live: number; do
   const cards = counts
     .map(
       (count) =>
-        `<a class="region-card" href="#/${escapeHtml(count.id)}"><span class="region-name">${escapeHtml(count.label)}</span><span>${count.live} 有畫面</span><span>${count.doors} 官方入口</span></a>`,
+        `<a class="region-card" href="#/${escapeHtml(count.id)}"><span class="region-name">${escapeHtml(count.label)}</span><span>${count.live} 有畫面</span><span>${count.doors} 鏡頭入口</span></a>`,
     )
     .join("");
   return `<main class="home" data-view="home"><h1>Live Camera</h1><p class="subtitle">日本公開鏡頭</p><p class="atlas-entry"><a href="./atlas/">日本在望：睇風景相、揀縣搵景點 →</a></p><nav class="regions">${cards}</nav></main>`;
@@ -68,5 +68,5 @@ export function renderDoors(doors: OfficialDoor[]): string {
         `<li><a href="${escapeHtml(door.pageUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(door.name)}</a><span>${escapeHtml(door.note)}</span></li>`,
     )
     .join("");
-  return `<section class="doors"><h2>官方入口</h2><ul>${items}</ul></section>`;
+  return `<section class="doors"><h2>鏡頭入口</h2><ul>${items}</ul></section>`;
 }

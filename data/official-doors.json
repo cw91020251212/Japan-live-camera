@@ -48,5 +48,15 @@
     "pageUrl": "https://www.river.go.jp/",
     "note": "全國河川入口",
     "hidden": false
+  },
+  {
+    "id": "japan-live-camera-mix",
+    "name": "日本全國多鏡頭 Live Camera 集合",
+    "regionId": "all",
+    "category": "all",
+    "provider": "YouTube",
+    "pageUrl": "https://www.youtube.com/live/jL6x2Bfqdak?si=LsZYyhp_sZdq6txL",
+    "note": "日本各地多個 Live Camera 的集合直播",
+    "hidden": false
   }
 ]

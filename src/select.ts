@@ -5,7 +5,7 @@ export type OfficialDoor = {
   id: string;
   name: string;
   regionId: RegionId | "all";
-  category: "road" | "tourism" | "weather";
+  category: "all" | "road" | "tourism" | "weather";
   provider: string;
   pageUrl: string;
   note: string;
@@ -18,7 +18,7 @@ export type FilterQuery = {
 };
 
 function categoryMatches(category: Camera["category"] | OfficialDoor["category"], query: FilterQuery): boolean {
-  return query.category === "all" || category === query.category;
+  return query.category === "all" || category === "all" || category === query.category;
 }
 
 export function filterCameras(cameras: Camera[], regionId: RegionId, query: FilterQuery): Camera[] {

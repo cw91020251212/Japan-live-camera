@@ -28,7 +28,7 @@ describe("render", () => {
     expect(html).toContain('href="#/tohoku"');
     expect(html).toContain('href="./atlas/"');
     expect(html).toContain("24 有畫面");
-    expect(html).toContain("6 官方入口");
+    expect(html).toContain("6 鏡頭入口");
   });
 
   it("renders a photo, a video, and a compact official card", () => {

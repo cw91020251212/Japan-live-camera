@@ -15,6 +15,9 @@ const door: OfficialDoor = {
   id: "river", name: "川の防災情報", regionId: "all", category: "weather",
   provider: "國土交通省", pageUrl: "https://www.river.go.jp/", note: "全國河川入口", hidden: false,
 };
+const nationalCollection: OfficialDoor = {
+  ...door, id: "japan-live-camera-mix", name: "日本全國多鏡頭 Live Camera 集合", category: "all",
+};
 
 describe("selection", () => {
   it("filters by region, category, hidden flag, and images only", () => {
@@ -28,6 +31,13 @@ describe("selection", () => {
   it("keeps national doors on a region and hides them from unrelated categories", () => {
     expect(doorsFor([door], "kyushu", { category: "weather", imagesOnly: true }).map((item) => item.id)).toEqual(["river"]);
     expect(doorsFor([door], "kyushu", { category: "road", imagesOnly: false })).toEqual([]);
+  });
+
+  it("keeps a national mixed-camera collection visible under every category", () => {
+    for (const category of ["road", "tourism", "weather"] as const) {
+      expect(doorsFor([nationalCollection], "kyushu", { category, imagesOnly: false }).map((item) => item.id))
+        .toEqual(["japan-live-camera-mix"]);
+    }
   });
 
   it("counts visible in-page cameras separately from doors", () => {

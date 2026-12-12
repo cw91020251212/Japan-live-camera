@@ -37,7 +37,7 @@ import { verifiedLocationFor, highlightVerifiedLocation, type VerifiedLocation }
 const categories: Record<Category | "all", string> = {
   all: "全部", road: "道路", tourism: "觀光", weather: "天氣災害", other: "其他",
 };
-type MapDoor = Omit<OfficialDoor, "category"> & { category: Category };
+type MapDoor = Omit<OfficialDoor, "category"> & { category: Category | "all" };
 const kindNames: Record<Camera["kind"], string> = { video: "YouTube", image: "圖片", link: "原站連結" };
 const mounted = new WeakMap<HTMLElement, () => void>();
 
@@ -1012,7 +1012,7 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
       const text = normalized([door.name, door.provider, door.note, regionName].join(" "));
       return terms.every((term) => text.includes(term));
     });
-    resultSummary.textContent = `${cameraMatches.length} 個鏡頭 · ${doorMatches.length} 個無座標官方入口${query ? `，搜尋「${query}」` : ""}`;
+    resultSummary.textContent = `${cameraMatches.length} 個鏡頭 · ${doorMatches.length} 個無座標入口${query ? `，搜尋「${query}」` : ""}`;
     if (regionalSources.length) resultSummary.textContent += ` · ${regionalSources.length} 個地方索引`;
     if (cameraMatches.length) {
       results.append(el("h3", "ma-list-heading", "鏡頭 · 選取後定位"));
@@ -1079,7 +1079,7 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
       }
       results.append(empty);
     }
-    results.append(el("h3", "ma-list-heading", "官方入口 · 不標示位置"));
+    results.append(el("h3", "ma-list-heading", "鏡頭入口 · 不標示位置"));
     results.append(el("p", "ma-disclaimer", pref
       ? "只列本縣可用官方網站；入口不是鏡頭，不標示位置。"
       : "這些入口沒有鏡頭座標，不以縣市中心代替。全國入口也會列在各地區清單；「只看有畫面」僅篩選上方鏡頭。"));
@@ -1089,7 +1089,7 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
       li.append(externalLink(door.name, door.pageUrl), el("p", "", `${door.provider} · ${door.note}`));
       doors.append(li);
     }
-    if (!doorMatches.length) doors.append(el("li", "ma-empty", "目前沒有符合的官方入口。"));
+    if (!doorMatches.length) doors.append(el("li", "ma-empty", "目前沒有符合的入口。"));
     results.append(doors);
     if (regionalSources.length) {
       const regional = el("section", "ma-regional-sources");
@@ -1111,7 +1111,7 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
     if (!alive) return;
     closeGroup(false);
     visibleCameras = allCameras.filter((camera) => (category === "all" || camera.category === category) && (!imagesOnly || mediaFor(camera) !== null));
-    visibleDoors = pref ? allDoors : allDoors.filter((door) => category === "all" || door.category === category);
+    visibleDoors = pref ? allDoors : allDoors.filter((door) => category === "all" || door.category === "all" || door.category === category);
     for (const [key, item] of categoryButtons) item.setAttribute("aria-pressed", String(category === key));
     imageFilter.setAttribute("aria-pressed", String(imagesOnly));
     const filtered = category !== 'all' || imagesOnly;
