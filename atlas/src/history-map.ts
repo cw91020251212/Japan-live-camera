@@ -1,4 +1,4 @@
-import type {Feature, FeatureCollection, MultiPolygon, Polygon} from 'geojson';
+import type {Feature, FeatureCollection, LineString, MultiLineString, MultiPolygon, Polygon} from 'geojson';
 import {PREFECTURES, REGIONS} from './regions';
 import {PREF_GEOMETRY, MAP_FRAME, PREF_COASTLINE} from './prefecture-map-geometry';
 import {PREFECTURE_LABELS} from './prefecture-labels';
@@ -12,6 +12,9 @@ import './history-map.css';
 type AreaGeometry = Polygon | MultiPolygon;
 type AreaFeature = Feature<AreaGeometry, Record<string, unknown>>;
 type AreaCollection = FeatureCollection<AreaGeometry, Record<string, unknown>>;
+type LineGeometry = LineString | MultiLineString;
+type LineFeature = Feature<LineGeometry, Record<string, unknown>>;
+type LineCollection = FeatureCollection<LineGeometry, Record<string, unknown>>;
 type XY = [number, number];
 
 const BASE = import.meta.env.BASE_URL;
@@ -51,6 +54,13 @@ function validCollection(value: unknown): value is AreaCollection {
   const data = value as AreaCollection | null;
   return !!data && data.type === 'FeatureCollection' && Array.isArray(data.features) && data.features.length > 0;
 }
+function validLineCollection(value: unknown): value is LineCollection {
+  const data = value as LineCollection | null;
+  return !!data && data.type === 'FeatureCollection' && Array.isArray(data.features) &&
+    data.features.length > 0 && data.features.every(feature =>
+      feature.type === 'Feature' && !!feature.geometry &&
+      (feature.geometry.type === 'LineString' || feature.geometry.type === 'MultiLineString'));
+}
 function keyColor(value: string): string {
   let hash = 0;
   for (const char of value) hash = (hash * 31 + char.charCodeAt(0)) >>> 0;
@@ -81,6 +91,10 @@ function pathForGeometry(geometry: AreaGeometry, inset = false): string {
     d += `M${points.map(([x,y]) => `${x.toFixed(2)},${y.toFixed(2)}`).join('L')}Z`;
   }
   return d;
+}
+function pathForLineGeometry(geometry: LineGeometry): string {
+  const lines=geometry.type==='LineString'?[geometry.coordinates]:geometry.coordinates;
+  return lines.map(line=>`M${line.map(position=>{const [x,y]=mapPoint(position);return `${x.toFixed(2)},${y.toFixed(2)}`;}).join('L')}`).join('');
 }
 function centerOf(geometry: AreaGeometry): XY {
   const polygons = geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.coordinates;
@@ -123,8 +137,8 @@ function featureMarkup(feature: AreaFeature, index: number, layer: 'old'|'domain
   const label=layer==='old'?name:text(p.name);
   const historicColor=keyColor(text(p.kuni68)||text(p.kuni));
   const fill=layer==='old'?historicColor:'none';
-  const stroke=layer==='old'?'#594638':keyColor(text(p.g));
-  return `<path class="hm-${layer}-boundary" data-name="${esc(name)}" data-index="${index}" d="${d}" fill="${fill}" fill-opacity="${layer==='old'?'0.96':'0'}" stroke="${stroke}" stroke-width="${layer==='old'?'1.15':'1.4'}" stroke-linejoin="round" vector-effect="non-scaling-stroke"><title>${esc(layer==='old'?`${name}・1868 舊國資料切片`:`${name}・早 1868 年藩領分組：${group}（非全日本完整藩界）`)}</title></path>${label?`<text class="hm-overlay-label hm-${layer}-label" data-name="${esc(label)}" data-index="${index}" x="${x.toFixed(2)}" y="${y.toFixed(2)}" text-anchor="middle">${esc(label)}</text>`:''}`;
+  const stroke=layer==='old'?'':' stroke="'+keyColor(text(p.g))+'" stroke-width="1.4" stroke-linejoin="round"';
+  return `<path class="hm-${layer}-boundary" data-name="${esc(name)}" data-index="${index}" d="${d}" fill="${fill}" fill-opacity="${layer==='old'?'1':'0'}"${stroke} vector-effect="non-scaling-stroke"><title>${esc(layer==='old'?`${name}・1868 舊國資料切片`:`${name}・早 1868 年藩領分組：${group}（非全日本完整藩界）`)}</title></path>${label?`<text class="hm-overlay-label hm-${layer}-label" data-name="${esc(label)}" data-index="${index}" x="${x.toFixed(2)}" y="${y.toFixed(2)}" text-anchor="middle">${esc(label)}</text>`:''}`;
 }
 function prefectureShape(prefCode: string): string {
   const pref=PREFECTURES.find(item=>item.code===prefCode)!;
@@ -147,9 +161,9 @@ export function mountHistory(root: HTMLElement): void {
         <div class="wh-map-frame hm-map-frame"><svg class="hm-svg" id="hm-interactive-map" role="region" aria-label="日本歷史疆界互動地圖" viewBox="0 0 ${MAP_FRAME.width} ${MAP_FRAME.height}">
           <defs><clipPath id="hm-mainland-clip" clipPathUnits="userSpaceOnUse">${MAINLAND_CLIP}</clipPath>${PREFECTURE_CLIPS}<clipPath id="hm-okinawa-inset-clip" clipPathUnits="userSpaceOnUse"><rect x="470" y="565" width="186" height="111" rx="4"/></clipPath></defs>
           <g class="hm-world"><rect class="hm-inset" x="470" y="565" width="186" height="111" rx="4"/>${PREFECTURES.map(pref=>prefectureShape(pref.code)).join('')}
-            <g class="hm-old-layer" aria-hidden="true"><g class="hm-old-shapes" clip-path="url(#hm-mainland-clip)"></g><g class="hm-old-names"></g></g>
+            <g class="hm-old-layer" aria-hidden="true"><g class="hm-old-shapes" clip-path="url(#hm-mainland-clip)"></g><g class="hm-old-borders" clip-path="url(#hm-mainland-clip)"></g><g class="hm-old-names"></g></g>
             <g class="hm-domain-layer" aria-hidden="true"><g class="hm-domain-shapes" clip-path="url(#hm-mainland-clip)"></g><g class="hm-domain-names"></g></g>
-            <g class="hm-current-layer" aria-hidden="true"><g class="hm-current-shapes" clip-path="url(#hm-mainland-clip)"></g><g class="hm-current-names"></g></g>
+            <g class="hm-current-layer" aria-hidden="true"><g class="hm-current-shapes" clip-path="url(#hm-mainland-clip)"></g><g class="hm-current-borders" clip-path="url(#hm-mainland-clip)"></g><g class="hm-current-names"></g></g>
             <g class="hm-current-okinawa-layer" aria-hidden="true"><g class="hm-current-okinawa-shapes" clip-path="url(#hm-okinawa-inset-clip)"></g><g class="hm-current-okinawa-names"></g></g>
             <path class="hm-coastline" d="${PREF_COASTLINE}" vector-effect="non-scaling-stroke" aria-hidden="true"/>
           </g>
@@ -178,7 +192,7 @@ export function mountHistory(root: HTMLElement): void {
       </div>
       <aside class="hm-reading" aria-label="地圖資料來源">
         <details class="hm-sources"><summary>資料來源與授權</summary>
-          <p>47 縣色塊及縣形沿用本站既有位置圖，幾何來自 <a href="https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-1-states-provinces/" target="_blank" rel="noopener noreferrer">Natural Earth 5.1.1</a>，採公有領域資料；本站既有幾何簡化方式與島嶼取捨見<a href="https://github.com/cw91020251212/Japan-live-camera/blob/main/atlas/docs/prefecture-geometry.md" target="_blank" rel="noopener noreferrer">製圖說明</a>。</p>
+          <p>47 縣色塊及縣形沿用本站既有位置圖，幾何來自 <a href="https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-1-states-provinces/" target="_blank" rel="noopener noreferrer">Natural Earth 5.1.1</a>，採公有領域資料；本站既有幾何簡化方式與島嶼取捨見<a href="https://github.com/cw91020251212/Japan-live-camera/blob/main/atlas/docs/prefecture-geometry.md" target="_blank" rel="noopener noreferrer">製圖說明</a>。海岸外框使用這套簡化縣圖；舊國及 2019 縣域來自不同來源，海岸接合處可能有細小偏差。</p>
           <p>舊國與早 1868 年藩領資料來自 <a href="https://www.historyomakase.com/en/sources/" target="_blank" rel="noopener noreferrer">History Omakase 資料來源說明</a>，使用本田健一幕末期近世村領域及農林水產省 2015 年農業集落界復原；衍生 GeoJSON 依 <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a> 提供。顯示時依來源的 1868 舊國名稱合併陸奧與出羽的同名分割地物（修復無效多邊形後合併），去除同國內的分割線。舊國幾何為後期歷史重建，不是古代測量界線。藩領檔以群組呈現，並非全數藩界。</p>
           <p>2019 都道府縣界採用本站既有的 MLIT N03 GeoJSON，資料日期為 2019-01-01，來源授權 <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>；署名：「國土數值情報（行政區域資料）」（國土交通省、2019年1月1日時點）を加工して作成。中間派生署名：<a href="https://github.com/piuccio/open-data-jp-prefectures-geojson/tree/513fb852832c99470e16b95a30ddd68bf3469dc0" target="_blank" rel="noopener noreferrer">Prefecture dissolve: © 2019 Fabio Crisci, open-data-jp-prefectures-geojson, MIT</a>；<a href="https://raw.githubusercontent.com/piuccio/open-data-jp-prefectures-geojson/513fb852832c99470e16b95a30ddd68bf3469dc0/LICENSE" target="_blank" rel="noopener noreferrer">MIT 授權聲明</a>。<a href="https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N03-2019.html" target="_blank" rel="noopener noreferrer">MLIT N03-2019 官方資料頁</a>。</p>
           <p>廢藩置縣初設 3 府 302 縣參考<a href="https://www.archives.go.jp/ayumi/kobetsu/m04_1871_04.html" target="_blank" rel="noopener noreferrer">國立公文書館</a>。Geoshape 的 1889 切片目前只含栃木、群馬兩縣，因此沒有拿來代表全國疆界。</p>
@@ -196,9 +210,9 @@ export function mountHistory(root: HTMLElement): void {
   const labelToggle=get<HTMLInputElement>('[data-label-layer]'), domainToggle=get<HTMLInputElement>('[data-domain-layer]');
   const oldGroup=get<SVGGElement>('.hm-old-layer'), domainGroup=get<SVGGElement>('.hm-domain-layer');
   const currentGroup=get<SVGGElement>('.hm-current-layer'), currentOkinawaGroup=get<SVGGElement>('.hm-current-okinawa-layer');
-  const oldShapes=get<SVGGElement>('.hm-old-shapes'),oldNames=get<SVGGElement>('.hm-old-names');
+  const oldShapes=get<SVGGElement>('.hm-old-shapes'),oldBorders=get<SVGGElement>('.hm-old-borders'),oldNames=get<SVGGElement>('.hm-old-names');
   const domainShapes=get<SVGGElement>('.hm-domain-shapes'),domainNames=get<SVGGElement>('.hm-domain-names');
-  const currentShapes=get<SVGGElement>('.hm-current-shapes'),currentNames=get<SVGGElement>('.hm-current-names');
+  const currentShapes=get<SVGGElement>('.hm-current-shapes'),currentBorders=get<SVGGElement>('.hm-current-borders'),currentNames=get<SVGGElement>('.hm-current-names');
   const currentOkinawaShapes=get<SVGGElement>('.hm-current-okinawa-shapes'),currentOkinawaNames=get<SVGGElement>('.hm-current-okinawa-names');
   const yearButtons=Array.from(root.querySelectorAll<HTMLButtonElement>('[data-year]'));
   const oldLabels:SVGTextElement[]=[],domainLabels:SVGTextElement[]=[],currentLabels:SVGTextElement[]=[];
@@ -287,7 +301,7 @@ export function mountHistory(root: HTMLElement): void {
     if(value===1871)return '1871 年廢藩置縣。地圖為兩個資料切片之間的視覺過場，非該年精確疆界。';
     if(value===1876)return '1876 年：地圖為兩個資料切片之間的視覺過場，非該年精確疆界。';
     if(value===1868)return oldFailed?'1868 年舊國資料暫時無法載入。':'';
-    if(value===2019)return currentFailed?'2019 縣界資料暫時無法載入，請稍後重新整理。':currentReady?'2019 年 MLIT 都道府縣切片：填色與地名顯示各縣域。':'正在載入 2019 年都道府縣資料…';
+    if(value===2019)return currentFailed?'2019 縣界資料暫時無法載入，請稍後重新整理。':currentReady?'2019 年 MLIT 都道府縣切片：填色、單次繪製界線與地名顯示各縣域。':'正在載入 2019 年都道府縣資料…';
     return '目前是 1868 與 2019 兩個資料切片之間的淡入淡出預覽；此年份沒有獨立的全國疆界圖層。';
   }
   function updateYear(value:number):void {
@@ -314,22 +328,28 @@ export function mountHistory(root: HTMLElement): void {
 
   async function loadCurrent():Promise<void>{
     try {
-      const features=await Promise.all(PREFECTURES.map(async pref=>{
-        const feature=await fetchJson<AreaFeature>(`${BASE}prefecture-boundaries/${pref.code}.json`,controller.signal);
-        if(feature.type!=='Feature'||feature.properties?.code!==pref.code||!feature.geometry)throw new Error(`Invalid prefecture boundary ${pref.code}`);
-        return feature;
-      }));
+      const [features,borders]=await Promise.all([
+        Promise.all(PREFECTURES.map(async pref=>{
+          const feature=await fetchJson<AreaFeature>(`${BASE}prefecture-boundaries/${pref.code}.json`,controller.signal);
+          if(feature.type!=='Feature'||feature.properties?.code!==pref.code||!feature.geometry)throw new Error(`Invalid prefecture boundary ${pref.code}`);
+          return feature;
+        })),
+        fetchJson<LineCollection>(`${BASE}prefecture-boundaries/internal-borders.geojson`,controller.signal),
+      ]);
+      if(!validLineCollection(borders))throw new Error('Invalid 2019 prefecture internal border GeoJSON');
       if(controller.signal.aborted)return;
       for(const feature of features){
         const code=text(feature.properties?.code),d=pathForGeometry(feature.geometry,code==='47');
         const fill=code==='01'?'#82b58e':PREFECTURE_PALETTE[PREF_GEOMETRY[code].color];
-        const path=svgElement<SVGPathElement>('path',{class:'hm-current-boundary','data-code':code,d,fill,'fill-opacity':'1',stroke:'#53665b','stroke-width':'1.2','stroke-linejoin':'round','vector-effect':'non-scaling-stroke'});
+        const path=svgElement<SVGPathElement>('path',{class:'hm-current-boundary','data-code':code,d,fill,'fill-opacity':'1','vector-effect':'non-scaling-stroke'});
         const name=modernName(feature.properties??{});path.append(svgElement<SVGTitleElement>('title'));path.querySelector('title')!.textContent=`${name}・MLIT N03 2019`;
         const labelWrapper=document.createElementNS(svgNS,'g');labelWrapper.innerHTML=prefectureLabelMarkup(code);
         const label=labelWrapper.querySelector<SVGTextElement>('.hm-current-label');
         (code==='47'?currentOkinawaShapes:currentShapes).append(path);
         if(label){(code==='47'?currentOkinawaNames:currentNames).append(label);currentLabels.push(label);}
       }
+      const currentLinePath=svgElement<SVGPathElement>('path',{class:'hm-boundary-network hm-current-boundaries',d:borders.features.map(feature=>pathForLineGeometry(feature.geometry)).join(''),fill:'none','vector-effect':'non-scaling-stroke','aria-hidden':'true'});
+      currentBorders.append(currentLinePath);
       currentReady=true;updateYear(year);
     }catch(error){
       if(controller.signal.aborted)return;currentFailed=true;console.error('Historical map modern boundary data failed',error);updateYear(year);
@@ -353,14 +373,20 @@ export function mountHistory(root: HTMLElement): void {
   }
   async function loadOld():Promise<void>{
     try{
-      const data=await fetchJson<AreaCollection>(`${BASE}history-data/provinces-1868-dissolved.geojson`,controller.signal);
+      const [data,borders]=await Promise.all([
+        fetchJson<AreaCollection>(`${BASE}history-data/provinces-1868-dissolved.geojson`,controller.signal),
+        fetchJson<LineCollection>(`${BASE}history-data/provinces-1868-internal-borders.geojson`,controller.signal),
+      ]);
       if(!validCollection(data))throw new Error('Invalid 1868 province GeoJSON');
+      if(!validLineCollection(borders))throw new Error('Invalid 1868 province internal border GeoJSON');
       if(controller.signal.aborted)return;
       data.features.forEach((feature,index)=>{
         const wrapper=document.createElementNS(svgNS,'g');wrapper.innerHTML=featureMarkup(feature,index,'old');
         const boundary=wrapper.querySelector<SVGPathElement>('.hm-old-boundary');if(boundary)oldShapes.append(boundary);
         const label=wrapper.querySelector<SVGTextElement>('.hm-old-label');if(label){oldNames.append(label);oldLabels.push(label);}
       });
+      const oldLinePath=svgElement<SVGPathElement>('path',{class:'hm-boundary-network hm-old-boundaries',d:borders.features.map(feature=>pathForLineGeometry(feature.geometry)).join(''),fill:'none','vector-effect':'non-scaling-stroke','aria-hidden':'true'});
+      oldBorders.append(oldLinePath);
       oldReady=true;updateYear(year);
     }catch(error){
       if(!controller.signal.aborted){oldFailed=true;status.textContent='1868 年舊國疆界資料暫時無法載入。';console.error('Historical map old province data failed',error);updateYear(year);}

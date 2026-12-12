@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import {beforeEach,afterEach,describe,expect,it,vi} from 'vitest';
 import {PREFECTURES,REGIONS} from '../src/regions';
-import {PREF_GEOMETRY,MAP_FRAME,PREF_COASTLINE} from '../src/prefecture-map-geometry';
+import {PREF_GEOMETRY,MAP_FRAME,PREF_COASTLINE,PREF_INTERNAL_BOUNDARIES} from '../src/prefecture-map-geometry';
 import {PREFECTURE_ATLAS_LABELS} from '../src/prefecture-atlas-labels';
 import {PREFECTURE_LABEL_FONT} from '../src/map-label-layout';
 import {mountPrefectureAtlas} from '../src/prefecture-atlas';
@@ -68,6 +68,10 @@ describe('continuously zoomable prefecture geography',()=>{
     expect(shapes().map(s=>s.dataset.mapCode)).toEqual(PREFECTURES.map(p=>p.code));
     expect(new Set(shapes().map(fill)).size).toBeGreaterThanOrEqual(4);
     expect(root.querySelectorAll('.pa-name')).toHaveLength(47);
+    expect(root.querySelectorAll('.pa-shape-link .pa-shape[stroke]')).toHaveLength(0);
+    expect(root.querySelectorAll('.pa-internal-boundaries')).toHaveLength(1);
+    expect(root.querySelector('.pa-internal-boundaries')?.getAttribute('d')).toBe(PREF_INTERNAL_BOUNDARIES);
+    expect(root.querySelector('.pa-boundary-layer')?.children).toHaveLength(2);
     expect(root.querySelector('.pa-coastline')?.getAttribute('d')).toBe(PREF_COASTLINE);
     expect(PREF_COASTLINE.match(/M/g)?.length).toBe(PREF_COASTLINE.match(/Z/g)?.length);
     expect(visible().length).toBeLessThan(47);

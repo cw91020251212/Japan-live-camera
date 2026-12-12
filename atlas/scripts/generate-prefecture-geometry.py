@@ -17,6 +17,7 @@ import shapefile
 import shapely
 from shapely.affinity import affine_transform
 from shapely.geometry import MultiPolygon, Point, Polygon, box, shape
+from shapely import line_merge
 from shapely.ops import transform
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -55,6 +56,23 @@ def svg_path(g, precision=1):
             xy = list(ring.coords)[:-1]
             paths.append('M' + 'L'.join(number(x, precision) + ',' + number(y, precision) for x, y in xy) + 'Z')
     return ''.join(paths)
+
+
+def svg_line_path(g, precision=1):
+    def parts_of(geometry):
+        if geometry.geom_type == 'LineString':
+            return [geometry]
+        if hasattr(geometry, 'geoms'):
+            return [line for child in geometry.geoms for line in parts_of(child)]
+        return []
+
+    lines = []
+    for line in parts_of(g):
+        coords = tuple((round(float(x), precision), round(float(y), precision)) for x, y, *_ in line.coords)
+        lines.append(min(coords, tuple(reversed(coords))))
+    lines.sort()
+    return ''.join('M' + 'L'.join(number(x, precision) + ',' + number(y, precision) for x, y in coords)
+                   for coords in lines)
 
 
 def color_graph(graph):
@@ -175,9 +193,15 @@ def generate(archive, detailed=False):
         lines.append('  ' + json.dumps(k) + ': ' + json.dumps(entries[k], separators=(',', ':'), ensure_ascii=False) + ',')
     lines.append('};')
     if detailed:
-        # A union removes county seams but keeps each island as its own closed ring.
+        # The outline and internal boundaries come from these exact same
+        # simplified polygons. Dissolving linework first means each shared
+        # prefecture edge is stroked once, never once per adjacent fill shape.
         coastline = shapely.union_all(final)
         assert coastline.is_valid and isinstance(coastline, (Polygon, MultiPolygon))
+        all_edges = shapely.union_all([g.boundary for g in final])
+        internal_edges = line_merge(all_edges.difference(coastline.boundary))
+        assert not internal_edges.is_empty and internal_edges.length > 0
+        lines.append('export const PREF_INTERNAL_BOUNDARIES = ' + json.dumps(svg_line_path(internal_edges, precision)) + ';')
         lines.append('export const PREF_COASTLINE = ' + json.dumps(svg_path(coastline, precision)) + ';')
     text = '\n'.join(lines) + '\n'
     stats = {'prefectures': len(keys), 'retained_polygons': sum(len(parts(g)) for g in final),

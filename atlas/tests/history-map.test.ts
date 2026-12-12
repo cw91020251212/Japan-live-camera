@@ -18,7 +18,7 @@ beforeEach(()=>{
   root=document.querySelector<HTMLElement>('#history-test')!;
   vi.stubGlobal('fetch',vi.fn(async(input:RequestInfo|URL)=>{
     const url=String(input);
-    const asset=url.match(/(?:prefecture-boundaries\/\d{2}\.json|history-data\/[^/]+\.geojson)$/)?.[0];
+    const asset=url.match(/(?:prefecture-boundaries\/(?:\d{2}\.json|internal-borders\.geojson)|history-data\/[^/]+\.geojson)$/)?.[0];
     if(!asset)throw new Error(`Unexpected map asset: ${url}`);
     return {ok:true,json:async()=>readJson(asset)} as unknown as Response;
   }));
@@ -80,6 +80,13 @@ describe('history map reused prefecture atlas and boundary overlays',()=>{
     const svg=root.querySelector<SVGSVGElement>('.hm-svg')!;
     expect(svg.querySelectorAll('.hm-current-boundary')).toHaveLength(47);
     expect(svg.querySelectorAll('.hm-old-boundary')).toHaveLength(featureCount('history-data/provinces-1868-dissolved.geojson'));
+    expect(svg.querySelectorAll('.hm-current-boundaries')).toHaveLength(1);
+    expect(svg.querySelectorAll('.hm-old-boundaries')).toHaveLength(1);
+    expect(svg.querySelector('.hm-current-boundaries')?.getAttribute('d')?.length).toBeGreaterThan(0);
+    expect(svg.querySelector('.hm-old-boundaries')?.getAttribute('d')?.length).toBeGreaterThan(0);
+    expect(svg.querySelectorAll('.hm-current-boundary[stroke],.hm-old-boundary[stroke]')).toHaveLength(0);
+    expect(svg.querySelector('.hm-current-borders')?.getAttribute('clip-path')).toBe('url(#hm-mainland-clip)');
+    expect(svg.querySelector('.hm-old-borders')?.getAttribute('clip-path')).toBe('url(#hm-mainland-clip)');
     expect(svg.querySelector('.hm-current-shapes')?.getAttribute('clip-path')).toBe('url(#hm-mainland-clip)');
     expect(svg.querySelector('.hm-current-okinawa-shapes')?.getAttribute('clip-path')).toBe('url(#hm-okinawa-inset-clip)');
     expect(svg.querySelector('.hm-old-shapes')?.getAttribute('clip-path')).toBe('url(#hm-mainland-clip)');

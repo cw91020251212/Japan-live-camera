@@ -10,12 +10,13 @@
 .pa-svg:active { cursor:grabbing; }
 .pa-svg:focus-visible { outline:3px solid #216293;outline-offset:-3px; }
 .pa-svg .pa-shape-link { cursor:pointer;outline:none;-webkit-tap-highlight-color:rgba(38,78,59,.13); }
-.pa-shape { stroke:#64796c;stroke-width:1px;stroke-linejoin:round;fill-rule:evenodd; }
-.pa-coastline {fill:none;stroke:#536b5e;stroke-width:1px;stroke-linecap:round;stroke-linejoin:round;pointer-events:none;}
-.pa-locator .pa-shape-link:not(.is-chosen) .pa-shape {stroke:#93a197;}
-.pa-locator .pa-shape-link.is-chosen .pa-shape {stroke:#73441f;stroke-width:2px;}
-.pa-svg .pa-shape-link:focus-visible .pa-shape {stroke:#065e91;stroke-width:3px;}
-@media(hover:hover){.pa-svg .pa-shape-link:hover .pa-shape {stroke:#274a44;stroke-width:1.65px;}}
+.pa-shape { stroke:none;fill-rule:evenodd; }
+.pa-internal-boundaries,.pa-coastline {fill:none;stroke:#536b5e;stroke-linecap:round;stroke-linejoin:round;pointer-events:none;}
+.pa-internal-boundaries {stroke-width:.8px;}
+.pa-coastline {stroke-width:1.3px;}
+.pa-boundary-layer {pointer-events:none;}
+.pa-svg .pa-shape-link:focus-visible .pa-shape {filter:brightness(.8);}
+@media(hover:hover){.pa-svg .pa-shape-link:hover .pa-shape {filter:brightness(.92);}}
 .pa-inset {fill:#f3f7f4;stroke:#91a39a;stroke-width:.8px;stroke-dasharray:4 4;pointer-events:none;}
 .pa-label-layer {pointer-events:none;}
 .pa-label-link {pointer-events:visiblePainted;}
@@ -57,4 +58,4 @@
 }
 @media(max-height:500px) and (orientation:landscape){.pa-sheet{height:max(156px,calc(100svh - 95px));}}
 @media(max-width:350px){.pa-heading h1{font-size:1.04rem;}.pa-heading .pa-directory svg{display:none;}.pa-actions{gap:3px;}}
-@media(forced-colors:active){.pa-name {fill:CanvasText;stroke:Canvas;}.pa-shape {stroke:CanvasText;}.pa-locator .is-chosen .pa-shape {fill:Highlight;stroke:CanvasText;}.pa-actions button {border-color:ButtonText;}}
+@media(forced-colors:active){.pa-name {fill:CanvasText;stroke:Canvas;}.pa-shape {stroke:none;}.pa-internal-boundaries,.pa-coastline {stroke:CanvasText;}.pa-locator .is-chosen .pa-shape {fill:Highlight;}.pa-actions button {border-color:ButtonText;}}
