@@ -5,6 +5,7 @@ export type AtlasRoute =
   | {kind: 'home'}
   | {kind: 'heritage'}
   | {kind: 'mascots'}
+  | {kind: 'phrasebook'}
   | {kind: 'mountains'}
   | {kind: 'place'; pref: Prefecture}
   | {kind: 'map'; region: RegionId | 'all'; pref?: Prefecture}
@@ -37,6 +38,7 @@ export function resolveAtlasRoute(pathname: string, query: URLSearchParams): Atl
   if (!parts.length) return {kind:'home'};
   if (parts.length === 1 && parts[0] === 'heritage') return {kind:'heritage'};
   if (parts.length === 1 && parts[0] === 'mascots') return {kind:'mascots'};
+  if (parts.length === 1 && parts[0] === 'phrasebook') return {kind:'phrasebook'};
   if (parts.length === 1 && parts[0] === 'mountains') return {kind:'mountains'};
   if (parts.length === 1 && parts[0] === 'prefecture-map') {
     if (!query.has('pref')) return {kind:'prefecture-map'};

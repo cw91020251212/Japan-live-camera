@@ -12,14 +12,14 @@ export function normalizePagesBase(value: string): string {
   return value;
 }
 
-export const pagesRoutes = () => ['prefecture-map', 'heritage', 'mascots', 'mountains', ...REGIONS.map(r => `map/${r.id}`), 'map/all', ...PREFECTURES.map(p => `places/${p.code}`)];
+export const pagesRoutes = () => ['prefecture-map', 'heritage', 'mascots', 'phrasebook', 'mountains', ...REGIONS.map(r => `map/${r.id}`), 'map/all', ...PREFECTURES.map(p => `places/${p.code}`)];
 
 /** Rewrite URL-bearing literals, not source files or browser globals. The known
  * local roots avoid changing external providers' pathname checks (e.g. /watch).
  * photos/images are reserved even when the first asset has not been added yet. */
 export function scopePagesSource(code: string, filename: string, base: string, roots: string[]): string {
   if (base === '/') return code;
-  const local = new Set(['map', 'places', 'prefecture-map', 'heritage', 'mascots', 'mountains', 'photo-credits.html', 'index.html', 'photos', 'images', ...roots]);
+  const local = new Set(['map', 'places', 'prefecture-map', 'heritage', 'mascots', 'phrasebook', 'mountains', 'photo-credits.html', 'index.html', 'photos', 'images', ...roots]);
   const scope = (path: string) => {
     if (!path.startsWith('/') || path.startsWith('//')) return path;
     const first = path.slice(1).split(/[/?#]/)[0];

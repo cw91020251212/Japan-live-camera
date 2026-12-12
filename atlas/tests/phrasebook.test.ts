@@ -1,0 +1,126 @@
+// @vitest-environment jsdom
+import {beforeEach, describe, expect, it, vi} from 'vitest';
+import {DRINKS, FOODS, SCENES} from '../src/phrasebook-data';
+import {mountPhrasebook} from '../src/phrasebook';
+
+class FakeUtterance {
+  lang = '';
+  rate = 1;
+  voice: {lang: string} | null = null;
+  onstart: (() => void) | null = null;
+  onend: (() => void) | null = null;
+  onerror: (() => void) | null = null;
+  constructor(public text: string) {}
+}
+
+let synthesis: {getVoices: () => {lang: string}[]; cancel: ReturnType<typeof vi.fn>; speak: ReturnType<typeof vi.fn>};
+let utterances: FakeUtterance[];
+const field = <T extends HTMLElement>(selector: string): T => document.querySelector<T>(selector)!;
+const changeSelect = (selector: string, value: string): void => {
+  const select = field<HTMLSelectElement>(selector);
+  select.value = value;
+  select.dispatchEvent(new Event('change', {bubbles: true}));
+};
+
+beforeEach(() => {
+  utterances = [];
+  synthesis = {
+    getVoices: () => [{lang: 'ja-JP'}],
+    cancel: vi.fn(),
+    speak: vi.fn((utterance: FakeUtterance) => utterances.push(utterance)),
+  };
+  vi.stubGlobal('speechSynthesis', synthesis);
+  vi.stubGlobal('SpeechSynthesisUtterance', FakeUtterance);
+  document.body.innerHTML = '<main id="test-root"></main>';
+  mountPhrasebook(field<HTMLElement>('#test-root'));
+});
+
+describe('旅日一句通', () => {
+  it('shows a separate scene directory and only the selected scene phrases', () => {
+    expect(SCENES.length).toBeGreaterThanOrEqual(14);
+    expect(field<HTMLElement>('#pb-results-title').textContent).toBe('餐廳點餐');
+    expect(document.querySelectorAll('#pb-phrase-list .pb-phrase-card')).toHaveLength(SCENES.find(scene => scene.id === 'restaurant')!.phrases.length);
+    expect(field<HTMLButtonElement>('[data-scene="restaurant"]').getAttribute('aria-pressed')).toBe('true');
+
+    field<HTMLButtonElement>('[data-scene="hotel"]').click();
+    expect(field<HTMLElement>('#pb-results-title').textContent).toBe('酒店住宿');
+    expect(field<HTMLButtonElement>('[data-scene="hotel"]').getAttribute('aria-pressed')).toBe('true');
+    expect(document.querySelector('#pb-phrase-list')?.textContent).toContain('入住');
+    expect(document.querySelector('#pb-phrase-list')?.textContent).not.toContain('拉麵');
+    expect(document.querySelector('.pb-self-build')!.compareDocumentPosition(document.querySelector('.pb-results')!) & Node.DOCUMENT_POSITION_PRECEDING).toBeTruthy();
+  });
+
+  it('searches all scenes by Japanese, reading, romaji or Chinese', () => {
+    const search = field<HTMLInputElement>('#pb-search');
+    search.value = 'sumimasen';
+    search.dispatchEvent(new Event('input', {bubbles: true}));
+    expect(field<HTMLElement>('#pb-results-title').textContent).toBe('搜尋結果');
+    expect(document.querySelectorAll('#pb-phrase-list .pb-phrase-card')).toHaveLength(1);
+    expect(document.querySelector('#pb-phrase-list')?.textContent).toContain('基本禮貌與溝通');
+
+    search.value = '登機閘口';
+    search.dispatchEvent(new Event('input', {bubbles: true}));
+    expect(document.querySelectorAll('#pb-phrase-list .pb-phrase-card')).toHaveLength(1);
+    expect(document.querySelector('#pb-phrase-list')?.textContent).toContain('搭乗口はどこですか');
+  });
+
+  it('combines drink and serving choices into spoken Japanese phrases', () => {
+    const coffeeIndex = String(DRINKS.findIndex(item => item.ja === 'コーヒー'));
+    changeSelect('#pb-drink-count', '1');
+    changeSelect('#pb-drink-item', coffeeIndex);
+    expect(document.querySelector('#pb-drink-generated')?.textContent).toContain('コーヒーを二杯ください。');
+    expect(document.querySelector('#pb-drink-generated')?.textContent).toContain('こーひーをにはいください。');
+    expect(document.querySelector('#pb-drink-generated')?.textContent).toContain('請給我兩杯咖啡。');
+
+    const sushiIndex = String(FOODS.findIndex(item => item.ja === '寿司'));
+    changeSelect('#pb-food-count', '2');
+    changeSelect('#pb-food-item', sushiIndex);
+    expect(document.querySelector('#pb-food-generated')?.textContent).toContain('寿司を三人前ください。');
+    expect(document.querySelector('#pb-food-generated')?.textContent).toContain('すしをさんにんまえください。');
+    expect(document.querySelector('#pb-food-generated')?.textContent).toContain('請給我三份壽司。');
+  });
+
+  it('accepts a suggested or custom taxi destination and optional kana', () => {
+    expect(document.querySelector('#pb-taxi-generated')?.textContent).toContain('東京駅までお願いします。');
+    const destination = field<HTMLInputElement>('#pb-destination');
+    destination.value = '札幌駅';
+    destination.dispatchEvent(new Event('input', {bubbles: true}));
+    expect(document.querySelector('#pb-taxi-generated')?.textContent).toContain('札幌駅までお願いします。');
+    expect(document.querySelector('#pb-taxi-generated')?.textContent).toContain('請補上目的地假名');
+
+    const kana = field<HTMLInputElement>('#pb-destination-kana');
+    kana.value = 'さっぽろえき';
+    kana.dispatchEvent(new Event('input', {bubbles: true}));
+    expect(document.querySelector('#pb-taxi-generated')?.textContent).toContain('さっぽろえきまでおねがいします。');
+    changeSelect('#pb-taxi-pattern', 'time');
+    expect(document.querySelector('#pb-taxi-generated')?.textContent).toContain('札幌駅までどれくらいかかりますか。');
+    expect(document.querySelector('#pb-taxi-generated')?.textContent).toContain('到「札幌駅」大約要多久？');
+  });
+
+  it('uses the selected Japanese device voice for playback', () => {
+    field<HTMLButtonElement>('[data-scene="basics"]').click();
+    const button = document.querySelector<HTMLButtonElement>('[data-speak="すみません。"]')!;
+    button.click();
+    expect(synthesis.cancel).toHaveBeenCalledOnce();
+    expect(synthesis.speak).toHaveBeenCalledOnce();
+    expect(utterances[0].text).toBe('すみません。');
+    expect(utterances[0].lang).toBe('ja-JP');
+    expect(utterances[0].voice?.lang).toBe('ja-JP');
+  });
+
+  it('identifies unavailable Japanese voice data rather than silently selecting another language', () => {
+    synthesis.getVoices = () => [{lang: 'en-US'}];
+    field<HTMLButtonElement>('[data-scene="basics"]').click();
+    document.querySelector<HTMLButtonElement>('[data-speak="すみません。"]')!.click();
+    expect(synthesis.speak).not.toHaveBeenCalled();
+    expect(field<HTMLElement>('#pb-speech-status').textContent).toContain('沒有可用的日語語音');
+  });
+
+  it('keeps the curated inventory complete and free of placeholder destination text', () => {
+    const phrases = SCENES.flatMap(scene => scene.phrases);
+    expect(new Set(phrases.map(item => item.id)).size).toBe(phrases.length);
+    expect(phrases.every(item => item.ja && item.kana && item.romaji && item.zh)).toBe(true);
+    expect(phrases.some(item => /〇〇|＿＿/.test(item.ja))).toBe(false);
+    expect(phrases.length).toBeGreaterThanOrEqual(90);
+  });
+});

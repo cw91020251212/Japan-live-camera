@@ -1,0 +1,232 @@
+import './phrasebook.css';
+import {DRINK_COUNTS, DRINKS, FOODS, SCENES, SERVING_COUNTS, type Phrase, type Scene} from './phrasebook-data';
+
+const escapeHtml = (value: string): string => value.replace(/[&<>"']/g, char => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[char]!));
+const normalize = (value: string): string => value.normalize('NFKC').toLocaleLowerCase().trim();
+
+function phraseCard(phrase: Phrase, sceneLabel = ''): string {
+  return `<article class="pb-phrase-card">
+    ${sceneLabel ? `<span class="pb-result-scene">${escapeHtml(sceneLabel)}</span>` : ''}
+    <div class="pb-phrase-copy"><p class="pb-ja" lang="ja">${escapeHtml(phrase.ja)}</p>
+      <p class="pb-kana" lang="ja">${escapeHtml(phrase.kana)}</p>
+      ${phrase.romaji ? `<p class="pb-romaji" lang="en">${escapeHtml(phrase.romaji)}</p>` : ''}
+      <p class="pb-translation">${escapeHtml(phrase.zh)}</p>
+    </div>
+    <button class="pb-speak" type="button" data-speak="${escapeHtml(phrase.ja)}" aria-label="聽日語發音：${escapeHtml(phrase.ja)}">聽發音</button>
+  </article>`;
+}
+
+function sceneButton(scene: Scene): string {
+  return `<button class="pb-scene-button" type="button" data-scene="${scene.id}" aria-pressed="${scene.id === 'restaurant'}"><span>${escapeHtml(scene.title)}</span><small>${scene.phrases.length} 句</small></button>`;
+}
+
+function builderResult(id: string, ja: string, kana: string, romaji: string, zh: string): string {
+  return `<div class="pb-generated" id="${id}" aria-live="polite">
+    ${phraseCard({id, ja, kana, romaji, zh})}
+  </div>`;
+}
+
+const DESTINATIONS = [
+  {ja: '東京駅', kana: 'とうきょうえき', romaji: 'Tokyo eki', zh: '東京站'},
+  {ja: '新宿駅', kana: 'しんじゅくえき', romaji: 'Shinjuku eki', zh: '新宿站'},
+  {ja: '渋谷駅', kana: 'しぶやえき', romaji: 'Shibuya eki', zh: '澀谷站'},
+  {ja: '京都駅', kana: 'きょうとえき', romaji: 'Kyoto eki', zh: '京都站'},
+  {ja: '大阪駅', kana: 'おおさかえき', romaji: 'Osaka eki', zh: '大阪站'},
+  {ja: '羽田空港', kana: 'はねだくうこう', romaji: 'Haneda kuukou', zh: '羽田機場'},
+  {ja: '関西空港', kana: 'かんさいくうこう', romaji: 'Kansai kuukou', zh: '關西機場'},
+  {ja: '浅草', kana: 'あさくさ', romaji: 'Asakusa', zh: '淺草'},
+  {ja: 'ホテル', kana: 'ほてる', romaji: 'hoteru', zh: '酒店'},
+];
+
+const TAXI_PATTERNS = {
+  ride: {ja: 'までお願いします。', kana: 'までおねがいします。', romaji: 'made onegaishimasu'},
+  time: {ja: 'までどれくらいかかりますか。', kana: 'までどれくらいかかりますか。', romaji: 'made dorekurai kakarimasu ka'},
+  stop: {ja: 'の近くで降ろしてください。', kana: 'のちかくでおろしてください。', romaji: 'no chikaku de oroshite kudasai'},
+} as const;
+
+type TaxiPattern = keyof typeof TAXI_PATTERNS;
+
+export function mountPhrasebook(root: HTMLElement): void {
+  let activeScene = SCENES.find(scene => scene.id === 'restaurant') ?? SCENES[0];
+  root.innerHTML = `<section class="phrasebook-page" aria-labelledby="pb-title">
+    <header class="pb-heading"><p class="pb-eyebrow">旅行日語・按一下聽發音</p><h1 id="pb-title">旅日一句通</h1><p>按場景找常用日語，查看假名與羅馬字，或聽裝置讀出來。</p></header>
+    <section class="pb-search-section" aria-label="搜尋日語短句">
+      <label for="pb-search">搜尋日文、讀音或中文</label>
+      <input id="pb-search" type="search" autocomplete="off" placeholder="例如：拉麵、洗手間、行李、sumimasen">
+      <p>搜尋會涵蓋所有場景；留空時，按上方情境目錄切換短句。</p>
+    </section>
+    <section class="pb-directory" aria-labelledby="pb-directory-title"><div class="pb-section-heading"><div><p class="pb-eyebrow">先選需要的場合</p><h2 id="pb-directory-title">情境目錄</h2></div><span class="pb-directory-total">${SCENES.length} 個場景</span></div>
+      <nav class="pb-scene-grid" aria-label="日語短句情境">${SCENES.map(sceneButton).join('')}</nav>
+    </section>
+    <section class="pb-results" aria-labelledby="pb-results-title">
+      <div class="pb-section-heading"><div><p class="pb-eyebrow">常用短句</p><h2 id="pb-results-title">餐廳點餐</h2></div><span id="pb-result-count" class="pb-result-count" role="status" aria-live="polite"></span></div>
+      <div id="pb-phrase-list" class="pb-phrase-list"></div>
+    </section>
+    <section class="pb-self-build" aria-labelledby="pb-self-build-title">
+      <div class="pb-self-build-heading"><p class="pb-eyebrow">另一個獨立工具</p><h2 id="pb-self-build-title">自己製造句子</h2><p>選好詞語和數量，日文、假名與中文意思會即時組合。這一欄和上面的情境短句分開。</p></div>
+      <section class="pb-builder-group" aria-labelledby="pb-order-build-title"><h3 id="pb-order-build-title">點餐配搭</h3><div class="pb-builder-grid">
+        <article class="pb-builder-card" aria-labelledby="pb-drink-title"><h4 id="pb-drink-title">飲品：選杯數和飲料</h4><div class="pb-builder-fields">
+          <label>杯數<select id="pb-drink-count" aria-label="選擇飲品杯數">${DRINK_COUNTS.map((item, index) => `<option value="${index}">${item.zh}</option>`).join('')}</select></label>
+          <label>飲品<select id="pb-drink-item" aria-label="選擇飲品">${DRINKS.map((item, index) => `<option value="${index}">${escapeHtml(item.zh)}（${escapeHtml(item.ja)}）</option>`).join('')}</select></label>
+        </div><div id="pb-drink-result"></div></article>
+        <article class="pb-builder-card" aria-labelledby="pb-food-title"><h4 id="pb-food-title">餐點：選份數和菜式</h4><div class="pb-builder-fields">
+          <label>份數<select id="pb-food-count" aria-label="選擇餐點份數">${SERVING_COUNTS.map((item, index) => `<option value="${index}">${item.zh}</option>`).join('')}</select></label>
+          <label>餐點<select id="pb-food-item" aria-label="選擇餐點">${FOODS.map((item, index) => `<option value="${index}">${escapeHtml(item.zh)}（${escapeHtml(item.ja)}）</option>`).join('')}</select></label>
+        </div><div id="pb-food-result"></div></article>
+      </div></section>
+      <section class="pb-builder-group" aria-labelledby="pb-transport-build-title"><h3 id="pb-transport-build-title">交通目的地</h3>
+        <article class="pb-builder-card pb-destination-card" aria-labelledby="pb-destination-title"><h4 id="pb-destination-title">跟的士司機說目的地</h4>
+          <div class="pb-builder-fields pb-destination-fields">
+            <label>目的地（日文地名，可從建議選擇或自行輸入）<input id="pb-destination" type="text" list="pb-destination-options" value="東京駅" autocomplete="off" aria-describedby="pb-destination-hint"></label>
+            <label>句型<select id="pb-taxi-pattern" aria-label="選擇目的地句型"><option value="ride">請送我到這裡</option><option value="time">詢問車程</option><option value="stop">請在附近下車</option></select></label>
+            <label>目的地假名（選填）<input id="pb-destination-kana" type="text" value="とうきょうえき" placeholder="例如：しぶやえき" lang="ja" autocomplete="off"></label>
+          </div>
+          <datalist id="pb-destination-options">${DESTINATIONS.map(item => `<option value="${item.ja}">${item.zh}</option>`).join('')}</datalist>
+          <p class="pb-field-hint" id="pb-destination-hint">建議輸入日文地名；常用地點會自動帶出假名。自訂地名可在假名欄補上讀音，再按「聽發音」。</p>
+          <div id="pb-taxi-result"></div>
+        </article>
+      </section>
+    </section>
+    <p id="pb-speech-status" class="pb-speech-status" role="status" aria-live="polite">語音使用裝置的日語朗讀功能。</p>
+    <p class="pb-note">若按下後沒有聲音，請確認裝置已安裝日語語音。自組目的地的語音會按你輸入的文字朗讀。</p>
+  </section>`;
+
+  const search = root.querySelector<HTMLInputElement>('#pb-search')!;
+  const list = root.querySelector<HTMLElement>('#pb-phrase-list')!;
+  const resultTitle = root.querySelector<HTMLElement>('#pb-results-title')!;
+  const resultCount = root.querySelector<HTMLElement>('#pb-result-count')!;
+  const speechStatus = root.querySelector<HTMLElement>('#pb-speech-status')!;
+
+  const renderResults = (): void => {
+    const query = normalize(search.value);
+    if (query) {
+      const matches = SCENES.flatMap(scene => scene.phrases
+        .filter(item => normalize(`${scene.title} ${item.ja} ${item.kana} ${item.romaji} ${item.zh}`).includes(query))
+        .map(item => ({item, scene})));
+      resultTitle.textContent = '搜尋結果';
+      resultCount.textContent = `${matches.length} 句`;
+      list.innerHTML = matches.length
+        ? matches.map(({item, scene}) => phraseCard(item, scene.title)).join('')
+        : '<p class="pb-empty">找不到相符短句，請試其他字詞，或按一個情境查看。</p>';
+      return;
+    }
+    resultTitle.textContent = activeScene.title;
+    resultCount.textContent = `${activeScene.phrases.length} 句`;
+    list.innerHTML = activeScene.phrases.map(item => phraseCard(item)).join('');
+  };
+
+  const updateSceneSelection = (): void => {
+    root.querySelectorAll<HTMLButtonElement>('[data-scene]').forEach(button => {
+      button.setAttribute('aria-pressed', String(!search.value && button.dataset.scene === activeScene.id));
+    });
+  };
+
+  const makeGenerated = (ja: string, kana: string, romaji: string, zh: string, id: string): string => {
+    const hasKana = Boolean(kana.trim());
+    const card = phraseCard({id, ja, kana: hasKana ? kana : '請補上目的地假名，以查看完整讀音。', romaji, zh});
+    const withHint = hasKana ? card : card.replace('class="pb-kana"', 'class="pb-kana pb-kana-hint"');
+    return `<div class="pb-generated" id="${escapeHtml(id)}" aria-live="polite">${withHint}</div>`;
+  };
+
+  const drinkCount = root.querySelector<HTMLSelectElement>('#pb-drink-count')!;
+  const drinkItem = root.querySelector<HTMLSelectElement>('#pb-drink-item')!;
+  const foodCount = root.querySelector<HTMLSelectElement>('#pb-food-count')!;
+  const foodItem = root.querySelector<HTMLSelectElement>('#pb-food-item')!;
+  const drinkResult = root.querySelector<HTMLElement>('#pb-drink-result')!;
+  const foodResult = root.querySelector<HTMLElement>('#pb-food-result')!;
+  const destination = root.querySelector<HTMLInputElement>('#pb-destination')!;
+  const destinationKana = root.querySelector<HTMLInputElement>('#pb-destination-kana')!;
+  const taxiPattern = root.querySelector<HTMLSelectElement>('#pb-taxi-pattern')!;
+  const taxiResult = root.querySelector<HTMLElement>('#pb-taxi-result')!;
+  let destinationKanaAutomatic = true;
+
+  const updateDrink = (): void => {
+    const item = DRINKS[Number(drinkItem.value)] ?? DRINKS[0];
+    const count = DRINK_COUNTS[Number(drinkCount.value)] ?? DRINK_COUNTS[0];
+    drinkResult.innerHTML = builderResult('pb-drink-generated', `${item.ja}を${count.kanji}ください。`, `${item.kana}を${count.kana}ください。`, `${item.romaji} o ${count.romaji} kudasai`, `請給我${count.zh}${item.zh}。`);
+  };
+  const updateFood = (): void => {
+    const item = FOODS[Number(foodItem.value)] ?? FOODS[0];
+    const count = SERVING_COUNTS[Number(foodCount.value)] ?? SERVING_COUNTS[0];
+    foodResult.innerHTML = builderResult('pb-food-generated', `${item.ja}を${count.kanji}ください。`, `${item.kana}を${count.kana}ください。`, `${item.romaji} o ${count.romaji} kudasai`, `請給我${count.zh}${item.zh}。`);
+  };
+  const updateTaxi = (): void => {
+    const place = destination.value.trim();
+    if (!place) {
+      taxiResult.innerHTML = '<p class="pb-empty">請輸入目的地，句子便會在這裡出現。</p>';
+      return;
+    }
+    const known = DESTINATIONS.find(item => item.ja === place);
+    if (known && destinationKanaAutomatic) destinationKana.value = known.kana;
+    else if (!known && destinationKanaAutomatic) destinationKana.value = '';
+    const pattern = TAXI_PATTERNS[taxiPattern.value as TaxiPattern] ?? TAXI_PATTERNS.ride;
+    const spokenKana = destinationKana.value.trim();
+    const romaji = known ? `${known.romaji} ${pattern.romaji}` : '';
+    const translation = taxiPattern.value === 'time' ? `到「${place}」大約要多久？`
+      : taxiPattern.value === 'stop' ? `麻煩在「${place}」附近讓我下車。` : `請送我到「${place}」。`;
+    taxiResult.innerHTML = makeGenerated(`${place}${pattern.ja}`, spokenKana ? `${spokenKana}${pattern.kana}` : '', romaji, translation, 'pb-taxi-generated');
+  };
+
+  root.querySelectorAll<HTMLButtonElement>('[data-scene]').forEach(button => button.addEventListener('click', () => {
+    const scene = SCENES.find(item => item.id === button.dataset.scene);
+    if (!scene) return;
+    activeScene = scene;
+    search.value = '';
+    updateSceneSelection();
+    renderResults();
+    root.querySelector<HTMLElement>('.pb-results')?.scrollIntoView?.({block: 'start', behavior: 'smooth'});
+  }));
+  search.addEventListener('input', () => { updateSceneSelection(); renderResults(); });
+  drinkCount.addEventListener('change', updateDrink);
+  drinkItem.addEventListener('change', updateDrink);
+  foodCount.addEventListener('change', updateFood);
+  foodItem.addEventListener('change', updateFood);
+  destination.addEventListener('input', () => {
+    const match = DESTINATIONS.find(item => item.ja === destination.value.trim());
+    if (match) {
+      destinationKanaAutomatic = true;
+      destinationKana.value = match.kana;
+    } else if (destinationKanaAutomatic) destinationKana.value = '';
+    updateTaxi();
+  });
+  destinationKana.addEventListener('input', () => { destinationKanaAutomatic = false; updateTaxi(); });
+  taxiPattern.addEventListener('change', updateTaxi);
+  root.addEventListener('click', event => {
+    const button = (event.target as HTMLElement).closest<HTMLButtonElement>('[data-speak]');
+    if (!button) return;
+    const text = button.dataset.speak?.trim();
+    if (!text) return;
+    const synthesis = window.speechSynthesis;
+    if (!synthesis || typeof SpeechSynthesisUtterance === 'undefined') {
+      speechStatus.textContent = '此瀏覽器未提供日語語音播放功能。';
+      return;
+    }
+    const voices = synthesis.getVoices();
+    const japaneseVoice = voices.find(voice => voice.lang.toLocaleLowerCase().startsWith('ja'));
+    if (voices.length && !japaneseVoice) {
+      speechStatus.textContent = '此裝置目前沒有可用的日語語音，請在裝置語音設定安裝日語語音後再試。';
+      return;
+    }
+    synthesis.cancel();
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.lang = 'ja-JP';
+    utterance.rate = 0.9;
+    if (japaneseVoice) utterance.voice = japaneseVoice;
+    utterance.onstart = () => { speechStatus.textContent = '正在播放日語發音。'; };
+    utterance.onend = () => { speechStatus.textContent = '播放完成。'; };
+    utterance.onerror = () => { speechStatus.textContent = '語音播放失敗，請檢查裝置的日語語音設定。'; };
+    try {
+      synthesis.speak(utterance);
+      speechStatus.textContent = '正在播放日語發音。';
+    } catch {
+      speechStatus.textContent = '語音播放失敗，請檢查裝置的日語語音設定。';
+    }
+  });
+  window.addEventListener('pagehide', () => window.speechSynthesis?.cancel(), {once: true});
+
+  updateSceneSelection();
+  renderResults();
+  updateDrink();
+  updateFood();
+  updateTaxi();
+}

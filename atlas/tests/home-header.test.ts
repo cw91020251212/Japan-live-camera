@@ -50,6 +50,9 @@ describe('compact homepage header',()=>{
     expect(button().getAttribute('aria-expanded')).toBe('false');
     expect(panel().hidden).toBe(true);
     expect(panel().querySelector('a[aria-current="page"]')?.getAttribute('href')).toBe('#regions');
+    const phrasebookLink=panel().querySelector<HTMLAnchorElement>('a[href="/phrasebook/"]');
+    expect(phrasebookLink?.textContent).toContain('旅日一句通');
+    expect(document.querySelector('.home-main a[href="/phrasebook/"]')).toBeNull();
     expect(panel().querySelector('a[href="/map/all"]')).not.toBeNull();
     expect(panel().querySelector('.guide-trigger')).not.toBeNull();
     expect(document.querySelector('.reading-trigger')?.getAttribute('aria-label')).toBe('字體大小');
