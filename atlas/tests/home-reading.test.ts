@@ -40,6 +40,7 @@ describe('homepage reading and keyboard access', () => {
       ['日本世界遺產地圖', `${import.meta.env.BASE_URL}heritage/`],
       ['日本吉祥物目錄', `${import.meta.env.BASE_URL}mascots/`],
       ['日本百名山', `${import.meta.env.BASE_URL}mountains/`],
+      ['日本名城', `${import.meta.env.BASE_URL}castles/`],
     ]);
     expect(root.querySelectorAll('a[href^="/places/01"]')).toHaveLength(1);
     expect(root.querySelector('.hero-inner .home-map-entry')?.getAttribute('href')).toBe('/map/all');

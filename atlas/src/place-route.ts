@@ -4,6 +4,7 @@ import {appPathname} from './pages-path';
 export type AtlasRoute =
   | {kind: 'home'}
   | {kind: 'heritage'}
+  | {kind: 'castles'}
   | {kind: 'mascots'}
   | {kind: 'phrasebook'}
   | {kind: 'mountains'}
@@ -37,6 +38,7 @@ export function resolveAtlasRoute(pathname: string, query: URLSearchParams): Atl
   const parts = appPathname(pathname).split('/').filter(Boolean);
   if (!parts.length) return {kind:'home'};
   if (parts.length === 1 && parts[0] === 'heritage') return {kind:'heritage'};
+  if (parts.length === 1 && parts[0] === 'castles') return {kind:'castles'};
   if (parts.length === 1 && parts[0] === 'mascots') return {kind:'mascots'};
   if (parts.length === 1 && parts[0] === 'phrasebook') return {kind:'phrasebook'};
   if (parts.length === 1 && parts[0] === 'mountains') return {kind:'mountains'};

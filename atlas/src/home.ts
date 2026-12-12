@@ -61,6 +61,7 @@ export function mountHome(root:HTMLElement,catalog:Catalog){
 	   <a href="${import.meta.env.BASE_URL}heritage/">日本世界遺產地圖</a>
 	   <a href="${import.meta.env.BASE_URL}mascots/">日本吉祥物目錄</a>
 	   <a href="${import.meta.env.BASE_URL}mountains/">日本百名山</a>
+	   <a href="${import.meta.env.BASE_URL}castles/">日本名城</a>
 	  </nav>
 	 </section>`);
 	 const resume=document.createElement('div');resume.className='resume-last';root.querySelector('.home-feature-links')!.after(resume);

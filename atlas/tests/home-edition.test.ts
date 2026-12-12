@@ -54,7 +54,9 @@ describe('photo-first homepage edition', () => {
     expect(root.querySelectorAll('.hero-caption :is(button,select)')).toHaveLength(5);
     expect(root.querySelectorAll('h2')).toHaveLength(4);
     expect(root.querySelector('#regions')?.textContent).toBe('選都道府縣');
-    expect(root.querySelector('.home-feature-links')?.querySelectorAll('a')).toHaveLength(3);
+    const featureLinks = root.querySelector('.home-feature-links')?.querySelectorAll('a');
+    expect(featureLinks).toHaveLength(4);
+    expect(featureLinks?.[3].getAttribute('href')).toBe(`${import.meta.env.BASE_URL}castles/`);
     expect(root.querySelector('#cover-heading')?.textContent).toBe('幾個街頭片刻');
   });
 
