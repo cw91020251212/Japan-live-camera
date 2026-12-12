@@ -5,6 +5,7 @@ import {PREF_GEOMETRY,MAP_FRAME,PREF_COASTLINE,PREF_INTERNAL_BOUNDARIES} from '.
 import {PREFECTURE_ATLAS_LABELS} from '../src/prefecture-atlas-labels';
 import {PREFECTURE_LABEL_FONT} from '../src/map-label-layout';
 import {mountPrefectureAtlas} from '../src/prefecture-atlas';
+import {readFileSync} from 'node:fs';
 
 // Reuse the host so remounting disposes the previous atlas's browser listeners.
 const root=document.createElement('main');
@@ -73,6 +74,8 @@ describe('continuously zoomable prefecture geography',()=>{
     expect(root.querySelector('.pa-internal-boundaries')?.getAttribute('d')).toBe(PREF_INTERNAL_BOUNDARIES);
     expect(root.querySelector('.pa-boundary-layer')?.children).toHaveLength(2);
     expect(root.querySelector('.pa-coastline')?.getAttribute('d')).toBe(PREF_COASTLINE);
+    const css=readFileSync('src/prefecture-atlas.css','utf8');
+    expect(css).toContain('.pa-internal-boundaries,.pa-coastline {fill:none;stroke:#000;');
     expect(PREF_COASTLINE.match(/M/g)?.length).toBe(PREF_COASTLINE.match(/Z/g)?.length);
     expect(visible().length).toBeLessThan(47);
     const underlay=root.querySelector<SVGPathElement>('.pa-land-underlay')!;

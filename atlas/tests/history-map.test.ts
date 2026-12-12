@@ -211,7 +211,8 @@ describe('Japan historical map slices and five-capitals/seven-circuits overlay',
     expect(root.querySelector('.hm-zoom-out')).not.toBeNull();
     expect(root.querySelector('.wh-fullscreen')?.querySelector('svg')).not.toBeNull();
     const css=readFileSync('src/history-map.css','utf8');
-    expect(css).toContain('#30343a');
+    expect(css).toContain('.hm-coastline{fill:none;stroke:#000;');
+    expect(css).toContain('.hm-boundary-network{stroke:#000;');
     expect(root.querySelector('.hm-static-1920 .hm-slice-boundary')?.getAttribute('stroke')).toBe('none');
     expect(root.querySelector('.hm-static-1920 .hm-boundary-network')).not.toBeNull();
   });

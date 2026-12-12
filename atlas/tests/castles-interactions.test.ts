@@ -27,7 +27,10 @@ describe('名城互動地圖與人物',()=>{
     const tileLayer=vi.spyOn(L,'tileLayer');
     mountJapaneseCastles(root);
     expect(tileLayer).not.toHaveBeenCalled();
-    expect(root.querySelectorAll('.castle-map .ma-camera-land')).toHaveLength(47);
+    const boundaries=Array.from(root.querySelectorAll<SVGPathElement>('.castle-map .ma-camera-land'));
+    expect(boundaries).toHaveLength(47);
+    expect(boundaries.every(path=>path.getAttribute('stroke')==='#000000')).toBe(true);
+    expect(boundaries.every(path=>path.getAttribute('stroke-width')==='0.4')).toBe(true);
     expect(root.querySelector('.castle-map .leaflet-tile')).toBeNull();
     expect(root.querySelector('.castle-map-credit')?.textContent).toContain('國土交通省');
     expect(cluster().getLayers()).toHaveLength(16);

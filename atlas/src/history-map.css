@@ -27,7 +27,7 @@
 /* The era polygons own their fills; neutral puzzle pieces never draw modern borders. */
 .hm-old-boundary,.hm-current-boundary{fill-rule:evenodd}
 .hm-current-label{font-weight:550}
-.hm-coastline{fill:none;stroke:#30343a;stroke-width:1px;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.hm-coastline{fill:none;stroke:#000;stroke-width:1px;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
 /* Keep the year choices readable while combining the year and slider into one row. */
 .hm-heading h1{font-size:clamp(1.2rem,2vw,1.55rem);line-height:1.3}
 .hm-timeline{grid-template-columns:auto minmax(0,1fr);column-gap:10px;row-gap:2px;padding:5px 8px}
@@ -48,9 +48,9 @@
   .hm-year-range{grid-column:3;grid-row:1}
 }
 .hm-current-boundary,.hm-old-boundary{stroke:none!important}
-.hm-boundary-network{stroke:#30343a;stroke-width:1.15px;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.hm-boundary-network{stroke:#000;stroke-width:1.15px;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
 
-/* Six verified slices remain compact; boundary strokes are shared charcoal across every era. */
+/* Six verified slices remain compact; boundary strokes are shared black across every era. */
 .hm-year-buttons{grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
 .hm-year-buttons button{min-width:0;padding:3px 1px}
 .hm-year-buttons button strong{font-size:clamp(.62rem,1vw,.82rem);white-space:nowrap}
