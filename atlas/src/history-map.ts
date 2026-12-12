@@ -98,7 +98,7 @@ export function mountHistory(root: HTMLElement): void {
         <div class="wh-map-frame hm-map-frame"><div class="wh-map hm-map" id="hm-interactive-map" role="region" aria-label="日本歷史疆界互動地圖" aria-describedby="hm-map-help"></div>
           <button type="button" class="wh-fullscreen" data-icon-only aria-label="全螢幕" aria-controls="hm-interactive-map" aria-pressed="false"><svg class="wh-expand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 9 3 3m0 5V3h5M15 9l6-6m-5 0h5v5M9 15l-6 6m0-5v5h5M15 15l6 6m-5 0v-5h5"/></svg><svg class="wh-collapse" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 3 6 6m-5 0h5V4M21 3l-6 6m0-5v5h5M3 21l6-6m-5 0h5v5M21 21l-6-6m0 5v-5h5"/></svg></button>
         </div>
-        <p class="hm-map-help" id="hm-map-help">可拖動地圖、雙指縮放，或用右下角加減鍵。放大後會顯示更多地名；點選區域可查看名稱。右上角四角箭頭可全螢幕看圖。</p>
+        <p class="hm-map-help" id="hm-map-help">可拖動地圖、雙指縮放，或用左上角加減鍵。放大後會顯示更多地名；點選區域可查看名稱。右上角四角箭頭可全螢幕看圖。</p>
         <div class="hm-legend" aria-label="地圖顏色圖例"><span><i style="--swatch:#d97842"></i>舊國分區</span><span><i style="--swatch:#527ea7"></i>都道府縣</span><span><i class="hm-legend-focus"></i>信濃／長野對照</span></div>
       </div>
       <aside class="hm-reading" aria-label="信濃國與長野縣沿革">
@@ -107,7 +107,7 @@ export function mountHistory(root: HTMLElement): void {
           <p><strong>長野縣</strong>：1871 年後，信濃分屬長野縣與筑摩縣；1876 年筑摩縣廢止，飛驒分出後，信濃全域歸長野縣統治。2019 年資料層以長野縣著色標出。</p>
           <p class="hm-event-current" aria-live="polite"></p>
         </section>
-        <section class="hm-data-note"><h2>怎樣讀時間軸</h2><p>可拖動時間軸，或按年份按鈕跳到資料切片／沿革事件。只有 <strong>1868</strong> 與 <strong>2019</strong> 兩個全國疆界切片；其間的淡入淡出只是比較用的視覺過場，不代表 1871、1876 或其他年份的精確邊界。</p><p>色塊用來區分地區，並不代表政治陣營或疆界精度。勾選「藩領分組示意」可查看早 1868 年部分藩領資料。</p></section>
+        <section class="hm-data-note"><h2>怎樣讀時間軸</h2><p>可拖動時間軸，或按年份按鈕跳到資料切片／沿革事件。疆界資料只有 <strong>1868</strong> 與 <strong>2019</strong> 兩個切片；其間的淡入淡出只是比較用的視覺過場，不代表 1871、1876 或其他年份的精確邊界。1868 舊國資料不含北海道與沖繩。</p><p>色塊用來區分地區，並不代表政治陣營或疆界精度。勾選「藩領分組示意」可查看早 1868 年部分藩領資料。</p></section>
         <details class="hm-sources"><summary>資料來源與授權</summary>
           <p>舊國與早 1868 年藩領資料來自 <a href="https://www.historyomakase.com/en/sources/" target="_blank" rel="noopener noreferrer">History Omakase 資料來源說明</a>，使用本田健一幕末期近世村領域及農林水產省 2015 年農業集落界復原；衍生 GeoJSON 依 <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a> 提供。舊國幾何為後期歷史重建，不是古代測量界線。藩領檔以群組呈現，並非全數藩界。</p>
           <p>2019 都道府縣界採用本站既有的 MLIT N03 GeoJSON，資料日期為 2019-01-01，來源授權 <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>；署名：「國土數值情報（行政區域資料）」（國土交通省、2019年1月1日時點）を加工して作成。中間派生署名：<a href="https://github.com/piuccio/open-data-jp-prefectures-geojson/tree/513fb852832c99470e16b95a30ddd68bf3469dc0" target="_blank" rel="noopener noreferrer">Prefecture dissolve: © 2019 Fabio Crisci, open-data-jp-prefectures-geojson, MIT</a>；<a href="https://raw.githubusercontent.com/piuccio/open-data-jp-prefectures-geojson/513fb852832c99470e16b95a30ddd68bf3469dc0/LICENSE" target="_blank" rel="noopener noreferrer">MIT 授權聲明</a>。<a href="https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N03-2019.html" target="_blank" rel="noopener noreferrer">MLIT N03-2019 官方資料頁</a>。</p>
@@ -210,7 +210,7 @@ export function mountHistory(root: HTMLElement): void {
   function updateBlend(): void {
     const amount = blend();
     if (oldLayer) {
-      layerOn(oldLayer, oldToggle.checked);
+      layerOn(oldLayer, oldToggle.checked && amount < 1);
       oldLayer.setStyle(feature => {
         const target = feature as AreaFeature;
         const focus = isShinano(target);
@@ -218,7 +218,7 @@ export function mountHistory(root: HTMLElement): void {
       });
     }
     if (currentLayer) {
-      layerOn(currentLayer, currentToggle.checked);
+      layerOn(currentLayer, currentToggle.checked && amount > 0);
       currentLayer.setStyle(feature => {
         const target = feature as AreaFeature;
         const focus = text(target.properties?.code) === '20';
@@ -244,7 +244,7 @@ export function mountHistory(root: HTMLElement): void {
   }
   function eventText(value: number): string {
     if (value === 1871) return '1871 年：長野縣官方沿革記載，廢藩置縣及第一次統廢合後，信濃分屬長野縣與筑摩縣。';
-    if (value === 1876) return '1876 年：筑摩縣廢止，飛驒分出後併入長野縣；信濃全域由長野縣統治。';
+    if (value === 1876) return '1876 年：筑摩縣廢止，除飛驒外併入長野縣；信濃全域由長野縣統治。';
     if (value === 1868) return '1868 年舊國資料切片：信濃國以橘紅色標出。';
     if (value === 2019) return currentFailed ? '2019 縣界資料暫時無法載入，請稍後重新整理。' : currentReady ? '2019 年 MLIT 都道府縣資料切片：長野縣以藍綠色標出。' : '正在載入 2019 年都道府縣資料…';
     return '目前是 1868 與 2019 兩個資料切片之間的淡入淡出預覽；此年份沒有獨立的全國疆界圖層。';
@@ -280,7 +280,7 @@ export function mountHistory(root: HTMLElement): void {
       const collection: AreaCollection = {type:'FeatureCollection',features};
       currentLayer = L.geoJSON(collection,{style:{color:'#fffdf5',weight:0.9,opacity:0,fillOpacity:0},onEachFeature:makeCurrentLabel});
       currentReady = true;
-      updateBlend();
+      updateYear(year);
     } catch (error) {
       if (controller.signal.aborted) return;
       currentFailed = true;
