@@ -81,6 +81,20 @@ describe('atlas viewport geometry and event contract', () => {
     controller.setView({ k: 8, cx: 914, cy: 932 });
     expect(controller.getView()).toEqual({ k: 8, cx: 914, cy: 932 });
   });
+  it('opts into a focused center outside shared bounds and preserves it through resize and manual pan', () => {
+    const focused = { k: 4, cx: 1120, cy: -90 };
+    controller.setView(focused, { allowCenterOutside: true });
+    expect(controller.getView()).toEqual(focused);
+    controller.setFrame(800, 700, 1, 8);
+    expect(controller.getView()).toEqual(focused);
+    vi.mocked(svg.getBoundingClientRect).mockReturnValue({ x: 0, y: 0, left: 0, top: 0,
+      right: 800, bottom: 700, width: 800, height: 700, toJSON() {} });
+    pointer('pointerdown', 1, 300, 300, anchor);
+    pointer('pointermove', 1, 320, 320, window);
+    expect(controller.getView()).toEqual({ k: 4, cx: 1115, cy: -95 });
+    pointer('pointerup', 1, 320, 320, window);
+    expect(commit).toHaveBeenCalledOnce();
+  });
   it('allows local fit to zoom out without snapping, and an explicit country reset', () => {
     controller.setView({ k: 5, cx: 450, cy: 500 });
     controller.zoomBy(0.01);

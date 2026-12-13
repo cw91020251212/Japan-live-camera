@@ -3,6 +3,7 @@ export type AtlasView = { k: number; cx: number; cy: number };
 type Point = { x: number; y: number };
 type Contact = Point & { startX: number; startY: number; captured: boolean };
 type Mapping = { left: number; top: number; sx: number; sy: number };
+type SetViewOptions = { allowCenterOutside?: boolean };
 
 /**
  * Coordinates are CSS pixels relative to the SVG; geography is 680 × 700 units.
@@ -17,13 +18,14 @@ export function bindAtlasViewport(
   options: { onChange: (v: AtlasView, continuous?: boolean) => void; onCommit?: (v: AtlasView) => void; extent?: { width: number; height: number } },
 ): {
   setFrame(w: number, h: number, minK: number, maxK: number): void;
-  setView(v: AtlasView): void;
+  setView(v: AtlasView, options?: SetViewOptions): void;
   getView(): AtlasView;
   zoomBy(factor: number, at?: Point): void;
   destroy(): void;
 } {
   let width = 680, height = 700, min = 1, max = 16;
   let view: AtlasView = { k: 1, cx: 340, cy: 350 };
+  let focusCenter: Point | undefined;
   let destroyed = false;
   let gesturing = false, gestureChanged = false;
   let wheelTimer: ReturnType<typeof setTimeout> | undefined;
@@ -38,18 +40,22 @@ export function bindAtlasViewport(
   const clamp = (n: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, n));
   const copy = () => ({ ...view });
   const extentWidth = options.extent?.width || 680, extentHeight = options.extent?.height || 700;
-  const center = (n: number, extent: number, pixels: number, k: number) => {
+  const center = (n: number, extent: number, pixels: number, k: number, focus?: number) => {
     const half = pixels / (2 * k);
     // Permit a quarter of the visible geography as overscroll, even at fit.
     // At an edge at least 75% of the smaller map/viewport axis remains visible.
     const margin = Math.min(extent, pixels / k) / 4;
-    return clamp(n, Math.min(half, extent / 2) - margin,
-      Math.max(extent - half, extent / 2) + margin);
+    const minCenter = Math.min(half, extent / 2) - margin;
+    const maxCenter = Math.max(extent - half, extent / 2) + margin;
+    if (focus === undefined) return clamp(n, minCenter, maxCenter);
+    const focusMargin = Math.min(extent, pixels / k) / 2;
+    return clamp(n, Math.min(minCenter, focus - focusMargin), Math.max(maxCenter, focus + focusMargin));
   };
   function apply(next: AtlasView, force = false, continuous = false): boolean {
     if (destroyed || ![next.k, next.cx, next.cy].every(Number.isFinite)) return false;
     const k = clamp(next.k, min, max);
-    const bounded = { k, cx: center(next.cx, extentWidth, width, k), cy: center(next.cy, extentHeight, height, k) };
+    const bounded = { k, cx: center(next.cx, extentWidth, width, k, focusCenter?.x),
+      cy: center(next.cy, extentHeight, height, k, focusCenter?.y) };
     const changed = bounded.k !== view.k || bounded.cx !== view.cx || bounded.cy !== view.cy;
     view = bounded;
     if (changed || force) {
@@ -247,11 +253,12 @@ export function bindAtlasViewport(
       svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
       apply(view, true);
     },
-    setView(v) {
+    setView(v, setOptions) {
       if (destroyed || ![v.k, v.cx, v.cy].every(Number.isFinite)) return;
       if (wheelTimer !== undefined) clearTimeout(wheelTimer);
       wheelTimer = undefined;
       stopGesture(false);
+      if (setOptions?.allowCenterOutside) focusCenter = { x: v.cx, y: v.cy };
       apply(v, true);
     },
     getView: copy,

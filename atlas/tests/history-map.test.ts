@@ -181,6 +181,36 @@ describe('Japan historical map slices and five-capitals/seven-circuits overlay',
     expect(shapes.every(path=>path.style.display==='')).toBe(true);
     expect(root.querySelector('.hm-timeline-status')?.textContent).toContain('再按一次顯示全部');
   });
+  it('centers and fits each selected road group without resetting the historical controls',async()=>{
+    await waitForLayers();
+    root.querySelector<HTMLButtonElement>('[data-map-view="roads"]')!.click();
+    const buttons=Array.from(root.querySelectorAll<HTMLButtonElement>('.hm-road-key-item'));
+    const paths=Array.from(root.querySelectorAll<SVGPathElement>('.hm-old-boundary'));
+    const transform=()=>root.querySelector<SVGGElement>('.hm-world')!.getAttribute('transform')!;
+    const initialScale=Number(transform().match(/^matrix\(([^ ]+)/)![1]);
+    for(const button of buttons){
+      button.click();
+      expect(button.getAttribute('aria-pressed')).toBe('true');
+      const matrix=transform().match(/^matrix\(([^ ]+) 0 0 [^ ]+ ([^ ]+) ([^)]+)\)$/)!;
+      const k=Number(matrix[1]),tx=Number(matrix[2]),ty=Number(matrix[3]);
+      const visible=paths.filter(path=>path.style.display!=='none');
+      const pairs=visible.flatMap(path=>{
+        const numbers=(path.getAttribute('d')!.match(/-?\d+(?:\.\d+)?/g)||[]).map(Number);
+        return Array.from({length:numbers.length/2},(_,i)=>[numbers[i*2],numbers[i*2+1]] as const);
+      });
+      const xs=pairs.map(point=>point[0]),ys=pairs.map(point=>point[1]);
+      expect(k).toBeGreaterThan(initialScale);
+      expect(((Math.min(...xs)+Math.max(...xs))/2)*k+tx).toBeCloseTo(187.5,1);
+      expect(((Math.min(...ys)+Math.max(...ys))/2)*k+ty).toBeCloseTo(225,1);
+      expect(Math.min(...xs)*k+tx).toBeGreaterThanOrEqual(17);
+      expect(Math.max(...xs)*k+tx).toBeLessThanOrEqual(358);
+      expect(Math.min(...ys)*k+ty).toBeGreaterThanOrEqual(17);
+      expect(Math.max(...ys)*k+ty).toBeLessThanOrEqual(433);
+    }
+    expect(root.querySelectorAll('[data-year]')).toHaveLength(6);
+    expect(root.querySelector<HTMLInputElement>('.hm-year-range')?.disabled).toBe(true);
+    expect(root.querySelector('.hm-map-frame .wh-fullscreen')).not.toBeNull();
+  });
 
   it('credits actual data dates, full-country coverage, old-country exclusions, and the 1886 licensing decision',()=>{
     const sources=root.querySelector('.hm-sources')!.textContent!;

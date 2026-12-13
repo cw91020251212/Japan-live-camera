@@ -17,6 +17,7 @@ type LineGeometry = LineString | MultiLineString;
 type LineFeature = Feature<LineGeometry, Record<string, unknown>>;
 type LineCollection = FeatureCollection<LineGeometry, Record<string, unknown>>;
 type XY = [number, number];
+type MapBounds = {minX:number;minY:number;maxX:number;maxY:number};
 
 const BASE = import.meta.env.BASE_URL;
 const SLICES=[
@@ -109,6 +110,16 @@ function mapPoint(position: number[], inset = false): XY {
   const layout = inset ? OKINAWA : MAINLAND;
   const x = EQC_X_FACTOR * (longitude - 137) * Math.PI / 180;
   return [layout.tx + layout.scale * x, layout.ty - layout.scale * projectionY(latitude)];
+}
+function boundsForGeometry(geometry: AreaGeometry): MapBounds {
+  const bounds:MapBounds={minX:Infinity,minY:Infinity,maxX:-Infinity,maxY:-Infinity};
+  const polygons=geometry.type==='Polygon'?[geometry.coordinates]:geometry.coordinates;
+  for(const polygon of polygons)for(const ring of polygon)for(const position of ring){
+    const[x,y]=mapPoint(position);
+    bounds.minX=Math.min(bounds.minX,x);bounds.minY=Math.min(bounds.minY,y);
+    bounds.maxX=Math.max(bounds.maxX,x);bounds.maxY=Math.max(bounds.maxY,y);
+  }
+  return bounds;
 }
 function pathForGeometry(geometry: AreaGeometry, inset = false): string {
   const polygons = geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.coordinates;
@@ -252,9 +263,29 @@ export function mountHistory(root: HTMLElement): void {
 	  let selected=0,currentReady=false,currentFailed=false,domainLoading=false,domainReady=false,oldReady=false,oldFailed=false,width=0,height=0,minK=0,layoutFrame=0;
 	  let selectedRoad:string|null=null;
 	  let paintFrame=0,pendingView:AtlasView|null=null;
+  let focusPending=false,autoFocusTimer=0;
+  const roadBounds=new Map<string,MapBounds>();
   const viewport=bindAtlasViewport(svg,{extent:{width:960,height:960},onChange:paint,onCommit:next=>{if(paintFrame){window.cancelAnimationFrame(paintFrame);paintFrame=0;pendingView=null;draw(next);}else updateLabels(next.k);}});
   function draw(next:AtlasView):void {const tx=width/2-next.cx*next.k,ty=height/2-next.cy*next.k;world.setAttribute('transform',`matrix(${next.k} 0 0 ${next.k} ${tx} ${ty})`);updateLabels(next.k);}
   function paint(next:AtlasView,continuous=false):void {if(!continuous){if(paintFrame)window.cancelAnimationFrame(paintFrame);paintFrame=0;pendingView=null;draw(next);return;}pendingView=next;if(!paintFrame)paintFrame=window.requestAnimationFrame(()=>{paintFrame=0;const latest=pendingView;pendingView=null;if(latest)draw(latest);});}
+  function stopAutoCentering():void {if(autoFocusTimer)window.clearTimeout(autoFocusTimer);autoFocusTimer=0;world.classList.remove('hm-auto-centering');}
+  function focusRoad(key:string):void {
+    const bounds=roadBounds.get(key);
+    if(!bounds){focusPending=!oldReady&&!oldFailed;return;}
+    if(width<=0||height<=0){focusPending=true;return;}
+    focusPending=false;stopAutoCentering();
+    const padding=1.22,availableWidth=Math.max(1,width-36),availableHeight=Math.max(1,height-36);
+    const k=Math.min(availableWidth/(Math.max(1,bounds.maxX-bounds.minX)*padding),availableHeight/(Math.max(1,bounds.maxY-bounds.minY)*padding));
+    const reducedMotion=window.matchMedia?.('(prefers-reduced-motion: reduce)').matches??false;
+    if(!reducedMotion)world.classList.add('hm-auto-centering');
+    viewport.setView({k,cx:(bounds.minX+bounds.maxX)/2,cy:(bounds.minY+bounds.maxY)/2},{allowCenterOutside:true});
+    if(!reducedMotion)autoFocusTimer=window.setTimeout(stopAutoCentering,360);
+  }
+  const cancelAutoCentering=()=>stopAutoCentering();
+  svg.addEventListener('pointerdown',cancelAutoCentering,{signal:controller.signal});
+  svg.addEventListener('wheel',cancelAutoCentering,{signal:controller.signal});
+  svg.addEventListener('keydown',cancelAutoCentering,{signal:controller.signal});
+  controller.signal.addEventListener('abort',stopAutoCentering,{once:true});
   function scheduleLayout(force=false):void {if(layoutFrame)window.cancelAnimationFrame(layoutFrame);layoutFrame=window.requestAnimationFrame(()=>{layoutFrame=0;layout(force);});}
   function layout(force=false):void {const rect=svg.getBoundingClientRect(),w=Math.round(rect.width)||375,h=Math.round(rect.height)||450;if(!force&&w===width&&h===height)return;const first=width===0,oldMin=minK,previous=viewport.getView();width=w;height=h;minK=Math.min((w-24)/MAP_FRAME.width,(h-24)/MAP_FRAME.height);const nextMin=Math.max(.12,minK);viewport.setFrame(w,h,nextMin,Math.max(20,nextMin*48));if(first)viewport.setView({k:nextMin,cx:MAP_FRAME.width/2,cy:MAP_FRAME.height/2});else viewport.setView({k:previous.k/Math.max(oldMin,.001)*nextMin,cx:previous.cx,cy:previous.cy});updateLabels();}
   function updateLabels(k=viewport.getView().k):void {
@@ -297,8 +328,8 @@ export function mountHistory(root: HTMLElement): void {
 	  range.addEventListener('input',()=>{if(view==='roads'){range.value=String(selected);return;}select(Number(range.value));});root.querySelectorAll<HTMLButtonElement>('[data-year]').forEach(button=>button.addEventListener('click',()=>select(SLICES.findIndex(s=>s.key===button.dataset.year))));
 	  root.querySelector<HTMLButtonElement>('[data-map-view="roads"]')!.addEventListener('click',()=>{view='roads';updateSlice();});
 	  boundaryToggle.addEventListener('change',updateSlice);labelToggle.addEventListener('change',updateSlice);domainToggle.addEventListener('change',()=>{updateSlice();if(domainToggle.checked&&!domainReady&&!domainLoading)void loadDomains();});
-	  root.querySelectorAll<HTMLButtonElement>('[data-road-filter]').forEach(button=>button.addEventListener('click',()=>{if(view!=='roads')return;selectedRoad=selectedRoad===button.dataset.roadFilter?null:button.dataset.roadFilter??null;updateSlice();}));
-	  get<HTMLButtonElement>('.hm-zoom-in').addEventListener('click',()=>viewport.zoomBy(1.35));get<HTMLButtonElement>('.hm-zoom-out').addEventListener('click',()=>viewport.zoomBy(1/1.35));
+	  root.querySelectorAll<HTMLButtonElement>('[data-road-filter]').forEach(button=>button.addEventListener('click',()=>{if(view!=='roads')return;selectedRoad=selectedRoad===button.dataset.roadFilter?null:button.dataset.roadFilter??null;updateSlice();if(selectedRoad)focusRoad(selectedRoad);}));
+	  get<HTMLButtonElement>('.hm-zoom-in').addEventListener('click',()=>{stopAutoCentering();viewport.zoomBy(1.35);});get<HTMLButtonElement>('.hm-zoom-out').addEventListener('click',()=>{stopAutoCentering();viewport.zoomBy(1/1.35);});
   root.querySelectorAll<SVGGElement>('.hm-prefecture').forEach(group=>{group.addEventListener('click',()=>{const pref=PREFECTURES.find(item=>item.code===group.dataset.code);if(pref)status.textContent=`都道府縣：${pref.zh}。`;});group.addEventListener('keydown',event=>{if((event as KeyboardEvent).key==='Enter'||(event as KeyboardEvent).key===' '){event.preventDefault();group.dispatchEvent(new MouseEvent('click',{bubbles:true}));}});});
   for(const group of [...Array.from(staticGroups.values()),oldGroup,currentGroup])group.addEventListener('click',event=>{const target=event.target as SVGElement,name=target.dataset.name;if(name)status.textContent=`${SLICES[selected].label}・${name}`;});
   async function loadCurrent():Promise<void>{
@@ -364,7 +395,39 @@ export function mountHistory(root: HTMLElement): void {
       updateSlice();
     }
   }
-  async function loadOld():Promise<void>{try{const[data,borders]=await Promise.all([fetchJson<AreaCollection>(`${BASE}history-data/provinces-1868-dissolved.geojson`,controller.signal),fetchJson<LineCollection>(`${BASE}history-data/provinces-1868-internal-borders.geojson`,controller.signal)]);if(!validCollection(data))throw new Error('Invalid Bakumatsu old-country GeoJSON');const unclassified=data.features.map(feature=>text(feature.properties?.kuni68)||text(feature.properties?.kuni)).filter(name=>!ROAD_BY_KUNI.has(name));if(unclassified.length)throw new Error(`Unclassified Bakumatsu countries: ${unclassified.join(', ')}`);if(!validLineCollection(borders))throw new Error('Invalid Bakumatsu internal-border GeoJSON');if(controller.signal.aborted)return;data.features.forEach((feature,index)=>{const wrapper=document.createElementNS(svgNS,'g');wrapper.innerHTML=featureMarkup(feature,index,'old');const boundary=wrapper.querySelector<SVGPathElement>('.hm-old-boundary');if(boundary){boundary.dataset.slice='bakumatsu';oldShapes.append(boundary);}const label=wrapper.querySelector<SVGTextElement>('.hm-old-label');if(label){label.dataset.slice='bakumatsu';oldNames.append(label);oldLabels.push(label);}});const network=svgElement<SVGPathElement>('path',{class:'hm-boundary-network hm-old-boundaries',d:borders.features.map(feature=>pathForLineGeometry(feature.geometry)).join(''),fill:'none','vector-effect':'non-scaling-stroke','aria-hidden':'true'});oldBorders.append(network);oldReady=true;updateSlice();}catch(error){if(!controller.signal.aborted){oldFailed=true;console.error('Historical map Bakumatsu data failed',error);updateSlice();}}}
+  async function loadOld():Promise<void>{
+    try{
+      const[data,borders]=await Promise.all([
+        fetchJson<AreaCollection>(`${BASE}history-data/provinces-1868-dissolved.geojson`,controller.signal),
+        fetchJson<LineCollection>(`${BASE}history-data/provinces-1868-internal-borders.geojson`,controller.signal),
+      ]);
+      if(!validCollection(data))throw new Error('Invalid Bakumatsu old-country GeoJSON');
+      const unclassified=data.features.map(feature=>text(feature.properties?.kuni68)||text(feature.properties?.kuni)).filter(name=>!ROAD_BY_KUNI.has(name));
+      if(unclassified.length)throw new Error(`Unclassified Bakumatsu countries: ${unclassified.join(', ')}`);
+      if(!validLineCollection(borders))throw new Error('Invalid Bakumatsu internal-border GeoJSON');
+      if(controller.signal.aborted)return;
+      data.features.forEach((feature,index)=>{
+        const name=text(feature.properties?.kuni68)||text(feature.properties?.kuni),group=ROAD_BY_KUNI.get(name);
+        if(group){
+          const next=boundsForGeometry(feature.geometry),previous=roadBounds.get(group.key);
+          roadBounds.set(group.key,previous?{
+            minX:Math.min(previous.minX,next.minX),minY:Math.min(previous.minY,next.minY),
+            maxX:Math.max(previous.maxX,next.maxX),maxY:Math.max(previous.maxY,next.maxY),
+          }:next);
+        }
+        const wrapper=document.createElementNS(svgNS,'g');wrapper.innerHTML=featureMarkup(feature,index,'old');
+        const boundary=wrapper.querySelector<SVGPathElement>('.hm-old-boundary');
+        if(boundary){boundary.dataset.slice='bakumatsu';oldShapes.append(boundary);}
+        const label=wrapper.querySelector<SVGTextElement>('.hm-old-label');
+        if(label){label.dataset.slice='bakumatsu';oldNames.append(label);oldLabels.push(label);}
+      });
+      const network=svgElement<SVGPathElement>('path',{class:'hm-boundary-network hm-old-boundaries',d:borders.features.map(feature=>pathForLineGeometry(feature.geometry)).join(''),fill:'none','vector-effect':'non-scaling-stroke','aria-hidden':'true'});
+      oldBorders.append(network);oldReady=true;updateSlice();
+      if(focusPending&&selectedRoad)focusRoad(selectedRoad);
+    }catch(error){
+      if(!controller.signal.aborted){oldFailed=true;focusPending=false;console.error('Historical map Bakumatsu data failed',error);updateSlice();}
+    }
+  }
   async function loadDomains():Promise<void>{domainLoading=true;try{const data=await fetchJson<AreaCollection>(`${BASE}history-data/domains-1868.geojson`,controller.signal);if(!validCollection(data))throw new Error('Invalid 1868 domains GeoJSON');if(controller.signal.aborted)return;data.features.forEach((feature,index)=>{const wrapper=document.createElementNS(svgNS,'g');wrapper.innerHTML=featureMarkup(feature,index,'domain');const boundary=wrapper.querySelector<SVGPathElement>('.hm-domain-boundary');if(boundary){boundary.dataset.name=text(feature.properties?.name);domainShapes.append(boundary);}const label=wrapper.querySelector<SVGTextElement>('.hm-domain-label');if(label){label.dataset.slice='domain';domainNames.append(label);domainLabels.push(label);}});domainReady=true;updateSlice();}catch(error){if(!controller.signal.aborted){domainToggle.checked=false;console.error('Historical map domains data failed',error);updateSlice();}}finally{domainLoading=false;}}
   async function loadStaticSlices():Promise<void>{
     try{
