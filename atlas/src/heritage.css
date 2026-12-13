@@ -13,3 +13,18 @@
 @media(max-width:760px){.wh-filter-panel{margin-bottom:10px}.wh-filter-panel>summary{min-height:46px;padding-inline:12px}.wh-marker-readout{align-items:flex-start}.wh-google-map{min-height:44px}}
 
 .wh-map-frame.is-fullscreen .wh-marker-readout:not([hidden]){position:absolute;z-index:1000;left:max(10px,env(safe-area-inset-left));right:max(10px,env(safe-area-inset-right));bottom:calc(max(10px,env(safe-area-inset-bottom)) + 24px);margin:0;padding:6px 10px;font-size:.88rem;line-height:1.4;box-shadow:0 1px 5px #23382e30}.wh-map-frame.is-fullscreen .wh-google-map{min-height:32px;padding:0}
+
+/* Natural-heritage details stay inside the map frame, including native fullscreen. */
+.wh-detail-dialog[hidden]{display:none!important}
+.wh-detail-dialog{position:fixed;z-index:14000;inset:0;display:grid;place-items:center;padding:clamp(12px,4vw,36px);background:rgb(18 31 27 / 56%)}
+.wh-detail-dialog-panel{position:relative;display:flex;flex-direction:column;width:min(680px,100%);max-height:min(88dvh,900px);overflow:hidden;border:1px solid #b9c9bd;border-radius:14px;background:#f8f6ef;box-shadow:0 18px 60px rgb(0 0 0 / 30%)}
+.wh-dialog-close{align-self:flex-end;flex:none;min-height:44px;margin:10px 12px 0;padding:8px 15px;border:1px solid #87998c;border-radius:8px;background:#fff;color:#294d3e;font:700 .96rem/1.3 system-ui,sans-serif;cursor:pointer}
+.wh-dialog-detail{overflow:auto;overscroll-behavior:contain;padding:10px 22px 24px;color:#263b38;overflow-wrap:anywhere}
+.wh-detail-dialog :is(button,a):focus-visible{outline:3px solid #a95919;outline-offset:2px}
+@media(max-width:760px){
+  .wh-detail-dialog{align-items:stretch;justify-items:stretch;width:100vw;height:100vh;height:100dvh;max-height:none;overflow:hidden;padding:0;background:#f8f6ef}
+  .wh-detail-dialog-panel{width:100%;height:100%;min-height:100%;max-height:none;padding:0;border:0;border-radius:0;box-shadow:none}
+  .wh-dialog-close{min-height:48px;margin:max(8px,env(safe-area-inset-top)) 12px 0}
+  .wh-dialog-detail{flex:1;min-height:0;padding:9px 16px calc(22px + env(safe-area-inset-bottom))}
+}
+@media(prefers-reduced-motion:reduce){.wh-detail-dialog *{scroll-behavior:auto!important}}

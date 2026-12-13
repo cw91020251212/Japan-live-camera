@@ -82,6 +82,40 @@ describe('nationwide heritage interaction',()=>{
     }
     expect(numbers.size).toBe(61);
   });
+  it.each([
+    ['1193','知床已登錄陸海域','#22','click',false],
+    ['1574','西表島已登錄森林區','#48','Enter',true],
+  ] as const)('opens complete natural heritage details for %s on the map, preserving its view',(id,label,number,input,fullscreen)=>{
+    vi.spyOn(window,'scrollTo').mockImplementation(()=>undefined);
+    mountHeritage(root,new URLSearchParams(),HERITAGE_DATA);
+    const site=HERITAGE_DATA.sites.find(item=>item.id===id)!;
+    const marker=state.markers.find(item=>item.options.title.startsWith(number)&&item.options.title.includes(label))!;
+    const frame=root.querySelector<HTMLElement>('.wh-map-frame')!,toggle=root.querySelector<HTMLButtonElement>('.wh-fullscreen')!;
+    if(fullscreen)toggle.click();
+    const moves=state.map.setView.mock.calls.length;
+    if(input==='click')marker.handlers.click();else marker.handlers.keydown({originalEvent:{key:'Enter'}});
+    const dialog=root.querySelector<HTMLElement>('.wh-detail-dialog')!,article=dialog.querySelector<HTMLElement>('.wh-detail')!;
+    expect(dialog.hidden).toBe(false);expect(frame.contains(dialog)).toBe(true);
+    expect(article.dataset.site).toBe(id);expect(article.textContent).toContain(site.officialName);
+    expect(article.textContent).toContain(site.summary);expect(article.textContent).toContain(`列入年份：${site.year}`);
+    expect(article.querySelectorAll('.wh-place-links li')).toHaveLength(site.places.length);
+    expect(article.querySelector<HTMLAnchorElement>('.wh-source')?.href).toBe(site.url);
+    expect(state.map.setView).toHaveBeenCalledTimes(moves);expect(frame.classList.contains('is-fullscreen')).toBe(fullscreen);
+    expect(document.activeElement).toBe(dialog.querySelector('.wh-dialog-close'));
+    dialog.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true,cancelable:true}));
+    expect(dialog.hidden).toBe(true);expect(frame.classList.contains('is-fullscreen')).toBe(fullscreen);
+    if(fullscreen)toggle.click();
+  });
+  it('does not open the new details dialog for cultural markers or cluster choices',()=>{
+    mountHeritage(root,new URLSearchParams(),fixture);
+    const cultural=state.markers.find(item=>item.options.title.includes('三保松原'))!;
+    cultural.handlers.click();
+    expect(root.querySelector<HTMLElement>('.wh-detail-dialog')?.hidden).toBe(true);
+    const natural=state.markers.find(item=>item.options.title.includes('屋久島'))!;
+    state.cluster.handlers.clusterclick({layer:{getAllChildMarkers:()=>[natural],getLatLng:()=>natural.point}});
+    document.querySelector<HTMLButtonElement>('.wh-cluster-choice')!.click();
+    expect(root.querySelector<HTMLElement>('.wh-detail-dialog')?.hidden).toBe(true);
+  });
   it('keeps Shirakami-Sanchi selectable under both Aomori and Akita without zoom reset',()=>{
     const site=HERITAGE_DATA.sites.find(item=>item.id==='663')!,place=site.places[0];
     for(const code of ['02','05']){

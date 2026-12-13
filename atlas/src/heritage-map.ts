@@ -33,6 +33,7 @@ export function mountHeritage(root:HTMLElement,params:URLSearchParams,data:Herit
     <div class="wh-workspace"><div class="wh-map-column"><div class="wh-map-frame"><div class="wh-map" id="wh-interactive-map" role="region" aria-label="日本世界遺產互動地圖" aria-describedby="wh-map-help"></div>
     <button type="button" class="wh-fullscreen" data-icon-only aria-label="全螢幕" aria-controls="wh-interactive-map" aria-pressed="false"><svg class="wh-expand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 9 3 3m0 5V3h5M15 9l6-6m-5 0h5v5M9 15l-6 6m0-5v5h5M15 15l6 6m-5 0h5v-5"/></svg><svg class="wh-collapse" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 3 6 6m-5 0h5V4M21 3l-6 6m0-5v5h5M3 21l6-6m-5 0h5v5M21 21l-6-6m0 5v-5h5"/></svg></button>
     <p class="wh-marker-readout" role="status" aria-live="polite" aria-atomic="true" hidden><span class="wh-marker-readout-label"></span><a class="wh-google-map" target="_blank" rel="noopener noreferrer">Google 地圖定位 ↗</a></p>
+    <div class="wh-detail-dialog" hidden role="dialog" aria-modal="true" aria-label="世界遺產詳細資料"><div class="wh-detail-dialog-panel"><button type="button" class="wh-dialog-close" aria-label="關閉世界遺產詳細資料">關閉</button><section class="wh-dialog-detail" aria-label="世界遺產詳細資料"></section></div></div>
     </div>
     <p class="wh-note" id="wh-map-help"><span class="wh-legend-cultural">● 文化遺產</span> <span class="wh-legend-natural">● 自然遺產</span></p></div>
     <div class="wh-reading"><section class="wh-selection" aria-label="選取遺產詳情" hidden></section>
@@ -47,6 +48,7 @@ export function mountHeritage(root:HTMLElement,params:URLSearchParams,data:Herit
   kindSelect.value=kind;prefSelect.value=pref;sort.value=order;
   const list=get<HTMLUListElement>('.wh-list'),detail=get<HTMLElement>('.wh-selection'),status=get<HTMLElement>('.wh-status');
   const markerReadout=get<HTMLElement>('.wh-marker-readout'),markerReadoutLabel=get<HTMLElement>('.wh-marker-readout-label'),googleMapLink=get<HTMLAnchorElement>('.wh-google-map');
+  const dialog=get<HTMLElement>('.wh-detail-dialog'),dialogDetail=get<HTMLElement>('.wh-dialog-detail'),dialogClose=get<HTMLButtonElement>('.wh-dialog-close');
   const map=L.map(get<HTMLElement>('.wh-map'),{scrollWheelZoom:true,minZoom:4,maxZoom:18});
   L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);
   const clusters=L.markerClusterGroup({showCoverageOnHover:false,spiderfyOnMaxZoom:false,zoomToBoundsOnClick:false,animate:false,maxClusterRadius:38,
@@ -101,6 +103,35 @@ export function mountHeritage(root:HTMLElement,params:URLSearchParams,data:Herit
       }else reveal();
     }
   }
+  let dialogReturnFocus:HTMLElement|null=null;
+  function closeDetailDialog(){
+    if(dialog.hidden)return;
+    dialog.hidden=true;dialogDetail.replaceChildren();
+    if(dialogReturnFocus?.isConnected)dialogReturnFocus.focus({preventScroll:true});
+    dialogReturnFocus=null;
+  }
+  function chooseMarker(site:HeritageSite,place:HeritagePlace,marker:L.Marker){
+    choose(site,place,true,true);
+    if(site.kind!=='natural')return;
+    map.closePopup();
+    dialogReturnFocus=marker.getElement()??(document.activeElement as HTMLElement|null);
+    dialogDetail.replaceChildren(createHeritageDetails(site,selectedPrefCode));
+    dialogDetail.scrollTop=0;dialog.hidden=false;dialogClose.focus({preventScroll:true});
+  }
+  function dialogKeydown(event:KeyboardEvent){
+    if(dialog.hidden||!root.isConnected)return;
+    if(event.key==='Escape'){event.preventDefault();event.stopPropagation();closeDetailDialog();return;}
+    if(event.key==='Tab'){
+      const focusable=Array.from(dialog.querySelectorAll<HTMLElement>('button:not([disabled]),a[href]'));
+      const first=focusable[0],last=focusable.at(-1);
+      if(first&&last&&(event.shiftKey?document.activeElement===first:document.activeElement===last)){
+        event.preventDefault();(event.shiftKey?last:first).focus();
+      }
+    }
+  }
+  dialogClose.addEventListener('click',closeDetailDialog);
+  dialog.addEventListener('click',event=>{if(event.target===dialog)closeDetailDialog();});
+  document.addEventListener('keydown',dialogKeydown);
   clusters.on('clusterclick',event=>{
     const children=new Set((event.layer as L.MarkerCluster).getAllChildMarkers());
     const content=document.createElement('section');content.className='wh-cluster-choices';content.setAttribute('aria-label','選取聚合地點');
@@ -137,11 +168,11 @@ export function mountHeritage(root:HTMLElement,params:URLSearchParams,data:Herit
         pick.addEventListener('click',()=>choose(site,place,true));local.append(pick);localList.append(local);
         const marker=L.marker([place.lat,place.lon],{keyboard:true,title:`#${number} · ${site.zh} · ${placePrefectures} · ${place.label}`,alt:`#${number} · ${site.zh} · ${placePrefectures} · ${place.label}`,
           icon:L.divIcon({className:`wh-marker wh-${site.kind}`,html:`<span aria-hidden="true">${number}</span>`,iconSize:[32,32],iconAnchor:[16,16]})});
-    marker.on('click',()=>choose(site,place,true,true));
+        marker.on('click',()=>chooseMarker(site,place,marker));
         marker.on('keydown',event=>{
           const original=(event as L.LeafletKeyboardEvent).originalEvent;
           if(original.key==='Enter'||original.key===' '){
-            L.DomEvent.stop(original);choose(site,place,true,true);
+            L.DomEvent.stop(original);chooseMarker(site,place,marker);
           }
         });
         markers.set(key(site,place),marker);clusters.addLayer(marker);
@@ -162,5 +193,5 @@ export function mountHeritage(root:HTMLElement,params:URLSearchParams,data:Herit
   const frame=get<HTMLElement>('.wh-map-frame');
   const stopFullscreen=bindAtlasFullscreen(frame,get<HTMLButtonElement>('.wh-fullscreen'),()=>map.invalidateSize({pan:true}),()=>map.closePopup());
   const resize=typeof ResizeObserver!=='undefined'?new ResizeObserver(()=>map.invalidateSize({pan:false})):undefined;
-  resize?.observe(get('.wh-map'));mounted.set(root,()=>{stopFullscreen();resize?.disconnect();map.remove();});
+  resize?.observe(get('.wh-map'));mounted.set(root,()=>{document.removeEventListener('keydown',dialogKeydown);stopFullscreen();resize?.disconnect();map.remove();});
 }
