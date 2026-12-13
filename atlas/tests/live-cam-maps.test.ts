@@ -26,7 +26,8 @@ describe('camera map gesture contract',()=>{
     root.querySelector<HTMLAnchorElement>('.leaflet-control-zoom-out')!.click();
     expect(map.getZoom()).toBe(8);
     expect(root.querySelector('.ma-map-cue')?.textContent).toContain('LIVE CAM');
-    expect(root.querySelector('.ma-map-cue')?.textContent).toContain('收錄鏡頭，非在線數');
+    expect(root.querySelector('.ma-map-cue')?.textContent).toContain('固定編號對應來源座標');
+    expect(root.querySelector('.ma-map-cue')?.textContent).toContain('同一座標多鏡頭會列出成員');
     expect(root.querySelector('.ma-map-cue svg path')).not.toBeNull();
     expect(root.querySelector('.ma-map-canvas')?.getAttribute('aria-label')).toContain('雙指縮放');
     expect(root.querySelector('.ma-map-canvas')?.getAttribute('aria-describedby')?.split(/\s+/)).toContain('camera-map-cue');

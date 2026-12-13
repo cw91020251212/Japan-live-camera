@@ -293,16 +293,18 @@ describe('two vetted exact-camera static publisher substitutions', () => {
     expect(root.querySelector<HTMLIFrameElement>('iframe')!.src).toContain('autoplay=0');
     expect(window.open).not.toHaveBeenCalled();
   });
-  it('uses shared static covers in the real map group while keeping both original external watch links', () => {
-    const cameras = vetted.map(({ id }) => catalog.cameras.find(camera => camera.id === id)!);
+  it('uses shared static covers in an exact-coordinate map member list while keeping both original watch links', () => {
+    const first = catalog.cameras.find(camera => camera.id === vetted[0].id)!;
+    const second = catalog.cameras.find(camera => camera.id === vetted[1].id)!;
+    const cameras = [first, { ...second, latitude: first.latitude, longitude: first.longitude }];
     const maps = vi.spyOn(L, 'map');
-    const clusters = vi.spyOn(L, 'markerClusterGroup');
+    const layers = vi.spyOn(L, 'layerGroup');
     mountMap(root, { cameras, doors: [] }, 'all', null);
     const map = maps.mock.results.at(-1)!.value;
     map.setView([37, 140], 3, { animate: false });
-    const cluster = clusters.mock.results.at(-1)!.value;
-    const parent = cluster.getVisibleParent(cluster.getLayers()[0] as L.Marker) as L.MarkerCluster;
-    parent.getElement()!.click();
+    const layer = layers.mock.results.at(-1)!.value;
+    expect(layer.getLayers()).toHaveLength(1);
+    (layer.getLayers()[0] as L.Marker).getElement()!.click();
     const rows = root.querySelectorAll('.ma-cluster-row');
     expect(rows).toHaveLength(2);
     vetted.forEach(({ next, old }, index) => {

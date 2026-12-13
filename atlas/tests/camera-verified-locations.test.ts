@@ -10,22 +10,22 @@ vi.mock('../data/camera-verified-locations.json', () => ({ default: [{ ids: ['ve
 const camera: Camera = { id: 'verified', name: '鏡頭一', place: '群馬', prefectureJa: '群馬県', prefectureZh: '群馬縣', regionId: 'kanto', category: 'tourism', kind: 'link', latitude: 36.5, longitude: 138.5, pageUrl: 'https://example.jp/', mediaUrl: null, embedUrl: null, provider: '來源', refreshSeconds: null, hidden: false };
 let root: HTMLElement;
 let map: L.Map;
-let cluster: L.MarkerClusterGroup;
+let markerLayer: L.LayerGroup;
 beforeEach(() => {
   localStorage.clear(); history.replaceState({}, '', '/map/kanto?q=群馬');
   root = document.createElement('main'); document.body.append(root);
   vi.spyOn(HTMLElement.prototype, 'clientWidth', 'get').mockReturnValue(320);
   vi.spyOn(HTMLElement.prototype, 'clientHeight', 'get').mockReturnValue(500);
   vi.spyOn(window, 'scrollTo').mockImplementation(() => {});
-  const maps = vi.spyOn(L, 'map'), clusters = vi.spyOn(L, 'markerClusterGroup');
+  const maps = vi.spyOn(L, 'map'), layers = vi.spyOn(L, 'layerGroup');
   mountMap(root, { cameras: [camera, { ...camera, id: 'unverified', name: '鏡頭二' }], doors: [] }, 'kanto', null);
-  map = maps.mock.results.at(-1)!.value; cluster = clusters.mock.results.at(-1)!.value;
+  map = maps.mock.results.at(-1)!.value; markerLayer = layers.mock.results.at(-1)!.value;
   map.setView([36.5, 138.5], 10, { animate: false });
 });
 afterEach(async () => { root.replaceChildren(); await Promise.resolve(); root.remove(); vi.restoreAllMocks(); vi.unstubAllGlobals(); });
 function open(): void {
-  const parent = cluster.getVisibleParent(cluster.getLayers()[0] as L.Marker) as L.MarkerCluster;
-  parent.getElement()!.click();
+  expect(markerLayer.getLayers()).toHaveLength(1);
+  (markerLayer.getLayers()[0] as L.Marker).getElement()!.click();
 }
 function locate(): void { root.querySelector<HTMLButtonElement>('.ma-location-button')!.click(); }
 
@@ -81,7 +81,7 @@ describe('verified subject locations only', () => {
     expect(root.querySelectorAll('.ma-verified-location-marker')).toHaveLength(1);
     expect(map.getPane('verified-location')!.style.zIndex).toBe('690');
     expect(root.querySelector('.ma-location-controls')?.textContent).toContain('非鏡頭安裝位置');
-    expect(root.querySelector('.ma-location-return')?.textContent).toBe('返回本組 2 個鏡頭');
+    expect(root.querySelector('.ma-location-return')?.textContent).toBe('返回此座標 2 個鏡頭');
     expect(location.href).toBe(url); expect(memoryWrite).not.toHaveBeenCalled();
   });
   it('retains exact full group nodes, scroll and original zoom through return and keyboard Escape', () => {

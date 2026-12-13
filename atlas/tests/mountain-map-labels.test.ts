@@ -1,5 +1,5 @@
 import {describe,expect,it} from 'vitest';
-import {visibleMountainLabels,type LabelRect,type MountainLabelCandidate} from '../src/mountain-map-labels';
+import {mountainNumber,visibleMountainLabels,type LabelRect,type MountainLabelCandidate} from '../src/mountain-map-labels';
 
 const rect=(left:number,top:number,right:number,bottom:number):LabelRect=>({left,top,right,bottom});
 const candidate=(id:string,pin:LabelRect,label=rect(0,0,60,22),selected=false):MountainLabelCandidate=>({id,pin,label,selected});
@@ -15,6 +15,11 @@ const placementRect=(item:MountainLabelCandidate,side:'bottom'|'top'|'right'|'le
 const overlaps=(a:LabelRect,b:LabelRect)=>a.left<b.right+2&&a.right>b.left-2&&a.top<b.bottom+2&&a.bottom>b.top-2;
 
 describe('mountain labels',()=>{
+  it('derives permanent display numbers from mountain IDs rather than current list order',()=>{
+    expect(mountainNumber('m001')).toBe('001');
+    expect(mountainNumber('m100')).toBe('100');
+    expect(mountainNumber('unknown')).toBe('--');
+  });
   it('uses alternate sides to retain separated names without covering any summit pin',()=>{
     const items=[candidate('a',rect(40,40,72,80)),candidate('b',rect(180,40,212,80)),candidate('c',rect(217,40,249,80))];
     const placements=visibleMountainLabels(items,viewport);

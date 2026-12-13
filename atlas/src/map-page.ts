@@ -3,11 +3,8 @@ import L from "leaflet";
 import { officialWatchUrl, prefersOfficialYoutube, youtubeChoice } from "./youtube-preference";
 import { createYoutubePoster } from "./youtube-poster";
 import { sourceMode, setSourceMode, lastFilters, setFilters, rememberMap, getLargeMapLabels, saveLargeMapLabels } from "./memory";
-import "leaflet.markercluster";
 // @ts-ignore Stylesheets are resolved by the project's browser bundler.
 import "leaflet/dist/leaflet.css";
-// @ts-ignore Stylesheets are resolved by the project's browser bundler.
-import "leaflet.markercluster/dist/MarkerCluster.css";
 // @ts-ignore Stylesheets are resolved by the project's browser bundler.
 import "./map-page.css";
 import "./map-workspace.css";
@@ -237,7 +234,7 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
   cue.id = "camera-map-cue";
   cue.append(document.createRange().createContextualFragment(icon('video',20)),
     el("span", "ma-live-cam-label", "LIVE CAM"),
-    el("span", "", "撳數字睇全組。數字＝收錄鏡頭，非在線數"));
+    el("span", "", "固定編號對應來源座標；同一座標多鏡頭會列出成員"));
   controls.append(cue);
   const mapAlert = el("div", "ma-map-alert");
   mapAlert.hidden = true;
@@ -316,7 +313,7 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
   let alive = true;
   let map: L.Map | null = null;
   let boundaryRequest: AbortController | null = null;
-  let cluster: L.MarkerClusterGroup | null = null;
+  let markerLayer: L.LayerGroup | null = null;
   let basemap: ReturnType<typeof mountCameraBasemap> | null = null;
   let stopCameraDetail: (() => void) | undefined;
   let selected: Camera | null = null;
@@ -347,6 +344,14 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
   locationActions.append(returnLocation, clearLocation);
   locationControls.append(locationLabel, locationActions);
   page.append(locationControls);
+  const globalLocations = new Map<string, { latitude:number; longitude:number }>();
+  for (const camera of catalog.cameras) if (isMappableCamera(camera)) {
+    const key = `${camera.latitude},${camera.longitude}`;
+    if (!globalLocations.has(key)) globalLocations.set(key, { latitude:camera.latitude, longitude:camera.longitude });
+  }
+  const locationNumbers = new Map(Array.from(globalLocations.entries())
+    .sort(([, a], [, b]) => a.latitude - b.latitude || a.longitude - b.longitude)
+    .map(([key], index) => [key, String(index + 1).padStart(3, '0')]));
   const allCameras = clusterCameras(catalog.cameras, catalog.cameras.map(camera => camera.id)).filter((camera) => isMappableCamera(camera)
     && (region === "all" || camera.regionId === region)
     && (!pref || (camera.prefectureJa === pref.ja && camera.regionId === pref.regionId)));
@@ -373,7 +378,7 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
     if (!map) return;
     if (pref) {
       // Includes remote islands. Never infer administrative territory from a
-      // cluster, a filtered list, or an inset from the schematic prefecture atlas.
+      // fixed-location marker, filtered list, or inset from the schematic prefecture atlas.
       map.fitBounds(liveBoundaryBounds(pref.code), {
         paddingTopLeft: [18, 18], paddingBottomRight: [18, 26], animate: false,
       });
@@ -458,10 +463,10 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
     locationMarker?.remove();
     locationMarker = highlightVerifiedLocation(map, location);
     locationLabel.textContent = `地點：${location.label}（非鏡頭安裝位置）`;
-    returnLocation.textContent = `返回本組 ${groupMembers.length} 個鏡頭`;
+    returnLocation.textContent = `返回此座標 ${groupMembers.length} 個鏡頭`;
     locationControls.hidden = false;
     sizePage();
-    // Only this explicit row action moves the map; clusters never fit or zoom.
+    // Only this explicit row action moves the map; opening a same-coordinate member list does not.
     map.setView([location.latitude, location.longitude], map.getZoom(), { animate: false });
     returnLocation.focus({ preventScroll: true });
   }
@@ -512,8 +517,7 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
         map.setView(previous.center, previous.zoom, restoreView);
       }
       const marker = first && markers.get(first.id);
-      const parent = marker && cluster?.getVisibleParent(marker);
-      const target = previous.opener.isConnected ? previous.opener : parent?.getElement() ?? mapElement;
+      const target = previous.opener.isConnected ? previous.opener : marker?.getElement() ?? mapElement;
       target.tabIndex = 0;
       target.focus({ preventScroll: true });
       window.scrollTo?.(previous.x, previous.y);
@@ -537,7 +541,9 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
     groupMembers = cameras;
     groupPanel.hidden = false;
     const header = el('div', 'ma-cluster-header');
-    const title = el('h2', 'ma-cluster-title', `本組 ${cameras.length} 個鏡頭`);
+    const locationKey = `${cameras[0].latitude},${cameras[0].longitude}`;
+    const number = locationNumbers.get(locationKey) ?? '000';
+    const title = el('h2', 'ma-cluster-title', `#${number} · 此座標 ${cameras.length} 個鏡頭`);
     title.tabIndex = -1;
     const close = button('返回地圖', 'ma-text-button');
     close.addEventListener('click', () => closeGroup());
@@ -680,11 +686,11 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
     scheduleSize();
     reveal(drawerReturn);
   }
-  function markerIcon(camera: Camera): L.DivIcon {
+  function markerIcon(camera: Camera, number: string): L.DivIcon {
     return L.divIcon({
       className: `ma-camera-marker ma-marker-${camera.kind}`,
-      html: '<span class="ma-marker-dot"></span>',
-      iconSize: [48, 48], iconAnchor: [24, 24],
+      html: `<span class="ma-marker-dot"><span>${number}</span></span>`,
+      iconSize: [38, 38], iconAnchor: [19, 19],
     });
   }
   function selectCamera(camera: Camera, locate = true, syncUrl = true): void {
@@ -694,22 +700,23 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
     if (syncUrl) updateUrl(camera.id);
     rememberSelection(camera.id);
     drawer.hidden = true;
-    for (const [id, marker] of markers) {
-      marker.getElement()?.classList.toggle("ma-marker-selected", id === camera.id);
-      marker.getElement()?.setAttribute("aria-label", `${id === camera.id ? "已選取：" : "選取鏡頭："}${marker.options.title}`);
+    const selectedMarker = markers.get(camera.id);
+    for (const marker of new Set(markers.values())) {
+      const active = marker === selectedMarker;
+      marker.getElement()?.classList.toggle("ma-marker-selected", active);
+      marker.getElement()?.setAttribute("aria-label", `${active ? "已選取：" : "選取位置："}${marker.options.title}`);
     }
     renderCard(camera);
     openDrawer(false);
     card.scrollTop = 0;
     const cardTitle = card.querySelector<HTMLElement>(".ma-card-title");
     if (cardTitle) reveal(cardTitle, card);
-    if (locate && map && cluster) {
+    if (locate && map) {
       const marker = markers.get(camera.id);
       if (marker) {
         const activeMap = map;
-        // Stay anchored to the source, not the centroid of a nearby cluster.
-        // At this scale reveal its existing group in place; a delayed zoomToBounds
-        // would pull the map back after the visitor has started moving elsewhere.
+        // The numbered marker is anchored to this source coordinate; no dynamic
+        // cluster centroid or zoom-dependent relocation is involved.
         sizePage();
         activeMap.setView([camera.latitude, camera.longitude], Math.max(activeMap.getZoom(), 14), { animate: false });
         marker.getElement()?.classList.add("ma-marker-selected");
@@ -724,7 +731,8 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
     card.hidden = false;
     const header = el("div", "ma-card-header");
     const headings = el("div", "ma-card-headings");
-    const title = el("h2", "ma-card-title", camera.place || camera.name);
+    const number = locationNumbers.get(`${camera.latitude},${camera.longitude}`) ?? '000';
+    const title = el("h2", "ma-card-title", `#${number} · ${camera.place || camera.name}`);
     title.tabIndex = -1;
     headings.append(title);
     const close = button("關閉", "ma-text-button");
@@ -1020,8 +1028,10 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
       for (const camera of cameraMatches.slice(0, resultLimit)) {
         const li = el("li", "ma-camera-result-row");
         const item = button("", "ma-result-button");
+        const number = locationNumbers.get(`${camera.latitude},${camera.longitude}`) ?? '000';
+        const label = `地點 #${number}，${camera.place || camera.name}，${camera.name}，${camera.prefectureZh}，${kindNames[camera.kind]}；選取鏡頭並定位`;
         item.setAttribute("aria-pressed", String(selected?.id === camera.id));
-        item.setAttribute("aria-label", `${camera.place || camera.name}，${camera.name}，${camera.prefectureZh}，${kindNames[camera.kind]}；選取鏡頭並定位`);
+        item.setAttribute("aria-label", label);
         item.title = `${camera.name} · ${camera.provider.trim() || "來源機構未標示"}`;
         const poster = mapPoster(camera, "list");
         const showScene = () => {
@@ -1031,7 +1041,7 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
           // A credit-bearing figure must not be nested inside the selection button.
           li.prepend(scene);
           poster?.remove();
-          item.setAttribute("aria-label", `${camera.place || camera.name}，${camera.name}，${camera.prefectureZh}，${kindNames[camera.kind]}；選取鏡頭並定位`);
+          item.setAttribute("aria-label", label);
         };
         if (poster) {
           item.append(poster);
@@ -1039,7 +1049,7 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
           poster.querySelector('.yt-poster')?.addEventListener('youtube-poster-unavailable', showScene, { once: true });
         } else showScene();
         const text = el("span", "ma-result-text");
-        text.append(el("span", "ma-result-place", camera.place || camera.name));
+        text.append(el("span", "ma-result-place", `#${number} · ${camera.place || camera.name}`));
         if (camera.name !== camera.place) text.append(el("span", "ma-result-name", camera.name));
         text.append(el("span", "ma-result-meta", `${camera.prefectureZh} · ${kindNames[camera.kind]}`));
         item.append(text);
@@ -1120,27 +1130,37 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
     count.textContent = `${visibleCameras.length} 個鏡頭 / ${visibleDoors.length} 個入口`;
     if(pref)scopeCount.textContent=filtered?`顯示 ${visibleCameras.length}／${allCameras.length} 個鏡頭`:`${allCameras.length} 個鏡頭`;
     if (selected && !visibleCameras.some((item) => item.id === selected?.id)) clearSelection();
-    cluster?.clearLayers();
+    markerLayer?.clearLayers();
     markers.clear();
-    if (cluster) {
-      const layers: L.Marker[] = [];
+    if (markerLayer) {
+      const locations = new Map<string, Camera[]>();
       for (const camera of visibleCameras) {
-        const marker = L.marker([camera.latitude, camera.longitude], {
-          icon: markerIcon(camera), title: `${camera.place} — ${camera.name}`, alt: camera.name, keyboard: true, riseOnHover: true,
-        });
-        (marker as L.Marker & { cameraId: string }).cameraId = camera.id;
-        const tooltip = el("span", "", `${camera.place} · ${kindNames[camera.kind]}`);
-        marker.bindTooltip(tooltip, { direction: "top", offset: [0, -9] });
-        marker.on("click", () => selectCamera(camera, false));
-        marker.on("add", () => {
-          const active = selected?.id === camera.id;
-          marker.getElement()?.classList.toggle("ma-marker-selected", active);
-          marker.getElement()?.setAttribute("aria-label", `${active ? "已選取：" : "選取鏡頭："}${camera.place} — ${camera.name}`);
-        });
-        markers.set(camera.id, marker);
-        layers.push(marker);
+        const key = `${camera.latitude},${camera.longitude}`;
+        const members = locations.get(key) ?? [];
+        members.push(camera);
+        locations.set(key, members);
       }
-      cluster.addLayers(layers);
+      for (const [key, members] of locations) {
+        const camera = members[0];
+        const number = locationNumbers.get(key) ?? '000';
+        const label = `#${number} · ${camera.place || camera.name}`;
+        const suffix = members.length > 1 ? ` · ${members.length} 個同座標鏡頭` : '';
+        const marker = L.marker([camera.latitude, camera.longitude], {
+          icon: markerIcon(camera, number), title: `${label}${suffix}`, alt: `固定地點編號 ${number}：${camera.place || camera.name}${suffix}`, keyboard: true, riseOnHover: true,
+        });
+        (marker as L.Marker & { cameraId: string; locationNumber: string }).cameraId = camera.id;
+        (marker as L.Marker & { cameraId: string; locationNumber: string }).locationNumber = number;
+        const tooltip = el("span", "", `${label}${suffix}`);
+        marker.bindTooltip(tooltip, { direction: "top", offset: [0, -9] });
+        marker.on("click", () => members.length > 1 ? openGroup(members, marker.getElement() ?? mapElement) : selectCamera(camera, false));
+        marker.on("add", () => {
+          const active = Boolean(selected && members.some(member => member.id === selected?.id));
+          marker.getElement()?.classList.toggle("ma-marker-selected", active);
+          marker.getElement()?.setAttribute("aria-label", `${active ? "已選取：" : "選取固定地點："}${label}${suffix}`);
+        });
+        for (const member of members) markers.set(member.id, marker);
+        markerLayer.addLayer(marker);
+      }
     }
     basemap?.refreshLabels();
     resultLimit = 80;
@@ -1205,38 +1225,18 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
     map.attributionControl.setPrefix(false);
     L.control.zoom({ position: "topleft", zoomInTitle: "放大地圖", zoomOutTitle: "縮小地圖" }).addTo(map);
     map.attributionControl.addAttribution('<a href="https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N03-2019.html" target="_blank" rel="noopener noreferrer" aria-label="簡圖圖資：日本國土交通省行政區域資料，加工製作">圖資：國土交通省</a>');
-    cluster = L.markerClusterGroup({
-      maxClusterRadius: 48, spiderfyOnMaxZoom: false, showCoverageOnHover: false,
-      zoomToBoundsOnClick: false, removeOutsideVisibleBounds: true, animate: false,
-      iconCreateFunction: (group: L.MarkerCluster) => {
-        group.options.autoPanOnFocus = false;
-        group.options.title = `本組 ${group.getChildCount()} 個鏡頭：查看全部鏡頭與預覽`;
-        return L.divIcon({
-        className: "ma-cluster-marker", html: `<span>${group.getChildCount()}</span>`, iconSize: [48, 48], iconAnchor: [24, 24],
-        });
-      },
-    });
-    const activateCluster = (event: L.LeafletEvent & { layer: L.MarkerCluster; originalEvent?: KeyboardEvent }) => {
-      if (event.type === 'clusterkeypress' && event.originalEvent?.key !== 'Enter') return;
-      const ids = event.layer.getAllChildMarkers().map((marker: L.Marker) => (marker as L.Marker & { cameraId?: string }).cameraId ?? '');
-      const members = clusterCameras(visibleCameras, ids);
-      event.originalEvent?.preventDefault();
-      openGroup(members, event.layer.getElement());
-    };
-    cluster.on('clusterclick clusterkeypress', activateCluster);
+    markerLayer = L.layerGroup().addTo(map);
     mapElement.addEventListener('keydown', event => {
-      if (event.key === ' ' && event.target instanceof HTMLElement && event.target.matches('.ma-cluster-marker')) {
+      if (event.key === ' ' && event.target instanceof HTMLElement && event.target.matches('.ma-camera-marker')) {
         event.preventDefault(); event.target.click();
       }
     });
-    cluster.addTo(map);
     fitArea();
     basemap = mountCameraBasemap(map, pref?.code, largeLabels);
     stopCameraDetail = watchCameraDetail(map, pref?.code, basemap.setContextGeometry);
-    cluster.on("spiderfied unspiderfied animationend",()=>basemap?.refreshLabels());
     loadBoundary();
   } catch (error) {
-    // Missing plugin/runtime failure must not prevent catalog browsing.
+    // Map runtime failure must not prevent catalog browsing.
     console.error("Map initialization failed", error);
     mapAlert.replaceChildren(el("span", "", "地圖無法初始化；仍可從搜尋與清單開啟鏡頭及原站。"));
     mapAlert.hidden = false;
@@ -1247,7 +1247,7 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
     basemap?.destroy(); basemap = null;
     try { map?.remove(); } catch { /* partially initialized map */ }
     map = null;
-    cluster = null;
+    markerLayer = null;
   }
   // A saved filter must not turn a valid deep link into a missing camera.
   const linkedCamera = cameraId ? allCameras.find((camera) => camera.id === cameraId) : null;

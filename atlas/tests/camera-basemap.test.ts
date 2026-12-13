@@ -148,7 +148,7 @@ describe('synchronous vector camera basemap',()=>{
     basemap.destroy();basemap.destroy();
     const remaining:L.Layer[]=[];map.eachLayer(layer=>remaining.push(layer));expect(remaining).toEqual(baseline);
     expect(container.querySelector('.ma-prefecture-labels')).toBeNull();expect(container.classList.contains('ma-camera-basemap')).toBe(false);
-    expect(off.mock.calls.filter(args=>String(args[0])==='movestart zoomstart')).toHaveLength(2);
+    expect(off.mock.calls.filter(args=>String((args as unknown[])[0])==='movestart zoomstart')).toHaveLength(2);
   });
   it('keeps CSS names readable and fixed-size with no pointer interception',()=>{
     const css=readFileSync('src/camera-basemap.css','utf8');

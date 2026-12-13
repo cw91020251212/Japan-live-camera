@@ -155,13 +155,13 @@ describe("camera viewing priority", () => {
     element(".ma-list-toggle").click();
     const rows = root.querySelectorAll<HTMLButtonElement>(".ma-result-button");
     expect(rows).toHaveLength(3);
-    expect(rows[0].querySelector(".ma-result-text")!.firstElementChild!.textContent).toBe(photo.place);
+    expect(rows[0].querySelector(".ma-result-text")!.firstElementChild!.textContent).toMatch(new RegExp(`^#\\d{3} · ${photo.place}$`));
     expect(rows[0].title).toContain(photo.provider);
     expect(rows[0].querySelector(".ma-result-provider")).toBeNull();
     expect(rows[1].getAttribute("aria-label")).toContain("非即時畫面");
     expect(rows[1].querySelector(".ma-map-poster-list")).not.toBeNull();
     rows[0].click();
-    expect(element(".ma-card-title").textContent).toBe(photo.place);
+    expect(element(".ma-card-title").textContent).toContain(photo.place);
     expect(element(".ma-camera-name").textContent).toBe(photo.name);
     expect(element(".ma-provider").textContent).toContain(photo.provider);
     expect(new URL(location.href).searchParams.get("camera")).toBe(photo.id);

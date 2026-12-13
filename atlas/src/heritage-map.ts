@@ -1,7 +1,5 @@
 import L from 'leaflet';
-import 'leaflet.markercluster';
 import 'leaflet/dist/leaflet.css';
-import 'leaflet.markercluster/dist/MarkerCluster.css';
 import {HERITAGE_DATA, filterHeritageSites, heritageGoogleMapsUrl, heritageKindLabel, heritagePlaceHasPrefecture, heritagePlacePrefectureCodes, type HeritageData, type HeritageSite, type HeritagePlace} from './heritage-data';
 import {createHeritageDetails} from './heritage-details';
 import {PREFECTURES} from './regions';
@@ -51,9 +49,7 @@ export function mountHeritage(root:HTMLElement,params:URLSearchParams,data:Herit
   const dialog=get<HTMLElement>('.wh-detail-dialog'),dialogDetail=get<HTMLElement>('.wh-dialog-detail'),dialogClose=get<HTMLButtonElement>('.wh-dialog-close');
   const map=L.map(get<HTMLElement>('.wh-map'),{scrollWheelZoom:true,minZoom:4,maxZoom:18});
   L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);
-  const clusters=L.markerClusterGroup({showCoverageOnHover:false,spiderfyOnMaxZoom:false,zoomToBoundsOnClick:false,animate:false,maxClusterRadius:38,
-    iconCreateFunction:cluster=>L.divIcon({className:'wh-cluster',html:`<span title="${esc(cluster.getAllChildMarkers().map(marker=>marker.options.title).join('\n'))}">${cluster.getChildCount()}</span>`,iconSize:[38,38]})});
-  map.addLayer(clusters);
+  const markerLayer=L.layerGroup().addTo(map);
   const markers=new Map<string,L.Marker>();
   const key=(site:HeritageSite,place:HeritagePlace)=>`${site.id}:${site.places.indexOf(place)}`;
   const markerNumbers=new Map<string,string>();let sequence=0;
@@ -132,25 +128,9 @@ export function mountHeritage(root:HTMLElement,params:URLSearchParams,data:Herit
   dialogClose.addEventListener('click',closeDetailDialog);
   dialog.addEventListener('click',event=>{if(event.target===dialog)closeDetailDialog();});
   document.addEventListener('keydown',dialogKeydown);
-  clusters.on('clusterclick',event=>{
-    const children=new Set((event.layer as L.MarkerCluster).getAllChildMarkers());
-    const content=document.createElement('section');content.className='wh-cluster-choices';content.setAttribute('aria-label','選取聚合地點');
-      const heading=document.createElement('p');heading.textContent=`此處有 ${children.size} 個地點，選取名稱以定位標記：`;content.append(heading);
-    // Only expose this real cluster's members; selection reveals the existing native pin.
-    for(const site of data.sites)for(const place of site.places){
-      const marker=markers.get(key(site,place));if(!marker||!children.has(marker))continue;
-      const button=document.createElement('button');button.type='button';button.className='wh-place-select wh-cluster-choice';
-      button.dataset.site=site.id;button.dataset.place=String(site.places.indexOf(place));
-      button.textContent=marker.options.title!;
-      button.addEventListener('click',()=>{map.closePopup();choose(site,place,true,true);});content.append(button);
-    }
-    L.popup({minWidth:160,maxWidth:Math.min(320,get<HTMLElement>('.wh-map').clientWidth-64),maxHeight:240}).setLatLng(event.layer.getLatLng()).setContent(content).openOn(map);
-    content.querySelector<HTMLButtonElement>('button')?.focus({preventScroll:true});
-  });
   function render(fit=true){
     const sites=filterHeritageSites(data,kind,pref,order);
-    map.closePopup();
-    clusters.clearLayers();markers.clear();list.replaceChildren();
+    markerLayer.clearLayers();markers.clear();list.replaceChildren();
     const points:HeritagePlace[]=[];
     for(const site of sites){
       const row=document.createElement('li');row.className='wh-list-item';
@@ -175,7 +155,7 @@ export function mountHeritage(root:HTMLElement,params:URLSearchParams,data:Herit
             L.DomEvent.stop(original);chooseMarker(site,place,marker);
           }
         });
-        markers.set(key(site,place),marker);clusters.addLayer(marker);
+        markers.set(key(site,place),marker);markerLayer.addLayer(marker);
       }
       row.append(localList);list.append(row);
     }

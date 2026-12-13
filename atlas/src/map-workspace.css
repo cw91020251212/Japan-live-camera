@@ -33,8 +33,6 @@
 .ma-tools-content .ma-map-source { margin: .5rem 0 0; }
 .ma-map-page .ma-map-dock { border: 0; padding: 0; }
 .ma-map-dock:has(.ma-search-drawer:not([hidden]),.ma-camera-card:not([hidden])) { max-height: 60dvh; }
-.ma-map-page .ma-cluster-marker { background: transparent; border: 0; box-shadow: none; }
-.ma-map-page .ma-cluster-marker span { min-width: 1.75rem; height: 1.75rem; padding: 0 .2rem; border-radius: 50%; color: #fff; background: #90391f; border: 2px solid white; box-shadow: 0 0 0 1px #6e2e1b; font-size: .85rem; font-weight: 650; }
 /* Camera maps only: fixed geometry survives Leaflet touch, base bar and XL styles.
    Each 28px face sits inside its own 32px target; no expanded/overlapping hitbox. */
 .ma-map-page .ma-map-canvas .leaflet-control-zoom.leaflet-bar {
@@ -73,7 +71,7 @@
   .ma-map-page .ma-map-alert { font-size: .8rem; }
 }
 
-/* One cluster request shows every member, with in-row snapshots, never a spider ring. */
+/* One fixed pin for an exact source coordinate can show all cameras at that coordinate. */
 .ma-map-page .ma-cluster-panel { min-width: 0; max-height: min(55dvh, 36rem); overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; padding: 0 .7rem .7rem; scroll-padding-top: 4.5rem; }
 .ma-map-page .ma-map-dock:has(.ma-cluster-panel:not([hidden])) { max-height: 60dvh; }
 .ma-cluster-header { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: .5rem; padding: .4rem 0; border-bottom: 1px solid var(--ma-line); background: var(--ma-paper); }
@@ -90,7 +88,7 @@
 .ma-cluster-row .ma-external { display: inline-flex; align-items: center; min-height: 44px; }
 .ma-panel-host[open] .ma-cluster-panel { max-height: none; overflow: visible; padding-inline: .6rem; }
 @media (min-width: 761px) {
-  /* Float only the cluster preview; the camera map keeps its exact viewport. */
+  /* Float only the same-coordinate member preview; the camera map keeps its exact viewport. */
   .ma-map-page:has(.ma-map-dock > .ma-cluster-panel:not([hidden])) { position: relative; min-height: calc(var(--ma-controls-height) + 240px); }
   .ma-map-page .ma-map-dock:has(> .ma-cluster-panel:not([hidden])) {
     position: absolute; z-index: 600; inset: calc(var(--ma-controls-height) + .5rem) .65rem auto auto;

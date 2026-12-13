@@ -61,14 +61,11 @@
 .ma-map-page .leaflet-control-attribution { background: var(--ma-paper); padding: 0 .4rem; font-size: .9rem; color: var(--ma-muted); line-height: 1.35; white-space: nowrap; }
 .ma-map-page .leaflet-control-attribution a { color: var(--ma-accent); display: inline-flex; align-items: center; min-height: 48px; }
 .ma-camera-marker { background: transparent; border: 0; display: grid; place-items: center; }
-.ma-marker-dot { width: 24px; height: 24px; border: 3px solid white; border-radius: 50%; background: var(--ma-accent); box-shadow: 0 0 0 2px #333c32, 0 2px 5px #0006; }
+.ma-marker-dot { display: grid; place-items: center; width: 32px; height: 32px; border: 2px solid white; border-radius: 50%; background: var(--ma-accent); box-shadow: 0 0 0 2px #333c32, 0 2px 5px #0006; color: white; font-size: .67rem; font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1; }
 .ma-marker-image .ma-marker-dot { background: #275a3a; }
 .ma-marker-link .ma-marker-dot { background: #655022; border-radius: 4px; }
 .ma-camera-marker:hover .ma-marker-dot { outline: 3px solid #153fa4; outline-offset: 3px; }
-.ma-marker-selected .ma-marker-dot { width: 30px; height: 30px; border-radius: 4px; outline: 3px solid #153fa4; outline-offset: 3px; }
-.ma-marker-selected .ma-marker-dot::after { content: "✓"; display: block; color: white; font-size: 1rem; font-weight: 800; text-align: center; line-height: 24px; }
-.ma-cluster-marker { border: 3px solid white; border-radius: 50%; background: var(--ma-accent); display: grid; place-items: center; box-shadow: 0 0 0 2px #4d1d10; }
-.ma-cluster-marker span { display: grid; place-items: center; color: white; font-size: 1.15rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+.ma-marker-selected .ma-marker-dot { outline: 3px solid #153fa4; outline-offset: 3px; }
 .ma-map-page .leaflet-tooltip { font: inherit; font-size: 1rem; padding: .4rem .6rem; border-radius: 6px; border: 2px solid var(--ma-line); color: var(--ma-ink); background: var(--ma-paper); max-width: 16rem; white-space: normal; }
 .ma-map-alert { position: absolute; z-index: 510; top: .5rem; left: 76px; right: .5rem; display: flex; align-items: center; flex-wrap: wrap; gap: .4rem; padding: .4rem .6rem; background: #fff3de; border: 2px solid #806227; border-radius: 6px; font-size: .9rem; max-height: 70%; overflow: auto; }
 .ma-text-button { background: transparent; border: 0; padding: .45rem .5rem; min-height: 48px; color: var(--ma-accent) !important; text-decoration: underline; text-underline-offset: .2em; font-size: 1rem; white-space: normal; overflow-wrap: anywhere; }

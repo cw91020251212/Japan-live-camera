@@ -84,23 +84,25 @@
   content: "";
 }
 .castle-map .leaflet-control-attribution { display: none; }
-.castle-map .castle-map-marker,
-.castle-map .castle-map-cluster {
+.castle-map .castle-map-marker {
   border: 0 !important;
   background: transparent !important;
 }
 .castle-map .castle-map-marker { overflow: visible !important; }
 .castle-map .cm-marker-dot {
   position: absolute;
-  left: 6px;
-  top: 6px;
-  width: 20px;
-  height: 20px;
-  border: 3px solid #fff;
+  display: grid;
+  place-items: center;
+  left: 3px;
+  top: 3px;
+  width: 26px;
+  height: 26px;
+  border: 2px solid #fff;
   border-radius: 50%;
   background: #964b32;
   box-shadow: 0 1px 5px rgb(35 48 42 / 45%);
 }
+.castle-map .cm-marker-dot > span { color: #fff; font: 800 10px/1 system-ui, sans-serif; font-variant-numeric: tabular-nums; }
 .castle-map .castle-map-marker.is-selected .cm-marker-dot {
   border-color: #f1cf63;
   background: #22533f;
@@ -109,7 +111,7 @@
 .castle-map .cm-marker-label {
   position: absolute;
   top: 1px;
-  left: 29px;
+  left: 34px;
   z-index: 2;
   display: block;
   width: max-content;
@@ -127,16 +129,16 @@
   pointer-events: none;
 }
 .castle-map .cm-marker-label.is-visible { visibility: visible; }
-.castle-map .cm-marker-label.cm-label-left { right: 29px; left: auto; }
+.castle-map .cm-marker-label.cm-label-left { right: 34px; left: auto; }
 .castle-map .cm-marker-label.cm-label-above {
   top: auto;
   right: auto;
-  bottom: 29px;
+  bottom: 34px;
   left: 50%;
   transform: translateX(-50%);
 }
 .castle-map .cm-marker-label.cm-label-below {
-  top: 29px;
+  top: 34px;
   right: auto;
   left: 50%;
   transform: translateX(-50%);
@@ -144,19 +146,6 @@
 .castle-map .castle-map-marker.is-selected .cm-marker-label {
   border-color: #a64a30;
   box-shadow: 0 0 0 2px #f2cf57, 0 1px 4px #16231f50;
-}
-.castle-map .castle-map-cluster { display: grid; place-items: center; }
-.castle-map .castle-map-cluster > span {
-  display: grid;
-  place-items: center;
-  width: 38px;
-  height: 38px;
-  border: 3px solid #fff;
-  border-radius: 50%;
-  background: #91482f;
-  color: #fff;
-  box-shadow: 0 1px 5px #223f4760;
-  font: 800 14px/1 system-ui, sans-serif;
 }
 .castle-picker-slot {
   position: absolute;

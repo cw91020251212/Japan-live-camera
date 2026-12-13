@@ -43,6 +43,8 @@ describe('日本百名山地圖選單', () => {
     expect(toggle.getAttribute('aria-controls')).toBe(host.querySelector('[role="listbox"]')?.id);
     expect(search.getAttribute('aria-label')).toBe('搜尋百名山');
     expect(search.placeholder).toBe('搜尋山名或地區');
+    const numbered=options.find(option=>option.dataset.mountId==='m001')!;
+    expect(numbered.querySelector('.pa-picker-code')?.textContent).toBe('001');
   });
 
   it('可依山名或地區篩選，選取後收合清單並更新目前山峰', () => {

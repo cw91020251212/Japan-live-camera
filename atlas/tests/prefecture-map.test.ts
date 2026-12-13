@@ -86,7 +86,11 @@ describe("prefecture-scoped map", () => {
       expect(root.querySelector('.ma-prefecture-map')).toBeTruthy();
       expect(root.querySelector('.ma-map-count')?.textContent).toBe(`${expectedCount} 個鏡頭 / 0 個入口`);
       expect(root.querySelector('.ma-boundary-count')?.textContent).toBe(`${expectedCount} 個鏡頭`);
-      const points=markers.mock.calls.map(args=>args[0]);expect(points).toHaveLength(expectedCount);if(previousPoints)expect(points).toEqual(previousPoints);previousPoints=points;
+      const points=markers.mock.calls.map(args=>args[0] as [number,number]);
+      const expectedLocations=new Set(expected.map(camera=>`${camera.latitude},${camera.longitude}`));
+      expect(points).toHaveLength(expectedLocations.size);
+      expect(new Set(points.map(point=>`${point[0]},${point[1]}`))).toEqual(expectedLocations);
+      if(previousPoints)expect(points).toEqual(previousPoints);previousPoints=points;
       click('.ma-list-toggle');expect(root.querySelectorAll('.ma-result-button')).toHaveLength(80);
       expect(root.querySelector('.ma-regional-sources')?.textContent).toContain('ドラぷら索引');
       expect(root.querySelector('.ma-regional-sources')?.textContent).toContain('不計入本縣');
@@ -136,7 +140,7 @@ describe("prefecture-scoped map", () => {
     search("");
     filter("道路");
     expect(root.querySelectorAll(".ma-result-button")).toHaveLength(1);
-    expect(root.querySelector(".ma-result-place")?.textContent).toBe("都內道路");
+    expect(root.querySelector(".ma-result-place")?.textContent).toMatch(/^#\d{3} · 都內道路$/);
     filter("恢復預設");
     expect(root.querySelectorAll(".ma-result-button")).toHaveLength(2);
     expect(root.querySelector(".ma-map-count")?.textContent).toBe("2 個鏡頭 / 0 個入口");

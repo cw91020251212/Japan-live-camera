@@ -37,7 +37,7 @@ describe('real catalog to interactive map',()=>{
  it('does not embed external media without a click; activation and closing control its lifecycle',()=>{
  const c=catalog.cameras.find(c=>c.kind==='video'&&c.regionId==='kanto'&&!c.hidden)!;mountMap(root,catalog,'kanto',c.id);expect(root.querySelector('iframe')).toBeNull();root.querySelector<HTMLButtonElement>('.ma-load-media')!.click();expect(root.querySelector('iframe')?.src).toContain('youtube');root.querySelector<HTMLButtonElement>('.ma-card-header button')!.click();expect(root.querySelector('iframe')).toBeNull();
  });
- it('renders a nationwide grouped map and lists official doors separately',()=>{
- history.replaceState(null,'','/map/all');mountMap(root,catalog,'all',null);expect(root.querySelectorAll('.ma-cluster-marker').length).toBeGreaterThan(0);root.querySelector<HTMLButtonElement>('.ma-list-toggle')!.click();expect(root.querySelectorAll('.ma-door-item')).toHaveLength(catalog.doors.filter(d=>!d.hidden).length);expect(root.querySelector('.ma-map-count')?.textContent).toContain(String(catalog.cameras.filter(c=>!c.hidden).length));
+ it('renders fixed numbered location pins nationwide and lists official doors separately',()=>{
+ history.replaceState(null,'','/map/all');mountMap(root,catalog,'all',null);expect(root.querySelectorAll('.ma-camera-marker').length).toBeGreaterThan(0);expect(root.querySelector('.ma-camera-marker .ma-marker-dot')?.textContent).toMatch(/^\d{3}$/);root.querySelector<HTMLButtonElement>('.ma-list-toggle')!.click();expect(root.querySelectorAll('.ma-door-item')).toHaveLength(catalog.doors.filter(d=>!d.hidden).length);expect(root.querySelector('.ma-map-count')?.textContent).toContain(String(catalog.cameras.filter(c=>!c.hidden).length));
  });
 });

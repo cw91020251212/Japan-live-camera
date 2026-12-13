@@ -29,21 +29,17 @@ describe('heritage marker layout with Leaflet loaded last',()=>{
   it('reproduces the original equal-specificity display conflict',()=>{
     expect(heritage.nextElementSibling).toBe(leaflet);
     expect(declarations(leaflet,'.leaflet-marker-icon','display').display).toBe('block');
-    for(const selector of ['.wh-marker','.wh-cluster']){
-      expect(declarations(heritage,selector,'display').display).toBe('grid');
-      expect(classSpecificity(selector)).toBe(classSpecificity('.leaflet-marker-icon'));
-    }
+    expect(declarations(heritage,'.wh-marker','display').display).toBe('grid');
+    expect(classSpecificity('.wh-marker')).toBe(classSpecificity('.leaflet-marker-icon'));
   });
 
   it.each([
     {kind:'cultural',className:'wh-marker wh-cultural',badge:'wh-marker',label:'文',size:30},
     {kind:'natural',className:'wh-marker wh-natural',badge:'wh-marker',label:'自',size:30},
-    {kind:'one-digit cluster',className:'wh-cluster',badge:'wh-cluster',label:'2',size:38},
-    {kind:'two-digit cluster',className:'wh-cluster',badge:'wh-cluster',label:'12',size:38},
-  ])('centres $kind without changing the $size px badge',({className,badge,label,size})=>{
+  ])('centres the fixed-number $kind marker without changing the $size px badge',({className,badge,label,size})=>{
     const map=document.createElement('div');map.className='wh-map';document.body.append(map);
     // Use Leaflet's real fixed-size div icon without mounting a map or changing
-    // clustering, zoom, selection or marker coordinates.
+    // zoom, selection or marker coordinates.
     const icon=L.divIcon({className,html:`<span>${label}</span>`,iconSize:[size,size],
       ...(badge==='wh-marker'?{iconAnchor:[15,15] as [number,number]}:{})}).createIcon();
     map.append(icon);

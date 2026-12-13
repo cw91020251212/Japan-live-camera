@@ -48,7 +48,7 @@ function cells(rect:Rect):string[] {
   return result;
 }
 
-/** Synchronous vectors only. Call after initial fit/cluster insertion; no network or camera movement. */
+/** Synchronous vectors only. Call after initial fit and fixed-pin insertion; no network or camera movement. */
 export function mountCameraBasemap(map:L.Map,selectedCode:string|undefined,largeNames:boolean):CameraBasemap {
   mounted.get(map)?.destroy();
   const container = map.getContainer();
@@ -118,8 +118,7 @@ export function mountCameraBasemap(map:L.Map,selectedCode:string|undefined,large
     host.classList.toggle('is-large',largeNames);
     const size=map.getSize(),zoom=map.getZoom();
     const origin=container.getBoundingClientRect();
-    // Only rendered marker/cluster icons, never every member of the cluster group.
-    // Read rectangles once; a small spatial grid keeps 47 label checks inexpensive.
+    // Read rendered fixed-pin rectangles once; a small spatial grid keeps 47 label checks inexpensive.
     const occupied=new Map<string,Rect[]>();
     const add=(rect:Rect)=>{for(const key of cells(rect)){
       const bucket=occupied.get(key) ?? [];bucket.push(rect);occupied.set(key,bucket);

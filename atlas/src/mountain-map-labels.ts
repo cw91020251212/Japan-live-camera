@@ -2,6 +2,12 @@ export interface LabelRect {left:number;top:number;right:number;bottom:number}
 export type MountainLabelSide='bottom'|'top'|'right'|'left';
 export interface MountainLabelCandidate {id:string;label:LabelRect;pin:LabelRect;selected:boolean}
 
+/** Stable display number shared by map markers, the directory and the in-map picker. */
+export function mountainNumber(id:string):string{
+  const digits=id.match(/^m(\d+)$/)?.[1];
+  return digits?digits.padStart(2,'0'):'--';
+}
+
 const overlaps=(a:LabelRect,b:LabelRect,gap=2)=>
   a.left<b.right+gap&&a.right>b.left-gap&&a.top<b.bottom+gap&&a.bottom>b.top-gap;
 const inside=(rect:LabelRect,viewport:LabelRect)=>

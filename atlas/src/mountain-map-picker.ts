@@ -1,4 +1,5 @@
 import type {JapaneseMountain} from './mountain-data';
+import {mountainNumber} from './mountain-map-labels';
 import {normalize} from './ui';
 import './atlas-pref-picker.css';
 
@@ -17,9 +18,9 @@ export function bindMountainPicker(host:HTMLElement,mountains:readonly JapaneseM
   const list=doc.createElement('div');list.className='mt-picker-list';list.id=`mt-picker-list-${nextId}`;list.setAttribute('role','listbox');list.setAttribute('aria-label','百名山（按山名排序）');toggle.setAttribute('aria-controls',list.id);
   const empty=doc.createElement('p');empty.className='mt-picker-empty';empty.textContent='沒有符合條件的山峰。';empty.hidden=true;
   const sorted=[...mountains].sort((a,b)=>a.name.localeCompare(b.name,'ja'));
-  const options=sorted.map((mountain,index)=>{
+  const options=sorted.map(mountain=>{
     const button=doc.createElement('button');button.type='button';button.className='pa-picker-option';button.dataset.mountId=mountain.id;button.dataset.searchText=normalize(`${mountain.name} ${mountain.region} ${mountain.prefecture}`);button.setAttribute('role','option');button.setAttribute('aria-selected','false');button.setAttribute('aria-label',`${mountain.name}，${mountain.region}`);button.tabIndex=-1;
-    const number=doc.createElement('span');number.className='pa-picker-code';number.setAttribute('aria-hidden','true');number.textContent=String(index+1).padStart(2,'0');button.append(number,doc.createTextNode(mountain.name));list.append(button);return button;
+    const number=doc.createElement('span');number.className='pa-picker-code';number.setAttribute('aria-hidden','true');number.textContent=mountainNumber(mountain.id);button.append(number,doc.createTextNode(mountain.name));list.append(button);return button;
   });
   panel.append(searchLabel,list,empty);host.classList.add('pa-picker');host.replaceChildren(toggle,panel);
 

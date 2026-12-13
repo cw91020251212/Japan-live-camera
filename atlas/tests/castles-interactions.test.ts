@@ -10,7 +10,7 @@ import {getPlaceLocation, locationCoordinates} from '../src/place-locations';
 vi.hoisted(() => Object.defineProperty(SVGSVGElement.prototype, 'createSVGRect', {configurable:true, value:()=>({})}));
 let root:HTMLElement;
 let maps:MockInstance<typeof L.map>;
-let clusters:MockInstance<typeof L.markerClusterGroup>;
+let layerGroups:MockInstance<typeof L.layerGroup>;
 let scrollToDescriptor:PropertyDescriptor|undefined;
 beforeEach(()=>{
   scrollToDescriptor=Object.getOwnPropertyDescriptor(window,'scrollTo');Object.defineProperty(window,'scrollTo',{configurable:true,value:vi.fn()});
@@ -18,11 +18,11 @@ beforeEach(()=>{
   vi.spyOn(HTMLElement.prototype,'clientWidth','get').mockReturnValue(390);
   vi.spyOn(HTMLElement.prototype,'clientHeight','get').mockReturnValue(500);
   Object.defineProperty(HTMLElement.prototype,'scrollIntoView',{configurable:true,value:vi.fn()});
-  maps=vi.spyOn(L,'map');clusters=vi.spyOn(L,'markerClusterGroup');
+  maps=vi.spyOn(L,'map');layerGroups=vi.spyOn(L,'layerGroup');
 });
 afterEach(()=>{root.remove();vi.restoreAllMocks();if(scrollToDescriptor)Object.defineProperty(window,'scrollTo',scrollToDescriptor);document.body.classList.remove('castle-portrait-open');});
 const map=()=>maps.mock.results.at(-1)!.value;
-const cluster=()=>clusters.mock.results.at(-1)!.value;
+const markerLayer=()=>layerGroups.mock.results.at(-1)!.value;
 
 describe('名城互動地圖與人物',()=>{
   it('列出全部名城並各自建立正確坐標的標記；直接選取後定位與開啟摘要',()=>{
@@ -32,7 +32,7 @@ describe('名城互動地圖與人物',()=>{
     expect(root.textContent).not.toContain('返回日本在望');
     expect(document.getElementById(root.querySelector('.castle-page')!.getAttribute('aria-labelledby')!)).toBeTruthy();
     expect(map().getZoom()).toBeGreaterThanOrEqual(5);
-    expect(cluster().getLayers().every((layer:L.Layer)=>map().getBounds().contains((layer as L.Marker).getLatLng()))).toBe(true);
+    expect(markerLayer().getLayers().every((layer:L.Layer)=>map().getBounds().contains((layer as L.Marker).getLatLng()))).toBe(true);
     expect(tileLayer).not.toHaveBeenCalled();
     const boundaries=Array.from(root.querySelectorAll<SVGPathElement>('.castle-map .ma-camera-land'));
     expect(boundaries).toHaveLength(47);
@@ -47,14 +47,19 @@ describe('名城互動地圖與人物',()=>{
     expect(readingNote.textContent).toContain('只有來源記載居城或實際居住');
     readingNote.querySelector('summary')!.dispatchEvent(new MouseEvent('click',{bubbles:true}));
     expect(readingNote.open).toBe(true);
-    expect(cluster().getLayers()).toHaveLength(16);
-    expect(cluster().getLayers().every((layer:L.Layer)=>{const icon=(layer as L.Marker).options.icon;return icon instanceof L.DivIcon&&typeof icon.options.html==='string'&&icon.options.html.includes('cm-marker-dot');})).toBe(true);
+    expect(markerLayer().getLayers()).toHaveLength(16);
+    expect(markerLayer().getLayers().every((layer:L.Layer)=>{const icon=(layer as L.Marker).options.icon;return icon instanceof L.DivIcon&&typeof icon.options.html==='string'&&icon.options.html.includes('cm-marker-dot');})).toBe(true);
     expect(root.querySelectorAll('.castle-picker-option')).toHaveLength(16);
     expect(root.querySelectorAll('.castle-map-scroll-rail')).toHaveLength(2);
     expect(root.querySelectorAll('.castle-map-scroll-rail[aria-hidden="true"]')).toHaveLength(2);
     for(const castle of CASTLES){
-      const marker=cluster().getLayers().find((layer:L.Layer)=>(layer as L.Marker).options.title===castle.name) as L.Marker;
-      expect(marker).toBeTruthy();expect([marker.getLatLng().lat,marker.getLatLng().lng]).toEqual(locationCoordinates(getPlaceLocation(`castle:${castle.id}`,castle.name),castle.coordinates));
+      const number=String(CASTLES.indexOf(castle)+1).padStart(2,'0');
+      const marker=markerLayer().getLayers().find((layer:L.Layer)=>(layer as L.Marker).options.title===`#${number} · ${castle.name}`) as L.Marker;
+      expect(marker).toBeTruthy();expect(marker.options.alt).toBe(`#${number} · ${castle.name}位置`);
+      expect(marker.options.icon).toBeInstanceOf(L.DivIcon);
+      expect((marker.options.icon as L.DivIcon).options.html).toContain(`<span>${number}</span>`);
+      expect(root.querySelector(`[data-castle-id="${castle.id}"]`)?.textContent).toContain(`#${number} · ${castle.name}`);
+      expect([marker.getLatLng().lat,marker.getLatLng().lng]).toEqual(locationCoordinates(getPlaceLocation(`castle:${castle.id}`,castle.name),castle.coordinates));
     }
     root.querySelector<HTMLButtonElement>('.castle-picker-toggle')!.click();
     const panel=root.querySelector<HTMLElement>('.castle-picker-panel')!;
@@ -91,7 +96,7 @@ describe('名城互動地圖與人物',()=>{
     map().setView([35,135],10,{animate:false});
     reset.click();
     expect(root.querySelector('.castle-map-status')?.textContent).toContain('名城全圖');
-    expect(cluster().getLayers().every((layer:L.Layer)=>map().getBounds().contains((layer as L.Marker).getLatLng()))).toBe(true);
+    expect(markerLayer().getLayers().every((layer:L.Layer)=>map().getBounds().contains((layer as L.Marker).getLatLng()))).toBe(true);
   });
   it('全日本總覽不擠滿城名，地區縮放時顯示城堡標籤',async()=>{
     mountJapaneseCastles(root);

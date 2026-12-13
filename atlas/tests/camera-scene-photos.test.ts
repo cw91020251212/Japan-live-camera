@@ -37,7 +37,7 @@ const official: Camera = { ...image, id: 'scene-official', pageUrl: 'https://off
 const video: Camera = { ...link, id: 'scene-video', kind: 'video', embedUrl: 'https://www.youtube.com/embed/Abcdefgh_-1' };
 let root: HTMLElement;
 let maps: MockInstance<typeof L.map>;
-let clusters: MockInstance<typeof L.markerClusterGroup>;
+let layerGroups: MockInstance<typeof L.layerGroup>;
 beforeEach(() => {
   localStorage.clear(); history.replaceState({}, '', '/map/kanto');
   root = document.createElement('main'); document.body.append(root);
@@ -46,7 +46,7 @@ beforeEach(() => {
   vi.spyOn(window, 'scrollTo').mockImplementation(() => {});
   vi.spyOn(window, 'open').mockImplementation(() => null);
   vi.stubGlobal('fetch', vi.fn(() => Promise.reject(Error('boundary offline'))));
-  maps = vi.spyOn(L, 'map'); clusters = vi.spyOn(L, 'markerClusterGroup');
+  maps = vi.spyOn(L, 'map'); layerGroups = vi.spyOn(L, 'layerGroup');
 });
 afterEach(async () => {
   root.replaceChildren(); await Promise.resolve(); root.remove();
@@ -56,9 +56,8 @@ function openGroup(cameras: Camera[]): void {
   mountMap(root, { cameras, doors: [] }, 'kanto', null);
   const map = maps.mock.results.at(-1)!.value as L.Map;
   map.setView([link.latitude, link.longitude], 12, { animate: false });
-  const cluster = clusters.mock.results.at(-1)!.value as L.MarkerClusterGroup;
-  const parent = cluster.getVisibleParent(cluster.getLayers()[0] as L.Marker) as L.MarkerCluster;
-  parent.getElement()!.click();
+  const layer = layerGroups.mock.results.at(-1)!.value as L.LayerGroup;
+  (layer.getLayers()[0] as L.Marker).getElement()!.click();
 }
 function row(id: string): HTMLElement { return root.querySelector<HTMLElement>(`[data-camera-id="${id}"]`)!; }
 function fail(target: Element, times = 1): void {

@@ -1,7 +1,5 @@
 import L from 'leaflet';
-import 'leaflet.markercluster';
 import 'leaflet/dist/leaflet.css';
-import 'leaflet.markercluster/dist/MarkerCluster.css';
 import {mountCameraBasemap} from './camera-basemap';
 import {bindAtlasFullscreen} from './atlas-fullscreen';
 import {CASTLE_RELATION_LABELS, type CastleRecord} from './castle-data';
@@ -24,7 +22,7 @@ function popupMarkup(castle:CastleRecord):string{
 export function mountCastleMap(host:HTMLElement,castles:readonly CastleRecord[],openCard:(castle:CastleRecord)=>void):()=>void{
   mounted.get(host)?.();
   host.innerHTML=`<section class="castle-map-section" aria-labelledby="castle-map-title">
-    <div class="castle-map-heading"><div><p class="castle-map-eyebrow">CASTLES OF JAPAN</p><h2 id="castle-map-title">日本名城互動地圖</h2><p>點擊圓點看城址；用城名選單定位。</p></div><button type="button" class="castle-map-reset">名城全圖</button></div>
+    <div class="castle-map-heading"><div><p class="castle-map-eyebrow">CASTLES OF JAPAN</p><h2 id="castle-map-title">日本名城互動地圖</h2><p>固定編號標示各城址（非排名）；點選標記或選單互相定位。</p></div><button type="button" class="castle-map-reset">名城全圖</button></div>
     <div class="castle-map-frame"><div class="castle-map" id="castle-interactive-map" role="region" aria-label="日本名城互動地圖" tabindex="0"></div>
       <div class="castle-map-scroll-rail castle-map-scroll-rail-left" aria-hidden="true"></div><div class="castle-map-scroll-rail castle-map-scroll-rail-right" aria-hidden="true"></div>
       <div class="castle-picker-slot"><button type="button" class="castle-picker-toggle" aria-haspopup="listbox" aria-expanded="false">選擇城名</button>
@@ -42,18 +40,18 @@ export function mountCastleMap(host:HTMLElement,castles:readonly CastleRecord[],
   L.control.zoom({position:'topleft'}).addTo(map);
   map.attributionControl.setPrefix(false);
   const basemap=mountCameraBasemap(map,undefined,false);
-  const clusters=L.markerClusterGroup({showCoverageOnHover:false,spiderfyOnMaxZoom:true,zoomToBoundsOnClick:true,animate:false,disableClusteringAtZoom:7,maxClusterRadius:34,iconCreateFunction:cluster=>L.divIcon({className:'castle-map-cluster',html:`<span>${cluster.getChildCount()}</span>`,iconSize:[42,42]})});
-  map.addLayer(clusters);
+  const markerLayer=L.layerGroup().addTo(map);
   const markers=new Map<string,L.Marker>();
+  const numbers=new Map(castles.map((castle,index)=>[castle.id,String(index+1).padStart(2,'0')]));
   let selected:CastleRecord|undefined;
   const markerLabelFrame={id:0};
 
   const pickerButtons=castles.map(castle=>{
-    const button=document.createElement('button');button.type='button';button.className='castle-picker-option';button.dataset.castleId=castle.id;button.setAttribute('role','option');button.setAttribute('aria-selected','false');button.textContent=`${castle.name} · ${castle.prefecture}`;options.append(button);return button;
+    const button=document.createElement('button');button.type='button';button.className='castle-picker-option';button.dataset.castleId=castle.id;button.setAttribute('role','option');button.setAttribute('aria-selected','false');button.textContent=`#${numbers.get(castle.id)} · ${castle.name} · ${castle.prefecture}`;options.append(button);return button;
   });
   function closePicker(restore=false){panel.hidden=true;toggle.setAttribute('aria-expanded','false');if(restore)toggle.focus({preventScroll:true});}
   function setSelected(castle:CastleRecord){
-    selected=castle;toggle.textContent=castle.name;toggle.setAttribute('aria-label',`選擇城名，目前為${castle.name}`);status.textContent=`已選擇：${castle.name} · ${castle.prefecture}・${castle.city}`;
+    selected=castle;toggle.textContent=`#${numbers.get(castle.id)} · ${castle.name}`;toggle.setAttribute('aria-label',`選擇城名，目前為${castle.name}`);status.textContent=`已選擇：#${numbers.get(castle.id)} · ${castle.name} · ${castle.prefecture}・${castle.city}`;
     for(const button of pickerButtons)button.setAttribute('aria-selected',String(button.dataset.castleId===castle.id));
     for(const [id,marker] of markers){const active=id===castle.id;marker.getElement()?.classList.toggle('is-selected',active);marker.setZIndexOffset(active?1000:0);}
     refreshLabels();
@@ -101,14 +99,15 @@ export function mountCastleMap(host:HTMLElement,castles:readonly CastleRecord[],
   }
   for(const castle of castles){
     const coordinates=locationCoordinates(getPlaceLocation(`castle:${castle.id}`,castle.name),castle.coordinates);
-    const marker=L.marker([coordinates[0],coordinates[1]],{keyboard:true,title:castle.name,alt:`${castle.name}位置`,icon:L.divIcon({className:'castle-map-marker',html:`<span class="cm-marker-dot" aria-hidden="true"></span><span class="cm-marker-label">${esc(castle.name)}</span>`,iconSize:[32,34],iconAnchor:[16,16]})});
+    const number=numbers.get(castle.id)!;
+    const marker=L.marker([coordinates[0],coordinates[1]],{keyboard:true,title:`#${number} · ${castle.name}`,alt:`#${number} · ${castle.name}位置`,icon:L.divIcon({className:'castle-map-marker',html:`<span class="cm-marker-dot" aria-hidden="true"><span>${number}</span></span><span class="cm-marker-label">${esc(castle.name)}</span>`,iconSize:[32,34],iconAnchor:[16,16]})});
     marker.bindPopup(popupMarkup(castle),{maxWidth:330,minWidth:240,autoPan:true,keepInView:true});
     marker.on('click',()=>setSelected(castle));
     marker.on('popupopen',(event:L.PopupEvent)=>{
       const popup=event.popup.getElement();const button=popup?.querySelector<HTMLButtonElement>('.castle-map-open-card');
       button?.addEventListener('click',()=>{map.closePopup();openCard(castle);},{once:true});
     });
-    markers.set(castle.id,marker);clusters.addLayer(marker);
+    markers.set(castle.id,marker);markerLayer.addLayer(marker);
   }
   const castleBounds=L.latLngBounds(Array.from(markers.values(),marker=>marker.getLatLng()));
   const fitJapan=()=>map.fitBounds(castleBounds,{padding:[24,24],maxZoom:6,animate:false});

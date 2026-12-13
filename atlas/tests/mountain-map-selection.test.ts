@@ -1,8 +1,9 @@
 // @vitest-environment jsdom
 import {afterEach,beforeEach,describe,expect,it,vi} from 'vitest';
 import {JAPAN_100_MOUNTAINS} from '../src/mountain-data';
+import {mountainNumber} from '../src/mountain-map-labels';
 
-const state=vi.hoisted(()=>({map:undefined as any,mapOptions:undefined as any,tileLayers:[] as any[],markers:[] as any[],cluster:undefined as any,zoom:13}));
+const state=vi.hoisted(()=>({map:undefined as any,mapOptions:undefined as any,tileLayers:[] as any[],markers:[] as any[],markerLayer:undefined as any,zoom:13}));
 vi.mock('leaflet',()=>({default:{
   map:(_element:HTMLElement,options:any)=>{
     const map={attributionControl:{setPrefix:vi.fn()},handlers:{} as Record<string,()=>void>,
@@ -12,6 +13,7 @@ vi.mock('leaflet',()=>({default:{
     state.map=map;state.mapOptions=options;return map;
   },
   tileLayer:(url:string,options:any)=>{state.tileLayers.push({url,options});return {addTo:vi.fn()};},latLng:(lat:number,lon:number)=>[lat,lon],latLngBounds:(points:any)=>points,
+  layerGroup:()=>{const layer={layers:[] as any[],clearLayers(){this.layers=[];},addLayer(marker:any){this.layers.push(marker);return this;},addTo(map:any){map.addLayer(this);return this;}};state.markerLayer=layer;return layer;},
   divIcon:(options:any)=>options,
   marker:(point:any,options:any)=>{
     const element=document.createElement('div');element.innerHTML=options.icon.html;
@@ -22,14 +24,7 @@ vi.mock('leaflet',()=>({default:{
       getElement(){return this.element;},setZIndexOffset:vi.fn(),openTooltip:vi.fn(),closeTooltip:vi.fn(),openPopup:vi.fn()};
     state.markers.push(marker);return marker;
   },
-  markerClusterGroup:(options:any)=>{
-    const cluster={options,layers:[] as any[],handlers:{} as Record<string,(event:any)=>void>,
-      on(event:string,handler:(event:any)=>void){this.handlers[event]=handler;return this;},
-      clearLayers(){this.layers=[];},addLayer(marker:any){this.layers.push(marker);},getVisibleParent(marker:any){return marker;}};
-    state.cluster=cluster;return cluster;
-  },
-}}));
-vi.mock('leaflet.markercluster',()=>({}));
+} }));
 import {mountJapaneseMountains} from '../src/mountain-map';
 
 const fuji=JAPAN_100_MOUNTAINS.find(mountain=>mountain.name==='富士山')!;
@@ -53,18 +48,18 @@ afterEach(()=>{
   vi.restoreAllMocks();
 });
 
-function expectFullCardAndUnchangedMap(){
+function expectFullCardAndLocatedMap(){
   const detail=root.querySelector<HTMLElement>('.mt-detail')!;
   expect(detail.querySelector('.mt-detail-title')?.textContent).toBe('富士山');
   expect(detail.querySelector('.mt-elevation')?.textContent).toContain('3,776');
   expect(detail.querySelector('.mt-coordinate')).not.toBeNull();
   expect(detail.querySelector('.mt-actions a')).not.toBeNull();
   expect(detail.querySelector('.mt-video')).not.toBeNull();
-  expect(state.map.setView).not.toHaveBeenCalled();
+  expect(state.map.setView).toHaveBeenCalledWith([fuji.latitude,fuji.longitude],13,{animate:false});
   expect(state.map.fitBounds).not.toHaveBeenCalled();
   expect(root.querySelector('.mt-note')?.textContent).not.toContain('對稱水滴標記');
   expect(root.querySelector('.mt-note .mt-legend-dot')).toBeNull();
-  expect(scrolled.at(-1)).toBe(detail);
+  expect(scrolled.at(-1)).toBe(root.querySelector('.mt-map-frame'));
 }
 
 describe('日本百名山清單選峰',()=>{
@@ -128,16 +123,16 @@ describe('日本百名山清單選峰',()=>{
     expect(root.querySelector('.mt-detail-title')?.textContent).toBe('富士山');
   });
 
-  it.each(['地圖內山名選單','下方山峰目錄'])('手機從%s選取時直接顯示完整資料卡並保留地圖視野',source=>{
+  it.each(['地圖內山名選單','下方山峰目錄'])('手機從%s選取時顯示完整資料並定位地圖',source=>{
     mountJapaneseMountains(root,new URLSearchParams(),[fuji]);
     state.map.fitBounds.mockClear();state.map.setView.mockClear();scrolled=[];
     if(source==='地圖內山名選單'){
       root.querySelector<HTMLButtonElement>('.pa-picker-toggle')!.click();
       root.querySelector<HTMLButtonElement>(`[data-mount-id="${fuji.id}"]`)!.click();
     }else root.querySelector<HTMLButtonElement>('.mt-list-item')!.click();
-    expectFullCardAndUnchangedMap();
+    expectFullCardAndLocatedMap();
     expect(state.markers[0].openPopup).not.toHaveBeenCalled();
-    expect(scrolled).toContain(root.querySelector('.mt-detail'));
+    expect(scrolled).toContain(root.querySelector('.mt-map-frame'));
   });
 
   it('點地圖標記時不再把縮放重設為固定比例，popup 不會自動平移地圖',()=>{
@@ -154,5 +149,24 @@ describe('日本百名山清單選峰',()=>{
     expect(state.markers[0].bindTooltip).not.toHaveBeenCalled();
     expect(state.map.handlers).toHaveProperty('zoomend');
     expect(state.map.handlers).toHaveProperty('moveend');
+  });
+  it('在每個獨立圖釘和目錄列顯示同一固定編號',()=>{
+    const subset=JAPAN_100_MOUNTAINS.slice(0,3);
+    mountJapaneseMountains(root,new URLSearchParams(),subset);
+    expect(state.markerLayer.layers).toHaveLength(3);
+    subset.forEach(mountain=>{
+      const number=mountainNumber(mountain.id),marker=state.markers.find(item=>item.options.title.includes(mountain.name))!;
+      expect(marker.options.title).toContain(`#${number} · ${mountain.name}`);
+      expect(marker.options.icon.html).toContain(`class="mt-marker-number" x="16" y="17.5">${number}</text>`);
+      expect(root.querySelector(`[data-mountain="${mountain.id}"] .mt-list-name`)?.textContent).toBe(`#${number} · ${mountain.name}`);
+    });
+  });
+  it('讓詳情中的本頁定位按鈕返回該山頂座標',()=>{
+    mountJapaneseMountains(root,new URLSearchParams(),[fuji]);
+    root.querySelector<HTMLButtonElement>('.mt-list-item')!.click();
+    state.map.setView.mockClear();
+    root.querySelector<HTMLButtonElement>('.mt-locate-mountain')!.click();
+    expect(state.map.setView).toHaveBeenCalledWith([fuji.latitude,fuji.longitude],13,{animate:false});
+    expect(document.activeElement).toBe(root.querySelector('.mt-map'));
   });
 });

@@ -6,19 +6,23 @@ const source=readFileSync(resolve(import.meta.dirname,'../src/mountain-map.ts'),
 const css=readFileSync(resolve(import.meta.dirname,'../src/mountain-map.css'),'utf8');
 
 describe('mountain marker two-step details UX',()=>{
-  it('keeps marker interaction as a concise preview with an explicit full-details action',()=>{
+  it('keeps each marker independent and opens concise preview with an explicit full-details action',()=>{
     expect(source).toContain('mt-map-popup');
     expect(source).toContain('查看完整山峰資料');
     expect(source).toContain("marker.on('popupopen'");
-    expect(source).toContain("const zoom=map.getZoom()");
-    expect(source).toContain('if(center)map.setView(center,zoom,{animate:false})');
-    expect(source).toContain("zoomToBoundsOnClick:false");
+    expect(source).toContain('L.layerGroup().addTo(map)');
+    expect(source).toContain('mountainNumber(mountain.id)');
+    expect(source).toContain('mt-marker-number');
+    expect(source).not.toContain('markerClusterGroup');
+    expect(source).not.toContain('mt-cluster');
     expect(source).toContain("{closeButton:true,autoPan:false}");
   });
 
   it('renders full details into an accessible dialog without replacing the list detail panel',()=>{
     expect(source).toContain('role="dialog" aria-modal="true"');
     expect(source).toContain('renderDetail(mountain,dialogDetail)');
+    expect(source).toContain('在本頁地圖定位');
+    expect(source).toContain("target.querySelector<HTMLButtonElement>('.mt-locate-mountain')?.addEventListener");
     expect(source).toContain('renderDetail(mountain);paintSelection();updateUrl()');
     expect(source).toContain("if(event.key==='Escape')");
     expect(source).toContain('dialogClose.addEventListener');
