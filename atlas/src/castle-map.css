@@ -58,14 +58,32 @@
   background: #e2f0f5;
   z-index: 0;
 }
-.castle-map .leaflet-control-zoom a {
+.castle-map .leaflet-control-zoom {
   box-sizing: border-box;
   width: 32px;
-  height: 38px;
-  line-height: 36px;
-  font-size: 21px;
+  margin-top: 52px;
+  margin-right: 9px;
+  border: 1px solid #83988c;
+  border-radius: 4px;
+  box-shadow: 0 1px 5px #23382e30;
 }
-.castle-map .leaflet-control-zoom { margin-top: 52px; }
+.castle-map .leaflet-control-zoom a {
+  position: relative;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: 30px;
+  height: 32px;
+  padding: 0;
+  line-height: 1;
+  font-size: 20px;
+}
+.castle-map .leaflet-control-zoom a::before {
+  position: absolute;
+  inset-block: 0;
+  inset-inline: -6px;
+  content: "";
+}
 .castle-map .leaflet-control-attribution { display: none; }
 .castle-map .castle-map-marker,
 .castle-map .castle-map-cluster {
@@ -110,6 +128,20 @@
   pointer-events: none;
 }
 .castle-map .cm-marker-label.is-visible { visibility: visible; }
+.castle-map .cm-marker-label.cm-label-left { right: 29px; left: auto; }
+.castle-map .cm-marker-label.cm-label-above {
+  top: auto;
+  right: auto;
+  bottom: 29px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.castle-map .cm-marker-label.cm-label-below {
+  top: 29px;
+  right: auto;
+  left: 50%;
+  transform: translateX(-50%);
+}
 .castle-map .castle-map-marker.is-selected .cm-marker-label {
   border-color: #a64a30;
   box-shadow: 0 0 0 2px #f2cf57, 0 1px 4px #16231f50;
@@ -161,11 +193,12 @@
   left: 0;
   display: grid;
   gap: 5px;
-  width: min(205px, calc(100vw - 24px));
+  width: max-content;
+  max-width: min(calc(100vw - 24px), calc(100dvw - 24px));
   max-height: min(360px, 58vh);
   overflow: auto;
   overscroll-behavior: contain;
-  padding: 8px;
+  padding: 6px;
   border: 1px solid #91a398;
   border-radius: 8px;
   background: #fffef9;
@@ -181,7 +214,8 @@
 }
 .castle-picker-search {
   box-sizing: border-box;
-  width: 100%;
+  width: 14ch;
+  max-width: 100%;
   min-height: 39px;
   padding: 7px 9px;
   border: 1px solid #96a99e;
@@ -190,17 +224,20 @@
   color: #284b3a;
   font: 500 .9rem/1.3 system-ui, sans-serif;
 }
-.castle-picker-options { display: grid; gap: 2px; }
+.castle-picker-options { display: grid; gap: 2px; min-width: 0; }
 .castle-picker-option {
-  width: 100%;
+  width: max-content;
+  min-width: 100%;
+  max-width: 100%;
   min-height: 40px;
-  padding: 7px 9px;
+  padding: 7px;
   border: 0;
   border-radius: 6px;
   background: #fff;
   color: #284b3a;
   text-align: left;
   font: 600 .9rem/1.35 system-ui, sans-serif;
+  white-space: nowrap;
   cursor: pointer;
 }
 .castle-picker-option:hover,
@@ -365,7 +402,7 @@
   .castle-map .cm-marker-label { max-width: 132px; font-size: 13px; }
   .castle-picker-slot { top: 8px; left: 8px; }
   .castle-picker-toggle { min-height: 38px; font-size: .85rem; }
-  .castle-picker-panel { width: min(205px, calc(100vw - 20px)); max-height: min(340px, 50dvh); }
+  .castle-picker-panel { max-width: min(calc(100vw - 20px), calc(100dvw - 20px)); max-height: min(340px, 50dvh); }
   .castle-map-credit { font-size: .7rem; }
   .castle-map-popup { max-height: min(42dvh, 330px); font-size: .86rem; }
   .castle-map-popup > img { height: 116px; }

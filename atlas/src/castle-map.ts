@@ -69,8 +69,36 @@ export function mountCastleMap(host:HTMLElement,castles:readonly CastleRecord[],
   function refreshLabels(){
     if(markerLabelFrame.id)cancelAnimationFrame(markerLabelFrame.id);
     markerLabelFrame.id=requestAnimationFrame(()=>{
-      markerLabelFrame.id=0;const zoom=map.getZoom();
-      for(const [id,marker] of markers){const label=marker.getElement()?.querySelector<HTMLElement>('.cm-marker-label');label?.classList.toggle('is-visible',zoom>=9||id===selected?.id);}
+      markerLabelFrame.id=0;const zoom=map.getZoom(),mapRect=mapEl.getBoundingClientRect();
+      const positions=['cm-label-left','cm-label-above','cm-label-below'] as const;
+      const entries=Array.from(markers,([id,marker])=>({id,marker,label:marker.getElement()?.querySelector<HTMLElement>('.cm-marker-label')}))
+        .filter((entry):entry is typeof entry&{label:HTMLElement}=>Boolean(entry.label))
+        .sort((a,b)=>Number(b.id===selected?.id)-Number(a.id===selected?.id)
+          ||map.latLngToContainerPoint(a.marker.getLatLng()).distanceTo(map.getSize().divideBy(2))
+            -map.latLngToContainerPoint(b.marker.getLatLng()).distanceTo(map.getSize().divideBy(2)));
+      const visible=entries.filter(entry=>zoom>=6||entry.id===selected?.id);
+      for(const entry of entries){entry.label.classList.remove('is-visible',...positions);}
+      const placed:Array<{left:number;right:number;top:number;bottom:number}>=[];
+      for(const {id,label} of visible){
+        label.classList.add('is-visible');
+        let accepted=false;
+        for(const position of ['',...positions]){
+          label.classList.remove(...positions);
+          if(position)label.classList.add(position);
+          const rect=label.getBoundingClientRect();
+          const inMap=mapRect.width===0||mapRect.height===0
+            ||(rect.left>=mapRect.left+2&&rect.right<=mapRect.right-2&&rect.top>=mapRect.top+2&&rect.bottom<=mapRect.bottom-2);
+          const noOverlap=rect.width===0||rect.height===0||placed.every(other=>rect.right+4<=other.left||rect.left-4>=other.right||rect.bottom+4<=other.top||rect.top-4>=other.bottom);
+          if(inMap&&noOverlap){
+            if(rect.width&&rect.height)placed.push({left:rect.left-4,right:rect.right+4,top:rect.top-4,bottom:rect.bottom+4});
+            accepted=true;break;
+          }
+        }
+        if(!accepted){
+          if(id===selected?.id){label.classList.remove(...positions);}
+          else label.classList.remove('is-visible',...positions);
+        }
+      }
     });
   }
   for(const castle of castles){

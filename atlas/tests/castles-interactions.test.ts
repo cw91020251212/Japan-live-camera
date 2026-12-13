@@ -79,6 +79,16 @@ describe('名城互動地圖與人物',()=>{
     expect(root.querySelector('.castle-map-status')?.textContent).toContain('名城全圖');
     expect(cluster().getLayers().every((layer:L.Layer)=>map().getBounds().contains((layer as L.Marker).getLatLng()))).toBe(true);
   });
+  it('全日本總覽不擠滿城名，地區縮放時顯示城堡標籤',async()=>{
+    mountJapaneseCastles(root);
+    const nextFrame=()=>new Promise<void>(resolve=>requestAnimationFrame(()=>resolve()));
+    map().setZoom(3,{animate:false});await nextFrame();
+    expect(root.querySelectorAll('.cm-marker-label.is-visible')).toHaveLength(0);
+    map().setZoom(6,{animate:false});await nextFrame();
+    const labels=Array.from(root.querySelectorAll<HTMLElement>('.cm-marker-label.is-visible'));
+    expect(labels.length).toBeGreaterThan(0);
+    expect(labels.every(label=>label.textContent?.trim())).toBe(true);
+  });
   it('地圖展開至全螢幕並可用 Escape 還原',()=>{
     mountJapaneseCastles(root);
     const frame=root.querySelector<HTMLElement>('.castle-map-frame')!,toggle=root.querySelector<HTMLButtonElement>('.castle-map-expand')!;
