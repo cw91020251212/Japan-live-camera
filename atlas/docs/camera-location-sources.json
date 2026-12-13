@@ -2050,14 +2050,20 @@
     "ids": [
       "34.758086,136.232617:I.C.T ライブカメラ（平田（大山田橋））"
     ],
-    "latitude": 34.7635277,
-    "longitude": 136.2191944,
-    "label": "平田（大山田橋）",
+    "latitude": 34.7639708,
+    "longitude": 136.2189253,
+    "label": "安裝設施代表點：伊賀市役所大山田支所",
+    "address": "〒518-1422 三重県伊賀市平田656番地の1",
     "cameraPage": "https://www.igaportal.co.jp/livecamera/kasen/02.html",
+    "installationSource": "https://livecam.asia/mie/iga/ict-hirata-oyamadabashi.html/",
     "coordinateSources": [
-      "https://livecombs.com/mieken/igashi/hattirugawa-hirata-oyamada-bridge/"
+      "https://www.city.iga.lg.jp/0000002700.html",
+      "https://www.google.co.jp/maps/place/34%C2%B045'50.3%22N+136%C2%B013'08.1%22E/@34.7639721,136.2183778,160m/data=!3m2!1e3!4b1!4m16!1m9!4m8!1m0!1m6!1m2!1s0x6003fe754297296d:0x4a5b8a50b993e3bb!2z5bmz55Sw44CB5LiJ6YeN55yM5LyK6LOA5biC!2m2!1d136.2151345!2d34.7664989!3m5!1s0x0:0x0!7e2!8m2!3d34.7639708!4d136.2189253?hl=ja",
+      "https://www.city.iga.lg.jp/cmsfiles/contents/0000002/2865/R6toukeisyo.pdf"
     ],
-    "subject": "Named site or feature in source, not a device installation."
+    "coordinateNote": "座標是伊賀市役所大山田支所的官方 Google 地圖設施圖釘代表位置，不是已核實的攝影機實際裝設點。",
+    "viewTarget": "服部川／大山田橋",
+    "subject": "鏡頭設置設施：伊賀市役所大山田支所；畫面目標：服部川／大山田橋。支所座標只表示設施代表位置，不表示攝影機精確安裝點。"
   },
   {
     "ids": [

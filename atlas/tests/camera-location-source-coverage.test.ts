@@ -36,4 +36,23 @@ describe('camera verified-location source coverage', () => {
     });
     expect(missing).toEqual([]);
   });
+  it('maps camera group #159 to the official branch-facility representative pin, not a camera mount', () => {
+    const id = '34.758086,136.232617:I.C.T ライブカメラ（平田（大山田橋））';
+    const record = records.find(item => item.ids.includes(id)) as VerifiedLocation;
+    expect(record).toMatchObject({
+      latitude: 34.7639708,
+      longitude: 136.2189253,
+      label: '安裝設施代表點：伊賀市役所大山田支所',
+    });
+    const source = sourcesFor(record);
+    expect(source).toMatchObject({
+      address: '〒518-1422 三重県伊賀市平田656番地の1',
+      installationSource: 'https://livecam.asia/mie/iga/ict-hirata-oyamadabashi.html/',
+      viewTarget: '服部川／大山田橋',
+    });
+    expect(source?.coordinateNote).toContain('不是已核實的攝影機實際裝設點');
+    expect(source?.coordinateSources).toContain('https://www.city.iga.lg.jp/0000002700.html');
+    expect(source?.coordinateSources).toContain('https://www.city.iga.lg.jp/cmsfiles/contents/0000002/2865/R6toukeisyo.pdf');
+    expect(source?.coordinateSources?.some(url => url.includes('!4d136.2189253'))).toBe(true);
+  });
 });

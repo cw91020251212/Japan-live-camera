@@ -13662,7 +13662,7 @@
         "lon": 136.2191944,
         "evidenceUrl": "https://livecombs.com/mieken/igashi/hattirugawa-hirata-oyamada-bridge/",
         "evidenceFile": "kasen-02-livecombs.html",
-        "evidence": "Exact named 大山田橋 main camera position data-lat/data-lon. Fujiyama district-office map rejected as non-subject location.",
+        "evidence": "livecombs associates this point with the named 大山田橋 camera entry, but it does not establish the physical camera mounting point. The official stream page confirms the stream title; livecam.asia associates the same official URL with 伊賀市役所大山田支所 as the installation facility. The official city map pin at 34.7639708,136.2189253 is a facility representative point, not an exact camera mount; see camera-location-sources.json.",
         "independentGeographicCheck": "GSI map names 平田, river and north-south prefectural-road bridge south of 196m point; aerial shows same bridge, nearby footbridge, school field east and building/parking south.",
         "gsiLabeledEvidence": "kasen-02-labeled-evidence.webp"
       },

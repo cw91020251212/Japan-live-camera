@@ -7,7 +7,7 @@ import './camera-verified-locations.css';
 
 /** Verified subject/site locations, never inferred camera installation positions. */
 export type VerifiedLocation = { ids: string[]; latitude: number; longitude: number; label: string };
-type LocationSource = { ids: string[]; latitude?: number; longitude?: number; label?: string; address?: string; coordinateSource?: string; coordinateSources?: string[]; cameraPage?: string };
+type LocationSource = { ids: string[]; latitude?: number; longitude?: number; label?: string; address?: string; coordinateSource?: string; coordinateSources?: string[]; cameraPage?: string; installationSource?: string; coordinateNote?: string; viewTarget?: string };
 const locationSources: LocationSource[] = JSON.parse(sourcesRaw);
 
 export function sourcesFor(location: VerifiedLocation): LocationSource | undefined {
@@ -22,10 +22,16 @@ export function sourcesFor(location: VerifiedLocation): LocationSource | undefin
   ]))];
   const addresses = [...new Set(matches.map(item => item.address).filter((value): value is string => Boolean(value?.trim())))];
   const cameraPages = [...new Set(matches.map(item => item.cameraPage).filter((value): value is string => Boolean(value?.trim())))];
+  const installationSources = [...new Set(matches.map(item => item.installationSource).filter((value): value is string => Boolean(value?.trim())))];
+  const coordinateNotes = [...new Set(matches.map(item => item.coordinateNote).filter((value): value is string => Boolean(value?.trim())))];
+  const viewTargets = [...new Set(matches.map(item => item.viewTarget).filter((value): value is string => Boolean(value?.trim())))];
   return {
     ids: [...location.ids], latitude: location.latitude, longitude: location.longitude, label: location.label,
     ...(addresses.length === 1 ? { address: addresses[0] } : {}), coordinateSources,
     ...(cameraPages.length === 1 ? { cameraPage: cameraPages[0] } : {}),
+    ...(installationSources.length === 1 ? { installationSource: installationSources[0] } : {}),
+    ...(coordinateNotes.length === 1 ? { coordinateNote: coordinateNotes[0] } : {}),
+    ...(viewTargets.length === 1 ? { viewTarget: viewTargets[0] } : {}),
   };
 }
 
@@ -35,7 +41,11 @@ function popupMarkup(location: VerifiedLocation): string {
     .filter((url, index, all) => /^https:\/\//.test(url) && all.indexOf(url) === index);
   const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${location.latitude},${location.longitude}`)}`;
   const sourceMarkup = urls.map((url, index) => `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">座標來源 ${index + 1}</a>`).join(' · ');
-  return `<div class="ma-verified-location-popup"><strong>${escapeHtml(location.label)}</strong><p>地點座標（非鏡頭安裝位置）：${location.latitude.toFixed(5)}, ${location.longitude.toFixed(5)}${source?.address ? `<br>${escapeHtml(source.address)}` : ''}</p><p><a href="${escapeHtml(mapUrl)}" target="_blank" rel="noopener noreferrer">Google 地圖 ↗</a>${sourceMarkup ? ` · ${sourceMarkup}` : ''}</p></div>`;
+  const installationMarkup = source?.installationSource && /^https:\/\//.test(source.installationSource)
+    ? `<a href="${escapeHtml(source.installationSource)}" target="_blank" rel="noopener noreferrer">鏡頭設置設施來源</a>` : '';
+  const coordinateNoteMarkup = source?.coordinateNote ? `<p>${escapeHtml(source.coordinateNote)}</p>` : '';
+  const viewTargetMarkup = source?.viewTarget ? `<p>鏡頭拍攝目標（與設施代表點不同）：${escapeHtml(source.viewTarget)}</p>` : '';
+  return `<div class="ma-verified-location-popup"><strong>${escapeHtml(location.label)}</strong><p>地點座標（非鏡頭安裝位置）：${location.latitude.toFixed(5)}, ${location.longitude.toFixed(5)}${source?.address ? `<br>${escapeHtml(source.address)}` : ''}</p>${coordinateNoteMarkup}${viewTargetMarkup}<p><a href="${escapeHtml(mapUrl)}" target="_blank" rel="noopener noreferrer">Google 地圖 ↗</a>${sourceMarkup ? ` · ${sourceMarkup}` : ''}${installationMarkup ? ` · ${installationMarkup}` : ''}</p></div>`;
 }
 export function verifiedLocationFor(id: string, data: unknown = records): VerifiedLocation | null {
   if (!Array.isArray(data)) return null;

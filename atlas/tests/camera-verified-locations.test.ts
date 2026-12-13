@@ -2,7 +2,7 @@
 import L from 'leaflet';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { mountMap } from '../src/map-page';
-import { sourcesFor, verifiedLocationFor } from '../src/camera-verified-locations';
+import { highlightVerifiedLocation, sourcesFor, verifiedLocationFor } from '../src/camera-verified-locations';
 import type { Camera } from '../src/classify';
 
 vi.hoisted(() => Object.defineProperty(SVGSVGElement.prototype, 'createSVGRect', { configurable: true, value: () => ({}) }));
@@ -36,6 +36,22 @@ describe('verified subject locations only', () => {
     const valid = { ids: ['a'], latitude: 35, longitude: 139, label: '地點' };
     expect(verifiedLocationFor('a', [valid])).toEqual(valid);
     for (const data of [null, [], [{ ...valid, latitude: NaN }], [{ ...valid, longitude: 181 }], [{ ...valid, label: '' }], [valid, valid]]) expect(verifiedLocationFor('a', data)).toBeNull();
+  });
+  it('labels #159 as a facility representative point and separates it from the camera view target', () => {
+    const location = {
+      ids: ['34.758086,136.232617:I.C.T ライブカメラ（平田（大山田橋））'],
+      latitude: 34.7639708,
+      longitude: 136.2189253,
+      label: '安裝設施代表點：伊賀市役所大山田支所',
+    };
+    const popup = highlightVerifiedLocation(map, location).getPopup()!.getContent();
+    expect(typeof popup).toBe('string');
+    if (typeof popup !== 'string') return;
+    expect(popup).toContain('〒518-1422 三重県伊賀市平田656番地の1');
+    expect(popup).toContain('非鏡頭安裝位置');
+    expect(popup).toContain('不是已核實的攝影機實際裝設點');
+    expect(popup).toContain('鏡頭拍攝目標（與設施代表點不同）：服部川／大山田橋');
+    expect(popup).toContain('鏡頭設置設施來源');
   });
   it('merges individually recorded source rows only when all grouped cameras share exact site coordinates', () => {
     const kyotoStation = {
