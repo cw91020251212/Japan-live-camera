@@ -322,10 +322,17 @@
 .castle-map-section .leaflet-popup-content-wrapper { border-radius: 9px; }
 .castle-map-section .leaflet-popup-close-button {
   z-index: 3;
-  width: 36px !important;
-  height: 36px !important;
-  padding: 7px 9px !important;
-  font-size: 21px !important;
+  display: grid;
+  place-items: center;
+  width: 44px !important;
+  height: 44px !important;
+  padding: 0 !important;
+  border: 1px solid #91a296;
+  border-radius: 8px;
+  background: #fffef9;
+  box-shadow: 0 1px 4px #1c2d2638;
+  font-size: 24px !important;
+  line-height: 44px !important;
   color: #293d33 !important;
 }
 .castle-map-section .leaflet-popup-content-wrapper,
@@ -395,3 +402,38 @@
 .castle-map-popup .cm-popup-actions { position: sticky; bottom: -3px; display: grid; gap: 5px; padding: 7px 2px 4px; background: #fff; }
 .castle-map-popup .castle-map-open-card { width: 100%; min-height: 42px; }
 .castle-map-popup .cm-popup-external { display: block; padding: 3px 0; text-align: center; }
+
+/* 完整详情作为独立视图呈现，滚动只发生在当前城堡卡片内。 */
+.castle-page.is-castle-detail {
+  position: fixed;
+  z-index: 1200;
+  inset: 0;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: none;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  padding: 0;
+  background: #fff;
+}
+.castle-page.is-castle-detail > :not(.castle-grid) { display: none; }
+.castle-page.is-castle-detail .castle-grid {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+.castle-page.is-castle-detail .castle-card:not(.is-castle-detail-active) { display: none; }
+.castle-page.is-castle-detail .castle-card.is-castle-detail-active {
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 0;
+  border-radius: 0;
+}
+body.castle-detail-open { overflow: hidden !important; overscroll-behavior: none; }

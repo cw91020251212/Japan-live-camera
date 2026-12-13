@@ -137,7 +137,8 @@ describe('camera map fixed location pins', () => {
     expect(root.querySelector<HTMLElement>('.ma-camera-card')?.hidden).toBe(true);
     const summary=nearMarker.getPopup()?.getContent() as HTMLElement;
     expect(nearMarker.getPopup()?.options.autoPan).toBe(true);
-    expect(nearMarker.getPopup()?.options.autoPanPadding).toEqual([16, 16]);
+    expect(nearMarker.getPopup()?.options.autoPanPaddingTopLeft).toEqual([8, 56]);
+    expect(nearMarker.getPopup()?.options.autoPanPaddingBottomRight).toEqual([56, 8]);
     expect(summary.textContent).toContain(near.place);expect(summary.textContent).toContain('查看完整鏡頭資料');
     expect(map().getZoom()).toBeGreaterThanOrEqual(14);
     expect(map().getCenter().lat).toBeCloseTo(36.5);expect(map().getCenter().lng).toBeCloseTo(138.5);

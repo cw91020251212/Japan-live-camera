@@ -151,6 +151,10 @@ export function mountJapaneseMountains(root:HTMLElement,params:URLSearchParams,d
     setFallbackFullscreen(true);
   });
   document.addEventListener('fullscreenchange',onFullscreenChange);document.addEventListener('keydown',onFullscreenKey);
+  const recenterSelectedMountain=()=>{if(!selected)return;map.closePopup();map.setView([selected.latitude,selected.longitude],map.getZoom(),{animate:false});};
+  const onPopupCloseButton=(event:MouseEvent)=>{const target=event.target;if(!(target instanceof Element)||!target.closest('.leaflet-popup-close-button'))return;event.preventDefault();window.requestAnimationFrame(recenterSelectedMountain);};
+  mapFrame.addEventListener('click',onPopupCloseButton,true);
+  map.on('click',recenterSelectedMountain);
   map.on('zoomend',refreshMountainLabels);
   map.on('moveend',refreshMountainLabels);
 
@@ -204,15 +208,15 @@ export function mountJapaneseMountains(root:HTMLElement,params:URLSearchParams,d
     if(snapshot){
       window.requestAnimationFrame(()=>window.requestAnimationFrame(()=>{
         if(!map.getContainer().isConnected)return;
-        const center=map.getCenter();
-        if(map.getZoom()!==snapshot.zoom||!center.equals(snapshot.center))map.setView(snapshot.center,snapshot.zoom,{animate:false});
-        window.scrollTo(snapshot.x,snapshot.y);
-        const previewMarker=markers.get(snapshot.mountainId);
-        if(previewMarker&&!previewMarker.isPopupOpen())previewMarker.openPopup();
+        const mountain=data.find(item=>item.id===snapshot.mountainId);
+        map.closePopup();
+        if(mountain)map.setView([mountain.latitude,mountain.longitude],snapshot.zoom,{animate:false});
+        if(window.matchMedia('(max-width:760px)').matches)mapFrame.scrollIntoView({block:'center',behavior:'smooth'});
+        else window.scrollTo(snapshot.x,snapshot.y);
         paintSelection();refreshMountainLabels();
       }));
     }
-    (snapshot?.returnFocus||get<HTMLElement>('.mt-map')).focus({preventScroll:true});
+    get<HTMLElement>('.mt-map').focus({preventScroll:true});
   }
   dialogClose.addEventListener('click',closeDetailDialog);
   dialog.addEventListener('click',event=>{if(event.target===dialog)closeDetailDialog();});
@@ -234,7 +238,7 @@ export function mountJapaneseMountains(root:HTMLElement,params:URLSearchParams,d
     dialog.querySelector<HTMLElement>('.mt-detail-title')?.focus({preventScroll:true});
   }
   function locateMountain(mountain:JapaneseMountain,fromDialog=false){
-    if(fromDialog&&!dialog.hidden){dialog.hidden=true;document.body.classList.remove('mt-mountain-detail-open');dialogSnapshot=undefined;}
+    if(fromDialog&&!dialog.hidden){closeDetailDialog();return;}
     map.setView([mountain.latitude,mountain.longitude],Math.max(map.getZoom(),9),{animate:false});
     markers.get(mountain.id)?.openPopup();
     paintSelection();refreshMountainLabels();
@@ -274,7 +278,7 @@ export function mountJapaneseMountains(root:HTMLElement,params:URLSearchParams,d
       button.addEventListener('click',()=>choose(mountain,'list',true));const li=document.createElement('li');li.append(button);list.append(li);
       const marker=L.marker([mountain.latitude,mountain.longitude],{keyboard:true,title:`#${number} · ${mountain.name} · ${mountain.heightMeters.toLocaleString()}公尺`,alt:`#${number} · ${mountain.name}，標高${mountain.heightMeters}公尺`,
         icon:L.divIcon({className:'mt-marker',html:`<span class="mt-pin-wrap" aria-hidden="true"><svg viewBox="0 0 32 40" focusable="false"><path class="mt-pin-path" d="M16 39S3 22.7 3 14a13 13 0 1 1 26 0c0 8.7-13 25-13 25Z"/><circle cx="16" cy="14" r="10.5"/><text class="mt-marker-number" x="16" y="17.5">${number}</text></svg></span><span class="mt-mountain-label" aria-hidden="true">${esc(mountain.name)}</span>`,iconSize:[32,40],iconAnchor:[16,39]})});
-      marker.bindPopup(`<div class="mt-map-popup"><strong>#${number} · ${esc(mountain.name)}</strong><span>標高 ${mountain.heightMeters.toLocaleString('zh-Hant')} m · ${esc(mountain.region)}</span><button type="button" class="mt-popup-detail" data-mountain-id="${esc(mountain.id)}">查看完整山峰資料</button></div>`,{closeButton:true,autoPan:false});
+      marker.bindPopup(`<div class="mt-map-popup"><strong>#${number} · ${esc(mountain.name)}</strong><span>標高 ${mountain.heightMeters.toLocaleString('zh-Hant')} m · ${esc(mountain.region)}</span><button type="button" class="mt-popup-detail" data-mountain-id="${esc(mountain.id)}">查看完整山峰資料</button></div>`,{closeButton:true,autoPan:true,keepInView:true,autoPanPaddingTopLeft:[8,64],autoPanPaddingBottomRight:[56,8]});
       marker.on('click',()=>choose(mountain,'marker',false));
       markers.set(mountain.id,marker);markerLayer.addLayer(marker);
     }
@@ -293,5 +297,5 @@ export function mountJapaneseMountains(root:HTMLElement,params:URLSearchParams,d
   if(selected){renderDetail(selected);paintSelection();map.setView([selected.latitude,selected.longitude],9,{animate:false});markers.get(selected.id)?.openPopup();refreshMountainLabels();}
   else fitJapan();
   const resize=typeof ResizeObserver!=='undefined'?new ResizeObserver(()=>map.invalidateSize({pan:false})):undefined;
-  resize?.observe(get('.mt-map'));mounted.set(root,()=>{if(labelFrame)cancelAnimationFrame(labelFrame);resize?.disconnect();picker?.destroy();mapFrame.removeEventListener('click',onPopupDetailClick,true);document.body.classList.remove('mt-mountain-detail-open');document.removeEventListener('fullscreenchange',onFullscreenChange);document.removeEventListener('keydown',onFullscreenKey);document.removeEventListener('keydown',onDialogKey);if(mapFrame.classList.contains('mt-map-expanded'))setFallbackFullscreen(false);map.remove();});
+  resize?.observe(get('.mt-map'));mounted.set(root,()=>{if(labelFrame)cancelAnimationFrame(labelFrame);resize?.disconnect();picker?.destroy();mapFrame.removeEventListener('click',onPopupDetailClick,true);mapFrame.removeEventListener('click',onPopupCloseButton,true);document.body.classList.remove('mt-mountain-detail-open');document.removeEventListener('fullscreenchange',onFullscreenChange);document.removeEventListener('keydown',onFullscreenKey);document.removeEventListener('keydown',onDialogKey);if(mapFrame.classList.contains('mt-map-expanded'))setFallbackFullscreen(false);map.remove();});
 }

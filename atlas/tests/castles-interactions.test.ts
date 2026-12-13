@@ -80,7 +80,9 @@ describe('名城互動地圖與人物',()=>{
     root.querySelector<HTMLButtonElement>('.castle-map-open-card')!.click();
     expect(root.querySelector<HTMLElement>('#castle-himeji')!.hidden).toBe(false);
     expect(document.activeElement?.id).toBe('castle-title-himeji');
-    expect(HTMLElement.prototype.scrollIntoView).toHaveBeenCalled();
+    expect(root.querySelector('.castle-page')?.classList.contains('is-castle-detail')).toBe(true);
+    expect(document.body.classList.contains('castle-detail-open')).toBe(true);
+    expect(Array.from(root.querySelectorAll('.castle-card')).filter(card=>card.classList.contains('is-castle-detail-active'))).toHaveLength(1);
   });
   it('直接點選地圖標記會放大、定位並開啟摘要',()=>{
     mountJapaneseCastles(root);
@@ -92,6 +94,21 @@ describe('名城互動地圖與人物',()=>{
     expect(root.querySelector('.castle-map-popup h3')?.textContent).toBe(castle.name);
     expect(root.querySelector('.castle-map-status')?.textContent).toContain(castle.name);
   });
+  it.each(['blank map','summary close button'] as const)('%s 關閉名城摘要後將原城址居中，且不重新開啟摘要',async closeVia=>{
+    mountJapaneseCastles(root);
+    const castle=CASTLES.find(item=>item.id==='matsumoto')!;
+    const marker=markerLayer().getLayers().find((layer:L.Layer)=>(layer as L.Marker).options.title?.includes(castle.name)) as L.Marker;
+    marker.fire('click');
+    map().setView([36.5,138.5],8,{animate:false});
+    if(closeVia==='blank map')map().fire('click',{latlng:map().getCenter()});
+    else{
+      root.querySelector<HTMLAnchorElement>('.leaflet-popup-close-button')!.click();
+      await new Promise<void>(resolve=>window.requestAnimationFrame(()=>resolve()));
+    }
+    const center=map().getSize().divideBy(2),markerPoint=map().latLngToContainerPoint(marker.getLatLng());
+    expect(markerPoint.distanceTo(center)).toBeLessThan(2);
+    expect(root.querySelector('.leaflet-popup')).toBeNull();
+  });
   it('無論詳情卡是否由地圖開啟，返回按鈕都能定位並聚焦地圖',()=>{
     mountJapaneseCastles(root);
     const castle=CASTLES.find(item=>item.id==='matsumoto')!;
@@ -101,7 +118,7 @@ describe('名城互動地圖與人物',()=>{
     const marker=markerLayer().getLayers().find((layer:L.Layer)=>(layer as L.Marker).options.title?.includes(castle.name)) as L.Marker;
     expect(map().getZoom()).toBeGreaterThanOrEqual(11);
     expect(map().getCenter().distanceTo(marker.getLatLng())).toBeLessThan(10);
-    expect(root.querySelector('.castle-map-popup h3')?.textContent).toBe(castle.name);
+    expect(root.querySelector('.leaflet-popup')).toBeNull();
     expect(HTMLElement.prototype.scrollIntoView).toHaveBeenCalled();
     expect(document.activeElement).toBe(root.querySelector('.castle-map'));
   });
@@ -109,12 +126,14 @@ describe('名城互動地圖與人物',()=>{
     mountJapaneseCastles(root);
     const marker=markerLayer().getLayers()[0] as L.Marker;marker.fire('click');
     const popup=root.querySelector<HTMLElement>('.castle-map-popup')!;
+    expect(marker.getPopup()?.options).toMatchObject({autoPan:true,autoPanPaddingTopLeft:[8,64],autoPanPaddingBottomRight:[56,8]});
     expect(popup.querySelector('.cm-popup-introduction')?.textContent).toBeTruthy();
     expect(popup.querySelector('.castle-map-open-card')?.textContent).toContain('查看完整沿革');
     expect(popup.querySelector('.cm-popup-external')?.getAttribute('href')).toContain('google.com/maps');
     const css=readFileSync('src/castle-map.css','utf8');
     expect(css).toContain('-webkit-line-clamp: 3');
     expect(css).toContain('.cm-popup-actions { position: sticky');
+    expect(css).toContain('width: 44px !important');
   });
   it('重複開啟重建後的地圖彈窗仍可開啟同一城堡的完整資料',()=>{
     mountJapaneseCastles(root);
@@ -127,6 +146,29 @@ describe('名城互動地圖與人物',()=>{
       expect(document.activeElement?.id).toBe(`castle-title-${castle.id}`);
       expect(root.querySelector<HTMLElement>(`#castle-${castle.id}`)?.hidden).toBe(false);
     }
+  });
+  it('犬山城完整詳情只顯示單城並將滾動限制在詳情卡；返回地圖恢復目錄',()=>{
+    mountJapaneseCastles(root);
+    const castle=CASTLES.find(item=>item.id==='inuyama')!;
+    const marker=markerLayer().getLayers().find((layer:L.Layer)=>(layer as L.Marker).options.title?.includes(castle.name)) as L.Marker;
+    marker.fire('click');
+    root.querySelector<HTMLButtonElement>('.castle-map-open-card')!.click();
+
+    const page=root.querySelector<HTMLElement>('.castle-page')!,card=root.querySelector<HTMLElement>('#castle-inuyama')!;
+    expect(page.classList.contains('is-castle-detail')).toBe(true);
+    expect(card.classList.contains('is-castle-detail-active')).toBe(true);
+    expect(Array.from(root.querySelectorAll<HTMLElement>('.castle-card')).filter(item=>item!==card).every(item=>!item.classList.contains('is-castle-detail-active'))).toBe(true);
+    expect(root.querySelector('.castle-page-note')).not.toBeNull();
+    const css=readFileSync('src/castle-map.css','utf8');
+    expect(css).toContain('.castle-page.is-castle-detail > :not(.castle-grid) { display: none; }');
+    expect(css).toContain('.castle-page.is-castle-detail .castle-card:not(.is-castle-detail-active) { display: none; }');
+    expect(css).toContain('overflow-y: auto;\n  overscroll-behavior: contain;');
+
+    card.querySelector<HTMLButtonElement>('[data-castle-return]')!.click();
+    expect(page.classList.contains('is-castle-detail')).toBe(false);
+    expect(card.classList.contains('is-castle-detail-active')).toBe(false);
+    expect(root.querySelector('.castle-page-note')).not.toBeNull();
+    expect(root.querySelectorAll('.castle-card')).toHaveLength(CASTLES.length);
   });
   it('從全螢幕摘要開啟完整資料前先退出原生全螢幕',async()=>{
     mountJapaneseCastles(root);

@@ -50,6 +50,7 @@
 .mt-map-popup{display:grid;gap:4px;min-width:130px;color:#263b38;}
 .mt-map-popup strong{font-size:1rem;line-height:1.35;}
 .mt-map-popup span{font-size:.88rem;line-height:1.4;color:#52645b;}
+.mt-map.leaflet-container a.leaflet-popup-close-button{z-index:4;display:grid;place-items:center;width:44px;height:44px;padding:0;border:1px solid #91a296;border-radius:8px;background:#fffef9;color:#294d3e;font-size:24px;line-height:44px;box-shadow:0 1px 4px #1c2d2638;}
 .mt-picker-slot{position:absolute;z-index:600;top:10px;left:52px;max-width:calc(100% - 64px);}
 .mt-picker .pa-picker-toggle{max-width:min(230px,calc(100vw - 100px));overflow:hidden;text-overflow:ellipsis;}
 .mt-picker-search{position:sticky;top:-4px;z-index:2;display:block;margin:-4px -4px 4px;padding:4px;background:#fffef9;}

@@ -7,7 +7,7 @@ const state=vi.hoisted(()=>({map:undefined as any,mapOptions:undefined as any,ti
 vi.mock('leaflet',()=>({default:{
   map:(_element:HTMLElement,options:any)=>{
     const map={attributionControl:{setPrefix:vi.fn()},handlers:{} as Record<string,()=>void>,
-      createPane:vi.fn(),getPane:()=>({style:{}}),addLayer:vi.fn(),fitBounds:vi.fn(),setView:vi.fn(),getCenter:()=>({lat:35,lng:138}),getContainer:()=>document.querySelector('.mt-map') as HTMLElement,
+      createPane:vi.fn(),getPane:()=>({style:{}}),addLayer:vi.fn(),fitBounds:vi.fn(),setView:vi.fn(),closePopup:vi.fn(),getCenter:()=>({lat:35,lng:138}),getContainer:()=>document.querySelector('.mt-map') as HTMLElement,
       getZoom:()=>state.zoom,on(event:string,handler:()=>void){this.handlers[event]=handler;return this;},
       invalidateSize:vi.fn(),remove:vi.fn()};
     state.map=map;state.mapOptions=options;return map;
@@ -61,6 +61,7 @@ function expectFullCardAndLocatedMap(){
   expect(root.querySelector('.mt-note .mt-legend-dot')).toBeNull();
   expect(scrolled.at(-1)).toBe(root.querySelector('.mt-map-frame'));
 }
+const flushDialogReturn=()=>new Promise<void>(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve())));
 
 describe('日本百名山清單選峰',()=>{
   it('以四分之一級縮放保留手機中間倍率，並在最低倍率顯示彩色底圖',()=>{
@@ -147,13 +148,13 @@ describe('日本百名山清單選峰',()=>{
     expect(root.querySelector('.mt-dialog-detail .mt-detail-title')?.textContent).toBe(other.name);
   });
 
-  it('點編號標記會聚焦地點，摘要可開完整資料並返回同一山峰',()=>{
+  it('點編號標記會聚焦地點，摘要可開完整資料並由定位返回山頂且不重開摘要',async()=>{
     mountJapaneseMountains(root,new URLSearchParams(),[fuji]);
     state.map.fitBounds.mockClear();state.map.setView.mockClear();scrolled=[];
     state.markers[0].handlers.click();
     expect(state.map.setView).toHaveBeenCalledWith([fuji.latitude,fuji.longitude],13,{animate:false});
     expect(state.markers[0].openPopup).toHaveBeenCalled();
-    expect(state.markers[0].popupOptions).toMatchObject({autoPan:false});
+    expect(state.markers[0].popupOptions).toMatchObject({autoPan:true,keepInView:true,autoPanPaddingTopLeft:[8,64],autoPanPaddingBottomRight:[56,8]});
     expect(root.querySelector('.mt-detail-title')?.textContent).toBe('富士山');
     expect(state.markers[0].popupElement?.textContent).toContain(`#${mountainNumber(fuji.id)} · 富士山`);
     expect(state.markers[0].popupElement?.textContent).toContain('查看完整山峰資料');
@@ -162,10 +163,26 @@ describe('日本百名山清單選峰',()=>{
     expect(dialog.hidden).toBe(false);expect(dialog.querySelector('.mt-detail-title')?.textContent).toBe('富士山');
     state.map.setView.mockClear();dialog.querySelector<HTMLButtonElement>('.mt-locate-mountain')!.click();
     expect(dialog.hidden).toBe(true);
+    await flushDialogReturn();
     expect(state.map.setView).toHaveBeenCalledWith([fuji.latitude,fuji.longitude],13,{animate:false});
-    expect(state.markers[0].openPopup).toHaveBeenCalledTimes(2);
+    expect(state.markers[0].openPopup).toHaveBeenCalledTimes(1);
+    expect(state.map.closePopup).toHaveBeenCalled();
   });
-  it('從目錄選取山峰後，彈窗重建仍可重複開啟完整資料並返回',()=>{
+  it.each(['blank map','summary close button'] as const)('%s 關閉摘要後將目前山峰置中且不重開 popup',async closeVia=>{
+    mountJapaneseMountains(root,new URLSearchParams(),[fuji]);
+    const marker=state.markers[0];marker.handlers.click();
+    state.map.setView.mockClear();state.map.closePopup.mockClear();
+    if(closeVia==='blank map')state.map.handlers.click();
+    else{
+      const close=document.createElement('a');close.className='leaflet-popup-close-button';
+      root.querySelector('.mt-map')!.append(close);close.click();
+      await new Promise<void>(resolve=>window.requestAnimationFrame(()=>resolve()));
+    }
+    expect(state.map.closePopup).toHaveBeenCalled();
+    expect(state.map.setView).toHaveBeenLastCalledWith([fuji.latitude,fuji.longitude],13,{animate:false});
+    expect(marker.openPopup).toHaveBeenCalledTimes(1);
+  });
+  it('從目錄選取山峰後，關閉、Escape 及遮罩關閉均回到山頂且不重開摘要',async()=>{
     mountJapaneseMountains(root,new URLSearchParams(),[fuji]);
     root.querySelector<HTMLButtonElement>('.mt-list-item')!.click();
     const marker=state.markers[0];
@@ -179,10 +196,22 @@ describe('日本百名山清單選峰',()=>{
     clickPopupDetail();
     root.querySelector<HTMLButtonElement>('.mt-dialog-close')!.click();
     expect(root.querySelector<HTMLElement>('.mt-detail-dialog')?.hidden).toBe(true);
+    await flushDialogReturn();
+    expect(state.map.setView).toHaveBeenLastCalledWith([fuji.latitude,fuji.longitude],13,{animate:false});
+    expect(state.map.closePopup).toHaveBeenCalledTimes(1);
     clickPopupDetail();
-    root.querySelector<HTMLButtonElement>('.mt-dialog-close')!.click();
+    document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true}));
     expect(root.querySelector<HTMLElement>('.mt-detail-dialog')?.hidden).toBe(true);
-    expect(marker.openPopup).toHaveBeenCalledTimes(3);
+    await flushDialogReturn();
+    clickPopupDetail();
+    const dialog=root.querySelector<HTMLElement>('.mt-detail-dialog')!;
+    dialog.dispatchEvent(new MouseEvent('click',{bubbles:true}));
+    expect(dialog.hidden).toBe(true);
+    await flushDialogReturn();
+    expect(state.map.setView).toHaveBeenLastCalledWith([fuji.latitude,fuji.longitude],13,{animate:false});
+    expect(state.map.closePopup).toHaveBeenCalledTimes(3);
+    expect(marker.openPopup).toHaveBeenCalledTimes(4);
+    expect(scrolled.at(-1)).toBe(root.querySelector('.mt-map-frame'));
   });
   it('將精確山名嵌在對應圖釘內，並於縮放及平移後重算標籤',()=>{
     mountJapaneseMountains(root,new URLSearchParams(),[fuji]);
@@ -202,12 +231,16 @@ describe('日本百名山清單選峰',()=>{
       expect(root.querySelector(`[data-mountain="${mountain.id}"] .mt-list-name`)?.textContent).toBe(`#${number} · ${mountain.name}`);
     });
   });
-  it('讓詳情中的本頁定位按鈕返回該山頂座標',()=>{
+  it('讓詳情中的本頁定位按鈕在手機將地圖框置中並返回該山頂座標',async()=>{
     mountJapaneseMountains(root,new URLSearchParams(),[fuji]);
-    root.querySelector<HTMLButtonElement>('.mt-list-item')!.click();
+    state.markers[0].handlers.click();
+    (state.markers[0].popupElement as HTMLElement).querySelector<HTMLButtonElement>('.mt-popup-detail')!.click();
     state.map.setView.mockClear();
-    root.querySelector<HTMLButtonElement>('.mt-locate-mountain')!.click();
+    root.querySelector<HTMLButtonElement>('.mt-dialog-detail .mt-locate-mountain')!.click();
+    await flushDialogReturn();
     expect(state.map.setView).toHaveBeenCalledWith([fuji.latitude,fuji.longitude],13,{animate:false});
     expect(document.activeElement).toBe(root.querySelector('.mt-map'));
+    expect(state.map.closePopup).toHaveBeenCalled();
+    expect(scrolled.at(-1)).toBe(root.querySelector('.mt-map-frame'));
   });
 });

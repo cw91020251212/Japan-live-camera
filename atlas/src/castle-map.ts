@@ -41,6 +41,14 @@ export function mountCastleMap(host:HTMLElement,castles:readonly CastleRecord[],
   const markerLayer=L.layerGroup().addTo(map);
   const markers=new Map<string,L.Marker>();
   const numbers=new Map(castles.map((castle,index)=>[castle.id,String(index+1).padStart(2,'0')]));
+  let selected:CastleRecord|undefined;
+  const recenterSelectedCastle=()=>{
+    if(!selected)return;
+    const coordinates=locationCoordinates(getPlaceLocation(`castle:${selected.id}`,selected.name),selected.coordinates);
+    map.closePopup();map.setView([coordinates[0],coordinates[1]],map.getZoom(),{animate:false});
+  };
+  const onPopupCloseButton=(event:MouseEvent)=>{const target=event.target;if(!(target instanceof Element)||!target.closest('.leaflet-popup-close-button'))return;event.preventDefault();window.requestAnimationFrame(recenterSelectedCastle);};
+  host.addEventListener('click',onPopupCloseButton,true);
   const onPopupDetailClick=(event:MouseEvent)=>{
     const target=event.target;
     if(!(target instanceof Element))return;
@@ -60,7 +68,6 @@ export function mountCastleMap(host:HTMLElement,castles:readonly CastleRecord[],
     }else reveal();
   };
   host.addEventListener('click',onPopupDetailClick,true);
-  let selected:CastleRecord|undefined;
   const markerLabelFrame={id:0};
 
   const pickerButtons=castles.map(castle=>{
@@ -76,9 +83,18 @@ export function mountCastleMap(host:HTMLElement,castles:readonly CastleRecord[],
   function showOnMap(castle:CastleRecord,focusMap=false){
     setSelected(castle);closePicker();
     const marker=markers.get(castle.id),coordinates=locationCoordinates(getPlaceLocation(`castle:${castle.id}`,castle.name),castle.coordinates);
-    map.setView([coordinates[0],coordinates[1]],Math.max(11,map.getZoom()),{animate:false});marker?.openPopup();
-    if(focusMap){mapEl.scrollIntoView?.({block:'start',behavior:'smooth'});mapEl.focus({preventScroll:true});}
-    window.requestAnimationFrame(()=>map.invalidateSize({pan:false}));
+    map.closePopup();
+    if(focusMap)map.invalidateSize({pan:false});
+    map.setView([coordinates[0],coordinates[1]],Math.max(11,map.getZoom()),{animate:false});
+    if(focusMap){mapEl.scrollIntoView?.({block:'center'});mapEl.focus({preventScroll:true});}
+    else marker?.openPopup();
+    window.requestAnimationFrame(()=>{
+      map.invalidateSize({pan:false});
+      if(focusMap&&selected===castle&&!marker?.isPopupOpen())map.setView([coordinates[0],coordinates[1]],map.getZoom(),{animate:false});
+      // setView during the marker click can override the first popup auto-pan.
+      // Once the map has settled, keep the entire summary and its close target visible.
+      if(!focusMap&&marker?.isPopupOpen())marker.getPopup()?.update();
+    });
   }
   function choose(castle:CastleRecord,fromList:boolean){
     if(fromList){setSelected(castle);closePicker(true);showOnMap(castle);}
@@ -123,7 +139,7 @@ export function mountCastleMap(host:HTMLElement,castles:readonly CastleRecord[],
     const coordinates=locationCoordinates(getPlaceLocation(`castle:${castle.id}`,castle.name),castle.coordinates);
     const number=numbers.get(castle.id)!;
     const marker=L.marker([coordinates[0],coordinates[1]],{keyboard:true,title:`#${number} · ${castle.name}`,alt:`#${number} · ${castle.name}位置`,icon:L.divIcon({className:'castle-map-marker',html:`<span class="cm-marker-dot" aria-hidden="true"><span>${number}</span></span><span class="cm-marker-label">${esc(castle.name)}</span>`,iconSize:[32,34],iconAnchor:[16,16]})});
-    marker.bindPopup(popupMarkup(castle,number),{maxWidth:330,minWidth:240,autoPan:true,keepInView:true});
+    marker.bindPopup(popupMarkup(castle,number),{maxWidth:330,minWidth:240,autoPan:true,keepInView:true,autoPanPaddingTopLeft:[8,64],autoPanPaddingBottomRight:[56,8]});
     marker.on('click',()=>showOnMap(castle));
     registerReturnToMap?.(castle,()=>showOnMap(castle,true));
     markers.set(castle.id,marker);markerLayer.addLayer(marker);
@@ -138,10 +154,10 @@ export function mountCastleMap(host:HTMLElement,castles:readonly CastleRecord[],
   panel.addEventListener('keydown',event=>{if(event.key==='Escape'){event.preventDefault();closePicker(true);return;}if(event.key==='ArrowDown'||event.key==='ArrowUp'){const visible=pickerButtons.filter(button=>!button.hidden);const current=visible.indexOf(event.target as HTMLButtonElement);if(current>=0){event.preventDefault();visible[Math.max(0,Math.min(visible.length-1,current+(event.key==='ArrowDown'?1:-1)))].focus();}}});
   const outside=(event:PointerEvent)=>{if(!event.composedPath().includes(host))closePicker();};document.addEventListener('pointerdown',outside,true);
   L.DomEvent.disableClickPropagation(host.querySelector<HTMLElement>('.castle-picker-slot')!);L.DomEvent.disableScrollPropagation(panel);
-  map.on('zoomend moveend',refreshLabels);
+  map.on('click',recenterSelectedCastle);map.on('zoomend moveend',refreshLabels);
   get<HTMLButtonElement>('.castle-map-reset').addEventListener('click',()=>{selected=undefined;map.closePopup();toggle.textContent='選擇城名';toggle.setAttribute('aria-label','選擇城名');status.textContent=`名城全圖 · 共 ${castles.length} 座名城`;for(const button of pickerButtons)button.setAttribute('aria-selected','false');for(const marker of markers.values()){marker.getElement()?.classList.remove('is-selected');marker.setZIndexOffset(0);}refreshLabels();fitJapan();});
   const unbindFullscreen=bindAtlasFullscreen(get<HTMLElement>('.castle-map-frame'),get<HTMLButtonElement>('.castle-map-expand'),()=>map.invalidateSize({pan:false}),()=>closePicker());
   fitJapan();refreshLabels();
   const resize=typeof ResizeObserver!=='undefined'?new ResizeObserver(()=>map.invalidateSize({pan:false})):undefined;resize?.observe(mapEl);
-  const cleanup=()=>{if(markerLabelFrame.id)cancelAnimationFrame(markerLabelFrame.id);resize?.disconnect();unbindFullscreen();host.removeEventListener('click',onPopupDetailClick,true);document.removeEventListener('pointerdown',outside,true);basemap.destroy();map.remove();mounted.delete(host);};mounted.set(host,cleanup);return cleanup;
+  const cleanup=()=>{if(markerLabelFrame.id)cancelAnimationFrame(markerLabelFrame.id);resize?.disconnect();unbindFullscreen();host.removeEventListener('click',onPopupDetailClick,true);host.removeEventListener('click',onPopupCloseButton,true);document.removeEventListener('pointerdown',outside,true);basemap.destroy();map.remove();mounted.delete(host);};mounted.set(host,cleanup);return cleanup;
 }

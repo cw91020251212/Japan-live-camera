@@ -50,6 +50,37 @@ describe('camera map gesture contract',()=>{
     expect(root.querySelector('.ma-pin-open-details')?.textContent).toContain('查看完整鏡頭資料');
     expect(map.getZoom()).toBeGreaterThanOrEqual(14);
   });
+  it('returns from camera details centered on the exact numbered pin without reopening its summary popup',async()=>{
+    const maps=vi.spyOn(L,'map');mountMap(root,catalog,'all',null);
+    const map=maps.mock.results[0].value as L.Map;
+    root.querySelector<HTMLElement>('.ma-camera-marker')!.click();
+    expect(root.querySelector('.ma-pin-summary')).not.toBeNull();
+    root.querySelector<HTMLButtonElement>('.ma-pin-open-details')!.click();
+    root.querySelector<HTMLButtonElement>('.ma-card-return-map')!.click();
+    await new Promise<void>(resolve=>requestAnimationFrame(()=>resolve()));
+    expect(map.getCenter().lat).toBeCloseTo(35.7,4);
+    expect(map.getCenter().lng).toBeCloseTo(139.7,4);
+    expect(root.querySelector('.leaflet-popup')).toBeNull();
+    expect(root.querySelector<HTMLElement>('.ma-camera-marker')!.classList.contains('ma-marker-selected')).toBe(true);
+  });
+  it.each(['blank map','summary close button'] as const)('%s closes the LIVE CAM summary and recenters the selected camera',async closeVia=>{
+    const maps=vi.spyOn(L,'map');mountMap(root,catalog,'all',null);
+    const map=maps.mock.results[0].value as L.Map;
+    root.querySelector<HTMLElement>('.ma-camera-marker')!.click();
+    let marker:L.Marker|undefined;map.eachLayer(layer=>{if(layer instanceof L.Marker)marker=layer;});
+    expect(marker?.getPopup()?.options).toMatchObject({autoPan:true,autoPanPaddingTopLeft:[8,56],autoPanPaddingBottomRight:[56,8]});
+    map.setView([33,130],7,{animate:false});
+    if(closeVia==='blank map')map.fire('click',{latlng:L.latLng(33,130)});
+    else{
+      root.querySelector<HTMLAnchorElement>('.leaflet-popup-close-button')!.click();
+      await new Promise<void>(resolve=>window.requestAnimationFrame(()=>resolve()));
+    }
+    expect(map.getCenter().lat).toBeCloseTo(35.7,4);
+    expect(map.getCenter().lng).toBeCloseTo(139.7,4);
+    expect(root.querySelector('.leaflet-popup')).toBeNull();
+    expect(root.querySelector<HTMLImageElement>('.ma-camera-marker')?.classList.contains('ma-marker-selected')).toBe(true);
+    expect(readFileSync('src/map-page.css','utf8')).toContain('width:44px;height:44px');
+  });
   it('does not present a dead canvas as an interactive map after runtime initialization failure',()=>{
     vi.spyOn(L,'map').mockImplementation(()=>{throw Error('simulated Leaflet runtime failure');});
     vi.spyOn(console,'error').mockImplementation(()=>{});mountMap(root,catalog,'all',null);

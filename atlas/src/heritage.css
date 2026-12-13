@@ -3,6 +3,8 @@
 @media(prefers-reduced-motion:reduce){.wh-page *{scroll-behavior:auto!important}}
 
 .wh-sources{margin:14px 0 0;border-top:1px solid #cad5cd;padding-top:8px;line-height:1.8;color:#4c6058;font-size:.92rem}.wh-sources summary{cursor:pointer;font-weight:700;min-height:44px;padding:10px 0}.wh-sources p{margin:10px 0}.wh-sources a:focus-visible{outline:3px solid #a95919;outline-offset:3px}
+/* Use a visible 44px close target and keep its popup away from the map's top-right fullscreen control. */
+.wh-map.leaflet-container a.leaflet-popup-close-button{z-index:4;display:grid;place-items:center;width:44px;height:44px;padding:0;border:1px solid #91a296;border-radius:8px;background:#fffef9;color:#294d3e;font-size:24px;line-height:44px;box-shadow:0 1px 4px #1c2d2638}
 /* Leaflet's later-loaded marker stylesheet must not replace our centred layout. */
 .wh-map .wh-marker { display: grid; place-items: center; }
 .wh-map .wh-marker > span { display: block; line-height: 1; white-space: nowrap; text-align: center; }
@@ -38,8 +40,8 @@
   .wh-map .wh-map-popup{min-width:0;max-width:100%;max-height:min(46dvh,360px,calc(clamp(320px,52vh,480px) - 135px))}
   .wh-map-frame.is-fullscreen .leaflet-popup-content{max-width:calc(100vw - 90px)}
   .wh-map-frame.is-fullscreen .wh-map-popup{max-height:min(46dvh,360px)}
-  .wh-map.leaflet-container a.leaflet-popup-close-button{width:40px;height:40px;line-height:40px;font-size:22px}
-  .wh-map-popup .wh-popup-number{padding-right:22px}
+  .wh-map.leaflet-container a.leaflet-popup-close-button{width:44px;height:44px;line-height:44px;font-size:24px}
+  .wh-map-popup .wh-popup-number{padding-right:44px}
 }
 
 /* Place names stay attached to their fixed numbered marker and only appear after zoom-in. */
@@ -52,3 +54,6 @@
 .wh-map .wh-marker.is-selected>span.wh-place-label{border-color:#a64a30;box-shadow:0 0 0 2px #f2cf57,0 1px 4px #16231f50}
 
 .wh-map .wh-marker>span.wh-place-label.is-bottom{top:calc(100% + 6px);right:auto;left:50%;transform:translateX(-50%)}
+
+/* A full-details view scrolls only inside its own content panel. */
+body.wh-detail-open{overflow:hidden!important;overscroll-behavior:none}

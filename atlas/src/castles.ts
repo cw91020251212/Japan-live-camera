@@ -90,7 +90,7 @@ export function mountJapaneseCastles(root: HTMLElement): void {
   }
   const cards = Array.from(root.querySelectorAll<HTMLElement>('.castle-card'));
   const mapLocators=new Map<string,()=>void>();
-  const onMapReturn=(event:MouseEvent)=>{const button=(event.target as Element).closest<HTMLButtonElement>('[data-castle-return]');if(!button||!root.contains(button))return;mapLocators.get(button.dataset.castleReturn||'')?.();};
+  const onMapReturn=(event:MouseEvent)=>{const button=(event.target as Element).closest<HTMLButtonElement>('[data-castle-return]');if(!button||!root.contains(button))return;root.querySelector('.castle-page')?.classList.remove('is-castle-detail');document.body.classList.remove('castle-detail-open');cards.forEach(card=>card.classList.remove('is-castle-detail-active'));mapLocators.get(button.dataset.castleReturn||'')?.();};
   root.addEventListener('click',onMapReturn);
   const status = root.querySelector<HTMLElement>('.castle-count')!;
   const dialog=root.querySelector<HTMLElement>('.castle-portrait-dialog')!,dialogContent=root.querySelector<HTMLElement>('.castle-portrait-content')!,dialogClose=root.querySelector<HTMLButtonElement>('.castle-portrait-close')!;
@@ -131,7 +131,7 @@ export function mountJapaneseCastles(root: HTMLElement): void {
     mapLocators.set(castle.id,returnToMap);
     const allFilter=root.querySelector<HTMLButtonElement>('[data-castle-filter="all"]');if(allFilter?.getAttribute('aria-pressed')!=='true')allFilter?.click();
     const card=root.querySelector<HTMLElement>(`#castle-${castle.id}`),heading=card?.querySelector<HTMLElement>('h2');
-    if(card&&heading){heading.focus({preventScroll:true});card.scrollIntoView({block:'start',behavior:'smooth'});}
+    if(card&&heading){cards.forEach(candidate=>candidate.classList.toggle('is-castle-detail-active',candidate===card));root.querySelector('.castle-page')?.classList.add('is-castle-detail');document.body.classList.add('castle-detail-open');card.scrollTop=0;heading.focus({preventScroll:true});}
   },(castle,returnToMap)=>mapLocators.set(castle.id,returnToMap));
-  mounted.set(root,()=>{unmountMap();root.removeEventListener('click',onPortraitClick);root.removeEventListener('click',onMapReturn);dialogClose.removeEventListener('click',closePortrait);document.removeEventListener('keydown',onDialogKey);document.body.classList.remove('castle-portrait-open');mounted.delete(root);});
+  mounted.set(root,()=>{unmountMap();root.removeEventListener('click',onPortraitClick);root.removeEventListener('click',onMapReturn);dialogClose.removeEventListener('click',closePortrait);document.removeEventListener('keydown',onDialogKey);document.body.classList.remove('castle-portrait-open','castle-detail-open');mounted.delete(root);});
 }

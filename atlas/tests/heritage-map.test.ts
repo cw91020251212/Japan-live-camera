@@ -1,10 +1,11 @@
 // @vitest-environment jsdom
+import {readFileSync} from 'node:fs';
 import {beforeEach,afterEach,describe,it,expect,vi} from 'vitest';
 import {fixture} from './fixtures/heritage';
 import {HERITAGE_DATA} from '../src/heritage-data';
 const state=vi.hoisted(()=>({markers:[] as any[],map:undefined as any,mapOptions:undefined as any,markerLayer:undefined as any}));
 vi.mock('leaflet',()=>({default:{
-  DomEvent:{stop:vi.fn()},map:(_element:HTMLElement,options:any)=>{const map={fitBounds:vi.fn(),setView:vi.fn(),getZoom:vi.fn(()=>10),addLayer:vi.fn(),on:vi.fn(),invalidateSize:vi.fn(),remove:vi.fn(),closePopup:vi.fn(),scrollWheelZoom:{enable:vi.fn(),disable:vi.fn()}};state.map=map;state.mapOptions=options;return map;},
+  DomEvent:{stop:vi.fn()},map:(_element:HTMLElement,options:any)=>{const map={fitBounds:vi.fn(),setView:vi.fn(),getZoom:vi.fn(()=>10),addLayer:vi.fn(),on:vi.fn(),invalidateSize:vi.fn(),remove:vi.fn(),closePopup:vi.fn(()=>state.markers.forEach(marker=>marker.popupOpen=false)),scrollWheelZoom:{enable:vi.fn(),disable:vi.fn()}};state.map=map;state.mapOptions=options;return map;},
   popup:()=>({setLatLng(){return this;},setContent(content:HTMLElement){document.body.append(content);return this;},openOn(){return this;}}),
   tileLayer:()=>({addTo:vi.fn()}),latLng:(lat:number,lon:number)=>[lat,lon],latLngBounds:(points:any)=>points,divIcon:(options:any)=>options,
   marker:(point:any,options:any)=>{const marker={point,options,handlers:{} as Record<string,(event?:any)=>void>,element:document.createElement('div'),popupContent:'',popupOptions:{},popupOpen:false,on(event:string,fn:()=>void){this.handlers[event]=fn;return this;},bindPopup(content:string,popupOptions:any){this.popupContent=content;this.popupOptions=popupOptions;return this;},openPopup(){this.popupOpen=true;return this;},getElement(){return this.element;},setZIndexOffset:vi.fn()};state.markers.push(marker);return marker;},
@@ -41,6 +42,22 @@ describe('nationwide heritage interaction',()=>{
     mountHeritage(root,new URLSearchParams(),fixture);
     expect(state.markers.every(marker=>marker.popupOptions.autoPan&&marker.popupOptions.keepInView)).toBe(true);
     expect(state.markers.every(marker=>marker.popupOptions.autoPanPaddingTopLeft[1]>=70)).toBe(true);
+    expect(state.markers.every(marker=>marker.popupOptions.autoPanPaddingBottomRight[0]>=52)).toBe(true);
+    expect(readFileSync('src/heritage.css','utf8')).toContain('width:44px;height:44px');
+  });
+  it.each(['blank map','summary close button'] as const)('%s 關閉摘要後回到同一個世界遺產地點中心',async closeVia=>{
+    mountHeritage(root,new URLSearchParams(),HERITAGE_DATA);
+    const marker=state.markers[0];marker.handlers.click();state.map.setView.mockClear();
+    if(closeVia==='blank map'){
+      const mapClick=state.map.on.mock.calls.find((call:any[])=>call[0]==='click')?.[1] as (()=>void)|undefined;
+      expect(mapClick).toBeTypeOf('function');mapClick!();
+    }else{
+      const close=document.createElement('a');close.className='leaflet-popup-close-button';
+      root.querySelector('.wh-map')!.append(close);close.click();
+      await new Promise<void>(resolve=>window.requestAnimationFrame(()=>resolve()));
+    }
+    expect(state.map.setView).toHaveBeenLastCalledWith(marker.point,10,{animate:false});
+    expect(state.map.closePopup).toHaveBeenCalled();expect(marker.popupOpen).toBe(false);
   });
   it('shows each site as a separate numbered map marker and names it in the directory',()=>{
     mountHeritage(root,new URLSearchParams(),fixture);
@@ -111,7 +128,7 @@ describe('nationwide heritage interaction',()=>{
     expect(root.querySelector<HTMLElement>('.wh-detail-dialog')?.hidden).toBe(true);
     const popup=popupFor(marker);popup.querySelector<HTMLButtonElement>('.wh-popup-detail')!.click();
     const dialog=root.querySelector<HTMLElement>('.wh-detail-dialog')!,article=dialog.querySelector<HTMLElement>('.wh-detail')!;
-    expect(dialog.hidden).toBe(false);expect(frame.contains(dialog)).toBe(true);
+    expect(dialog.hidden).toBe(false);expect(frame.contains(dialog)).toBe(true);expect(document.body.classList.contains('wh-detail-open')).toBe(true);
     expect(article.dataset.site).toBe(id);expect(article.textContent).toContain(site.officialName);expect(article.textContent).toContain(site.summary);expect(article.textContent).toContain(`列入年份：${site.year}`);
     expect(article.querySelectorAll('.wh-place-links li')).toHaveLength(site.places.length);
     expect(article.querySelector<HTMLAnchorElement>('.wh-source')?.href).toBe(site.url);
@@ -119,11 +136,28 @@ describe('nationwide heritage interaction',()=>{
     expect(document.activeElement).toBe(dialog.querySelector('.wh-dialog-close'));
     article.querySelector<HTMLButtonElement>('.wh-return-map')!.click();
     expect(dialog.hidden).toBe(true);expect(state.map.setView).toHaveBeenLastCalledWith(marker.point,11,{animate:false});
-    expect(marker.popupOpen).toBe(true);expect(frame.classList.contains('is-fullscreen')).toBe(fullscreen);
+    expect(marker.popupOpen).toBe(false);expect(state.map.closePopup).toHaveBeenCalled();expect(document.body.classList.contains('wh-detail-open')).toBe(false);expect(frame.classList.contains('is-fullscreen')).toBe(fullscreen);
     popup.remove();const reopened=popupFor(marker);reopened.querySelector<HTMLButtonElement>('.wh-popup-detail')!.click();
     expect(dialog.hidden).toBe(false);expect(dialog.querySelector('.wh-detail')?.getAttribute('data-site')).toBe(id);
+    state.map.setView.mockClear();
     root.querySelector<HTMLButtonElement>('.wh-dialog-close')!.click();
+    expect(document.body.classList.contains('wh-detail-open')).toBe(false);
+    expect(state.map.setView).toHaveBeenLastCalledWith(marker.point,11,{animate:false});
+    expect(marker.popupOpen).toBe(false);
     if(fullscreen)toggle.click();
+  });
+  it('keeps heritage full details limited to the selected site and contains detail scrolling',()=>{
+    mountHeritage(root,new URLSearchParams(),HERITAGE_DATA);
+    const marker=state.markers[0],popup=popupFor(marker);
+    marker.handlers.click();popup.querySelector<HTMLButtonElement>('.wh-popup-detail')!.click();
+    const dialog=root.querySelector<HTMLElement>('.wh-detail-dialog')!;
+    expect(dialog.querySelectorAll('.wh-detail')).toHaveLength(1);
+    expect(dialog.querySelector('.wh-directory')).toBeNull();
+    const css=readFileSync('src/heritage.css','utf8');
+    expect(css).toContain('.wh-dialog-detail{overflow:auto;overscroll-behavior:contain;');
+    expect(css).toContain('body.wh-detail-open{overflow:hidden!important;overscroll-behavior:none}');
+    root.querySelector<HTMLButtonElement>('.wh-dialog-close')!.click();
+    expect(document.body.classList.contains('wh-detail-open')).toBe(false);
   });
   it('shows the same numbered summary path for cultural markers and lists map-return buttons in full details',()=>{
     mountHeritage(root,new URLSearchParams(),fixture);

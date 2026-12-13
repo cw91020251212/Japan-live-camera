@@ -9,13 +9,13 @@ describe('mountain marker two-step details UX',()=>{
   it('keeps each marker independent and opens concise preview with an explicit full-details action',()=>{
     expect(source).toContain('mt-map-popup');
     expect(source).toContain('查看完整山峰資料');
-    expect(source).toContain("marker.on('popupopen'");
+    expect(source).toContain("mapFrame.addEventListener('click',onPopupDetailClick,true)");
     expect(source).toContain('L.layerGroup().addTo(map)');
     expect(source).toContain('mountainNumber(mountain.id)');
     expect(source).toContain('mt-marker-number');
     expect(source).not.toContain('markerClusterGroup');
     expect(source).not.toContain('mt-cluster');
-    expect(source).toContain("{closeButton:true,autoPan:false}");
+    expect(source).toContain('autoPanPaddingTopLeft:[8,64],autoPanPaddingBottomRight:[56,8]');
   });
 
   it('renders full details into an accessible dialog without replacing the list detail panel',()=>{
@@ -41,17 +41,16 @@ describe('mountain marker two-step details UX',()=>{
     expect(css).toContain('body.mt-mountain-detail-open{overflow:hidden!important');
   });
 
-  it('restores the prior map center, zoom, page scroll and popup focus on close',()=>{
+  it('centers the same mountain, restores zoom and does not reopen the popup on close',()=>{
     expect(source).toContain('center:L.latLng(center.lat,center.lng)');
     expect(source).toContain('zoom:map.getZoom(),x:window.scrollX,y:window.scrollY');
-    expect(source).toContain('map.setView(snapshot.center,snapshot.zoom,{animate:false})');
-    expect(source).toContain('if(map.getZoom()!==snapshot.zoom||!center.equals(snapshot.center))');
-    expect(source).toContain('previewMarker&&!previewMarker.isPopupOpen()');
-    expect(source).toContain('previewMarker.openPopup()');
+    expect(source).toContain('data.find(item=>item.id===snapshot.mountainId)');
+    expect(source).toContain('map.closePopup()');
+    expect(source).toContain('map.setView([mountain.latitude,mountain.longitude],snapshot.zoom,{animate:false})');
     expect(source).toContain('paintSelection();refreshMountainLabels()');
     expect(source).toContain('window.requestAnimationFrame(()=>window.requestAnimationFrame(');
     expect(source).toContain('if(!map.getContainer().isConnected)return');
     expect(source).toContain('window.scrollTo(snapshot.x,snapshot.y)');
-    expect(source).toContain('(snapshot?.returnFocus||get<HTMLElement>(\'.mt-map\')).focus({preventScroll:true})');
+    expect(source).toContain("get<HTMLElement>('.mt-map').focus({preventScroll:true})");
   });
 });

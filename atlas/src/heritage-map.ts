@@ -123,12 +123,11 @@ export function mountHeritage(root:HTMLElement,params:URLSearchParams,data:Herit
     }
   }
   function returnToMarker(site:HeritageSite,place:HeritagePlace,closeDialog=false){
-    if(closeDialog)closeDetailDialog();
+    if(closeDialog)hideDetailDialog();
     map.closePopup();
     choose(site,place,false);
-    markers.get(key(site,place))?.openPopup();
     const mapElement=get<HTMLElement>('.wh-map');
-    if(!get<HTMLElement>('.wh-map-frame').classList.contains('is-fullscreen')&&window.matchMedia?.('(max-width:760px)').matches)mapElement.scrollIntoView?.({block:'start',behavior:'smooth'});
+    if(!get<HTMLElement>('.wh-map-frame').classList.contains('is-fullscreen')&&window.matchMedia?.('(max-width:760px)').matches)mapElement.scrollIntoView?.({block:'center'});
     mapElement.focus({preventScroll:true});
   }
   function detailsForMap(site:HeritageSite,prefCode:string,returnPlace:HeritagePlace,inDialog=false):HTMLElement{
@@ -145,12 +144,15 @@ export function mountHeritage(root:HTMLElement,params:URLSearchParams,data:Herit
     });
     return article;
   }
-  let dialogReturnFocus:HTMLElement|null=null;
-  function closeDetailDialog(){
+  function hideDetailDialog(){
     if(dialog.hidden)return;
     dialog.hidden=true;dialogDetail.replaceChildren();
-    if(dialogReturnFocus?.isConnected)dialogReturnFocus.focus({preventScroll:true});
-    dialogReturnFocus=null;
+    document.body.classList.remove('wh-detail-open');
+  }
+  function closeDetailDialog(){
+    if(dialog.hidden)return;
+    hideDetailDialog();
+    if(selected&&selectedPlace)returnToMarker(selected,selectedPlace);
   }
   function chooseMarker(site:HeritageSite,place:HeritagePlace,marker:L.Marker){
     choose(site,place,false);
@@ -174,9 +176,8 @@ export function mountHeritage(root:HTMLElement,params:URLSearchParams,data:Herit
   const openPopupDetail=(event:MouseEvent)=>{
     const button=(event.target as Element).closest<HTMLButtonElement>('.wh-popup-detail');
     if(!button||!root.contains(button)||!selected||!selectedPlace)return;
-    dialogReturnFocus=button;
     dialogDetail.replaceChildren(detailsForMap(selected,selectedPrefCode,selectedPlace,true));
-    dialogDetail.scrollTop=0;dialog.hidden=false;dialogClose.focus({preventScroll:true});
+    dialogDetail.scrollTop=0;dialog.hidden=false;document.body.classList.add('wh-detail-open');dialogClose.focus({preventScroll:true});
   };
   root.addEventListener('click',openPopupDetail,true);
   function render(fit=true){
@@ -200,7 +201,7 @@ export function mountHeritage(root:HTMLElement,params:URLSearchParams,data:Herit
         const marker=L.marker([place.lat,place.lon],{keyboard:true,title:`#${number} · ${site.zh} · ${placePrefectures} · ${place.label}`,alt:`#${number} · ${site.zh} · ${placePrefectures} · ${place.label}`,
           icon:L.divIcon({className:`wh-marker wh-${site.kind}`,html:`<span aria-hidden="true">${number}</span><span class="wh-place-label" aria-hidden="true">${esc(place.label)}</span>`,iconSize:[32,32],iconAnchor:[16,16]})});
         // Reserve the top edge for the map's fullscreen control and its touch target.
-        marker.bindPopup(heritagePopup(site,place,number),{maxWidth:340,minWidth:230,autoPan:true,keepInView:true,autoPanPaddingTopLeft:[5,80]});
+        marker.bindPopup(heritagePopup(site,place,number),{maxWidth:340,minWidth:230,autoPan:true,keepInView:true,autoPanPaddingTopLeft:[5,80],autoPanPaddingBottomRight:[56,8]});
         marker.on('click',()=>chooseMarker(site,place,marker));
         marker.on('keydown',event=>{
           const original=(event as L.LeafletKeyboardEvent).originalEvent;
@@ -222,10 +223,15 @@ export function mountHeritage(root:HTMLElement,params:URLSearchParams,data:Herit
   // Sort changes only list order. Keep the current county, details, view and focused control.
   sort.addEventListener('change',()=>{order=sort.value;render(false);});
   get<HTMLButtonElement>('.wh-reset').addEventListener('click',national);
+  const recenterSelectedPlace=()=>{if(!selected||!selectedPlace)return;map.closePopup();map.setView([selectedPlace.lat,selectedPlace.lon],map.getZoom(),{animate:false});};
+  const mapElement=get<HTMLElement>('.wh-map');
+  const onPopupCloseButton=(event:MouseEvent)=>{const target=event.target;if(!(target instanceof Element)||!target.closest('.leaflet-popup-close-button'))return;event.preventDefault();window.requestAnimationFrame(recenterSelectedPlace);};
+  mapElement.addEventListener('click',onPopupCloseButton,true);
+  map.on('click',recenterSelectedPlace);
   map.on('zoomend moveend',refreshPlaceLabels);
   render();if(selected&&selectedPlace)choose(selected,selectedPlace,false);
   const frame=get<HTMLElement>('.wh-map-frame');
   const stopFullscreen=bindAtlasFullscreen(frame,get<HTMLButtonElement>('.wh-fullscreen'),()=>map.invalidateSize({pan:true}),()=>map.closePopup());
   const resize=typeof ResizeObserver!=='undefined'?new ResizeObserver(()=>map.invalidateSize({pan:false})):undefined;
-  resize?.observe(get('.wh-map'));mounted.set(root,()=>{if(labelFrame&&typeof cancelAnimationFrame==='function')cancelAnimationFrame(labelFrame);document.removeEventListener('keydown',dialogKeydown);root.removeEventListener('click',openPopupDetail,true);stopFullscreen();resize?.disconnect();map.remove();});
+  resize?.observe(get('.wh-map'));mounted.set(root,()=>{if(labelFrame&&typeof cancelAnimationFrame==='function')cancelAnimationFrame(labelFrame);document.body.classList.remove('wh-detail-open');document.removeEventListener('keydown',dialogKeydown);root.removeEventListener('click',openPopupDetail,true);mapElement.removeEventListener('click',onPopupCloseButton,true);stopFullscreen();resize?.disconnect();map.remove();});
 }

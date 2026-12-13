@@ -731,6 +731,12 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
     action.addEventListener('click',event=>{event.stopPropagation();openDetails();});summary.append(action);
     return summary;
   }
+  function recenterSelectedCamera():void{
+    if(!map||!selected)return;
+    map.closePopup();map.setView([selected.latitude,selected.longitude],map.getZoom(),{animate:false});
+  }
+  const onPopupCloseButton=(event:MouseEvent)=>{const target=event.target;if(!(target instanceof Element)||!target.closest('.leaflet-popup-close-button'))return;event.preventDefault();window.requestAnimationFrame(recenterSelectedCamera);};
+  mapElement.addEventListener('click',onPopupCloseButton,true);
   function returnToCameraPin(camera:Camera):void{
     if(!map)return;
     closeGroup(false);stopMedia();selected=camera;updateUrl(camera.id);rememberSelection(camera.id);
@@ -739,8 +745,18 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
       const active=marker===markers.get(camera.id);marker.getElement()?.classList.toggle('ma-marker-selected',active);
       marker.getElement()?.setAttribute('aria-label',`${active?'已選取：':'選取位置：'}${marker.options.title}`);
     }
-    sizePage();map.setView([camera.latitude,camera.longitude],Math.max(map.getZoom(),14),{animate:false});
-    const marker=markers.get(camera.id);marker?.openPopup();marker?.getElement()?.focus({preventScroll:true});
+    const marker=markers.get(camera.id);marker?.closePopup();
+    sizePage();
+    const targetMap=map,center=L.latLng(camera.latitude,camera.longitude),zoom=Math.max(targetMap.getZoom(),14);
+    cancelAnimationFrame(revealFrame);
+    revealFrame=requestAnimationFrame(()=>{
+      if(!alive||map!==targetMap)return;
+      sizePage();
+      // Restore the exact source coordinate after the detail panel/sheet has
+      // left layout. Do not reopen the auto-panning summary popup here.
+      targetMap.setView(center,zoom,{animate:false});
+      marker?.getElement()?.focus({preventScroll:true});
+    });
     renderResults();scheduleSize();
   }
   function selectCamera(camera: Camera, locate = true, syncUrl = true, showDetails = true): void {
@@ -1207,7 +1223,7 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
         (marker as L.Marker & { cameraId: string; locationNumber: string }).locationNumber = number;
         const tooltip = el("span", "", `${label}${suffix}`);
         marker.bindTooltip(tooltip, { direction: "top", offset: [0, -9] });
-        marker.bindPopup(markerSummary(camera,number,members,()=>members.length>1?openGroup(members,marker.getElement()??mapElement):selectCamera(camera,true,true,true)),{autoPan:true,autoPanPadding:[16,16],closeButton:true});
+        marker.bindPopup(markerSummary(camera,number,members,()=>members.length>1?openGroup(members,marker.getElement()??mapElement):selectCamera(camera,true,true,true)),{autoPan:true,autoPanPaddingTopLeft:[8,56],autoPanPaddingBottomRight:[56,8],closeButton:true});
         marker.on("click", () => {
           marker.closeTooltip();
           map?.setView([camera.latitude,camera.longitude],Math.max(map.getZoom(),14),{animate:false});
@@ -1285,6 +1301,7 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
       dragging: true, keyboard: true, boxZoom: true,
     });
     map.attributionControl.setPrefix(false);
+    map.on("click",recenterSelectedCamera);
     map.on("zoomend moveend resize",refreshPlaceLabels);
     L.control.zoom({ position: "topleft", zoomInTitle: "放大地圖", zoomOutTitle: "縮小地圖" }).addTo(map);
     map.attributionControl.addAttribution('<a href="https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N03-2019.html" target="_blank" rel="noopener noreferrer" aria-label="簡圖圖資：日本國土交通省行政區域資料，加工製作">圖資：國土交通省</a>');
@@ -1369,6 +1386,7 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
     window.removeEventListener("atlas-reading-change", scheduleSize);
     window.removeEventListener("resize", scheduleSize);
     window.visualViewport?.removeEventListener("resize", scheduleSize);
+    mapElement.removeEventListener('click',onPopupCloseButton,true);
     closeGroup(false);
     stopMedia();
     stopCameraDetail?.();
