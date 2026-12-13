@@ -88,16 +88,19 @@
     {
       "id": "sight:04:1",
       "name": "松島",
-      "kind": "representative",
-      "label": "官方景點頁地圖座標（代表位置）",
-      "latitude": 38.380128,
-      "longitude": 141.0672439,
+      "kind": "address",
+      "label": "松島觀光協會／中央觀光桟橋（公開遊客資訊點）",
       "sources": [
         {
           "label": "松島 | Travel Japan - 日本觀光局(官方網站)",
           "url": "https://www.japan.travel/tw/spot/2127/?language=tw"
+        },
+        {
+          "label": "matsushima-kanko.com",
+          "url": "https://www.matsushima-kanko.com/information/"
         }
-      ]
+      ],
+      "address": "〒981-0213 宮城県宮城郡松島町松島字町内98-1"
     },
     {
       "id": "sight:04:2",
@@ -242,16 +245,23 @@
     {
       "id": "sight:09:2",
       "name": "中禪寺湖",
-      "kind": "representative",
-      "label": "官方景點頁地圖座標（代表位置）",
-      "latitude": 36.7329036,
-      "longitude": 139.4821986,
+      "kind": "address",
+      "label": "中禪寺觀光中心（中禪寺湖遊客區代表點）",
       "sources": [
         {
           "label": "中禪寺湖 | Travel Japan - 日本觀光局(官方網站)",
           "url": "https://www.japan.travel/tw/spot/1484/?language=tw"
+        },
+        {
+          "label": "tochigiji.or.jp",
+          "url": "https://www.tochigiji.or.jp/spot/s5901/"
+        },
+        {
+          "label": "japan.travel",
+          "url": "https://www.japan.travel/en/spot/1484/"
         }
-      ]
+      ],
+      "address": "〒321-1661 栃木県日光市中宮祠2478"
     },
     {
       "id": "sight:10:1",
@@ -368,16 +378,23 @@
     {
       "id": "sight:14:1",
       "name": "蘆之湖",
-      "kind": "representative",
-      "label": "官方景點頁地圖座標（代表位置）",
-      "latitude": 35.2095674,
-      "longitude": 139.0034626,
+      "kind": "address",
+      "label": "元箱根港（蘆之湖遊船碼頭）",
       "sources": [
         {
           "label": "蘆之湖 | Travel Japan - 日本觀光局(官方網站)",
           "url": "https://www.japan.travel/tw/spot/1569/?language=tw"
+        },
+        {
+          "label": "hakonenavi.jp",
+          "url": "https://www.hakonenavi.jp/international/en/station/motohakone"
+        },
+        {
+          "label": "visitkanagawa.jp",
+          "url": "https://www.visitkanagawa.jp/destination/hakone-pirate-boat-hakone-sightseeing-boat/724"
         }
-      ]
+      ],
+      "address": "神奈川県足柄下郡箱根町元箱根6-40"
     },
     {
       "id": "sight:14:2",
@@ -508,16 +525,23 @@
     {
       "id": "sight:19:1",
       "name": "河口湖",
-      "kind": "representative",
-      "label": "官方景點頁地圖座標（代表位置）",
-      "latitude": 35.5170946,
-      "longitude": 138.7517787,
+      "kind": "address",
+      "label": "河口湖北岸觀光案內所（湖區遊客代表點）",
       "sources": [
         {
           "label": "河口湖 | Travel Japan - 日本觀光局(官方網站)",
           "url": "https://www.japan.travel/tw/spot/1329/?language=tw"
+        },
+        {
+          "label": "fujisan.ne.jp",
+          "url": "https://fujisan.ne.jp/sightseeing/3811/"
+        },
+        {
+          "label": "yamanashi-kankou.jp",
+          "url": "https://www.yamanashi-kankou.jp/english/uncover/lake-kawaguchiko.html"
         }
-      ]
+      ],
+      "address": "〒401-0304 山梨県南都留郡富士河口湖町河口3131-2"
     },
     {
       "id": "sight:19:2",
@@ -564,16 +588,27 @@
     {
       "id": "sight:21:1",
       "name": "白川鄉",
-      "kind": "representative",
-      "label": "官方景點頁地圖座標（代表位置）",
-      "latitude": 36.2708062,
-      "longitude": 136.8984783,
+      "kind": "address",
+      "label": "荻町合掌造集落入口（村營せせらぎ公園停車場／であいの館）",
       "sources": [
         {
           "label": "白川鄉 | Travel Japan - 日本觀光局(官方網站)",
           "url": "https://www.japan.travel/tw/spot/2031/?language=tw"
+        },
+        {
+          "label": "vill.shirakawa.lg.jp",
+          "url": "https://www.vill.shirakawa.lg.jp/1185.htm"
+        },
+        {
+          "label": "vill.shirakawa.lg.jp",
+          "url": "https://www.vill.shirakawa.lg.jp/2019.htm"
+        },
+        {
+          "label": "shirakawa-go.gr.jp",
+          "url": "https://shirakawa-go.gr.jp/access/"
         }
-      ]
+      ],
+      "address": "岐阜県大野郡白川村荻町2495-3"
     },
     {
       "id": "sight:21:2",
@@ -844,16 +879,23 @@
     {
       "id": "sight:31:1",
       "name": "鳥取砂丘",
-      "kind": "representative",
-      "label": "官方景點頁地圖座標（代表位置）",
-      "latitude": 35.5407231,
-      "longitude": 134.2290706,
+      "kind": "address",
+      "label": "鳥取砂丘遊客中心（官方遊覽起點）",
       "sources": [
         {
           "label": "鳥取砂丘 | Travel Japan - 日本觀光局(官方網站)",
           "url": "https://www.japan.travel/tw/spot/949/?language=tw"
+        },
+        {
+          "label": "torican.jp",
+          "url": "https://www.torican.jp/en/spot/detail_1002.html"
+        },
+        {
+          "label": "torican.jp",
+          "url": "https://www.torican.jp/en/spot/detail_1064.html"
         }
-      ]
+      ],
+      "address": "〒689-0105 鳥取県鳥取市福部町湯山2164-971"
     },
     {
       "id": "sight:31:2",
@@ -1067,16 +1109,19 @@
     {
       "id": "sight:39:1",
       "name": "四萬十川",
-      "kind": "representative",
-      "label": "官方景點頁地圖座標（代表位置）",
-      "latitude": 33.1318989,
-      "longitude": 132.9802373,
+      "kind": "address",
+      "label": "佐田沈下橋（四萬十川可到達代表景點）",
       "sources": [
         {
           "label": "四萬十川 | Travel Japan - 日本觀光局(官方網站)",
           "url": "https://www.japan.travel/tw/spot/799/?language=tw"
+        },
+        {
+          "label": "visitkochijapan.com",
+          "url": "https://visitkochijapan.com/en/see-and-do/10041"
         }
-      ]
+      ],
+      "address": "高知県四万十市佐田"
     },
     {
       "id": "sight:39:2",
@@ -1221,16 +1266,19 @@
     {
       "id": "sight:44:2",
       "name": "由布院溫泉",
-      "kind": "representative",
-      "label": "官方景點頁地圖座標（代表位置）",
-      "latitude": 33.264426,
-      "longitude": 131.3555771,
+      "kind": "address",
+      "label": "由布市遊客資訊中心（由布院站旁）",
       "sources": [
         {
           "label": "由布院溫泉 | Travel Japan - 日本觀光局(官方網站)",
           "url": "https://www.japan.travel/tw/spot/707/?language=tw"
+        },
+        {
+          "label": "city.yufu.oita.jp",
+          "url": "https://www.city.yufu.oita.jp/uploads/files/guidebooks/guidebook_2025_en.pdf"
         }
-      ]
+      ],
+      "address": "〒879-5114 大分県由布市湯布院町川北8-5"
     },
     {
       "id": "sight:45:1",
@@ -1263,16 +1311,23 @@
     {
       "id": "sight:46:1",
       "name": "櫻島",
-      "kind": "representative",
-      "label": "官方景點頁地圖座標（代表位置）",
-      "latitude": 31.583333,
-      "longitude": 130.65,
+      "kind": "address",
+      "label": "櫻島港觀光案內所（櫻島遊客入口）",
       "sources": [
         {
           "label": "櫻島 | Travel Japan - 日本觀光局(官方網站)",
           "url": "https://www.japan.travel/tw/spot/603/?language=tw"
+        },
+        {
+          "label": "sakurajima.gr.jp",
+          "url": "https://www.sakurajima.gr.jp/spot/4121.html"
+        },
+        {
+          "label": "visitor.sakurajima.gr.jp",
+          "url": "https://visitor.sakurajima.gr.jp/en/access.html"
         }
-      ]
+      ],
+      "address": "〒891-1419 鹿児島県鹿児島市桜島横山町61-4 桜島港フェリーターミナル3階"
     },
     {
       "id": "sight:46:2",
@@ -1404,7 +1459,7 @@
       "name": "三笠野外博物館步道",
       "kind": "address",
       "label": "官方景點頁所列地址",
-      "address": "〒068-2111 北海道三笠市幾春別錦町1丁目212-1",
+      "address": "〒068-2111 北海道三笠市幾春別錦町1丁目212-1（三笠市立博物館本館東側，野外博物館コース起點）",
       "sources": [
         {
           "label": "野外博物館 | 三笠市立博物館",
@@ -1920,7 +1975,7 @@
       "label": "官方景點頁地圖座標（代表位置）",
       "latitude": 39.144583,
       "longitude": 141.1878681,
-      "address": "〒023-1192 岩手県奥州市江刺大通り1-8",
+      "address": "〒023-0104 岩手県奥州市水沢羽田町駅前1丁目109（奥州市伝統産業会館・奥州南部鉄器館；握手像公開地）",
       "sources": [
         {
           "label": "スポット/奥州市公式ホームページ",
@@ -1948,11 +2003,15 @@
       "name": "登米市教育資料館",
       "kind": "address",
       "label": "官方景點頁所列地址",
-      "address": "〒987-0511 宮城県登米市迫町佐沼字中江二丁目6番地1",
+      "address": "〒987-0702 宮城県登米市登米町寺池桜小路6番地（登米市教育資料館）",
       "sources": [
         {
           "label": "登米市/教育資料館",
           "url": "https://www.city.tome.miyagi.jp/kanko/tourism/see/rekishi/kyouikushiryokan.html"
+        },
+        {
+          "label": "city.tome.miyagi.jp",
+          "url": "https://www.city.tome.miyagi.jp/koshitu/shisetsuannai/shogaigakushu/sho_029.html"
         }
       ]
     },
@@ -1961,7 +2020,7 @@
       "name": "宮城Olle氣仙沼・唐桑路線",
       "kind": "address",
       "label": "官方景點頁所列地址",
-      "address": "気仙沼市唐桑町中井2-8",
+      "address": "宮城県気仙沼市唐桑町崎浜4-3（唐桑半島ビジターセンター；宮城Olle路線起點）",
       "sources": [
         {
           "label": "気仙沼・唐桑コース | 宮城オルレ | 見て、歩いて、体験する。",
@@ -2175,9 +2234,18 @@
         {
           "label": "真壁の町並み | 桜川市観光協会公式ホームページ",
           "url": "https://www.kankou-sakuragawa.jp/page/page000141.html"
+        },
+        {
+          "label": "kankou-sakuragawa.jp",
+          "url": "https://www.kankou-sakuragawa.jp/page/page000521.html"
+        },
+        {
+          "label": "city.sakuragawa.lg.jp",
+          "url": "https://www.city.sakuragawa.lg.jp/education/syougai_gakusyu/page002208.html"
         }
       ],
-      "mapQuery": "真壁の町並み（茨城県桜川市真壁町）"
+      "mapQuery": "真壁の町並み（茨城県桜川市真壁町）",
+      "address": "茨城県桜川市真壁町真壁279-1（市営高上町駐車場；真壁町並み散策／官方導覽集合點）"
     },
     {
       "id": "guide:09:5",
@@ -2441,15 +2509,15 @@
       "name": "吾妻山公園",
       "kind": "address",
       "label": "官方景點頁所列地址",
-      "address": "〒259-0123 神奈川県中郡二宮町二宮961-26",
+      "address": "吾妻山公園 二宮駅北口側入口（神奈川県中郡二宮町二宮）",
       "sources": [
         {
           "label": "吾妻山公園 | 湘南二宮町観光ナビ",
           "url": "https://shonan-ninomiya-kankou.com/sightseeing/spot/%E5%90%BE%E5%A6%BB%E5%B1%B1%E5%85%AC%E5%9C%92/"
         },
         {
-          "label": "官方景點資料",
-          "url": "https://shonan-ninomiya-kankou.com/sightseeing/spot/%e5%90%be%e5%a6%bb%e5%b1%b1%e5%85%ac%e5%9c%92/"
+          "label": "town.ninomiya.kanagawa.jp",
+          "url": "https://www.town.ninomiya.kanagawa.jp/ninomiya_life/0000001287.html"
         }
       ]
     },
@@ -2551,11 +2619,19 @@
       "name": "岩瀨大町通散步",
       "kind": "address",
       "label": "官方景點頁所列地址",
-      "address": "富山市東岩瀬町",
+      "address": "〒931-8378 富山県富山市岩瀬天神町48（岩瀬カナル会館；岩瀨散步起點）",
       "sources": [
         {
           "label": "岩瀬のまちなみ/岩瀬観光 - 観光スポット | 富山市公式観光サイト",
           "url": "https://www.toyamashi-kankoukyoukai.jp/spot/iwasenomachimami/"
+        },
+        {
+          "label": "toyamashi-kankoukyoukai.jp",
+          "url": "https://www.toyamashi-kankoukyoukai.jp/spot/iwase-kanarukaikan/"
+        },
+        {
+          "label": "city.toyama.lg.jp",
+          "url": "https://www.city.toyama.lg.jp/shisei/shisetsu/1011038/1011039/1011363.html"
         }
       ]
     },
@@ -2817,13 +2893,17 @@
       "name": "馬籠宿",
       "kind": "representative",
       "label": "官方景點頁地圖座標（代表位置）",
-      "latitude": 35.5315174,
-      "longitude": 137.5542421,
-      "address": "岐阜県中津川市馬籠",
+      "latitude": 35.525621,
+      "longitude": 137.566011,
+      "address": "岐阜県中津川市馬籠（馬籠宿觀光街區）",
       "sources": [
         {
           "label": "馬籠宿|観光スポット|岐阜県観光公式サイト 「岐阜の旅ガイド」",
           "url": "https://www.kankou-gifu.jp/spot/detail_1363.html"
+        },
+        {
+          "label": "city.nakatsugawa.lg.jp",
+          "url": "https://www.city.nakatsugawa.lg.jp/soshikikarasagasu/kankoka/5/2/756.html"
         }
       ]
     },
@@ -2927,8 +3007,8 @@
       "name": "半田運河",
       "kind": "representative",
       "label": "官方景點頁地圖座標（代表位置）",
-      "latitude": 34.893054,
-      "longitude": 136.9321423,
+      "latitude": 34.8923707,
+      "longitude": 136.9349821,
       "sources": [
         {
           "label": "蔵のまちのエリア|半田市観光ガイド|半田市観光協会公式サイト",
@@ -2970,11 +3050,23 @@
       "name": "熊野古道馬越峠路線",
       "kind": "address",
       "label": "官方景點頁所列地址",
-      "address": "〒519-3204 三重県北牟婁郡紀北町東長島2410-73",
+      "address": "三重県北牟婁郡紀北町（紀北町側馬越峠登山口，鷲毛バス停附近）",
       "sources": [
         {
           "label": "世界遺産熊野古道「馬越峠」を満喫♪ - きほくのたび",
           "url": "https://kihoku-kanko.com/feature/16086/"
+        },
+        {
+          "label": "kumanokodo-iseji.jp",
+          "url": "https://kumanokodo-iseji.jp/feature/magosekataribe/"
+        },
+        {
+          "label": "kankomie.or.jp",
+          "url": "https://www.kankomie.or.jp/spot/21629"
+        },
+        {
+          "label": "kankomie.or.jp",
+          "url": "https://www.kankomie.or.jp/report/1105"
         }
       ]
     },
@@ -2983,11 +3075,15 @@
       "name": "海津大崎",
       "kind": "address",
       "label": "官方景點頁所列地址",
-      "address": "高島市マキノ町海津",
+      "address": "滋賀県高島市マキノ町海津（海津大崎桜並木口；海津1区バス停から徒歩約2分）",
       "sources": [
         {
           "label": "海津大崎 | 滋賀県観光情報[公式観光サイト]滋賀・びわ湖のすべてがわかる!",
           "url": "https://www.biwako-visitors.jp/spot/detail/869/"
+        },
+        {
+          "label": "takashima-kanko.jp",
+          "url": "https://takashima-kanko.jp/sakura/traffic.html"
         }
       ]
     },
@@ -2996,11 +3092,15 @@
       "name": "安土城跡",
       "kind": "address",
       "label": "官方景點頁所列地址",
-      "address": "近江八幡市安土町下豊浦",
+      "address": "〒521-1311 滋賀県近江八幡市安土町下豊浦6371（安土城址受付）",
       "sources": [
         {
           "label": "安土城跡 | 滋賀県観光情報[公式観光サイト]滋賀・びわ湖のすべてがわかる!",
           "url": "https://www.biwako-visitors.jp/spot/detail/831/"
+        },
+        {
+          "label": "azuchi-nobunaga.com",
+          "url": "https://www.azuchi-nobunaga.com/guide"
         }
       ]
     },
@@ -3112,11 +3212,19 @@
       "name": "大仙陵古墳：從空中看大阪的前方後圓墳",
       "kind": "address",
       "label": "官方景點頁所列地址",
-      "address": "〒590-0802 堺市堺区百舌鳥夕雲町2丁",
+      "address": "〒590-0802 大阪府堺市堺区大仙町7（仁徳天皇陵拝所）",
       "sources": [
         {
           "label": "仁徳天皇陵古墳百科 堺市",
           "url": "https://www.city.sakai.lg.jp/kanko/hakubutsukan/collection/mozukofungun/kofun.html"
+        },
+        {
+          "label": "city.sakai.lg.jp",
+          "url": "https://www.city.sakai.lg.jp/kanko/rekishi/sei/kohun_otozureru/spot.html"
+        },
+        {
+          "label": "mlit.go.jp",
+          "url": "https://www.mlit.go.jp/tagengo-db/R1-00994.html"
         }
       ]
     },
@@ -3211,11 +3319,19 @@
       "name": "御手洗溪谷",
       "kind": "address",
       "label": "官方景點頁所列地址",
-      "address": "〒638-0303 天川村北角",
+      "address": "〒638-0301 奈良県吉野郡天川村川合263-1（天川村総合案内所・みたらい遊歩道起点）",
       "sources": [
         {
           "label": "みたらい渓谷 | 天川村公式サイト(奈良県) 観光ページ",
           "url": "https://www.vill.tenkawa.nara.jp/tourism/spot/5159/"
+        },
+        {
+          "label": "vill.tenkawa.nara.jp",
+          "url": "https://www.vill.tenkawa.nara.jp/tourism/modelcourse/mitarai/"
+        },
+        {
+          "label": "vill.tenkawa.nara.jp",
+          "url": "https://www.vill.tenkawa.nara.jp/tourism/spot/5400/"
         }
       ]
     },
@@ -3254,11 +3370,19 @@
       "name": "湯淺傳統建造物群保存地區散步",
       "kind": "address",
       "label": "官方景點頁所列地址",
-      "address": "〒643-0004 和歌山県有田郡湯浅町湯浅1982番地",
+      "address": "〒643-0004 和歌山県有田郡湯浅町湯浅37（伝建地区休憩所 岡正）",
       "sources": [
         {
           "label": "醸造の香り漂う 伝統的建造物群保存地区 | 湯浅町観光公式ホームページ",
           "url": "https://www.yuasa-kankokyokai.com/article/1172/"
+        },
+        {
+          "label": "town.yuasa.wakayama.jp",
+          "url": "https://www.town.yuasa.wakayama.jp/soshiki/4/3154.html"
+        },
+        {
+          "label": "yuasa-kankokyokai.com",
+          "url": "https://www.yuasa-kankokyokai.com/spot/4533/"
         }
       ]
     },
@@ -3332,8 +3456,7 @@
           "url": "https://www.iwami.gr.jp/2473.htm"
         }
       ],
-      "latitude": 35.587806,
-      "longitude": 134.298849
+      "address": "鳥取県岩美郡岩美町網代（網代港・浦富海岸自然探勝路端點）"
     },
     {
       "id": "guide:32:6",
@@ -3425,13 +3548,19 @@
       "name": "帝釋峽神龍湖",
       "kind": "representative",
       "label": "官方景點頁地圖座標（代表位置）",
-      "latitude": 34.8446657,
-      "longitude": 133.2252882,
-      "address": "広島県庄原市東城町、神石郡神石高原町",
+      "address": "〒729-3602 広島県神石郡神石高原町永野5036番地1（トレイルセンターしんりゅう湖；神龍湖散策起點）",
       "sources": [
         {
           "label": "神龍湖|庄原観光ナビ 【公式】広島県庄原市観光情報サイト",
           "url": "https://www.shobara-info.com/2945"
+        },
+        {
+          "label": "dive-hiroshima.com",
+          "url": "https://dive-hiroshima.com/explore/106/"
+        },
+        {
+          "label": "jinsekigun.jp",
+          "url": "https://www.jinsekigun.jp/site/reiki/reiki_int/reiki_honbun/r076RG00000479.html"
         }
       ]
     },
@@ -3556,11 +3685,19 @@
       "name": "脇町卯建街道",
       "kind": "address",
       "label": "官方景點頁所列地址",
-      "address": "美馬市脇町南町",
+      "address": "〒779-3610 徳島県美馬市脇町大字脇町55（道の駅 藍ランドうだつ；町並駐車場・北側入口）",
       "sources": [
         {
           "label": "脇町うだつの町並み | 徳島県観光情報サイト阿波ナビ",
           "url": "https://www.awanavi.jp/archives/spot/19082"
+        },
+        {
+          "label": "skr.mlit.go.jp",
+          "url": "https://www.skr.mlit.go.jp/road/rstation/eki/to10_udatsu.html"
+        },
+        {
+          "label": "we-love-uchiko.jp",
+          "url": "https://www.we-love-uchiko.jp/faq/"
         }
       ]
     },
@@ -3642,11 +3779,19 @@
       "name": "面河溪",
       "kind": "address",
       "label": "官方景點頁所列地址",
-      "address": "愛媛県上浮穴郡久万高原町若山石鎚国定公園内",
+      "address": "〒791-1710 愛媛県上浮穴郡久万高原町若山650番地1（面河山岳博物館；面河渓入口）",
       "sources": [
         {
           "label": "Omogo Gorge (Omogokei) | Things to Do | Visit Ehime Japan",
           "url": "https://www.visitehimejapan.com/en/things-to-do/spots/0024/"
+        },
+        {
+          "label": "kumakogen.jp",
+          "url": "https://www.kumakogen.jp/site/omogo-sangaku/1637.html"
+        },
+        {
+          "label": "iyokannet.jp",
+          "url": "https://www.iyokannet.jp/spot/423"
         }
       ]
     },
@@ -3670,11 +3815,15 @@
       "name": "八日市・護國街區",
       "kind": "address",
       "label": "官方景點頁所列地址",
-      "address": "愛媛県喜多郡内子町内子 八日市護国地区",
+      "address": "愛媛県喜多郡内子町城廻178（町並駐車場；八日市・護國街區北側入口）",
       "sources": [
         {
           "label": "八日市・護国の町並み | 内子のおすすめ観光スポット | 内子町観光グルメ情報",
           "url": "https://www.we-love-uchiko.jp/spot/preservation_district/"
+        },
+        {
+          "label": "we-love-uchiko.jp",
+          "url": "https://www.we-love-uchiko.jp/faq/"
         }
       ]
     },
@@ -3732,11 +3881,15 @@
       "name": "葛籠梯田",
       "kind": "address",
       "label": "官方景點頁所列地址",
-      "address": "〒839-1413 福岡県うきは市浮羽町新川つづら",
+      "address": "〒839-1413 福岡県うきは市浮羽町新川3110（つづら棚田駐車場）",
       "sources": [
         {
           "label": "つづら棚田(うきは市) | 観光スポット | 【公式】福岡県の観光/旅行情報サイト「クロスロードふくおか」",
           "url": "https://www.crossroadfukuoka.jp/spot/12776"
+        },
+        {
+          "label": "crossroadfukuoka.jp",
+          "url": "https://www.crossroadfukuoka.jp/spot/15541"
         }
       ]
     },
@@ -4079,11 +4232,19 @@
       "name": "沖繩縣平和祈念資料館",
       "kind": "address",
       "label": "官方景點頁所列地址",
-      "address": "〒901-0333 沖縄県糸満市字摩文仁444番地",
+      "address": "〒901-0333 沖縄県糸満市字摩文仁614番地の1",
       "sources": [
         {
           "label": "沖縄県平和祈念資料館 - 沖縄県営平和祈念公園",
           "url": "https://heiwa-irei-okinawa.jp/facility/heiwakinenshiryokan/"
+        },
+        {
+          "label": "peace-museum.okinawa.jp",
+          "url": "https://peace-museum.okinawa.jp/annai/annai/index.html"
+        },
+        {
+          "label": "pref.okinawa.jp",
+          "url": "https://www.pref.okinawa.jp/kensei/kencho/1000011/1017547/1017630.html"
         }
       ]
     },
@@ -4158,7 +4319,7 @@
       "name": "與那國海底地形潛點與「海底城」傳說",
       "kind": "address",
       "label": "官方景點頁所列地址",
-      "address": "沖縄県八重山郡与那国町与那国3984-3",
+      "address": "沖繩縣八重山郡與那國町・新川鼻以南約100米海域的海底遺跡潛點（近似代表位置）",
       "sources": [
         {
           "label": "与那国観光WEB » 与那国ダイビングサービス",
@@ -4167,8 +4328,22 @@
         {
           "label": "官方景點資料",
           "url": "https://www.nationalgeographic.com/history/article/yonaguni-jima-japan-underwater-city"
+        },
+        {
+          "label": "yonaguni.jp",
+          "url": "https://www.yonaguni.jp/iseki/"
+        },
+        {
+          "label": "yonaguniyds.com",
+          "url": "https://yonaguniyds.com/diving/iseki/"
+        },
+        {
+          "label": "divers.world",
+          "url": "https://www.divers.world/ja/divesite/yaeyama-islands/yonaguni-monument/"
         }
-      ]
+      ],
+      "latitude": 24.4355,
+      "longitude": 123.0114
     },
     {
       "id": "castle:himeji",
@@ -5871,13 +6046,17 @@
       "id": "mountain:m095",
       "name": "九重山（久住山）",
       "kind": "representative",
-      "label": "山頂代表點（非登山口）",
-      "latitude": 33.085955,
-      "longitude": 131.249001,
+      "label": "くじゅう連山＜久住山＞ 山頂代表點（非登山口）",
+      "latitude": 33.082187,
+      "longitude": 131.240871,
       "sources": [
         {
-          "label": "官方景點資料",
-          "url": "https://www.gsi.go.jp/"
+          "label": "gsi.go.jp",
+          "url": "https://www.gsi.go.jp/KOKUJYOHO/MOUNTAIN/1003zan20260331.csv"
+        },
+        {
+          "label": "gsi.go.jp",
+          "url": "https://www.gsi.go.jp/kihonjohochousa/kihonjohochousa41139.html"
         }
       ]
     },
@@ -6692,8 +6871,8 @@
       "id": "article:daisen",
       "name": "大仙陵古墳：從空中看大阪的前方後圓墳",
       "kind": "address",
-      "label": "官方景點頁所列地址",
-      "address": "〒590-0802 堺市堺区百舌鳥夕雲町2丁",
+      "label": "百舌鳥古墳群遊客中心（仁德天皇陵拝所東側）",
+      "address": "〒590-0802 堺市堺区百舌鳥夕雲町2-160",
       "sources": [
         {
           "label": "堺市博物館｜仁德天皇陵古墳百科",
@@ -6710,6 +6889,14 @@
         {
           "label": "堺市｜仁德天皇陵古墳",
           "url": "https://www.city.sakai.lg.jp/kanko/sakai/keisho/romann/nintokutenno.html"
+        },
+        {
+          "label": "city.sakai.lg.jp",
+          "url": "https://www.city.sakai.lg.jp/kanko/rekishi/sei/kohun_otozureru/mozukofungun_visitorcenter.html"
+        },
+        {
+          "label": "city.sakai.lg.jp",
+          "url": "https://www.city.sakai.lg.jp/kanko/rekishi/sei/kohun_otozureru/spot.html"
         }
       ]
     },
@@ -6810,8 +6997,8 @@
       "id": "article:izumo",
       "name": "出雲大社",
       "kind": "address",
-      "label": "官方景點頁所列地址",
-      "address": "〒699-0701 島根県出雲市大社町杵築東",
+      "label": "勢溜的大鳥居（出雲大社正門）",
+      "address": "〒699-0701 島根県出雲市大社町杵築東195（勢溜の大鳥居）",
       "sources": [
         {
           "label": "出雲大社官方｜Kamiari Festival",
@@ -6828,6 +7015,14 @@
         {
           "label": "出雲觀光協會｜稲佐之濱",
           "url": "https://www.izumo-kankou.gr.jp/english/4762"
+        },
+        {
+          "label": "izumo-kankou.gr.jp",
+          "url": "https://www.izumo-kankou.gr.jp/676"
+        },
+        {
+          "label": "izumooyashiro.or.jp",
+          "url": "https://izumooyashiro.or.jp/access"
         }
       ]
     },
@@ -6860,8 +7055,8 @@
       "id": "article:oyu",
       "name": "大湯環狀列石：繩文時代的石組與祭祀",
       "kind": "address",
-      "label": "官方景點頁所列地址",
-      "address": "秋田県鹿角市十和田大湯字万座",
+      "label": "大湯ストーンサークル館（遺跡訪客設施）",
+      "address": "〒018-5421 秋田県鹿角市十和田大湯字万座45",
       "sources": [
         {
           "label": "北海道・北東北繩文遺跡群世界遺產官方網站｜大湯環状列石",
@@ -6870,6 +7065,10 @@
         {
           "label": "鹿角市文化財・世界遺產課／大湯石環館｜大湯環状列石とは",
           "url": "https://www.city.kazuno.lg.jp/soshiki/bunkazai_sekai-isan/oyustonecirclekan/gyomu/1/1/2188.html"
+        },
+        {
+          "label": "jomon-japan.jp",
+          "url": "https://jomon-japan.jp/en/learn/jomon-sites/oyu"
         }
       ]
     },
@@ -7386,18 +7585,26 @@
     {
       "id": "heritage-component:972:2",
       "name": "齋場御嶽",
-      "kind": "representative",
-      "label": "南城市觀光頁地圖代表點（非入口）",
-      "latitude": 26.173179597752405,
-      "longitude": 127.82488125077836,
+      "kind": "entrance",
+      "label": "緑の館・セーファ入口施設代表點（非精測門口）",
+      "latitude": 26.172304,
+      "longitude": 127.825081,
       "sources": [
         {
-          "label": "UNESCO官方世界遺產名錄",
-          "url": "https://whc.unesco.org/en/list/972/"
+          "label": "whc.unesco.org",
+          "url": "https://whc.unesco.org/en/list/972/maps/"
         },
         {
           "label": "UNESCO官方構成地點GeoJSON（CC BY-SA 4.0）",
           "url": "https://data.unesco.org/api/explore/v2.1/catalog/datasets/whc001/exports/geojson/?lang=en&timezone=UTC"
+        },
+        {
+          "label": "nlftp.mlit.go.jp",
+          "url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-A34-2022.html"
+        },
+        {
+          "label": "UNESCO官方世界遺產名錄",
+          "url": "https://whc.unesco.org/en/list/972/"
         },
         {
           "label": "UNESCO GeoJSON資料集與授權說明",
@@ -7408,14 +7615,31 @@
           "url": "https://creativecommons.org/licenses/by-sa/4.0/"
         },
         {
-          "label": "首里城公園官方交通與訪客資料",
-          "url": "https://oki-park.jp/shurijo/access/"
+          "label": "sefa.okinawa",
+          "url": "https://sefa.okinawa/access/"
+        },
+        {
+          "label": "sefa.okinawa",
+          "url": "https://sefa.okinawa/map/"
+        },
+        {
+          "label": "sefa.okinawa",
+          "url": "https://sefa.okinawa/pdf/2025_001.pdf"
         },
         {
           "label": "南城市觀光入口・齋場御嶽地圖",
           "url": "https://www.kankou-nanjo.okinawa/bunka/200/"
+        },
+        {
+          "label": "data.bodik.jp",
+          "url": "https://data.bodik.jp/ja/dataset/87602b2e-08bb-40cc-8cc4-9eae7dee01c9"
+        },
+        {
+          "label": "data.bodik.jp",
+          "url": "https://data.bodik.jp/ja/dataset/87602b2e-08bb-40cc-8cc4-9eae7dee01c9/resource/6a14cc2c-39c9-4516-837c-b29ceed00d6f/download"
         }
-      ]
+      ],
+      "address": "沖縄県南城市知念久手堅270-1"
     },
     {
       "id": "heritage-component:1142:1",

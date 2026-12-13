@@ -218,12 +218,24 @@ export function mountHistory(root: HTMLElement): void {
         </details>
       </aside>
     </div>
-  </section>`;
+	  </section>`;
 
-  const get=<T extends Element>(selector:string):T=>root.querySelector<T>(selector)!;
-  const svg=get<SVGSVGElement>('#hm-interactive-map'),world=get<SVGGElement>('.hm-world');
-  const frame=get<HTMLElement>('.hm-map-frame'),fullscreen=get<HTMLButtonElement>('.wh-fullscreen'),eraSlices=get<SVGGElement>('.hm-slices');
-  const range=get<HTMLInputElement>('.hm-year-range'),output=get<HTMLOutputElement>('.hm-year-output');
+	  const get=<T extends Element>(selector:string):T=>root.querySelector<T>(selector)!;
+	  const roadKey=get<HTMLElement>('.hm-road-key');
+	  for(const [index,item] of Array.from(roadKey.querySelectorAll<HTMLElement>('.hm-road-key-item')).entries()){
+	    const group=ROAD_GROUPS[index];
+	    if(!group)continue;
+	    const button=document.createElement('button');
+	    button.type='button';button.className='hm-road-key-item';button.dataset.roadFilter=group.key;
+	    button.setAttribute('aria-pressed','false');button.setAttribute('aria-label',`只顯示${group.label}`);
+	    const swatch=item.querySelector('i');
+	    if(swatch)button.append(swatch.cloneNode(true));
+	    button.append(document.createTextNode(group.label));
+	    item.replaceWith(button);
+	  }
+	  const svg=get<SVGSVGElement>('#hm-interactive-map'),world=get<SVGGElement>('.hm-world');
+	  const frame=get<HTMLElement>('.hm-map-frame'),fullscreen=get<HTMLButtonElement>('.wh-fullscreen'),eraSlices=get<SVGGElement>('.hm-slices');
+	  const range=get<HTMLInputElement>('.hm-year-range'),output=get<HTMLOutputElement>('.hm-year-output');
   const status=get<HTMLElement>('.hm-timeline-status');
   const boundaryToggle=get<HTMLInputElement>('[data-boundary-layer]'),labelToggle=get<HTMLInputElement>('[data-label-layer]'),domainToggle=get<HTMLInputElement>('[data-domain-layer]');
   const oldGroup=get<SVGGElement>('.hm-old-layer'),domainGroup=get<SVGGElement>('.hm-domain-layer');
@@ -235,10 +247,11 @@ export function mountHistory(root: HTMLElement): void {
   const staticGroups=new Map<string,SVGGElement>(),staticShapes=new Map<string,SVGGElement>(),staticNames=new Map<string,SVGGElement>();
   for(const slice of SLICES.filter(item=>['1868','1920','1950','2000'].includes(item.key))){staticGroups.set(slice.key,get<SVGGElement>(`.hm-static-${slice.key}`));staticShapes.set(slice.key,staticGroups.get(slice.key)!.querySelector<SVGGElement>('.hm-static-shapes')!);staticNames.set(slice.key,staticGroups.get(slice.key)!.querySelector<SVGGElement>('.hm-static-names')!);}
 	  const oldLabels:SVGTextElement[]=[],domainLabels:SVGTextElement[]=[],currentLabels:SVGTextElement[]=[],staticLabels=new Map<string,SVGTextElement[]>(SLICES.map(s=>[s.key,[]]));
-  const controller=new AbortController();
-  let view:'history'|'roads'='history';
-  let selected=0,currentReady=false,currentFailed=false,domainLoading=false,domainReady=false,oldReady=false,oldFailed=false,width=0,height=0,minK=0,layoutFrame=0;
-  let paintFrame=0,pendingView:AtlasView|null=null;
+	  const controller=new AbortController();
+	  let view:'history'|'roads'='history';
+	  let selected=0,currentReady=false,currentFailed=false,domainLoading=false,domainReady=false,oldReady=false,oldFailed=false,width=0,height=0,minK=0,layoutFrame=0;
+	  let selectedRoad:string|null=null;
+	  let paintFrame=0,pendingView:AtlasView|null=null;
   const viewport=bindAtlasViewport(svg,{extent:{width:960,height:960},onChange:paint,onCommit:next=>{if(paintFrame){window.cancelAnimationFrame(paintFrame);paintFrame=0;pendingView=null;draw(next);}else updateLabels(next.k);}});
   function draw(next:AtlasView):void {const tx=width/2-next.cx*next.k,ty=height/2-next.cy*next.k;world.setAttribute('transform',`matrix(${next.k} 0 0 ${next.k} ${tx} ${ty})`);updateLabels(next.k);}
   function paint(next:AtlasView,continuous=false):void {if(!continuous){if(paintFrame)window.cancelAnimationFrame(paintFrame);paintFrame=0;pendingView=null;draw(next);return;}pendingView=next;if(!paintFrame)paintFrame=window.requestAnimationFrame(()=>{paintFrame=0;const latest=pendingView;pendingView=null;if(latest)draw(latest);});}
@@ -247,7 +260,8 @@ export function mountHistory(root: HTMLElement): void {
   function updateLabels(k=viewport.getView().k):void {
     const key=SLICES[selected].key,zoom=k/Math.max(minK,.001),candidates:SVGTextElement[]=[];
 	    if(labelToggle.checked){if((view==='roads'||key==='bakumatsu')&&oldReady)candidates.push(...oldLabels);if(view==='history'&&key==='2019'&&currentReady)candidates.push(...currentLabels);if(view==='history')candidates.push(...(staticLabels.get(key)||[]));if(view==='history'&&key==='1868'&&domainReady&&domainToggle.checked&&zoom>=2.2)candidates.push(...domainLabels);}
-    const keyOf=(label:SVGTextElement)=>`${label.dataset.slice||label.classList.contains('hm-current-label')?'current':''}-${label.dataset.code||label.dataset.index||label.dataset.name}`;
+	    if(view==='roads'&&selectedRoad!==null){for(let i=candidates.length-1;i>=0;i--){const label=candidates[i];if(label.classList.contains('hm-old-label')&&ROAD_BY_KUNI.get(label.dataset.name||'')?.key!==selectedRoad)candidates.splice(i,1);}}
+	    const keyOf=(label:SVGTextElement)=>`${label.dataset.slice||label.classList.contains('hm-current-label')?'current':''}-${label.dataset.code||label.dataset.index||label.dataset.name}`;
     const boxes=candidates.map(label=>{const x=Number(label.getAttribute('x'))*k,y=Number(label.getAttribute('y'))*k,w=Array.from(label.textContent||'').length*PREFECTURE_LABEL_FONT*1.25;return{code:keyOf(label),left:x-w/2,top:y-PREFECTURE_LABEL_FONT*.72,right:x+w/2,bottom:y+PREFECTURE_LABEL_FONT*.72};});
 	    const visible=visibleMapLabels(boxes,null),all=[...oldLabels,...domainLabels,...currentLabels,...Array.from(staticLabels.values()).flat()];
     for(const label of all){label.style.fontSize=`${PREFECTURE_LABEL_FONT/k}px`;label.style.strokeWidth=`${1.7/k}px`;label.style.display=visible.has(keyOf(label))?'':'none';}
@@ -256,14 +270,15 @@ export function mountHistory(root: HTMLElement): void {
   function updateSlice():void {
     const slice=SLICES[selected],key=slice.key,roads=view==='roads';
     range.value=String(selected);range.disabled=roads;output.value=roads?'五畿七道':slice.label;output.textContent=roads?'五畿七道':slice.label;
-    root.querySelectorAll<HTMLButtonElement>('[data-year]').forEach(button=>button.setAttribute('aria-pressed',String(!roads&&button.dataset.year===key)));
-    root.querySelectorAll<HTMLButtonElement>('[data-map-view]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.mapView===view)));
-	    get<HTMLElement>('.hm-roads').hidden=!roads;
+	    root.querySelectorAll<HTMLButtonElement>('[data-year]').forEach(button=>button.setAttribute('aria-pressed',String(!roads&&button.dataset.year===key)));
+	    root.querySelectorAll<HTMLButtonElement>('[data-map-view]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.mapView===view)));
+	    root.querySelectorAll<HTMLButtonElement>('[data-road-filter]').forEach(button=>button.setAttribute('aria-pressed',String(roads&&button.dataset.roadFilter===selectedRoad)));
+		    get<HTMLElement>('.hm-roads').hidden=!roads;
 	    get<HTMLElement>('.hm-road-key').hidden=!roads;
     get<HTMLElement>('.hm-history-legend').hidden=roads;
     get<HTMLElement>('.hm-roads-legend').hidden=!roads;
     oldGroup.style.display=(roads||key==='bakumatsu')&&oldReady?'':'none';
-    for(const path of Array.from(oldShapes.querySelectorAll<SVGPathElement>('.hm-old-boundary,.hm-old-underlays path'))){const name=path.dataset.kuni||path.dataset.name||'';path.setAttribute('fill',roads?historicFill(name):keyColor(name));}
+	    for(const path of Array.from(oldShapes.querySelectorAll<SVGPathElement>('.hm-old-boundary,.hm-old-underlays path'))){const name=path.dataset.kuni||path.dataset.name||'';path.setAttribute('fill',roads?historicFill(name):keyColor(name));path.style.display=!roads||selectedRoad===null||ROAD_BY_KUNI.get(name)?.key===selectedRoad?'':'none';}
     for(const [name,group] of staticGroups)group.style.display=!roads&&name===key?'':'none';
     currentGroup.style.display=!roads&&key==='2019'&&currentReady?'':'none';
     currentOkinawaGroup.style.display=!roads&&key==='2019'&&currentReady?'':'none';
@@ -274,14 +289,16 @@ export function mountHistory(root: HTMLElement): void {
     eraSlices.classList.toggle('hm-boundaries-hidden',!boundaryToggle.checked);
     eraSlices.classList.toggle('hm-labels-hidden',!labelToggle.checked);
     svg.setAttribute('aria-label',roads?'五畿七道分區互動地圖':'日本歷史疆界互動地圖');
-    status.textContent=roads?(oldFailed?'五畿七道資料載入失敗。':'五畿七道：同道同色，深色國界；不含北海道。按年份返回疆界圖。'):statusText(key);
-    updateLabels();
-  }
-  function select(index:number):void {view='history';selected=Math.max(0,Math.min(SLICES.length-1,Math.round(index)));updateSlice();}
-  range.addEventListener('input',()=>{if(view==='roads'){range.value=String(selected);return;}select(Number(range.value));});root.querySelectorAll<HTMLButtonElement>('[data-year]').forEach(button=>button.addEventListener('click',()=>select(SLICES.findIndex(s=>s.key===button.dataset.year))));
-  root.querySelector<HTMLButtonElement>('[data-map-view="roads"]')!.addEventListener('click',()=>{view='roads';updateSlice();});
-  boundaryToggle.addEventListener('change',updateSlice);labelToggle.addEventListener('change',updateSlice);domainToggle.addEventListener('change',()=>{updateSlice();if(domainToggle.checked&&!domainReady&&!domainLoading)void loadDomains();});
-  get<HTMLButtonElement>('.hm-zoom-in').addEventListener('click',()=>viewport.zoomBy(1.35));get<HTMLButtonElement>('.hm-zoom-out').addEventListener('click',()=>viewport.zoomBy(1/1.35));
+	    const selectedRoadGroup=ROAD_GROUPS.find(group=>group.key===selectedRoad);
+	    status.textContent=roads?(oldFailed?'五畿七道資料載入失敗。':selectedRoadGroup?`只顯示${selectedRoadGroup.label}（${selectedRoadGroup.subtitle}）；再按該道顯示全部。不含北海道。`:'五畿七道：同道同色，深色國界；點選道名只看該道，再按一次顯示全部。不含北海道。'):statusText(key);
+	    updateLabels();
+	  }
+	  function select(index:number):void {view='history';selectedRoad=null;selected=Math.max(0,Math.min(SLICES.length-1,Math.round(index)));updateSlice();}
+	  range.addEventListener('input',()=>{if(view==='roads'){range.value=String(selected);return;}select(Number(range.value));});root.querySelectorAll<HTMLButtonElement>('[data-year]').forEach(button=>button.addEventListener('click',()=>select(SLICES.findIndex(s=>s.key===button.dataset.year))));
+	  root.querySelector<HTMLButtonElement>('[data-map-view="roads"]')!.addEventListener('click',()=>{view='roads';updateSlice();});
+	  boundaryToggle.addEventListener('change',updateSlice);labelToggle.addEventListener('change',updateSlice);domainToggle.addEventListener('change',()=>{updateSlice();if(domainToggle.checked&&!domainReady&&!domainLoading)void loadDomains();});
+	  root.querySelectorAll<HTMLButtonElement>('[data-road-filter]').forEach(button=>button.addEventListener('click',()=>{if(view!=='roads')return;selectedRoad=selectedRoad===button.dataset.roadFilter?null:button.dataset.roadFilter??null;updateSlice();}));
+	  get<HTMLButtonElement>('.hm-zoom-in').addEventListener('click',()=>viewport.zoomBy(1.35));get<HTMLButtonElement>('.hm-zoom-out').addEventListener('click',()=>viewport.zoomBy(1/1.35));
   root.querySelectorAll<SVGGElement>('.hm-prefecture').forEach(group=>{group.addEventListener('click',()=>{const pref=PREFECTURES.find(item=>item.code===group.dataset.code);if(pref)status.textContent=`都道府縣：${pref.zh}。`;});group.addEventListener('keydown',event=>{if((event as KeyboardEvent).key==='Enter'||(event as KeyboardEvent).key===' '){event.preventDefault();group.dispatchEvent(new MouseEvent('click',{bubbles:true}));}});});
   for(const group of [...Array.from(staticGroups.values()),oldGroup,currentGroup])group.addEventListener('click',event=>{const target=event.target as SVGElement,name=target.dataset.name;if(name)status.textContent=`${SLICES[selected].label}・${name}`;});
   async function loadCurrent():Promise<void>{

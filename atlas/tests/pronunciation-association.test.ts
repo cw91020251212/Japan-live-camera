@@ -52,7 +52,8 @@ describe('county and article pronunciation association', () => {
         expect(player.parentElement).toBe(link.parentElement);
         expect(row.querySelectorAll('button')).toHaveLength(1);
         expect(link.querySelector('[lang="ja"]')?.textContent).toBe(pref.ja === pref.zh ? sample.kana : `${sample.ja}・${sample.kana}`);
-        expect(player.nextElementSibling?.className).toBe('prefecture-chevron');
+        expect(link.querySelector('.prefecture-chevron')).not.toBeNull();
+        expect(player.nextElementSibling).toBeNull();
       }
       if (index < CHAPTERS.length - 1) root.querySelector<HTMLButtonElement>('[data-chapter-next]')!.click();
     }

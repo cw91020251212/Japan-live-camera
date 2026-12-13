@@ -1,10 +1,42 @@
 import L from 'leaflet';
 // @ts-ignore JSON data is resolved by Vite.
 import records from '../data/camera-verified-locations.json';
+import sourcesRaw from '../docs/camera-location-sources.json?raw';
+import { escapeHtml } from './ui';
 import './camera-verified-locations.css';
 
 /** Verified subject/site locations, never inferred camera installation positions. */
 export type VerifiedLocation = { ids: string[]; latitude: number; longitude: number; label: string };
+type LocationSource = { ids: string[]; latitude?: number; longitude?: number; label?: string; address?: string; coordinateSource?: string; coordinateSources?: string[]; cameraPage?: string };
+const locationSources: LocationSource[] = JSON.parse(sourcesRaw);
+
+export function sourcesFor(location: VerifiedLocation): LocationSource | undefined {
+  const ids = new Set(location.ids);
+  const matches = locationSources.filter(item => Array.isArray(item.ids) && item.ids.length > 0
+    && item.ids.every(id => ids.has(id))
+    && item.label === location.label && item.latitude === location.latitude && item.longitude === location.longitude);
+  const coveredIds = new Set(matches.flatMap(item => item.ids));
+  if (!matches.length || location.ids.some(id => !coveredIds.has(id))) return undefined;
+  const coordinateSources = [...new Set(matches.flatMap(item => [
+    ...(item.coordinateSources ?? []), ...(item.coordinateSource ? [item.coordinateSource] : []),
+  ]))];
+  const addresses = [...new Set(matches.map(item => item.address).filter((value): value is string => Boolean(value?.trim())))];
+  const cameraPages = [...new Set(matches.map(item => item.cameraPage).filter((value): value is string => Boolean(value?.trim())))];
+  return {
+    ids: [...location.ids], latitude: location.latitude, longitude: location.longitude, label: location.label,
+    ...(addresses.length === 1 ? { address: addresses[0] } : {}), coordinateSources,
+    ...(cameraPages.length === 1 ? { cameraPage: cameraPages[0] } : {}),
+  };
+}
+
+function popupMarkup(location: VerifiedLocation): string {
+  const source = sourcesFor(location);
+  const urls = [...(source?.coordinateSources ?? []), ...(source?.coordinateSource ? [source.coordinateSource] : [])]
+    .filter((url, index, all) => /^https:\/\//.test(url) && all.indexOf(url) === index);
+  const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${location.latitude},${location.longitude}`)}`;
+  const sourceMarkup = urls.map((url, index) => `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">座標來源 ${index + 1}</a>`).join(' · ');
+  return `<div class="ma-verified-location-popup"><strong>${escapeHtml(location.label)}</strong><p>地點座標（非鏡頭安裝位置）：${location.latitude.toFixed(5)}, ${location.longitude.toFixed(5)}${source?.address ? `<br>${escapeHtml(source.address)}` : ''}</p><p><a href="${escapeHtml(mapUrl)}" target="_blank" rel="noopener noreferrer">Google 地圖 ↗</a>${sourceMarkup ? ` · ${sourceMarkup}` : ''}</p></div>`;
+}
 export function verifiedLocationFor(id: string, data: unknown = records): VerifiedLocation | null {
   if (!Array.isArray(data)) return null;
   const matches = data.filter((record): record is VerifiedLocation => Boolean(record
@@ -24,5 +56,6 @@ export function highlightVerifiedLocation(map: L.Map, location: VerifiedLocation
     icon: L.divIcon({ className: 'ma-verified-location-marker', html: '<span aria-hidden="true">＋</span>', iconSize: [56, 56], iconAnchor: [28, 28] }),
   }).addTo(map);
   marker.getElement()?.setAttribute('aria-label', `地點：${location.label}；非鏡頭安裝位置。按 Escape 返回本組鏡頭。`);
+  marker.bindPopup(popupMarkup(location), { maxWidth: 300 });
   return marker;
 }

@@ -1266,8 +1266,8 @@ export const JAPAN_100_MOUNTAINS: readonly JapaneseMountain[] = [
     "region": "九州",
     "prefecture": "大分縣",
     "heightMeters": 1791,
-    "latitude": 33.085955,
-    "longitude": 131.249001,
+    "latitude": 33.082187,
+    "longitude": 131.240871,
     "videoId": "FIFzQ5-tc30",
     "videoTitle": "【日本縦走22-24日目】九州編《13》ご褒美があるから頑張れる！くじゅう連山の山々と人の優しさに幸せと有り難さを噛み締めた日"
   },

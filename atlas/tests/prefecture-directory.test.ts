@@ -25,6 +25,12 @@ describe('seven north-to-south prefecture chapters',()=>{
   expect(seen).toEqual(PREFECTURES.map(p=>p.code));expect(new Set(seen).size).toBe(47);
   expect(next().disabled).toBe(true);expect(root.querySelector('img,.region-card,[data-view]')).toBeNull();
  });
+ it('makes each right arrow part of its prefecture destination link',()=>{
+  const link=links()[0],arrow=link.querySelector<HTMLElement>('.prefecture-chevron')!,received=vi.fn((event:Event)=>event.preventDefault());
+  expect(arrow.closest('a')).toBe(link);expect(new URL(link.href).pathname).toBe('/places/01');
+  link.addEventListener('click',received);arrow.querySelector('svg')!.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true}));
+  expect(received).toHaveBeenCalledOnce();
+ });
  it('starts north, bounds navigation, pushes the URL and restores keyboard focus without scroll',()=>{
   expect(prev().disabled).toBe(true);expect(root.querySelector<HTMLDetailsElement>('details')!.open).toBe(false);expect(root.querySelector('.prefecture-list')!.nextElementSibling?.classList.contains('directory-clear')).toBe(true);expect(root.querySelectorAll('.prefecture-code')).toHaveLength(0);expect(root.querySelectorAll('.prefecture-name [lang="ja"]')).toHaveLength(7);const focus=vi.spyOn(HTMLElement.prototype,'focus');next().click();
   expect(location.search).toBe('?area=kanto');expect(location.hash).toBe('#regions');expect(focus).toHaveBeenLastCalledWith({preventScroll:true});expect(document.activeElement).toBe(links()[0]);

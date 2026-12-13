@@ -62,14 +62,14 @@ export function mountPrefectureDirectory(container:HTMLElement){
     container.querySelector<HTMLDetailsElement>('details')!.open=!!query.trim();
     prev.disabled=index===0;next.disabled=index===CHAPTERS.length-1;
     stopPronunciationWithin(list);
-    list.innerHTML=matches.map(p=>`<li><a href="/places/${p.code}?${esc(new URLSearchParams({area,...(query.trim()?{find:query}: {})}).toString())}"><span class="prefecture-name"><strong>${esc(p.zh)}</strong></span></a><span class="prefecture-chevron" aria-hidden="true">${icon('right',20)}</span></li>`).join('');
+    list.innerHTML=matches.map(p=>`<li><a class="prefecture-link" href="/places/${p.code}?${esc(new URLSearchParams({area,...(query.trim()?{find:query}: {})}).toString())}"><span class="prefecture-name"><strong>${esc(p.zh)}</strong></span><span class="prefecture-chevron" aria-hidden="true">${icon('right',20)}</span></a></li>`).join('');
     matches.forEach((p,index)=>{
       const row=list.children[index] as HTMLElement;
       const sample=getPrefecturePronunciation(p.code);
       if(!sample)return;
       row.querySelector('.prefecture-name')!.append(createJapaneseReading(sample,p.zh));
       const player=createPronunciationPlayer(sample);
-      if(player){player.classList.add('pronunciation-compact');row.querySelector('.prefecture-chevron')!.before(player);}
+      if(player){player.classList.add('pronunciation-compact');row.append(player);}
     });
     if(!matches.length)list.innerHTML='<li class="directory-empty">找不到相符縣名。試試「東京」或「沖繩」。</li>';
     const textSearch=container.querySelector<HTMLAnchorElement>('.directory-text-search')!;

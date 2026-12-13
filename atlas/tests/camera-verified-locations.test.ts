@@ -2,7 +2,7 @@
 import L from 'leaflet';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { mountMap } from '../src/map-page';
-import { verifiedLocationFor } from '../src/camera-verified-locations';
+import { sourcesFor, verifiedLocationFor } from '../src/camera-verified-locations';
 import type { Camera } from '../src/classify';
 
 vi.hoisted(() => Object.defineProperty(SVGSVGElement.prototype, 'createSVGRect', { configurable: true, value: () => ({}) }));
@@ -36,6 +36,19 @@ describe('verified subject locations only', () => {
     const valid = { ids: ['a'], latitude: 35, longitude: 139, label: '地點' };
     expect(verifiedLocationFor('a', [valid])).toEqual(valid);
     for (const data of [null, [], [{ ...valid, latitude: NaN }], [{ ...valid, longitude: 181 }], [{ ...valid, label: '' }], [valid, valid]]) expect(verifiedLocationFor('a', data)).toBeNull();
+  });
+  it('merges individually recorded source rows only when all grouped cameras share exact site coordinates', () => {
+    const kyotoStation = {
+      ids: [
+        '35.021279,135.755635:【LIVE】京都駅八条口タクシー乗り場ライブ中継カメラ（京都市観光協会公式）／Kyoto Station Hachijo Taxi Staiotn, Kyoto Live camera - YouTube',
+        '35.021279,135.755635:【LIVE】京都駅前バス乗り場ライブカメラ（京都市観光協会公式）／Kyoto Station Bus Terminal, Kyoto Live camera - YouTube',
+        '35.021279,135.755635:【LIVE】🚅🇯🇵 京都駅 鉄道ライブカメラ JR東海 東海道新幹線カメラ 京都ライブカメラ ドクターイエローライブカメラ - YouTube',
+      ], latitude: 34.9854583, longitude: 135.7577556, label: '京都駅（八条口・站前巴士及站內新幹線視角；單一站區代表點）',
+    };
+    const source = sourcesFor(kyotoStation);
+    expect(source?.ids).toHaveLength(3);
+    expect(source?.coordinateSources).toContain('https://ja.wikipedia.org/wiki/%E4%BA%AC%E9%83%BD%E9%A7%85');
+    expect(sourcesFor({ ...kyotoStation, longitude: 135.7 })).toBeUndefined();
   });
   it('never moves on group click and adds only one optional verified row button', () => {
     const view = vi.spyOn(map, 'setView'), fit = vi.spyOn(map, 'fitBounds');

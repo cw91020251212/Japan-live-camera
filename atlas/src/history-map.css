@@ -68,7 +68,9 @@
 .hm-year-range:disabled{opacity:.35;cursor:not-allowed}
 .hm-road-key[hidden]{display:none}
 .hm-road-key{flex:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px 8px;padding:7px 10px;background:#f8f6ef;border-top:1px solid #c0d0c6;color:#263b38}
-.hm-road-key-item{display:flex;align-items:center;gap:6px;min-width:0;font:650 14px/1.25 system-ui,sans-serif;white-space:nowrap}
+.hm-road-key-item{display:flex;align-items:center;gap:6px;min-width:0;min-height:44px;padding:4px 6px;border:1px solid #b8c8be;border-radius:5px;background:#fff;color:#263b38;font:650 14px/1.25 system-ui,sans-serif;text-align:left;white-space:nowrap;cursor:pointer;touch-action:manipulation}
+.hm-road-key-item[aria-pressed="true"]{border-color:#263b38;box-shadow:inset 0 0 0 1px #263b38;background:#edf3ef}
+.hm-road-key-item:hover{background:#e8f0eb}
 .hm-road-key-item i{flex:none;width:16px;height:16px;border:1px solid #34463f;border-radius:2px;background:var(--road-color)}
 .hm-map-frame.is-fullscreen .hm-road-key{padding-bottom:max(7px,env(safe-area-inset-bottom))}
 .hm-roads[hidden],.hm-legend span[hidden]{display:none}

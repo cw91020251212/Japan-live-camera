@@ -159,6 +159,29 @@ describe('Japan historical map slices and five-capitals/seven-circuits overlay',
     expect(root.querySelector<HTMLElement>('.hm-road-key')?.hidden).toBe(true);
   });
 
+  it('filters the road map to one accessible legend-button selection and restores every route on repeat',async()=>{
+    await waitForLayers();
+    root.querySelector<HTMLButtonElement>('[data-map-view="roads"]')!.click();
+    const buttons=Array.from(root.querySelectorAll<HTMLButtonElement>('.hm-road-key-item'));
+    expect(buttons).toHaveLength(8);
+    expect(buttons.every(button=>button.type==='button'&&button.getAttribute('aria-pressed')==='false')).toBe(true);
+    const tokaido=buttons.find(button=>button.dataset.roadFilter==='tokaido')!;
+    const members=new Set(['伊賀','伊勢','志摩','尾張','三河','遠江','駿河','伊豆','甲斐','相模','武蔵','安房','上総','下総','常陸']);
+    tokaido.click();
+    expect(tokaido.getAttribute('aria-pressed')).toBe('true');
+    expect(root.querySelector('.hm-timeline-status')?.textContent).toContain('只顯示東海道');
+    const shapes=Array.from(root.querySelectorAll<SVGPathElement>('.hm-old-boundary'));
+    expect(shapes.filter(path=>path.style.display!=='none')).toHaveLength(15);
+    for(const path of shapes)expect(path.style.display).toBe(members.has(path.dataset.name||'')?'':'none');
+    const labels=Array.from(root.querySelectorAll<SVGTextElement>('.hm-old-label'));
+    expect(labels.filter(label=>!members.has(label.dataset.name||'')).every(label=>label.style.display==='none')).toBe(true);
+    expect(root.querySelector('.hm-map-frame .wh-fullscreen')?.getAttribute('aria-label')).toBe('全螢幕');
+    tokaido.click();
+    expect(buttons.every(button=>button.getAttribute('aria-pressed')==='false')).toBe(true);
+    expect(shapes.every(path=>path.style.display==='')).toBe(true);
+    expect(root.querySelector('.hm-timeline-status')?.textContent).toContain('再按一次顯示全部');
+  });
+
   it('credits actual data dates, full-country coverage, old-country exclusions, and the 1886 licensing decision',()=>{
     const sources=root.querySelector('.hm-sources')!.textContent!;
     expect(sources).toContain('1886年切片省略');
