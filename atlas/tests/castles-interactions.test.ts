@@ -38,7 +38,14 @@ describe('名城互動地圖與人物',()=>{
     expect(boundaries.every(path=>path.getAttribute('stroke')==='#000000')).toBe(true);
     expect(boundaries.every(path=>path.getAttribute('stroke-width')==='0.4')).toBe(true);
     expect(root.querySelector('.castle-map .leaflet-tile')).toBeNull();
+    expect(root.querySelector('.castle-map-help')).toBeNull();
     expect(root.querySelector('.castle-map-credit')?.textContent).toContain('國土交通省');
+    const readingNote=root.querySelector<HTMLDetailsElement>('.castle-reading-note')!;
+    expect(readingNote.open).toBe(false);
+    expect(readingNote.querySelector('summary')?.textContent).toContain('城主不一定等於住過');
+    expect(readingNote.textContent).toContain('只有來源記載居城或實際居住');
+    readingNote.querySelector('summary')!.dispatchEvent(new MouseEvent('click',{bubbles:true}));
+    expect(readingNote.open).toBe(true);
     expect(cluster().getLayers()).toHaveLength(16);
     expect(cluster().getLayers().every((layer:L.Layer)=>{const icon=(layer as L.Marker).options.icon;return icon instanceof L.DivIcon&&typeof icon.options.html==='string'&&icon.options.html.includes('cm-marker-dot');})).toBe(true);
     expect(root.querySelectorAll('.castle-picker-option')).toHaveLength(16);

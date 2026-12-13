@@ -53,10 +53,15 @@
   border-radius: 6px;
   background: #f3f5ef;
 }
-.castle-reading-note h2 {
-  margin: 0 0 4px;
+.castle-reading-note summary {
+  box-sizing: border-box;
+  min-height: 44px;
+  margin: 0;
+  padding: 9px 0;
   font: 700 1.1rem/1.45 var(--serif, serif);
+  cursor: pointer;
 }
+.castle-reading-note:not([open]) { padding: 4px 12px; }
 .castle-reading-note p {
   margin: 4px 0 12px;
   color: #405248;
