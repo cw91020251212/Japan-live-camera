@@ -610,6 +610,9 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
         locate.addEventListener('click', () => showGroupLocation(location, row));
         row.append(locate);
       }
+      const fullDetails=button('查看完整鏡頭資料','ma-button ma-cluster-detail');
+      fullDetails.addEventListener('click',()=>selectCamera(camera,true));
+      row.append(fullDetails);
       list.append(row);
     }
     groupPanel.append(header, note);
@@ -693,7 +696,29 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
       iconSize: [38, 38], iconAnchor: [19, 19],
     });
   }
-  function selectCamera(camera: Camera, locate = true, syncUrl = true): void {
+  function markerSummary(camera:Camera,number:string,members:Camera[],openDetails:()=>void):HTMLElement{
+    const summary=el('article','ma-pin-summary');
+    summary.append(el('p','ma-pin-number',`#${number} · LIVE CAM`),el('h3','ma-pin-place',camera.place||camera.name));
+    if(camera.name!==camera.place)summary.append(el('p','ma-pin-camera-name',camera.name));
+    summary.append(el('p','ma-pin-meta',members.length>1?`此固定座標有 ${members.length} 個鏡頭`:`${camera.prefectureZh} · ${categories[camera.category]} · ${kindNames[camera.kind]}`));
+    if(members.length===1)summary.append(el('p','ma-pin-provider',`提供機構：${camera.provider.trim()||'來源未提供'}`));
+    const action=button(members.length>1?'選擇同座標鏡頭':'查看完整鏡頭資料','ma-button ma-pin-open-details');
+    action.addEventListener('click',event=>{event.stopPropagation();openDetails();});summary.append(action);
+    return summary;
+  }
+  function returnToCameraPin(camera:Camera):void{
+    if(!map)return;
+    closeGroup(false);stopMedia();selected=camera;updateUrl(camera.id);rememberSelection(camera.id);
+    card.hidden=true;drawer.hidden=true;listToggle.setAttribute('aria-expanded','false');closeSmallSheet();
+    for(const marker of new Set(markers.values())){
+      const active=marker===markers.get(camera.id);marker.getElement()?.classList.toggle('ma-marker-selected',active);
+      marker.getElement()?.setAttribute('aria-label',`${active?'已選取：':'選取位置：'}${marker.options.title}`);
+    }
+    sizePage();map.setView([camera.latitude,camera.longitude],Math.max(map.getZoom(),14),{animate:false});
+    const marker=markers.get(camera.id);marker?.openPopup();marker?.getElement()?.focus({preventScroll:true});
+    renderResults();scheduleSize();
+  }
+  function selectCamera(camera: Camera, locate = true, syncUrl = true, showDetails = true): void {
     if (!alive || !visibleCameras.some((item) => item.id === camera.id)) return;
     closeGroup(false);
     selected = camera;
@@ -706,11 +731,12 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
       marker.getElement()?.classList.toggle("ma-marker-selected", active);
       marker.getElement()?.setAttribute("aria-label", `${active ? "已選取：" : "選取位置："}${marker.options.title}`);
     }
-    renderCard(camera);
-    openDrawer(false);
-    card.scrollTop = 0;
-    const cardTitle = card.querySelector<HTMLElement>(".ma-card-title");
-    if (cardTitle) reveal(cardTitle, card);
+    if(showDetails){
+      renderCard(camera);openDrawer(false);card.scrollTop=0;
+      const cardTitle=card.querySelector<HTMLElement>(".ma-card-title");if(cardTitle)reveal(cardTitle,card);
+    }else{
+      stopMedia();card.hidden=true;drawer.hidden=true;listToggle.setAttribute('aria-expanded','false');closeSmallSheet();
+    }
     if (locate && map) {
       const marker = markers.get(camera.id);
       if (marker) {
@@ -735,9 +761,13 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
     const title = el("h2", "ma-card-title", `#${number} · ${camera.place || camera.name}`);
     title.tabIndex = -1;
     headings.append(title);
+    const actions=el('div','ma-card-actions');
+    const backToMap=button(`返回地圖上的 #${number}`,'ma-button ma-card-return-map');
+    backToMap.addEventListener('click',()=>returnToCameraPin(camera));
+    actions.append(backToMap);
     const close = button("關閉", "ma-text-button");
     close.addEventListener("click", () => clearSelection());
-    header.append(headings, close);
+    actions.append(close);header.append(headings,actions);
     const body = el("div", "ma-card-body");
     const info = el("div", "ma-card-info");
     const metadata = el("details", "ma-secondary-details ma-camera-metadata");
@@ -1152,7 +1182,12 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
         (marker as L.Marker & { cameraId: string; locationNumber: string }).locationNumber = number;
         const tooltip = el("span", "", `${label}${suffix}`);
         marker.bindTooltip(tooltip, { direction: "top", offset: [0, -9] });
-        marker.on("click", () => members.length > 1 ? openGroup(members, marker.getElement() ?? mapElement) : selectCamera(camera, false));
+        marker.bindPopup(markerSummary(camera,number,members,()=>members.length>1?openGroup(members,marker.getElement()??mapElement):selectCamera(camera,true,true,true)),{autoPan:true,autoPanPadding:[16,16],closeButton:true});
+        marker.on("click", () => {
+          map?.setView([camera.latitude,camera.longitude],Math.max(map.getZoom(),14),{animate:false});
+          if(members.length>1)openGroup(members,marker.getElement()??mapElement);
+          else selectCamera(camera,true,true,false);
+        });
         marker.on("add", () => {
           const active = Boolean(selected && members.some(member => member.id === selected?.id));
           marker.getElement()?.classList.toggle("ma-marker-selected", active);

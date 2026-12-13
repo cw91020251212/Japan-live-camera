@@ -9,6 +9,10 @@ import './heritage.css';
 import './heritage-fullscreen.css';
 
 const mounted=new WeakMap<HTMLElement,()=>void>();
+function heritagePopup(site:HeritageSite,place:HeritagePlace,number:string):string{
+  const prefectures=heritagePlacePrefectureCodes(place).map(code=>PREFECTURES.find(item=>item.code===code)?.zh).filter(Boolean).join('／');
+  return `<article class="wh-map-popup"><p class="wh-popup-number">#${number} · ${esc(heritageKindLabel(site.kind))}</p><h3>${esc(site.zh)}</h3><p class="wh-popup-place">${esc(prefectures)} · ${esc(place.label)}</p><p class="wh-popup-summary">${esc(site.summary)}</p><button type="button" class="wh-popup-detail">查看完整世界遺產資料</button><a href="${heritageGoogleMapsUrl(place)}" target="_blank" rel="noopener noreferrer">Google 地圖定位 ↗</a></article>`;
+}
 export function mountHeritage(root:HTMLElement,params:URLSearchParams,data:HeritageData=HERITAGE_DATA):void {
   mounted.get(root)?.();
   let kind=params.get('kind')==='natural'?'natural':params.get('kind')==='cultural'?'cultural':'all';
@@ -79,7 +83,7 @@ export function mountHeritage(root:HTMLElement,params:URLSearchParams,data:Herit
     if(wasFullscreen)get<HTMLButtonElement>('.wh-fullscreen').click();
     selectedPrefCode=pref&&heritagePlaceHasPrefecture(place,pref)?pref:selected?.id===site.id&&selectedPrefCode&&heritagePlaceHasPrefecture(place,selectedPrefCode)?selectedPrefCode:place.code;
     selected=site;selectedPlace=place;
-    detail.replaceChildren(createHeritageDetails(site,selectedPrefCode));
+    detail.replaceChildren(detailsForMap(site,selectedPrefCode,place));
     const placePrefectures=heritagePlacePrefectureCodes(place).map(code=>PREFECTURES.find(p=>p.code===code)?.zh).filter(Boolean).join('／');
     detail.prepend(Object.assign(document.createElement('p'),{className:'wh-selected-place',textContent:`目前定位：${placePrefectures} · ${place.label}`}));
     detail.hidden=false;
@@ -99,6 +103,29 @@ export function mountHeritage(root:HTMLElement,params:URLSearchParams,data:Herit
       }else reveal();
     }
   }
+  function returnToMarker(site:HeritageSite,place:HeritagePlace,closeDialog=false){
+    if(closeDialog)closeDetailDialog();
+    map.closePopup();
+    choose(site,place,false);
+    markers.get(key(site,place))?.openPopup();
+    const mapElement=get<HTMLElement>('.wh-map');
+    if(!get<HTMLElement>('.wh-map-frame').classList.contains('is-fullscreen')&&window.matchMedia?.('(max-width:760px)').matches)mapElement.scrollIntoView?.({block:'start',behavior:'smooth'});
+    mapElement.focus({preventScroll:true});
+  }
+  function detailsForMap(site:HeritageSite,prefCode:string,returnPlace:HeritagePlace,inDialog=false):HTMLElement{
+    const article=createHeritageDetails(site,prefCode);
+    const numberFor=(place:HeritagePlace)=>markerNumbers.get(key(site,place))??'??';
+    const title=article.querySelector<HTMLElement>('.wh-detail-title');
+    const back=document.createElement('button');back.type='button';back.className='wh-return-map';back.textContent=`返回地圖上的 #${numberFor(returnPlace)} · ${returnPlace.label}`;
+    back.addEventListener('click',()=>returnToMarker(site,returnPlace,inDialog));
+    title?.after(back);
+    article.querySelectorAll<HTMLElement>('.wh-place-links li').forEach((row,index)=>{
+      const place=site.places[index];if(!place)return;
+      const locate=document.createElement('button');locate.type='button';locate.className='wh-place-locate';locate.textContent=`地圖定位 #${numberFor(place)}`;
+      locate.addEventListener('click',()=>returnToMarker(site,place,inDialog));row.append(locate);
+    });
+    return article;
+  }
   let dialogReturnFocus:HTMLElement|null=null;
   function closeDetailDialog(){
     if(dialog.hidden)return;
@@ -107,12 +134,8 @@ export function mountHeritage(root:HTMLElement,params:URLSearchParams,data:Herit
     dialogReturnFocus=null;
   }
   function chooseMarker(site:HeritageSite,place:HeritagePlace,marker:L.Marker){
-    choose(site,place,true,true);
-    if(site.kind!=='natural')return;
-    map.closePopup();
-    dialogReturnFocus=marker.getElement()??(document.activeElement as HTMLElement|null);
-    dialogDetail.replaceChildren(createHeritageDetails(site,selectedPrefCode));
-    dialogDetail.scrollTop=0;dialog.hidden=false;dialogClose.focus({preventScroll:true});
+    choose(site,place,false);
+    marker.openPopup();
   }
   function dialogKeydown(event:KeyboardEvent){
     if(dialog.hidden||!root.isConnected)return;
@@ -128,6 +151,15 @@ export function mountHeritage(root:HTMLElement,params:URLSearchParams,data:Herit
   dialogClose.addEventListener('click',closeDetailDialog);
   dialog.addEventListener('click',event=>{if(event.target===dialog)closeDetailDialog();});
   document.addEventListener('keydown',dialogKeydown);
+  // Leaflet can replace popup content when reopening it; delegation survives that replacement.
+  const openPopupDetail=(event:MouseEvent)=>{
+    const button=(event.target as Element).closest<HTMLButtonElement>('.wh-popup-detail');
+    if(!button||!root.contains(button)||!selected||!selectedPlace)return;
+    dialogReturnFocus=button;
+    dialogDetail.replaceChildren(detailsForMap(selected,selectedPrefCode,selectedPlace,true));
+    dialogDetail.scrollTop=0;dialog.hidden=false;dialogClose.focus({preventScroll:true});
+  };
+  root.addEventListener('click',openPopupDetail,true);
   function render(fit=true){
     const sites=filterHeritageSites(data,kind,pref,order);
     markerLayer.clearLayers();markers.clear();list.replaceChildren();
@@ -148,6 +180,7 @@ export function mountHeritage(root:HTMLElement,params:URLSearchParams,data:Herit
         pick.addEventListener('click',()=>choose(site,place,true));local.append(pick);localList.append(local);
         const marker=L.marker([place.lat,place.lon],{keyboard:true,title:`#${number} · ${site.zh} · ${placePrefectures} · ${place.label}`,alt:`#${number} · ${site.zh} · ${placePrefectures} · ${place.label}`,
           icon:L.divIcon({className:`wh-marker wh-${site.kind}`,html:`<span aria-hidden="true">${number}</span>`,iconSize:[32,32],iconAnchor:[16,16]})});
+        marker.bindPopup(heritagePopup(site,place,number),{maxWidth:340,minWidth:230,autoPan:true,keepInView:true});
         marker.on('click',()=>chooseMarker(site,place,marker));
         marker.on('keydown',event=>{
           const original=(event as L.LeafletKeyboardEvent).originalEvent;
@@ -173,5 +206,5 @@ export function mountHeritage(root:HTMLElement,params:URLSearchParams,data:Herit
   const frame=get<HTMLElement>('.wh-map-frame');
   const stopFullscreen=bindAtlasFullscreen(frame,get<HTMLButtonElement>('.wh-fullscreen'),()=>map.invalidateSize({pan:true}),()=>map.closePopup());
   const resize=typeof ResizeObserver!=='undefined'?new ResizeObserver(()=>map.invalidateSize({pan:false})):undefined;
-  resize?.observe(get('.wh-map'));mounted.set(root,()=>{document.removeEventListener('keydown',dialogKeydown);stopFullscreen();resize?.disconnect();map.remove();});
+  resize?.observe(get('.wh-map'));mounted.set(root,()=>{document.removeEventListener('keydown',dialogKeydown);root.removeEventListener('click',openPopupDetail,true);stopFullscreen();resize?.disconnect();map.remove();});
 }

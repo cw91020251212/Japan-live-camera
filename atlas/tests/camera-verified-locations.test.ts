@@ -66,18 +66,18 @@ describe('verified subject locations only', () => {
     expect(source?.coordinateSources).toContain('https://ja.wikipedia.org/wiki/%E4%BA%AC%E9%83%BD%E9%A7%85');
     expect(sourcesFor({ ...kyotoStation, longitude: 135.7 })).toBeUndefined();
   });
-  it('never moves on group click and adds only one optional verified row button', () => {
+  it('focuses the fixed group pin and adds only one optional verified row button', () => {
     const view = vi.spyOn(map, 'setView'), fit = vi.spyOn(map, 'fitBounds');
     open();
     expect(root.querySelectorAll('.ma-cluster-row')).toHaveLength(2);
     expect(root.querySelectorAll('.ma-location-button')).toHaveLength(1);
     expect(root.querySelector('.ma-verified-location-marker')).toBeNull();
-    expect(view).not.toHaveBeenCalled(); expect(fit).not.toHaveBeenCalled();
+    expect(view).toHaveBeenCalledTimes(1);expect(view.mock.calls.at(-1)?.slice(0,2)).toEqual([[36.5,138.5],14]);expect(fit).not.toHaveBeenCalled();
     const url = location.href;
     const memoryWrite = vi.spyOn(Storage.prototype, 'setItem');
     locate();
     expect(map.getCenter().lat).toBeCloseTo(36.2); expect(map.getCenter().lng).toBeCloseTo(138.9);
-    expect(map.getZoom()).toBe(10);
+    expect(map.getZoom()).toBe(14);
     expect(root.querySelectorAll('.ma-verified-location-marker')).toHaveLength(1);
     expect(map.getPane('verified-location')!.style.zIndex).toBe('690');
     expect(root.querySelector('.ma-location-controls')?.textContent).toContain('非鏡頭安裝位置');
@@ -94,7 +94,7 @@ describe('verified subject locations only', () => {
     expect(panel.hidden).toBe(false); expect(panel.scrollTop).toBe(123);
     expect(root.querySelector('.ma-cluster-row')).toBe(row);
     expect(root.querySelectorAll('.ma-cluster-row')).toHaveLength(2);
-    expect(map.getZoom()).toBe(10); expect(map.getCenter().lat).toBeCloseTo(36.5);
+    expect(map.getZoom()).toBe(14); expect(map.getCenter().lat).toBeCloseTo(36.5);
     expect(document.activeElement).toBe(row.querySelector('.ma-location-button'));
     expect(root.querySelector('.ma-verified-location-marker')).toBeNull();
     locate();

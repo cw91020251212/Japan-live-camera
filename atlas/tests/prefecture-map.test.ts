@@ -151,7 +151,7 @@ describe("prefecture-scoped map", () => {
     mountMap(root, catalog, "kanto", "tokyo", tokyo);
     expect(remember).toHaveBeenLastCalledWith("kanto", "tokyo", "13");
     expect(memory.lastMap()).toEqual({ region: "kanto", cameraId: "tokyo", prefCode: "13" });
-    click(".ma-card-header button");
+    click(".ma-card-header .ma-text-button");
     expect(new URL(location.href).searchParams.get("pref")).toBe("13");
     expect(new URL(location.href).searchParams.has("camera")).toBe(false);
     expect(remember).toHaveBeenLastCalledWith("kanto", null, "13");

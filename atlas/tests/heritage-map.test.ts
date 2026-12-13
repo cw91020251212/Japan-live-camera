@@ -7,12 +7,13 @@ vi.mock('leaflet',()=>({default:{
   DomEvent:{stop:vi.fn()},map:(_element:HTMLElement,options:any)=>{const map={fitBounds:vi.fn(),setView:vi.fn(),getZoom:vi.fn(()=>10),addLayer:vi.fn(),invalidateSize:vi.fn(),remove:vi.fn(),closePopup:vi.fn(),scrollWheelZoom:{enable:vi.fn(),disable:vi.fn()}};state.map=map;state.mapOptions=options;return map;},
   popup:()=>({setLatLng(){return this;},setContent(content:HTMLElement){document.body.append(content);return this;},openOn(){return this;}}),
   tileLayer:()=>({addTo:vi.fn()}),latLng:(lat:number,lon:number)=>[lat,lon],latLngBounds:(points:any)=>points,divIcon:(options:any)=>options,
-  marker:(point:any,options:any)=>{const marker={point,options,handlers:{} as Record<string,(event?:any)=>void>,element:document.createElement('div'),on(event:string,fn:()=>void){this.handlers[event]=fn;return this;},getElement(){return this.element;},setZIndexOffset:vi.fn()};state.markers.push(marker);return marker;},
+  marker:(point:any,options:any)=>{const marker={point,options,handlers:{} as Record<string,(event?:any)=>void>,element:document.createElement('div'),popupContent:'',popupOptions:{},popupOpen:false,on(event:string,fn:()=>void){this.handlers[event]=fn;return this;},bindPopup(content:string,popupOptions:any){this.popupContent=content;this.popupOptions=popupOptions;return this;},openPopup(){this.popupOpen=true;return this;},getElement(){return this.element;},setZIndexOffset:vi.fn()};state.markers.push(marker);return marker;},
   layerGroup:()=>{const layer={layers:[] as any[],clearLayers(){this.layers=[];},addLayer(marker:any){this.layers.push(marker);return this;},addTo(map:any){map.addLayer(this);return this;}};state.markerLayer=layer;return layer;},
 } }));
 import {mountHeritage} from '../src/heritage-map';
 let root:HTMLElement;
 const select=(css:string,value:string)=>{const el=root.querySelector<HTMLSelectElement>(css)!;el.value=value;el.dispatchEvent(new Event('change'));};
+const popupFor=(marker:any)=>{const popup=document.createElement('div');popup.innerHTML=marker.popupContent;root.querySelector('.wh-map')!.append(popup);return popup;};
 beforeEach(()=>{state.markers=[];history.replaceState({},'','/heritage/');root=document.createElement('main');document.body.append(root);});
 afterEach(()=>{root.remove();vi.restoreAllMocks();});
 describe('nationwide heritage interaction',()=>{
@@ -83,55 +84,66 @@ describe('nationwide heritage interaction',()=>{
   it.each([
     ['1193','知床已登錄陸海域','#22','click',false],
     ['1574','西表島已登錄森林區','#48','Enter',true],
-  ] as const)('opens complete natural heritage details for %s on the map, preserving its view',(id,label,number,input,fullscreen)=>{
+  ] as const)('uses a two-step numbered summary and returns to the same natural-heritage pin for %s',(id,label,number,input,fullscreen)=>{
     vi.spyOn(window,'scrollTo').mockImplementation(()=>undefined);
     mountHeritage(root,new URLSearchParams(),HERITAGE_DATA);
     const site=HERITAGE_DATA.sites.find(item=>item.id===id)!;
     const marker=state.markers.find(item=>item.options.title.startsWith(number)&&item.options.title.includes(label))!;
     const frame=root.querySelector<HTMLElement>('.wh-map-frame')!,toggle=root.querySelector<HTMLButtonElement>('.wh-fullscreen')!;
     if(fullscreen)toggle.click();
-    const moves=state.map.setView.mock.calls.length;
     if(input==='click')marker.handlers.click();else marker.handlers.keydown({originalEvent:{key:'Enter'}});
+    expect(state.map.setView).toHaveBeenCalledWith(marker.point,11,{animate:false});
+    expect(marker.popupOpen).toBe(true);expect(marker.popupContent).toContain(number);expect(marker.popupContent).toContain(site.zh);expect(marker.popupContent).toContain(site.summary);
+    expect(root.querySelector<HTMLElement>('.wh-detail-dialog')?.hidden).toBe(true);
+    const popup=popupFor(marker);popup.querySelector<HTMLButtonElement>('.wh-popup-detail')!.click();
     const dialog=root.querySelector<HTMLElement>('.wh-detail-dialog')!,article=dialog.querySelector<HTMLElement>('.wh-detail')!;
     expect(dialog.hidden).toBe(false);expect(frame.contains(dialog)).toBe(true);
-    expect(article.dataset.site).toBe(id);expect(article.textContent).toContain(site.officialName);
-    expect(article.textContent).toContain(site.summary);expect(article.textContent).toContain(`列入年份：${site.year}`);
+    expect(article.dataset.site).toBe(id);expect(article.textContent).toContain(site.officialName);expect(article.textContent).toContain(site.summary);expect(article.textContent).toContain(`列入年份：${site.year}`);
     expect(article.querySelectorAll('.wh-place-links li')).toHaveLength(site.places.length);
     expect(article.querySelector<HTMLAnchorElement>('.wh-source')?.href).toBe(site.url);
-    expect(state.map.setView).toHaveBeenCalledTimes(moves);expect(frame.classList.contains('is-fullscreen')).toBe(fullscreen);
+    expect(article.querySelector('.wh-return-map')?.textContent).toContain(number);
     expect(document.activeElement).toBe(dialog.querySelector('.wh-dialog-close'));
-    dialog.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true,cancelable:true}));
-    expect(dialog.hidden).toBe(true);expect(frame.classList.contains('is-fullscreen')).toBe(fullscreen);
+    article.querySelector<HTMLButtonElement>('.wh-return-map')!.click();
+    expect(dialog.hidden).toBe(true);expect(state.map.setView).toHaveBeenLastCalledWith(marker.point,11,{animate:false});
+    expect(marker.popupOpen).toBe(true);expect(frame.classList.contains('is-fullscreen')).toBe(fullscreen);
+    popup.remove();const reopened=popupFor(marker);reopened.querySelector<HTMLButtonElement>('.wh-popup-detail')!.click();
+    expect(dialog.hidden).toBe(false);expect(dialog.querySelector('.wh-detail')?.getAttribute('data-site')).toBe(id);
+    root.querySelector<HTMLButtonElement>('.wh-dialog-close')!.click();
     if(fullscreen)toggle.click();
   });
-  it('does not open the natural-details dialog for cultural markers or directory selections',()=>{
+  it('shows the same numbered summary path for cultural markers and lists map-return buttons in full details',()=>{
     mountHeritage(root,new URLSearchParams(),fixture);
     const cultural=state.markers.find(item=>item.options.title.includes('三保松原'))!;
     cultural.handlers.click();
+    expect(cultural.popupContent).toContain('三保松原');expect(cultural.popupContent).toContain('查看完整');
     expect(root.querySelector<HTMLElement>('.wh-detail-dialog')?.hidden).toBe(true);
     root.querySelector<HTMLButtonElement>('.wh-place-select[data-site="1418"][data-place="1"]')!.click();
     expect(root.querySelector<HTMLElement>('.wh-detail-dialog')?.hidden).toBe(true);
     expect(root.querySelector('.wh-detail')?.textContent).toContain('三保松原');
+    expect(root.querySelector('.wh-detail .wh-return-map')?.textContent).toContain('#');
+    expect(root.querySelectorAll('.wh-detail .wh-place-locate').length).toBeGreaterThan(0);
   });
-  it('keeps Shirakami-Sanchi selectable under both Aomori and Akita without zoom reset',()=>{
+  it('focuses the matching Shirakami-Sanchi pin under both Aomori and Akita',()=>{
     const site=HERITAGE_DATA.sites.find(item=>item.id==='663')!,place=site.places[0];
     for(const code of ['02','05']){
       mountHeritage(root,new URLSearchParams(`site=663&pref=${code}`),HERITAGE_DATA);
       expect(root.querySelector('.wh-selected-place')?.textContent).toContain('青森縣／秋田縣');
       select('.wh-pref',code);
       const marker=state.markerLayer.layers.find((item:any)=>item.options.title.includes('白神山地'))!;
-      state.map.getZoom.mockReturnValue(15);const moves=state.map.setView.mock.calls.length;marker.handlers.click();
-      expect(state.map.setView).toHaveBeenCalledTimes(moves);
+      state.map.getZoom.mockReturnValue(15);marker.handlers.click();
+      expect(state.map.setView).toHaveBeenLastCalledWith(marker.point,15,{animate:false});
+      expect(marker.popupOpen).toBe(true);
       expect(new URLSearchParams(location.search).get('pref')).toBe(code);
       expect(root.querySelector('.wh-detail .wh-place-links li')?.textContent).toContain('青森縣／秋田縣');
     }
   });
-  it('keeps a visitor-chosen high zoom and shows the exact numbered place with its Google Maps link',()=>{
+  it('focuses the exact numbered place and shows its Google Maps link',()=>{
     mountHeritage(root,new URLSearchParams(),fixture);
     state.map.getZoom.mockReturnValue(15);
     const marker=state.markers.find(m=>m.options.title.includes('三保松原'))!,site=fixture.sites.find(s=>s.id==='1418')!,place=site.places[1];
     marker.handlers.click();
-    expect(state.map.setView).not.toHaveBeenCalled();
+    expect(state.map.setView).toHaveBeenLastCalledWith(marker.point,15,{animate:false});
+    expect(marker.popupContent).toContain(site.zh);
     const number=marker.options.title.match(/^#\d+/)?.[0];
     expect(number).toBeTruthy();
     expect(root.querySelector('.wh-marker-readout-label')?.textContent).toContain(`${number} · ${site.zh} · ${place.label}`);
@@ -139,23 +151,24 @@ describe('nationwide heritage interaction',()=>{
     const link=root.querySelector<HTMLAnchorElement>('.wh-google-map')!;
     expect(new URL(link.href).searchParams.get('query')).toBe(`${place.lat},${place.lon}`);
   });
-  it('selects a marker without changing the zoom or center, including in fullscreen, and shows its number and name',()=>{
+  it('focuses a marker without resetting the chosen zoom, including in fullscreen, and shows its number and name',()=>{
     vi.spyOn(window,'scrollTo').mockImplementation(()=>undefined);
     mountHeritage(root,new URLSearchParams(),fixture);
     const frame=root.querySelector<HTMLElement>('.wh-map-frame')!,toggle=root.querySelector<HTMLButtonElement>('.wh-fullscreen')!;
     const marker=state.markers.find(m=>m.options.title.includes('三保松原'))!;
     state.map.getZoom.mockReturnValue(15);
     toggle.click();
-    const setViews=state.map.setView.mock.calls.length;
     marker.handlers.click();
     expect(frame.classList.contains('is-fullscreen')).toBe(true);
     expect(toggle.getAttribute('aria-pressed')).toBe('true');
     expect(state.map.getZoom()).toBe(15);
-    expect(state.map.setView).toHaveBeenCalledTimes(setViews);
+    expect(state.map.setView).toHaveBeenLastCalledWith(marker.point,15,{animate:false});
+    expect(marker.popupOpen).toBe(true);expect(marker.popupContent).toContain('三保松原');
     expect(root.querySelector('.wh-marker-readout')?.parentElement).toBe(frame);
     expect(root.querySelector('.wh-marker-readout-label')?.textContent).toContain(marker.options.title.match(/^#\d+/)?.[0]);
     expect(root.querySelector('.wh-marker-readout-label')?.textContent).toContain('三保松原');
     expect(marker.element.classList.contains('is-selected')).toBe(true);
+    toggle.click();
   });
   it('deep-links to Fuji in Shizuoka, retains exact local point/details and filter while changing year order',()=>{
     mountHeritage(root,new URLSearchParams('site=1418&pref=22'),fixture);
@@ -237,7 +250,7 @@ describe('nationwide heritage interaction',()=>{
       if(toggle?.getAttribute('aria-pressed')==='true')toggle.click();
       properties.forEach(([target,key],index)=>{if(descriptors[index])Object.defineProperty(target,key,descriptors[index]);else Reflect.deleteProperty(target,key);});
     });
-    function expectChosen(site:typeof fixture.sites[number],place:typeof site.places[number],moves:number){
+    function expectChosen(site:typeof fixture.sites[number],place:typeof site.places[number],marker:any,zoom:number){
       const heading=root.querySelector<HTMLElement>('.wh-detail-title')!,frame=root.querySelector<HTMLElement>('.wh-map-frame')!;
       expect(frame.classList.contains('is-fullscreen')).toBe(true);
       expect(root.querySelector('.wh-fullscreen')?.getAttribute('aria-pressed')).toBe('true');
@@ -246,7 +259,8 @@ describe('nationwide heritage interaction',()=>{
       expect(root.querySelector('.wh-detail')?.getAttribute('data-site')).toBe(site.id);expect(heading.textContent).toBe(site.zh);
       expect(root.querySelector('.wh-selected-place')?.textContent).toContain(place.label);
       expect(new URLSearchParams(location.search).get('site')).toBe(site.id);expect(new URLSearchParams(location.search).get('pref')).toBe(place.code);
-      expect(state.map.setView).toHaveBeenCalledTimes(moves);
+      expect(state.map.setView).toHaveBeenLastCalledWith(marker.point,zoom,{animate:false});
+      expect(marker.popupOpen).toBe(true);expect(marker.popupContent).toContain(site.zh);
       expect(state.markerLayer.layers.filter((marker:any)=>marker.element.classList.contains('is-selected')).map((marker:any)=>marker.point)).toEqual([[place.lat,place.lon]]);
       expect(document.activeElement).not.toBe(heading);expect(scroll).not.toHaveBeenCalled();expect(revealed).toEqual([]);
       expect(root.querySelector('.wh-marker-readout')?.parentElement).toBe(frame);
@@ -260,10 +274,11 @@ describe('nationwide heritage interaction',()=>{
       const marker=state.markers.find(marker=>marker.options.title.includes(place.label))!;
       const frame=root.querySelector<HTMLElement>('.wh-map-frame')!,toggle=root.querySelector<HTMLButtonElement>('.wh-fullscreen')!;
       toggle.click();expect(document.body.style.position).toBe('fixed');expect(root.querySelector('.wh-reading')?.hasAttribute('inert')).toBe(true);
-      state.map.getZoom.mockReturnValue(15);const moves=state.map.setView.mock.calls.length;
+      state.map.getZoom.mockReturnValue(15);
       if(input==='click')marker.handlers.click();else marker.handlers.keydown({originalEvent:{key:'Enter'}});
       expect(frame.classList.contains('is-fullscreen')).toBe(true);expect(toggle.getAttribute('aria-pressed')).toBe('true');
-      expect(document.body.style.position).toBe('fixed');expect(state.map.setView).toHaveBeenCalledTimes(moves);
+      expect(document.body.style.position).toBe('fixed');expect(state.map.setView).toHaveBeenLastCalledWith(marker.point,15,{animate:false});
+      expect(marker.popupOpen).toBe(true);expect(marker.popupContent).toContain(site.zh);
       expect(root.querySelector('.wh-selected-place')?.textContent).toContain(place.label);
       expect(root.querySelector('.wh-marker-readout-label')?.textContent).toContain(`${site.zh} · ${place.label}`);
     });
@@ -276,15 +291,9 @@ describe('nationwide heritage interaction',()=>{
       const zoom=document.createElement('button');zoom.className='leaflet-control-zoom-in';zoom.type='button';
       zoom.addEventListener('click',()=>state.map.setView(member.point,12,{animate:false}));frame.querySelector('.wh-map')!.append(zoom);
       toggle.click();zoom.click();expect(state.map.setView).toHaveBeenLastCalledWith(member.point,12,{animate:false});
-      const moves=state.map.setView.mock.calls.length;
+      state.map.getZoom.mockReturnValue(12);
       expect(frame.classList.contains('is-fullscreen')).toBe(true);expect(document.body.style.position).toBe('fixed');
-      if(site.kind==='natural'){
-        member.handlers.click();
-        expect(root.querySelector<HTMLElement>('.wh-detail-dialog')?.hidden).toBe(false);
-        expect(root.querySelector('.wh-dialog-detail')?.textContent).toContain(site.zh);
-      }else{
-        member.handlers.click();expectChosen(site,place,moves);
-      }
+      member.handlers.click();expectChosen(site,place,member,12);
       expect(state.markerLayer.layers).toHaveLength(fixture.sites.reduce((n,item)=>n+item.places.length,0));
       expect(toggle.getAttribute('aria-pressed')).toBe('true');expect(scroll).not.toHaveBeenCalled();
     });

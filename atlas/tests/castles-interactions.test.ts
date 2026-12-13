@@ -82,6 +82,79 @@ describe('名城互動地圖與人物',()=>{
     expect(document.activeElement?.id).toBe('castle-title-himeji');
     expect(HTMLElement.prototype.scrollIntoView).toHaveBeenCalled();
   });
+  it('直接點選地圖標記會放大、定位並開啟摘要',()=>{
+    mountJapaneseCastles(root);
+    const castle=CASTLES.find(item=>item.id==='matsumoto')!;
+    const marker=markerLayer().getLayers().find((layer:L.Layer)=>(layer as L.Marker).options.title?.includes(castle.name)) as L.Marker;
+    marker.fire('click');
+    expect(map().getZoom()).toBeGreaterThanOrEqual(11);
+    expect(map().getCenter().distanceTo(marker.getLatLng())).toBeLessThan(10);
+    expect(root.querySelector('.castle-map-popup h3')?.textContent).toBe(castle.name);
+    expect(root.querySelector('.castle-map-status')?.textContent).toContain(castle.name);
+  });
+  it('無論詳情卡是否由地圖開啟，返回按鈕都能定位並聚焦地圖',()=>{
+    mountJapaneseCastles(root);
+    const castle=CASTLES.find(item=>item.id==='matsumoto')!;
+    const button=root.querySelector<HTMLButtonElement>(`#castle-${castle.id} [data-castle-return]`)!;
+    expect(button.textContent).toContain('返回地圖上的');
+    button.click();
+    const marker=markerLayer().getLayers().find((layer:L.Layer)=>(layer as L.Marker).options.title?.includes(castle.name)) as L.Marker;
+    expect(map().getZoom()).toBeGreaterThanOrEqual(11);
+    expect(map().getCenter().distanceTo(marker.getLatLng())).toBeLessThan(10);
+    expect(root.querySelector('.castle-map-popup h3')?.textContent).toBe(castle.name);
+    expect(HTMLElement.prototype.scrollIntoView).toHaveBeenCalled();
+    expect(document.activeElement).toBe(root.querySelector('.castle-map'));
+  });
+  it('摘要採有限行數並保留完整資料按鈕及外部地圖連結',()=>{
+    mountJapaneseCastles(root);
+    const marker=markerLayer().getLayers()[0] as L.Marker;marker.fire('click');
+    const popup=root.querySelector<HTMLElement>('.castle-map-popup')!;
+    expect(popup.querySelector('.cm-popup-introduction')?.textContent).toBeTruthy();
+    expect(popup.querySelector('.castle-map-open-card')?.textContent).toContain('查看完整沿革');
+    expect(popup.querySelector('.cm-popup-external')?.getAttribute('href')).toContain('google.com/maps');
+    const css=readFileSync('src/castle-map.css','utf8');
+    expect(css).toContain('-webkit-line-clamp: 3');
+    expect(css).toContain('.cm-popup-actions { position: sticky');
+  });
+  it('重複開啟重建後的地圖彈窗仍可開啟同一城堡的完整資料',()=>{
+    mountJapaneseCastles(root);
+    const castle=CASTLES[0],marker=markerLayer().getLayers()[0] as L.Marker;
+    for(let attempt=0;attempt<2;attempt++){
+      marker.fire('click');
+      const button=root.querySelector<HTMLButtonElement>('.castle-map-open-card')!;
+      expect(button.dataset.castle).toBe(castle.id);
+      button.click();
+      expect(document.activeElement?.id).toBe(`castle-title-${castle.id}`);
+      expect(root.querySelector<HTMLElement>(`#castle-${castle.id}`)?.hidden).toBe(false);
+    }
+  });
+  it('從全螢幕摘要開啟完整資料前先退出原生全螢幕',async()=>{
+    mountJapaneseCastles(root);
+    const frame=root.querySelector<HTMLElement>('.castle-map-frame')!,toggle=root.querySelector<HTMLButtonElement>('.castle-map-expand')!;
+    const fullscreenDescriptor=Object.getOwnPropertyDescriptor(document,'fullscreenElement'),exitDescriptor=Object.getOwnPropertyDescriptor(document,'exitFullscreen');
+    let native:Element|null=null;
+    Object.defineProperty(document,'fullscreenElement',{get:()=>native,configurable:true});
+    let resolveExit!:()=>void;
+    Object.defineProperty(document,'exitFullscreen',{value:vi.fn(()=>new Promise<void>(resolve=>{resolveExit=()=>{native=null;resolve();document.dispatchEvent(new Event('fullscreenchange'));};})),configurable:true});
+    const castle=CASTLES[0],marker=markerLayer().getLayers()[0] as L.Marker;
+    try{
+      native=frame;
+      toggle.click();
+      document.dispatchEvent(new Event('fullscreenchange'));
+      marker.fire('click');
+      root.querySelector<HTMLButtonElement>('.castle-map-open-card')!.click();
+      expect(frame.classList.contains('is-fullscreen')).toBe(false);
+      expect(document.activeElement?.id).not.toBe(`castle-title-${castle.id}`);
+      resolveExit();
+      await Promise.resolve();
+      expect(document.activeElement?.id).toBe(`castle-title-${castle.id}`);
+      expect(root.querySelector<HTMLElement>(`#castle-${castle.id}`)?.hidden).toBe(false);
+    }finally{
+      native=null;
+      if(fullscreenDescriptor)Object.defineProperty(document,'fullscreenElement',fullscreenDescriptor);else Reflect.deleteProperty(document,'fullscreenElement');
+      if(exitDescriptor)Object.defineProperty(document,'exitFullscreen',exitDescriptor);else Reflect.deleteProperty(document,'exitFullscreen');
+    }
+  });
   it('320px 行動版側邊留有原生垂直頁面滑動區，地圖內仍維持 Leaflet 拖移與觸控縮放',()=>{
     const css=readFileSync('src/castle-map.css','utf8');
     expect(css).toContain('width: clamp(36px, 12vw, 48px)');

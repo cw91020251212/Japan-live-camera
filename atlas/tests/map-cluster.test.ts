@@ -71,7 +71,6 @@ describe('camera map fixed location pins', () => {
     expect(markerFor()).toBe(marker);
     expect(locationNumber(markerFor())).toBe(number);
     expect(markerFor().getLatLng()).toEqual(position);
-    const before = map().getCenter(), zoom = map().getZoom();
     const opener = open();
     expect(root.querySelector('.ma-cluster-title')?.textContent).toMatch(/^#\d{3} · 此座標 14 個鏡頭$/);
     expect(Array.from(root.querySelectorAll('.ma-cluster-name')).map(row => row.textContent)).toEqual(members.map(camera => camera.name));
@@ -86,11 +85,12 @@ describe('camera map fixed location pins', () => {
     }
     expect(root.querySelectorAll('.ma-cluster-row a')).toHaveLength(14);
     expect(root.querySelector('iframe,video')).toBeNull();
-    expect(map().getZoom()).toBe(zoom);
+    expect(map().getZoom()).toBeGreaterThanOrEqual(14);
+    const focusedZoom=map().getZoom(),focusedCenter=map().getCenter();
     close();
     expect(root.querySelector('.ma-cluster-panel')?.children).toHaveLength(0);
-    expect(map().getZoom()).toBe(zoom);
-    expect(map().project(map().getCenter(), zoom).distanceTo(map().project(before, zoom))).toBeLessThan(1);
+    expect(map().getZoom()).toBe(focusedZoom);
+    expect(map().project(map().getCenter(), focusedZoom).distanceTo(map().project(focusedCenter, focusedZoom))).toBeLessThan(1);
     expect(document.activeElement).toBe(opener);
   });
 
@@ -122,7 +122,7 @@ describe('camera map fixed location pins', () => {
     expect(source).not.toContain('MarkerCluster');
   });
 
-  it('does not merge distant cameras at national zoom; map selection opens that camera and list selection locates its own pin', () => {
+  it('does not merge distant cameras; pin opens its numbered summary and list selection locates its own pin', () => {
     const near = { ...video, id: 'near', name: '近端鏡頭', latitude: 36.5, longitude: 138.5 };
     const far = { ...video, id: 'far', name: '遠端鏡頭', latitude: 40, longitude: 140 };
     mountMap(root, { cameras: [near, far], doors: [] }, 'all', null);
@@ -130,12 +130,15 @@ describe('camera map fixed location pins', () => {
     map().setView([38, 139], 3, { animate: false });
     const nearMarker = markerFor('near'), farMarker = markerFor('far');
     expect(locationNumber(nearMarker)).not.toBe(locationNumber(farMarker));
-    const zoom = map().getZoom();
     nearMarker.getElement()!.click();
     expect(root.querySelector<HTMLElement>('.ma-cluster-panel')?.hidden).toBe(true);
-    expect(root.querySelector<HTMLElement>('.ma-camera-card')?.hidden).toBe(false);
-    expect(root.querySelector('.ma-card-title')?.textContent).toContain(near.place);
-    expect(map().getZoom()).toBe(zoom);
+    expect(root.querySelector<HTMLElement>('.ma-camera-card')?.hidden).toBe(true);
+    const summary=nearMarker.getPopup()?.getContent() as HTMLElement;
+    expect(nearMarker.getPopup()?.options.autoPan).toBe(true);
+    expect(nearMarker.getPopup()?.options.autoPanPadding).toEqual([16, 16]);
+    expect(summary.textContent).toContain(near.place);expect(summary.textContent).toContain('查看完整鏡頭資料');
+    expect(map().getZoom()).toBeGreaterThanOrEqual(14);
+    expect(map().getCenter().lat).toBeCloseTo(36.5);expect(map().getCenter().lng).toBeCloseTo(138.5);
     root.querySelector<HTMLButtonElement>('.ma-list-toggle')!.click();
     const row = root.querySelector<HTMLButtonElement>('.ma-result-button[aria-label*="遠端鏡頭"]')!;
     expect(row.querySelector('.ma-result-place')?.textContent).toContain(`#${locationNumber(farMarker)}`);
@@ -145,18 +148,20 @@ describe('camera map fixed location pins', () => {
     expect(map().getCenter().lng).toBeCloseTo(140);
   });
 
-  it('opens same-coordinate preview members from a fixed pin on desktop and mobile without moving the map', () => {
+  it('opens same-coordinate preview members from a fixed pin on desktop and mobile while retaining its focus', () => {
     mountMap(root, { cameras: members.slice(0, 2), doors: [] }, 'kanto', null);
     const pin = markerFor(members[0].id).getElement()!;
     expect(markerLayer().getLayers()).toHaveLength(1);
     expect(pin.title).toContain('2 個同座標鏡頭');
-    const before = map().getCenter(), zoom = map().getZoom();
     pin.click();
     expect(root.querySelectorAll('.ma-cluster-row')).toHaveLength(2);
     expect(root.querySelector('.ma-cluster-title')?.textContent).toMatch(/^#\d{3} · 此座標 2 個鏡頭$/);
+    expect(map().getZoom()).toBeGreaterThanOrEqual(14);
+    const focusedZoom=map().getZoom(),focusedCenter=map().getCenter();
     close();
-    expect(map().getZoom()).toBe(zoom);
-    expect(map().project(map().getCenter(), zoom).distanceTo(map().project(before, zoom))).toBeLessThan(1);
+    expect(map().getZoom()).toBe(focusedZoom);
+    expect(map().project(map().getCenter(), focusedZoom).distanceTo(map().project(focusedCenter, focusedZoom))).toBeLessThan(1);
+    expect(map().getCenter().lat).toBeCloseTo(members[0].latitude);expect(map().getCenter().lng).toBeCloseTo(members[0].longitude);
     expect(document.activeElement).toBe(pin);
     expect(root.querySelector('.leaflet-control-zoom-in')).not.toBeNull();
   });

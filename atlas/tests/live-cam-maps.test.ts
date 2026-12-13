@@ -45,8 +45,10 @@ describe('camera map gesture contract',()=>{
     root.querySelector<HTMLAnchorElement>('.leaflet-control-zoom-in')!.click();expect(map.getZoom()).toBe(9);
     expect(root.querySelector('.ma-map-count')?.textContent).toContain('1 個鏡頭');
     root.querySelector<HTMLElement>('.ma-camera-marker')!.click();
-    expect(root.querySelector<HTMLElement>('.ma-camera-card')!.hidden).toBe(false);
-    expect(root.querySelector('.ma-card-title')?.textContent).toContain('東京');
+    expect(root.querySelector<HTMLElement>('.ma-camera-card')!.hidden).toBe(true);
+    expect(root.querySelector('.ma-pin-summary')?.textContent).toContain('東京');
+    expect(root.querySelector('.ma-pin-open-details')?.textContent).toContain('查看完整鏡頭資料');
+    expect(map.getZoom()).toBeGreaterThanOrEqual(14);
   });
   it('does not present a dead canvas as an interactive map after runtime initialization failure',()=>{
     vi.spyOn(L,'map').mockImplementation(()=>{throw Error('simulated Leaflet runtime failure');});

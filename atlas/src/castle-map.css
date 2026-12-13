@@ -388,3 +388,10 @@
 @media (prefers-reduced-motion: reduce) {
   .castle-map-section * { scroll-behavior: auto !important; }
 }
+.castle-map-popup{max-height:min(48dvh,400px);font-size:.98rem;line-height:1.58}.castle-map-popup .cm-popup-kicker{font-size:.88rem;color:#315c48;font-variant-numeric:tabular-nums}.castle-map-popup h3{font-size:1.25rem;line-height:1.4}.castle-map-popup .cm-popup-location{color:#4c6058;font-size:.92rem}.castle-card .castle-map-return{display:block;width:100%;min-height:46px;margin:8px 0 14px;padding:9px 12px;border:1px solid #73917d;border-radius:7px;background:#e8efe6;color:#234a38;text-align:left;font:700 1rem/1.4 system-ui,sans-serif;cursor:pointer}.castle-card .castle-map-return:hover{background:#dce9dc}
+
+/* 長摘要不應把 popup 的主要操作擠出可視範圍。 */
+.castle-map-popup .cm-popup-introduction { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
+.castle-map-popup .cm-popup-actions { position: sticky; bottom: -3px; display: grid; gap: 5px; padding: 7px 2px 4px; background: #fff; }
+.castle-map-popup .castle-map-open-card { width: 100%; min-height: 42px; }
+.castle-map-popup .cm-popup-external { display: block; padding: 3px 0; text-align: center; }

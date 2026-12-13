@@ -7,7 +7,7 @@ const state=vi.hoisted(()=>({map:undefined as any,mapOptions:undefined as any,ti
 vi.mock('leaflet',()=>({default:{
   map:(_element:HTMLElement,options:any)=>{
     const map={attributionControl:{setPrefix:vi.fn()},handlers:{} as Record<string,()=>void>,
-      createPane:vi.fn(),getPane:()=>({style:{}}),addLayer:vi.fn(),fitBounds:vi.fn(),setView:vi.fn(),getContainer:()=>document.querySelector('.mt-map') as HTMLElement,
+      createPane:vi.fn(),getPane:()=>({style:{}}),addLayer:vi.fn(),fitBounds:vi.fn(),setView:vi.fn(),getCenter:()=>({lat:35,lng:138}),getContainer:()=>document.querySelector('.mt-map') as HTMLElement,
       getZoom:()=>state.zoom,on(event:string,handler:()=>void){this.handlers[event]=handler;return this;},
       invalidateSize:vi.fn(),remove:vi.fn()};
     state.map=map;state.mapOptions=options;return map;
@@ -17,11 +17,11 @@ vi.mock('leaflet',()=>({default:{
   divIcon:(options:any)=>options,
   marker:(point:any,options:any)=>{
     const element=document.createElement('div');element.innerHTML=options.icon.html;
-    const marker={point,options,handlers:{} as Record<string,()=>void>,element,popupOptions:undefined as any,
+    const marker={point,options,handlers:{} as Record<string,(event?:any)=>void>,element,popupOptions:undefined as any,popupContent:'',popupElement:undefined as HTMLElement|undefined,
       on(event:string,handler:()=>void){this.handlers[event]=handler;return this;},
       bindTooltip:vi.fn(function(this:any){return this;}),
-      bindPopup:vi.fn(function(this:any,_content:string,popupOptions:any){this.popupOptions=popupOptions;return this;}),
-      getElement(){return this.element;},setZIndexOffset:vi.fn(),openTooltip:vi.fn(),closeTooltip:vi.fn(),openPopup:vi.fn()};
+      bindPopup:vi.fn(function(this:any,content:string,popupOptions:any){this.popupContent=content;this.popupOptions=popupOptions;return this;}),
+      getElement(){return this.element;},setZIndexOffset:vi.fn(),openTooltip:vi.fn(),closeTooltip:vi.fn(),openPopup:vi.fn(function(this:any){this.popupElement=document.createElement('div');this.popupElement.innerHTML=this.popupContent;document.querySelector('.mt-map')?.append(this.popupElement);return this;})};
     state.markers.push(marker);return marker;
   },
 } }));
@@ -131,17 +131,58 @@ describe('日本百名山清單選峰',()=>{
       root.querySelector<HTMLButtonElement>(`[data-mount-id="${fuji.id}"]`)!.click();
     }else root.querySelector<HTMLButtonElement>('.mt-list-item')!.click();
     expectFullCardAndLocatedMap();
-    expect(state.markers[0].openPopup).not.toHaveBeenCalled();
+    expect(state.markers[0].openPopup).toHaveBeenCalled();
     expect(scrolled).toContain(root.querySelector('.mt-map-frame'));
   });
 
-  it('點地圖標記時不再把縮放重設為固定比例，popup 不會自動平移地圖',()=>{
+  it('切換目錄選擇時，摘要及完整資料須對應新的山峰',()=>{
+    const other=JAPAN_100_MOUNTAINS.find(mountain=>mountain.id!==fuji.id)!;
+    mountJapaneseMountains(root,new URLSearchParams(),[fuji,other]);
+    root.querySelector<HTMLButtonElement>(`.mt-list-item[data-mountain="${fuji.id}"]`)!.click();
+    root.querySelector<HTMLButtonElement>(`.mt-list-item[data-mountain="${other.id}"]`)!.click();
+    const marker=state.markers.find(item=>item.options.title.includes(other.name))!;
+    expect(marker.openPopup).toHaveBeenCalled();
+    expect(marker.popupElement?.textContent).toContain(`#${mountainNumber(other.id)} · ${other.name}`);
+    (marker.popupElement as HTMLElement).querySelector<HTMLButtonElement>('.mt-popup-detail')!.click();
+    expect(root.querySelector('.mt-dialog-detail .mt-detail-title')?.textContent).toBe(other.name);
+  });
+
+  it('點編號標記會聚焦地點，摘要可開完整資料並返回同一山峰',()=>{
     mountJapaneseMountains(root,new URLSearchParams(),[fuji]);
     state.map.fitBounds.mockClear();state.map.setView.mockClear();scrolled=[];
     state.markers[0].handlers.click();
-    expect(state.map.setView).not.toHaveBeenCalled();
+    expect(state.map.setView).toHaveBeenCalledWith([fuji.latitude,fuji.longitude],13,{animate:false});
+    expect(state.markers[0].openPopup).toHaveBeenCalled();
     expect(state.markers[0].popupOptions).toMatchObject({autoPan:false});
     expect(root.querySelector('.mt-detail-title')?.textContent).toBe('富士山');
+    expect(state.markers[0].popupElement?.textContent).toContain(`#${mountainNumber(fuji.id)} · 富士山`);
+    expect(state.markers[0].popupElement?.textContent).toContain('查看完整山峰資料');
+    (state.markers[0].popupElement as HTMLElement).querySelector<HTMLButtonElement>('.mt-popup-detail')!.click();
+    const dialog=root.querySelector<HTMLElement>('.mt-detail-dialog')!;
+    expect(dialog.hidden).toBe(false);expect(dialog.querySelector('.mt-detail-title')?.textContent).toBe('富士山');
+    state.map.setView.mockClear();dialog.querySelector<HTMLButtonElement>('.mt-locate-mountain')!.click();
+    expect(dialog.hidden).toBe(true);
+    expect(state.map.setView).toHaveBeenCalledWith([fuji.latitude,fuji.longitude],13,{animate:false});
+    expect(state.markers[0].openPopup).toHaveBeenCalledTimes(2);
+  });
+  it('從目錄選取山峰後，彈窗重建仍可重複開啟完整資料並返回',()=>{
+    mountJapaneseMountains(root,new URLSearchParams(),[fuji]);
+    root.querySelector<HTMLButtonElement>('.mt-list-item')!.click();
+    const marker=state.markers[0];
+    const clickPopupDetail=()=>{
+      marker.openPopup();
+      const popupButton=(marker.popupElement as HTMLElement).querySelector('.mt-popup-detail') as HTMLButtonElement;
+      popupButton.dispatchEvent(new MouseEvent('click',{bubbles:true}));
+      expect(root.querySelector<HTMLElement>('.mt-detail-dialog')?.hidden).toBe(false);
+      expect(root.querySelector('.mt-dialog-detail .mt-detail-title')?.textContent).toBe('富士山');
+    };
+    clickPopupDetail();
+    root.querySelector<HTMLButtonElement>('.mt-dialog-close')!.click();
+    expect(root.querySelector<HTMLElement>('.mt-detail-dialog')?.hidden).toBe(true);
+    clickPopupDetail();
+    root.querySelector<HTMLButtonElement>('.mt-dialog-close')!.click();
+    expect(root.querySelector<HTMLElement>('.mt-detail-dialog')?.hidden).toBe(true);
+    expect(marker.openPopup).toHaveBeenCalledTimes(3);
   });
   it('將精確山名嵌在對應圖釘內，並於縮放及平移後重算標籤',()=>{
     mountJapaneseMountains(root,new URLSearchParams(),[fuji]);

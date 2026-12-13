@@ -26,7 +26,7 @@ function subjectMarkup(castle:CastleRecord,figureIndex:number,subject:CastleFigu
   return `<li class="castle-person-subject"><button type="button" class="castle-person-open" data-castle-id="${esc(castle.id)}" data-figure-index="${figureIndex}" data-subject-index="${subjectIndex}" aria-label="${esc(subject.name)}：${hint}">${image}<span class="castle-person-label"><strong>${esc(subject.name)}</strong><span>${hint}</span></span></button></li>`;
 }
 
-function castleCard(castle: CastleRecord): string {
+function castleCard(castle: CastleRecord, number:string): string {
   const location = getPlaceLocation(`castle:${castle.id}`, castle.name);
   const [mapLat, mapLon] = locationCoordinates(location, castle.coordinates);
   const additions=CASTLE_HISTORY_SUPPLEMENTS[castle.id]??[];
@@ -44,6 +44,7 @@ function castleCard(castle: CastleRecord): string {
     </figure>
     <div class="castle-card-body">
       <div class="castle-title-row"><div><p class="castle-kana" lang="ja">${esc(castle.reading)}</p><h2 id="castle-title-${esc(castle.id)}" tabindex="-1">${esc(castle.name)}</h2></div><span class="castle-type">${esc(castle.type)}</span></div>
+      <button type="button" class="castle-map-return" data-castle-return="${esc(castle.id)}">返回地圖上的 #${number} · ${esc(castle.name)}</button>
       <p class="castle-location"><strong>${esc(castle.prefecture)}・${esc(castle.city)}</strong>${location ? '' : ` · 城郭既有地圖標記 ${mapLat.toFixed(5)}, ${mapLon.toFixed(5)} · ${external(mapsUrl(mapLat, mapLon), 'Google 地圖定位')}`}</p>
       <p class="castle-status">${esc(castle.status)}</p>
       <p class="castle-introduction">${esc(castle.introduction)}</p>
@@ -75,7 +76,7 @@ export function mountJapaneseCastles(root: HTMLElement): void {
     <div class="castle-map-mount"></div>
     <details class="castle-reading-note" aria-label="人物關係標記說明"><summary>城主不一定等於住過</summary><p>人物標籤會分開標示「築城／營建、城主／領主、居城／實際居住、短期住宿、到訪／視察」。只有來源記載居城或實際居住，才標作居城或實際居住；城主身分或單純入城不會自動當成住過。人物姓名旁的縮圖可點開查看肖像、原始文件頁、作者和授權；沒有可靠可用圖像時會說明原因。</p><div class="castle-relation-legend"><span class="castle-relation castle-relation-residence">居城／實際居住</span><span class="castle-relation castle-relation-shortStay">短期住宿</span><span class="castle-relation castle-relation-visit">到訪／視察</span><span class="castle-relation castle-relation-build">築城／營建</span></div></details>
     <div class="castle-filter-row"><p class="castle-count" role="status" aria-live="polite">共 ${CASTLES.length} 座名城</p><div class="castle-filters" role="group" aria-label="按保存型態篩選">${groups.map((group, index) => `<button type="button" data-castle-filter="${esc(group.id)}" aria-pressed="${index === 0}">${esc(group.label)}</button>`).join('')}</div></div>
-    <div class="castle-grid">${CASTLES.map(castleCard).join('')}</div>
+    <div class="castle-grid">${CASTLES.map((castle,index)=>castleCard(castle,String(index+1).padStart(2,'0'))).join('')}</div>
     <p class="castle-page-note">位置標記指向城郭代表點，並非整個城址邊界。現況依官方資料整理至 2026 年 12 月。城堡與人物肖像均附來源；肖像圖說標明作品類型、作者與授權。</p>
     <div class="castle-portrait-dialog" hidden role="dialog" aria-modal="true" aria-label="人物肖像資料"><div class="castle-portrait-panel"><button type="button" class="castle-portrait-close" aria-label="關閉肖像資料">關閉</button><div class="castle-portrait-content"></div></div></div>
   </section>`;
@@ -88,6 +89,9 @@ export function mountJapaneseCastles(root: HTMLElement): void {
     body.querySelector('.castle-location')?.after(locationRow!);
   }
   const cards = Array.from(root.querySelectorAll<HTMLElement>('.castle-card'));
+  const mapLocators=new Map<string,()=>void>();
+  const onMapReturn=(event:MouseEvent)=>{const button=(event.target as Element).closest<HTMLButtonElement>('[data-castle-return]');if(!button||!root.contains(button))return;mapLocators.get(button.dataset.castleReturn||'')?.();};
+  root.addEventListener('click',onMapReturn);
   const status = root.querySelector<HTMLElement>('.castle-count')!;
   const dialog=root.querySelector<HTMLElement>('.castle-portrait-dialog')!,dialogContent=root.querySelector<HTMLElement>('.castle-portrait-content')!,dialogClose=root.querySelector<HTMLButtonElement>('.castle-portrait-close')!;
   let returnFocus:HTMLElement|null=null;
@@ -123,10 +127,11 @@ export function mountJapaneseCastles(root: HTMLElement): void {
     });
   });
   const mapHost=root.querySelector<HTMLElement>('.castle-map-mount')!;
-  const unmountMap=mountCastleMap(mapHost,CASTLES,castle=>{
+  const unmountMap=mountCastleMap(mapHost,CASTLES,(castle,returnToMap)=>{
+    mapLocators.set(castle.id,returnToMap);
     const allFilter=root.querySelector<HTMLButtonElement>('[data-castle-filter="all"]');if(allFilter?.getAttribute('aria-pressed')!=='true')allFilter?.click();
     const card=root.querySelector<HTMLElement>(`#castle-${castle.id}`),heading=card?.querySelector<HTMLElement>('h2');
     if(card&&heading){heading.focus({preventScroll:true});card.scrollIntoView({block:'start',behavior:'smooth'});}
-  });
-  mounted.set(root,()=>{unmountMap();root.removeEventListener('click',onPortraitClick);dialogClose.removeEventListener('click',closePortrait);document.removeEventListener('keydown',onDialogKey);document.body.classList.remove('castle-portrait-open');mounted.delete(root);});
+  },(castle,returnToMap)=>mapLocators.set(castle.id,returnToMap));
+  mounted.set(root,()=>{unmountMap();root.removeEventListener('click',onPortraitClick);root.removeEventListener('click',onMapReturn);dialogClose.removeEventListener('click',closePortrait);document.removeEventListener('keydown',onDialogKey);document.body.classList.remove('castle-portrait-open');mounted.delete(root);});
 }

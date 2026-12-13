@@ -2,24 +2,22 @@ import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import {mountCameraBasemap} from './camera-basemap';
 import {bindAtlasFullscreen} from './atlas-fullscreen';
-import {CASTLE_RELATION_LABELS, type CastleRecord} from './castle-data';
+import {type CastleRecord} from './castle-data';
 import {getPlaceLocation, locationCoordinates, googleMapsPlaceUrl} from './place-locations';
 import {escapeHtml as esc} from './ui';
 import './castle-map.css';
 
 const mounted=new WeakMap<HTMLElement,()=>void>();
 
-function popupMarkup(castle:CastleRecord):string{
+function popupMarkup(castle:CastleRecord,number:string):string{
   const location=getPlaceLocation(`castle:${castle.id}`,castle.name);
   const [lat,lon]=locationCoordinates(location,castle.coordinates);
   const mapUrl=location?googleMapsPlaceUrl(location):`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${lat},${lon}`)}`;
-  const locationLabel=location?.label??'城郭既有地圖標記';
-  const history=castle.history.slice(0,2).map(item=>`<li>${esc(item)}</li>`).join('');
-  const figures=castle.figures.map(person=>`<li><span class="castle-relation castle-relation-${esc(person.kind)}">${esc(CASTLE_RELATION_LABELS[person.kind])}</span> ${esc(person.name)}</li>`).join('');
-  return `<article class="castle-map-popup"><img src="${esc(castle.photo.src)}" alt="${esc(castle.photo.alt)}" width="320" height="190" loading="lazy"><p class="cm-popup-kicker">${esc(castle.prefecture)}・${esc(castle.city)} · ${esc(castle.type)}</p><h3>${esc(castle.name)}</h3><p class="cm-popup-status">${esc(castle.status)}</p><p>${esc(castle.introduction)}</p><p class="cm-popup-location">${esc(locationLabel)}${location?.address?` · ${esc(location.address)}`:` · ${lat.toFixed(5)}, ${lon.toFixed(5)}`}</p><section><h4>歷史摘要</h4><ul>${history}</ul></section><section><h4>相關人物</h4><ul class="cm-popup-figures">${figures}</ul></section><button type="button" class="castle-map-open-card" data-castle="${esc(castle.id)}">查看完整沿革與人物資料</button><a class="cm-popup-external" href="${esc(mapUrl)}" target="_blank" rel="noopener noreferrer">在 Google 地圖開啟位置</a>${location?`<p class="cm-popup-source">來源：${location.sources.map(source=>`<a href="${esc(source.url)}" target="_blank" rel="noopener noreferrer">${esc(source.label)}</a>`).join(' · ')}</p>`:''}</article>`;
+  const locationLabel=location?.label??'城郭代表位置';
+  return `<article class="castle-map-popup"><p class="cm-popup-kicker">#${number} · ${esc(castle.prefecture)}・${esc(castle.city)}</p><h3>${esc(castle.name)}</h3><p class="cm-popup-status">${esc(castle.status)} · ${esc(castle.type)}</p><p class="cm-popup-introduction">${esc(castle.introduction)}</p><p class="cm-popup-location">${esc(locationLabel)}${location?.address?` · ${esc(location.address)}`:` · ${lat.toFixed(5)}, ${lon.toFixed(5)}`}</p><div class="cm-popup-actions"><button type="button" class="castle-map-open-card" data-castle="${esc(castle.id)}">查看完整沿革與人物資料</button><a class="cm-popup-external" href="${esc(mapUrl)}" target="_blank" rel="noopener noreferrer">在 Google 地圖開啟位置</a></div></article>`;
 }
 
-export function mountCastleMap(host:HTMLElement,castles:readonly CastleRecord[],openCard:(castle:CastleRecord)=>void):()=>void{
+export function mountCastleMap(host:HTMLElement,castles:readonly CastleRecord[],openCard:(castle:CastleRecord,returnToMap:()=>void)=>void,registerReturnToMap?:(castle:CastleRecord,returnToMap:()=>void)=>void):()=>void{
   mounted.get(host)?.();
   host.innerHTML=`<section class="castle-map-section" aria-labelledby="castle-map-title">
     <div class="castle-map-heading"><div><p class="castle-map-eyebrow">CASTLES OF JAPAN</p><h2 id="castle-map-title">日本名城互動地圖</h2><p>固定編號標示各城址（非排名）；點選標記或選單互相定位。</p></div><button type="button" class="castle-map-reset">名城全圖</button></div>
@@ -43,6 +41,25 @@ export function mountCastleMap(host:HTMLElement,castles:readonly CastleRecord[],
   const markerLayer=L.layerGroup().addTo(map);
   const markers=new Map<string,L.Marker>();
   const numbers=new Map(castles.map((castle,index)=>[castle.id,String(index+1).padStart(2,'0')]));
+  const onPopupDetailClick=(event:MouseEvent)=>{
+    const target=event.target;
+    if(!(target instanceof Element))return;
+    const button=target.closest<HTMLButtonElement>('.castle-map-open-card');
+    if(!button||!host.contains(button))return;
+    const castle=castles.find(item=>item.id===button.dataset.castle);
+    if(!castle)return;
+    map.closePopup();
+    const frame=get<HTMLElement>('.castle-map-frame'),doc=host.ownerDocument;
+    const wasFullscreen=frame.classList.contains('is-fullscreen');
+    if(wasFullscreen)get<HTMLButtonElement>('.castle-map-expand').click();
+    const reveal=()=>openCard(castle,()=>showOnMap(castle,true));
+    // Native fullscreen exits asynchronously; reveal the page card only once it is visible.
+    if(wasFullscreen&&doc.fullscreenElement===frame){
+      const exited=()=>{if(doc.fullscreenElement===frame)return;doc.removeEventListener('fullscreenchange',exited);reveal();};
+      doc.addEventListener('fullscreenchange',exited);
+    }else reveal();
+  };
+  host.addEventListener('click',onPopupDetailClick,true);
   let selected:CastleRecord|undefined;
   const markerLabelFrame={id:0};
 
@@ -56,11 +73,16 @@ export function mountCastleMap(host:HTMLElement,castles:readonly CastleRecord[],
     for(const [id,marker] of markers){const active=id===castle.id;marker.getElement()?.classList.toggle('is-selected',active);marker.setZIndexOffset(active?1000:0);}
     refreshLabels();
   }
+  function showOnMap(castle:CastleRecord,focusMap=false){
+    setSelected(castle);closePicker();
+    const marker=markers.get(castle.id),coordinates=locationCoordinates(getPlaceLocation(`castle:${castle.id}`,castle.name),castle.coordinates);
+    map.setView([coordinates[0],coordinates[1]],Math.max(11,map.getZoom()),{animate:false});marker?.openPopup();
+    if(focusMap){mapEl.scrollIntoView?.({block:'start',behavior:'smooth'});mapEl.focus({preventScroll:true});}
+    window.requestAnimationFrame(()=>map.invalidateSize({pan:false}));
+  }
   function choose(castle:CastleRecord,fromList:boolean){
-    setSelected(castle);closePicker(true);
-    const marker=markers.get(castle.id),coordinates=locationCoordinates(getPlaceLocation(`castle:${castle.id}`,castle.name),castle.coordinates);if(fromList)map.setView([coordinates[0],coordinates[1]],Math.max(11,map.getZoom()),{animate:false});
-    marker?.openPopup();
-    if(fromList)window.requestAnimationFrame(()=>map.invalidateSize({pan:false}));
+    if(fromList){setSelected(castle);closePicker(true);showOnMap(castle);}
+    else showOnMap(castle);
   }
   function refreshLabels(){
     if(markerLabelFrame.id)cancelAnimationFrame(markerLabelFrame.id);
@@ -101,12 +123,9 @@ export function mountCastleMap(host:HTMLElement,castles:readonly CastleRecord[],
     const coordinates=locationCoordinates(getPlaceLocation(`castle:${castle.id}`,castle.name),castle.coordinates);
     const number=numbers.get(castle.id)!;
     const marker=L.marker([coordinates[0],coordinates[1]],{keyboard:true,title:`#${number} · ${castle.name}`,alt:`#${number} · ${castle.name}位置`,icon:L.divIcon({className:'castle-map-marker',html:`<span class="cm-marker-dot" aria-hidden="true"><span>${number}</span></span><span class="cm-marker-label">${esc(castle.name)}</span>`,iconSize:[32,34],iconAnchor:[16,16]})});
-    marker.bindPopup(popupMarkup(castle),{maxWidth:330,minWidth:240,autoPan:true,keepInView:true});
-    marker.on('click',()=>setSelected(castle));
-    marker.on('popupopen',(event:L.PopupEvent)=>{
-      const popup=event.popup.getElement();const button=popup?.querySelector<HTMLButtonElement>('.castle-map-open-card');
-      button?.addEventListener('click',()=>{map.closePopup();openCard(castle);},{once:true});
-    });
+    marker.bindPopup(popupMarkup(castle,number),{maxWidth:330,minWidth:240,autoPan:true,keepInView:true});
+    marker.on('click',()=>showOnMap(castle));
+    registerReturnToMap?.(castle,()=>showOnMap(castle,true));
     markers.set(castle.id,marker);markerLayer.addLayer(marker);
   }
   const castleBounds=L.latLngBounds(Array.from(markers.values(),marker=>marker.getLatLng()));
@@ -124,5 +143,5 @@ export function mountCastleMap(host:HTMLElement,castles:readonly CastleRecord[],
   const unbindFullscreen=bindAtlasFullscreen(get<HTMLElement>('.castle-map-frame'),get<HTMLButtonElement>('.castle-map-expand'),()=>map.invalidateSize({pan:false}),()=>closePicker());
   fitJapan();refreshLabels();
   const resize=typeof ResizeObserver!=='undefined'?new ResizeObserver(()=>map.invalidateSize({pan:false})):undefined;resize?.observe(mapEl);
-  const cleanup=()=>{if(markerLabelFrame.id)cancelAnimationFrame(markerLabelFrame.id);resize?.disconnect();unbindFullscreen();document.removeEventListener('pointerdown',outside,true);basemap.destroy();map.remove();mounted.delete(host);};mounted.set(host,cleanup);return cleanup;
+  const cleanup=()=>{if(markerLabelFrame.id)cancelAnimationFrame(markerLabelFrame.id);resize?.disconnect();unbindFullscreen();host.removeEventListener('click',onPopupDetailClick,true);document.removeEventListener('pointerdown',outside,true);basemap.destroy();map.remove();mounted.delete(host);};mounted.set(host,cleanup);return cleanup;
 }

@@ -171,7 +171,7 @@ describe("map position and filter memory", () => {
     filter("天氣災害");
     click(".ma-fit");
     expect(lastMap()).toEqual({ region: "kanto", cameraId: photo.id });
-    click(".ma-card-header button");
+    click(".ma-card-header .ma-text-button");
     expect(lastMap()).toEqual({ region: "kanto", cameraId: null });
   });
   it("restores regional filters and can reset them", () => {
