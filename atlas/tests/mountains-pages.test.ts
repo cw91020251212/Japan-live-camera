@@ -16,6 +16,20 @@ describe('日本百名山專區',()=>{
     expect(scopePagesSource("const route='/mountains/';",'fixture.ts',base,readdirSync('public'))).toContain(`${base}mountains/`);
     expect(main).toContain('日本百名山互動地圖｜日本在望');
   });
+  it('以收合設定面板呈現精簡介紹並保留中性作品與來源文案',()=>{
+    const source=readFileSync('src/mountain-map.ts','utf8');
+    expect(source).toContain('<details class="mt-settings"><summary>搜尋、篩選與排序</summary>');
+    expect(source).toContain('<button type="submit" class="mt-search-submit">搜尋</button>');
+    expect(source).toContain('YAMAP「日本百名山一覧」');
+    expect(source).toContain('日本國土地理院 2026年3月31日版山岳資料');
+    expect(source).toContain('登山者作品來源');
+    expect(source).not.toContain('不是即時排行榜');
+    expect(source).not.toContain('其他登山影片不代表已完登');
+    expect(source).not.toContain('沒有足夠來源證明她已完成百名山');
+    expect(source).not.toContain('沒有宣稱她已完登百名山');
+    expect(source).not.toContain('不代表已核實對應影片');
+    expect(source).not.toContain('使用左上角「選百名山」或下方目錄選山');
+  });
   it('uses layered GSI terrain tiles and gives their source and processing credit',()=>{
     const source=readFileSync('src/mountain-map.ts','utf8');
     expect(source).toContain('https://cyberjapandata.gsi.go.jp/xyz/relief/{z}/{x}/{y}.png');

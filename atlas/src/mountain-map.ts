@@ -39,30 +39,30 @@ export function mountJapaneseMountains(root:HTMLElement,params:URLSearchParams,d
   let order=params.get('sort')==='high'?'high':'name';
   let selected=data.find(m=>m.id===params.get('mount'));
   root.innerHTML=`<section class="mt-page" aria-labelledby="mt-title">
-    <div class="mt-heading"><div><p class="mt-eyebrow">JAPAN · 100 SUMMITS</p><h1 id="mt-title">日本百名山互動地圖</h1><p>深田久彌選定的固定100座。點選地圖山峰，查看位置、標高、登山路線資料與已核實的登山影片。</p></div><span class="mt-count"><strong>100</strong><span>座名山</span></span></div>
-    <div class="mt-controls"><label class="mt-search-label">搜尋山名或地區<input class="mt-search" type="search" placeholder="例如：富士山、北海道" autocomplete="off" aria-label="搜尋百名山"></label>
+    <div class="mt-heading"><div><p class="mt-eyebrow">JAPAN · 100 SUMMITS</p><h1 id="mt-title">日本百名山互動地圖</h1><p>以互動地圖查看日本百名山的位置、標高與登山資料。</p></div><span class="mt-count"><strong>100</strong><span>座名山</span></span></div>
+    <details class="mt-settings"><summary>搜尋、篩選與排序</summary><form class="mt-controls"><label class="mt-search-label">搜尋山名或地區<input class="mt-search" type="search" placeholder="例如：富士山、北海道" autocomplete="off" aria-label="搜尋百名山"></label>
       <label>區域<select class="mt-area"><option value="全部區域">全部區域</option>${areas.map(a=>`<option value="${esc(a)}">${esc(a)}</option>`).join('')}</select></label>
       <label>排序<select class="mt-sort"><option value="name">山名順序</option><option value="high">標高由高至低</option></select></label>
-      <button type="button" class="mt-reset">重設日本全圖</button></div>
+      <button type="submit" class="mt-search-submit">搜尋</button><button type="button" class="mt-reset">重設日本全圖</button></form></details>
     <p class="mt-status" role="status" aria-live="polite" aria-atomic="true"></p>
     <div class="mt-workspace"><div class="mt-map-column"><div class="mt-map-frame"><button type="button" class="mt-fullscreen" aria-label="展開地圖" title="展開地圖" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M3 16v5h5M21 16v5h-5"/></svg></button><div class="mt-picker-slot"><div class="mt-picker"></div></div><div class="mt-map" role="region" aria-label="日本百名山地形互動地圖" aria-describedby="mt-map-help" tabindex="0"></div></div>
-      <p class="mt-note" id="mt-map-help">放大地圖可查看山名；山峰密集時再放大，會顯示更多名稱。使用左上角「選百名山」或下方目錄選山，即可查看標高、所在地、登山路線與影片。縮小地圖時，數字代表附近山峰數。</p></div>
-      <div class="mt-side"><section class="mt-detail" aria-label="所選山峰資訊"><p class="mt-placeholder">從地圖或下方目錄選一座山，查看標高、所在地、登山指南及影片。</p></section>
-        <section class="mt-directory" aria-labelledby="mt-list-title"><div class="mt-list-heading"><h2 id="mt-list-title">山峰目錄</h2><span class="mt-list-count"></span></div><ul class="mt-list"></ul></section></div></div>
+      <p class="mt-note" id="mt-map-help">地圖標示各山位置；放大可查看個別山名。</p></div>
+    <div class="mt-side"><section class="mt-detail" aria-label="所選山峰資訊"><p class="mt-placeholder">從地圖或下方目錄選一座山，查看標高、所在地、登山指南及影片。</p></section>
+      <section class="mt-directory" aria-labelledby="mt-list-title"><div class="mt-list-heading"><h2 id="mt-list-title">山峰目錄</h2><span class="mt-list-count"></span></div><ul class="mt-list"></ul></section></div></div>
     <div class="mt-detail-dialog" hidden role="dialog" aria-modal="true" aria-label="山峰詳細資料"><div class="mt-detail-dialog-panel"><button type="button" class="mt-dialog-close" aria-label="關閉山峰詳細資料">關閉</button><section class="mt-dialog-detail mt-detail" aria-label="山峰詳細資料"></section></div></div>
-    <section class="mt-climbers" aria-labelledby="mt-climbers-title"><div class="mt-section-heading"><div><p class="mt-eyebrow">HIKING STORIES</p><h2 id="mt-climbers-title">女性登山者的百名山紀錄</h2></div><p>只列出有來源可核實的進度；其他登山影片不代表已完登。</p></div>
+    <section class="mt-climbers" aria-labelledby="mt-climbers-title"><div class="mt-section-heading"><div><p class="mt-eyebrow">HIKING STORIES</p><h2 id="mt-climbers-title">女性登山者的百名山作品</h2></div><p>收錄登山者的訪談、影片與頻道作品。</p></div>
       <div class="mt-climber-grid">
-        <article class="mt-climber"><h3>安涼奈（アリョーナ）</h3><p>山と溪谷Online訪談記載，她從開始登山約兩年半完成日本百名山，之後再挑戰其他名山。</p><p><a href="https://www.yamakei-online.com/yk/issue/columbia_enjoymountain3-3/" target="_blank" rel="noopener noreferrer">閱讀訪談</a><a href="https://www.youtube.com/@aryon_yama" target="_blank" rel="noopener noreferrer">YouTube 頻道</a></p></article>
-        <article class="mt-climber"><h3>あどちゃんねる</h3><p>她在2023年以富士山作為日本百名山完登的最後一座；播放清單內亦有可對照山名的登山影片。</p><p><a class="mt-story-video" data-preview-id="wlvH7Y_-ETU" href="https://www.youtube.com/watch?v=wlvH7Y_-ETU" target="_blank" rel="noopener noreferrer">完登富士山影片</a><a class="mt-story-video" data-preview-id="QiIlCIpYHcw" href="https://www.youtube.com/playlist?list=PLZ96RvWv81zvc5DROKMkHHcVCQmmAjYa5" target="_blank" rel="noopener noreferrer">百名山播放清單（首片封面）</a><a class="mt-story-video" data-preview-id="WhUFqOpC1mE" href="https://www.youtube.com/watch?v=WhUFqOpC1mE" target="_blank" rel="noopener noreferrer">日本縱走影片</a><a href="https://www.instagram.com/ad.nyan/" target="_blank" rel="noopener noreferrer">Instagram 自介</a></p></article>
-        <article class="mt-climber"><h3>ちょまるの登山ちゃんねる</h3><p>已核實到她的百名山甲武信岳登山影片；沒有足夠來源證明她已完成百名山。</p><p><a class="mt-story-video" data-preview-id="FR5Bdz647NA" href="https://www.youtube.com/watch?v=FR5Bdz647NA" target="_blank" rel="noopener noreferrer">甲武信岳登山影片</a><a href="https://www.youtube.com/@chomayama" target="_blank" rel="noopener noreferrer">YouTube 頻道</a></p></article>
+        <article class="mt-climber"><h3>安涼奈（アリョーナ）</h3><p>以日本百名山與山岳旅行為題材分享登山作品。</p><p><a href="https://www.yamakei-online.com/yk/issue/columbia_enjoymountain3-3/" target="_blank" rel="noopener noreferrer">閱讀訪談</a><a href="https://www.youtube.com/@aryon_yama" target="_blank" rel="noopener noreferrer">YouTube 頻道</a></p></article>
+        <article class="mt-climber"><h3>あどちゃんねる</h3><p>分享日本百名山行程與山岳旅行影片。</p><p><a class="mt-story-video" data-preview-id="wlvH7Y_-ETU" href="https://www.youtube.com/watch?v=wlvH7Y_-ETU" target="_blank" rel="noopener noreferrer">富士山登山影片</a><a class="mt-story-video" data-preview-id="QiIlCIpYHcw" href="https://www.youtube.com/playlist?list=PLZ96RvWv81zvc5DROKMkHHcVCQmmAjYa5" target="_blank" rel="noopener noreferrer">百名山播放清單（首片封面）</a><a class="mt-story-video" data-preview-id="WhUFqOpC1mE" href="https://www.youtube.com/watch?v=WhUFqOpC1mE" target="_blank" rel="noopener noreferrer">日本縱走影片</a><a href="https://www.instagram.com/ad.nyan/" target="_blank" rel="noopener noreferrer">Instagram 自介</a></p></article>
+        <article class="mt-climber"><h3>ちょまるの登山ちゃんねる</h3><p>分享甲武信岳登山紀錄與山岳旅行影片。</p><p><a class="mt-story-video" data-preview-id="FR5Bdz647NA" href="https://www.youtube.com/watch?v=FR5Bdz647NA" target="_blank" rel="noopener noreferrer">甲武信岳登山影片</a><a href="https://www.youtube.com/@chomayama" target="_blank" rel="noopener noreferrer">YouTube 頻道</a></p></article>
       </div></section>
     <details class="mt-sources"><summary>名單、地圖與登山資料來源</summary>
-      <p>百名山名單依 <a href="${YAMAP_LIST}" target="_blank" rel="noopener noreferrer">YAMAP「日本百名山一覧」</a>。這是深田久彌選定的固定100座，不是即時排行榜。</p>
+      <p>百名山名單來源：<a href="${YAMAP_LIST}" target="_blank" rel="noopener noreferrer">YAMAP「日本百名山一覧」</a>。</p>
       <p>山頂標高、座標與都道府縣以 <a href="${GSI_PAGE}" target="_blank" rel="noopener noreferrer">日本國土地理院 2026年3月31日版山岳資料</a>核對（<a href="${GSI_TERMS}" target="_blank" rel="noopener noreferrer">資料使用條款</a>）。</p>
       <p>逐山按鈕連到<a href="${GUIDE_INDEX}" target="_blank" rel="noopener noreferrer">百名山登山指南索引</a>及該山搜尋結果，查看登山口、不同路線、交通、山屋與適用時的纜車資訊。路線管制、天候、山屋營業和交通時刻會隨季節改變，出發前請再查當地營運單位或主管機關公告。</p>
-      <p>逐山影片僅在播放清單標題明確提到該山時才附上；沒有核實影片時提供的是 YouTube 搜尋入口，不代表已核實對應影片。按「載入影片」後才會向 YouTube 連線。</p>
+      <p>山峰資料卡提供登山影片與搜尋連結；影片封面點擊後才載入 YouTube。</p>
       <p>地形底圖使用<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener noreferrer">國土地理院地理院圖磚</a>的色別標高圖（縮放5–15）和<a href="https://www.gsi.go.jp/bousaichiri/hillshademap.html" target="_blank" rel="noopener noreferrer">陰影起伏圖</a>，並在較近比例尺以淡色地圖線條輔助呈現等高線和地名；圖層經透明度疊加顯示，並非地理院原始成圖。色別標高圖的海域部使用海上保安廳海洋情報部資料。利用規則見<a href="${GSI_TERMS}" target="_blank" rel="noopener noreferrer">國土地理院內容利用規約</a>。</p>
-      <p>人物進度來源：<a href="https://www.instagram.com/ad.nyan/" target="_blank" rel="noopener noreferrer">あど公開Instagram自介</a>記載2023年9月完登；她的官方影片以「女ひとり」介紹日本縱走。<a href="https://www.youtube.com/watch?v=WhUFqOpC1mE" target="_blank" rel="noopener noreferrer">日本縱走影片</a>。<a href="https://www.youtube.com/watch?v=FR5Bdz647NA" target="_blank" rel="noopener noreferrer">ちょまる的甲武信岳影片</a>只支持該次登山紀錄，沒有宣稱她已完登百名山。</p>
+      <p>登山者作品來源：<a href="https://www.yamakei-online.com/yk/issue/columbia_enjoymountain3-3/" target="_blank" rel="noopener noreferrer">安涼奈訪談</a>、<a href="https://www.instagram.com/ad.nyan/" target="_blank" rel="noopener noreferrer">あどちゃんねる Instagram</a>、<a href="https://www.youtube.com/watch?v=WhUFqOpC1mE" target="_blank" rel="noopener noreferrer">日本縱走影片</a>、<a href="https://www.youtube.com/watch?v=FR5Bdz647NA" target="_blank" rel="noopener noreferrer">ちょまる甲武信岳登山影片</a>。</p>
     </details>
   </section>`;
   root.querySelectorAll<HTMLAnchorElement>('.mt-story-video').forEach(link=>{
@@ -74,10 +74,12 @@ export function mountJapaneseMountains(root:HTMLElement,params:URLSearchParams,d
   });
   const get=<T extends Element>(selector:string)=>root.querySelector<T>(selector)!;
   const search=get<HTMLInputElement>('.mt-search'),areaSelect=get<HTMLSelectElement>('.mt-area'),sort=get<HTMLSelectElement>('.mt-sort');
+  const settings=get<HTMLDetailsElement>('.mt-settings'),settingsToggle=get<HTMLElement>('.mt-settings>summary'),settingsForm=get<HTMLFormElement>('.mt-controls');
   const status=get<HTMLElement>('.mt-status'),detail=get<HTMLElement>('.mt-detail'),dialog=get<HTMLElement>('.mt-detail-dialog'),dialogDetail=get<HTMLElement>('.mt-dialog-detail'),dialogClose=get<HTMLButtonElement>('.mt-dialog-close'),list=get<HTMLUListElement>('.mt-list'),listCount=get<HTMLElement>('.mt-list-count');
   const mapFrame=get<HTMLElement>('.mt-map-frame'),fullscreenButton=get<HTMLButtonElement>('.mt-fullscreen');
   let picker:MountainPicker|undefined;
   search.value=query;areaSelect.value=area;sort.value=order;
+  const closeSettings=()=>{settings.open=false;settingsToggle.focus({preventScroll:true});};
   const map=L.map(get<HTMLElement>('.mt-map'),{scrollWheelZoom:false,minZoom:4,maxZoom:17,zoomControl:true});
   map.attributionControl.setPrefix(false);
   const gsiAttribution='<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener noreferrer">出典：國土地理院・地理院圖磚</a>';
@@ -276,9 +278,10 @@ export function mountJapaneseMountains(root:HTMLElement,params:URLSearchParams,d
     paintSelection();updateUrl();refreshMountainLabels();
   }
   search.addEventListener('input',()=>{query=search.value.trim();render(true);});
-  areaSelect.addEventListener('change',()=>{area=areaSelect.value;render(true);});
-  sort.addEventListener('change',()=>{order=sort.value;render(false);});
-  get<HTMLButtonElement>('.mt-reset').addEventListener('click',()=>{query='';search.value='';area='全部區域';areaSelect.value=area;order='name';sort.value=order;render();fitJapan();});
+  settingsForm.addEventListener('submit',event=>{event.preventDefault();query=search.value.trim();render(true);closeSettings();});
+  areaSelect.addEventListener('change',()=>{area=areaSelect.value;render(true);closeSettings();});
+  sort.addEventListener('change',()=>{order=sort.value;render(false);closeSettings();});
+  get<HTMLButtonElement>('.mt-reset').addEventListener('click',()=>{query='';search.value='';area='全部區域';areaSelect.value=area;order='name';sort.value=order;render();fitJapan();closeSettings();});
   render();
   if(selected){renderDetail(selected);paintSelection();map.setView([selected.latitude,selected.longitude],9,{animate:false});markers.get(selected.id)?.openPopup();refreshMountainLabels();}
   else fitJapan();

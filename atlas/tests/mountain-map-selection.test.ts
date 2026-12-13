@@ -68,6 +68,55 @@ function expectFullCardAndUnchangedMap(){
 }
 
 describe('日本百名山清單選峰',()=>{
+  it('搜尋面板預設收合，搜尋送出後收合並保留目前選峰',()=>{
+    const other=JAPAN_100_MOUNTAINS.find(mountain=>mountain.id!==fuji.id)!;
+    mountJapaneseMountains(root,new URLSearchParams(`mount=${fuji.id}`),[fuji,other]);
+    const settings=root.querySelector<HTMLDetailsElement>('.mt-settings')!;
+    const summary=settings.querySelector<HTMLElement>('summary')!;
+    const search=root.querySelector<HTMLInputElement>('.mt-search')!;
+    const form=root.querySelector<HTMLFormElement>('.mt-controls')!;
+    expect(settings.open).toBe(false);
+    summary.click();
+    expect(settings.open).toBe(true);
+    search.value=other.region;
+    search.dispatchEvent(new Event('input',{bubbles:true}));
+    expect(settings.open).toBe(true);
+    expect(root.querySelectorAll('.mt-list-item')).toHaveLength(1);
+    expect(root.querySelector('.mt-detail-title')?.textContent).toBe('富士山');
+    form.dispatchEvent(new Event('submit',{bubbles:true,cancelable:true}));
+    expect(settings.open).toBe(false);
+    expect(document.activeElement).toBe(summary);
+    expect(search.value).toBe(other.region);
+    expect(root.querySelector('.mt-detail-title')?.textContent).toBe('富士山');
+    expect(new URL(location.href).searchParams.get('mount')).toBe(fuji.id);
+    expect(new URL(location.href).searchParams.get('q')).toBe(other.region);
+  });
+
+  it('區域、排序及重設套用後收合面板並保留所選山峰',()=>{
+    const other=JAPAN_100_MOUNTAINS.find(mountain=>mountain.id!==fuji.id)!;
+    mountJapaneseMountains(root,new URLSearchParams(`mount=${fuji.id}`),[fuji,other]);
+    const settings=root.querySelector<HTMLDetailsElement>('.mt-settings')!;
+    const summary=settings.querySelector<HTMLElement>('summary')!;
+    const area=root.querySelector<HTMLSelectElement>('.mt-area')!;
+    const sort=root.querySelector<HTMLSelectElement>('.mt-sort')!;
+    const search=root.querySelector<HTMLInputElement>('.mt-search')!;
+    settings.open=true;area.value=other.region;area.dispatchEvent(new Event('change',{bubbles:true}));
+    expect(settings.open).toBe(false);
+    expect(document.activeElement).toBe(summary);
+    expect(root.querySelector('.mt-detail-title')?.textContent).toBe('富士山');
+    settings.open=true;sort.value='high';sort.dispatchEvent(new Event('change',{bubbles:true}));
+    expect(settings.open).toBe(false);
+    expect(root.querySelector('.mt-detail-title')?.textContent).toBe('富士山');
+    settings.open=true;search.value='不存在的山';search.dispatchEvent(new Event('input',{bubbles:true}));
+    root.querySelector<HTMLButtonElement>('.mt-reset')!.click();
+    expect(settings.open).toBe(false);
+    expect(document.activeElement).toBe(summary);
+    expect(search.value).toBe('');
+    expect(area.value).toBe('全部區域');
+    expect(sort.value).toBe('name');
+    expect(root.querySelector('.mt-detail-title')?.textContent).toBe('富士山');
+  });
+
   it.each(['地圖內山名選單','下方山峰目錄'])('手機從%s選取時直接顯示完整資料卡並保留地圖視野',source=>{
     mountJapaneseMountains(root,new URLSearchParams(),[fuji]);
     state.map.fitBounds.mockClear();state.map.setView.mockClear();scrolled=[];
