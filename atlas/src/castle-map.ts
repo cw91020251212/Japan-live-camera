@@ -41,7 +41,12 @@ export function mountCastleMap(host:HTMLElement,castles:readonly CastleRecord[],
   const markerLayer=L.layerGroup().addTo(map);
   const markers=new Map<string,L.Marker>();
   const numbers=new Map(castles.map((castle,index)=>[castle.id,String(index+1).padStart(2,'0')]));
-  let selected:CastleRecord|undefined;
+  let selected:CastleRecord|undefined,pendingReturnCastle:CastleRecord|undefined,returnRestoreTimer=0;
+  const restoreCastleAfterLayout=(castle:CastleRecord)=>{
+    if(selected!==castle||!mapEl.isConnected||!mapEl.clientWidth||!mapEl.clientHeight)return false;
+    const coordinates=locationCoordinates(getPlaceLocation(`castle:${castle.id}`,castle.name),castle.coordinates);
+    map.invalidateSize({pan:false});map.setView([coordinates[0],coordinates[1]],Math.max(11,map.getZoom()),{animate:false});return true;
+  };
   const recenterSelectedCastle=()=>{
     if(!selected)return;
     const coordinates=locationCoordinates(getPlaceLocation(`castle:${selected.id}`,selected.name),selected.coordinates);
@@ -84,16 +89,22 @@ export function mountCastleMap(host:HTMLElement,castles:readonly CastleRecord[],
     setSelected(castle);closePicker();
     const marker=markers.get(castle.id),coordinates=locationCoordinates(getPlaceLocation(`castle:${castle.id}`,castle.name),castle.coordinates);
     map.closePopup();
-    if(focusMap)map.invalidateSize({pan:false});
-    map.setView([coordinates[0],coordinates[1]],Math.max(11,map.getZoom()),{animate:false});
-    if(focusMap){mapEl.scrollIntoView?.({block:'center'});mapEl.focus({preventScroll:true});}
-    else marker?.openPopup();
+    if(focusMap){
+      pendingReturnCastle=castle;if(returnRestoreTimer)window.clearTimeout(returnRestoreTimer);
+      mapEl.scrollIntoView?.({block:'center'});mapEl.focus({preventScroll:true});
+      // The detail view hides the map at zero size. Let that layout and its
+      // ResizeObserver update settle before restoring Leaflet's center.
+      window.requestAnimationFrame(()=>window.requestAnimationFrame(()=>restoreCastleAfterLayout(castle)));
+      returnRestoreTimer=window.setTimeout(()=>{returnRestoreTimer=0;if(pendingReturnCastle===castle){restoreCastleAfterLayout(castle);pendingReturnCastle=undefined;}},180);
+      return;
+    }
+    pendingReturnCastle=undefined;if(returnRestoreTimer){window.clearTimeout(returnRestoreTimer);returnRestoreTimer=0;}
+    map.setView([coordinates[0],coordinates[1]],Math.max(11,map.getZoom()),{animate:false});marker?.openPopup();
     window.requestAnimationFrame(()=>{
       map.invalidateSize({pan:false});
-      if(focusMap&&selected===castle&&!marker?.isPopupOpen())map.setView([coordinates[0],coordinates[1]],map.getZoom(),{animate:false});
       // setView during the marker click can override the first popup auto-pan.
       // Once the map has settled, keep the entire summary and its close target visible.
-      if(!focusMap&&marker?.isPopupOpen())marker.getPopup()?.update();
+      if(marker?.isPopupOpen())marker.getPopup()?.update();
     });
   }
   function choose(castle:CastleRecord,fromList:boolean){
@@ -158,6 +169,11 @@ export function mountCastleMap(host:HTMLElement,castles:readonly CastleRecord[],
   get<HTMLButtonElement>('.castle-map-reset').addEventListener('click',()=>{selected=undefined;map.closePopup();toggle.textContent='選擇城名';toggle.setAttribute('aria-label','選擇城名');status.textContent=`名城全圖 · 共 ${castles.length} 座名城`;for(const button of pickerButtons)button.setAttribute('aria-selected','false');for(const marker of markers.values()){marker.getElement()?.classList.remove('is-selected');marker.setZIndexOffset(0);}refreshLabels();fitJapan();});
   const unbindFullscreen=bindAtlasFullscreen(get<HTMLElement>('.castle-map-frame'),get<HTMLButtonElement>('.castle-map-expand'),()=>map.invalidateSize({pan:false}),()=>closePicker());
   fitJapan();refreshLabels();
-  const resize=typeof ResizeObserver!=='undefined'?new ResizeObserver(()=>map.invalidateSize({pan:false})):undefined;resize?.observe(mapEl);
-  const cleanup=()=>{if(markerLabelFrame.id)cancelAnimationFrame(markerLabelFrame.id);resize?.disconnect();unbindFullscreen();host.removeEventListener('click',onPopupDetailClick,true);host.removeEventListener('click',onPopupCloseButton,true);document.removeEventListener('pointerdown',outside,true);basemap.destroy();map.remove();mounted.delete(host);};mounted.set(host,cleanup);return cleanup;
+  const resize=typeof ResizeObserver!=='undefined'?new ResizeObserver(()=>{
+    const pending=pendingReturnCastle;
+    if(pending&&selected===pending&&restoreCastleAfterLayout(pending)){
+      pendingReturnCastle=undefined;if(returnRestoreTimer){window.clearTimeout(returnRestoreTimer);returnRestoreTimer=0;}
+    }else map.invalidateSize({pan:false});
+  }):undefined;resize?.observe(mapEl);
+  const cleanup=()=>{if(markerLabelFrame.id)cancelAnimationFrame(markerLabelFrame.id);if(returnRestoreTimer)window.clearTimeout(returnRestoreTimer);resize?.disconnect();unbindFullscreen();host.removeEventListener('click',onPopupDetailClick,true);host.removeEventListener('click',onPopupCloseButton,true);document.removeEventListener('pointerdown',outside,true);basemap.destroy();map.remove();mounted.delete(host);};mounted.set(host,cleanup);return cleanup;
 }

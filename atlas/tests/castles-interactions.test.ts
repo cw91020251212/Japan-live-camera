@@ -109,12 +109,13 @@ describe('名城互動地圖與人物',()=>{
     expect(markerPoint.distanceTo(center)).toBeLessThan(2);
     expect(root.querySelector('.leaflet-popup')).toBeNull();
   });
-  it('無論詳情卡是否由地圖開啟，返回按鈕都能定位並聚焦地圖',()=>{
+  it('無論詳情卡是否由地圖開啟，返回按鈕都能定位並聚焦地圖',async()=>{
     mountJapaneseCastles(root);
     const castle=CASTLES.find(item=>item.id==='matsumoto')!;
     const button=root.querySelector<HTMLButtonElement>(`#castle-${castle.id} [data-castle-return]`)!;
     expect(button.textContent).toContain('返回地圖上的');
     button.click();
+    await new Promise<void>(resolve=>window.requestAnimationFrame(()=>window.requestAnimationFrame(()=>resolve())));
     const marker=markerLayer().getLayers().find((layer:L.Layer)=>(layer as L.Marker).options.title?.includes(castle.name)) as L.Marker;
     expect(map().getZoom()).toBeGreaterThanOrEqual(11);
     expect(map().getCenter().distanceTo(marker.getLatLng())).toBeLessThan(10);
