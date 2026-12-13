@@ -205,25 +205,6 @@
   box-shadow: 0 5px 18px #1c2d2638;
 }
 .castle-picker-panel[hidden] { display: none; }
-.castle-picker-search-label {
-  display: grid;
-  gap: 3px;
-  color: #405248;
-  font-size: .82rem;
-  font-weight: 700;
-}
-.castle-picker-search {
-  box-sizing: border-box;
-  width: 14ch;
-  max-width: 100%;
-  min-height: 39px;
-  padding: 7px 9px;
-  border: 1px solid #96a99e;
-  border-radius: 6px;
-  background: #fff;
-  color: #284b3a;
-  font: 500 .9rem/1.3 system-ui, sans-serif;
-}
 .castle-picker-options { display: grid; gap: 2px; min-width: 0; }
 .castle-picker-option {
   width: max-content;
@@ -242,15 +223,6 @@
 }
 .castle-picker-option:hover,
 .castle-picker-option[aria-selected=true] { background: #e5eee4; }
-.castle-picker-option[hidden] { display: none !important; }
-.castle-picker-empty {
-  margin: 0;
-  padding: 8px;
-  color: #536458;
-  font-size: .86rem;
-  line-height: 1.45;
-}
-.castle-picker-empty[hidden] { display: none; }
 .castle-map-expand {
   position: absolute;
   z-index: 1000;
@@ -277,6 +249,7 @@
 .castle-map-expand svg { display: block; width: 18px; height: 18px; pointer-events: none; }
 .castle-map-expand[aria-pressed="false"] .castle-collapse-icon,
 .castle-map-expand[aria-pressed="true"] .castle-expand-icon { display: none; }
+.castle-map-scroll-rail { display: none; }
 .castle-map-help,
 .castle-map-credit,
 .castle-map-status {
@@ -407,6 +380,10 @@
   .castle-map-popup { max-height: min(42dvh, 330px); font-size: .86rem; }
   .castle-map-popup > img { height: 116px; }
   .castle-map-section .leaflet-popup-content { margin: 7px 9px; width: min(276px, calc(100vw - 66px)) !important; }
+  .castle-map-scroll-rail { position: absolute; z-index: 500; top: 132px; bottom: 0; display: block; width: clamp(36px, 12vw, 48px); touch-action: pan-y; }
+  .castle-map-scroll-rail-left { left: 0; }
+  .castle-map-scroll-rail-right { right: 0; }
+  .castle-map-frame.is-fullscreen .castle-map-scroll-rail { display: none; }
 }
 @media (max-width: 375px) {
   .castle-map-section { padding: 8px; }

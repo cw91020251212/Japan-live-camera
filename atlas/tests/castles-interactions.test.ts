@@ -1,5 +1,6 @@
 // @vitest-environment jsdom
 import L from 'leaflet';
+import {readFileSync} from 'node:fs';
 import {afterEach, beforeEach, describe, expect, it, vi, type MockInstance} from 'vitest';
 import {CASTLES} from '../src/castle-data';
 import {CASTLE_FIGURE_SUBJECTS, CASTLE_HISTORY_SUPPLEMENTS} from '../src/castle-research';
@@ -24,7 +25,7 @@ const map=()=>maps.mock.results.at(-1)!.value;
 const cluster=()=>clusters.mock.results.at(-1)!.value;
 
 describe('名城互動地圖與人物',()=>{
-  it('列出全部名城並各自建立正確坐標的標記；列表搜尋選取後定位與開啟摘要',()=>{
+  it('列出全部名城並各自建立正確坐標的標記；直接選取後定位與開啟摘要',()=>{
     const tileLayer=vi.spyOn(L,'tileLayer');
     mountJapaneseCastles(root);
     expect(root.querySelector('.castle-heading,.castle-eyebrow,.castle-lead,.castle-back')).toBeNull();
@@ -49,14 +50,20 @@ describe('名城互動地圖與人物',()=>{
     expect(cluster().getLayers()).toHaveLength(16);
     expect(cluster().getLayers().every((layer:L.Layer)=>{const icon=(layer as L.Marker).options.icon;return icon instanceof L.DivIcon&&typeof icon.options.html==='string'&&icon.options.html.includes('cm-marker-dot');})).toBe(true);
     expect(root.querySelectorAll('.castle-picker-option')).toHaveLength(16);
+    expect(root.querySelectorAll('.castle-map-scroll-rail')).toHaveLength(2);
+    expect(root.querySelectorAll('.castle-map-scroll-rail[aria-hidden="true"]')).toHaveLength(2);
     for(const castle of CASTLES){
       const marker=cluster().getLayers().find((layer:L.Layer)=>(layer as L.Marker).options.title===castle.name) as L.Marker;
       expect(marker).toBeTruthy();expect([marker.getLatLng().lat,marker.getLatLng().lng]).toEqual(locationCoordinates(getPlaceLocation(`castle:${castle.id}`,castle.name),castle.coordinates));
     }
     root.querySelector<HTMLButtonElement>('.castle-picker-toggle')!.click();
-    const input=root.querySelector<HTMLInputElement>('.castle-picker-search')!;input.value='姬路';input.dispatchEvent(new Event('input',{bubbles:true}));
+    const panel=root.querySelector<HTMLElement>('.castle-picker-panel')!;
+    expect(panel.querySelector('input,.castle-picker-search-label')).toBeNull();
+    expect(panel.textContent).not.toContain('搜尋城名');
     const visible=Array.from(root.querySelectorAll<HTMLButtonElement>('.castle-picker-option')).filter(b=>!b.hidden);
-    expect(visible).toHaveLength(1);expect(visible[0].textContent).toContain('姬路城');visible[0].click();
+    expect(visible).toHaveLength(16);
+    const himejiOption=visible.find(button=>button.dataset.castleId==='himeji')!;
+    expect(himejiOption.textContent).toContain('姬路城');himejiOption.click();
     expect(map().getZoom()).toBeGreaterThanOrEqual(11);
     const himeji=CASTLES[0];
     expect(map().getCenter().distanceTo(L.latLng(...locationCoordinates(getPlaceLocation(`castle:${himeji.id}`,himeji.name),himeji.coordinates)))).toBeLessThan(10);
@@ -69,6 +76,13 @@ describe('名城互動地圖與人物',()=>{
     expect(root.querySelector<HTMLElement>('#castle-himeji')!.hidden).toBe(false);
     expect(document.activeElement?.id).toBe('castle-title-himeji');
     expect(HTMLElement.prototype.scrollIntoView).toHaveBeenCalled();
+  });
+  it('320px 行動版側邊留有原生垂直頁面滑動區，地圖內仍維持 Leaflet 拖移與觸控縮放',()=>{
+    const css=readFileSync('src/castle-map.css','utf8');
+    expect(css).toContain('width: clamp(36px, 12vw, 48px)');
+    expect(css).toContain('touch-action: pan-y');
+    expect(css).toContain('.castle-map-frame.is-fullscreen .castle-map-scroll-rail { display: none; }');
+    expect(css).not.toContain('touch-action: none');
   });
   it('名城全圖重設後仍涵蓋所有城址標記',()=>{
     mountJapaneseCastles(root);
