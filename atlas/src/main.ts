@@ -7,6 +7,7 @@ import './live-cam.css';
 import './share-site.css';
 import './site-edition.css';
 import './interface-corners.css';
+import {bindPhotoLightbox} from './photo-lightbox';
 import './heritage.css';
 import './mountain-map.css';
 import {bindSiteShare,homepageShareUrl,registerShareCameraIds,registerShareHeritageSites,shareButtonMarkup,shareHomeButtonMarkup} from './share-site';
@@ -144,6 +145,7 @@ modal.onclick=e=>{if(e.target===modal)modal.close();};
 modal.onclose=()=>{if(opener)restoreVisibleOpener(opener);};
 bindMemoryControls(modal);
 const root=document.getElementById('main')!;
+bindPhotoLightbox(root);
 async function run(){
   try{
     if(route.kind==='missing'){

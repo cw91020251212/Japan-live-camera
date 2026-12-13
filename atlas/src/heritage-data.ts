@@ -1,8 +1,9 @@
 import raw from '../data/world-heritage.json';
 import {prefectureByCode} from './regions';
+import {getPlaceLocation} from './place-locations';
 
 export type HeritageKind = 'cultural' | 'natural';
-export interface HeritagePlace {code:string; label:string; lat:number; lon:number}
+export interface HeritagePlace {code:string; label:string; lat:number; lon:number; alsoCodes?:string[]}
 export interface HeritagePhoto {url:string;caption:string;alt:string;author:string;license:string;sourceUrl:string;licenseUrl:string;width:number;height:number;creditLine?:string;creditUrl?:string;attributionNote?:string}
 export interface HeritageSite {
   id:string; zh:string; officialName:string; kind:HeritageKind; year:number;
@@ -11,6 +12,8 @@ export interface HeritageSite {
 }
 export interface HeritageData {asOf:string; sites:HeritageSite[]}
 export const heritageKindLabel = (kind:HeritageKind) => kind==='natural'?'自然遺產':'文化遺產';
+export const heritagePlacePrefectureCodes = (place:HeritagePlace) => [place.code,...(place.alsoCodes??[])];
+export const heritagePlaceHasPrefecture = (place:HeritagePlace,code:string) => heritagePlacePrefectureCodes(place).includes(code);
 
 /** Membership comes only from verified components; never infer ownership from proximity. */
 export function normalizeHeritageData(input:unknown):HeritageData {
@@ -24,8 +27,13 @@ export function normalizeHeritageData(input:unknown):HeritageData {
     let url:URL;
     try {url=new URL(site.url);} catch {continue;}
     if (url.protocol!=='https:' || url.hostname!=='whc.unesco.org' || url.username || url.password) continue;
-    const places=site.places.filter(place=>place && prefectureByCode(place.code) && typeof place.label==='string' && place.label.trim()
-      && Number.isFinite(place.lat) && Number.isFinite(place.lon) && place.lat>=20 && place.lat<=46 && place.lon>=122 && place.lon<=154);
+    const places=site.places.flatMap((place,index)=>{
+      if(!place || !prefectureByCode(place.code) || typeof place.label!=='string' || !place.label.trim()
+        || !Number.isFinite(place.lat) || !Number.isFinite(place.lon) || place.lat<20 || place.lat>46 || place.lon<122 || place.lon>154) return [];
+      const alsoCodes=Array.isArray(place.alsoCodes)?Array.from(new Set(place.alsoCodes.filter(code=>typeof code==='string'&&prefectureByCode(code)&&code!==place.code))):[];
+      const location=getPlaceLocation(`heritage-component:${site.id}:${index+1}`,place.label);
+      return [{...place,...(alsoCodes.length?{alsoCodes}:{}),...(location&&Number.isFinite(location.latitude)&&Number.isFinite(location.longitude)?{lat:location.latitude,lon:location.longitude}:{})}];
+    });
     if (!places.length) continue;
     seen.add(site.id);
     sites.push({...site, url:url.href, places,
@@ -38,11 +46,12 @@ export function normalizeHeritageData(input:unknown):HeritageData {
 export const HERITAGE_DATA=normalizeHeritageData(raw);
 export const heritageEntryId=(id:string)=>`world-heritage-${id}`;
 export const heritageCountyHref=(site:HeritageSite,code:string)=>`/places/${code}/#${heritageEntryId(site.id)}`;
-export const heritageMapHref=(site:HeritageSite,code:string,place?:HeritagePlace)=>`/heritage/?site=${site.id}&pref=${code}${place&&site.places.filter(p=>p.code===code).length>1?'&place='+site.places.indexOf(place):''}`;
+export const heritageMapHref=(site:HeritageSite,code:string,place?:HeritagePlace)=>`/heritage/?site=${site.id}&pref=${code}${place&&site.places.filter(p=>heritagePlaceHasPrefecture(p,code)).length>1?'&place='+site.places.indexOf(place):''}`;
+export const heritageGoogleMapsUrl=(place:HeritagePlace)=>`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${place.lat},${place.lon}`)}`;
 export function heritageSitesForPrefecture(data:HeritageData,code:string):HeritageSite[] {
-  return data.sites.filter(site=>site.places.some(place=>place.code===code));
+  return data.sites.filter(site=>site.places.some(place=>heritagePlaceHasPrefecture(place,code)));
 }
 export function filterHeritageSites(data:HeritageData,kind:string,pref:string,order:string):HeritageSite[] {
-  return data.sites.filter(site=>(kind==='all'||site.kind===kind)&&(!pref||site.places.some(place=>place.code===pref)))
+  return data.sites.filter(site=>(kind==='all'||site.kind===kind)&&(!pref||site.places.some(place=>heritagePlaceHasPrefecture(place,pref))))
     .sort((a,b)=>(order==='late'?b.year-a.year:a.year-b.year)||Number(a.id)-Number(b.id));
 }

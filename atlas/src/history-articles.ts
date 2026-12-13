@@ -2,6 +2,8 @@ import historyJson from '../data/history-articles.json?raw';
 import { createArticlePhoto, normalizeArticlePhotos, type ArticlePhoto } from './article-photos';
 import { travelAnchor, travelPassageHref } from './travel-anchor';
 import { markTravelTarget } from './travel-target';
+import { appendPlaceLocation, getPlaceLocation } from './place-locations';
+import './place-location.css';
 
 export type HistoryArticle = {
   key: string; code: string; kind: 'guide' | 'sight'; title: string; heading?: string;
@@ -83,6 +85,7 @@ export function bindHistoryArticles(page: HTMLElement, code: string, input: read
     if (record.heading && record.heading !== record.title) {
       const heading = page.ownerDocument.createElement('h4'); heading.className = 'lg-item-title history-detail-title'; heading.textContent = record.heading; block.append(heading);
     }
+    appendPlaceLocation(block, getPlaceLocation(`article:${record.key}`, record.title));
     const seen = new Set(Array.from(entry.querySelectorAll('p'), p => normalized(p.textContent ?? '')));
     for (const text of record.paragraphs ?? []) {
       if (typeof text !== 'string' || !text.trim() || seen.has(normalized(text))) continue;

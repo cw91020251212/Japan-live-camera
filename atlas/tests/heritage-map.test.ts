@@ -4,7 +4,7 @@ import {fixture} from './fixtures/heritage';
 import {HERITAGE_DATA} from '../src/heritage-data';
 const state=vi.hoisted(()=>({markers:[] as any[],map:undefined as any,cluster:undefined as any}));
 vi.mock('leaflet',()=>({default:{
-  DomEvent:{stop:vi.fn()},map:()=>{const map={fitBounds:vi.fn(),setView:vi.fn(),addLayer:vi.fn(),invalidateSize:vi.fn(),remove:vi.fn(),closePopup:vi.fn(),scrollWheelZoom:{enable:vi.fn(),disable:vi.fn()}};state.map=map;return map;},
+  DomEvent:{stop:vi.fn()},map:()=>{const map={fitBounds:vi.fn(),setView:vi.fn(),getZoom:vi.fn(()=>10),addLayer:vi.fn(),invalidateSize:vi.fn(),remove:vi.fn(),closePopup:vi.fn(),scrollWheelZoom:{enable:vi.fn(),disable:vi.fn()}};state.map=map;return map;},
   popup:()=>({setLatLng(){return this;},setContent(content:HTMLElement){document.body.append(content);return this;},openOn(){return this;}}),
   tileLayer:()=>({addTo:vi.fn()}),latLng:(lat:number,lon:number)=>[lat,lon],latLngBounds:(points:any)=>points,divIcon:(options:any)=>options,
   marker:(point:any,options:any)=>{const marker={point,options,handlers:{} as Record<string,(event?:any)=>void>,element:document.createElement('div'),on(event:string,fn:()=>void){this.handlers[event]=fn;return this;},getElement(){return this.element;},setZIndexOffset:vi.fn()};state.markers.push(marker);return marker;},
@@ -24,10 +24,18 @@ describe('nationwide heritage interaction',()=>{
     expect(state.cluster.layers).toHaveLength(4);
     expect(state.markers.every(m=>m.options.keyboard)).toBe(true);
     state.markers[0].handlers.keydown({originalEvent:{key:'Enter'}});
-    expect(document.activeElement).toBe(root.querySelector('.wh-detail-title'));
+    expect(root.querySelector('.wh-detail-title')?.textContent).toBeTruthy();
+    expect(document.activeElement).not.toBe(root.querySelector('.wh-detail-title'));
     expect(state.markers.some(m=>m.options.icon.className.includes('wh-natural'))).toBe(true);
     expect(state.markers.some(m=>m.options.icon.className.includes('wh-cultural'))).toBe(true);
     expect(root.querySelector('.wh-directory')?.closest('[hidden],details')).toBeNull();
+  });
+  it('starts with optional filters collapsed, only the two-kind legend, and no empty detail card',()=>{
+    mountHeritage(root,new URLSearchParams(),fixture);
+    expect(root.querySelector<HTMLDetailsElement>('.wh-filter-panel')?.open).toBe(false);
+    expect(root.querySelector('#wh-map-help')?.textContent).toBe('● 文化遺產 ● 自然遺產');
+    expect(root.querySelector<HTMLElement>('.wh-selection')?.hidden).toBe(true);
+    expect(root.querySelector('.wh-selection')?.textContent).toBe('');
   });
   it('names only actual clicked cluster members and reveals the same exact marker without duplicate pins',()=>{
     mountHeritage(root,new URLSearchParams(),fixture);
@@ -39,9 +47,9 @@ describe('nationwide heritage interaction',()=>{
     expect(document.activeElement).toBe(choices[0]);choices[0].click();
     expect(state.markers).toHaveLength(count);expect(state.cluster.layers).toContain(member);
     expect(member.element.classList.contains('is-selected')).toBe(true);
-    expect(state.map.setView).toHaveBeenLastCalledWith(member.point,11,{animate:false});
+    expect(state.map.setView).not.toHaveBeenCalled();
     expect(state.map.closePopup).toHaveBeenCalled();
-    expect(state.cluster.options.disableClusteringAtZoom).toBe(11);
+    expect(state.cluster.options.disableClusteringAtZoom).toBeUndefined();
     expect(state.cluster.options.zoomToBoundsOnClick).toBe(false);
     expect(new URLSearchParams(location.search).get('pref')).toBe('22');
   });
@@ -58,6 +66,65 @@ describe('nationwide heritage interaction',()=>{
         expect(new URLSearchParams(location.search).get('place')).toBe(String(index));
       });
     }
+  });
+  it('pairs every real map pin number with its named component in the side directory',()=>{
+    mountHeritage(root,new URLSearchParams(),HERITAGE_DATA);
+    const rows=Array.from(root.querySelectorAll<HTMLButtonElement>('.wh-place-select'));
+    expect(rows).toHaveLength(61);expect(state.cluster.layers).toHaveLength(61);
+    const numbers=new Set<string>();
+    for(const row of rows){
+      const site=HERITAGE_DATA.sites.find(item=>item.id===row.dataset.site)!,index=Number(row.dataset.place),place=site.places[index];
+      const marker=state.cluster.layers.find((item:any)=>item.options.title.includes(place.label)&&item.options.title.includes(site.zh));
+      const number=row.textContent?.match(/^#\d+/)?.[0];
+      expect(number).toBeTruthy();numbers.add(number!);
+      expect(marker?.options.title.startsWith(`${number} · ${site.zh} · `)).toBe(true);
+      expect(row.textContent).toContain(place.label);
+    }
+    expect(numbers.size).toBe(61);
+  });
+  it('keeps Shirakami-Sanchi selectable under both Aomori and Akita without zoom reset',()=>{
+    const site=HERITAGE_DATA.sites.find(item=>item.id==='663')!,place=site.places[0];
+    for(const code of ['02','05']){
+      mountHeritage(root,new URLSearchParams(`site=663&pref=${code}`),HERITAGE_DATA);
+      expect(root.querySelector('.wh-selected-place')?.textContent).toContain('青森縣／秋田縣');
+      select('.wh-pref',code);
+      const marker=state.cluster.layers.find((item:any)=>item.options.title.includes('白神山地'))!;
+      state.map.getZoom.mockReturnValue(15);const moves=state.map.setView.mock.calls.length;marker.handlers.click();
+      expect(state.map.setView).toHaveBeenCalledTimes(moves);
+      expect(new URLSearchParams(location.search).get('pref')).toBe(code);
+      expect(root.querySelector('.wh-detail .wh-place-links li')?.textContent).toContain('青森縣／秋田縣');
+    }
+  });
+  it('keeps a visitor-chosen high zoom and shows the exact numbered place with its Google Maps link',()=>{
+    mountHeritage(root,new URLSearchParams(),fixture);
+    state.map.getZoom.mockReturnValue(15);
+    const marker=state.markers.find(m=>m.options.title.includes('三保松原'))!,site=fixture.sites.find(s=>s.id==='1418')!,place=site.places[1];
+    marker.handlers.click();
+    expect(state.map.setView).not.toHaveBeenCalled();
+    const number=marker.options.title.match(/^#\d+/)?.[0];
+    expect(number).toBeTruthy();
+    expect(root.querySelector('.wh-marker-readout-label')?.textContent).toContain(`${number} · ${site.zh} · ${place.label}`);
+    expect(root.querySelector('.wh-marker-readout-label')?.textContent).toContain(`${place.lat.toFixed(5)}, ${place.lon.toFixed(5)}`);
+    const link=root.querySelector<HTMLAnchorElement>('.wh-google-map')!;
+    expect(new URL(link.href).searchParams.get('query')).toBe(`${place.lat},${place.lon}`);
+  });
+  it('selects a marker without changing the zoom or center, including in fullscreen, and shows its number and name',()=>{
+    vi.spyOn(window,'scrollTo').mockImplementation(()=>undefined);
+    mountHeritage(root,new URLSearchParams(),fixture);
+    const frame=root.querySelector<HTMLElement>('.wh-map-frame')!,toggle=root.querySelector<HTMLButtonElement>('.wh-fullscreen')!;
+    const marker=state.markers.find(m=>m.options.title.includes('三保松原'))!;
+    state.map.getZoom.mockReturnValue(15);
+    toggle.click();
+    const setViews=state.map.setView.mock.calls.length;
+    marker.handlers.click();
+    expect(frame.classList.contains('is-fullscreen')).toBe(true);
+    expect(toggle.getAttribute('aria-pressed')).toBe('true');
+    expect(state.map.getZoom()).toBe(15);
+    expect(state.map.setView).toHaveBeenCalledTimes(setViews);
+    expect(root.querySelector('.wh-marker-readout')?.parentElement).toBe(frame);
+    expect(root.querySelector('.wh-marker-readout-label')?.textContent).toContain(marker.options.title.match(/^#\d+/)?.[0]);
+    expect(root.querySelector('.wh-marker-readout-label')?.textContent).toContain('三保松原');
+    expect(marker.element.classList.contains('is-selected')).toBe(true);
   });
   it('deep-links to Fuji in Shizuoka, retains exact local point/details and filter while changing year order',()=>{
     mountHeritage(root,new URLSearchParams('site=1418&pref=22'),fixture);
@@ -77,7 +144,8 @@ describe('nationwide heritage interaction',()=>{
     const coincident={...fixture,sites:[...fixture.sites,{...fixture.sites[2],id:'9999',zh:'同位測試'}]};
     mountHeritage(root,new URLSearchParams(),coincident);
     const marker=state.markers.find(m=>m.options.title.includes('三保松原'))!;marker.handlers.click();
-    expect(document.activeElement).toBe(root.querySelector('.wh-detail-title'));
+    expect(root.querySelector('.wh-detail')?.getAttribute('data-site')).toBe('1418');
+    expect(document.activeElement).not.toBe(root.querySelector('.wh-detail-title'));
     expect(root.querySelector('.wh-detail')?.getAttribute('data-site')).toBe('1418');
     expect(new URLSearchParams(location.search).get('pref')).toBe('22');
     const pick=root.querySelector<HTMLButtonElement>('.wh-place-select[data-site="9999"]')!;pick.focus();pick.click();
@@ -112,14 +180,14 @@ describe('nationwide heritage interaction',()=>{
     expect(toggle.getAttribute('aria-controls')).toBe(mapElement?.id);
     expect(state.map.invalidateSize).toHaveBeenCalledWith({pan:true});
     expect(state.map.scrollWheelZoom.enable).toHaveBeenCalledOnce();
-    expect(root.querySelector('.wh-controls')?.hasAttribute('inert')).toBe(true);
+    expect(root.querySelector('.wh-filter-panel')?.hasAttribute('inert')).toBe(true);
     toggle.click();
     expect(frame.classList.contains('is-fullscreen')).toBe(false);expect(toggle.textContent?.trim()).toBe('');expect(toggle.getAttribute('aria-label')).toBe('全螢幕');
     expect(toggle.querySelectorAll('svg')).toHaveLength(2);
     expect(root.querySelector('.wh-map')).toBe(mapElement);expect(state.cluster.layers).toEqual(markers);
     expect(state.map.fitBounds).toHaveBeenCalledTimes(moves);expect(state.map.setView).not.toHaveBeenCalled();
     expect(state.map.scrollWheelZoom.disable).toHaveBeenCalledOnce();
-    expect(root.querySelector('.wh-controls')?.hasAttribute('inert')).toBe(false);
+    expect(root.querySelector('.wh-filter-panel')?.hasAttribute('inert')).toBe(false);
     expect(document.body.style.overflow).toBe('');expect(document.activeElement).toBe(toggle);
   });
   describe('fullscreen place selection regression',()=>{
@@ -137,30 +205,35 @@ describe('nationwide heritage interaction',()=>{
       if(toggle?.getAttribute('aria-pressed')==='true')toggle.click();
       properties.forEach(([target,key],index)=>{if(descriptors[index])Object.defineProperty(target,key,descriptors[index]);else Reflect.deleteProperty(target,key);});
     });
-    function expectChosen(site:typeof fixture.sites[number],place:typeof site.places[number]){
-      const selection=root.querySelector<HTMLElement>('.wh-selection')!,heading=root.querySelector<HTMLElement>('.wh-detail-title')!;
-      expect(root.querySelector('.wh-map-frame')?.classList.contains('is-fullscreen')).toBe(false);
-      expect(root.querySelector('.wh-fullscreen')?.getAttribute('aria-pressed')).toBe('false');
-      expect(document.body.style.position).toBe('');expect(document.body.style.overflow).toBe('');expect(document.documentElement.style.overflow).toBe('');
-      expect(root.querySelectorAll('[inert],[aria-hidden="true"].pa-fullscreen-hidden,.pa-fullscreen-hidden')).toHaveLength(0);
+    function expectChosen(site:typeof fixture.sites[number],place:typeof site.places[number],moves:number){
+      const heading=root.querySelector<HTMLElement>('.wh-detail-title')!,frame=root.querySelector<HTMLElement>('.wh-map-frame')!;
+      expect(frame.classList.contains('is-fullscreen')).toBe(true);
+      expect(root.querySelector('.wh-fullscreen')?.getAttribute('aria-pressed')).toBe('true');
+      expect(document.body.style.position).toBe('fixed');
+      expect(root.querySelector('.wh-reading')?.hasAttribute('inert')).toBe(true);
       expect(root.querySelector('.wh-detail')?.getAttribute('data-site')).toBe(site.id);expect(heading.textContent).toBe(site.zh);
       expect(root.querySelector('.wh-selected-place')?.textContent).toContain(place.label);
       expect(new URLSearchParams(location.search).get('site')).toBe(site.id);expect(new URLSearchParams(location.search).get('pref')).toBe(place.code);
-      expect(state.map.setView).toHaveBeenLastCalledWith([place.lat,place.lon],11,{animate:false});
+      expect(state.map.setView).toHaveBeenCalledTimes(moves);
       expect(state.cluster.layers.filter((marker:any)=>marker.element.classList.contains('is-selected')).map((marker:any)=>marker.point)).toEqual([[place.lat,place.lon]]);
-      expect(document.activeElement).toBe(heading);expect(scroll.mock.contexts).toEqual([selection]);expect(scroll).toHaveBeenCalledWith({block:'start'});
-      expect(revealed).toEqual([{target:selection,native:document.fullscreenElement,isolated:null,active:heading,position:''}]);
+      expect(document.activeElement).not.toBe(heading);expect(scroll).not.toHaveBeenCalled();expect(revealed).toEqual([]);
+      expect(root.querySelector('.wh-marker-readout')?.parentElement).toBe(frame);
+      expect(root.querySelector('.wh-marker-readout-label')?.textContent).toContain(`${site.zh} · ${place.label}`);
     }
     it.each([
       ['668',0,'click'],['668',0,'Enter'],['1418',1,'click'],['1418',1,'Enter'],
-    ] as const)('exits fallback fullscreen and reveals site %s place %s on marker %s',(id,index,input)=>{
+    ] as const)('keeps fullscreen while selecting site %s place %s on marker %s',(id,index,input)=>{
       mountHeritage(root,new URLSearchParams(),fixture);
       const site=fixture.sites.find(site=>site.id===id)!,place=site.places[index];
       const marker=state.markers.find(marker=>marker.options.title.includes(place.label))!;
-      const toggle=root.querySelector<HTMLButtonElement>('.wh-fullscreen')!;
+      const frame=root.querySelector<HTMLElement>('.wh-map-frame')!,toggle=root.querySelector<HTMLButtonElement>('.wh-fullscreen')!;
       toggle.click();expect(document.body.style.position).toBe('fixed');expect(root.querySelector('.wh-reading')?.hasAttribute('inert')).toBe(true);
+      state.map.getZoom.mockReturnValue(15);const moves=state.map.setView.mock.calls.length;
       if(input==='click')marker.handlers.click();else marker.handlers.keydown({originalEvent:{key:'Enter'}});
-      expectChosen(site,place);expect(state.map.scrollWheelZoom.disable).toHaveBeenCalledOnce();
+      expect(frame.classList.contains('is-fullscreen')).toBe(true);expect(toggle.getAttribute('aria-pressed')).toBe('true');
+      expect(document.body.style.position).toBe('fixed');expect(state.map.setView).toHaveBeenCalledTimes(moves);
+      expect(root.querySelector('.wh-selected-place')?.textContent).toContain(place.label);
+      expect(root.querySelector('.wh-marker-readout-label')?.textContent).toContain(`${site.zh} · ${place.label}`);
     });
     it.each(['668','1418'])('keeps zoom and cluster clicks fullscreen until choosing actual site %s',id=>{
       mountHeritage(root,new URLSearchParams(),fixture);
@@ -172,42 +245,32 @@ describe('nationwide heritage interaction',()=>{
       const zoom=document.createElement('button');zoom.className='leaflet-control-zoom-in';zoom.type='button';
       zoom.addEventListener('click',()=>state.map.setView(member.point,12,{animate:false}));frame.querySelector('.wh-map')!.append(zoom);
       toggle.click();zoom.click();expect(state.map.setView).toHaveBeenLastCalledWith(member.point,12,{animate:false});
+      const moves=state.map.setView.mock.calls.length;
       expect(frame.classList.contains('is-fullscreen')).toBe(true);expect(document.body.style.position).toBe('fixed');
       state.cluster.handlers.clusterclick({layer:{getAllChildMarkers:()=>[other,member],getLatLng:()=>member.point}});
       expect(document.querySelectorAll('.wh-cluster-choice')).toHaveLength(2);expect(toggle.getAttribute('aria-pressed')).toBe('true');
       expect(root.querySelector('.wh-detail')).toBeNull();expect(scroll).not.toHaveBeenCalled();
       document.querySelector<HTMLButtonElement>(`.wh-cluster-choice[data-site="${id}"][data-place="${site.places.indexOf(place)}"]`)!.click();
-      expectChosen(site,place);expect(state.map.closePopup).toHaveBeenCalled();
+      expectChosen(site,place,moves);expect(state.map.closePopup).toHaveBeenCalled();
     });
-    it('waits for asynchronous native exit before focusing and scrolling the visible detail',async()=>{
+    it('keeps native fullscreen active after selecting a marker without waiting for exit',async()=>{
       mountHeritage(root,new URLSearchParams(),fixture);
       const frame=root.querySelector<HTMLElement>('.wh-map-frame')!,toggle=root.querySelector<HTMLButtonElement>('.wh-fullscreen')!;
       const site=fixture.sites.find(site=>site.id==='1418')!,place=site.places[1];
       const marker=state.markers.find(marker=>marker.options.title.includes(place.label))!;
-      let native:Element|null=null,finishExit!:()=>void;
-      const ending=new Promise<void>(resolve=>{finishExit=resolve;});
+      let native:Element|null=null;
       Object.defineProperty(document,'fullscreenElement',{get:()=>native,configurable:true});
-      const exit=vi.fn(()=>ending);Object.defineProperty(document,'exitFullscreen',{value:exit,configurable:true});
+      const exit=vi.fn();Object.defineProperty(document,'exitFullscreen',{value:exit,configurable:true});
       Object.defineProperty(frame,'requestFullscreen',{value:vi.fn(async()=>{native=frame;document.dispatchEvent(new Event('fullscreenchange'));}),configurable:true});
-      const focus=vi.spyOn(HTMLElement.prototype,'focus'),order:string[]=[];
-      const onFocus=(event:FocusEvent)=>{if((event.target as HTMLElement).matches('.wh-detail-title'))order.push('focus');};
-      root.addEventListener('focusin',onFocus);
-      scroll.mockImplementation(function(this:HTMLElement){order.push('scroll');revealed.push({target:this,native:document.fullscreenElement,isolated:this.closest('[inert],[aria-hidden="true"],.pa-fullscreen-hidden'),active:document.activeElement,position:document.body.style.position});});
       try{
-        toggle.click();await Promise.resolve();focus.mockClear();
+        toggle.click();await Promise.resolve();
         marker.handlers.click();
-        const heading=root.querySelector<HTMLElement>('.wh-detail-title')!;
-        expect(exit).toHaveBeenCalledOnce();expect(document.fullscreenElement).toBe(frame);
-        expect(frame.classList.contains('is-fullscreen')).toBe(false);expect(document.body.style.position).toBe('');expect(root.querySelector('.wh-reading')?.hasAttribute('inert')).toBe(false);
-        expect(focus.mock.contexts).not.toContain(heading);expect(scroll).not.toHaveBeenCalled();
-        finishExit();await Promise.resolve();await Promise.resolve();
-        expect(document.fullscreenElement).toBe(frame);expect(focus.mock.contexts).not.toContain(heading);expect(scroll).not.toHaveBeenCalled();
-        native=null;order.push('fullscreenchange');document.dispatchEvent(new Event('fullscreenchange'));await Promise.resolve();
-        expectChosen(site,place);expect(focus.mock.contexts.filter(target=>target===heading)).toHaveLength(1);
-        expect(order).toEqual(['fullscreenchange','focus','scroll']);expect(revealed[0].native).toBeNull();
+        expect(exit).not.toHaveBeenCalled();expect(document.fullscreenElement).toBe(frame);
+        expect(frame.classList.contains('is-fullscreen')).toBe(true);expect(root.querySelector('.wh-reading')?.hasAttribute('inert')).toBe(true);
+        expect(root.querySelector('.wh-marker-readout-label')?.textContent).toContain(`${site.zh} · ${place.label}`);
+        expect(scroll).not.toHaveBeenCalled();
       }finally{
-        native=null;document.dispatchEvent(new Event('fullscreenchange'));finishExit();await Promise.resolve();
-        root.removeEventListener('focusin',onFocus);
+        native=null;document.dispatchEvent(new Event('fullscreenchange'));await Promise.resolve();
       }
     });
   });

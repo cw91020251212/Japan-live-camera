@@ -10,7 +10,9 @@ import { appendGuideArticlePhoto } from './article-photos';
 import { appendOfficialGuideMedia } from './official-guide-media';
 import { appendMascotStaticEmbed } from './mascot-static-embeds';
 import { appendEditorialQuotation } from './editorial-quotations';
+import { appendPlaceLocation, getPlaceLocation } from './place-locations';
 import './local-guide.css';
+import './place-location.css';
 
 const REGION_NAMES: Record<string, string> = {
   hokkaido: '北海道地方', tohoku: '東北地方', kanto: '關東地方', chubu: '中部地方',
@@ -47,7 +49,7 @@ function citation(label: string, url: string, reference?: string): HTMLAnchorEle
   }
   return link;
 }
-function renderItem(code: string, item: Item, source: (label: string, url: string) => HTMLAnchorElement, uniqueMascot = true): HTMLElement {
+function renderItem(code: string, item: Item, source: (label: string, url: string) => HTMLAnchorElement, uniqueMascot = true, locationId?: string): HTMLElement {
   const entry = node('article', 'lg-item');
   markTravelTarget(entry, travelAnchor('guide', item.title));
   entry.setAttribute('aria-label', clean(item.title));
@@ -59,6 +61,7 @@ function renderItem(code: string, item: Item, source: (label: string, url: strin
   appendGuideArticlePhoto(entry, code, clean(item.title), item.category);
   if (item.destination) entry.dataset.destination = 'true';
   if (clean(item.detail)) entry.append(node('p', 'lg-item-detail', `${categoryName(item.category)} · ${clean(item.detail)}`));
+  if (locationId) appendPlaceLocation(entry, getPlaceLocation(locationId, clean(item.title)));
   const credit = node('p', 'lg-item-source');
   credit.append(source(clean(item.sourceLabel), localGuideHttpsUrl(item.url)!));
   const extra = item.extraSource;
@@ -89,6 +92,11 @@ function renderItem(code: string, item: Item, source: (label: string, url: strin
 export function renderLocalGuide(pref: Prefecture, guide: LocalGuide, existingSources: ReadonlyMap<string, string> = new Map()): HTMLElement | null {
   if (guide.code !== pref.code) return null;
   const references = new Map(existingSources);
+  const itemIndexes = new Map(guide.items.map((item, index) => [item, index + 1]));
+  const locationId = (item: Item) => {
+    const index = itemIndexes.get(item);
+    return index ? `guide:${pref.code}:${index}` : undefined;
+  };
   let sourceIndex = 0;
   const source = (label: string, url: string, visible = true): HTMLAnchorElement => {
     const reference = references.get(url);
@@ -125,11 +133,11 @@ export function renderLocalGuide(pref: Prefecture, guide: LocalGuide, existingSo
       const wide = items.filter(item => item.area === 'statewide');
       if (wide.length) {
         highlights.append(node('h3', 'lg-title', '全道代表'));
-        wide.forEach(item => highlights.append(renderItem(pref.code, item, source, uniqueMascot(item))));
+        wide.forEach(item => highlights.append(renderItem(pref.code, item, source, uniqueMascot(item), locationId(item))));
       }
     } else {
       const list = node('div', 'lg-highlight-list');
-      items.slice(0, 3).forEach(item => list.append(renderItem(pref.code, item, source, uniqueMascot(item))));
+      items.slice(0, 3).forEach(item => list.append(renderItem(pref.code, item, source, uniqueMascot(item), locationId(item))));
       highlights.append(list);
     }
     const categories = new Map<string, Item[]>();
@@ -166,7 +174,7 @@ export function renderLocalGuide(pref: Prefecture, guide: LocalGuide, existingSo
           intro.append(node('p', 'lg-item-text', area.text), source(area.sourceLabel, area.url, false));
           body.append(intro);
         }
-        group.forEach(item => body.append(renderItem(pref.code, item, (label, url) => source(label, url, false), uniqueMascot(item))));
+        group.forEach(item => body.append(renderItem(pref.code, item, (label, url) => source(label, url, false), uniqueMascot(item), locationId(item))));
         details.append(summary, body);
         details.addEventListener('toggle', () => {
           action.textContent = details.open ? '收合' : '展開';

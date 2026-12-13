@@ -5,6 +5,7 @@ import 'leaflet.markercluster/dist/MarkerCluster.css';
 import {mountCameraBasemap} from './camera-basemap';
 import {bindAtlasFullscreen} from './atlas-fullscreen';
 import {CASTLE_RELATION_LABELS, type CastleRecord} from './castle-data';
+import {getPlaceLocation, locationCoordinates, googleMapsPlaceUrl} from './place-locations';
 import {JAPAN_BOUNDS} from './regions';
 import {escapeHtml as esc} from './ui';
 import './castle-map.css';
@@ -13,10 +14,13 @@ const mounted=new WeakMap<HTMLElement,()=>void>();
 const normalize=(value:string)=>value.normalize('NFKC').toLocaleLowerCase('ja').trim();
 
 function popupMarkup(castle:CastleRecord):string{
-  const [lat,lon]=castle.coordinates;
+  const location=getPlaceLocation(`castle:${castle.id}`,castle.name);
+  const [lat,lon]=locationCoordinates(location,castle.coordinates);
+  const mapUrl=location?googleMapsPlaceUrl(location):`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${lat},${lon}`)}`;
+  const locationLabel=location?.label??'城郭既有地圖標記';
   const history=castle.history.slice(0,2).map(item=>`<li>${esc(item)}</li>`).join('');
   const figures=castle.figures.map(person=>`<li><span class="castle-relation castle-relation-${esc(person.kind)}">${esc(CASTLE_RELATION_LABELS[person.kind])}</span> ${esc(person.name)}</li>`).join('');
-  return `<article class="castle-map-popup"><img src="${esc(castle.photo.src)}" alt="${esc(castle.photo.alt)}" width="320" height="190" loading="lazy"><p class="cm-popup-kicker">${esc(castle.prefecture)}・${esc(castle.city)} · ${esc(castle.type)}</p><h3>${esc(castle.name)}</h3><p class="cm-popup-status">${esc(castle.status)}</p><p>${esc(castle.introduction)}</p><section><h4>歷史摘要</h4><ul>${history}</ul></section><section><h4>相關人物</h4><ul class="cm-popup-figures">${figures}</ul></section><button type="button" class="castle-map-open-card" data-castle="${esc(castle.id)}">查看完整沿革與人物資料</button><a class="cm-popup-external" href="https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(`${lat},${lon}`)}" target="_blank" rel="noopener noreferrer">在外部地圖開啟位置</a></article>`;
+  return `<article class="castle-map-popup"><img src="${esc(castle.photo.src)}" alt="${esc(castle.photo.alt)}" width="320" height="190" loading="lazy"><p class="cm-popup-kicker">${esc(castle.prefecture)}・${esc(castle.city)} · ${esc(castle.type)}</p><h3>${esc(castle.name)}</h3><p class="cm-popup-status">${esc(castle.status)}</p><p>${esc(castle.introduction)}</p><p class="cm-popup-location">${esc(locationLabel)}${location?.address?` · ${esc(location.address)}`:` · ${lat.toFixed(5)}, ${lon.toFixed(5)}`}</p><section><h4>歷史摘要</h4><ul>${history}</ul></section><section><h4>相關人物</h4><ul class="cm-popup-figures">${figures}</ul></section><button type="button" class="castle-map-open-card" data-castle="${esc(castle.id)}">查看完整沿革與人物資料</button><a class="cm-popup-external" href="${esc(mapUrl)}" target="_blank" rel="noopener noreferrer">在 Google 地圖開啟位置</a>${location?`<p class="cm-popup-source">來源：${location.sources.map(source=>`<a href="${esc(source.url)}" target="_blank" rel="noopener noreferrer">${esc(source.label)}</a>`).join(' · ')}</p>`:''}</article>`;
 }
 
 export function mountCastleMap(host:HTMLElement,castles:readonly CastleRecord[],openCard:(castle:CastleRecord)=>void):()=>void{
@@ -59,7 +63,7 @@ export function mountCastleMap(host:HTMLElement,castles:readonly CastleRecord[],
   }
   function choose(castle:CastleRecord,fromList:boolean){
     setSelected(castle);closePicker(true);
-    const marker=markers.get(castle.id);if(fromList)map.setView([castle.coordinates[0],castle.coordinates[1]],Math.max(11,map.getZoom()),{animate:false});
+    const marker=markers.get(castle.id),coordinates=locationCoordinates(getPlaceLocation(`castle:${castle.id}`,castle.name),castle.coordinates);if(fromList)map.setView([coordinates[0],coordinates[1]],Math.max(11,map.getZoom()),{animate:false});
     marker?.openPopup();
     if(fromList)window.requestAnimationFrame(()=>map.invalidateSize({pan:false}));
   }
@@ -71,7 +75,8 @@ export function mountCastleMap(host:HTMLElement,castles:readonly CastleRecord[],
     });
   }
   for(const castle of castles){
-    const marker=L.marker([castle.coordinates[0],castle.coordinates[1]],{keyboard:true,title:castle.name,alt:`${castle.name}位置`,icon:L.divIcon({className:'castle-map-marker',html:`<span class="cm-marker-dot" aria-hidden="true"></span><span class="cm-marker-label">${esc(castle.name)}</span>`,iconSize:[32,34],iconAnchor:[16,16]})});
+    const coordinates=locationCoordinates(getPlaceLocation(`castle:${castle.id}`,castle.name),castle.coordinates);
+    const marker=L.marker([coordinates[0],coordinates[1]],{keyboard:true,title:castle.name,alt:`${castle.name}位置`,icon:L.divIcon({className:'castle-map-marker',html:`<span class="cm-marker-dot" aria-hidden="true"></span><span class="cm-marker-label">${esc(castle.name)}</span>`,iconSize:[32,34],iconAnchor:[16,16]})});
     marker.bindPopup(popupMarkup(castle),{maxWidth:330,minWidth:240,autoPan:true,keepInView:true});
     marker.on('click',()=>setSelected(castle));
     marker.on('popupopen',(event:L.PopupEvent)=>{

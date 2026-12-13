@@ -4,6 +4,7 @@ import {afterEach, beforeEach, describe, expect, it, vi, type MockInstance} from
 import {CASTLES} from '../src/castle-data';
 import {CASTLE_FIGURE_SUBJECTS, CASTLE_HISTORY_SUPPLEMENTS} from '../src/castle-research';
 import {mountJapaneseCastles} from '../src/castles';
+import {getPlaceLocation, locationCoordinates} from '../src/place-locations';
 
 vi.hoisted(() => Object.defineProperty(SVGSVGElement.prototype, 'createSVGRect', {configurable:true, value:()=>({})}));
 let root:HTMLElement;
@@ -38,14 +39,15 @@ describe('名城互動地圖與人物',()=>{
     expect(root.querySelectorAll('.castle-picker-option')).toHaveLength(16);
     for(const castle of CASTLES){
       const marker=cluster().getLayers().find((layer:L.Layer)=>(layer as L.Marker).options.title===castle.name) as L.Marker;
-      expect(marker).toBeTruthy();expect([marker.getLatLng().lat,marker.getLatLng().lng]).toEqual(castle.coordinates);
+      expect(marker).toBeTruthy();expect([marker.getLatLng().lat,marker.getLatLng().lng]).toEqual(locationCoordinates(getPlaceLocation(`castle:${castle.id}`,castle.name),castle.coordinates));
     }
     root.querySelector<HTMLButtonElement>('.castle-picker-toggle')!.click();
     const input=root.querySelector<HTMLInputElement>('.castle-picker-search')!;input.value='姬路';input.dispatchEvent(new Event('input',{bubbles:true}));
     const visible=Array.from(root.querySelectorAll<HTMLButtonElement>('.castle-picker-option')).filter(b=>!b.hidden);
     expect(visible).toHaveLength(1);expect(visible[0].textContent).toContain('姬路城');visible[0].click();
     expect(map().getZoom()).toBeGreaterThanOrEqual(11);
-    expect(map().getCenter().distanceTo(L.latLng(...CASTLES[0].coordinates))).toBeLessThan(10);
+    const himeji=CASTLES[0];
+    expect(map().getCenter().distanceTo(L.latLng(...locationCoordinates(getPlaceLocation(`castle:${himeji.id}`,himeji.name),himeji.coordinates)))).toBeLessThan(10);
     expect(root.querySelector('.castle-map-popup h3')?.textContent).toBe('姬路城');
     expect(root.querySelector<HTMLElement>('.castle-picker-panel')!.hidden).toBe(true);
     expect(root.querySelector('.castle-map-status')?.textContent).toContain('姬路城');

@@ -1,8 +1,10 @@
 import {CASTLES, CASTLE_GROUP_LABELS, CASTLE_RELATION_LABELS, type CastleGroup, type CastleFigureSubject, type CastleRecord} from './castle-data';
 import {CASTLE_FIGURE_SUBJECTS, CASTLE_HISTORY_SUPPLEMENTS} from './castle-research';
 import {mountCastleMap} from './castle-map';
+import {appendPlaceLocation, getPlaceLocation, locationCoordinates} from './place-locations';
 import {escapeHtml as esc} from './ui';
 import './castles.css';
+import './place-location.css';
 
 const mounted=new WeakMap<HTMLElement,()=>void>();
 const groups: {id: 'all' | CastleGroup; label: string}[] = [
@@ -25,7 +27,8 @@ function subjectMarkup(castle:CastleRecord,figureIndex:number,subject:CastleFigu
 }
 
 function castleCard(castle: CastleRecord): string {
-  const [lat, lon] = castle.coordinates;
+  const location = getPlaceLocation(`castle:${castle.id}`, castle.name);
+  const [mapLat, mapLon] = locationCoordinates(location, castle.coordinates);
   const additions=CASTLE_HISTORY_SUPPLEMENTS[castle.id]??[];
   const sources=[...castle.sources,...additions.map(({label,url})=>({label,url}))];
   const uniqueSources=[...new Map(sources.map(source=>[source.url,source])).values()];
@@ -41,7 +44,7 @@ function castleCard(castle: CastleRecord): string {
     </figure>
     <div class="castle-card-body">
       <div class="castle-title-row"><div><p class="castle-kana" lang="ja">${esc(castle.reading)}</p><h2 id="castle-title-${esc(castle.id)}" tabindex="-1">${esc(castle.name)}</h2></div><span class="castle-type">${esc(castle.type)}</span></div>
-      <p class="castle-location"><strong>${esc(castle.prefecture)}・${esc(castle.city)}</strong> · ${lat.toFixed(5)}, ${lon.toFixed(5)} · ${external(mapsUrl(lat, lon), '開啟地圖')}</p>
+      <p class="castle-location"><strong>${esc(castle.prefecture)}・${esc(castle.city)}</strong>${location ? '' : ` · 城郭既有地圖標記 ${mapLat.toFixed(5)}, ${mapLon.toFixed(5)} · ${external(mapsUrl(mapLat, mapLon), 'Google 地圖定位')}`}</p>
       <p class="castle-status">${esc(castle.status)}</p>
       <p class="castle-introduction">${esc(castle.introduction)}</p>
       <section class="castle-facts" aria-label="${esc(castle.name)}沿革"><h3>沿革</h3><ul>${[...castle.history,...additions.map(item=>item.text)].map(item => `<li>${esc(item)}</li>`).join('')}</ul></section>
@@ -77,6 +80,14 @@ export function mountJapaneseCastles(root: HTMLElement): void {
     <p class="castle-page-note">位置標記指向城郭代表點，並非整個城址邊界。現況依官方資料整理至 2026 年 12 月。城堡與人物肖像均附來源；肖像圖說標明作品類型、作者與授權。</p>
     <div class="castle-portrait-dialog" hidden role="dialog" aria-modal="true" aria-label="人物肖像資料"><div class="castle-portrait-panel"><button type="button" class="castle-portrait-close" aria-label="關閉肖像資料">關閉</button><div class="castle-portrait-content"></div></div></div>
   </section>`;
+  for (const castle of CASTLES) {
+    const location = getPlaceLocation(`castle:${castle.id}`, castle.name);
+    const body = root.querySelector<HTMLElement>(`#castle-${castle.id} .castle-card-body`);
+    if (!body || !location) continue;
+    appendPlaceLocation(body, location);
+    const locationRow = body.querySelector<HTMLElement>('.place-location');
+    body.querySelector('.castle-location')?.after(locationRow!);
+  }
   const cards = Array.from(root.querySelectorAll<HTMLElement>('.castle-card'));
   const status = root.querySelector<HTMLElement>('.castle-count')!;
   const dialog=root.querySelector<HTMLElement>('.castle-portrait-dialog')!,dialogContent=root.querySelector<HTMLElement>('.castle-portrait-content')!,dialogClose=root.querySelector<HTMLButtonElement>('.castle-portrait-close')!;

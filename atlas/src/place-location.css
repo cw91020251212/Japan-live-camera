@@ -1,0 +1,24 @@
+.place-location {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .2rem .35rem;
+  margin: .55rem 0 .15rem;
+  color: #334155;
+  font-size: .9rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.place-location-label { color: #172554; }
+.place-location-map,
+.place-location-sources a {
+  color: #075985;
+  text-decoration: underline;
+  text-underline-offset: .16em;
+}
+.place-location-sources { color: #64748b; font-size: .84em; }
+.place-location-sources a { color: #475569; }
+@media (max-width: 640px) {
+  .place-location { font-size: .88rem; }
+  .place-location-sources { flex-basis: 100%; }
+}

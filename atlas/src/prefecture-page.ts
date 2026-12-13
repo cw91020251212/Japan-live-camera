@@ -15,9 +15,11 @@ import { bindTravelTargets, findTravelTarget, markTravelTarget } from './travel-
 import { bindGuideInlinePhotos } from './guide-inline-photos';
 import { bindHistoryArticles } from './history-articles';
 import { createSightPhoto } from './sight-photos';
+import { appendPlaceLocation, getPlaceLocation } from './place-locations';
 import { createJapaneseReading, createPronunciationPlayer, createTermPronunciationLine, getPrefecturePronunciation } from './pronunciation-player';
 import { getTermPronunciations } from './pronunciation-terms';
 import './prefecture-page.css';
+import './place-location.css';
 import './place-edition.css';
 import './place-corners.css';
 
@@ -244,6 +246,8 @@ export function mountPrefecture(root: HTMLElement, catalog: Catalog, pref: Prefe
       official?.setAttribute('aria-label', `${sight.name}・${sight.sourceName}官方介紹（新分頁）`);
       name.append(official ?? document.createTextNode(sight.name));
       entry.append(name, element('p','pf-sight-description',sight.description));
+      const locationIndex = suppliedSights.indexOf(sight) + 1;
+      appendPlaceLocation(entry, getPlaceLocation(`sight:${pref.code}:${locationIndex}`, sight.name));
       const readings = getTermPronunciations(pref.code, sight.name)
         .map(sample => createTermPronunciationLine(sample, sight.name))
         .filter((reading): reading is HTMLElement => reading !== null);

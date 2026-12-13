@@ -7,7 +7,9 @@ import {bindMountainPicker,type MountainPicker} from './mountain-map-picker';
 import {visibleMountainLabels,type MountainLabelCandidate} from './mountain-map-labels';
 import {escapeHtml as esc, normalize} from './ui';
 import {createStaticYoutubeThumbnail} from './youtube-poster';
+import {appendPlaceLocation, getPlaceLocation} from './place-locations';
 import './mountain-map.css';
+import './place-location.css';
 
 const mounted=new WeakMap<HTMLElement,()=>void>();
 const GUIDE_INDEX='https://tozangoods.com/hyakumeizan-guide/';
@@ -158,6 +160,7 @@ export function mountJapaneseMountains(root:HTMLElement,params:URLSearchParams,d
   }
   function renderDetail(mountain:JapaneseMountain,target:HTMLElement=detail){
     const mapUrl=`https://www.google.com/maps/search/?api=1&query=${mountain.latitude},${mountain.longitude}`;
+    const verifiedAccess=getPlaceLocation(`mountain:${mountain.id}`,mountain.name);
     const videos:JapaneseMountainVideo[]=[...(mountain.videoId?[{videoId:mountain.videoId,videoTitle:mountain.videoTitle||mountain.name}]:[]),...(mountain.additionalVideos||[])].filter(video=>VIDEO_ID.test(video.videoId));
     const videoMarkup=videos.length?videos.map((video,index)=>{
       const title=video.videoTitle||mountain.name;
@@ -165,9 +168,12 @@ export function mountJapaneseMountains(root:HTMLElement,params:URLSearchParams,d
       return `<div class="mt-video-entry"><p class="mt-video-title">${esc(title)}</p>${channel}<div class="mt-video-actions"><button type="button" class="mt-play-video" data-video-index="${index}">載入影片</button><a href="https://www.youtube.com/watch?v=${encodeURIComponent(video.videoId)}" target="_blank" rel="noopener noreferrer">在 YouTube 開啟</a></div><div class="mt-player-slot" aria-live="polite"></div></div>`;
     }).join(''):`<p class="mt-no-video">目前沒有核實到標題明確對應這座山的影片。</p><a class="mt-playlist-link" href="https://www.youtube.com/results?search_query=${encodeURIComponent(mountain.name+' 登山')}" target="_blank" rel="noopener noreferrer">搜尋此山的登山影片</a><a class="mt-playlist-link" href="https://www.youtube.com/playlist?list=PLZ96RvWv81zvc5DROKMkHHcVCQmmAjYa5" target="_blank" rel="noopener noreferrer">瀏覽あどちゃんねる百名山播放清單</a>`;
     target.innerHTML=`<p class="mt-detail-kicker">${esc(mountain.region)} · ${esc(mountain.prefecture)}</p><h2 class="mt-detail-title" tabindex="-1">${esc(mountain.name)}</h2><p class="mt-elevation">${mountain.heightMeters.toLocaleString('zh-Hant')}<span> 公尺</span></p>
-      <p class="mt-coordinate">山頂座標：${mountain.latitude.toFixed(5)}°N, ${mountain.longitude.toFixed(5)}°E</p>
+      <p class="mt-coordinate">山頂座標（山頂位置，非登山口）：${mountain.latitude.toFixed(5)}°N, ${mountain.longitude.toFixed(5)}°E · <a href="${mapUrl}" target="_blank" rel="noopener noreferrer">山頂 Google 地圖</a></p>
       <div class="mt-actions"><a href="${mapUrl}" target="_blank" rel="noopener noreferrer">地圖定位</a><a href="${GUIDE_SEARCH(mountain.name)}" target="_blank" rel="noopener noreferrer">查路線、交通、山屋及纜車</a></div>
       <section class="mt-video"><h3>對應登山影片</h3>${videoMarkup}</section>`;
+    appendPlaceLocation(target, verifiedAccess);
+    const locationRow=target.querySelector<HTMLElement>('.place-location');
+    if(locationRow)target.querySelector('.mt-coordinate')?.after(locationRow);
     target.querySelectorAll<HTMLButtonElement>('.mt-play-video').forEach((play,index)=>{
       const video=videos[index];
       const slot=play.closest<HTMLElement>('.mt-video-entry')?.querySelector<HTMLElement>('.mt-player-slot');

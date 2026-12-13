@@ -118,7 +118,7 @@ describe('prefecture tourism page with one scoped camera destination', () => {
     ];
     const links = Array.from(root.querySelectorAll<HTMLAnchorElement>('a[href]'));
     for (const destination of new Set(originalDestinations.map(url => new URL(url).href))) {
-      expect(links.filter(link => link.href === destination), destination).toHaveLength(1);
+      expect(links.filter(link => link.href === destination && !link.closest('.place-location-sources')), destination).toHaveLength(1);
     }
     const mascot = getLocalGuide('11')!.items.find(item => item.category === 'mascot')!;
     const targetId = travelAnchor('guide', mascot.title);

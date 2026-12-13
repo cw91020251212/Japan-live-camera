@@ -4,6 +4,7 @@ import type { Camera } from "./classify";
 import type { Catalog } from "./catalog";
 import { viewModel, type RegionMarker, type ViewState } from "./view";
 import "./style.css";
+import { bindPhotoLightbox } from "../atlas/src/photo-lightbox";
 
 const MAP_STYLE = "https://tiles.openfreemap.org/styles/positron";
 const KIND_COLOR = ["match", ["get", "kind"], "video", "#1f4b73", "image", "#9c3b2e", "#8d8478"] as const;
@@ -242,6 +243,7 @@ function bindListToggle(root: HTMLElement): void {
 
 async function start(): Promise<void> {
   const root = appRoot();
+  bindPhotoLightbox(root);
   try {
     const response = await fetch(`${import.meta.env.BASE_URL}catalog.json`, { cache: "no-store" });
     if (!response.ok) throw new Error(String(response.status));

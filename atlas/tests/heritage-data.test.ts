@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import {describe,it,expect,beforeEach} from 'vitest';
-import {normalizeHeritageData,heritageSitesForPrefecture,filterHeritageSites,heritageCountyHref,heritageMapHref} from '../src/heritage-data';
+import {HERITAGE_DATA,normalizeHeritageData,heritageSitesForPrefecture,filterHeritageSites,heritageCountyHref,heritageGoogleMapsUrl,heritageMapHref} from '../src/heritage-data';
 import {createHeritageDetails,attachPrefectureHeritage} from '../src/heritage-details';
 import {prefectureByCode} from '../src/regions';
 
@@ -16,6 +16,18 @@ describe('verified heritage membership and listing metadata',()=>{
     expect(heritageSitesForPrefecture(data,'20')).toEqual([]);
     expect(heritageCountyHref(data.sites[1],'22')).toBe('/places/22/#world-heritage-1418');
     expect(heritageMapHref(data.sites[1],'22')).toBe('/heritage/?site=1418&pref=22');
+  });
+  it('lists Shirakami-Sanchi in both prefectures from its one UNESCO representative point',()=>{
+    const site=HERITAGE_DATA.sites.find(item=>item.id==='663')!;
+    expect(site.places).toHaveLength(1);
+    expect(site.places[0]).toMatchObject({code:'02',alsoCodes:['05'],lat:40.4525,lon:140.1155555556});
+    for(const code of ['02','05']){
+      expect(heritageSitesForPrefecture(HERITAGE_DATA,code)).toContain(site);
+      expect(filterHeritageSites(HERITAGE_DATA,'natural',code,'early')).toContain(site);
+      const countyDetail=createHeritageDetails(site,code,true);
+      expect(countyDetail.querySelector('.wh-place-links li')?.textContent).toContain('青森縣／秋田縣');
+      expect(countyDetail.querySelector('.wh-place-links a[href^="/heritage/?site=663"]')?.getAttribute('href')).toBe(`/heritage/?site=663&pref=${code}`);
+    }
   });
   it('deep-links each named component when one site has multiple components in the same county',()=>{
     const site={...fixture.sites[1],places:[...fixture.sites[1].places,{code:'22',label:'second Shizuoka component',lat:35.1,lon:138.6}]};
@@ -41,6 +53,26 @@ describe('verified heritage membership and listing metadata',()=>{
     expect(detail.textContent).toContain('擴展年份：2000');
     expect(detail.textContent).toContain('列入標準：(i)、(iv)');
     expect(detail.textContent).toContain('測試木造城郭。');
+  });
+  it('shows a coordinate and Google Maps link for every real component, including Yakushima',()=>{
+    const locations=HERITAGE_DATA.sites.flatMap(site=>site.places.map(place=>({site,place})));
+    expect(HERITAGE_DATA.sites).toHaveLength(27);
+    expect(locations).toHaveLength(61);
+    for(const site of HERITAGE_DATA.sites){
+      const detail=createHeritageDetails(site);
+      const rows=Array.from(detail.querySelectorAll('.wh-place-links li'));
+      expect(rows).toHaveLength(site.places.length);
+      rows.forEach((row,index)=>{
+        const place=site.places[index],coordinate=row.querySelector('.wh-place-coordinates')?.textContent;
+        const link=row.querySelector<HTMLAnchorElement>('.wh-place-map');
+        expect(coordinate).toContain(`${place.lat.toFixed(5)}, ${place.lon.toFixed(5)}`);
+        expect(link?.target).toBe('_blank');
+        expect(new URL(link!.href).searchParams.get('query')).toBe(`${place.lat},${place.lon}`);
+      });
+    }
+    const yakushima=HERITAGE_DATA.sites.find(site=>site.id==='662')!;
+    expect(yakushima.places[0].label).toContain('屋久島');
+    expect(heritageGoogleMapsUrl(yakushima.places[0])).toContain('google.com/maps/search/');
   });
   it('shows matched county entries by default and makes reciprocal links exact',()=>{
     document.body.innerHTML='<main><article class="pf-page"><header class="pf-hero"><nav class="pf-shortcuts"></nav></header><div class="lg-local-guide">Existing mascot</div></article></main>';
