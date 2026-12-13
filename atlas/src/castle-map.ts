@@ -6,7 +6,6 @@ import {mountCameraBasemap} from './camera-basemap';
 import {bindAtlasFullscreen} from './atlas-fullscreen';
 import {CASTLE_RELATION_LABELS, type CastleRecord} from './castle-data';
 import {getPlaceLocation, locationCoordinates, googleMapsPlaceUrl} from './place-locations';
-import {JAPAN_BOUNDS} from './regions';
 import {escapeHtml as esc} from './ui';
 import './castle-map.css';
 
@@ -26,7 +25,7 @@ function popupMarkup(castle:CastleRecord):string{
 export function mountCastleMap(host:HTMLElement,castles:readonly CastleRecord[],openCard:(castle:CastleRecord)=>void):()=>void{
   mounted.get(host)?.();
   host.innerHTML=`<section class="castle-map-section" aria-labelledby="castle-map-title">
-    <div class="castle-map-heading"><div><p class="castle-map-eyebrow">CASTLES OF JAPAN</p><h2 id="castle-map-title">日本名城互動地圖</h2><p>點擊圓點看城址；用城名選單定位。</p></div><button type="button" class="castle-map-reset">日本全圖</button></div>
+    <div class="castle-map-heading"><div><p class="castle-map-eyebrow">CASTLES OF JAPAN</p><h2 id="castle-map-title">日本名城互動地圖</h2><p>點擊圓點看城址；用城名選單定位。</p></div><button type="button" class="castle-map-reset">名城全圖</button></div>
     <div class="castle-map-frame"><div class="castle-map" id="castle-interactive-map" role="region" aria-label="日本名城互動地圖" aria-describedby="castle-map-help" tabindex="0"></div>
       <div class="castle-picker-slot"><button type="button" class="castle-picker-toggle" aria-haspopup="listbox" aria-expanded="false">選擇城名</button>
         <div class="castle-picker-panel" hidden><label class="castle-picker-search-label"><span>搜尋城名</span><input type="search" class="castle-picker-search" placeholder="例如：姬路城" autocomplete="off" aria-label="搜尋日本名城"></label>
@@ -85,9 +84,8 @@ export function mountCastleMap(host:HTMLElement,castles:readonly CastleRecord[],
     });
     markers.set(castle.id,marker);clusters.addLayer(marker);
   }
-  const [west,south,east,north]=JAPAN_BOUNDS;
-  const bounds=L.latLngBounds([[south,west],[north,east]]);
-  const fitJapan=()=>map.fitBounds(bounds,{padding:[20,24],maxZoom:5,animate:false});
+  const castleBounds=L.latLngBounds(Array.from(markers.values(),marker=>marker.getLatLng()));
+  const fitJapan=()=>map.fitBounds(castleBounds,{padding:[24,24],maxZoom:6,animate:false});
   toggle.addEventListener('click',event=>{event.stopPropagation();const open=panel.hidden;panel.hidden=!open;toggle.setAttribute('aria-expanded',String(open));if(open){filterPicker();search.focus({preventScroll:true});}});
   panel.addEventListener('click',event=>{
     event.stopPropagation();const button=(event.target as Element).closest<HTMLButtonElement>('[data-castle-id]');if(!button)return;
@@ -98,7 +96,7 @@ export function mountCastleMap(host:HTMLElement,castles:readonly CastleRecord[],
   const outside=(event:PointerEvent)=>{if(!event.composedPath().includes(host))closePicker();};document.addEventListener('pointerdown',outside,true);
   L.DomEvent.disableClickPropagation(host.querySelector<HTMLElement>('.castle-picker-slot')!);L.DomEvent.disableScrollPropagation(panel);
   map.on('zoomend moveend',refreshLabels);
-  get<HTMLButtonElement>('.castle-map-reset').addEventListener('click',()=>{selected=undefined;map.closePopup();toggle.textContent='選擇城名';toggle.setAttribute('aria-label','選擇城名');status.textContent=`日本全圖 · 共 ${castles.length} 座名城`;for(const button of pickerButtons)button.setAttribute('aria-selected','false');for(const marker of markers.values()){marker.getElement()?.classList.remove('is-selected');marker.setZIndexOffset(0);}refreshLabels();fitJapan();});
+  get<HTMLButtonElement>('.castle-map-reset').addEventListener('click',()=>{selected=undefined;map.closePopup();toggle.textContent='選擇城名';toggle.setAttribute('aria-label','選擇城名');status.textContent=`名城全圖 · 共 ${castles.length} 座名城`;for(const button of pickerButtons)button.setAttribute('aria-selected','false');for(const marker of markers.values()){marker.getElement()?.classList.remove('is-selected');marker.setZIndexOffset(0);}refreshLabels();fitJapan();});
   const unbindFullscreen=bindAtlasFullscreen(get<HTMLElement>('.castle-map-frame'),get<HTMLButtonElement>('.castle-map-expand'),()=>map.invalidateSize({pan:false}),()=>closePicker());
   fitJapan();refreshLabels();
   const resize=typeof ResizeObserver!=='undefined'?new ResizeObserver(()=>map.invalidateSize({pan:false})):undefined;resize?.observe(mapEl);

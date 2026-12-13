@@ -27,6 +27,11 @@ describe('名城互動地圖與人物',()=>{
   it('列出全部名城並各自建立正確坐標的標記；列表搜尋選取後定位與開啟摘要',()=>{
     const tileLayer=vi.spyOn(L,'tileLayer');
     mountJapaneseCastles(root);
+    expect(root.querySelector('.castle-heading,.castle-eyebrow,.castle-lead,.castle-back')).toBeNull();
+    expect(root.textContent).not.toContain('返回日本在望');
+    expect(document.getElementById(root.querySelector('.castle-page')!.getAttribute('aria-labelledby')!)).toBeTruthy();
+    expect(map().getZoom()).toBeGreaterThanOrEqual(5);
+    expect(cluster().getLayers().every((layer:L.Layer)=>map().getBounds().contains((layer as L.Marker).getLatLng()))).toBe(true);
     expect(tileLayer).not.toHaveBeenCalled();
     const boundaries=Array.from(root.querySelectorAll<SVGPathElement>('.castle-map .ma-camera-land'));
     expect(boundaries).toHaveLength(47);
@@ -57,6 +62,15 @@ describe('名城互動地圖與人物',()=>{
     expect(root.querySelector<HTMLElement>('#castle-himeji')!.hidden).toBe(false);
     expect(document.activeElement?.id).toBe('castle-title-himeji');
     expect(HTMLElement.prototype.scrollIntoView).toHaveBeenCalled();
+  });
+  it('名城全圖重設後仍涵蓋所有城址標記',()=>{
+    mountJapaneseCastles(root);
+    const reset=root.querySelector<HTMLButtonElement>('.castle-map-reset')!;
+    expect(reset.textContent).toBe('名城全圖');
+    map().setView([35,135],10,{animate:false});
+    reset.click();
+    expect(root.querySelector('.castle-map-status')?.textContent).toContain('名城全圖');
+    expect(cluster().getLayers().every((layer:L.Layer)=>map().getBounds().contains((layer as L.Marker).getLatLng()))).toBe(true);
   });
   it('地圖展開至全螢幕並可用 Escape 還原',()=>{
     mountJapaneseCastles(root);

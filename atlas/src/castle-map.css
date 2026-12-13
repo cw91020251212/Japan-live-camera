@@ -59,7 +59,8 @@
   z-index: 0;
 }
 .castle-map .leaflet-control-zoom a {
-  width: 38px;
+  box-sizing: border-box;
+  width: 32px;
   height: 38px;
   line-height: 36px;
   font-size: 21px;

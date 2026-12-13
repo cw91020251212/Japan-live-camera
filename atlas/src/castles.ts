@@ -71,8 +71,7 @@ function renderPortraitContent(target:HTMLElement,subject:CastleFigureSubject):v
 
 export function mountJapaneseCastles(root: HTMLElement): void {
   mounted.get(root)?.();
-  root.innerHTML = `<section class="castle-page" aria-labelledby="castles-title">
-    <header class="castle-heading"><div><p class="castle-eyebrow">天守・古城・王城</p><h1 id="castles-title">日本名城</h1><p class="castle-lead">從國寶現存天守到只留下石垣的古城，沿著位置、歷史與人物故事認識日本城郭。</p></div><a class="castle-back" href="${esc(import.meta.env.BASE_URL)}">← 返回日本在望</a></header>
+  root.innerHTML = `<section class="castle-page" aria-labelledby="castle-map-title">
     <div class="castle-map-mount"></div>
     <aside class="castle-reading-note" aria-label="人物關係標記說明"><h2>城主不一定等於住過</h2><p>人物標籤會分開標示「築城／營建、城主／領主、居城／實際居住、短期住宿、到訪／視察」。只有來源記載居城或實際居住，才標作居城或實際居住；城主身分或單純入城不會自動當成住過。人物姓名旁的縮圖可點開查看肖像、原始文件頁、作者和授權；沒有可靠可用圖像時會說明原因。</p><div class="castle-relation-legend"><span class="castle-relation castle-relation-residence">居城／實際居住</span><span class="castle-relation castle-relation-shortStay">短期住宿</span><span class="castle-relation castle-relation-visit">到訪／視察</span><span class="castle-relation castle-relation-build">築城／營建</span></div></aside>
     <div class="castle-filter-row"><p class="castle-count" role="status" aria-live="polite">共 ${CASTLES.length} 座名城</p><div class="castle-filters" role="group" aria-label="按保存型態篩選">${groups.map((group, index) => `<button type="button" data-castle-filter="${esc(group.id)}" aria-pressed="${index === 0}">${esc(group.label)}</button>`).join('')}</div></div>
