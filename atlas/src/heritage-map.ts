@@ -5,6 +5,7 @@ import {createHeritageDetails} from './heritage-details';
 import {PREFECTURES} from './regions';
 import {escapeHtml as esc} from './ui';
 import {bindAtlasFullscreen} from './atlas-fullscreen';
+import {visibleMountainLabels as visiblePlaceLabels,type MountainLabelCandidate as PlaceLabelCandidate,type LabelRect} from './mountain-map-labels';
 import './heritage.css';
 import './heritage-fullscreen.css';
 
@@ -57,6 +58,7 @@ export function mountHeritage(root:HTMLElement,params:URLSearchParams,data:Herit
   const markers=new Map<string,L.Marker>();
   const key=(site:HeritageSite,place:HeritagePlace)=>`${site.id}:${site.places.indexOf(place)}`;
   const markerNumbers=new Map<string,string>();let sequence=0;
+  let labelFrame=0;
   for(const site of data.sites)for(const place of site.places)markerNumbers.set(key(site,place),String(++sequence).padStart(2,'0'));
   const national=()=>map.fitBounds([[24,122],[46,149]],{padding:[14,14],animate:false});
   function updateUrl(){
@@ -76,6 +78,23 @@ export function mountHeritage(root:HTMLElement,params:URLSearchParams,data:Herit
       const active=!!selected&&!!selectedPlace&&id===key(selected,selectedPlace);
       marker.getElement()?.classList.toggle('is-selected',active);marker.setZIndexOffset(active?1000:0);
     }
+    refreshPlaceLabels();
+  }
+  function refreshPlaceLabels(){
+    if(labelFrame&&typeof cancelAnimationFrame==='function')cancelAnimationFrame(labelFrame);
+    const update=()=>{
+      labelFrame=0;const mapRect=get<HTMLElement>('.wh-map').getBoundingClientRect();
+      const entries=Array.from(markers,([id,marker])=>({id,marker,element:marker.getElement(),placeLabel:marker.getElement()?.querySelector<HTMLElement>('.wh-place-label')}))
+        .filter((entry):entry is typeof entry&{element:HTMLElement;placeLabel:HTMLElement}=>Boolean(entry.element&&entry.placeLabel));
+      for(const entry of entries)entry.placeLabel.classList.remove('is-visible','is-top','is-right','is-left','is-bottom');
+      const candidates:PlaceLabelCandidate[]=entries.filter(({id})=>map.getZoom()>=8||Boolean(selected&&selectedPlace&&id===key(selected,selectedPlace))).map(({id,element,placeLabel})=>({id,selected:Boolean(selected&&selectedPlace&&id===key(selected,selectedPlace)),pin:element.getBoundingClientRect(),label:placeLabel.getBoundingClientRect()}));
+      const rect=(element:Element|null):LabelRect|null=>{if(!element)return null;const r=element.getBoundingClientRect();return r.width&&r.height?{left:r.left,top:r.top,right:r.right,bottom:r.bottom}:null;};
+      const frame=get<HTMLElement>('.wh-map-frame');
+      const obstacles=[...Array.from(frame.querySelectorAll<HTMLElement>('.leaflet-control')),get<HTMLButtonElement>('.wh-fullscreen'),get<HTMLElement>('.wh-marker-readout')].filter(element=>!element.hidden).map(rect).filter((item):item is LabelRect=>Boolean(item));
+      const placements=visiblePlaceLabels(candidates,{left:mapRect.left,top:mapRect.top,right:mapRect.right,bottom:mapRect.bottom},obstacles);
+      for(const [id,side] of placements){const label=entries.find(entry=>entry.id===id)?.placeLabel;if(!label)continue;label.classList.add('is-visible',`is-${side}`);}
+    };
+    if(typeof requestAnimationFrame==='function')labelFrame=requestAnimationFrame(update);else update();
   }
   function choose(site:HeritageSite,place:HeritagePlace,focus:boolean,preserveMapView=false){
     const frame=get<HTMLElement>('.wh-map-frame');
@@ -179,8 +198,9 @@ export function mountHeritage(root:HTMLElement,params:URLSearchParams,data:Herit
         pick.textContent=`#${number} · ${placePrefectures} · ${place.label}`;
         pick.addEventListener('click',()=>choose(site,place,true));local.append(pick);localList.append(local);
         const marker=L.marker([place.lat,place.lon],{keyboard:true,title:`#${number} · ${site.zh} · ${placePrefectures} · ${place.label}`,alt:`#${number} · ${site.zh} · ${placePrefectures} · ${place.label}`,
-          icon:L.divIcon({className:`wh-marker wh-${site.kind}`,html:`<span aria-hidden="true">${number}</span>`,iconSize:[32,32],iconAnchor:[16,16]})});
-        marker.bindPopup(heritagePopup(site,place,number),{maxWidth:340,minWidth:230,autoPan:true,keepInView:true});
+          icon:L.divIcon({className:`wh-marker wh-${site.kind}`,html:`<span aria-hidden="true">${number}</span><span class="wh-place-label" aria-hidden="true">${esc(place.label)}</span>`,iconSize:[32,32],iconAnchor:[16,16]})});
+        // Reserve the top edge for the map's fullscreen control and its touch target.
+        marker.bindPopup(heritagePopup(site,place,number),{maxWidth:340,minWidth:230,autoPan:true,keepInView:true,autoPanPaddingTopLeft:[5,80]});
         marker.on('click',()=>chooseMarker(site,place,marker));
         marker.on('keydown',event=>{
           const original=(event as L.LeafletKeyboardEvent).originalEvent;
@@ -202,9 +222,10 @@ export function mountHeritage(root:HTMLElement,params:URLSearchParams,data:Herit
   // Sort changes only list order. Keep the current county, details, view and focused control.
   sort.addEventListener('change',()=>{order=sort.value;render(false);});
   get<HTMLButtonElement>('.wh-reset').addEventListener('click',national);
+  map.on('zoomend moveend',refreshPlaceLabels);
   render();if(selected&&selectedPlace)choose(selected,selectedPlace,false);
   const frame=get<HTMLElement>('.wh-map-frame');
   const stopFullscreen=bindAtlasFullscreen(frame,get<HTMLButtonElement>('.wh-fullscreen'),()=>map.invalidateSize({pan:true}),()=>map.closePopup());
   const resize=typeof ResizeObserver!=='undefined'?new ResizeObserver(()=>map.invalidateSize({pan:false})):undefined;
-  resize?.observe(get('.wh-map'));mounted.set(root,()=>{document.removeEventListener('keydown',dialogKeydown);root.removeEventListener('click',openPopupDetail,true);stopFullscreen();resize?.disconnect();map.remove();});
+  resize?.observe(get('.wh-map'));mounted.set(root,()=>{if(labelFrame&&typeof cancelAnimationFrame==='function')cancelAnimationFrame(labelFrame);document.removeEventListener('keydown',dialogKeydown);root.removeEventListener('click',openPopupDetail,true);stopFullscreen();resize?.disconnect();map.remove();});
 }

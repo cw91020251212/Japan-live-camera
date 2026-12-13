@@ -27,6 +27,7 @@ import { createClusterYoutubePreview } from "./map-cluster-preview";
 import { createCameraScenePhoto } from "./camera-scene-photos";
 import { appPathname } from "./pages-path";
 import { verifiedLocationFor, highlightVerifiedLocation, type VerifiedLocation } from "./camera-verified-locations";
+import { visibleMountainLabels as visiblePlaceLabels,type MountainLabelCandidate as PlaceLabelCandidate,type LabelRect } from "./mountain-map-labels";
 
 /** Geographic prefecture vectors and catalog cameras use the same real-world
  * coordinates at every zoom. No raster tiles, road or railway network, geocoding,
@@ -326,6 +327,7 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
   let imageVisibility: (() => void) | null = null;
   let resizeFrame = 0;
   let revealFrame = 0;
+  let markerLabelFrame = 0;
   let drawerReturn: HTMLElement = listToggle;
   const markers = new Map<string, L.Marker>();
   let resultLimit = 80;
@@ -686,14 +688,37 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
     }
     if (syncUrl) updateUrl(null);
     rememberSelection(null);
+    refreshPlaceLabels();
     scheduleSize();
     reveal(drawerReturn);
   }
   function markerIcon(camera: Camera, number: string): L.DivIcon {
+    const content=el("span","ma-marker-content");
+    const dot=el("span","ma-marker-dot");dot.append(el("span","",number));
+    const placeLabel=el("span","ma-marker-place-label",camera.place||camera.name);placeLabel.setAttribute("aria-hidden","true");
+    content.append(dot,placeLabel);
     return L.divIcon({
       className: `ma-camera-marker ma-marker-${camera.kind}`,
-      html: `<span class="ma-marker-dot"><span>${number}</span></span>`,
+      html: content.outerHTML,
       iconSize: [38, 38], iconAnchor: [19, 19],
+    });
+  }
+  function refreshPlaceLabels():void{
+    if(!map||!alive)return;
+    if(markerLabelFrame)cancelAnimationFrame(markerLabelFrame);
+    markerLabelFrame=requestAnimationFrame(()=>{
+      markerLabelFrame=0;if(!map||!alive)return;
+      const viewport=mapElement.getBoundingClientRect(),unique=[...new Set(markers.values())];
+      const entries=unique.map((marker,index)=>({marker,id:String((marker as L.Marker&{locationNumber?:string}).locationNumber??index),element:marker.getElement(),label:marker.getElement()?.querySelector<HTMLElement>(".ma-marker-place-label")}))
+        .filter((entry):entry is typeof entry&{element:HTMLElement;label:HTMLElement}=>Boolean(entry.element&&entry.label));
+      for(const entry of entries)entry.label.classList.remove("is-visible","is-top","is-right","is-left","is-bottom");
+      const selectedMarker=selected?markers.get(selected.id):undefined;
+      const candidates:PlaceLabelCandidate[]=entries.filter(({marker})=>map!.getZoom()>=9||marker===selectedMarker).map(({marker,id,element,label})=>({id,selected:marker===selectedMarker,pin:element.getBoundingClientRect(),label:label.getBoundingClientRect()}));
+      const rect=(element:Element|null):LabelRect|null=>{if(!element)return null;const r=element.getBoundingClientRect();return r.width&&r.height?{left:r.left,top:r.top,right:r.right,bottom:r.bottom}:null;};
+      const obstacles=Array.from(mapElement.querySelectorAll<HTMLElement>(".leaflet-control")).map(rect).filter((item):item is LabelRect=>Boolean(item));
+      if(!mapAlert.hidden){const alertRect=rect(mapAlert);if(alertRect)obstacles.push(alertRect);}
+      const placements=visiblePlaceLabels(candidates,{left:viewport.left,top:viewport.top,right:viewport.right,bottom:viewport.bottom},obstacles);
+      for(const [id,side] of placements){const label=entries.find(entry=>entry.id===id)?.label;if(!label)continue;label.classList.add("is-visible",`is-${side}`);}
     });
   }
   function markerSummary(camera:Camera,number:string,members:Camera[],openDetails:()=>void):HTMLElement{
@@ -1184,6 +1209,7 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
         marker.bindTooltip(tooltip, { direction: "top", offset: [0, -9] });
         marker.bindPopup(markerSummary(camera,number,members,()=>members.length>1?openGroup(members,marker.getElement()??mapElement):selectCamera(camera,true,true,true)),{autoPan:true,autoPanPadding:[16,16],closeButton:true});
         marker.on("click", () => {
+          marker.closeTooltip();
           map?.setView([camera.latitude,camera.longitude],Math.max(map.getZoom(),14),{animate:false});
           if(members.length>1)openGroup(members,marker.getElement()??mapElement);
           else selectCamera(camera,true,true,false);
@@ -1198,6 +1224,7 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
       }
     }
     basemap?.refreshLabels();
+    refreshPlaceLabels();
     resultLimit = 80;
     renderResults();
     // Rebuild the same-coordinate selector after filters change.
@@ -1258,6 +1285,7 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
       dragging: true, keyboard: true, boxZoom: true,
     });
     map.attributionControl.setPrefix(false);
+    map.on("zoomend moveend resize",refreshPlaceLabels);
     L.control.zoom({ position: "topleft", zoomInTitle: "放大地圖", zoomOutTitle: "縮小地圖" }).addTo(map);
     map.attributionControl.addAttribution('<a href="https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N03-2019.html" target="_blank" rel="noopener noreferrer" aria-label="簡圖圖資：日本國土交通省行政區域資料，加工製作">圖資：國土交通省</a>');
     markerLayer = L.layerGroup().addTo(map);
@@ -1328,6 +1356,7 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
   function cleanup(): void {
     if (!alive) return;
     alive = false;
+    if(markerLabelFrame&&typeof cancelAnimationFrame==='function')cancelAnimationFrame(markerLabelFrame);
     boundaryRequest?.abort();
     clearTimeout(searchTimer);
     cancelAnimationFrame(resizeFrame);

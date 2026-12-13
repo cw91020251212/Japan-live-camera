@@ -68,6 +68,12 @@ describe('Atlas map inventory and shared overlay layout', () => {
     expect(pickerCss).toMatch(/top:\s*calc\(100% \+ 6px\);/);
   });
 
+  it('keeps numbered heritage markers in Leaflet absolute-positioning flow', () => {
+    const heritageMapCss = read('heritage.css');
+    expect(heritageMapCss).toMatch(/\.wh-map \.wh-marker\{[^}]*position:absolute[^}]*\}/);
+    expect(heritageMapCss).not.toMatch(/\.wh-map \.wh-marker\{[^}]*position:relative[^}]*\}/);
+  });
+
   it('hides plus/minus controls on phone widths across Leaflet and SVG maps, without a desktop hide rule', () => {
     expect(zoomCss).toMatch(/@media\s*\(max-width:\s*760px\)\s*\{[^}]*\.leaflet-container \.leaflet-control-zoom,[^}]*\.pa-atlas[^}]*\.pa-zoom,[^}]*\.hm-page[^}]*\.hm-zoom-controls[^}]*display:\s*none !important/s);
     expect(zoomCss).not.toMatch(/\.leaflet-container \.leaflet-control-zoom\s*\{[^}]*display:\s*none/s);

@@ -4,7 +4,7 @@ import {fixture} from './fixtures/heritage';
 import {HERITAGE_DATA} from '../src/heritage-data';
 const state=vi.hoisted(()=>({markers:[] as any[],map:undefined as any,mapOptions:undefined as any,markerLayer:undefined as any}));
 vi.mock('leaflet',()=>({default:{
-  DomEvent:{stop:vi.fn()},map:(_element:HTMLElement,options:any)=>{const map={fitBounds:vi.fn(),setView:vi.fn(),getZoom:vi.fn(()=>10),addLayer:vi.fn(),invalidateSize:vi.fn(),remove:vi.fn(),closePopup:vi.fn(),scrollWheelZoom:{enable:vi.fn(),disable:vi.fn()}};state.map=map;state.mapOptions=options;return map;},
+  DomEvent:{stop:vi.fn()},map:(_element:HTMLElement,options:any)=>{const map={fitBounds:vi.fn(),setView:vi.fn(),getZoom:vi.fn(()=>10),addLayer:vi.fn(),on:vi.fn(),invalidateSize:vi.fn(),remove:vi.fn(),closePopup:vi.fn(),scrollWheelZoom:{enable:vi.fn(),disable:vi.fn()}};state.map=map;state.mapOptions=options;return map;},
   popup:()=>({setLatLng(){return this;},setContent(content:HTMLElement){document.body.append(content);return this;},openOn(){return this;}}),
   tileLayer:()=>({addTo:vi.fn()}),latLng:(lat:number,lon:number)=>[lat,lon],latLngBounds:(points:any)=>points,divIcon:(options:any)=>options,
   marker:(point:any,options:any)=>{const marker={point,options,handlers:{} as Record<string,(event?:any)=>void>,element:document.createElement('div'),popupContent:'',popupOptions:{},popupOpen:false,on(event:string,fn:()=>void){this.handlers[event]=fn;return this;},bindPopup(content:string,popupOptions:any){this.popupContent=content;this.popupOptions=popupOptions;return this;},openPopup(){this.popupOpen=true;return this;},getElement(){return this.element;},setZIndexOffset:vi.fn()};state.markers.push(marker);return marker;},
@@ -36,6 +36,11 @@ describe('nationwide heritage interaction',()=>{
     expect(root.querySelector('#wh-map-help')?.textContent).toBe('● 文化遺產 ● 自然遺產');
     expect(root.querySelector<HTMLElement>('.wh-selection')?.hidden).toBe(true);
     expect(root.querySelector('.wh-selection')?.textContent).toBe('');
+  });
+  it('keeps popup auto-pan clear of the fullscreen control',()=>{
+    mountHeritage(root,new URLSearchParams(),fixture);
+    expect(state.markers.every(marker=>marker.popupOptions.autoPan&&marker.popupOptions.keepInView)).toBe(true);
+    expect(state.markers.every(marker=>marker.popupOptions.autoPanPaddingTopLeft[1]>=70)).toBe(true);
   });
   it('shows each site as a separate numbered map marker and names it in the directory',()=>{
     mountHeritage(root,new URLSearchParams(),fixture);
@@ -80,6 +85,15 @@ describe('nationwide heritage interaction',()=>{
       expect(row.textContent).toContain(place.label);
     }
     expect(numbers.size).toBe(61);
+  });
+  it('places the component name beside its stable number on the same fixed-coordinate marker',()=>{
+    mountHeritage(root,new URLSearchParams(),HERITAGE_DATA);
+    const marker=state.markerLayer.layers.find((item:any)=>item.options.title.includes('三保松原'))!;
+    const site=HERITAGE_DATA.sites.find(item=>item.id==='1418')!,place=site.places.find(item=>item.label==='三保松原')!;
+    expect(marker.options.icon.html).toContain(`class="wh-place-label" aria-hidden="true">${place.label}</span>`);
+    expect(marker.options.icon.html).toContain('aria-hidden="true">');
+    expect(marker.options.icon.iconSize).toEqual([32,32]);expect(marker.options.icon.iconAnchor).toEqual([16,16]);
+    expect(state.map.on).toHaveBeenCalledWith('zoomend moveend',expect.any(Function));
   });
   it.each([
     ['1193','知床已登錄陸海域','#22','click',false],

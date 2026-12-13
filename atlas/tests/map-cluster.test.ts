@@ -66,6 +66,8 @@ describe('camera map fixed location pins', () => {
     expect(marker.options.title).toContain(`#${number}`);
     expect(marker.options.icon).toBeInstanceOf(L.DivIcon);
     expect((marker.options.icon as L.DivIcon).options.html).toContain(`<span>${number}</span>`);
+    const markerMarkup=document.createElement('template');markerMarkup.innerHTML=(marker.options.icon as L.DivIcon).options.html as string;
+    expect(markerMarkup.content.querySelector('.ma-marker-place-label')?.textContent).toBe(video.place||video.name);
     expect(marker.getElement()?.getAttribute('aria-label')).toContain(`#${number}`);
     map().setView([video.latitude, video.longitude], 12, { animate: false });
     expect(markerFor()).toBe(marker);
