@@ -60,9 +60,8 @@
 }
 .castle-map .leaflet-control-zoom {
   box-sizing: border-box;
-  width: 32px;
-  margin-top: 52px;
-  margin-right: 9px;
+  width: 34px;
+  margin: 10px;
   border: 1px solid #83988c;
   border-radius: 4px;
   box-shadow: 0 1px 5px #23382e30;
@@ -72,7 +71,7 @@
   display: grid;
   place-items: center;
   box-sizing: border-box;
-  width: 30px;
+  width: 32px;
   height: 32px;
   padding: 0;
   line-height: 1;
@@ -162,13 +161,13 @@
 .castle-picker-slot {
   position: absolute;
   z-index: 700;
-  top: 9px;
-  left: 9px;
-  max-width: calc(100% - 118px);
+  top: 10px;
+  left: 52px;
+  max-width: calc(100% - 64px);
 }
 .castle-picker-toggle {
   display: block;
-  max-width: min(220px, calc(100vw - 140px));
+  max-width: min(230px, calc(100vw - 100px));
   min-height: 40px;
   overflow: hidden;
   padding: 7px 10px;
@@ -189,7 +188,7 @@
 }
 .castle-picker-panel {
   position: absolute;
-  top: calc(100% + 5px);
+  top: calc(100% + 6px);
   left: 0;
   display: grid;
   gap: 5px;
@@ -231,12 +230,12 @@
   display: grid;
   place-items: center;
   box-sizing: border-box;
-  width: 32px;
-  height: 32px;
-  min-width: 32px;
-  min-height: 32px;
-  max-width: 32px;
-  max-height: 32px;
+  width: 34px;
+  height: 34px;
+  min-width: 34px;
+  min-height: 34px;
+  max-width: 34px;
+  max-height: 34px;
   padding: 0;
   border-radius: 4px;
   background: #fff;
@@ -357,13 +356,13 @@
 }
 .castle-map-frame.is-fullscreen .castle-picker-slot {
   top: max(10px, env(safe-area-inset-top, 0px));
-  left: max(10px, env(safe-area-inset-left, 0px));
+  left: calc(max(10px, env(safe-area-inset-left, 0px)) + 42px);
 }
 .castle-map-frame.is-fullscreen .castle-map-expand {
   top: max(10px, env(safe-area-inset-top, 0px));
   right: max(10px, env(safe-area-inset-right, 0px));
 }
-.castle-map-frame.is-fullscreen .leaflet-control-zoom { margin-top: calc(max(10px, env(safe-area-inset-top, 0px)) + 42px); margin-right: max(10px, env(safe-area-inset-right, 0px)); }
+.castle-map-frame.is-fullscreen .leaflet-control-zoom { margin: max(10px, env(safe-area-inset-top, 0px)) 10px 10px max(10px, env(safe-area-inset-left, 0px)); }
 
 @media (max-width: 760px) {
   .castle-map-section { margin: 11px 0 16px; padding: 9px; }
@@ -373,7 +372,8 @@
   .castle-map-reset { min-height: 38px; padding: 6px 8px; font-size: .82rem; }
   .castle-map { height: min(70svh, 680px); height: min(70dvh, 680px); min-height: 420px; }
   .castle-map .cm-marker-label { max-width: 132px; font-size: 13px; }
-  .castle-picker-slot { top: 8px; left: 8px; }
+  .castle-picker-slot { top: 10px; left: 10px; max-width: calc(100% - 56px); }
+  .castle-map-frame.is-fullscreen .castle-picker-slot { left: max(10px, env(safe-area-inset-left, 0px)); }
   .castle-picker-toggle { min-height: 38px; font-size: .85rem; }
   .castle-picker-panel { max-width: min(calc(100vw - 20px), calc(100dvw - 20px)); max-height: min(340px, 50dvh); }
   .castle-map-credit { font-size: .7rem; }
@@ -390,7 +390,7 @@
   .castle-map { height: min(68svh, 640px); height: min(68dvh, 640px); min-height: 400px; }
   .castle-map-heading h2 { font-size: 1.12rem; }
   .castle-map-reset { padding: 5px 7px; font-size: .78rem; }
-  .castle-picker-toggle { max-width: calc(100vw - 140px); padding: 6px 8px; }
+  .castle-picker-toggle { max-width: calc(100vw - 100px); padding: 6px 8px; }
   .castle-map-popup > img { height: 108px; }
 }
 @media (max-height: 520px) and (orientation: landscape) {

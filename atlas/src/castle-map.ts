@@ -39,7 +39,7 @@ export function mountCastleMap(host:HTMLElement,castles:readonly CastleRecord[],
   const mapEl=get<HTMLElement>('.castle-map');
   const toggle=get<HTMLButtonElement>('.castle-picker-toggle'),panel=get<HTMLElement>('.castle-picker-panel'),options=get<HTMLElement>('.castle-picker-options'),status=get<HTMLElement>('.castle-map-status');
   const map=L.map(mapEl,{scrollWheelZoom:true,minZoom:3,maxZoom:18,zoomControl:false,keyboard:true}).setView([36,138],3);
-  L.control.zoom({position:'topright'}).addTo(map);
+  L.control.zoom({position:'topleft'}).addTo(map);
   map.attributionControl.setPrefix(false);
   const basemap=mountCameraBasemap(map,undefined,false);
   const clusters=L.markerClusterGroup({showCoverageOnHover:false,spiderfyOnMaxZoom:true,zoomToBoundsOnClick:true,animate:false,disableClusteringAtZoom:7,maxClusterRadius:34,iconCreateFunction:cluster=>L.divIcon({className:'castle-map-cluster',html:`<span>${cluster.getChildCount()}</span>`,iconSize:[42,42]})});

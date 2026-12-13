@@ -1,0 +1,79 @@
+import { describe, expect, it } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { pagesRoutes } from '../scripts/pages-plugin';
+import { PREFECTURES, REGIONS } from '../src/regions';
+
+const read = (file: string) => readFileSync(`src/${file}`, 'utf8');
+const zoomCss = read('map-zoom-controls.css');
+const mapPageTs = read('map-page.ts');
+const prefectureTs = read('prefecture-atlas.ts');
+const historyTs = read('history-map.ts');
+const heritageTs = read('heritage-map.ts');
+const mountainTs = read('mountain-map.ts');
+const castleTs = read('castle-map.ts');
+const castleCss = read('castle-map.css');
+const prefectureCss = read('prefecture-atlas.css');
+const mountainCss = read('mountain-map.css');
+const heritageCss = read('heritage-fullscreen.css');
+const historyCss = read('history-map.css');
+const pickerCss = read('atlas-pref-picker.css');
+const count = (source: string, pattern: RegExp) => [...source.matchAll(pattern)].length;
+
+const mapRoutes = () => {
+  const standalone = new Set(['prefecture-map', 'history', 'heritage', 'castles', 'mountains']);
+  return pagesRoutes().filter(route => standalone.has(route) || route === 'map/all' || REGIONS.some(region => route === `map/${region.id}`));
+};
+
+describe('Atlas map inventory and shared overlay layout', () => {
+  it('separates six implementations, fourteen routable pages and fourteen route-hosted map canvases', () => {
+    const canvasRoots = [
+      count(mapPageTs, /L\.map\s*\(/g),
+      count(prefectureTs, /<svg id="pa-svg"/g),
+      count(historyTs, /id="hm-interactive-map"/g),
+      count(heritageTs, /L\.map\s*\(/g),
+      count(mountainTs, /L\.map\s*\(/g),
+      count(castleTs, /L\.map\s*\(/g),
+    ];
+    const routes = mapRoutes();
+    const liveCamRoutes = routes.filter(route => route.startsWith('map/'));
+    const standaloneRoutes = routes.filter(route => !route.startsWith('map/'));
+    const routeHostedCanvases = liveCamRoutes.length + standaloneRoutes.length;
+
+    expect(canvasRoots).toEqual([1, 1, 1, 1, 1, 1]);
+    expect(canvasRoots).toHaveLength(6);
+    expect(REGIONS).toHaveLength(8);
+    expect(liveCamRoutes).toHaveLength(9);
+    expect(standaloneRoutes).toHaveLength(5);
+    expect(routes).toHaveLength(14);
+    expect(routeHostedCanvases).toBe(14);
+    expect(PREFECTURES).toHaveLength(47);
+    expect(pagesRoutes().filter(route => route.startsWith('places/'))).toHaveLength(47);
+  });
+
+  it('places zoom on the left and the castle chooser to its right, with the list opening below', () => {
+    expect(castleTs).toContain("L.control.zoom({position:'topleft'})");
+    expect(castleCss).toMatch(/\.castle-map \.leaflet-control-zoom\s*\{[^}]*margin:\s*10px/s);
+    expect(castleCss).toMatch(/\.castle-picker-slot\s*\{[^}]*top:\s*10px;[^}]*left:\s*52px/s);
+    expect(castleCss).toMatch(/\.castle-picker-panel\s*\{[^}]*top:\s*calc\(100% \+ 6px\);[^}]*left:\s*0/s);
+    expect(castleTs).not.toMatch(/castle-picker[^`]*<input|<input[^`]*castle-picker/is);
+    expect(castleCss).toContain('touch-action: pan-y');
+  });
+
+  it('aligns the prefecture map, mountain chooser, and their dropdowns to the same top-left pattern', () => {
+    expect(prefectureCss).toMatch(/\.pa-toolbar\s*\{[^}]*top:\s*10px;[^}]*left:\s*10px/s);
+    expect(prefectureCss).toMatch(/\.pa-toolbar>\.pa-picker\s*\{[^}]*margin-left:\s*42px/s);
+    expect(prefectureCss).toMatch(/\.pa-actions \.pa-zoom\s*\{[^}]*top:\s*0;left:\s*0;[^}]*flex-direction:\s*column-reverse/s);
+    expect(mountainCss).toMatch(/\.mt-picker-slot\s*\{[^}]*top:\s*10px;[^}]*left:\s*52px/s);
+    expect(mountainCss).toMatch(/\.mt-picker-slot\s*\{[^}]*left:\s*10px/s);
+    expect(pickerCss).toMatch(/top:\s*calc\(100% \+ 6px\);/);
+  });
+
+  it('hides plus/minus controls on phone widths across Leaflet and SVG maps, without a desktop hide rule', () => {
+    expect(zoomCss).toMatch(/@media\s*\(max-width:\s*760px\)\s*\{[^}]*\.leaflet-container \.leaflet-control-zoom,[^}]*\.pa-atlas[^}]*\.pa-zoom,[^}]*\.hm-page[^}]*\.hm-zoom-controls[^}]*display:\s*none !important/s);
+    expect(zoomCss).not.toMatch(/\.leaflet-container \.leaflet-control-zoom\s*\{[^}]*display:\s*none/s);
+    expect(zoomCss).not.toMatch(/@media\s*\(min-width/);
+    expect(castleCss).toContain('.castle-map-frame.is-fullscreen .castle-picker-slot { left: max(10px, env(safe-area-inset-left, 0px)); }');
+    expect(heritageCss).toContain('.wh-map');
+    expect(historyCss).toContain('.hm-zoom-controls');
+  });
+});

@@ -93,6 +93,7 @@ describe('prefecture tourism page with one scoped camera destination', () => {
     expect(mascotTarget?.getAttribute('aria-label')).toBe(mascot.title);
     expect(root.querySelector('.pf-cameras, .pf-camera-list, .pf-camera-poster, .pf-map-section, .pf-more, [data-camera-id]')).toBeNull();
     expect(root.querySelector('video, iframe')).toBeNull();
+    expect(root.querySelector('.leaflet-container, .maplibregl-map, .pf-location-map, .pf-map-marker, svg[aria-label*="互動地圖"], [role="region"][aria-label*="互動地圖"], iframe[src*="maps.google"], iframe[src*="google.com/maps"]')).toBeNull();
     const countyMedia = OFFICIAL_GUIDE_MEDIA.filter(media => media.code === pref.code);
     expect(Array.from(root.querySelectorAll<HTMLImageElement>('.lg-official-media-load img'), image => image.getAttribute('src')))
       .toEqual(countyMedia.map(media => `https://i.ytimg.com/vi/${media.previewVideoId}/hqdefault.jpg`));
