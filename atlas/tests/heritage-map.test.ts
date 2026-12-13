@@ -2,9 +2,9 @@
 import {beforeEach,afterEach,describe,it,expect,vi} from 'vitest';
 import {fixture} from './fixtures/heritage';
 import {HERITAGE_DATA} from '../src/heritage-data';
-const state=vi.hoisted(()=>({markers:[] as any[],map:undefined as any,cluster:undefined as any}));
+const state=vi.hoisted(()=>({markers:[] as any[],map:undefined as any,mapOptions:undefined as any,cluster:undefined as any}));
 vi.mock('leaflet',()=>({default:{
-  DomEvent:{stop:vi.fn()},map:()=>{const map={fitBounds:vi.fn(),setView:vi.fn(),getZoom:vi.fn(()=>10),addLayer:vi.fn(),invalidateSize:vi.fn(),remove:vi.fn(),closePopup:vi.fn(),scrollWheelZoom:{enable:vi.fn(),disable:vi.fn()}};state.map=map;return map;},
+  DomEvent:{stop:vi.fn()},map:(_element:HTMLElement,options:any)=>{const map={fitBounds:vi.fn(),setView:vi.fn(),getZoom:vi.fn(()=>10),addLayer:vi.fn(),invalidateSize:vi.fn(),remove:vi.fn(),closePopup:vi.fn(),scrollWheelZoom:{enable:vi.fn(),disable:vi.fn()}};state.map=map;state.mapOptions=options;return map;},
   popup:()=>({setLatLng(){return this;},setContent(content:HTMLElement){document.body.append(content);return this;},openOn(){return this;}}),
   tileLayer:()=>({addTo:vi.fn()}),latLng:(lat:number,lon:number)=>[lat,lon],latLngBounds:(points:any)=>points,divIcon:(options:any)=>options,
   marker:(point:any,options:any)=>{const marker={point,options,handlers:{} as Record<string,(event?:any)=>void>,element:document.createElement('div'),on(event:string,fn:()=>void){this.handlers[event]=fn;return this;},getElement(){return this.element;},setZIndexOffset:vi.fn()};state.markers.push(marker);return marker;},
@@ -179,14 +179,15 @@ describe('nationwide heritage interaction',()=>{
     expect(toggle.querySelectorAll('svg')).toHaveLength(2);
     expect(toggle.getAttribute('aria-controls')).toBe(mapElement?.id);
     expect(state.map.invalidateSize).toHaveBeenCalledWith({pan:true});
-    expect(state.map.scrollWheelZoom.enable).toHaveBeenCalledOnce();
+    expect(state.mapOptions).toMatchObject({scrollWheelZoom:true,minZoom:4,maxZoom:18});
+    expect(state.map.scrollWheelZoom.disable).not.toHaveBeenCalled();
     expect(root.querySelector('.wh-filter-panel')?.hasAttribute('inert')).toBe(true);
     toggle.click();
     expect(frame.classList.contains('is-fullscreen')).toBe(false);expect(toggle.textContent?.trim()).toBe('');expect(toggle.getAttribute('aria-label')).toBe('全螢幕');
     expect(toggle.querySelectorAll('svg')).toHaveLength(2);
     expect(root.querySelector('.wh-map')).toBe(mapElement);expect(state.cluster.layers).toEqual(markers);
     expect(state.map.fitBounds).toHaveBeenCalledTimes(moves);expect(state.map.setView).not.toHaveBeenCalled();
-    expect(state.map.scrollWheelZoom.disable).toHaveBeenCalledOnce();
+    expect(state.map.scrollWheelZoom.disable).not.toHaveBeenCalled();
     expect(root.querySelector('.wh-filter-panel')?.hasAttribute('inert')).toBe(false);
     expect(document.body.style.overflow).toBe('');expect(document.activeElement).toBe(toggle);
   });
@@ -281,7 +282,7 @@ describe('nationwide heritage interaction',()=>{
     toggle.click();expect(document.body.style.position).toBe('fixed');
     toggle.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true,cancelable:true}));
     expect(toggle.getAttribute('aria-pressed')).toBe('false');
-    expect(document.body.style.position).toBe('');expect(state.map.scrollWheelZoom.disable).toHaveBeenCalledOnce();
+    expect(document.body.style.position).toBe('');expect(state.map.scrollWheelZoom.disable).not.toHaveBeenCalled();
   });
   it('keeps full-viewport mode when the browser rejects native fullscreen',async()=>{
     vi.spyOn(window,'scrollTo').mockImplementation(()=>undefined);

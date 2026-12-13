@@ -47,7 +47,7 @@ export function mountHeritage(root:HTMLElement,params:URLSearchParams,data:Herit
   kindSelect.value=kind;prefSelect.value=pref;sort.value=order;
   const list=get<HTMLUListElement>('.wh-list'),detail=get<HTMLElement>('.wh-selection'),status=get<HTMLElement>('.wh-status');
   const markerReadout=get<HTMLElement>('.wh-marker-readout'),markerReadoutLabel=get<HTMLElement>('.wh-marker-readout-label'),googleMapLink=get<HTMLAnchorElement>('.wh-google-map');
-  const map=L.map(get<HTMLElement>('.wh-map'),{scrollWheelZoom:false,minZoom:4,maxZoom:18});
+  const map=L.map(get<HTMLElement>('.wh-map'),{scrollWheelZoom:true,minZoom:4,maxZoom:18});
   L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);
   const clusters=L.markerClusterGroup({showCoverageOnHover:false,spiderfyOnMaxZoom:false,zoomToBoundsOnClick:false,animate:false,maxClusterRadius:38,
     iconCreateFunction:cluster=>L.divIcon({className:'wh-cluster',html:`<span title="${esc(cluster.getAllChildMarkers().map(marker=>marker.options.title).join('\n'))}">${cluster.getChildCount()}</span>`,iconSize:[38,38]})});
@@ -160,10 +160,7 @@ export function mountHeritage(root:HTMLElement,params:URLSearchParams,data:Herit
   get<HTMLButtonElement>('.wh-reset').addEventListener('click',national);
   render();if(selected&&selectedPlace)choose(selected,selectedPlace,false);
   const frame=get<HTMLElement>('.wh-map-frame');
-  const stopFullscreen=bindAtlasFullscreen(frame,get<HTMLButtonElement>('.wh-fullscreen'),()=>{
-    map.invalidateSize({pan:true});
-    if(frame.classList.contains('is-fullscreen'))map.scrollWheelZoom.enable();else map.scrollWheelZoom.disable();
-  },()=>map.closePopup());
+  const stopFullscreen=bindAtlasFullscreen(frame,get<HTMLButtonElement>('.wh-fullscreen'),()=>map.invalidateSize({pan:true}),()=>map.closePopup());
   const resize=typeof ResizeObserver!=='undefined'?new ResizeObserver(()=>map.invalidateSize({pan:false})):undefined;
   resize?.observe(get('.wh-map'));mounted.set(root,()=>{stopFullscreen();resize?.disconnect();map.remove();});
 }

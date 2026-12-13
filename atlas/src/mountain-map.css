@@ -78,6 +78,7 @@ body.mt-mountain-fullscreen{overflow:hidden!important;}
   .mt-note{font-size:.9rem;}
   .mt-controls .mt-search-label{flex-basis:100%;min-width:100%;}
 }
+@media(max-width:760px){.mt-picker-slot{left:9px;}}
 @media(max-width:375px){
   .mt-page{padding-left:8px;padding-right:8px;}
   .mt-map{height:calc(100svh - 110px);height:calc(100dvh - 110px);}

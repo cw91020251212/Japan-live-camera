@@ -1,0 +1,8 @@
+/* Keep map canvases spacious on phones while preserving desktop zoom buttons. */
+@media (max-width: 760px) {
+  .leaflet-container .leaflet-control-zoom,
+  .pa-atlas .pa-sheet .pa-toolbar .pa-actions .pa-zoom,
+  .hm-page .hm-map-frame .hm-zoom-controls {
+    display: none !important;
+  }
+}

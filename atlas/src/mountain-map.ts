@@ -61,7 +61,7 @@ export function mountJapaneseMountains(root:HTMLElement,params:URLSearchParams,d
       <p>山頂標高、座標與都道府縣以 <a href="${GSI_PAGE}" target="_blank" rel="noopener noreferrer">日本國土地理院 2026年3月31日版山岳資料</a>核對（<a href="${GSI_TERMS}" target="_blank" rel="noopener noreferrer">資料使用條款</a>）。</p>
       <p>逐山按鈕連到<a href="${GUIDE_INDEX}" target="_blank" rel="noopener noreferrer">百名山登山指南索引</a>及該山搜尋結果，查看登山口、不同路線、交通、山屋與適用時的纜車資訊。路線管制、天候、山屋營業和交通時刻會隨季節改變，出發前請再查當地營運單位或主管機關公告。</p>
       <p>山峰資料卡提供登山影片與搜尋連結；影片封面點擊後才載入 YouTube。</p>
-      <p>地形底圖使用<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener noreferrer">國土地理院地理院圖磚</a>的色別標高圖（縮放5–15）和<a href="https://www.gsi.go.jp/bousaichiri/hillshademap.html" target="_blank" rel="noopener noreferrer">陰影起伏圖</a>，並在較近比例尺以淡色地圖線條輔助呈現等高線和地名；圖層經透明度疊加顯示，並非地理院原始成圖。色別標高圖的海域部使用海上保安廳海洋情報部資料。利用規則見<a href="${GSI_TERMS}" target="_blank" rel="noopener noreferrer">國土地理院內容利用規約</a>。</p>
+      <p>地形底圖使用<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener noreferrer">國土地理院地理院圖磚</a>；最低倍率以標準地圖補足彩色背景，接近後顯示色別標高圖（縮放5–15）和<a href="https://www.gsi.go.jp/bousaichiri/hillshademap.html" target="_blank" rel="noopener noreferrer">陰影起伏圖</a>，並在較近比例尺以淡色地圖線條輔助呈現等高線和地名。圖層經透明度疊加顯示，並非地理院原始成圖；色別標高圖的海域部使用海上保安廳海洋情報部資料。利用規則見<a href="${GSI_TERMS}" target="_blank" rel="noopener noreferrer">國土地理院內容利用規約</a>。</p>
       <p>登山者作品來源：<a href="https://www.yamakei-online.com/yk/issue/columbia_enjoymountain3-3/" target="_blank" rel="noopener noreferrer">安涼奈訪談</a>、<a href="https://www.instagram.com/ad.nyan/" target="_blank" rel="noopener noreferrer">あどちゃんねる Instagram</a>、<a href="https://www.youtube.com/watch?v=WhUFqOpC1mE" target="_blank" rel="noopener noreferrer">日本縱走影片</a>、<a href="https://www.youtube.com/watch?v=FR5Bdz647NA" target="_blank" rel="noopener noreferrer">ちょまる甲武信岳登山影片</a>。</p>
     </details>
   </section>`;
@@ -80,12 +80,14 @@ export function mountJapaneseMountains(root:HTMLElement,params:URLSearchParams,d
   let picker:MountainPicker|undefined;
   search.value=query;areaSelect.value=area;sort.value=order;
   const closeSettings=()=>{settings.open=false;settingsToggle.focus({preventScroll:true});};
-  const map=L.map(get<HTMLElement>('.mt-map'),{scrollWheelZoom:false,minZoom:4,maxZoom:17,zoomControl:true});
+  const map=L.map(get<HTMLElement>('.mt-map'),{scrollWheelZoom:true,minZoom:4,maxZoom:17,zoomControl:true,zoomSnap:0.25,zoomDelta:0.25});
   map.attributionControl.setPrefix(false);
   const gsiAttribution='<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener noreferrer">出典：國土地理院・地理院圖磚</a>';
+  map.createPane('mt-base-pane');map.getPane('mt-base-pane')!.style.zIndex='190';
   map.createPane('mt-relief-pane');map.getPane('mt-relief-pane')!.style.zIndex='200';
   map.createPane('mt-shade-pane');map.getPane('mt-shade-pane')!.style.zIndex='205';
   map.createPane('mt-contour-pane');map.getPane('mt-contour-pane')!.style.zIndex='210';
+  L.tileLayer('https://cyberjapandata.gsi.go.jp/xyz/std/{z}/{x}/{y}.png',{pane:'mt-base-pane',minZoom:4,maxZoom:5,maxNativeZoom:4,attribution:gsiAttribution}).addTo(map);
   L.tileLayer('https://cyberjapandata.gsi.go.jp/xyz/relief/{z}/{x}/{y}.png',{pane:'mt-relief-pane',minZoom:5,maxZoom:17,maxNativeZoom:15,attribution:gsiAttribution}).addTo(map);
   L.tileLayer('https://cyberjapandata.gsi.go.jp/xyz/hillshademap/{z}/{x}/{y}.png',{pane:'mt-shade-pane',minZoom:4,maxZoom:17,maxNativeZoom:16,opacity:0.38,attribution:gsiAttribution}).addTo(map);
   L.tileLayer('https://cyberjapandata.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png',{pane:'mt-contour-pane',minZoom:9,maxZoom:17,maxNativeZoom:18,opacity:0.24,attribution:gsiAttribution}).addTo(map);

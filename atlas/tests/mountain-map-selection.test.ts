@@ -2,16 +2,16 @@
 import {afterEach,beforeEach,describe,expect,it,vi} from 'vitest';
 import {JAPAN_100_MOUNTAINS} from '../src/mountain-data';
 
-const state=vi.hoisted(()=>({map:undefined as any,markers:[] as any[],cluster:undefined as any,zoom:13}));
+const state=vi.hoisted(()=>({map:undefined as any,mapOptions:undefined as any,tileLayers:[] as any[],markers:[] as any[],cluster:undefined as any,zoom:13}));
 vi.mock('leaflet',()=>({default:{
-  map:()=>{
+  map:(_element:HTMLElement,options:any)=>{
     const map={attributionControl:{setPrefix:vi.fn()},handlers:{} as Record<string,()=>void>,
       createPane:vi.fn(),getPane:()=>({style:{}}),addLayer:vi.fn(),fitBounds:vi.fn(),setView:vi.fn(),getContainer:()=>document.querySelector('.mt-map') as HTMLElement,
       getZoom:()=>state.zoom,on(event:string,handler:()=>void){this.handlers[event]=handler;return this;},
       invalidateSize:vi.fn(),remove:vi.fn()};
-    state.map=map;return map;
+    state.map=map;state.mapOptions=options;return map;
   },
-  tileLayer:()=>({addTo:vi.fn()}),latLng:(lat:number,lon:number)=>[lat,lon],latLngBounds:(points:any)=>points,
+  tileLayer:(url:string,options:any)=>{state.tileLayers.push({url,options});return {addTo:vi.fn()};},latLng:(lat:number,lon:number)=>[lat,lon],latLngBounds:(points:any)=>points,
   divIcon:(options:any)=>options,
   marker:(point:any,options:any)=>{
     const element=document.createElement('div');element.innerHTML=options.icon.html;
@@ -39,7 +39,7 @@ let previousMatchMedia:PropertyDescriptor|undefined;
 let previousScrollIntoView:PropertyDescriptor|undefined;
 
 beforeEach(()=>{
-  state.markers=[];state.zoom=13;history.replaceState({},'','/atlas/mountains/');
+  state.markers=[];state.tileLayers=[];state.mapOptions=undefined;state.zoom=13;history.replaceState({},'','/atlas/mountains/');
   root=document.createElement('main');document.body.append(root);scrolled=[];
   previousMatchMedia=Object.getOwnPropertyDescriptor(window,'matchMedia');
   Object.defineProperty(window,'matchMedia',{configurable:true,value:vi.fn(()=>({matches:true,addEventListener:vi.fn(),removeEventListener:vi.fn()}))});
@@ -68,6 +68,17 @@ function expectFullCardAndUnchangedMap(){
 }
 
 describe('日本百名山清單選峰',()=>{
+  it('以四分之一級縮放保留手機中間倍率，並在最低倍率顯示彩色底圖',()=>{
+    mountJapaneseMountains(root,new URLSearchParams(),[fuji]);
+    expect(state.mapOptions).toMatchObject({scrollWheelZoom:true,minZoom:4,maxZoom:17,zoomControl:true,zoomSnap:0.25,zoomDelta:0.25});
+    expect(state.tileLayers.find(layer=>layer.url.includes('/std/'))).toMatchObject({
+      url:'https://cyberjapandata.gsi.go.jp/xyz/std/{z}/{x}/{y}.png',
+      options:{pane:'mt-base-pane',minZoom:4,maxZoom:5,maxNativeZoom:4},
+    });
+    expect(state.tileLayers.find(layer=>layer.url.includes('/relief/'))?.options).toMatchObject({pane:'mt-relief-pane',minZoom:5,maxNativeZoom:15});
+    expect(state.map.fitBounds).toHaveBeenCalledWith(expect.anything(),expect.objectContaining({maxZoom:5,animate:false}));
+  });
+
   it('搜尋面板預設收合，搜尋送出後收合並保留目前選峰',()=>{
     const other=JAPAN_100_MOUNTAINS.find(mountain=>mountain.id!==fuji.id)!;
     mountJapaneseMountains(root,new URLSearchParams(`mount=${fuji.id}`),[fuji,other]);

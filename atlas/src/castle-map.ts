@@ -38,7 +38,7 @@ export function mountCastleMap(host:HTMLElement,castles:readonly CastleRecord[],
   const get=<T extends Element>(selector:string)=>host.querySelector<T>(selector)!;
   const mapEl=get<HTMLElement>('.castle-map');
   const toggle=get<HTMLButtonElement>('.castle-picker-toggle'),panel=get<HTMLElement>('.castle-picker-panel'),options=get<HTMLElement>('.castle-picker-options'),status=get<HTMLElement>('.castle-map-status');
-  const map=L.map(mapEl,{scrollWheelZoom:false,minZoom:3,maxZoom:18,zoomControl:false,keyboard:true}).setView([36,138],3);
+  const map=L.map(mapEl,{scrollWheelZoom:true,minZoom:3,maxZoom:18,zoomControl:false,keyboard:true}).setView([36,138],3);
   L.control.zoom({position:'topright'}).addTo(map);
   map.attributionControl.setPrefix(false);
   const basemap=mountCameraBasemap(map,undefined,false);

@@ -10,6 +10,7 @@ import './interface-corners.css';
 import {bindPhotoLightbox} from './photo-lightbox';
 import './heritage.css';
 import './mountain-map.css';
+import './map-zoom-controls.css';
 import {bindSiteShare,homepageShareUrl,registerShareCameraIds,registerShareHeritageSites,shareButtonMarkup,shareHomeButtonMarkup} from './share-site';
 import {getGalleryPreferences} from './memory';
 import {bindMemoryControls} from './memory-controls';
