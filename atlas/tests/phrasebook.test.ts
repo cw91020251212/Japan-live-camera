@@ -54,6 +54,35 @@ describe('旅日一句通', () => {
     expect(document.querySelector('.pb-self-build')!.compareDocumentPosition(document.querySelector('.pb-results')!) & Node.DOCUMENT_POSITION_PRECEDING).toBeTruthy();
   });
 
+  it('shows common quantity counters with readings and plays their Japanese pronunciation', () => {
+    const scene = SCENES.find(item => item.id === 'quantity')!;
+    expect(scene.title).toBe('數量與量詞');
+    expect(scene.phrases).toHaveLength(27);
+    field<HTMLButtonElement>('[data-scene="quantity"]').click();
+    const list = document.querySelector('#pb-phrase-list')?.textContent ?? '';
+    expect(list).toContain('一個');
+    expect(list).toContain('いっこ');
+    expect(list).toContain('一杯');
+    expect(list).toContain('いっぱい');
+    expect(list).toContain('一樽／一瓶（瓶裝飲品等）');
+    expect(list).toContain('一本');
+    expect(list).toContain('いっぽん');
+    expect(list).toContain('一碟（一份料理）');
+    expect(list).toContain('一皿');
+    expect(list).toContain('ひとさら');
+
+    document.querySelector<HTMLButtonElement>('[data-speak="一本"]')!.click();
+    expect(utterances.at(-1)?.text).toBe('一本');
+    expect(utterances.at(-1)?.lang).toBe('ja-JP');
+
+    const search = field<HTMLInputElement>('#pb-search');
+    search.value = '一樽';
+    search.dispatchEvent(new Event('input', {bubbles: true}));
+    expect(document.querySelector('#pb-phrase-list')?.textContent).toContain('一本');
+    expect(document.querySelector('#pb-phrase-list')?.textContent).toContain('いっぽん');
+    expect(document.querySelector('#pb-phrase-list')?.textContent).toContain('數量與量詞');
+  });
+
   it('searches all scenes by Japanese, reading, romaji or Chinese', () => {
     const search = field<HTMLInputElement>('#pb-search');
     search.value = 'sumimasen';
@@ -66,6 +95,19 @@ describe('旅日一句通', () => {
     search.dispatchEvent(new Event('input', {bubbles: true}));
     expect(document.querySelectorAll('#pb-phrase-list .pb-phrase-card')).toHaveLength(1);
     expect(document.querySelector('#pb-phrase-list')?.textContent).toContain('搭乗口はどこですか');
+  });
+
+  it('asks naturally whether a prepaid card can be topped up in the payment scene', () => {
+    field<HTMLButtonElement>('[data-scene="money"]').click();
+    const list = document.querySelector('#pb-phrase-list')?.textContent ?? '';
+    expect(list).toContain('このプリペイドカードにチャージできますか。');
+    expect(list).toContain('このぷりぺいどかーどにちゃーじできますか。');
+    expect(list).toContain('kono puripeido kaado ni chaaji dekimasu ka');
+    expect(list).toContain('呢張儲值卡可唔可以增值？');
+
+    document.querySelector<HTMLButtonElement>('[data-speak="このプリペイドカードにチャージできますか。"]')!.click();
+    expect(utterances.at(-1)?.text).toBe('このプリペイドカードにチャージできますか。');
+    expect(utterances.at(-1)?.lang).toBe('ja-JP');
   });
 
   it('includes airport phrases to locate the duty-free counter and ask how to get there', () => {
