@@ -128,3 +128,9 @@ body.mt-mountain-fullscreen{overflow:hidden!important;}
 }
 
 .mt-actions button{font:inherit;cursor:pointer;}
+
+.mt-mountain-photo{margin:17px 0 0;padding:0;border-top:1px solid #d7d8ce;padding-top:13px;}
+.mt-mountain-photo img{display:block;width:100%;height:auto;max-height:560px;object-fit:contain;border-radius:8px;background:#e9ece7;}
+.mt-mountain-photo figcaption{display:grid;gap:4px;margin-top:8px;color:#596962;font-size:.86rem;line-height:1.55;}
+.mt-mountain-photo .mt-photo-caption{color:#294d3e;font-weight:700;font-size:.95rem;}
+.mt-mountain-photo a{color:#315c48;text-decoration:underline;text-underline-offset:2px;overflow-wrap:anywhere;}

@@ -2,8 +2,10 @@
 import {afterEach,beforeEach,describe,expect,it,vi} from 'vitest';
 import {JAPAN_100_MOUNTAINS} from '../src/mountain-data';
 import {mountainNumber} from '../src/mountain-map-labels';
+import {bindPhotoLightbox} from '../src/photo-lightbox';
 
 const state=vi.hoisted(()=>({map:undefined as any,mapOptions:undefined as any,tileLayers:[] as any[],markers:[] as any[],markerLayer:undefined as any,zoom:13}));
+vi.mock('../src/mountain-photos.json',()=>({default:{m001:{src:'photos/mountains/m001.webp',alt:'山 <景色>',caption:'日本語の景色 & caption',author:'A <B>',sourceUrl:'https://example.org/?a=1&b=2',license:'CC BY-SA 3.0',licenseUrl:'https://creativecommons.org/licenses/by-sa/3.0/',modification:'尺寸縮小、格式轉換'},m018:{src:'photos/mountains/m018.jpg',alt:'刈田岳望向熊野岳',caption:'熊野岳與御釜火口湖',author:'Redsugar',sourceUrl:'https://www.pakutaso.com/20210612180post-35449.html',license:'PAKUTASO 使用條款',licenseUrl:'https://www.pakutaso.com/userpolicy.html',modification:'沒有修改'},m041:{src:'photos/mountains/m041.webp',alt:'草津白根山嘅火山山坡同山脊',caption:'草津白根山山脊附近嘅火山地貌',author:'663highland',sourceUrl:'https://commons.wikimedia.org/wiki/File:Kusatsu-Shiranesan02n4272.jpg',license:'CC BY 2.5',licenseUrl:'https://creativecommons.org/licenses/by/2.5/',modification:'縮細至 1600 × 1067，並轉為 WebP 格式'},m049:{src:'photos/mountains/m049.webp',alt:'由黑部平望出去嘅立山景色',caption:'從黑部平眺望立山',author:'Alpsdake',sourceUrl:'https://commons.wikimedia.org/wiki/File:Tateyama_from_Kurobedaira_1994-10-9.jpg',license:'Public domain (author dedication)'},m092:{src:'photos/mountains/m092.webp',alt:'隔住夏日花田遠眺大山',caption:'夏天喺鳥取花迴廊花田遠眺大山',author:'Hiroaki Kaneko',sourceUrl:'https://commons.wikimedia.org/wiki/File:%E9%81%A5%E3%81%8B%E8%87%A8%E3%82%80%E5%A4%A7%E5%B1%B1_(Tottori_Hanakairo_Flower_Park_in_summer)_15_Jul,_2012_-_panoramio.jpg',license:'CC BY-SA 3.0',licenseUrl:'https://creativecommons.org/licenses/by-sa/3.0/',modification:'縮細至 1600 × 1200，並轉為 WebP 格式'}}}));
 vi.mock('leaflet',()=>({default:{
   map:(_element:HTMLElement,options:any)=>{
     const map={attributionControl:{setPrefix:vi.fn()},handlers:{} as Record<string,()=>void>,
@@ -73,6 +75,85 @@ describe('日本百名山清單選峰',()=>{
     });
     expect(state.tileLayers.find(layer=>layer.url.includes('/relief/'))?.options).toMatchObject({pane:'mt-relief-pane',minZoom:5,maxNativeZoom:15});
     expect(state.map.fitBounds).toHaveBeenCalledWith(expect.anything(),expect.objectContaining({maxZoom:5,animate:false}));
+  });
+
+  it('按山峰 id 顯示本機照片、圖說及已跳脫的來源授權與修改聲明',()=>{
+    const mountain={...fuji,id:'m001'};
+    mountJapaneseMountains(root,new URLSearchParams('mount=m001'),[mountain]);
+    const figure=root.querySelector<HTMLElement>('.mt-detail .mt-mountain-photo')!;
+    const image=figure.querySelector<HTMLImageElement>('img')!;
+    expect(image.getAttribute('src')).toBe('/photos/mountains/m001.webp');
+    expect(image.alt).toBe('山 <景色>');
+    expect(figure.querySelector('figcaption')?.textContent).toContain('日本語の景色 & caption');
+    expect(figure.querySelector('figcaption')?.textContent).toContain('A <B>');
+    expect(figure.querySelector('figcaption')?.textContent).toContain('CC BY-SA 3.0');
+    expect(figure.querySelector('figcaption')?.textContent).toContain('尺寸縮小、格式轉換');
+    expect(figure.querySelector('a[href="https://example.org/?a=1&b=2"]')).not.toBeNull();
+    expect(figure.querySelector('a[href="https://creativecommons.org/licenses/by-sa/3.0/"]')).not.toBeNull();
+    expect(image.closest('button')).toBeNull();
+    expect(figure.innerHTML).not.toContain('A <B>');
+  });
+
+  it('熊野岳照片顯示本機檔案、PAKUTASO 攝影者與官方條款',()=>{
+    const mountain={...fuji,id:'m018'};
+    mountJapaneseMountains(root,new URLSearchParams('mount=m018'),[mountain]);
+    const figure=root.querySelector<HTMLElement>('.mt-detail .mt-mountain-photo')!;
+    expect(figure.querySelector('img')?.getAttribute('src')).toBe('/photos/mountains/m018.jpg');
+    expect(figure.querySelector('figcaption')?.textContent).toContain('Redsugar');
+    expect(figure.querySelector('figcaption')?.textContent).toContain('沒有修改');
+    expect(figure.querySelector('a[href="https://www.pakutaso.com/20210612180post-35449.html"]')).not.toBeNull();
+    expect(figure.querySelector('a[href="https://www.pakutaso.com/userpolicy.html"]')?.textContent).toBe('PAKUTASO 使用條款');
+  });
+
+  it('大山照片保留 Hiroaki Kaneko 署名、CC BY-SA 授權與修改說明',()=>{
+    const mountain={...fuji,id:'m092'};
+    mountJapaneseMountains(root,new URLSearchParams('mount=m092'),[mountain]);
+    const figure=root.querySelector<HTMLElement>('.mt-detail .mt-mountain-photo')!;
+    expect(figure.querySelector('img')?.getAttribute('src')).toBe('/photos/mountains/m092.webp');
+    expect(figure.querySelector('figcaption')?.textContent).toContain('夏天喺鳥取花迴廊花田遠眺大山');
+    expect(figure.querySelector('figcaption')?.textContent).toContain('Hiroaki Kaneko');
+    expect(figure.querySelector('figcaption')?.textContent).toContain('CC BY-SA 3.0');
+    expect(figure.querySelector('figcaption')?.textContent).toContain('縮細至 1600 × 1200，並轉為 WebP 格式');
+    expect(figure.querySelector('a[href="https://creativecommons.org/licenses/by-sa/3.0/"]')).not.toBeNull();
+  });
+
+  it('草津白根山採用 CC BY 2.5 並呈現其來源、作者與修改說明',()=>{
+    const mountain={...fuji,id:'m041'};
+    mountJapaneseMountains(root,new URLSearchParams('mount=m041'),[mountain]);
+    const figure=root.querySelector<HTMLElement>('.mt-detail .mt-mountain-photo')!;
+    expect(figure.querySelector('img')?.getAttribute('src')).toBe('/photos/mountains/m041.webp');
+    expect(figure.querySelector('figcaption')?.textContent).toContain('663highland');
+    expect(figure.querySelector('figcaption')?.textContent).toContain('CC BY 2.5');
+    expect(figure.querySelector('figcaption')?.textContent).toContain('縮細至 1600 × 1067，並轉為 WebP 格式');
+    expect(figure.querySelector('a[href="https://creativecommons.org/licenses/by/2.5/"]')).not.toBeNull();
+  });
+
+  it('無照片時不輸出空相片區塊，且公共領域授權無網址時照原文呈現',()=>{
+    const noPhoto={...fuji,id:'m099'};
+    mountJapaneseMountains(root,new URLSearchParams('mount=m099'),[noPhoto]);
+    expect(root.querySelector('.mt-detail .mt-mountain-photo')).toBeNull();
+    root.replaceChildren();
+    const publicDomain={...fuji,id:'m049'};
+    mountJapaneseMountains(root,new URLSearchParams('mount=m049'),[publicDomain]);
+    expect(root.querySelector('.mt-detail .mt-mountain-photo figcaption')?.textContent).toContain('Public domain');
+    expect(root.querySelector('.mt-detail .mt-mountain-photo .mt-photo-modification')).toBeNull();
+  });
+
+  it('在山岳詳情彈窗內開啟相片燈箱後，Escape 只關燈箱並保留詳情與焦點',()=>{
+    const mountain={...fuji,id:'m001'};
+    mountJapaneseMountains(root,new URLSearchParams(),[mountain]);
+    const marker=state.markers[0];marker.openPopup();
+    (marker.popupElement as HTMLElement).querySelector<HTMLButtonElement>('.mt-popup-detail')!.click();
+    const dispose=bindPhotoLightbox(root);
+    const photo=root.querySelector<HTMLImageElement>('.mt-dialog-detail .mt-mountain-photo img')!;
+    photo.click();
+    const viewer=document.querySelector<HTMLDialogElement>('.photo-lightbox')!;
+    expect(viewer.hasAttribute('open')).toBe(true);
+    document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true,cancelable:true}));
+    expect(viewer.hasAttribute('open')).toBe(false);
+    expect(root.querySelector<HTMLElement>('.mt-detail-dialog')?.hidden).toBe(false);
+    expect(document.activeElement).toBe(photo);
+    dispose();
   });
 
   it('搜尋面板預設收合，搜尋送出後收合並保留目前選峰',()=>{

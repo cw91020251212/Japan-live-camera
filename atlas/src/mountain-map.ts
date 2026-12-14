@@ -6,6 +6,7 @@ import {mountainNumber,visibleMountainLabels,type MountainLabelCandidate} from '
 import {escapeHtml as esc, normalize} from './ui';
 import {createStaticYoutubeThumbnail} from './youtube-poster';
 import {appendPlaceLocation, getPlaceLocation} from './place-locations';
+import mountainPhotos from './mountain-photos.json';
 import './mountain-map.css';
 import './place-location.css';
 
@@ -174,6 +175,8 @@ export function mountJapaneseMountains(root:HTMLElement,params:URLSearchParams,d
   }
   function renderDetail(mountain:JapaneseMountain,target:HTMLElement=detail){
     const mapUrl=`https://www.google.com/maps/search/?api=1&query=${mountain.latitude},${mountain.longitude}`;
+    const photo=(mountainPhotos as Record<string,{src:string;alt:string;caption:string;author:string;sourceUrl:string;license:string;licenseUrl?:string;modification?:string}>)[mountain.id];
+    const photoMarkup=photo?`<figure class="mt-mountain-photo"><img class="photo" src="${esc(import.meta.env.BASE_URL+photo.src.replace(/^\//,''))}" alt="${esc(photo.alt)}"><figcaption><span class="mt-photo-caption">${esc(photo.caption)}</span><span class="mt-photo-credit">作者：${esc(photo.author)}；來源：<a href="${esc(photo.sourceUrl)}" target="_blank" rel="noopener noreferrer">照片來源</a>；授權：${photo.licenseUrl?`<a href="${esc(photo.licenseUrl)}" target="_blank" rel="noopener noreferrer">${esc(photo.license)}</a>`:esc(photo.license)}</span>${photo.modification!==undefined?`<span class="mt-photo-modification">修改：${esc(photo.modification)}</span>`:''}</figcaption></figure>`:'';
     const verifiedAccess=getPlaceLocation(`mountain:${mountain.id}`,mountain.name);
     const videos:JapaneseMountainVideo[]=[...(mountain.videoId?[{videoId:mountain.videoId,videoTitle:mountain.videoTitle||mountain.name}]:[]),...(mountain.additionalVideos||[])].filter(video=>VIDEO_ID.test(video.videoId));
     const videoMarkup=videos.length?videos.map((video,index)=>{
@@ -184,7 +187,7 @@ export function mountJapaneseMountains(root:HTMLElement,params:URLSearchParams,d
     target.innerHTML=`<p class="mt-detail-kicker">${esc(mountain.region)} · ${esc(mountain.prefecture)} · #${mountainNumber(mountain.id)}</p><h2 class="mt-detail-title" tabindex="-1">${esc(mountain.name)}</h2><p class="mt-elevation">${mountain.heightMeters.toLocaleString('zh-Hant')}<span> 公尺</span></p>
       <p class="mt-coordinate">山頂座標（山頂位置，非登山口）：${mountain.latitude.toFixed(5)}°N, ${mountain.longitude.toFixed(5)}°E</p>
       <div class="mt-actions"><button type="button" class="mt-locate-mountain">在本頁地圖定位</button><a href="${mapUrl}" target="_blank" rel="noopener noreferrer">山頂 Google 地圖</a><a href="${GUIDE_SEARCH(mountain.name)}" target="_blank" rel="noopener noreferrer">查路線、交通、山屋及纜車</a></div>
-      <section class="mt-video"><h3>對應登山影片</h3>${videoMarkup}</section>`;
+      ${photoMarkup}<section class="mt-video"><h3>對應登山影片</h3>${videoMarkup}</section>`;
     appendPlaceLocation(target, verifiedAccess);
     target.querySelector<HTMLButtonElement>('.mt-locate-mountain')?.addEventListener('click',()=>locateMountain(mountain,target===dialogDetail));
     const locationRow=target.querySelector<HTMLElement>('.place-location');
@@ -221,7 +224,7 @@ export function mountJapaneseMountains(root:HTMLElement,params:URLSearchParams,d
   dialogClose.addEventListener('click',closeDetailDialog);
   dialog.addEventListener('click',event=>{if(event.target===dialog)closeDetailDialog();});
   const onDialogKey=(event:KeyboardEvent)=>{
-    if(dialog.hidden)return;
+    if(dialog.hidden||event.defaultPrevented)return;
     if(event.key==='Escape'){event.preventDefault();closeDetailDialog();}
     else if(event.key==='Tab'){
       const focusables=Array.from(dialog.querySelectorAll<HTMLElement>('button,a[href],input,select,[tabindex]:not([tabindex="-1"])')).filter(el=>!el.hasAttribute('disabled'));

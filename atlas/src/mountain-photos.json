@@ -1,0 +1,892 @@
+{
+  "m001": {
+    "src": "photos/mountains/m001.webp",
+    "alt": "日落時喺前景可見稚內一帶，遠望利尻山。",
+    "caption": "日落時喺北海道稚內遠眺利尻山。",
+    "author": "Kaz Ish",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sunset-Mt.Rishiri-Fuji_-_panoramio.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "modification": "縮細並轉為 WebP 格式"
+  },
+  "m002": {
+    "src": "photos/mountains/m002.webp",
+    "alt": "從海岸遠望知床半島嘅羅臼岳。",
+    "caption": "從北海道斜里町附近海岸遠眺羅臼岳。",
+    "author": "663highland",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:140828_Mount_Rausu_Shiretoko_Hokkaido_Japan01s3.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "modification": "縮細並轉為 WebP 格式"
+  },
+  "m003": {
+    "src": "photos/mountains/m003.webp",
+    "alt": "從北海道斜里町拍攝嘅斜里岳山景。",
+    "caption": "北海道斜里町嘅斜里岳。",
+    "author": "663highland",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:140828_Mount_Shari_Hokkaido_Japan01b6s3.jpg",
+    "license": "CC BY 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.5/deed.en",
+    "modification": "縮細至 1600 × 1067，並轉為 WebP 格式"
+  },
+  "m004": {
+    "src": "photos/mountains/m004.webp",
+    "alt": "喺阿寒湖一帶遠望雌阿寒岳。",
+    "caption": "喺阿寒湖東北面望向雌阿寒岳。",
+    "author": "コムケ（Komuke）",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mount_Meakan_seen_from_the_NE_(2005).jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/deed.en",
+    "modification": "縮細並轉為 WebP 格式"
+  },
+  "m005": {
+    "src": "photos/mountains/m005.webp",
+    "alt": "大雪山火山群內嘅旭岳山景。",
+    "caption": "從西面拍攝嘅旭岳山景。",
+    "author": "nAok0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Asahi-dake_(9099317042).jpg",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/deed.en",
+    "modification": "縮細至 1600 × 900，並轉為 WebP 格式"
+  },
+  "m006": {
+    "src": "photos/mountains/m006.webp",
+    "alt": "トムラウシ山同北沼嘅高山景色。",
+    "caption": "トムラウシ山與北沼。",
+    "author": "alpsdake",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tomuraushi_and_Kitanuma_2006-8-26.jpg",
+    "license": "Public domain (author release)",
+    "licenseUrl": "",
+    "modification": "轉為 WebP 格式（1280 × 854，尺寸不變）"
+  },
+  "m008": {
+    "src": "photos/mountains/m008.webp",
+    "alt": "幌尻岳山頂附近嘅北側冰斗地形。",
+    "caption": "從幌尻岳山頂附近俯瞰北側冰斗地形。",
+    "author": "Yasu",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mount_Poroshiri_north_cirque.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "modification": "縮細並轉為 WebP 格式"
+  },
+  "m009": {
+    "src": "photos/mountains/m009.webp",
+    "alt": "由比羅夫一帶遠望羊蹄山。",
+    "caption": "從北海道俱知安町比羅夫一帶遠眺羊蹄山。",
+    "author": "Oga",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yotei-zan-from-hirafu.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "modification": "縮細並轉為 WebP 格式"
+  },
+  "m010": {
+    "src": "photos/mountains/m010.webp",
+    "alt": "鶴之舞橋橫跨湖面，遠處背景係岩木山。",
+    "caption": "青森縣津輕富士見湖嘅鶴之舞橋同岩木山。",
+    "author": "MaedaAkihiko",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tsuruno-maihashi.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "modification": "縮細至 1600 × 1067，並轉為 WebP 格式"
+  },
+  "m011": {
+    "src": "photos/mountains/m011.webp",
+    "alt": "八甲田大岳火口地形，遠處可見小岳。",
+    "caption": "從大岳山頂拍攝火口同遠方小岳。",
+    "author": "Mccunicano",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mount_%C5%8Cdake_crater_and_Mount_Kodake.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "modification": "縮細至 1600 × 1200，並轉為 WebP 格式"
+  },
+  "m013": {
+    "src": "photos/mountains/m013.webp",
+    "alt": "從空中拍攝嘅岩手山山體。",
+    "caption": "岩手山空拍景觀。",
+    "author": "663highland",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:151101_Mt_Iwate_Japan01bs10s.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "modification": "縮細至 1600 × 1067，並轉為 WebP 格式"
+  },
+  "m014": {
+    "src": "photos/mountains/m014.webp",
+    "alt": "從岩手縣道 25 號沿線望見早池峰山。",
+    "caption": "從岩手縣道 25 號望向早池峰山。",
+    "author": "Yasu",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mount_Hayachine_from_the_Iwate_Pref_Road_25.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "modification": "縮細至 1600 × 1068，並轉為 WebP 格式"
+  },
+  "m015": {
+    "src": "photos/mountains/m015.webp",
+    "alt": "農田盡頭遠望鳥海山。",
+    "caption": "從農田眺望鳥海山。",
+    "author": "Immanuelle",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:View_of_Mount_Chokai_from_a_farm.jpg",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "modification": "縮細至 1600 × 1200，並轉為 WebP 格式"
+  },
+  "m016": {
+    "src": "photos/mountains/m016.webp",
+    "alt": "月山嘅山體同周邊山野。",
+    "caption": "月山山景。",
+    "author": "Raita Futo",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mount_Gassan_(51842283197).jpg",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "modification": "縮細至 1600 × 1067，並轉為 WebP 格式"
+  },
+  "m017": {
+    "src": "photos/mountains/m017.webp",
+    "alt": "從小朝日岳方向眺望大朝日岳及中岳。",
+    "caption": "從小朝日岳望向大朝日岳。",
+    "author": "Highten31",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mt_Oasahi_2.JPG",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "modification": "轉為 WebP 格式（1536 × 1024，尺寸不變）"
+  },
+  "m018": {
+    "src": "photos/mountains/m018.jpg",
+    "alt": "從刈田岳望向熊野岳，前景可見御釜火口湖。",
+    "caption": "從刈田岳眺望熊野岳與御釜火口湖。",
+    "author": "Redsugar",
+    "sourceUrl": "https://www.pakutaso.com/20210612180post-35449.html",
+    "license": "PAKUTASO 使用條款",
+    "licenseUrl": "https://www.pakutaso.com/userpolicy.html",
+    "modification": "沒有修改"
+  },
+  "m019": {
+    "src": "photos/mountains/m019.webp",
+    "alt": "從疣岩山方向眺望飯豐山，中央係山頂。",
+    "caption": "從疣岩山拍攝嘅飯豐山山頂。",
+    "author": "eulemur flvus",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Iidehonzan.JPG",
+    "license": "Public domain (author statement)",
+    "licenseUrl": "",
+    "modification": "縮細至 1600 × 1071，並轉為 WebP 格式"
+  },
+  "m020": {
+    "src": "photos/mountains/m020.webp",
+    "alt": "從南偏西方向望向西吾妻山，左側可見西大巓。",
+    "caption": "從國道 459 號方向遠眺西吾妻山。",
+    "author": "Qwert1234",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mt.Nishiazuma-yama.JPG",
+    "license": "Public domain (author statement)",
+    "licenseUrl": "",
+    "modification": "縮細至 1600 × 1200，並轉為 WebP 格式"
+  },
+  "m021": {
+    "src": "photos/mountains/m021.webp",
+    "alt": "福島縣安達太良山嘅山岳景色。",
+    "caption": "福島縣嘅安達太良山。",
+    "author": "Σ64",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mt.Adatara_03.jpg",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+    "modification": "縮細至 1600 × 1067，並轉為 WebP 格式"
+  },
+  "m022": {
+    "src": "photos/mountains/m022.webp",
+    "alt": "從豬苗代湖畔望見磐梯山。",
+    "caption": "從豬苗代湖畔眺望磐梯山。",
+    "author": "Σ64",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mt.Bandai_from_Lake_Inawashiro_02.jpg",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+    "modification": "縮細至 1600 × 1067，並轉為 WebP 格式"
+  },
+  "m023": {
+    "src": "photos/mountains/m023.webp",
+    "alt": "會津駒ヶ岳嘅山景。",
+    "caption": "會津駒ヶ岳山景。",
+    "author": "Raita Futo",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mt._Aizu_Komagatake_(53301485322).jpg",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "modification": "縮細至 1600 × 1067，並轉為 WebP 格式"
+  },
+  "m024": {
+    "src": "photos/mountains/m024.webp",
+    "alt": "從流石山方向拍攝嘅三本槍岳。",
+    "caption": "從西面流石山方向望向三本槍岳。",
+    "author": "Qwert1234",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sanbonyaridake_080811.JPG",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "modification": "縮細至 1600 × 1200，並轉為 WebP 格式"
+  },
+  "m025": {
+    "src": "photos/mountains/m025.webp",
+    "alt": "新潟縣魚沼市銀山平附近嘅越後駒ヶ岳。",
+    "caption": "新綠時節嘅越後駒ヶ岳（新潟縣魚沼市銀山平）。",
+    "author": "Koichi Hayakawa",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fresh_green_Echigo_Komagatake_(Ginzandaira,_Uonuma_City)_Niigata,Japan_(51298942135).jpg",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "modification": "縮細至 1600 × 1067，並轉為 WebP 格式"
+  },
+  "m026": {
+    "src": "photos/mountains/m026.webp",
+    "alt": "從至佛山方向望見嘅平ヶ岳。",
+    "caption": "從至佛山眺望平ヶ岳。",
+    "author": "Qwert1234",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mt._Hiragatake_0809.JPG",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "modification": "縮細至 1600 × 1200，並轉為 WebP 格式"
+  },
+  "m027": {
+    "src": "photos/mountains/m027.webp",
+    "alt": "巻機山全景。",
+    "caption": "巻機山嘅山景全景。",
+    "author": "Raita Futo",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mount_Makihata_(53337822287).jpg",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "modification": "縮細至 1600 × 776，並轉為 WebP 格式"
+  },
+  "m028": {
+    "src": "photos/mountains/m028.webp",
+    "alt": "福島縣燧ヶ岳嘅山岳景色。",
+    "caption": "福島縣嘅燧ヶ岳。",
+    "author": "Qwert1234",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hiuchigatake_080923_4.JPG",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "modification": "縮細至 1600 × 1200，並轉為 WebP 格式"
+  },
+  "m029": {
+    "src": "photos/mountains/m029.webp",
+    "alt": "初夏時節嘅至仏山。",
+    "caption": "初夏嘅至仏山。",
+    "author": "Koda6029",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:初夏の至仏山.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "modification": "縮細至 1600 × 1200，並轉為 WebP 格式"
+  },
+  "m031": {
+    "src": "photos/mountains/m031.webp",
+    "alt": "從東南偏南方向拍攝嘅雨飾山。",
+    "caption": "從東南面望向雨飾山。",
+    "author": "Toyokim",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Amakazariyama.JPG",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "modification": "縮細至 1600 × 1202，並轉為 WebP 格式"
+  },
+  "m032": {
+    "src": "photos/mountains/m032.webp",
+    "alt": "從苗場滑雪場最高點筍山拍攝嘅苗場山。",
+    "caption": "從筍山眺望苗場山。",
+    "author": "suri",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mount_Naeba_(8528371712).jpg",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "modification": "縮細至 1600 × 1069，並轉為 WebP 格式"
+  },
+  "m041": {
+    "src": "photos/mountains/m041.webp",
+    "alt": "草津白根山嘅火山山坡同山脊。",
+    "caption": "草津白根山山脊附近嘅火山地貌。",
+    "author": "663highland",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kusatsu-Shiranesan02n4272.jpg",
+    "license": "CC BY 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.5/",
+    "modification": "縮細至 1600 × 1067，並轉為 WebP 格式"
+  },
+  "m042": {
+    "src": "photos/mountains/m042.webp",
+    "alt": "喺群馬縣嬬戀村嘅妻戀全景線遠望四阿山。",
+    "caption": "由妻戀全景線望向四阿山，背景係雪山山脊。",
+    "author": "Ski Mania",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mt.Azumaya.JPG",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "modification": "縮細至 1600 × 1067，並轉為 WebP 格式"
+  },
+  "m043": {
+    "src": "photos/mountains/m043.webp",
+    "alt": "喺嬬戀村菜田遠望淺間山。",
+    "caption": "嬬戀村嘅高麗菜田同淺間山。",
+    "author": "On-chan",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tsumagoi_Cabbage%26Asamayama.JPG",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "modification": "縮細至 1600 × 1200，並轉為 WebP 格式"
+  },
+  "m044": {
+    "src": "photos/mountains/m044.webp",
+    "alt": "沿住筑波林林單車道遠望筑波山。",
+    "caption": "筑波山同筑波林林單車道景色。",
+    "author": "Masao",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mt_Tsukuba_and_Tsukuba_rinrin_road.jpg",
+    "license": "CC BY-SA 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5/",
+    "modification": "轉為 WebP 格式（640 × 480，尺寸不變）"
+  },
+  "m045": {
+    "src": "photos/mountains/m045.webp",
+    "alt": "由雪倉岳遠眺白馬岳。",
+    "caption": "由雪倉岳望向白馬岳。",
+    "author": "alpsdake",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mount_Shirouma_from_Mount_Yukikura_2000-07-30.jpg",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "modification": "轉為 WebP 格式（1600 × 1068，尺寸不變）"
+  },
+  "m046": {
+    "src": "photos/mountains/m046.webp",
+    "alt": "由長野縣白馬村、大町市東側遠望五龍岳。",
+    "caption": "由白馬村同大町市東側望向五龍岳（2008年1月19日）。",
+    "author": "Alpsdake",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mount_Goryu_1996-01-02.jpg",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "modification": "縮細至 1600 × 1064，並轉為 WebP 格式"
+  },
+  "m047": {
+    "src": "photos/mountains/m047.webp",
+    "alt": "由八方尾根遠望鹿島槍岳。",
+    "caption": "由八方尾根望向鹿島槍岳。",
+    "author": "Alpsdake",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mount_Kashimayari_from_Happo_Ridge.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "modification": "縮細至 1600 × 1067，並轉為 WebP 格式"
+  },
+  "m048": {
+    "src": "photos/mountains/m048.webp",
+    "alt": "由別山一帶望向劍岳同山屋。",
+    "caption": "由別山遠眺劍岳同山屋。",
+    "author": "Alpsdake",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tsurugidake_from_bessan_22_1995_8_20.jpg",
+    "license": "Public domain (author dedication)",
+    "licenseUrl": "",
+    "modification": "轉為 WebP 格式（1280 × 857，尺寸不變）"
+  },
+  "m049": {
+    "src": "photos/mountains/m049.webp",
+    "alt": "由黑部平望出去嘅立山景色。",
+    "caption": "從黑部平眺望立山。",
+    "author": "Alpsdake",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tateyama_from_Kurobedaira_1994-10-9.jpg",
+    "license": "Public domain (author dedication)",
+    "licenseUrl": "",
+    "modification": "縮細並轉為 WebP 格式"
+  },
+  "m050": {
+    "src": "photos/mountains/m050.webp",
+    "alt": "由赤澤岳遠眺黑部湖同藥師岳。",
+    "caption": "由赤澤岳望向黑部湖同藥師岳。",
+    "author": "alpsdake",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lake_Kurobe_with_Mount_Yakushi_from_Mount_Akazawa_2001-09-23.jpg",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "modification": "轉為 WebP 格式（1600 × 1043，尺寸不變）"
+  },
+  "m051": {
+    "src": "photos/mountains/m051.webp",
+    "alt": "由水晶岳遠望黑部五郎岳同雲之平。",
+    "caption": "由水晶岳望向黑部五郎岳同雲之平。",
+    "author": "Alpsdake",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kurobegoroudake_from_suisyoudake_1994-8-13.jpg",
+    "license": "Public domain (author dedication)",
+    "licenseUrl": "",
+    "modification": "縮細至 1600 × 1068，並轉為 WebP 格式"
+  },
+  "m052": {
+    "src": "photos/mountains/m052.webp",
+    "alt": "由祖父岳附近遠眺水晶岳。",
+    "caption": "喺祖父岳一帶遠望水晶岳。",
+    "author": "alpsdake",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mount_Suisho_from_Mount_jii_2004-8-13.JPG",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "modification": "轉為 WebP 格式（1280 × 858，尺寸不變）"
+  },
+  "m053": {
+    "src": "photos/mountains/m053.webp",
+    "alt": "由祖父岳向東南望，鷲羽岳喺畫面右邊。",
+    "caption": "由祖父岳東南面遠眺鷲羽岳。",
+    "author": "alpsdake",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mount_Washiba_from_Mount_Jii_2004-08-13.JPG",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "modification": "縮細至 1600 × 1200，並轉為 WebP 格式"
+  },
+  "m054": {
+    "src": "photos/mountains/m054.webp",
+    "alt": "由橫通岳遠望槍岳。",
+    "caption": "由橫通岳望向槍岳。",
+    "author": "Alpsdake",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mount_Yari_from_Mount_Yokotoshi.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "modification": "縮細至 1600 × 1067，並轉為 WebP 格式"
+  },
+  "m055": {
+    "src": "photos/mountains/m055.webp",
+    "alt": "上高地涸澤圈谷內嘅奧穗高岳同涸澤小屋。",
+    "caption": "涸澤小屋後方嘅奧穗高岳。",
+    "author": "Naganojmmmm",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Okuhotaka_behind_Karasawa_Hutte.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "modification": "縮細至 1600 × 1200，並轉為 WebP 格式"
+  },
+  "m056": {
+    "src": "photos/mountains/m056.webp",
+    "alt": "由赤岩岳遠望常念岳。",
+    "caption": "由赤岩岳眺望常念岳。",
+    "author": "alpsdake",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mount_Jonen_from_Mount_Akaiwa_2003-9-14.jpg",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "modification": "轉為 WebP 格式（1060 × 667，尺寸不變）"
+  },
+  "m057": {
+    "src": "photos/mountains/m057.webp",
+    "alt": "由岐阜縣高山市拔戶岳遠眺笠岳。",
+    "caption": "由拔戶岳望向笠岳。",
+    "author": "Alpsdake",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mount_Kasa_from_Mount_Nukedo_2014-09-09_%28wide%29.JPG",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "modification": "縮細至 1600 × 1067，並轉為 WebP 格式"
+  },
+  "m058": {
+    "src": "photos/mountains/m058.webp",
+    "alt": "燒岳火口嘅火山地貌。",
+    "caption": "燒岳火口景觀。",
+    "author": "Raita Futo (Tokyo, Japan)",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mount_Yakedake_crater_%2852488557350%29.jpg",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "modification": "縮細至 1600 × 1075，並轉為 WebP 格式"
+  },
+  "m059": {
+    "src": "photos/mountains/m059.webp",
+    "alt": "由安峰山遠望乘鞍岳。",
+    "caption": "由岐阜縣高山市安峰山眺望乘鞍岳。",
+    "author": "Alpsdake",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mount_Norikura_from_Mount_Anbo.jpg",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "modification": "縮細至 1600 × 1067，並轉為 WebP 格式"
+  },
+  "m060": {
+    "src": "photos/mountains/m060.webp",
+    "alt": "由安峰山遠望御岳山。",
+    "caption": "由岐阜縣高山市安峰山眺望御岳山。",
+    "author": "Alpsdake",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mount_Ontake_from_Mount_Anbo.jpg",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "modification": "縮細至 1600 × 1067，並轉為 WebP 格式"
+  },
+  "m061": {
+    "src": "photos/mountains/m061.webp",
+    "alt": "美ヶ原王ヶ頭山頂嘅石碑同周邊景色。",
+    "caption": "喺美ヶ原王ヶ頭山頂見到嘅石碑同高原景色。",
+    "author": "Hadge",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Top_of_the_ogato-2034M.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "modification": "轉為 WebP 格式（480 × 640，尺寸不變）"
+  },
+  "m062": {
+    "src": "photos/mountains/m062.webp",
+    "alt": "霧ヶ峰車山山頂嘅雪地、指示牌同遠山景色。",
+    "caption": "冬日嘅霧ヶ峰車山山頂風景。",
+    "author": "ys-energy",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:2010.01.24kurumayama_top.JPG",
+    "license": "Public domain (author release; PD-self)",
+    "licenseUrl": "",
+    "modification": "縮細至 1600 × 1200，並轉為 WebP 格式"
+  },
+  "m063": {
+    "src": "photos/mountains/m063.webp",
+    "alt": "冬日由橫岳方向望向蓼科山，雪覆山峰清晰可見。",
+    "caption": "從橫岳眺望冬日蓼科山。",
+    "author": "Naganojmmmm",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mount_Tateshina_from_Mount_Yoko.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "modification": "縮細至 1600 × 1200，並轉為 WebP 格式"
+  },
+  "m064": {
+    "src": "photos/mountains/m064.webp",
+    "alt": "朝霞照亮八ヶ岳赤岳山體。",
+    "caption": "朝霞下嘅赤岳。",
+    "author": "Pcs34560",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Akadake.jpg",
+    "license": "Public domain (author release; PD-self)",
+    "licenseUrl": "",
+    "modification": "縮細至 1600 × 1067，並轉為 WebP 格式"
+  },
+  "m065": {
+    "src": "photos/mountains/m065.webp",
+    "alt": "両神山山頂嘅石峰、祠堂同指示牌。",
+    "caption": "両神山山頂景觀。",
+    "author": "Koda6029",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E4%B8%A1%E7%A5%9E%E5%B1%B1%E5%B1%B1%E9%A0%82%EF%BC%92.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "modification": "縮細至 1600 × 1067，並轉為 WebP 格式"
+  },
+  "m066": {
+    "src": "photos/mountains/m066.webp",
+    "alt": "雲取山山頂標誌前嘅山脊同遠方群山。",
+    "caption": "雲取山山頂及周邊山脈。",
+    "author": "Guilhem Vellut",
+    "sourceUrl": "https://www.flickr.com/photos/o_0/11169579996/",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "modification": "縮細至 1600 × 1200，並轉為 WebP 格式"
+  },
+  "m067": {
+    "src": "photos/mountains/m067.webp",
+    "alt": "由北奧千丈岳遠望甲武信ヶ岳，前景有樹木。",
+    "caption": "從北奧千丈岳望向甲武信ヶ岳。",
+    "author": "Σ64",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mt.Kobushigatake_01.jpg",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+    "modification": "縮細至 1600 × 1067，並轉為 WebP 格式"
+  },
+  "m068": {
+    "src": "photos/mountains/m068.webp",
+    "alt": "金峰山山頂嘅岩石地形同登山者。",
+    "caption": "奥秩父山脈金峰山山頂。",
+    "author": "Σ64",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mt.Kinpu-top.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "modification": "縮細至 1600 × 1200，並轉為 WebP 格式"
+  },
+  "m069": {
+    "src": "photos/mountains/m069.webp",
+    "alt": "瑞牆山尖銳岩峰從秋色樹林中升起。",
+    "caption": "秋天嘅瑞牆山岩峰。",
+    "author": "Raita Futo",
+    "sourceUrl": "https://www.flickr.com/photos/raita/53325109347/",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "modification": "縮細至 1600 × 1067，並轉為 WebP 格式"
+  },
+  "m070": {
+    "src": "photos/mountains/m070.webp",
+    "alt": "大菩薩嶺登山路線沿山稜延伸，遠處連綿群山。",
+    "caption": "大菩薩嶺登山途中嘅山稜景觀。",
+    "author": "Raita Futo",
+    "sourceUrl": "https://www.flickr.com/photos/raita/51750892643/",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "modification": "縮細至 1600 × 1067，並轉為 WebP 格式"
+  },
+  "m071": {
+    "src": "photos/mountains/m071.webp",
+    "alt": "丹沢山地雲霧下嘅山脊草坡同山林。",
+    "caption": "丹沢山地嘅山稜景色。",
+    "author": "Σ64",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mt.Tanzawa_01.jpg",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+    "modification": "縮細至 1600 × 1067，並轉為 WebP 格式"
+  },
+  "m072": {
+    "src": "photos/mountains/m072.webp",
+    "alt": "從空中俯瞰富士山雪頂同火山體。",
+    "caption": "從東南方向空中遠望富士山。",
+    "author": "Michael Tsutsui",
+    "sourceUrl": "https://web.archive.org/web/20161028121252/http://www.panoramio.com/photo/100109594",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "modification": "轉為 WebP 格式（1280 × 960，尺寸不變）"
+  },
+  "m073": {
+    "src": "photos/mountains/m073.webp",
+    "alt": "從高處俯瞰天城山山脈與雲層。",
+    "caption": "天城山一帶嘅山脈景色。",
+    "author": "Raita Futo",
+    "sourceUrl": "https://www.flickr.com/photos/raita/53209596535/",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "modification": "縮細至 1600 × 1067，並轉為 WebP 格式"
+  },
+  "m074": {
+    "src": "photos/mountains/m074.webp",
+    "alt": "由空木岳一帶望向木曽駒ヶ岳山脊。",
+    "caption": "從空木岳眺望木曽駒ヶ岳。",
+    "author": "Σ64",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mt.Kisokomagatake_from_Mt.Utsugidake_01.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "modification": "縮細至 1600 × 1050，並轉為 WebP 格式"
+  },
+  "m075": {
+    "src": "photos/mountains/m075.webp",
+    "alt": "綠意盎然嘅空木岳山脊由南面延伸至山頂。",
+    "caption": "空木岳南側山脊景觀。",
+    "author": "Σ64",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mt.Utsugidake_12.jpg",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+    "modification": "縮細至 1600 × 1067，並轉為 WebP 格式"
+  },
+  "m076": {
+    "src": "photos/mountains/m076.webp",
+    "alt": "從富士見台遠眺恵那山，山頭間有雲霧。",
+    "caption": "從富士見台望向恵那山。",
+    "author": "Alpsdake",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mount_Ena_from_Mount_Fujimidai_2022-09-12.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "modification": "縮細至 1600 × 1067，並轉為 WebP 格式"
+  },
+  "m077": {
+    "src": "photos/mountains/m077.webp",
+    "alt": "甲斐駒ヶ岳山頂石標同山頂建築。",
+    "caption": "甲斐駒ヶ岳山頂景觀。",
+    "author": "サフィル",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:MtKaikoma_top.JPG",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "modification": "縮細至 1600 × 1200，並轉為 WebP 格式"
+  },
+  "m078": {
+    "src": "photos/mountains/m078.webp",
+    "alt": "仙丈ヶ岳海拔 3,033 米山頂標柱與巨石。",
+    "caption": "仙丈ヶ岳山頂標柱（海拔 3,033 米）。",
+    "author": "Draupnir3",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mt.Senjogatake3033.JPG",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "modification": "縮細至 1600 × 1067，並轉為 WebP 格式"
+  },
+  "m079": {
+    "src": "photos/mountains/m079.webp",
+    "alt": "由甲斐駒ヶ岳方向遠眺鳳凰山與富士山，前景可見雲海。",
+    "caption": "從甲斐駒ヶ岳方向眺望鳳凰山同富士山。",
+    "author": "C1815",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:20250621_%E9%B3%B3%E5%87%B0%E5%B1%B1.jpg",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "modification": "縮細至 1600 × 1200，並轉為 WebP 格式"
+  },
+  "m080": {
+    "src": "photos/mountains/m080.webp",
+    "alt": "從甲斐駒ヶ岳方向望向北岳山脊。",
+    "caption": "從甲斐駒ヶ岳方向眺望北岳。",
+    "author": "C1815",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:20250621_%E5%8C%97%E5%B2%B3.jpg",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "modification": "縮細至 1600 × 1200，並轉為 WebP 格式"
+  },
+  "m081": {
+    "src": "photos/mountains/m081.webp",
+    "alt": "從北岳眺望間ノ岳山脈，近處可見雪線。",
+    "caption": "從北岳望向間ノ岳（2001年7月2日）。",
+    "author": "Alpsdake",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mount_Aino_fom_Mount_Kita_2001-7-2.jpg",
+    "license": "Public domain (author release)",
+    "licenseUrl": "",
+    "modification": "縮細至 1600 × 1068，並轉為 WebP 格式"
+  },
+  "m082": {
+    "src": "photos/mountains/m082.webp",
+    "alt": "鹽見岳山景拼圖，展示不同山坡與山稜。",
+    "caption": "從烏帽子岳同前小河內岳一帶眺望鹽見岳。",
+    "author": "Alpsdake",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Shiomidake_from_south_1999_11_6etc.jpg",
+    "license": "Public domain (author release)",
+    "licenseUrl": "",
+    "modification": "轉為 WebP 格式（1024 × 1024，尺寸不變）"
+  },
+  "m083": {
+    "src": "photos/mountains/m083.webp",
+    "alt": "從三伏山遠眺荒川岳（惡澤岳）山體。",
+    "caption": "從三伏山眺望惡澤岳。",
+    "author": "Alpsdake",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mount_Warusawa_from_Mount_Sanpuku.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "modification": "縮細至 1600 × 1067，並轉為 WebP 格式"
+  },
+  "m084": {
+    "src": "photos/mountains/m084.webp",
+    "alt": "從百間平望向赤石岳，前景係高山草原。",
+    "caption": "從百間平眺望赤石岳。",
+    "author": "Koda6029",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E7%99%BE%E9%96%93%E5%B9%B3%E3%81%8B%E3%82%89%E3%81%AE%E8%B5%A4%E7%9F%B3%E5%B2%B3.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "modification": "縮細至 1600 × 1067，並轉為 WebP 格式"
+  },
+  "m085": {
+    "src": "photos/mountains/m085.webp",
+    "alt": "由聖平遠望聖岳。",
+    "caption": "從聖平遠眺聖岳（2002年11月6日）。",
+    "author": "Alpsdake",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mount_Hijiri_from_Hijiridaira_2002-11-06.jpg",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "modification": "縮細並轉為 WebP 格式"
+  },
+  "m086": {
+    "src": "photos/mountains/m086.webp",
+    "alt": "從聖岳方向遠眺光岳山脈。",
+    "caption": "從聖岳望向光岳（2002年5月28日）。",
+    "author": "alpsdake",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mount_Tekari_from_Mount_Hijiri_2002-05-28.jpg",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "modification": "縮細至 1600 × 1200，並轉為 WebP 格式"
+  },
+  "m087": {
+    "src": "photos/mountains/m087.webp",
+    "alt": "白山御前峰方向所見的大汝峰與劍ヶ峰。",
+    "caption": "從白山御前峰眺望大汝峰同劍ヶ峰（2024年）。",
+    "author": "ほっきー",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E5%BE%A1%E5%89%8D%E5%B3%B0%E3%81%8B%E3%82%89%E6%9C%9B%E3%82%80%E5%A4%A7%E6%B1%9D%E5%B3%B0%E3%81%A8%E5%89%A3%E3%83%B6%E5%B3%B0_2024.jpg",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "modification": "縮細至 1600 × 1200，並轉為 WebP 格式"
+  },
+  "m088": {
+    "src": "photos/mountains/m088.webp",
+    "alt": "荒島岳從大野市方向可見，山體聳立於平原後方。",
+    "caption": "從大野市眺望荒島岳（2002年6月10日）。",
+    "author": "alpsdake",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Arashimadake_from_Ohno_2002-6-10.jpg",
+    "license": "Public domain (author release)",
+    "licenseUrl": "",
+    "modification": "轉為 WebP 格式（1024 × 598，尺寸不變）"
+  },
+  "m089": {
+    "src": "photos/mountains/m089.webp",
+    "alt": "伊吹山登山途中嘅山野與步道景色。",
+    "caption": "伊吹山徒步景象（滋賀縣，2019年9月）。",
+    "author": "雷太（Raita）",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mount_Ibuki_hiking,_Shiga_Prefecture;_September_2019_(01).jpg",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "modification": "縮細至 1600 × 1067，並轉為 WebP 格式"
+  },
+  "m090": {
+    "src": "photos/mountains/m090.webp",
+    "alt": "從空中俯瞰大台ヶ原山與周邊大峰山脈。",
+    "caption": "從東南方眺望大台ヶ原山與大峰山脈。",
+    "author": "z tanuki",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mount_Odaigahara_with_Omine_Mountains_-_panoramio.jpg",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+    "modification": "轉為 WebP 格式（962 × 700，尺寸不變）"
+  },
+  "m091": {
+    "src": "photos/mountains/m091.webp",
+    "alt": "拼接全景中呈現八經ヶ岳同弥山山脊。",
+    "caption": "八經ヶ岳同弥山嘅拼接全景。",
+    "author": "A photographer",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mount_Hakkyo_and_Mount_Misen.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "modification": "縮細至 1600 × 748，並轉為 WebP 格式"
+  },
+  "m092": {
+    "src": "photos/mountains/m092.webp",
+    "alt": "隔住夏日花田遠眺大山。",
+    "caption": "夏天喺鳥取花迴廊花田遠眺大山。",
+    "author": "Hiroaki Kaneko",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E9%81%A5%E3%81%8B%E8%87%A8%E3%82%80%E5%A4%A7%E5%B1%B1_(Tottori_Hanakairo_Flower_Park_in_summer)_15_Jul,_2012_-_panoramio.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "modification": "縮細至 1600 × 1200，並轉為 WebP 格式"
+  },
+  "m093": {
+    "src": "photos/mountains/m093.webp",
+    "alt": "從次郎笈眺望劍山山頂同稜線。",
+    "caption": "從次郎笈西南方向眺望劍山。",
+    "author": "As6673",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mt.Tsurugisan.jpg",
+    "license": "Public domain (author release)",
+    "licenseUrl": "",
+    "modification": "縮細至 1600 × 1200，並轉為 WebP 格式"
+  },
+  "m094": {
+    "src": "photos/mountains/m094.webp",
+    "alt": "從伊予富士望向石鎚山同瓶ヶ森。",
+    "caption": "從伊予富士眺望石鎚山同瓶ヶ森。",
+    "author": "Koda6029",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:伊予富士から石鎚山と瓶ヶ森を眺める.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "modification": "縮細至 1600 × 1067，並轉為 WebP 格式"
+  },
+  "m095": {
+    "src": "photos/mountains/m095.webp",
+    "alt": "長者原附近公路、指示牌及後方嘅九重連山。",
+    "caption": "從長者原眺望九重山；前景可見路牌。",
+    "author": "oimo",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:長者原から久住山_-_panoramio.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "modification": "轉為 WebP 格式（1530 × 1024，尺寸不變）"
+  },
+  "m096": {
+    "src": "photos/mountains/m096.webp",
+    "alt": "從國觀峠望向祖母山山頂，前景可見森林山坡。",
+    "caption": "從國觀峠眺望祖母山山頂。",
+    "author": "Koda6029",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E5%9B%BD%E8%A6%B3%E5%B3%A0%E3%81%8B%E3%82%89%E3%81%AE%E7%A5%96%E6%AF%8D%E5%B1%B1%E5%B1%B1%E9%A0%82.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "modification": "縮細至 1600 × 1067，並轉為 WebP 格式"
+  },
+  "m097": {
+    "src": "photos/mountains/m097.webp",
+    "alt": "阿蘇山高岳火山口附近冒出白煙，地表呈灰色。",
+    "caption": "阿蘇山山頂煙景。",
+    "author": "Raita Futo（雷太）",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mount_Aso_summit_(52133719845).jpg",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "modification": "縮細至 1600 × 1067，並轉為 WebP 格式"
+  },
+  "m098": {
+    "src": "photos/mountains/m098.webp",
+    "alt": "從えびの高原望向韓國岳及霧島山脈。",
+    "caption": "從えびの高原眺望韓國岳。",
+    "author": "STA3816",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mount_Karakuni_from_Ebino_Plateau.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "modification": "縮細至 1600 × 1200，並轉為 WebP 格式"
+  },
+  "m099": {
+    "src": "photos/mountains/m099.webp",
+    "alt": "從山麓公園遙望開聞岳，前景有草地同樹木。",
+    "caption": "從開聞山麓交流公園眺望開聞岳（2023年5月5日）。",
+    "author": "Raita Futo",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mount_Kaimon_from_Kaimon_Sanroku_Fureai_Park_-_May_5,_2023.jpg",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "modification": "縮細至 1600 × 1067，並轉為 WebP 格式"
+  },
+  "m100": {
+    "src": "photos/mountains/m100.webp",
+    "alt": "宮之浦岳附近雲霧中的日出，前景為屋久島山林。",
+    "caption": "宮之浦岳附近嘅霧中日出。",
+    "author": "Raita Futo",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Foggy_Sunrise_on_Mount_Miyanoura.jpg",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "modification": "縮細至 1600 × 1011，並轉為 WebP 格式"
+  }
+}
