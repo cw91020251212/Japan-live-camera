@@ -8027,25 +8027,17 @@
       "id": "heritage-component:1484:2",
       "name": "韮山反射爐",
       "kind": "representative",
-      "label": "UNESCO官方構成資產座標（代表點，非入口）",
-      "latitude": 35.0333333333,
-      "longitude": 138.95,
+      "label": "韮山反射爐已公布座標（爐體代表點，非入口）",
+      "latitude": 35.03936111,
+      "longitude": 138.96202778,
       "sources": [
         {
-          "label": "UNESCO官方世界遺產名錄",
-          "url": "https://whc.unesco.org/en/list/1484/"
+          "label": "日文維基百科：韮山反射炉",
+          "url": "https://ja.wikipedia.org/wiki/%E9%9F%AE%E5%B1%B1%E5%8F%8D%E5%B0%84%E7%82%89"
         },
         {
-          "label": "UNESCO官方構成地點GeoJSON（CC BY-SA 4.0）",
-          "url": "https://data.unesco.org/api/explore/v2.1/catalog/datasets/whc001/exports/geojson/?lang=en&timezone=UTC"
-        },
-        {
-          "label": "UNESCO GeoJSON資料集與授權說明",
-          "url": "https://data.unesco.org/explore/assets/whc001/export/"
-        },
-        {
-          "label": "CC BY-SA 4.0授權條款",
-          "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+          "label": "国土地理院逆地理編碼（伊豆の国市中）",
+          "url": "https://mreversegeocoder.gsi.go.jp/reverse-geocoder/LonLatToAddress?lat=35.03936111&lon=138.96202778"
         }
       ]
     },
