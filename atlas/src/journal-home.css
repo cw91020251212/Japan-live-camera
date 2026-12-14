@@ -1,0 +1,92 @@
+/* A restrained travel journal: existing photography leads, ink and paper support it. */
+.home-main {
+  --home-accent: #a13e2c;
+  --edition-paper: #fffdf8;
+  --edition-ink: #252823;
+  --edition-rule: #d7d9d0;
+  --edition-muted: #505d52;
+}
+.home-main .hero .hero-picture { box-shadow: 0 8px 24px rgb(37 40 35 / 8%); }
+@media (min-width: 930px) {
+  .home-main .hero .hero-picture,
+  .home-main .hero:has(.result-box:not([hidden])) .hero-picture { height: clamp(250px, 24vw, 340px); }
+}
+.home-main .hero .hero-caption {
+  border-left-color: #b44730;
+  border-right: 1px solid #dfdfd7;
+  border-bottom-color: #dfdfd7;
+  background: #fffdf8;
+  padding: .55rem .85rem;
+}
+.home-main .hero .hero-inner {
+  gap: 1rem clamp(1.5rem, 4vw, 3.5rem);
+  padding: clamp(1.2rem, 3vw, 2rem) 0 .25rem;
+}
+.home-main .hero .hero-kicker { color: #a13e2c; letter-spacing: .14em; }
+.home-main .hero h1 {
+  margin: .2rem 0 .35rem;
+  color: #253b30;
+  font-size: clamp(1.8rem, 3.2vw, 2.55rem);
+  line-height: 1.3;
+}
+.home-main .hero .hero-intro { margin-bottom: .75rem; }
+.home-main .hero-inner .home-start { margin: .45rem 0 0; }
+.home-main .hero-inner .home-start .home-map-entry {
+  display: inline-flex;
+  align-items: center;
+  gap: .6rem;
+  min-height: 52px;
+  padding: .55rem .9rem;
+  border: 1px solid #285642;
+  border-radius: var(--atlas-radius-control);
+  background: #285642;
+  color: #fffdf8;
+  font-size: 1rem;
+  font-weight: 650;
+  text-decoration: none;
+  box-shadow: 0 3px 10px rgb(40 86 66 / 12%);
+}
+.home-main .hero-inner .home-start .home-map-entry:hover { background: #1e4937; border-color: #1e4937; box-shadow: none; }
+.home-main .hero-inner .home-start .home-map-entry-label { border: 0; gap: .35rem; }
+.home-main .home-camera-search {
+  padding: clamp(.9rem, 2vw, 1.3rem);
+  border: 1px solid #dfdfd7;
+  border-radius: var(--atlas-radius-panel);
+  background: #fffdf8;
+}
+.home-main .hero .spot-search { background: #fff; border-color: #adb5a9; }
+.home-main .hero .spot-search button { background: #a13e2c; }
+.home-main .hero .spot-search button:hover { background: #83301f; }
+.home-main .hero .search-hint { margin-bottom: 0; }
+.home-main :is(.prefecture-directory.regional, .home-feature-links, .featured-covers) {
+  border-top: 1px solid #9da99e;
+  padding-top: 1.1rem;
+}
+.home-main :is(.prefecture-directory h2#regions, .home-feature-links h2, .featured-covers h2) { color: #253b30; }
+.home-main .prefecture-directory .directory-atlas-link { color: #285642; }
+.home-main .prefecture-directory .prefecture-list li { border-bottom-color: #d7d9d0; }
+.home-main .prefecture-directory .prefecture-list a:hover { background: #f0f2eb; }
+.home-main .home-feature-links nav { gap: .55rem; }
+.home-main .home-feature-links a {
+  min-height: 52px;
+  padding: .65rem .8rem;
+  border: 1px solid #dfdfd7;
+  border-radius: var(--atlas-radius-control);
+  background: #fffdf8;
+  color: #285642;
+  text-decoration: none;
+}
+.home-main .home-feature-links a::after { content: '→'; margin-left: auto; padding-left: .6rem; color: #a13e2c; }
+.home-main .home-feature-links a:hover { color: #843323; background: #f7f3eb; border-color: #b9c3b7; }
+.home-main .featured-covers .featured-cover-grid a { border: 1px solid #dfdfd7; background: #fffdf8; }
+.home-main .featured-covers .featured-cover-grid a:hover { box-shadow: 0 5px 18px rgb(37 40 35 / 10%); }
+@media (max-width: 929.98px) {
+  .home-main .hero .hero-inner { padding-top: 1rem; }
+  .home-main .hero h1 { font-size: 1.5rem; }
+  .home-main .hero-inner .home-start { margin: .6rem 0 1rem; }
+  .home-main .hero-inner .home-start .home-map-entry { font-size: .95rem; }
+  .home-main .home-camera-search { padding: .8rem; }
+}
+@media (max-width: 380px) {
+  .home-main .hero-inner .home-start .home-map-entry-label { flex-wrap: wrap; }
+}

@@ -22,6 +22,7 @@ import { addLiveBoundary, fetchLiveBoundary, liveBoundaryBounds } from "./live-b
 import { getPrefectureResource } from "./prefecture-resources";
 import { mapRouteHref, singleRegionPrefecture } from "./place-route";
 import "./map-corners.css";
+import "./journal-map.css";
 import { clusterCameras } from "./map-cluster";
 import { createClusterYoutubePreview } from "./map-cluster-preview";
 import { cameraScenePhotoFor, createCameraScenePhoto } from "./camera-scene-photos";

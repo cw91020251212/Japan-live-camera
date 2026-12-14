@@ -1,0 +1,21 @@
+/* Keep map geometry and touch targets intact; soften only the framing. */
+.ma-map-page { --ma-paper: #fffdf8; }
+.ma-map-page .ma-map-controls { background: #faf9f6; border-bottom-color: #cbd3ca; }
+.ma-map-page .ma-map-cue { color: #455b4d; font-size: .85rem; }
+.ma-map-page .ma-find,
+.ma-map-page .ma-tools-opener { border-radius: 6px; }
+.ma-map-page .ma-find:hover,
+.ma-map-page .ma-tools-opener:hover { background: #eef1ea; }
+.ma-map-page .ma-tools-content {
+  border-color: #b6c1b5;
+  border-radius: 0 0 10px 10px;
+  background: #fffdf8;
+  box-shadow: 0 6px 22px rgb(37 56 44 / 12%);
+}
+.ma-map-page .ma-marker-dot { box-shadow: 0 0 0 1px #375348, 0 2px 4px rgb(24 43 32 / 28%); }
+.ma-map-page .ma-marker-place-label { border-color: #a2b5a7; box-shadow: 0 1px 4px rgb(22 35 31 / 20%); }
+.ma-map-page .ma-panel-host[open] { border-color: #9aaa9d; background: #fffdf8; }
+.ma-map-page .ma-card-title, .ma-map-page .ma-drawer-header h2 { color: #285642; }
+@media (max-width: 768px) {
+  .ma-map-page .ma-map-cue { font-size: .85rem; line-height: 1.5; }
+}

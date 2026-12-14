@@ -13,6 +13,7 @@ import {mountStreetGallery} from './street-gallery';
 import {seasonalPhotos} from './seasonal-photos';
 import './home-edition.css';
 import './home-search.css';
+import './journal-home.css';
 import './home-corners.css';
 
 export function mountHome(root:HTMLElement,catalog:Catalog){

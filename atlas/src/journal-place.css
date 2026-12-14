@@ -1,0 +1,16 @@
+/* Local reading pages keep their photography, sources and native disclosures. */
+.pf-page {
+  --pf-paper: #fffdf8;
+  --pf-ink: #252823;
+  --pf-muted: #505d52;
+  --pf-green: #285642;
+  --pf-rust: #a13e2c;
+  --pf-rule: #d1d8ce;
+}
+.pf-page .pf-hero { border-top-color: #285642; }
+.pf-page .pf-title { color: #253b30; }
+.pf-page .pf-map-link { background: #285642; }
+.pf-page .pf-map-link:hover { background: #1e4937; }
+.pf-page .pf-photo-credit { background: #fffdf8; }
+.pf-page :is(.pf-section-head, .pf-extra-gallery > .pf-section-title, .pf-original-section > .pf-section-title, .pf-local-guide > section) { border-top-width: 1px; border-top-color: #9da99e; }
+.pf-page .lg-title { border-left-color: #b44730; }
