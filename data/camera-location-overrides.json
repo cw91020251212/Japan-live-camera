@@ -1463,5 +1463,18 @@
       "https://ja.wikipedia.org/wiki/%E7%80%AC%E6%88%B8%E5%A4%A7%E6%A9%8B",
       "https://www.youtube.com/watch?v=TGxd6RJTLck"
     ]
+  },
+  {
+    "pageUrl": "https://www.terrace.co.jp/busena/livecam/",
+    "latitude": 26.540494,
+    "longitude": 127.935623,
+    "place": "ザ・ブセナテラス（設施代表點；非精確相機安裝點）",
+    "pointType": "facility-representative",
+    "reason": "獨立鏡頭目錄確認部瀬名海灘鏡頭設於ザ・ブセナテラス；NAVITIME列出酒店同一官方地址及其設施座標。採酒店設施代表點，不宣稱為精確相機安裝座標。",
+    "sources": [
+      "https://www.terrace.co.jp/busena/livecam/",
+      "https://livecam.asia/okinawa/nago/the-busena-terrace.html",
+      "https://www.navitime.co.jp/poi?spot=01140-RK5665"
+    ]
   }
 ]

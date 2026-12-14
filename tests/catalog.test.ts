@@ -42,7 +42,6 @@ const holdoutPageUrls = [
   "https://weather.jal.co.jp/livecam/spot.html?camid=410000169",
   "https://www.hbc.co.jp/info-cam/otaru.html",
   "https://www.stv.jp/webcam/kitahiroshima/index.html",
-  "https://www.terrace.co.jp/busena/livecam/",
   "https://www.youtube.com/watch?v=i5ZEjaFK-II", // 金澤站
   "https://www.youtube.com/watch?v=D67XXD7Wj7M", // 十勝帶廣機場
   "https://www.hbc.co.jp/info-cam/iwamizawa.html", // 第十批確認無誤
@@ -679,6 +678,11 @@ const approvedBatchOriginalLocations: Record<string, { latitude: number; longitu
     longitude: 134.04339,
     place: "瀬戸大橋",
   },
+  "https://www.terrace.co.jp/busena/livecam/": {
+    latitude: 26.212365,
+    longitude: 127.680975,
+    place: "ザ･ブセナテラス | 沖縄リゾートホテル",
+  },
 };
 
 describe("catalog", () => {
@@ -788,6 +792,38 @@ describe("catalog", () => {
     });
   });
 
+  it("maps the Busena Terrace camera to the hotel representative location", () => {
+    const pageUrl = "https://www.terrace.co.jp/busena/livecam/";
+    const override = locationOverrides.find((item) => item.pageUrl === pageUrl);
+    expect(override).toBeDefined();
+    if (!override) return;
+
+    expect(override).toMatchObject({
+      latitude: 26.540494,
+      longitude: 127.935623,
+      place: "ザ・ブセナテラス（設施代表點；非精確相機安裝點）",
+      pointType: "facility-representative",
+    });
+    expect(override.sources).toContain("https://www.terrace.co.jp/busena/livecam/");
+    expect(override.sources).toContain("https://livecam.asia/okinawa/nago/the-busena-terrace.html");
+    expect(override.sources).toContain("https://www.navitime.co.jp/poi?spot=01140-RK5665");
+
+    const base = buildCatalog(csv, doors);
+    const camera = {
+      ...base.cameras[0],
+      id: "26.212365,127.680975:ライブカメラ | 【公式】ザ･ブセナテラス | 沖縄リゾートホテル",
+      pageUrl,
+      latitude: 26.212365,
+      longitude: 127.680975,
+    };
+    const next = withCameraLocationOverrides({ ...base, cameras: [camera] }, [override]);
+    expect(next.cameras[0]).toMatchObject({
+      latitude: 26.540494,
+      longitude: 127.935623,
+      place: override.place,
+    });
+  });
+
   it("keeps the Niseko King Gondola curated ID aligned with its linked video", () => {
     const king = curatedCameras.find((camera) => camera.pageUrl === "https://www.youtube.com/watch?v=taDZzy8yMTw");
     expect(king).toMatchObject({
@@ -817,6 +853,11 @@ describe("catalog", () => {
         longitude: 125.274512,
         place: "ホテルアトールエメラルド宮古島（設施代表點；非精確相機安裝點）",
       });
+      expect(published.cameras.find((camera) => camera.pageUrl === "https://www.terrace.co.jp/busena/livecam/")).toMatchObject({
+        latitude: 26.540494,
+        longitude: 127.935623,
+        place: "ザ・ブセナテラス（設施代表點；非精確相機安裝點）",
+      });
       expect(published.cameras.find((camera) => camera.pageUrl === "https://www.youtube.com/watch?v=taDZzy8yMTw")).toMatchObject({
         id: "curated:youtube:taDZzy8yMTw",
         latitude: 42.8642039,
@@ -835,8 +876,8 @@ describe("catalog", () => {
   });
 
   it("contains the sourced overrides and maps the eighth-, tenth-, eleventh-, twelfth-, thirteenth-, fifteenth-, and sixteenth-batch records by full page URL", () => {
-    expect(locationOverrides).toHaveLength(117);
-    expect(new Set(locationOverrides.map((override) => override.pageUrl)).size).toBe(117);
+    expect(locationOverrides).toHaveLength(118);
+    expect(new Set(locationOverrides.map((override) => override.pageUrl)).size).toBe(118);
     expect(locationOverrides.every((override) => {
       const pointLabelMatches = override.pointType === "official-camera-location"
         ? override.place.includes("國交省登錄相機點")
@@ -1843,7 +1884,6 @@ describe("catalog", () => {
       { pageUrl: "https://www.youtube.com/watch?v=-0wTh5KKSoE", id: "26.212365,127.680975:🔴【LIVE】那覇空港・瀬長島・沖縄ライブカメラ【海と飛行機の見えるステーキ専門店 ヨナーズガーデン】Okinawa Naha Airport Yonars Garden - YouTube", latitude: 26.212365, longitude: 127.680975, place: "瀬長島" },
       { pageUrl: "https://www.youtube.com/watch?v=0C2EK3VUdLw", id: "34.686394,135.519994:大阪空港ライブカメラ - YouTube", latitude: 34.686394, longitude: 135.519994, place: "大阪空港" },
       { pageUrl: "https://www.youtube.com/watch?v=MPVW-vMigkI", id: "34.686394,135.519994:大阪空港ライブカメラ裏 - YouTube", latitude: 34.686394, longitude: 135.519994, place: "大阪空港" },
-      { pageUrl: "https://www.terrace.co.jp/busena/livecam/", id: "26.212365,127.680975:ライブカメラ | 【公式】ザ･ブセナテラス | 沖縄リゾートホテル", latitude: 26.212365, longitude: 127.680975, place: "ザ･ブセナテラス | 沖縄リゾートホテル" },
       { pageUrl: "https://www.kashiwaya.org/live/", id: "36.589843,138.841075:ライブカメラ | 群馬 四万温泉柏屋旅館【公式サイト】", latitude: 36.589843, longitude: 138.841075, place: "四万温泉柏屋旅館" },
     ];
     for (const catalogUrl of [
@@ -1870,7 +1910,7 @@ describe("catalog", () => {
       expect(at(35.021279, 135.755635)).toHaveLength(23);
       expect(at(35.689568, 139.691717)).toHaveLength(16);
       expect(at(34.686394, 135.519994)).toHaveLength(8);
-      expect(at(26.212365, 127.680975)).toHaveLength(3);
+      expect(at(26.212365, 127.680975)).toHaveLength(2);
       const ehime = published.cameras.filter((camera) => camera.id.includes("えひめの道") || camera.name.includes("えひめの道"));
       const movedEhime = new Set([
         "https://www.pref.ehime.jp/dkanri/details.html?1_15",
@@ -2684,14 +2724,6 @@ describe("catalog", () => {
         hidden: true,
       },
       {
-        pageUrl: "https://www.terrace.co.jp/busena/livecam/",
-        id: "26.212365,127.680975:ライブカメラ | 【公式】ザ･ブセナテラス | 沖縄リゾートホテル",
-        latitude: 26.212365,
-        longitude: 127.680975,
-        place: "ザ･ブセナテラス | 沖縄リゾートホテル",
-        hidden: false,
-      },
-      {
         pageUrl: "https://www.youtube.com/watch?v=0C2EK3VUdLw",
         id: "34.686394,135.519994:大阪空港ライブカメラ - YouTube",
         latitude: 34.686394,
@@ -2887,7 +2919,7 @@ describe("catalog", () => {
       expect(at(35.021279, 135.755635)).toHaveLength(23);
       expect(at(35.689568, 139.691717)).toHaveLength(16);
       expect(at(34.686394, 135.519994)).toHaveLength(8);
-      expect(at(26.212365, 127.680975)).toHaveLength(3);
+      expect(at(26.212365, 127.680975)).toHaveLength(2);
       expect(at(34.976906, 138.383023)).toHaveLength(1);
       expect(at(35.663935, 138.568379)).toHaveLength(1);
       expect(at(35.4982362, 138.6164056)).toHaveLength(0);
@@ -2921,7 +2953,7 @@ describe("catalog", () => {
     }
   });
 
-  it("reproduces both checked-in catalogs by changing only the 108 approved location corrections", () => {
+  it("reproduces both checked-in catalogs by changing only the 109 approved location corrections", () => {
     for (const catalogUrl of [
       new URL("../public/catalog.json", import.meta.url),
       new URL("../atlas/public/catalog.json", import.meta.url),
