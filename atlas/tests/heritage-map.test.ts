@@ -104,7 +104,7 @@ describe('nationwide heritage interaction',()=>{
   it('aligns Hagi marker #35, its title and licensed photo with the selected representative location',()=>{
     const site=HERITAGE_DATA.sites.find(item=>item.id==='1484')!,index=site.places.findIndex(place=>place.label==='萩反射爐'),place=site.places[index];
     expect(index).toBeGreaterThanOrEqual(0);
-    expect(place).toMatchObject({code:'35',lat:34.4166666667,lon:131.4166666667});
+    expect(place).toMatchObject({code:'35',lat:34.42815278,lon:131.41829722});
     mountHeritage(root,new URLSearchParams(`site=1484&pref=35&place=${index}`),HERITAGE_DATA);
     const marker=state.markers.find(item=>item.options.title.includes('萩反射爐'))!;
     expect(marker.options.title).toContain('#35');expect(marker.point).toEqual([place.lat,place.lon]);

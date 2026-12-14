@@ -8045,25 +8045,17 @@
       "id": "heritage-component:1484:3",
       "name": "萩反射爐",
       "kind": "representative",
-      "label": "UNESCO官方構成資產座標（代表點，非入口）",
-      "latitude": 34.4166666667,
-      "longitude": 131.4166666667,
+      "label": "萩反射爐已公布座標（爐體代表點，非入口）",
+      "latitude": 34.42815278,
+      "longitude": 131.41829722,
       "sources": [
         {
-          "label": "UNESCO官方世界遺產名錄",
-          "url": "https://whc.unesco.org/en/list/1484/"
+          "label": "日文維基百科：萩反射炉",
+          "url": "https://ja.wikipedia.org/wiki/%E8%90%A9%E5%8F%8D%E5%B0%84%E7%82%89"
         },
         {
-          "label": "UNESCO官方構成地點GeoJSON（CC BY-SA 4.0）",
-          "url": "https://data.unesco.org/api/explore/v2.1/catalog/datasets/whc001/exports/geojson/?lang=en&timezone=UTC"
-        },
-        {
-          "label": "UNESCO GeoJSON資料集與授權說明",
-          "url": "https://data.unesco.org/explore/assets/whc001/export/"
-        },
-        {
-          "label": "CC BY-SA 4.0授權條款",
-          "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+          "label": "国土地理院逆地理編碼（萩市大字椿東）",
+          "url": "https://mreversegeocoder.gsi.go.jp/reverse-geocoder/LonLatToAddress?lat=34.42815278&lon=131.41829722"
         }
       ]
     },
