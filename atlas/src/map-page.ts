@@ -30,9 +30,8 @@ import { appPathname } from "./pages-path";
 import { verifiedLocationFor, highlightVerifiedLocation, type VerifiedLocation } from "./camera-verified-locations";
 import { visibleMountainLabels as visiblePlaceLabels,type MountainLabelCandidate as PlaceLabelCandidate,type LabelRect } from "./mountain-map-labels";
 
-/** Geographic prefecture vectors and catalog cameras use the same real-world
- * coordinates at every zoom. No raster tiles, road or railway network, geocoding,
- * or inset relocations are used. Attribution is provided in the map tools. */
+/** Prefecture vectors, OSM street tiles and catalog cameras share real-world
+ * coordinates at every zoom. No geocoding or inset relocations are used. */
 const categories: Record<Category | "all", string> = {
   all: "全部", road: "道路", tourism: "觀光", weather: "天氣災害", other: "其他",
 };
@@ -246,7 +245,7 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
   source.append(el("summary", "", "圖資與位置說明"));
   const sourceBody = el("div", "ma-source-body");
   sourceBody.append(
-    el("p", "", "簡圖只畫日本都道府縣、海岸及收錄鏡頭。鏡頭按來源座標標示；沒有座標的不會放在圖上。"),
+    el("p", "", "道路底圖由 OpenStreetMap 提供，署名見地圖右下角。縣界及鏡頭位置按實際座標標示；沒有座標的鏡頭不會放在圖上。"),
     el("p", "", "縣名只在縣界內有足夠空間時顯示，可在地圖工具切換大字。"),
     el("p", "", "公開畫面及來源網頁的著作權屬原提供者。畫面是否直播、更新頻率與可播放狀態以原站為準。"),
     el("p", "ma-boundary-credit", "縣界按 2019 年 1 月 1 日資料簡化，供辨認位置，不作測量用途。"),
@@ -1322,7 +1321,7 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
       }
     });
     fitArea();
-    basemap = mountCameraBasemap(map, pref?.code, largeLabels);
+    basemap = mountCameraBasemap(map, pref?.code, largeLabels, {streetTiles:true});
     stopCameraDetail = watchCameraDetail(map, pref?.code, basemap.setContextGeometry);
     loadBoundary();
   } catch (error) {

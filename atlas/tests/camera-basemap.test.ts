@@ -65,6 +65,21 @@ describe('synchronous vector camera basemap',()=>{
       expect(path.getAttribute('stroke-width')).toBe('0.4');
     }
   });
+  it('can mount attributed OpenStreetMap streets beneath readable geography overlays',()=>{
+    centerMiyazaki();const tiles=vi.spyOn(L,'tileLayer');
+    basemap=mountCameraBasemap(map,'45',false,{streetTiles:true});
+    expect(tiles).toHaveBeenCalledWith('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',expect.objectContaining({
+      maxZoom:19,attribution:expect.stringContaining('OpenStreetMap'),
+    }));
+    let streetLayer:L.TileLayer|undefined;
+    map.eachLayer(layer=>{if(layer instanceof L.TileLayer)streetLayer=layer;});
+    expect(streetLayer).toBeDefined();expect(map.hasLayer(streetLayer!)).toBe(true);
+    expect(container.querySelector('.leaflet-control-attribution')?.textContent).toContain('OpenStreetMap');
+    expect(container.querySelector('[data-camera-code="45"]')?.getAttribute('fill-opacity')).toBe('0.14');
+    expect(container.querySelector('[data-camera-code="44"]')?.getAttribute('fill-opacity')).toBe('0.07');
+    basemap.destroy();basemap=undefined;
+    expect(map.hasLayer(streetLayer!)).toBe(false);
+  });
   it('shows useful default Miyazaki names even without any camera layers',()=>{
     centerMiyazaki();basemap=mountCameraBasemap(map,'45',false);
     const label=container.querySelector<HTMLElement>('.ma-prefecture-label[data-code="45"]')!;

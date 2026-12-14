@@ -33,13 +33,17 @@ describe('camera map gesture contract',()=>{
     expect(root.querySelector('.ma-map-canvas')?.getAttribute('aria-label')).toContain('雙指縮放');
     expect(root.querySelector('.ma-map-canvas')?.getAttribute('aria-describedby')?.split(/\s+/)).toContain('camera-map-cue');
   });
-  it('draws local prefecture geometry and working cameras without creating any tile layer',()=>{
+  it('draws local prefecture geometry and working cameras over the attributed street map',()=>{
     const maps=vi.spyOn(L,'map');
-    const tiles=vi.spyOn(L,'tileLayer').mockImplementation(()=>{throw new Error('No street map service');});
+    const tiles=vi.spyOn(L,'tileLayer');
     mountMap(root,catalog,'all',null);
     const map=maps.mock.results[0].value as L.Map;
-    expect(tiles).not.toHaveBeenCalled();
-    expect(root.querySelectorAll('img.leaflet-tile')).toHaveLength(0);
+    expect(tiles).toHaveBeenCalledWith('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',expect.objectContaining({
+      maxZoom:19,attribution:expect.stringContaining('OpenStreetMap'),
+    }));
+    let streetLayer:L.TileLayer|undefined;map.eachLayer(layer=>{if(layer instanceof L.TileLayer)streetLayer=layer;});
+    expect(streetLayer).toBeDefined();
+    expect(root.querySelector('.leaflet-control-attribution')?.textContent).toContain('OpenStreetMap');
     const polygons:L.Polygon[]=[];map.eachLayer(layer=>{if(layer instanceof L.Polygon)polygons.push(layer);});
     expect(polygons).toHaveLength(47);
     map.setView([35.7,139.7],8,{animate:false});

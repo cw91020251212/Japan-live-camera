@@ -1,4 +1,4 @@
-/* Scoped to this vector basemap. No tiles, land-cover texture or city labels. */
+/* Shared prefecture overlay; camera maps may mount OpenStreetMap streets beneath it. */
 .leaflet-container.ma-camera-basemap { background: #e2f0f5; }
 .ma-camera-basemap .leaflet-cameraGeography-pane,
 .ma-camera-basemap .leaflet-cameraGeographyNames-pane,

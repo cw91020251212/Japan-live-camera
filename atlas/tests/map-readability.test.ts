@@ -57,7 +57,9 @@ describe("readable map controls", () => {
         expect(root.querySelector(".ma-camera-marker")).toBe(marker);
       }
     }
-    expect(tiles).not.toHaveBeenCalled();
+    expect(tiles).toHaveBeenCalledWith("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", expect.objectContaining({
+      maxZoom: 19, attribution: expect.stringContaining("OpenStreetMap"),
+    }));
   });
 
   it("keeps the large list outside collapsed filters and moves explanations into secondary details", () => {
