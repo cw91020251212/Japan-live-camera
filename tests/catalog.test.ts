@@ -68,6 +68,15 @@ const holdoutPageUrls = [
   "https://www.youtube.com/watch?v=MrZqaRKs7NY",
   "https://www.youtube.com/watch?v=Vj7Wk8up4aI",
   "https://www.youtube.com/watch?v=q8CKL80CHsk",
+  // 與 JAL 羽田 1 共用舊座標；只改 camid 410000160
+  "https://weather.jal.co.jp/livecam/spot.html?camid=410000161",
+  "https://weather.jal.co.jp/livecam/spot.html?camid=410000151",
+  "https://weather.jal.co.jp/livecam/spot.html?camid=410000150",
+  "https://www.youtube.com/watch?v=mYhkthVZUhY",
+  "https://www.youtube.com/watch?v=CUGaNl8iOWQ",
+  // 與 JAL 伊丹共用大阪市中心舊座標；只改 camid 410000153
+  "https://www.youtube.com/watch?v=Tjr2tG_Wg70",
+  "https://weather.jal.co.jp/livecam/spot.html?camid=410000158",
 ];
 
 const sharedOldCoordinates = new Map<string, [number, number]>([
@@ -80,6 +89,13 @@ const sharedOldCoordinates = new Map<string, [number, number]>([
   ["https://www.youtube.com/watch?v=Vsoox52rygw", [36.065244, 136.221791]],
   ["https://www.youtube.com/watch?v=acLJEotPVJc", [36.065244, 136.221791]],
   ["https://www.youtube.com/watch?v=ejnUvdMmcbk", [36.065244, 136.221791]],
+  ["https://weather.jal.co.jp/livecam/spot.html?camid=410000161", [35.56126, 139.715987]],
+  ["https://weather.jal.co.jp/livecam/spot.html?camid=410000151", [35.56126, 139.715987]],
+  ["https://weather.jal.co.jp/livecam/spot.html?camid=410000150", [35.56126, 139.715987]],
+  ["https://www.youtube.com/watch?v=mYhkthVZUhY", [35.56126, 139.715987]],
+  ["https://www.youtube.com/watch?v=CUGaNl8iOWQ", [35.56126, 139.715987]],
+  ["https://www.youtube.com/watch?v=Tjr2tG_Wg70", [34.686394, 135.519994]],
+  ["https://weather.jal.co.jp/livecam/spot.html?camid=410000158", [34.686394, 135.519994]],
 ]);
 
 const approvedBatchOriginalLocations: Record<string, { latitude: number; longitude: number; place: string }> = {
@@ -183,6 +199,26 @@ const approvedBatchOriginalLocations: Record<string, { latitude: number; longitu
     longitude: 138.0113284,
     place: "掛川城 天守閣",
   },
+  "https://weather.jal.co.jp/livecam/spot.html?camid=410000160": {
+    latitude: 35.56126,
+    longitude: 139.715987,
+    place: "東京国際空港（羽田）1",
+  },
+  "https://weather.jal.co.jp/livecam/spot.html?camid=410000153": {
+    latitude: 34.686394,
+    longitude: 135.519994,
+    place: "大阪国際空港（伊丹）",
+  },
+  "https://www.youtube.com/watch?v=apog1DBabJg": {
+    latitude: 34.784295,
+    longitude: 135.400933,
+    place: "大阪国際空港 (伊丹空港)",
+  },
+  "https://www.youtube.com/watch?v=0KMeH_vh0Bk": {
+    latitude: 35.487499,
+    longitude: 138.807857,
+    place: "富士山",
+  },
 };
 
 describe("catalog", () => {
@@ -219,9 +255,9 @@ describe("catalog", () => {
     expect(next.cameras.map((camera) => camera.pageUrl)).toEqual([existing.pageUrl, extra.pageUrl]);
   });
 
-  it("contains 27 sourced overrides and maps the eighth-, tenth-, eleventh-, and twelfth-batch records by full page URL", () => {
-    expect(locationOverrides).toHaveLength(27);
-    expect(new Set(locationOverrides.map((override) => override.pageUrl)).size).toBe(27);
+  it("contains the sourced overrides and maps the eighth-, tenth-, eleventh-, and twelfth-batch records by full page URL", () => {
+    expect(locationOverrides).toHaveLength(31);
+    expect(new Set(locationOverrides.map((override) => override.pageUrl)).size).toBe(31);
     expect(locationOverrides.every((override) => override.place.includes("代表點") && override.sources.length > 0)).toBe(true);
 
     const eighthBatchExpected = [
