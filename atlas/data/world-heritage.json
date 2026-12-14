@@ -803,7 +803,21 @@
           "code": "42",
           "label": "舊哥拉巴住宅",
           "lat": 32.7333333333,
-          "lon": 129.8666666667
+          "lon": 129.8666666667,
+          "photo": {
+            "url": "/photos/heritage-1484-glover-01.jpg",
+            "caption": "舊哥拉巴住宅的客用寢室內部，告示寫著 Guest Room。",
+            "alt": "長崎市舊哥拉巴住宅客用寢室，紅地毯、壁爐與寫著 GLOVER 的行李箱。",
+            "author": "Masoud Akbari",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Inside_of_former_Glover_house_-_panoramio.jpg",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "width": 1280,
+            "height": 960,
+            "creditLine": "照片：舊哥拉巴住宅客用寢室",
+            "creditUrl": "https://commons.wikimedia.org/wiki/File:Inside_of_former_Glover_house_-_panoramio.jpg",
+            "attributionNote": "照片等比例縮小至 1280 × 960，保留原構圖；衍生版本依 CC BY-SA 3.0 授權。"
+          }
         },
         {
           "code": "43",
