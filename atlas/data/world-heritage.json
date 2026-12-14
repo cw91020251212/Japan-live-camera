@@ -763,7 +763,21 @@
           "code": "40",
           "label": "官營八幡製鐵所",
           "lat": 33.8666666667,
-          "lon": 130.8
+          "lon": 130.8,
+          "photo": {
+            "url": "/photos/heritage-1484-yawata-01.jpg",
+            "caption": "官營八幡製鐵所的修繕工場外觀。",
+            "alt": "官營八幡製鐵所修繕工場的金屬外牆廠房，牆上有藤蔓。",
+            "author": "Mr.Asylum",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E5%85%AB%E5%B9%A1%E8%A3%BD%E9%90%B5%E6%89%80_%E4%BF%AE%E7%B9%95%E5%B7%A5%E5%A0%B4.jpg",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "width": 390,
+            "height": 260,
+            "creditLine": "照片：官營八幡製鐵所修繕工場",
+            "creditUrl": "https://commons.wikimedia.org/wiki/File:%E5%85%AB%E5%B9%A1%E8%A3%BD%E9%90%B5%E6%89%80_%E4%BF%AE%E7%B9%95%E5%B7%A5%E5%A0%B4.jpg",
+            "attributionNote": "沒有修改；原圖 390 × 260。衍生版本依 CC BY-SA 4.0 授權。"
+          }
         },
         {
           "code": "41",
