@@ -1436,5 +1436,43 @@
       "https://ja.wikipedia.org/wiki/%E7%80%AC%E6%88%B8%E5%A4%A7%E6%A9%8B",
       "https://www.youtube.com/watch?v=TGxd6RJTLck"
     ]
+  },
+  {
+    "pageUrl": "https://www.youtube.com/watch?v=VYTMxlcvEAM",
+    "latitude": 37.47500806,
+    "longitude": 139.96426194,
+    "place": "会津東山温泉向瀧（設施代表點；非中庭相機安裝點）",
+    "pointType": "facility-representative",
+    "reason": "向瀧官方交通頁的 Yahoo 地圖連結標示 lat=37.47500806、lon=139.96426194，地址為福島県会津若松市東山町大字湯本字川向200。此為旅館地圖代表點，不是中庭相機安裝測點。同 pin 的笹川流れ夕日会館未改。覆寫只改座標與地點欄，目錄縣份仍是新潟県。",
+    "sources": [
+      "https://www.mukaitaki.com/direction/",
+      "https://map.yahoo.co.jp/pl?p=%B8%FE%C2%ED&lat=37.47500806&lon=139.96426194&lnm=%B8%FE%C2%ED&idx=24",
+      "https://www.youtube.com/watch?v=VYTMxlcvEAM"
+    ]
+  },
+  {
+    "pageUrl": "https://www.youtube.com/watch?v=aqXQI-SRigk",
+    "latitude": 45.2561444,
+    "longitude": 141.1996364,
+    "place": "利尻島鴛泊・富士岬（地區代表點；非精確相機安裝點）",
+    "pointType": "neighborhood-representative",
+    "reason": "livecombs 所在地為北海道利尻富士町鴛泊富士岬。採用與前浜２相同的 OpenStreetMap 富士岬、鴛泊鄰里代表點 45.2561444,141.1996364。此為鄰里代表點，不是桿上設備測點。前浜２未改。",
+    "sources": [
+      "https://www.livecombs.com/hokkaido/rishirifujicho/rishirito-maehama-1/",
+      "https://nominatim.openstreetmap.org/search?format=jsonv2&q=%E5%AF%8C%E5%A3%AB%E5%B2%AC%20%E9%B4%9B%E6%B3%8A%20%E5%88%A9%E5%B0%BB",
+      "https://www.youtube.com/watch?v=aqXQI-SRigk"
+    ]
+  },
+  {
+    "pageUrl": "https://www.aso.vgs.kyoto-u.ac.jp/camera/avl/index.html",
+    "latitude": 32.88555596,
+    "longitude": 131.00066283,
+    "place": "京都大学火山研究センター（設施代表點；非相機架設點）",
+    "pointType": "facility-representative",
+    "reason": "官方交通頁地址為〒869-1404 熊本県阿蘇郡南阿蘇村河陽5280，頁面地圖嵌入中心為 32.88555596447634,131.0006628345789。採用 32.88555596,131.00066283 作設施代表點，不是相機架設測點。本堂相機未改。",
+    "sources": [
+      "https://www.aso.vgs.kyoto-u.ac.jp/access/",
+      "https://www.aso.vgs.kyoto-u.ac.jp/camera/avl/index.html"
+    ]
   }
 ]

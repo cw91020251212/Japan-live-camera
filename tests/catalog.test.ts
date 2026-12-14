@@ -97,10 +97,8 @@ const holdoutPageUrls = [
   "https://www.youtube.com/watch?v=vALZRyqT_Jg", // 宮古島 OTV
   "http://cam3.city.mima.lg.jp/#view", // 美馬穴吹川
   "https://www.youtube.com/watch?v=65mMpFTsYz0", // 攝津市府道19號
-  "https://www.youtube.com/watch?v=VYTMxlcvEAM", // 向瀧
   "https://www.youtube.com/watch?v=sofT3B4sn2E", // 浜名大橋另一支
   "https://www.youtube.com/watch?v=6h1wjt49tYk", // 瀬戸大橋另一支
-  "https://www.youtube.com/watch?v=aqXQI-SRigk", // 利尻前浜
   "https://www.youtube.com/watch?v=hEQioVpPGms", // 高山航空公園
   "https://www.youtube.com/watch?v=c2yEmi36pAc", // 高山航空公園２
 ];
@@ -132,10 +130,8 @@ const sharedOldCoordinates = new Map<string, [number, number]>([
   ["https://www.youtube.com/watch?v=vALZRyqT_Jg", [24.8055, 125.2812]],
   ["http://cam3.city.mima.lg.jp/#view", [34.065728, 134.559484]],
   ["https://www.youtube.com/watch?v=65mMpFTsYz0", [34.686394, 135.519994]],
-  ["https://www.youtube.com/watch?v=VYTMxlcvEAM", [38.22399, 139.48004]],
   ["https://www.youtube.com/watch?v=sofT3B4sn2E", [34.6820668, 137.6072804]],
   ["https://www.youtube.com/watch?v=6h1wjt49tYk", [34.3851381, 133.8139442]],
-  ["https://www.youtube.com/watch?v=aqXQI-SRigk", [45.303062, 141.047717]],
   ["https://www.youtube.com/watch?v=hEQioVpPGms", [34.34016, 134.04339]],
   ["https://www.youtube.com/watch?v=c2yEmi36pAc", [34.34016, 134.04339]],
 ]);
@@ -681,6 +677,21 @@ const approvedBatchOriginalLocations: Record<string, { latitude: number; longitu
     longitude: 134.04339,
     place: "瀬戸大橋",
   },
+  "https://www.youtube.com/watch?v=VYTMxlcvEAM": {
+    latitude: 38.22399,
+    longitude: 139.48004,
+    place: "会津若松",
+  },
+  "https://www.youtube.com/watch?v=aqXQI-SRigk": {
+    latitude: 45.303062,
+    longitude: 141.047717,
+    place: "利尻島",
+  },
+  "https://www.aso.vgs.kyoto-u.ac.jp/camera/avl/index.html": {
+    latitude: 32.790374,
+    longitude: 130.741134,
+    place: "火山研究センターカメラ",
+  },
 };
 
 describe("catalog", () => {
@@ -718,8 +729,8 @@ describe("catalog", () => {
   });
 
   it("contains the sourced overrides and maps the eighth-, tenth-, eleventh-, twelfth-, thirteenth-, fifteenth-, and sixteenth-batch records by full page URL", () => {
-    expect(locationOverrides).toHaveLength(115);
-    expect(new Set(locationOverrides.map((override) => override.pageUrl)).size).toBe(115);
+    expect(locationOverrides).toHaveLength(118);
+    expect(new Set(locationOverrides.map((override) => override.pageUrl)).size).toBe(118);
     expect(locationOverrides.every((override) => {
       const pointLabelMatches = override.pointType === "official-camera-location"
         ? override.place.includes("國交省登錄相機點")
@@ -2479,12 +2490,51 @@ describe("catalog", () => {
         mediaUrl: null,
         hidden: false,
       },
+      {
+        pageUrl: "https://www.youtube.com/watch?v=VYTMxlcvEAM",
+        id: "38.22399,139.48004:【Live】会津 東山温泉 向瀧 中庭 ライブカメラ/Aizu Higashiyama Spa MUKAITAKI Live Camera - YouTube",
+        latitude: 37.47500806,
+        longitude: 139.96426194,
+        place: "会津東山温泉向瀧（設施代表點；非中庭相機安裝點）",
+        pointType: "facility-representative" as const,
+        source: "https://www.mukaitaki.com/direction/",
+        embedUrl: "https://www.youtube.com/embed/VYTMxlcvEAM",
+        mediaUrl: null,
+        hidden: false,
+      },
+      {
+        pageUrl: "https://www.youtube.com/watch?v=aqXQI-SRigk",
+        id: "45.303062,141.047717:利尻島ライブカメラ（前浜） - YouTube",
+        latitude: 45.2561444,
+        longitude: 141.1996364,
+        place: "利尻島鴛泊・富士岬（地區代表點；非精確相機安裝點）",
+        pointType: "neighborhood-representative" as const,
+        source: "https://www.livecombs.com/hokkaido/rishirifujicho/rishirito-maehama-1/",
+        embedUrl: "https://www.youtube.com/embed/aqXQI-SRigk",
+        mediaUrl: null,
+        hidden: false,
+      },
+      {
+        pageUrl: "https://www.aso.vgs.kyoto-u.ac.jp/camera/avl/index.html",
+        id: "32.790374,130.741134:火山研究センターカメラ",
+        latitude: 32.88555596,
+        longitude: 131.00066283,
+        place: "京都大学火山研究センター（設施代表點；非相機架設點）",
+        pointType: "facility-representative" as const,
+        source: "https://www.aso.vgs.kyoto-u.ac.jp/access/",
+        embedUrl: null,
+        mediaUrl: null,
+        hidden: false,
+      },
     ];
     const labels = ["地圖代表點", "設施代表點", "車站代表點", "地區代表點", "地址代表點"];
     const overrides = expected.map((item) => locationOverrides.find((candidate) => candidate.pageUrl === item.pageUrl)!);
     const haneda = locationOverrides.find((override) => override.pageUrl === "https://weather.jal.co.jp/livecam/spot.html?camid=410000160")!;
     const t2 = overrides.find((override) => override.pageUrl === "https://www.youtube.com/watch?v=x_fHq3B_UP4")!;
     expect([t2.latitude, t2.longitude]).toEqual([haneda.latitude, haneda.longitude]);
+    const maehama = overrides.find((override) => override.pageUrl === "https://www.youtube.com/watch?v=aqXQI-SRigk")!;
+    const maehama2 = overrides.find((override) => override.pageUrl === "https://www.youtube.com/watch?v=bAWueJBFcT0")!;
+    expect([maehama.latitude, maehama.longitude]).toEqual([maehama2.latitude, maehama2.longitude]);
     const yubara = overrides.find((override) => override.pageUrl === "https://www.youtube.com/watch?v=PbqxYObjHms")!;
     const kikunoyu = locationOverrides.find((override) => override.pageUrl === "https://www.youtube.com/watch?v=x_QaChqiMjk")!;
     expect([yubara.latitude, yubara.longitude]).not.toEqual([kikunoyu.latitude, kikunoyu.longitude]);
@@ -2618,14 +2668,6 @@ describe("catalog", () => {
         hidden: false,
       },
       {
-        pageUrl: "https://www.youtube.com/watch?v=VYTMxlcvEAM",
-        id: "38.22399,139.48004:【Live】会津 東山温泉 向瀧 中庭 ライブカメラ/Aizu Higashiyama Spa MUKAITAKI Live Camera - YouTube",
-        latitude: 38.22399,
-        longitude: 139.48004,
-        place: "会津若松",
-        hidden: false,
-      },
-      {
         pageUrl: "https://www.youtube.com/watch?v=sofT3B4sn2E",
         id: "curated:youtube:sofT3B4sn2E",
         latitude: 34.6820668,
@@ -2639,14 +2681,6 @@ describe("catalog", () => {
         latitude: 34.3851381,
         longitude: 133.8139442,
         place: "瀬戸大橋",
-        hidden: false,
-      },
-      {
-        pageUrl: "https://www.youtube.com/watch?v=aqXQI-SRigk",
-        id: "45.303062,141.047717:利尻島ライブカメラ（前浜） - YouTube",
-        latitude: 45.303062,
-        longitude: 141.047717,
-        place: "利尻島",
         hidden: false,
       },
       {
@@ -2711,14 +2745,6 @@ describe("catalog", () => {
         latitude: 36.065244,
         longitude: 136.221791,
         place: "越前町",
-        hidden: false,
-      },
-      {
-        pageUrl: "https://www.aso.vgs.kyoto-u.ac.jp/camera/avl/index.html",
-        id: "32.790374,130.741134:火山研究センターカメラ",
-        latitude: 32.790374,
-        longitude: 130.741134,
-        place: "火山研究センターカメラ",
         hidden: false,
       },
       {
@@ -2803,7 +2829,7 @@ describe("catalog", () => {
       expect(at(35.4982362, 138.6164056)).toHaveLength(0);
       expect(at(34.065728, 134.559484)).toHaveLength(1);
       expect(at(36.719861, 139.698204)).toHaveLength(1);
-      expect(at(32.790374, 130.741134)).toHaveLength(2);
+      expect(at(32.790374, 130.741134)).toHaveLength(1);
       expect(at(36.065244, 136.221791)).toHaveLength(2);
       expect(at(43.1907527, 140.994605)).toHaveLength(2);
       expect(at(34.685231, 135.832883)).toHaveLength(1);
@@ -2811,7 +2837,7 @@ describe("catalog", () => {
       expect(at(31.560185, 130.558141)).toHaveLength(1);
       expect(at(34.661759, 133.934894)).toHaveLength(1);
       expect(at(37.01977, 140.121008)).toHaveLength(3);
-      expect(at(45.303062, 141.047717)).toHaveLength(2);
+      expect(at(45.303062, 141.047717)).toHaveLength(1);
       expect(at(33.841646, 132.766103)).toHaveLength(45);
       expect(at(34.34016, 134.04339)).toHaveLength(2);
       expect(at(34.976906, 138.383023).map((camera) => camera.pageUrl)).toEqual(["https://www.youtube.com/watch?v=0lvLYEbuK8A"]);
@@ -2831,7 +2857,7 @@ describe("catalog", () => {
     }
   });
 
-  it("reproduces both checked-in catalogs by changing only the 108 approved location corrections", () => {
+  it("reproduces both checked-in catalogs by changing only the 111 approved location corrections", () => {
     for (const catalogUrl of [
       new URL("../public/catalog.json", import.meta.url),
       new URL("../atlas/public/catalog.json", import.meta.url),
