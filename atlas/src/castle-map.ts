@@ -9,12 +9,19 @@ import './castle-map.css';
 
 const mounted=new WeakMap<HTMLElement,()=>void>();
 
+export function castlePopupPhotoSrc(src:string,alt:string,base=import.meta.env.BASE_URL):string{
+  if(!alt.trim()||src.split('/').includes('..')||/[\\\u0000-\u001f]/.test(src))return '';
+  // Pages builds scope photo data to the deployment base before this runs.
+  if(src.startsWith(`${base}photos/`))return src;
+  return src.startsWith('/photos/')?base+src.slice(1):'';
+}
+
 function popupMarkup(castle:CastleRecord,number:string):string{
   const location=getPlaceLocation(`castle:${castle.id}`,castle.name);
   const [lat,lon]=locationCoordinates(location,castle.coordinates);
   const mapUrl=location?googleMapsPlaceUrl(location):`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${lat},${lon}`)}`;
   const locationLabel=location?.label??'城郭代表位置';
-  const photoSrc=castle.photo.src.startsWith('/photos/')&&!castle.photo.src.split('/').includes('..')&&!/[\\\u0000-\u001f]/.test(castle.photo.src)&&castle.photo.alt.trim()?import.meta.env.BASE_URL+castle.photo.src.slice(1):'';
+  const photoSrc=castlePopupPhotoSrc(castle.photo.src,castle.photo.alt);
   const photoMarkup=photoSrc?`<img class="cm-popup-thumbnail" src="${esc(photoSrc)}" alt="${esc(castle.photo.alt)}" loading="lazy" decoding="async" referrerpolicy="no-referrer">`:'';
   const heading=photoMarkup?`<div class="cm-popup-heading has-thumbnail">${photoMarkup}<h3>${esc(castle.name)}</h3></div>`:`<div class="cm-popup-heading"><h3>${esc(castle.name)}</h3></div>`;
   return `<article class="castle-map-popup"><p class="cm-popup-kicker">#${number} · ${esc(castle.prefecture)}・${esc(castle.city)}</p>${heading}<p class="cm-popup-status">${esc(castle.status)} · ${esc(castle.type)}</p><p class="cm-popup-introduction">${esc(castle.introduction)}</p><p class="cm-popup-location">${esc(locationLabel)}${location?.address?` · ${esc(location.address)}`:` · ${lat.toFixed(5)}, ${lon.toFixed(5)}`}</p><div class="cm-popup-actions"><button type="button" class="castle-map-open-card" data-castle="${esc(castle.id)}">查看完整沿革與人物資料</button><a class="cm-popup-external" href="${esc(mapUrl)}" target="_blank" rel="noopener noreferrer">在 Google 地圖開啟位置</a></div></article>`;

@@ -5,7 +5,7 @@ import {afterEach, beforeEach, describe, expect, it, vi, type MockInstance} from
 import {CASTLES} from '../src/castle-data';
 import {CASTLE_FIGURE_SUBJECTS, CASTLE_HISTORY_SUPPLEMENTS} from '../src/castle-research';
 import {mountJapaneseCastles} from '../src/castles';
-import {mountCastleMap} from '../src/castle-map';
+import {castlePopupPhotoSrc, mountCastleMap} from '../src/castle-map';
 import {getPlaceLocation, locationCoordinates} from '../src/place-locations';
 
 vi.hoisted(() => Object.defineProperty(SVGSVGElement.prototype, 'createSVGRect', {configurable:true, value:()=>({})}));
@@ -141,6 +141,14 @@ describe('名城互動地圖與人物',()=>{
     expect(css).toContain('.cm-popup-actions { position: sticky');
     expect(css).toContain('width: 44px !important');
     expect(css).toContain('width: 56px;');expect(css).toContain('height: 42px;');
+  });
+  it('支援本地和已按 GitHub Pages 子目錄改寫的照片路徑，不重複加入前綴',()=>{
+    const base='/Japan-live-camera/atlas/',alt='姬路城';
+    expect(castlePopupPhotoSrc('/photos/castles/himeji.jpg',alt,base)).toBe(`${base}photos/castles/himeji.jpg`);
+    expect(castlePopupPhotoSrc(`${base}photos/castles/himeji.jpg`,alt,base)).toBe(`${base}photos/castles/himeji.jpg`);
+    expect(castlePopupPhotoSrc(`${base}photos/../outside.jpg`,alt,base)).toBe('');
+    expect(castlePopupPhotoSrc('https://example.com/photos/a.jpg',alt,base)).toBe('');
+    expect(castlePopupPhotoSrc(`${base}photos/castles/himeji.jpg`,' ',base)).toBe('');
   });
   it('沒有可用本地城址照片時保留無空欄的標題',()=>{
     const castle={...CASTLES[0],photo:{...CASTLES[0].photo,src:'/photos/../outside.jpg'}};
