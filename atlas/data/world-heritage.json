@@ -26,7 +26,21 @@
           "code": "29",
           "label": "法起寺",
           "lat": 34.622806,
-          "lon": 135.746139
+          "lon": 135.746139,
+          "photo": {
+            "url": "/photos/heritage-660-hokiji-01.jpg",
+            "caption": "法起寺的三重塔，前方是枯草，塔旁有較矮的屋頂建築。",
+            "alt": "奈良縣斑鳩町法起寺的三重塔，晴空下前景是枯草，左側有較矮的屋頂建築。",
+            "author": "663highland",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hokiji07n4592.jpg",
+            "license": "CC BY 2.5",
+            "licenseUrl": "https://creativecommons.org/licenses/by/2.5/",
+            "width": 1280,
+            "height": 852,
+            "creditLine": "照片：法起寺三重塔",
+            "creditUrl": "https://commons.wikimedia.org/wiki/File:Hokiji07n4592.jpg",
+            "attributionNote": "照片等比例縮小至 1280 × 852，保留原構圖。"
+          }
         }
       ],
       "photo": {
@@ -169,13 +183,41 @@
           "code": "25",
           "label": "延曆寺",
           "lat": 35.0706828968,
-          "lon": 135.841395719
+          "lon": 135.841395719,
+          "photo": {
+            "url": "/photos/heritage-688-enryakuji-01.jpg",
+            "caption": "延曆寺根本中堂，前景是紅葉與杉樹幹。",
+            "alt": "大津市延曆寺根本中堂的歇山頂大殿，前景有紅葉與粗大的杉樹幹。",
+            "author": "663highland",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Enryakuji_Konponchudo04n4272.jpg",
+            "license": "CC BY 2.5",
+            "licenseUrl": "https://creativecommons.org/licenses/by/2.5/",
+            "width": 1280,
+            "height": 853,
+            "creditLine": "照片：延曆寺根本中堂",
+            "creditUrl": "https://commons.wikimedia.org/wiki/File:Enryakuji_Konponchudo04n4272.jpg",
+            "attributionNote": "照片等比例縮小至 1280 × 853，保留原構圖。"
+          }
         },
         {
           "code": "26",
           "label": "鹿苑寺（金閣寺）",
           "lat": 35.0395104516,
-          "lon": 135.729500578
+          "lon": 135.729500578,
+          "photo": {
+            "url": "/photos/heritage-688-kinkakuji-01.jpg",
+            "caption": "鹿苑寺金閣（舍利殿）與鏡湖池中的倒影。",
+            "alt": "京都市鹿苑寺金閣，金色樓閣立在鏡湖池畔，水面映出樓閣與松樹。",
+            "author": "Kakidai",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kinkaku-ji_2015.JPG",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "width": 1280,
+            "height": 871,
+            "creditLine": "照片：鹿苑寺金閣",
+            "creditUrl": "https://commons.wikimedia.org/wiki/File:Kinkaku-ji_2015.JPG",
+            "attributionNote": "照片等比例縮小至 1280 × 871，保留原構圖；衍生版本依 CC BY-SA 4.0 授權。"
+          }
         }
       ],
       "photo": {
@@ -209,7 +251,21 @@
           "code": "21",
           "label": "白川鄉荻町村落",
           "lat": 36.2583333333,
-          "lon": 136.908333333
+          "lon": 136.908333333,
+          "photo": {
+            "url": "/photos/heritage-734-ogimachi-01.jpg",
+            "caption": "白川鄉荻町的合掌造聚落與黃色田地。",
+            "alt": "岐阜縣白川鄉荻町的合掌造家屋散布在黃色田地之間，後方是樹林。",
+            "author": "663highland",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ogi_Shirakawa-g%C5%8D%2C_Gifu%2C_Japan.jpg",
+            "license": "CC BY 2.5",
+            "licenseUrl": "https://creativecommons.org/licenses/by/2.5/",
+            "width": 1280,
+            "height": 853,
+            "creditLine": "照片：白川鄉荻町合掌造聚落",
+            "creditUrl": "https://commons.wikimedia.org/wiki/File:Ogi_Shirakawa-g%C5%8D%2C_Gifu%2C_Japan.jpg",
+            "attributionNote": "照片等比例縮小至 1280 × 853，保留原構圖。"
+          }
         },
         {
           "code": "16",
@@ -221,7 +277,21 @@
           "code": "16",
           "label": "五箇山菅沼村落",
           "lat": 36.4055555556,
-          "lon": 136.886111111
+          "lon": 136.886111111,
+          "photo": {
+            "url": "/photos/heritage-734-suganuma-01.jpg",
+            "caption": "五箇山菅沼的合掌造家屋與雪地。",
+            "alt": "富山縣五箇山菅沼的合掌造家屋立在雪地上，後方是覆雪的山坡。",
+            "author": "Solarisjapan",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E4%B8%96%E7%95%8C%E9%81%BA%E7%94%A3%E8%8F%85%E6%B2%BC%E5%90%88%E6%8E%8C%E9%9B%86%E8%90%BD.jpg",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "width": 1280,
+            "height": 853,
+            "creditLine": "照片：五箇山菅沼合掌造家屋",
+            "creditUrl": "https://commons.wikimedia.org/wiki/File:%E4%B8%96%E7%95%8C%E9%81%BA%E7%94%A3%E8%8F%85%E6%B2%BC%E5%90%88%E6%8E%8C%E9%9B%86%E8%90%BD.jpg",
+            "attributionNote": "照片等比例縮小至 1280 × 853，保留原構圖；衍生版本依 CC BY-SA 4.0 授權。"
+          }
         }
       ],
       "photo": {
@@ -324,13 +394,41 @@
           "code": "29",
           "label": "東大寺",
           "lat": 34.6888888889,
-          "lon": 135.839722222
+          "lon": 135.839722222,
+          "photo": {
+            "url": "/photos/heritage-870-todaiji-01.jpg",
+            "caption": "東大寺大佛殿正面，屋脊有金飾，殿前是草地。",
+            "alt": "奈良市東大寺大佛殿的雙層屋頂與金色屋脊飾，殿前草地有參觀者。",
+            "author": "Mont Blank rich",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E6%9D%B1%E5%A4%A7%E5%AF%BA_%E5%A4%A7%E4%BB%8F%E6%AE%BF%EF%BC%882024%E5%B9%B4%EF%BC%89.jpg",
+            "license": "CC0 1.0",
+            "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+            "width": 1280,
+            "height": 960,
+            "creditLine": "照片：東大寺大佛殿",
+            "creditUrl": "https://commons.wikimedia.org/wiki/File:%E6%9D%B1%E5%A4%A7%E5%AF%BA_%E5%A4%A7%E4%BB%8F%E6%AE%BF%EF%BC%882024%E5%B9%B4%EF%BC%89.jpg",
+            "attributionNote": "照片等比例縮小至 1280 × 960，保留原構圖。"
+          }
         },
         {
           "code": "29",
           "label": "平城宮跡",
           "lat": 34.6919444444,
-          "lon": 135.796944444
+          "lon": 135.796944444,
+          "photo": {
+            "url": "/photos/heritage-870-heijo-01.jpg",
+            "caption": "平城宮跡復原的第一次大極殿。",
+            "alt": "奈良市平城宮跡復原的第一次大極殿，朱柱、兩層屋簷與金色鴟尾。",
+            "author": "Tsuyoshi chiba",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E5%BE%A9%E5%85%83%E3%81%95%E3%82%8C%E3%81%9F%E7%AC%AC%E4%B8%80%E6%AC%A1%E5%A4%A7%E6%A5%B5%E6%AE%BF.jpg",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "width": 1280,
+            "height": 853,
+            "creditLine": "照片：平城宮第一次大極殿",
+            "creditUrl": "https://commons.wikimedia.org/wiki/File:%E5%BE%A9%E5%85%83%E3%81%95%E3%82%8C%E3%81%9F%E7%AC%AC%E4%B8%80%E6%AC%A1%E5%A4%A7%E6%A5%B5%E6%AE%BF.jpg",
+            "attributionNote": "照片等比例縮小至 1280 × 853，保留原構圖；衍生版本依 CC BY-SA 4.0 授權。"
+          }
         }
       ],
       "photo": {
@@ -405,7 +503,21 @@
           "code": "47",
           "label": "齋場御嶽",
           "lat": 26.172304,
-          "lon": 127.825081
+          "lon": 127.825081,
+          "photo": {
+            "url": "/photos/heritage-972-sefa-01.jpg",
+            "caption": "齋場御嶽的三庫理，兩面岩壁之間露出三角形的天空。",
+            "alt": "沖繩縣齋場御嶽三庫理，兩面巨大岩壁夾出三角形空隙，地面是沙地。",
+            "author": "そらみみ",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sangui_(Triangle_Rock)_of_Sefa-Utaki.jpg",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "width": 1280,
+            "height": 1707,
+            "creditLine": "照片：齋場御嶽三庫理",
+            "creditUrl": "https://commons.wikimedia.org/wiki/File:Sangui_(Triangle_Rock)_of_Sefa-Utaki.jpg",
+            "attributionNote": "照片等比例縮小至 1280 × 1707，保留原構圖；衍生版本依 CC BY-SA 4.0 授權。"
+          }
         }
       ],
       "photo": {
@@ -441,19 +553,61 @@
           "code": "29",
           "label": "金峯山寺",
           "lat": 34.3686111111,
-          "lon": 135.857777778
+          "lon": 135.857777778,
+          "photo": {
+            "url": "/photos/heritage-1142-kinpusenji-01.jpg",
+            "caption": "金峯山寺藏王堂正面，前方有石燈籠與石階。",
+            "alt": "奈良縣吉野金峯山寺藏王堂的陡峭屋頂與木柱，前方是石燈籠、石階和礫石地面。",
+            "author": "663highland",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kinpusenji_Yoshino_Nara02n4272.jpg",
+            "license": "CC BY 2.5",
+            "licenseUrl": "https://creativecommons.org/licenses/by/2.5/",
+            "width": 1280,
+            "height": 853,
+            "creditLine": "照片：金峯山寺藏王堂",
+            "creditUrl": "https://commons.wikimedia.org/wiki/File:Kinpusenji_Yoshino_Nara02n4272.jpg",
+            "attributionNote": "照片等比例縮小至 1280 × 853，保留原構圖。"
+          }
         },
         {
           "code": "30",
           "label": "熊野本宮大社",
           "lat": 33.84,
-          "lon": 135.773611111
+          "lon": 135.773611111,
+          "photo": {
+            "url": "/photos/heritage-1142-hongu-01.jpg",
+            "caption": "熊野本宮大社境內的社殿與參拜者。",
+            "alt": "和歌山縣熊野本宮大社的茅葺社殿，石階前有參拜者，後方是樹林。",
+            "author": "Tim Notari",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Inside_the_Kumano_Hongu_Taisha.jpg",
+            "license": "CC BY-SA 2.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+            "width": 1280,
+            "height": 960,
+            "creditLine": "照片：熊野本宮大社社殿",
+            "creditUrl": "https://commons.wikimedia.org/wiki/File:Inside_the_Kumano_Hongu_Taisha.jpg",
+            "attributionNote": "照片等比例縮小至 1280 × 960，保留原構圖；衍生版本依 CC BY-SA 2.0 授權。"
+          }
         },
         {
           "code": "24",
           "label": "熊野古道伊勢路（UNESCO 範圍代表點）",
           "lat": 33.8797222222,
-          "lon": 136.093055556
+          "lon": 136.093055556,
+          "photo": {
+            "url": "/photos/heritage-1142-iseroad-01.jpg",
+            "caption": "熊野古道伊勢路女鬼峠的林間步道，路旁有原木長椅與告示牌。",
+            "alt": "熊野古道伊勢路女鬼峠的土石步道，兩側是高樹，前景有原木長椅，右側有告示牌。",
+            "author": "Asset utilitist",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E7%86%8A%E9%87%8E%E5%8F%A4%E9%81%93%E4%BC%8A%E5%8B%A2%E8%B7%AF%E5%A5%B3%E9%AC%BC%E5%B3%A0_07.jpg",
+            "license": "CC0 1.0",
+            "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+            "width": 1280,
+            "height": 960,
+            "creditLine": "照片：熊野古道伊勢路女鬼峠",
+            "creditUrl": "https://commons.wikimedia.org/wiki/File:%E7%86%8A%E9%87%8E%E5%8F%A4%E9%81%93%E4%BC%8A%E5%8B%A2%E8%B7%AF%E5%A5%B3%E9%AC%BC%E5%B3%A0_07.jpg",
+            "attributionNote": "照片等比例縮小至 1280 × 960，保留原構圖。"
+          }
         }
       ],
       "inscriptionNote": "2004年正式列入；2016年記錄為小幅邊界修改，並非重大擴展或重新列入。",
@@ -555,7 +709,21 @@
           "code": "03",
           "label": "中尊寺",
           "lat": 39.0011111111,
-          "lon": 141.1077777778
+          "lon": 141.1077777778,
+          "photo": {
+            "url": "/photos/heritage-1277-chusonji-01.jpg",
+            "caption": "中尊寺金色堂的外覆堂，石階穿過杉林通向入口。",
+            "alt": "岩手縣平泉中尊寺金色堂外覆堂，白牆灰瓦，石階兩側是高大的杉樹。",
+            "author": "663highland",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:230728_Chusonji_Hiraizumi_Iwate_pref_Japan01s3.jpg",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "width": 1280,
+            "height": 853,
+            "creditLine": "照片：中尊寺金色堂外覆堂",
+            "creditUrl": "https://commons.wikimedia.org/wiki/File:230728_Chusonji_Hiraizumi_Iwate_pref_Japan01s3.jpg",
+            "attributionNote": "照片等比例縮小至 1280 × 853，保留原構圖；衍生版本依 CC BY-SA 4.0 授權。"
+          }
         },
         {
           "code": "03",
@@ -593,13 +761,41 @@
           "code": "13",
           "label": "母島已登錄島域及周邊礁石",
           "lat": 26.6669444444,
-          "lon": 142.1555555556
+          "lon": 142.1555555556,
+          "photo": {
+            "url": "/photos/heritage-1362-hahajima-01.jpg",
+            "caption": "從母島小富士向北望見的綠色山脊與海灣。",
+            "alt": "東京都小笠原村母島小富士向北的景色，前景是灌木覆蓋的山坡，遠處是海灣與山脊。",
+            "author": "Si-take.",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:View_from_Hahajima-Island_and_the_Minamizaki_Tokyo%2CJAPAN.jpg",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "width": 1024,
+            "height": 768,
+            "creditLine": "照片：母島小富士北望",
+            "creditUrl": "https://commons.wikimedia.org/wiki/File:View_from_Hahajima-Island_and_the_Minamizaki_Tokyo%2CJAPAN.jpg",
+            "attributionNote": "沒有修改；原圖 1024 × 768。衍生版本依 CC BY-SA 3.0 授權。"
+          }
         },
         {
           "code": "13",
           "label": "父島已登錄島域及周邊礁石",
           "lat": 27.07,
-          "lon": 142.2091666667
+          "lon": 142.2091666667,
+          "photo": {
+            "url": "/photos/heritage-1362-chichijima-01.jpg",
+            "caption": "父島全島的航空照片，可見海灣、森林山脊與周圍海域。",
+            "alt": "父島全島的彩色航空照片，島上有海灣與森林山脊，四周是海洋。",
+            "author": "国土地理院",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chichi_Jima_Island_Aerial_photograph.2014.jpg",
+            "license": "國土交通省・署名使用",
+            "licenseUrl": "https://commons.wikimedia.org/wiki/File:Chichi_Jima_Island_Aerial_photograph.2014.jpg#Licensing",
+            "width": 1280,
+            "height": 1625,
+            "creditLine": "Copyright © National Land Image Information (Color Aerial Photographs), Ministry of Land, Infrastructure, Transport and Tourism",
+            "creditUrl": "https://commons.wikimedia.org/wiki/File:Chichi_Jima_Island_Aerial_photograph.2014.jpg",
+            "attributionNote": "照片等比例縮小至 1280 × 1625，保留原構圖。"
+          }
         }
       ],
       "photo": {
@@ -633,19 +829,61 @@
           "code": "19",
           "label": "河口淺間神社",
           "lat": 35.5311111111,
-          "lon": 138.774722222
+          "lon": 138.774722222,
+          "photo": {
+            "url": "/photos/heritage-1418-kawaguchi-01.jpg",
+            "caption": "河口淺間神社的拜殿與掛著注連繩的大杉。",
+            "alt": "山梨縣富士河口湖町河口淺間神社拜殿，前景是掛著注連繩的大杉，旗杆上有日本國旗。",
+            "author": "Saigen Jiro",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kawaguchi-asama-jinja_haiden_and_sugi_(1).JPG",
+            "license": "CC0 1.0",
+            "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+            "width": 1280,
+            "height": 851,
+            "creditLine": "照片：河口淺間神社拜殿與大杉",
+            "creditUrl": "https://commons.wikimedia.org/wiki/File:Kawaguchi-asama-jinja_haiden_and_sugi_(1).JPG",
+            "attributionNote": "照片等比例縮小至 1280 × 851，保留原構圖。"
+          }
         },
         {
           "code": "22",
           "label": "富士山本宮淺間大社",
           "lat": 35.2275,
-          "lon": 138.61
+          "lon": 138.61,
+          "photo": {
+            "url": "/photos/heritage-1418-sengen-01.jpg",
+            "caption": "富士山本宮淺間大社的本殿，屋簷前有櫻花。",
+            "alt": "靜岡縣富士宮市富士山本宮淺間大社的朱漆本殿，前景有櫻花枝與紅色坐墊。",
+            "author": "わたり鳥",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fujinomiya_Hongu_Sengen_Taisha_Honden.jpg",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "width": 1280,
+            "height": 960,
+            "creditLine": "照片：富士山本宮淺間大社本殿",
+            "creditUrl": "https://commons.wikimedia.org/wiki/File:Fujinomiya_Hongu_Sengen_Taisha_Honden.jpg",
+            "attributionNote": "照片等比例縮小至 1280 × 960，保留原構圖；衍生版本依 CC BY-SA 3.0 授權。"
+          }
         },
         {
           "code": "22",
           "label": "三保松原",
           "lat": 34.9936111111,
-          "lon": 138.522777778
+          "lon": 138.522777778,
+          "photo": {
+            "url": "/photos/heritage-1418-miho-01.jpg",
+            "caption": "三保松原的松林與海岸，後方是積雪的富士山。",
+            "alt": "靜岡縣三保松原，松林沿沙灘延伸，海浪在前景，後方是積雪的富士山。",
+            "author": "xe zna",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E4%B8%89%E4%BF%9D%E3%81%AE%E6%9D%BE%E5%8E%9F%2C_Miho_no_matsubara_-_panoramio.jpg",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "width": 1280,
+            "height": 853,
+            "creditLine": "照片：三保松原與富士山",
+            "creditUrl": "https://commons.wikimedia.org/wiki/File:%E4%B8%89%E4%BF%9D%E3%81%AE%E6%9D%BE%E5%8E%9F%2C_Miho_no_matsubara_-_panoramio.jpg",
+            "attributionNote": "照片等比例縮小至 1280 × 853，保留原構圖；衍生版本依 CC BY-SA 3.0 授權。"
+          }
         }
       ],
       "photo": {
@@ -684,7 +922,21 @@
           "code": "10",
           "label": "荒船風穴",
           "lat": 36.2466666667,
-          "lon": 138.6352777778
+          "lon": 138.6352777778,
+          "photo": {
+            "url": "/photos/heritage-1449-arafune-01.jpg",
+            "caption": "荒船風穴的石砌冷藏庫遺構，位於杉林中。",
+            "alt": "群馬縣下仁田町荒船風穴，石砌冷藏庫牆垣留在杉林與草地之間。",
+            "author": "Qurren",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Arafune_Cold_Storage_1.jpg",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "width": 1280,
+            "height": 853,
+            "creditLine": "照片：荒船風穴",
+            "creditUrl": "https://commons.wikimedia.org/wiki/File:Arafune_Cold_Storage_1.jpg",
+            "attributionNote": "照片等比例縮小至 1280 × 853，保留原構圖；衍生版本依 CC BY-SA 4.0 授權。"
+          }
         }
       ],
       "photo": {
@@ -717,7 +969,21 @@
           "code": "03",
           "label": "橋野鐵礦山",
           "lat": 39.34386111,
-          "lon": 141.68241667
+          "lon": 141.68241667,
+          "photo": {
+            "url": "/photos/heritage-1484-hashino-01.jpg",
+            "caption": "橋野鐵礦山的石砌高爐遺構。",
+            "alt": "岩手縣釜石市橋野鐵礦山的石塊堆砌高爐遺構，周圍是草地與樹木。",
+            "author": "のりまき",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hashino-sanbankouroato.jpg",
+            "license": "CC BY 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+            "width": 1280,
+            "height": 960,
+            "creditLine": "照片：橋野鐵礦山高爐遺構",
+            "creditUrl": "https://commons.wikimedia.org/wiki/File:Hashino-sanbankouroato.jpg",
+            "attributionNote": "照片等比例縮小至 1280 × 960，保留原構圖。"
+          }
         },
         {
           "code": "22",
@@ -783,7 +1049,21 @@
           "code": "41",
           "label": "三重津海軍所跡",
           "lat": 33.2,
-          "lon": 130.3333333333
+          "lon": 130.3333333333,
+          "photo": {
+            "url": "/photos/heritage-1484-mietsu-01.jpg",
+            "caption": "三重津海軍所跡，河岸草地中的船渠遺構；前景解說牌標示早津江川。",
+            "alt": "佐賀市三重津海軍所跡，河岸草地中露出船渠石構，前景解說牌寫著早津江川。",
+            "author": "Pekachu",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mietsu_Naval_Dock_view_central.jpg",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "width": 1280,
+            "height": 960,
+            "creditLine": "照片：三重津海軍所跡",
+            "creditUrl": "https://commons.wikimedia.org/wiki/File:Mietsu_Naval_Dock_view_central.jpg",
+            "attributionNote": "照片等比例縮小至 1280 × 960，保留原構圖；衍生版本依 CC BY-SA 4.0 授權。"
+          }
         },
         {
           "code": "42",
@@ -809,7 +1089,21 @@
           "code": "43",
           "label": "三角西港",
           "lat": 32.6166666667,
-          "lon": 130.45
+          "lon": 130.45,
+          "photo": {
+            "url": "/photos/heritage-1484-misumi-01.jpg",
+            "caption": "三角西港的港灣與石砌岸壁，岸邊停著船隻。",
+            "alt": "熊本縣宇城市三角西港，石砌岸壁外停著漁船，後方是森林覆蓋的山坡與港邊房屋。",
+            "author": "MK Products",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Misumi-west_port_1.jpg",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "width": 800,
+            "height": 450,
+            "creditLine": "照片：三角西港",
+            "creditUrl": "https://commons.wikimedia.org/wiki/File:Misumi-west_port_1.jpg",
+            "attributionNote": "沒有修改；原圖 800 × 450。衍生版本依 CC BY-SA 3.0 授權。"
+          }
         },
         {
           "code": "46",
@@ -900,7 +1194,21 @@
           "code": "40",
           "label": "沖之島",
           "lat": 34.245,
-          "lon": 130.105555556
+          "lon": 130.105555556,
+          "photo": {
+            "url": "/photos/heritage-1535-okinoshima-01.jpg",
+            "caption": "沖之島的航空照片，島上有森林，一端有港灣。",
+            "alt": "福岡縣宗像市沖之島的彩色航空照片，島上覆蓋森林，一端有港灣，四周是海洋。",
+            "author": "Ministry of Land, Infrastructure, Transport and Tourism",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Okinoshima_aerial01.jpg",
+            "license": "國土交通省・署名使用",
+            "licenseUrl": "https://commons.wikimedia.org/wiki/File:Okinoshima_aerial01.jpg#Licensing",
+            "width": 1280,
+            "height": 1195,
+            "creditLine": "Copyright © National Land Image Information (Color Aerial Photographs), Ministry of Land, Infrastructure, Transport and Tourism",
+            "creditUrl": "https://commons.wikimedia.org/wiki/File:Okinoshima_aerial01.jpg",
+            "attributionNote": "照片等比例縮小至 1280 × 1195，保留原構圖。"
+          }
         },
         {
           "code": "40",
@@ -945,7 +1253,21 @@
           "code": "43",
           "label": "天草崎津村落",
           "lat": 32.3122222222,
-          "lon": 130.025833333
+          "lon": 130.025833333,
+          "photo": {
+            "url": "/photos/heritage-1495-sakitsu-01.jpg",
+            "caption": "天草崎津的教堂尖塔、瓦頂民居與港內漁船。",
+            "alt": "熊本縣天草市崎津，白色教堂尖塔立在瓦頂民居之間，港內停滿漁船，後方是綠山。",
+            "author": "Ubuhouse",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sakitsu.jpg",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "width": 1280,
+            "height": 853,
+            "creditLine": "照片：天草崎津教堂與港灣",
+            "creditUrl": "https://commons.wikimedia.org/wiki/File:Sakitsu.jpg",
+            "attributionNote": "照片等比例縮小至 1280 × 853，保留原構圖；衍生版本依 CC BY-SA 4.0 授權。"
+          }
         }
       ],
       "photo": {
@@ -984,7 +1306,21 @@
           "code": "27",
           "label": "應神天皇陵古墳及譽田丸山、二塚古墳",
           "lat": 34.5622194444,
-          "lon": 135.609441667
+          "lon": 135.609441667,
+          "photo": {
+            "url": "/photos/heritage-1593-ojin-01.jpg",
+            "caption": "從飛機上俯瞰應神天皇陵古墳（譽田御廟山古墳），樹林覆蓋的前方後圓墓丘被壕溝環繞。",
+            "alt": "大阪府羽曳野市應神天皇陵古墳的航空照片，前方後圓的林丘四周是壕溝，左側有飛機支柱。",
+            "author": "ブルーノ・プラス",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kondagobyoyama_Kofun_aerial_shoot.jpg",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "width": 1280,
+            "height": 720,
+            "creditLine": "照片：應神天皇陵古墳",
+            "creditUrl": "https://commons.wikimedia.org/wiki/File:Kondagobyoyama_Kofun_aerial_shoot.jpg",
+            "attributionNote": "照片等比例縮小至 1280 × 720，保留原構圖；衍生版本依 CC BY-SA 4.0 授權。"
+          }
         }
       ],
       "inscriptionNote": "2019年正式列入；2023年記錄為小幅邊界修改，並非重大擴展或重新列入。",
@@ -1023,25 +1359,81 @@
           "code": "46",
           "label": "奄美大島已登錄森林區",
           "lat": 28.2791555556,
-          "lon": 129.3783
+          "lon": 129.3783,
+          "photo": {
+            "url": "/photos/heritage-1574-amami-01.jpg",
+            "caption": "奄美大島的衛星照片，可見整座島的綠色山地與周圍海域。",
+            "alt": "從太空拍攝的奄美大島，島上是綠色山地，周圍是海洋，西南方有較小島嶼。",
+            "author": "Image Science and Analysis Laboratory, NASA-Johnson Space Center",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Amami_Oshima_ISS019.jpg",
+            "license": "Public domain",
+            "licenseUrl": "https://commons.wikimedia.org/wiki/File:Amami_Oshima_ISS019.jpg#Licensing",
+            "width": 1280,
+            "height": 1109,
+            "creditLine": "照片：奄美大島（NASA ISS019-E-12520）",
+            "creditUrl": "https://commons.wikimedia.org/wiki/File:Amami_Oshima_ISS019.jpg",
+            "attributionNote": "照片等比例縮小至 1280 × 1109，保留原構圖。"
+          }
         },
         {
           "code": "46",
           "label": "德之島已登錄森林區（南部）",
           "lat": 27.7633694444,
-          "lon": 128.967211111
+          "lon": 128.967211111,
+          "photo": {
+            "url": "/photos/heritage-1574-tokunoshima-01.jpg",
+            "caption": "從飛機上拍攝的德之島全島，島嶼四周是海洋，部分陸地被雲遮住。",
+            "alt": "從飛機上拍攝的德之島全島，藍色海洋環繞整座島，雲層遮住部分陸地。",
+            "author": "Opqr",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tokunoshima_zenkei.jpg",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "width": 1280,
+            "height": 960,
+            "creditLine": "照片：德之島全島",
+            "creditUrl": "https://commons.wikimedia.org/wiki/File:Tokunoshima_zenkei.jpg",
+            "attributionNote": "照片等比例縮小至 1280 × 960，保留原構圖；衍生版本依 CC BY-SA 3.0 授權。"
+          }
         },
         {
           "code": "46",
           "label": "德之島已登錄森林區（北部）",
           "lat": 27.8634416667,
-          "lon": 128.929497222
+          "lon": 128.929497222,
+          "photo": {
+            "url": "/photos/heritage-1574-tokunoshima-01.jpg",
+            "caption": "從飛機上拍攝的德之島全島，島嶼四周是海洋，部分陸地被雲遮住。",
+            "alt": "從飛機上拍攝的德之島全島，藍色海洋環繞整座島，雲層遮住部分陸地。",
+            "author": "Opqr",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tokunoshima_zenkei.jpg",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "width": 1280,
+            "height": 960,
+            "creditLine": "照片：德之島全島",
+            "creditUrl": "https://commons.wikimedia.org/wiki/File:Tokunoshima_zenkei.jpg",
+            "attributionNote": "照片等比例縮小至 1280 × 960，保留原構圖；衍生版本依 CC BY-SA 3.0 授權。"
+          }
         },
         {
           "code": "47",
           "label": "沖繩島北部已登錄森林區",
           "lat": 26.7247805556,
-          "lon": 128.220105556
+          "lon": 128.220105556,
+          "photo": {
+            "url": "/photos/heritage-1574-yonaha-01.jpg",
+            "caption": "沖繩島北部的與那霸岳，從山原發現之森望見森林覆蓋的山脊。",
+            "alt": "沖繩島北部與那霸岳的森林山脊，從山原發現之森望去，前景有金屬屋頂。",
+            "author": "Kugel",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mount_Yonaha_at_east_201911_01.JPG",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "width": 1280,
+            "height": 853,
+            "creditLine": "照片：沖繩島北部與那霸岳",
+            "creditUrl": "https://commons.wikimedia.org/wiki/File:Mount_Yonaha_at_east_201911_01.JPG",
+            "attributionNote": "照片等比例縮小至 1280 × 853，保留原構圖；衍生版本依 CC BY-SA 4.0 授權。"
+          }
         }
       ],
       "photo": {
@@ -1087,13 +1479,41 @@
           "code": "03",
           "label": "御所野遺跡",
           "lat": 40.1980555555,
-          "lon": 141.305833333
+          "lon": 141.305833333,
+          "photo": {
+            "url": "/photos/heritage-1632-goshono-01.jpg",
+            "caption": "御所野遺跡復原的高床倉庫，茅草屋頂與木梯。",
+            "alt": "岩手縣一戶町御所野遺跡復原的高床倉庫，以木柱架起，茅草屋頂旁有木梯。",
+            "author": "小池 隆",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E5%BE%A1%E6%89%80%E9%87%8E%E9%81%BA%E8%B7%A1%E3%81%AE%E9%AB%98%E5%BA%8A%E5%80%89%E5%BA%AB.jpg",
+            "license": "CC BY 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+            "width": 1280,
+            "height": 853,
+            "creditLine": "照片：御所野遺跡高床倉庫",
+            "creditUrl": "https://commons.wikimedia.org/wiki/File:%E5%BE%A1%E6%89%80%E9%87%8E%E9%81%BA%E8%B7%A1%E3%81%AE%E9%AB%98%E5%BA%8A%E5%80%89%E5%BA%AB.jpg",
+            "attributionNote": "照片等比例縮小至 1280 × 853，保留原構圖。"
+          }
         },
         {
           "code": "05",
           "label": "伊勢堂岱遺跡",
           "lat": 40.2030555556,
-          "lon": 140.346666667
+          "lon": 140.346666667,
+          "photo": {
+            "url": "/photos/heritage-1632-isedotai-01.jpg",
+            "caption": "伊勢堂岱遺跡的環狀列石與木柱。",
+            "alt": "秋田縣北秋田市伊勢堂岱遺跡，地面排列石塊與木柱，後方是樹木與遠山。",
+            "author": "Wc018",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Isedotai_Site_2021b.jpg",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "width": 1280,
+            "height": 853,
+            "creditLine": "照片：伊勢堂岱遺跡",
+            "creditUrl": "https://commons.wikimedia.org/wiki/File:Isedotai_Site_2021b.jpg",
+            "attributionNote": "照片等比例縮小至 1280 × 853，保留原構圖；衍生版本依 CC BY-SA 4.0 授權。"
+          }
         }
       ],
       "photo": {
@@ -1125,7 +1545,21 @@
           "code": "15",
           "label": "西三川砂金山",
           "lat": 37.9097222222,
-          "lon": 138.325277778
+          "lon": 138.325277778,
+          "photo": {
+            "url": "/photos/heritage-1698-nishimikawa-01.jpg",
+            "caption": "西三川村落的稻田與民居，望向昔日砂金山所在的虎丸山。",
+            "alt": "新潟縣佐渡市西三川村落，黃色稻田與木造民居，遠方是昔日砂金山所在的虎丸山。",
+            "author": "Indiana jo",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E8%A5%BF%E4%B8%89%E5%B7%9D_01.jpg",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "width": 1280,
+            "height": 960,
+            "creditLine": "照片：西三川村落望向虎丸山",
+            "creditUrl": "https://commons.wikimedia.org/wiki/File:%E8%A5%BF%E4%B8%89%E5%B7%9D_01.jpg",
+            "attributionNote": "照片等比例縮小至 1280 × 960，保留原構圖；衍生版本依 CC BY-SA 4.0 授權。"
+          }
         },
         {
           "code": "15",
@@ -1137,7 +1571,21 @@
           "code": "15",
           "label": "相川鶴子金銀礦：鶴子地區",
           "lat": 38.0261111111,
-          "lon": 138.265833333
+          "lon": 138.265833333,
+          "photo": {
+            "url": "/photos/heritage-1698-tsurushi-01.jpg",
+            "caption": "鶴子地區的代官所遺址，前景告示寫著鶴子銀山。",
+            "alt": "新潟縣佐渡市鶴子銀山代官屋敷跡，林間土丘前的告示寫著鶴子銀山。",
+            "author": "Indiana jo",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E9%B6%B4%E5%AD%90%E9%8A%80%E5%B1%B1_02.jpg",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "width": 1280,
+            "height": 960,
+            "creditLine": "照片：鶴子銀山代官所遺址",
+            "creditUrl": "https://commons.wikimedia.org/wiki/File:%E9%B6%B4%E5%AD%90%E9%8A%80%E5%B1%B1_02.jpg",
+            "attributionNote": "照片等比例縮小至 1280 × 960，保留原構圖；衍生版本依 CC BY-SA 4.0 授權。"
+          }
         }
       ],
       "photo": {
@@ -1171,7 +1619,21 @@
           "code": "29",
           "label": "飛鳥宮跡",
           "lat": 34.4719444445,
-          "lon": 135.820277778
+          "lon": 135.820277778,
+          "photo": {
+            "url": "/photos/heritage-1757-asuka-01.jpg",
+            "caption": "飛鳥宮跡的石鋪遺構，後方是田地與民居。",
+            "alt": "奈良縣明日香村飛鳥宮跡的石鋪地面，後方有田地、民居與小山。",
+            "author": "Saigen Jiro",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Asuka_Palace_Ruins%2C_gaikan.jpg",
+            "license": "CC0 1.0",
+            "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+            "width": 1280,
+            "height": 851,
+            "creditLine": "照片：飛鳥宮跡石鋪遺構",
+            "creditUrl": "https://commons.wikimedia.org/wiki/File:Asuka_Palace_Ruins%2C_gaikan.jpg",
+            "attributionNote": "照片等比例縮小至 1280 × 851，保留原構圖。"
+          }
         },
         {
           "code": "29",

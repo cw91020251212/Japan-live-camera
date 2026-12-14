@@ -173,30 +173,32 @@ describe('nationwide heritage interaction',()=>{
     }
     expect(getPlaceLocation('heritage-site:1484','明治日本工業革命遺產')).toMatchObject({latitude:39.3166666667,longitude:141.6666666667});
   });
-  it('keeps the Hashima photo as a clearly labelled series overview while the Hagi photo stays component-specific',()=>{
-    const site=HERITAGE_DATA.sites.find(item=>item.id==='1484')!,hagi=site.places.find(place=>place.label==='萩反射爐')!;
+  it('keeps the Hashima photo as the site overview while Hashino and Hagi stay component-specific',()=>{
+    const site=HERITAGE_DATA.sites.find(item=>item.id==='1484')!,hagi=site.places.find(place=>place.label==='萩反射爐')!,hashinoPlace=site.places.find(place=>place.label==='橋野鐵礦山')!;
     expect(site.photo?.sourceUrl).toContain('File:Gunkanjima.jpg');
     expect(site.photo?.creditLine).toBe('照片：端島（通稱軍艦島）');
     expect(hagi.photo?.caption).toContain('萩反射爐');
+    expect(hashinoPlace.photo?.url).toBe('/photos/heritage-1484-hashino-01.jpg');
+    expect(hashinoPlace.photo?.caption).toContain('橋野鐵礦山');
     mountHeritage(root,new URLSearchParams('site=1484&pref=03&place=0'),HERITAGE_DATA);
     const article=root.querySelector<HTMLElement>('.wh-detail')!,overview=article.querySelector<HTMLImageElement>('.wh-photo img')!;
-    expect(overview.getAttribute('src')).toContain('/photos/article-42-f33f2a9ef6e1.webp');
-    expect(article.querySelector('.wh-photo-credit-line')?.textContent).toBe('照片：端島（通稱軍艦島）');
+    expect(overview.getAttribute('src')).toContain('/photos/heritage-1484-hashino-01.jpg');
+    expect(overview.getAttribute('src')).not.toContain('article-42-f33f2a9ef6e1.webp');
+    expect(article.querySelector('.wh-photo-credit-line')?.textContent).toBe('照片：橋野鐵礦山高爐遺構');
     const hashino=state.markers.find(item=>item.options.title.includes('橋野鐵礦山'))!;
-    expect(hashino.popupContent).toContain('article-42-f33f2a9ef6e1.webp');
-    expect(hashino.popupContent).toContain('<p class="wh-popup-photo-caption">照片：端島（通稱軍艦島）</p>');
+    expect(hashino.popupContent).toContain('heritage-1484-hashino-01.jpg');
+    expect(hashino.popupContent).not.toContain('article-42-f33f2a9ef6e1.webp');
+    expect(hashino.popupContent).toContain('<p class="wh-popup-photo-caption">照片：橋野鐵礦山高爐遺構</p>');
   });
-  it('gives verified Meiji components their own photos and leaves the other site 1484 components on the Hashima overview',()=>{
+  it('gives verified Meiji components their own photos and keeps the Hashima photo as the site overview',()=>{
     const replacements=[
+      {number:'#33',label:'橋野鐵礦山',lat:39.34386111,lon:141.68241667,file:'heritage-1484-hashino-01.jpg',source:'File:Hashino-sanbankouroato.jpg',credit:'照片：橋野鐵礦山高爐遺構'},
       {number:'#34',label:'韮山反射爐',lat:35.03936111,lon:138.96202778,file:'heritage-1484-nirayama-01.jpg',source:'File:Nirayama_Reverberatory_Furnaces.jpg',credit:'照片：韮山反射爐'},
       {number:'#36',label:'官營八幡製鐵所',lat:33.8666666667,lon:130.8,file:'heritage-1484-yawata-01.jpg',source:'File:%E5%85%AB%E5%B9%A1%E8%A3%BD%E9%90%B5%E6%89%80_%E4%BF%AE%E7%B9%95%E5%B7%A5%E5%A0%B4.jpg',credit:'照片：官營八幡製鐵所修繕工場'},
+      {number:'#37',label:'三重津海軍所跡',lat:33.2,lon:130.3333333333,file:'heritage-1484-mietsu-01.jpg',source:'File:Mietsu_Naval_Dock_view_central.jpg',credit:'照片：三重津海軍所跡'},
       {number:'#38',label:'舊哥拉巴住宅',lat:32.7333333333,lon:129.8666666667,file:'heritage-1484-glover-01.jpg',source:'File:Inside_of_former_Glover_house_-_panoramio.jpg',credit:'照片：舊哥拉巴住宅客用寢室'},
+      {number:'#39',label:'三角西港',lat:32.6166666667,lon:130.45,file:'heritage-1484-misumi-01.jpg',source:'File:Misumi-west_port_1.jpg',credit:'照片：三角西港'},
       {number:'#40',label:'舊集成館',lat:31.61722222,lon:130.57694444,file:'heritage-1484-shuseikan-01.jpg',source:'File:Shoko_Shuseikan.jpg',credit:'照片：尚古集成館'},
-    ];
-    const stillHashima=[
-      {number:'#33',label:'橋野鐵礦山',lat:39.34386111,lon:141.68241667},
-      {number:'#37',label:'三重津海軍所跡',lat:33.2,lon:130.3333333333},
-      {number:'#39',label:'三角西港',lat:32.6166666667,lon:130.45},
     ];
     const site=HERITAGE_DATA.sites.find(item=>item.id==='1484')!;
     const rawSite=(heritageRaw.sites as {id:string;places:{label:string;lat:number;lon:number;photo?:{url:string;sourceUrl:string;creditLine?:string}}[]}[]).find(item=>item.id==='1484')!;
@@ -224,20 +226,9 @@ describe('nationwide heritage interaction',()=>{
       expect(marker.point).toEqual([item.lat,item.lon]);
     }
     expect(site.places.find(place=>place.label==='萩反射爐')?.photo?.url).toBe('/photos/heritage-1484-hagi-01.jpg');
-    for(const item of stillHashima){
-      const index=site.places.findIndex(place=>place.label===item.label);
-      const place=site.places[index],raw=rawSite.places.find(candidate=>candidate.label===item.label)!;
-      expect(numbers.get(`1484:${index}`)).toBe(item.number.slice(1));
-      expect(place).toMatchObject({lat:item.lat,lon:item.lon});
-      expect(raw).toMatchObject({lat:item.lat,lon:item.lon});
-      expect(place.photo).toBeUndefined();
-      expect(raw.photo).toBeUndefined();
-      mountHeritage(root,new URLSearchParams(`site=1484&pref=${place.code}&place=${index}`),HERITAGE_DATA);
-      const image=root.querySelector<HTMLImageElement>('.wh-detail .wh-photo img')!;
-      expect(image.getAttribute('src')).toContain('/photos/article-42-f33f2a9ef6e1.webp');
-      expect(root.querySelector('.wh-photo-credit-line')?.textContent).toBe('照片：端島（通稱軍艦島）');
-    }
+    expect(site.places.every(place=>place.photo&&!place.photo.url.includes('article-42'))).toBe(true);
     expect(site.photo?.sourceUrl).toContain('File:Gunkanjima.jpg');
+    expect(site.photo?.creditLine).toBe('照片：端島（通稱軍艦島）');
   });
   it('pairs every real map pin number with its named component in the side directory',()=>{
     mountHeritage(root,new URLSearchParams(),HERITAGE_DATA);
