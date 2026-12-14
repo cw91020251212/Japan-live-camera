@@ -66,6 +66,17 @@ const holdoutPageUrls = [
   "https://www.youtube.com/watch?v=MrZqaRKs7NY",
   "https://www.youtube.com/watch?v=Vj7Wk8up4aI",
   "https://www.youtube.com/watch?v=q8CKL80CHsk",
+  // 與 HBC 新千歲共用舊座標；只改 HBC 安裝點，JAL／STV 保持原樣
+  "https://weather.jal.co.jp/livecam/spot.html?camid=410000156",
+  "https://www.stv.jp/webcam/shinchitose/index.html",
+  "https://www.stv.jp/webcam/shinchitose2/index.html",
+  // 與京都塔影片共用舊座標的另一支森信三郎商舗東本願寺影片
+  "https://www.youtube.com/watch?v=aT3saBHTTyE",
+  // 與日勝峠共用舊座標的中山峠
+  "https://www.hbc.co.jp/info-cam/nakayama.html",
+  // 與藻岩山、河口湖站前共用舊座標的其他記錄
+  "https://www.youtube.com/watch?v=GpUEzSGuxLQ",
+  "https://www.fuefuki-kanko.jp/livecam/",
 ];
 
 const sharedOldCoordinates = new Map<string, [number, number]>([
@@ -78,6 +89,13 @@ const sharedOldCoordinates = new Map<string, [number, number]>([
   ["https://www.youtube.com/watch?v=Vsoox52rygw", [36.065244, 136.221791]],
   ["https://www.youtube.com/watch?v=acLJEotPVJc", [36.065244, 136.221791]],
   ["https://www.youtube.com/watch?v=ejnUvdMmcbk", [36.065244, 136.221791]],
+  ["https://weather.jal.co.jp/livecam/spot.html?camid=410000156", [42.783915, 141.695934]],
+  ["https://www.stv.jp/webcam/shinchitose/index.html", [42.783915, 141.695934]],
+  ["https://www.stv.jp/webcam/shinchitose2/index.html", [42.783915, 141.695934]],
+  ["https://www.youtube.com/watch?v=aT3saBHTTyE", [35.021279, 135.755635]],
+  ["https://www.hbc.co.jp/info-cam/nakayama.html", [42.795439, 140.934532]],
+  ["https://www.youtube.com/watch?v=GpUEzSGuxLQ", [43.061972, 141.354374]],
+  ["https://www.fuefuki-kanko.jp/livecam/", [35.663935, 138.568379]],
 ]);
 
 const approvedBatchOriginalLocations: Record<string, { latitude: number; longitude: number; place: string }> = {
@@ -146,6 +164,41 @@ const approvedBatchOriginalLocations: Record<string, { latitude: number; longitu
     longitude: 136.221791,
     place: "南越前町河野地区の海",
   },
+  "https://www.hbc.co.jp/info-cam/shinchitose.html": {
+    latitude: 42.783915,
+    longitude: 141.695934,
+    place: "新千歳空港",
+  },
+  "https://www.youtube.com/watch?v=IQKJPxjnjUw": {
+    latitude: 35.021279,
+    longitude: 135.755635,
+    place: "京都タワー",
+  },
+  "https://www.hbc.co.jp/info-cam/sekihoku.html": {
+    latitude: 43.847128,
+    longitude: 142.770459,
+    place: "石北峠",
+  },
+  "https://www.hbc.co.jp/info-cam/nissyo.html": {
+    latitude: 42.795439,
+    longitude: 140.934532,
+    place: "日勝峠9合目",
+  },
+  "https://www.youtube.com/watch?v=_AzhRg67CCk": {
+    latitude: 43.061972,
+    longitude: 141.354374,
+    place: "藻岩山",
+  },
+  "https://www.youtube.com/watch?v=kYK9J6KNz0M": {
+    latitude: 35.663935,
+    longitude: 138.568379,
+    place: "河口湖駅",
+  },
+  "https://www.youtube.com/watch?v=6yBclgTId0w": {
+    latitude: 34.7752055,
+    longitude: 138.0113284,
+    place: "掛川城 天守閣",
+  },
 };
 
 describe("catalog", () => {
@@ -182,9 +235,9 @@ describe("catalog", () => {
     expect(next.cameras.map((camera) => camera.pageUrl)).toEqual([existing.pageUrl, extra.pageUrl]);
   });
 
-  it("contains 20 sourced overrides and maps the four eighth-batch records by full page URL", () => {
-    expect(locationOverrides).toHaveLength(20);
-    expect(new Set(locationOverrides.map((override) => override.pageUrl)).size).toBe(20);
+  it("contains the sourced overrides and maps the four eighth-batch records by full page URL", () => {
+    expect(locationOverrides).toHaveLength(27);
+    expect(new Set(locationOverrides.map((override) => override.pageUrl)).size).toBe(locationOverrides.length);
     expect(locationOverrides.every((override) => override.place.includes("代表點") && override.sources.length > 0)).toBe(true);
 
     const eighthBatchExpected = [

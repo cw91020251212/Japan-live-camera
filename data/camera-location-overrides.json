@@ -253,5 +253,97 @@
       "https://livecamera.fujiyamasan.com/mie-toba-marine-terminal.html",
       "https://www.navitime.co.jp/poi?spot=02301-4400049"
     ]
+  },
+  {
+    "pageUrl": "https://www.hbc.co.jp/info-cam/shinchitose.html",
+    "latitude": 42.790486,
+    "longitude": 141.69934,
+    "place": "セイコーエプソン千歳事業所（設施代表點；相機在工廠樓頂，非精確屋頂測點）",
+    "pointType": "facility-representative",
+    "reason": "HBC明示這支相機設在千歲市美々的精工愛普生千歲事業所工廠樓頂，拍攝的是機場滑走路與航廈。原 pin 距該事業所約 0.782 公里。座標採用 NAVITIME 公布的事業所代表點，不是屋頂精確測點。同座標的 JAL／STV 新千歲記錄未改。",
+    "sources": [
+      "https://www.hbc.co.jp/info-cam/shinchitose.html",
+      "https://corporate.epson/ja/about/network/",
+      "https://www.navitime.co.jp/poi?spot=00011-010160836"
+    ]
+  },
+  {
+    "pageUrl": "https://www.youtube.com/watch?v=IQKJPxjnjUw",
+    "latitude": 34.990208,
+    "longitude": 135.760712,
+    "place": "森信三郎商舗（地址代表點；京都塔是被攝主體，非屋頂精確測點）",
+    "pointType": "facility-representative",
+    "reason": "目錄標題寫明由森信三郎商舗直播京都塔。營運方公布店鋪在京都市下京區橘町78、東本願寺對面。地理院地址檢索給出該番地代表點。原 pin 距京都塔約 3.761 公里，距店鋪地址點約 3.486 公里。影片目前為私人，未看到畫面。同座標的東本願寺另一支影片未改。",
+    "sources": [
+      "https://www.youtube.com/watch?v=IQKJPxjnjUw",
+      "https://butsuguya.com/about/",
+      "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E4%BA%AC%E9%83%BD%E5%B8%82%E4%B8%8B%E4%BA%AC%E5%8C%BA%E6%A9%98%E7%94%BA78"
+    ]
+  },
+  {
+    "pageUrl": "https://www.hbc.co.jp/info-cam/sekihoku.html",
+    "latitude": 43.6534444,
+    "longitude": 143.1606667,
+    "place": "石北峠頂上上川側（營運方頁面地圖代表點；非精確相機測點）",
+    "pointType": "facility-representative",
+    "reason": "已查看 HBC 即時畫面，疊字為國道39號89.7kp石北峠頂上上川側、上川町大學平下行。頁面嵌入地圖針為43°39'12.4\"N 143°09'38.4\"E。地理院石北峠地名點距此約313米，原 pin 距此約38.0公里。同頁氣象 XML 的座標距此地圖針約1公里，未採用。",
+    "sources": [
+      "https://www.hbc.co.jp/info-cam/sekihoku.html",
+      "https://www.hbc.co.jp/weather/roadcamera/current/picture/970000000290.jpg",
+      "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E7%9F%B3%E5%8C%97%E5%B3%A0"
+    ]
+  },
+  {
+    "pageUrl": "https://www.hbc.co.jp/info-cam/nissyo.html",
+    "latitude": 42.9701389,
+    "longitude": 142.7548889,
+    "place": "日勝峠9合目（營運方頁面地圖代表點；非精確相機測點）",
+    "pointType": "facility-representative",
+    "reason": "HBC 日勝峠頁面當時顯示調整中，沒有可辨路面畫面。頁面嵌入地圖針為42°58'12.5\"N 142°45'17.6\"E，與獨立目錄所載日勝峠9合目位置約差17米。原 pin 距此地圖針約149.6公里，且與中山峠共用，中山峠未改。同頁氣象 XML 座標距此地圖針約2.6公里，未採用。",
+    "sources": [
+      "https://www.hbc.co.jp/info-cam/nissyo.html",
+      "https://www.hbc.co.jp/weather/roadcamera/current/picture/970000000890.jpg",
+      "https://dokodemolive.com/camera/mlit-road-8113E0012B"
+    ]
+  },
+  {
+    "pageUrl": "https://www.youtube.com/watch?v=_AzhRg67CCk",
+    "latitude": 43.022225,
+    "longitude": 141.322103,
+    "place": "藻岩山山頂（地理院山名代表點；展望台相機非精確安裝測點）",
+    "pointType": "facility-representative",
+    "reason": "營運方網站說明山頂展望台有直播鏡頭。指定影片目前無法播放，頁面改連到頻道直播，未看到畫面。地理院札幌「藻岩山」山名點距原 pin 約 5.139 公里。座標是山名代表點，不是展望台設備的精確測點。同座標的另一支未命名直播未改。",
+    "sources": [
+      "https://www.youtube.com/watch?v=_AzhRg67CCk",
+      "https://mt-moiwa.jp/",
+      "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E8%97%BB%E5%B2%A9%E5%B1%B1"
+    ]
+  },
+  {
+    "pageUrl": "https://www.youtube.com/watch?v=kYK9J6KNz0M",
+    "latitude": 35.499073,
+    "longitude": 138.768158,
+    "place": "富士観光開発本社ビル（船津3633番地代表點；站前大樓，非精確相機測點）",
+    "pointType": "facility-representative",
+    "reason": "富士観光開發寫明河口湖站前相機設於本社大樓，並在接駁頁寫明該大樓為富士河口湖町船津3633-1。地理院地址檢索的船津3633番地代表點距原 pin 約 25.7 公里。指定影片目前無法播放；營運方頁面現時嵌入的是另一支影片。同座標的其他富士山記錄未改。",
+    "sources": [
+      "https://www.youtube.com/watch?v=kYK9J6KNz0M",
+      "https://www.fuji-net.co.jp/report/cat-view-camera/2403/",
+      "https://www.fuji-net.co.jp/report/cat-tourism-event/3183/",
+      "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E5%AF%8C%E5%A3%AB%E6%B2%B3%E5%8F%A3%E6%B9%96%E7%94%BA%E8%88%B9%E6%B4%A53633"
+    ]
+  },
+  {
+    "pageUrl": "https://www.youtube.com/watch?v=6yBclgTId0w",
+    "latitude": 34.7751871,
+    "longitude": 138.0139371,
+    "place": "掛川城天守閣（OSM天守代表點；相機在最上階南窗，非設備精確測點）",
+    "pointType": "facility-representative",
+    "reason": "掛川觀光資訊寫明鏡頭在天守閣最上階南側窗戶。已查看該影片的 YouTube 靜態封面，是從高處俯瞰城下夜景，不是連續直播。OSM 節點「掛川城天守閣」距原 pin 約 238 米；原 pin 反查落在城西一丁目的道路上。所用座標是天守代表點，不是南窗設備的精確測點。",
+    "sources": [
+      "https://www.youtube.com/watch?v=6yBclgTId0w",
+      "https://www.kakegawa-kankou.com/news/14336/",
+      "https://www.openstreetmap.org/node/4144262378"
+    ]
   }
 ]
