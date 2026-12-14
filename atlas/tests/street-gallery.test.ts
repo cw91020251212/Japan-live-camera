@@ -61,10 +61,11 @@ beforeEach(() => {
   document.body.innerHTML = `<section class="hero-scene">
     <div class="hero-picture" aria-hidden="true"></div>
     <span class="photo-place"><svg></svg><span></span></span>
-    <span class="photo-note">參考攝影・<span class="gallery-season-caption"></span>非即時影像 <span class="gallery-count-mobile"></span></span>
+    <span class="gallery-season-caption" hidden aria-hidden="true"></span>
+    <span class="gallery-count-mobile" hidden aria-hidden="true"></span>
     <div class="photo-switch"><button data-shift="-1"><svg></svg></button><span aria-live="polite"><b></b>/<span class="photo-total"></span></span><button data-shift="1"><svg></svg></button></div>
     <select data-gallery-season><option value="all">四季漫遊</option><option value="spring">春</option><option value="summer">夏</option><option value="autumn">秋</option><option value="winter">冬</option><option value="fuji">富士山</option></select>
-    <button data-gallery-toggle><svg></svg><span data-gallery-state></span></button>
+    <button data-gallery-toggle><svg><path class="gallery-toggle-play"></path><path class="gallery-toggle-pause"></path></svg></button>
     <span class="external-state" data-gallery-state></span>
   </section>`;
   scene = document.querySelector('section')!;
@@ -90,7 +91,7 @@ describe('street photography carousel', () => {
     expect(picture.style.getPropertyValue('--hero-mobile')).toContain('hero-honcho-sm.webp');
     expect(picture.style.backgroundPosition).toBe('50% 54%');
     expect(scene.querySelector('.gallery-count-mobile')!.textContent).toBe('02/07');
-    expect(scene.querySelector('.photo-note')!.textContent).toContain('非即時影像');
+    expect(scene.querySelector('.photo-note')).toBeNull();
   });
   it('advances after 7.8 seconds, not before, and wraps in both directions', () => {
     mountStreetGallery(scene);
@@ -111,12 +112,12 @@ describe('street photography carousel', () => {
     next();
     expect(clicked).toHaveBeenCalledOnce();
     expect(scene.dataset.galleryPlaying).toBe('false');
-    expect(scene.querySelector('[data-gallery-toggle] [data-gallery-state]')!.textContent).toBe('播放');
+    expect(scene.querySelector<HTMLButtonElement>('[data-gallery-toggle]')!.dataset.galleryAction).toBe('play');
     vi.advanceTimersByTime(STREET_GALLERY_INTERVAL_MS * 3);
     expect(current()).toBe('02');
     toggle();
     expect(scene.querySelector('[data-gallery-toggle]')!.getAttribute('aria-label')).toBe('暫停輪播');
-    expect(scene.querySelector('[data-gallery-toggle] [data-gallery-state]')!.textContent).toBe('暫停');
+    expect(scene.querySelector<HTMLButtonElement>('[data-gallery-toggle]')!.dataset.galleryAction).toBe('pause');
     vi.advanceTimersByTime(STREET_GALLERY_INTERVAL_MS);
     expect(current()).toBe('03');
     toggle();
@@ -168,7 +169,7 @@ describe('street photography carousel', () => {
     setReduced(true);
     mountStreetGallery(scene);
     expect(vi.getTimerCount()).toBe(0);
-    expect(scene.querySelector('[data-gallery-toggle] [data-gallery-state]')!.textContent).toBe('播放');
+    expect(scene.querySelector<HTMLButtonElement>('[data-gallery-toggle]')!.dataset.galleryAction).toBe('play');
     toggle();
     vi.advanceTimersByTime(STREET_GALLERY_INTERVAL_MS);
     expect(current()).toBe('02');

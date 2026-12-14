@@ -53,7 +53,10 @@ describe('homepage reading and keyboard access', () => {
     expect(root.querySelectorAll('.regional .prefecture-list a')).toHaveLength(7);
     expect(root.querySelector('.regional')?.getAttribute('aria-labelledby')).toBe('regions');
     expect(root.querySelector('.map-banner')).toBeNull();
-    expect(root.querySelector('.photo-note')?.textContent).toContain('非即時影像');
+    expect(root.querySelector('.photo-note')).toBeNull();
+    expect(root.querySelector('.gallery-disclosure svg path')).not.toBeNull();
+    expect(root.querySelector('.gallery-play-toggle .gallery-toggle-play')).not.toBeNull();
+    expect(root.querySelector('.gallery-play-toggle .gallery-toggle-pause')).not.toBeNull();
   });
 
   it('houses every gallery control in the caption after the picture, never on the image', () => {

@@ -174,7 +174,7 @@
 .home-main .photo-description { flex: 1 1 16rem; min-width: 0; }
 .home-main .photo-place { display: flex; gap: .4rem; font-size: 1rem; letter-spacing: 0; line-height: 1.6; }
 .home-main .photo-place span { overflow-wrap: anywhere; }
-.home-main .photo-note { display: block; margin-top: .2rem; color: #e2e9e0; font-size: .9rem; }
+.home-main .gallery-season-caption[hidden] { display: none !important; }
 .home-main .photo-switch { border: 0; padding: 0; gap: .5rem; }
 .home-main .photo-switch > span { font-weight: 600; font-family: inherit; font-size: 1rem; line-height: 1.5; letter-spacing: 0; color: #fff; }
 .home-main .photo-switch button {
@@ -402,14 +402,18 @@ html[data-reading-size='xl'] .home-main .region-grid.list-mode { grid-template-c
   .home-main .hero-scene { display: block; border-radius: .6rem .6rem 0 0; }
   .home-main .hero-picture { height: clamp(178px, 55vw, 345px); }
   .home-main .hero-caption { padding: .15rem .58rem; background: #f1f1e9; color: #252b25; }
-  .home-main .photo-description { grid-column: 1; grid-row: 1; justify-content: flex-start; padding: 0; gap: 0 .4rem; }
-  .home-main .gallery-summary { grid-column: 2; grid-row: 1; border: 0; }
-  .home-main .gallery-disclosure { display: inline-block; text-decoration: underline; text-underline-offset: .15rem; }
+  .home-main .photo-description { grid-column: 1; grid-row: 1; justify-content: flex-start; align-items: center; padding: 0; gap: 0 .4rem; }
+  .home-main .gallery-summary { grid-column: 2; grid-row: 1; display: flex; align-items: center; gap: .08rem; border: 0; }
+  .home-main .gallery-disclosure { display: inline-grid; place-items: center; text-decoration: none; }
+  .home-main .gallery-summary button { display: grid; place-items: center; width: 44px; height: 44px; min-width: 44px; padding: 0; border: 0; border-radius: .2rem; color: #294435; background: transparent; }
+  .home-main .gallery-summary button svg { display: block; width: 18px; height: 18px; overflow: visible; }
+  .home-main .gallery-disclosure svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .home-main .gallery-play-toggle svg path { fill: currentColor; stroke: none; }
+  .home-main .gallery-play-toggle[data-gallery-action="play"] .gallery-toggle-pause,
+  .home-main .gallery-play-toggle[data-gallery-action="pause"] .gallery-toggle-play { display: none; }
   .home-main .gallery-tools { grid-column: 1 / -1; grid-row: 2; border-color: var(--home-border); gap: .1rem .4rem; }
-  .home-main .photo-place { align-items: baseline; gap: .2rem; font-size: .9rem; font-weight: 550; line-height: 1.45; }
+  .home-main .photo-place { align-items: center; gap: .2rem; font-size: .9rem; font-weight: 550; line-height: 1.45; }
   .home-main .photo-place > svg { display: none; }
-  .home-main .photo-note { display: inline-flex; flex-wrap: wrap; align-items: baseline; font-size: .8rem; line-height: 1.5; color: var(--home-muted); }
-  .home-main .photo-note .gallery-season-caption { display: none; }
   .home-main .gallery-tools button, .home-main .gallery-summary button, .home-main .season-picker select { font-size: .8rem; font-weight: 450; color: #294435; }
   .home-main .photo-switch .gallery-counter, .home-main .photo-switch b { color: #294435; font-size: .8rem; }
   .home-main .season-picker > svg { color: #294435; }

@@ -241,10 +241,9 @@
   .home-main .home-feature-links h2 { font-size: 1.25rem; }
 }
 @media (max-width: 380px) {
-  /* Long captions and XL type get a full row rather than squeezing the label. */
-  .home-main .hero-caption .photo-description { grid-column: 1 / -1; }
-  .home-main .hero-caption .gallery-summary { grid-column: 1 / -1; grid-row: 2; justify-self: end; }
-  .home-main .hero-caption .gallery-tools { grid-row: 3; }
+  .home-main .hero-caption .photo-description { grid-column: 1; grid-row: 1; min-width: 0; }
+  .home-main .hero-caption .gallery-summary { grid-column: 2; grid-row: 1; justify-self: end; flex-wrap: nowrap; }
+  .home-main .hero-caption .gallery-tools { grid-column: 1 / -1; grid-row: 2; }
   .home-main .hero .hero-caption { padding-inline: .45rem; }
   .home-main .hero .spot-search,
   html[data-reading-size='xl'] .home-main .hero .spot-search { flex-wrap: wrap; }

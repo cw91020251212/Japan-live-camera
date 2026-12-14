@@ -41,7 +41,7 @@ describe('Japan historical map slices and five-capitals/seven-circuits overlay',
     for(const pref of PREFECTURES){
       const shape=svg.querySelector<SVGPathElement>(`.hm-prefecture[data-code="${pref.code}"] .hm-pref-shape`)!;
       expect(shape.getAttribute('d')).toBe(svg.querySelector<SVGPathElement>(`.hm-current-boundary[data-code="${pref.code}"]`)?.getAttribute('d'));
-      expect(shape.getAttribute('fill')).toBe('#d3ded5');
+      expect(shape.getAttribute('fill')).toBe('url(#hm-gradient-d3ded5)');
       expect(shape.hasAttribute('stroke')).toBe(false);
     }
     expect(svg.querySelectorAll('#hm-mainland-clip path')).toHaveLength(46);
@@ -82,6 +82,22 @@ describe('Japan historical map slices and five-capitals/seven-circuits overlay',
     expect(svg.querySelector('.hm-current-boundary[data-code="20"]')?.getAttribute('fill')).not.toBe('none');
   });
 
+  it('uses lower-left dark to upper-right light SVG gradients on historic and modern fills',async()=>{
+    await waitForLayers();
+    const svg=root.querySelector<SVGSVGElement>('.hm-svg')!;
+    const gradient=svg.querySelector<SVGLinearGradientElement>('#hm-gradient-d97842')!;
+    const stops=Array.from(gradient.querySelectorAll<SVGStopElement>('stop'));
+    expect(gradient.getAttribute('x1')).toBe('0%');
+    expect(gradient.getAttribute('y1')).toBe('100%');
+    expect(gradient.getAttribute('x2')).toBe('100%');
+    expect(gradient.getAttribute('y2')).toBe('0%');
+    expect(stops.map(stop=>stop.getAttribute('offset'))).toEqual(['0%','100%']);
+    expect(stops[0].getAttribute('stop-color')).not.toBe(stops[1].getAttribute('stop-color'));
+    for(const selector of ['.hm-old-boundary','.hm-static-1920 .hm-slice-boundary','.hm-current-boundary','.hm-land-underlay','.hm-pref-shape']){
+      expect(svg.querySelector<SVGPathElement>(selector)?.getAttribute('fill')?.startsWith('url(#hm-gradient-'),selector).toBe(true);
+    }
+  });
+
   it('keeps one 2019 modern coastline and land mask across every year and the five-circuits view',async()=>{
     await waitForLayers();
     const svg=root.querySelector<SVGSVGElement>('.hm-svg')!;
@@ -106,7 +122,7 @@ describe('Japan historical map slices and five-capitals/seven-circuits overlay',
     }
     root.querySelector<HTMLButtonElement>('[data-year="bakumatsu"]')!.click();
     expect(svg.querySelector('.hm-old-boundary[data-name="北海道"]')).toBeNull();
-    expect(svg.querySelector('.hm-prefecture[data-code="01"] .hm-pref-shape')?.getAttribute('fill')).toBe('#d3ded5');
+    expect(svg.querySelector('.hm-prefecture[data-code="01"] .hm-pref-shape')?.getAttribute('fill')).toBe('url(#hm-gradient-d3ded5)');
     root.querySelector<HTMLButtonElement>('[data-year="1868"]')!.click();
     expect(svg.querySelector('.hm-static-1868 .hm-slice-boundary[data-code="01"]')).toBeNull();
     root.querySelector<HTMLButtonElement>('[data-map-view="roads"]')!.click();
@@ -145,7 +161,7 @@ describe('Japan historical map slices and five-capitals/seven-circuits overlay',
     const legendItems=Array.from(roadKey.querySelectorAll<HTMLElement>('.hm-road-key-item'));
     expect(legendItems.map(item=>item.textContent?.trim())).toEqual(['五畿','東海道','東山道','北陸道','山陰道','山陽道','南海道','西海道']);
     const routeKuni:Record<string,string[]>={五畿:['山城','大和','河内','和泉','摂津'],東海道:['伊賀','伊勢','志摩','尾張','三河','遠江','駿河','伊豆','甲斐','相模','武蔵','安房','上総','下総','常陸'],東山道:['近江','美濃','飛騨','信濃','上野','下野','陸奥','出羽'],北陸道:['若狭','越前','加賀','能登','越中','越後','佐渡'],山陰道:['丹波','丹後','但馬','因幡','伯耆','出雲','石見','隠岐'],山陽道:['播磨','美作','備前','備中','備後','安芸','周防','長門'],南海道:['紀伊','淡路','阿波','讃岐','伊予','土佐'],西海道:['筑前','筑後','豊前','豊後','肥前','肥後','日向','大隅','薩摩','壱岐','対馬']};
-    for(const item of legendItems){const name=item.textContent!.trim(),swatch=item.querySelector<HTMLElement>('i')!,country=routeKuni[name][0];expect(swatch.style.getPropertyValue('--road-color')).toBe(fill(country));}
+    for(const item of legendItems){const name=item.textContent!.trim(),swatch=item.querySelector<HTMLElement>('i')!,country=routeKuni[name][0],roadColor=swatch.style.getPropertyValue('--road-color');expect(fill(country)).toBe(`url(#hm-gradient-${roadColor.slice(1)})`);}
     expect(root.querySelectorAll('.hm-road-key-item i')).toHaveLength(8);
     expect(root.querySelector('.hm-map-frame .wh-fullscreen')).not.toBeNull();
     expect(root.querySelectorAll('.hm-old-boundary[data-name="陸奥"]')).toHaveLength(1);

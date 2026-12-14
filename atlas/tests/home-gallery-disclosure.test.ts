@@ -35,14 +35,20 @@ afterEach(() => {
 describe('mobile gallery disclosure', () => {
   it('starts with only a compact caption, recognisable album entry and one pause control', () => {
     expect(panel().hidden).toBe(true);
-    expect(trigger().textContent).toBe('相簿');
+    expect(trigger().textContent).toBe('');
+    expect(trigger().querySelector('svg path')).not.toBeNull();
+    expect(trigger().getAttribute('aria-label')).toBe('開啟相簿');
     expect(trigger().getAttribute('aria-controls')).toBe(panel().id);
     expect(trigger().getAttribute('aria-expanded')).toBe('false');
     const description = root.querySelector('.photo-description')!;
     expect(description.querySelector('.gallery-count-mobile, .gallery-counter')).toBeNull();
-    expect(description.querySelector('.photo-note-small')?.textContent).toBe('非即時');
+    expect(description.querySelector('.photo-note')).toBeNull();
+    expect(description.querySelector('.gallery-season-caption')?.hasAttribute('hidden')).toBe(true);
     expect(pause().closest('[hidden]')).toBeNull();
     expect(pause().getAttribute('title')).toBe('暫停輪播');
+    expect(pause().dataset.galleryAction).toBe('pause');
+    expect(pause().querySelector('.gallery-toggle-play')).not.toBeNull();
+    expect(pause().querySelector('.gallery-toggle-pause')).not.toBeNull();
     expect(root.querySelectorAll('[data-gallery-toggle]')).toHaveLength(1);
     expect(root.querySelectorAll('[data-gallery-season]')).toHaveLength(1);
     expect(root.querySelectorAll('.gallery-counter')).toHaveLength(1);
@@ -56,10 +62,12 @@ describe('mobile gallery disclosure', () => {
     trigger().click();
     expect(panel().hidden).toBe(false);
     expect(trigger().getAttribute('aria-expanded')).toBe('true');
+    expect(trigger().getAttribute('aria-label')).toBe('收合相簿');
     expect(document.activeElement).toBe(season());
     season().dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }));
     expect(panel().hidden).toBe(true);
     expect(trigger().getAttribute('aria-expanded')).toBe('false');
+    expect(trigger().getAttribute('aria-label')).toBe('開啟相簿');
     expect(document.activeElement).toBe(trigger());
     expect(root.querySelector<HTMLElement>('.result-box')!.hidden).toBe(false);
     trigger().click();
@@ -112,7 +120,9 @@ describe('mobile gallery disclosure', () => {
     expect(css).toContain('min-height: 44px; min-width: 44px;');
     expect(css).toContain('.gallery-tools[hidden] { display: none !important; }');
     expect(css).toMatch(/\.hero-caption \{ padding: \.15rem \.58rem; background: #f1f1e9; color: #252b25;/);
-    expect(css).toContain('.photo-note .gallery-season-caption { display: none; }');
+    expect(css).toContain('.gallery-season-caption[hidden] { display: none !important; }');
+    expect(css).toContain('.gallery-toggle-play');
+    expect(css).toContain('.gallery-toggle-pause');
     expect(css).not.toContain('.gallery-count-mobile { display: inline;');
     expect(css).not.toContain('.photo-switch .gallery-counter { display: none; }');
     expect(css).toContain('grid-column: 1 / -1; grid-row: 2;');

@@ -70,8 +70,9 @@ describe('photo-first homepage edition', () => {
 
   it('defines wrapping escape routes at 320px for default and XL reading modes (CSS contract)', () => {
     const narrow = css.slice(css.indexOf('@media (max-width: 380px)'));
-    expect(narrow).toContain('.photo-description { grid-column: 1 / -1; }');
-    expect(narrow).toContain('.gallery-summary { grid-column: 1 / -1; grid-row: 2;');
+    expect(narrow).toContain('.photo-description { grid-column: 1; grid-row: 1; min-width: 0; }');
+    expect(narrow).toContain('.gallery-summary { grid-column: 2; grid-row: 1; justify-self: end; flex-wrap: nowrap; }');
+    expect(narrow).toContain('.gallery-tools { grid-column: 1 / -1; grid-row: 2; }');
     expect(narrow).toContain("html[data-reading-size='xl'] .home-main .hero .spot-search { flex-wrap: wrap; }");
     expect(narrow).toContain('.directory-atlas-link { white-space: normal; }');
     expect(css).toContain('grid-template-columns: minmax(0, 1fr) auto;');

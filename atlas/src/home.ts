@@ -23,13 +23,14 @@ export function mountHome(root:HTMLElement,catalog:Catalog){
   <section class="hero-scene" aria-label="日本四季風景相簿" aria-roledescription="輪播相簿">
    <div class="hero-picture" aria-hidden="true"></div>
    <div class="hero-caption">
-	    <div class="photo-description">
-	     <span class="photo-place">${icon('pin',20)} <span>${esc(seasonalPhotos[0].label)}</span></span>
-	     <span class="photo-note"><span class="gallery-season-caption"></span><span class="photo-note-wide">參考攝影・非即時影像</span><span class="photo-note-small">非即時</span></span>
-	    </div>
+    <div class="photo-description">
+     <span class="photo-place">${icon('pin',20)} <span>${esc(seasonalPhotos[0].label)}</span></span>
+     <span class="gallery-season-caption" hidden aria-hidden="true"></span>
+    </div>
+    <span class="gallery-count-mobile" hidden aria-hidden="true"></span>
 	    <div class="gallery-summary">
-	     <button type="button" class="gallery-disclosure" aria-expanded="false" aria-controls="home-gallery-tools">相簿</button>
-	     <button type="button" data-gallery-toggle aria-label="暫停輪播"><span data-gallery-state>暫停</span></button>
+	     <button type="button" class="gallery-disclosure" aria-label="開啟相簿" title="開啟相簿" aria-expanded="false" aria-controls="home-gallery-tools"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 7V5.75A1.75 1.75 0 0 1 5.25 4h4.1l2 2h7.4A1.75 1.75 0 0 1 20.5 7.75v10.5A1.75 1.75 0 0 1 18.75 20h-13.5A1.75 1.75 0 0 1 3.5 18.25V7Z"/></svg></button>
+	     <button type="button" class="gallery-play-toggle" data-gallery-toggle aria-label="暫停輪播" title="暫停輪播" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="gallery-toggle-play" d="M8 5.5v13l10-6.5z"/><path class="gallery-toggle-pause" d="M7.5 5.5h3.5v13H7.5zM13 5.5h3.5v13H13z"/></svg></button>
 	    </div>
 	    <div class="gallery-tools" id="home-gallery-tools">
 	     <div class="season-picker"><select data-gallery-season aria-label="選擇季節或富士山相簿">
@@ -82,6 +83,9 @@ export function mountHome(root:HTMLElement,catalog:Catalog){
 	 const syncGalleryDisclosure=()=>{
 	  tools.hidden=isNarrow()&&!expanded;
 	  disclosure.setAttribute('aria-expanded',String(expanded));
+	  const albumAction=expanded?'收合相簿':'開啟相簿';
+	  disclosure.setAttribute('aria-label',albumAction);
+	  disclosure.setAttribute('title',albumAction);
 	  scene.dataset.galleryExpanded=String(expanded);
 	 };
 	 disclosure.addEventListener('click',()=>{

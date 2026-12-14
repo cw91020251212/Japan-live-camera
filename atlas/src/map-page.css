@@ -61,9 +61,9 @@
 .ma-map-page .leaflet-control-attribution { background: var(--ma-paper); padding: 0 .4rem; font-size: .9rem; color: var(--ma-muted); line-height: 1.35; white-space: nowrap; }
 .ma-map-page .leaflet-control-attribution a { color: var(--ma-accent); display: inline-flex; align-items: center; min-height: 48px; }
 .ma-camera-marker { background: transparent; border: 0; display: grid; place-items: center; }
-.ma-marker-dot { display: grid; place-items: center; width: 32px; height: 32px; border: 2px solid white; border-radius: 50%; background: var(--ma-accent); box-shadow: 0 0 0 2px #333c32, 0 2px 5px #0006; color: white; font-size: .67rem; font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1; }
-.ma-marker-image .ma-marker-dot { background: #275a3a; }
-.ma-marker-link .ma-marker-dot { background: #655022; border-radius: 4px; }
+.ma-marker-dot { display: grid; place-items: center; width: 32px; height: 32px; border: 2px solid white; border-radius: 50%; background: linear-gradient(to top right, color-mix(in srgb, var(--ma-accent) 78%, #000), color-mix(in srgb, var(--ma-accent) 82%, #fff)); box-shadow: 0 0 0 2px #333c32, 0 2px 5px #0006; color: white; font-size: .67rem; font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1; }
+.ma-marker-image .ma-marker-dot { background: linear-gradient(to top right, color-mix(in srgb, #275a3a 78%, #000), color-mix(in srgb, #275a3a 82%, #fff)); }
+.ma-marker-link .ma-marker-dot { background: linear-gradient(to top right, color-mix(in srgb, #655022 78%, #000), color-mix(in srgb, #655022 82%, #fff)); border-radius: 4px; }
 .ma-camera-marker:hover .ma-marker-dot { outline: 3px solid #153fa4; outline-offset: 3px; }
 .ma-marker-selected .ma-marker-dot { outline: 3px solid #153fa4; outline-offset: 3px; }
 .ma-map-page .leaflet-tooltip { font: inherit; font-size: 1rem; padding: .4rem .6rem; border-radius: 6px; border: 2px solid var(--ma-line); color: var(--ma-ink); background: var(--ma-paper); max-width: 16rem; white-space: normal; }

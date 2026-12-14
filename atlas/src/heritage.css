@@ -61,3 +61,7 @@
 
 /* A full-details view scrolls only inside its own content panel. */
 body.wh-detail-open{overflow:hidden!important;overscroll-behavior:none}
+
+/* Numbered heritage markers retain their original category colours with the shared lower-left to upper-right gradient. */
+.wh-cultural{background:linear-gradient(to top right,color-mix(in srgb,#a45228 78%,#000),color-mix(in srgb,#a45228 82%,#fff))}
+.wh-natural{background:linear-gradient(to top right,color-mix(in srgb,#22694d 78%,#000),color-mix(in srgb,#22694d 82%,#fff))}

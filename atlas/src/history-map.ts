@@ -53,6 +53,16 @@ const ROAD_GROUPS:RoadGroup[]=[
 ];
 const ROAD_BY_KUNI=new Map<string,RoadGroup>(ROAD_GROUPS.flatMap(group=>group.kuni.map(name=>[name,group] as [string,RoadGroup])));
 function historicFill(kuni:string):string{return ROAD_BY_KUNI.get(kuni)?.color||keyColor(kuni);}
+const GRADIENT_COLORS=[...new Set(['#d3ded5','#82b58e','#d7653e',...HISTORY_PALETTE,...PREFECTURE_PALETTE,...Object.values(PALETTES).flat(),...ROAD_GROUPS.map(group=>group.color)])];
+function gradientId(color:string):string{return `hm-gradient-${color.slice(1)}`;}
+function gradientFill(color:string):string{return `url(#${gradientId(color)})`;}
+function tintColor(color:string,lighten:boolean):string{
+  const channels=[1,3,5].map(index=>parseInt(color.slice(index,index+2),16));
+  return `#${channels.map(value=>Math.round(value+(lighten?255-value:-value)*.22).toString(16).padStart(2,'0')).join('')}`;
+}
+function historyGradientDefinitions():string{
+  return GRADIENT_COLORS.map(color=>`<linearGradient id="${gradientId(color)}" x1="0%" y1="100%" x2="100%" y2="0%" color-interpolation="sRGB"><stop offset="0%" stop-color="${tintColor(color,false)}"/><stop offset="100%" stop-color="${tintColor(color,true)}"/></linearGradient>`).join('');
+}
 
 const mounted = new WeakMap<HTMLElement, () => void>();
 const svgNS = 'http://www.w3.org/2000/svg';
@@ -173,14 +183,14 @@ function featureMarkup(feature: AreaFeature, index: number, layer: 'old'|'domain
   const [x,y]=centerOf(feature.geometry);
   const label=layer==='old'?name:text(p.name);
   const historicColor=keyColor(text(p.kuni68)||text(p.kuni));
-  const fill=layer==='old'?historicColor:'none';
+  const fill=layer==='old'?gradientFill(historicColor):'none';
   const stroke=layer==='old'?'':' stroke="'+keyColor(text(p.g))+'" stroke-width="1.4" stroke-linejoin="round"';
   return `<path class="hm-${layer}-boundary" data-name="${esc(name)}" data-index="${index}" d="${d}" fill="${fill}" fill-opacity="${layer==='old'?'1':'0'}"${stroke} vector-effect="non-scaling-stroke"><title>${esc(layer==='old'?`${name}・1868 舊國資料切片`:`${name}・早 1868 年藩領分組：${group}（非全日本完整藩界）`)}</title></path>${label?`<text class="hm-overlay-label hm-${layer}-label" data-name="${esc(label)}" data-index="${index}" x="${x.toFixed(2)}" y="${y.toFixed(2)}" text-anchor="middle">${esc(label)}</text>`:''}`;
 }
 function prefectureShape(prefCode: string): string {
   const pref=PREFECTURES.find(item=>item.code===prefCode)!;
   const shape=PREF_GEOMETRY[pref.code];
-  return `<g class="hm-prefecture" data-code="${pref.code}" role="button" tabindex="0" aria-label="${esc(pref.zh)}"><path class="hm-pref-shape" d="${shape.d}" fill="#d3ded5" clip-rule="evenodd" vector-effect="non-scaling-stroke"><title>${esc(pref.zh)}・47 縣拼圖中性底形</title></path></g>`;
+  return `<g class="hm-prefecture" data-code="${pref.code}" role="button" tabindex="0" aria-label="${esc(pref.zh)}"><path class="hm-pref-shape" d="${shape.d}" fill="${gradientFill('#d3ded5')}" clip-rule="evenodd" vector-effect="non-scaling-stroke"><title>${esc(pref.zh)}・47 縣拼圖中性底形</title></path></g>`;
 }
 function yearText(year: number): string { return `${year} 年`; }
 function svgElement<T extends SVGElement>(tag: string, attrs: Record<string,string> = {}): T {
@@ -197,13 +207,13 @@ export function mountHistory(root: HTMLElement): void {
       <div class="hm-map-column">
         <div class="wh-map-frame hm-map-frame"><svg class="hm-svg" id="hm-interactive-map" role="region" aria-label="日本歷史疆界互動地圖" viewBox="0 0 ${MAP_FRAME.width} ${MAP_FRAME.height}">
           <defs><clipPath id="hm-mainland-clip" clipPathUnits="userSpaceOnUse">${MAINLAND_CLIP}</clipPath>${PREFECTURE_CLIPS}<clipPath id="hm-okinawa-inset-clip" clipPathUnits="userSpaceOnUse"><path d="${PREF_GEOMETRY['47'].d}" clip-rule="evenodd"/></clipPath></defs>
-          <g class="hm-world"><rect class="hm-inset" x="470" y="565" width="186" height="111" rx="4"/><path class="hm-land-underlay" d="${PREF_COASTLINE}" fill="#d3ded5" fill-rule="evenodd" stroke="none" pointer-events="none" aria-hidden="true"/>${PREFECTURES.map(pref=>prefectureShape(pref.code)).join('')}
-            <g class="hm-slices"><g class="hm-old-layer hm-year-slice hm-year-bakumatsu" data-slice="bakumatsu" aria-hidden="true"><g class="hm-old-shapes" clip-path="url(#hm-mainland-clip)"><g class="hm-old-underlays" pointer-events="none">${HISTORY_LAND_UNDERLAYS.map(item=>`<path data-kuni="${esc(item.name)}" d="${item.d}" fill="${keyColor(item.name)}" fill-rule="evenodd" stroke="none"/>`).join('')}</g></g><g class="hm-old-borders" clip-path="url(#hm-mainland-clip)"></g><g class="hm-old-names"></g></g>
+          <g class="hm-world"><rect class="hm-inset" x="470" y="565" width="186" height="111" rx="4"/><path class="hm-land-underlay" d="${PREF_COASTLINE}" fill="${gradientFill('#d3ded5')}" fill-rule="evenodd" stroke="none" pointer-events="none" aria-hidden="true"/>${PREFECTURES.map(pref=>prefectureShape(pref.code)).join('')}
+            <g class="hm-slices"><g class="hm-old-layer hm-year-slice hm-year-bakumatsu" data-slice="bakumatsu" aria-hidden="true"><g class="hm-old-shapes" clip-path="url(#hm-mainland-clip)"><g class="hm-old-underlays" pointer-events="none">${HISTORY_LAND_UNDERLAYS.map(item=>`<path data-kuni="${esc(item.name)}" d="${item.d}" fill="${gradientFill(keyColor(item.name))}" fill-rule="evenodd" stroke="none"/>`).join('')}</g></g><g class="hm-old-borders" clip-path="url(#hm-mainland-clip)"></g><g class="hm-old-names"></g></g>
             ${SLICES.filter(s=>s.key==='1868'||s.key==='1920'||s.key==='1950'||s.key==='2000').map(s=>`<g class="hm-static-layer hm-year-slice hm-static-${s.key}" data-slice="${s.key}" aria-hidden="true" style="display:none"><g class="hm-static-shapes"></g><g class="hm-static-names"></g></g>`).join('')}
             <g class="hm-domain-layer" aria-hidden="true" style="display:none"><g class="hm-domain-shapes" clip-path="url(#hm-mainland-clip)"></g><g class="hm-domain-names"></g></g>
 	          <g class="hm-road-names" aria-hidden="true"></g>
-            <g class="hm-current-era hm-year-slice" data-slice="2019" aria-hidden="true"><g class="hm-current-layer" aria-hidden="true" style="display:none"><g class="hm-current-shapes" clip-path="url(#hm-mainland-clip)"><g class="hm-current-underlays" pointer-events="none">${PREFECTURES.filter(pref=>pref.code!=='47').map(pref=>`<path d="${PREF_GEOMETRY[pref.code].d}" fill="${pref.code==='01'?'#82b58e':PREFECTURE_PALETTE[PREF_GEOMETRY[pref.code].color]}" fill-rule="evenodd" stroke="none"/>`).join('')}</g></g><g class="hm-current-borders" clip-path="url(#hm-mainland-clip)"></g><g class="hm-current-names"></g></g>
-            <g class="hm-current-okinawa-layer" aria-hidden="true" style="display:none"><g class="hm-current-okinawa-shapes" clip-path="url(#hm-okinawa-inset-clip)"><path class="hm-current-okinawa-underlay" d="${PREF_GEOMETRY['47'].d}" fill="${PREFECTURE_PALETTE[PREF_GEOMETRY['47'].color]}" fill-rule="evenodd" stroke="none" pointer-events="none"/></g><g class="hm-current-okinawa-names"></g></g>
+            <g class="hm-current-era hm-year-slice" data-slice="2019" aria-hidden="true"><g class="hm-current-layer" aria-hidden="true" style="display:none"><g class="hm-current-shapes" clip-path="url(#hm-mainland-clip)"><g class="hm-current-underlays" pointer-events="none">${PREFECTURES.filter(pref=>pref.code!=='47').map(pref=>`<path d="${PREF_GEOMETRY[pref.code].d}" fill="${gradientFill(pref.code==='01'?'#82b58e':PREFECTURE_PALETTE[PREF_GEOMETRY[pref.code].color])}" fill-rule="evenodd" stroke="none"/>`).join('')}</g></g><g class="hm-current-borders" clip-path="url(#hm-mainland-clip)"></g><g class="hm-current-names"></g></g>
+            <g class="hm-current-okinawa-layer" aria-hidden="true" style="display:none"><g class="hm-current-okinawa-shapes" clip-path="url(#hm-okinawa-inset-clip)"><path class="hm-current-okinawa-underlay" d="${PREF_GEOMETRY['47'].d}" fill="${gradientFill(PREFECTURE_PALETTE[PREF_GEOMETRY['47'].color])}" fill-rule="evenodd" stroke="none" pointer-events="none"/></g><g class="hm-current-okinawa-names"></g></g>
             <path class="hm-coastline" d="${PREF_COASTLINE}" vector-effect="non-scaling-stroke" aria-hidden="true"/></g>
           </g>
 	        </svg>
@@ -244,7 +254,8 @@ export function mountHistory(root: HTMLElement): void {
 	    button.append(document.createTextNode(group.label));
 	    item.replaceWith(button);
 	  }
-	  const svg=get<SVGSVGElement>('#hm-interactive-map'),world=get<SVGGElement>('.hm-world');
+  const svg=get<SVGSVGElement>('#hm-interactive-map'),world=get<SVGGElement>('.hm-world');
+  svg.querySelector('defs')?.insertAdjacentHTML('afterbegin',historyGradientDefinitions());
 	  const frame=get<HTMLElement>('.hm-map-frame'),fullscreen=get<HTMLButtonElement>('.wh-fullscreen'),eraSlices=get<SVGGElement>('.hm-slices');
 	  const range=get<HTMLInputElement>('.hm-year-range'),output=get<HTMLOutputElement>('.hm-year-output');
   const status=get<HTMLElement>('.hm-timeline-status');
@@ -307,9 +318,9 @@ export function mountHistory(root: HTMLElement): void {
 		    get<HTMLElement>('.hm-roads').hidden=!roads;
 	    get<HTMLElement>('.hm-road-key').hidden=!roads;
     get<HTMLElement>('.hm-history-legend').hidden=roads;
-    get<HTMLElement>('.hm-roads-legend').hidden=!roads;
-    oldGroup.style.display=(roads||key==='bakumatsu')&&oldReady?'':'none';
-	    for(const path of Array.from(oldShapes.querySelectorAll<SVGPathElement>('.hm-old-boundary,.hm-old-underlays path'))){const name=path.dataset.kuni||path.dataset.name||'';path.setAttribute('fill',roads?historicFill(name):keyColor(name));path.style.display=!roads||selectedRoad===null||ROAD_BY_KUNI.get(name)?.key===selectedRoad?'':'none';}
+	    get<HTMLElement>('.hm-roads-legend').hidden=!roads;
+	    oldGroup.style.display=(roads||key==='bakumatsu')&&oldReady?'':'none';
+		    for(const path of Array.from(oldShapes.querySelectorAll<SVGPathElement>('.hm-old-boundary,.hm-old-underlays path'))){const name=path.dataset.kuni||path.dataset.name||'';path.setAttribute('fill',gradientFill(roads?historicFill(name):keyColor(name)));path.style.display=!roads||selectedRoad===null||ROAD_BY_KUNI.get(name)?.key===selectedRoad?'':'none';}
     for(const [name,group] of staticGroups)group.style.display=!roads&&name===key?'':'none';
     currentGroup.style.display=!roads&&key==='2019'&&currentReady?'':'none';
     currentOkinawaGroup.style.display=!roads&&key==='2019'&&currentReady?'':'none';
@@ -368,7 +379,7 @@ export function mountHistory(root: HTMLElement): void {
       currentOkinawaShapes.querySelector('.hm-current-okinawa-underlay')?.remove();
 
       for(const feature of features){
-        const code=text(feature.properties?.code),inset=code==='47',d=pathForGeometry(feature.geometry,inset),fill=code==='01'?'#82b58e':PREFECTURE_PALETTE[PREF_GEOMETRY[code].color];
+        const code=text(feature.properties?.code),inset=code==='47',d=pathForGeometry(feature.geometry,inset),fill=gradientFill(code==='01'?'#82b58e':PREFECTURE_PALETTE[PREF_GEOMETRY[code].color]);
         const path=svgElement<SVGPathElement>('path',{class:'hm-current-boundary','data-code':code,d,fill,'fill-opacity':'1',stroke:'none','vector-effect':'non-scaling-stroke'});
         path.dataset.name=modernName(feature.properties??{});
         path.append(svgElement<SVGTitleElement>('title'));
@@ -443,7 +454,7 @@ export function mountHistory(root: HTMLElement): void {
         if(slice.key!=='1868'&&data.features.some(feature=>feature.properties?.dataDate!==slice.date))throw new Error(`Wrong source date for ${slice.key}`);
         const group=staticGroups.get(slice.key)!,shapes=staticShapes.get(slice.key)!,names=staticNames.get(slice.key)!,labels=staticLabels.get(slice.key)!;
         data.features.forEach((feature,index)=>{
-          const p=feature.properties??{},code=text(p.code),old=slice.key==='1868',name=old?text(p.kuni)||text(p.kuni68,'名稱未標示'):text(p.name)||modernName(p),inset=code==='47',color=old?keyColor(name):PALETTES[slice.key][Number(code||index)%PALETTES[slice.key].length],path=svgElement<SVGPathElement>('path',{class:'hm-slice-boundary','data-name':name,'data-code':code||String(index),d:pathForGeometry(feature.geometry!,inset),fill:color,'fill-opacity':'1',stroke:'none','clip-path':inset?'url(#hm-okinawa-inset-clip)':'url(#hm-mainland-clip)','vector-effect':'non-scaling-stroke'});
+          const p=feature.properties??{},code=text(p.code),old=slice.key==='1868',name=old?text(p.kuni)||text(p.kuni68,'名稱未標示'):text(p.name)||modernName(p),inset=code==='47',color=old?keyColor(name):PALETTES[slice.key][Number(code||index)%PALETTES[slice.key].length],path=svgElement<SVGPathElement>('path',{class:'hm-slice-boundary','data-name':name,'data-code':code||String(index),d:pathForGeometry(feature.geometry!,inset),fill:gradientFill(color),'fill-opacity':'1',stroke:'none','clip-path':inset?'url(#hm-okinawa-inset-clip)':'url(#hm-mainland-clip)','vector-effect':'non-scaling-stroke'});
           path.dataset.slice=slice.key;
           path.append(svgElement<SVGTitleElement>('title'));
           path.querySelector('title')!.textContent=`${name}・${slice.date}・${old?'原始73區圖層':'MLIT N03歷史都道府縣'}`;

@@ -39,14 +39,14 @@
   padding: .55rem .9rem;
   border: 1px solid #285642;
   border-radius: var(--atlas-radius-control);
-  background: #285642;
+  background: linear-gradient(to top right, #173c2c 0%, #3f8664 100%);
   color: #fffdf8;
   font-size: 1rem;
   font-weight: 650;
   text-decoration: none;
   box-shadow: 0 3px 10px rgb(40 86 66 / 12%);
 }
-.home-main .hero-inner .home-start .home-map-entry:hover { background: #1e4937; border-color: #1e4937; box-shadow: none; }
+.home-main .hero-inner .home-start .home-map-entry:hover { background: linear-gradient(to top right, #123322 0%, #327653 100%); border-color: #1e4937; box-shadow: none; }
 .home-main .hero-inner .home-start .home-map-entry-label { border: 0; gap: .35rem; }
 .home-main .home-camera-search {
   padding: clamp(.9rem, 2vw, 1.3rem);
@@ -55,8 +55,8 @@
   background: #fffdf8;
 }
 .home-main .hero .spot-search { background: #fff; border-color: #adb5a9; }
-.home-main .hero .spot-search button { background: #a13e2c; }
-.home-main .hero .spot-search button:hover { background: #83301f; }
+.home-main .hero .spot-search button { background: linear-gradient(to top right, #70291e 0%, #b9513b 100%); }
+.home-main .hero .spot-search button:hover { background: linear-gradient(to top right, #622016 0%, #a54c38 100%); }
 .home-main .hero .search-hint { margin-bottom: 0; }
 .home-main :is(.prefecture-directory.regional, .home-feature-links, .featured-covers) {
   border-top: 1px solid #9da99e;

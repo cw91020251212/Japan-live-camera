@@ -37,11 +37,11 @@
 .mt-map .mt-marker>span.mt-pin-wrap{position:relative;display:block;width:32px;height:40px;border:0;border-radius:0;transform:none;background:transparent;color:transparent;font-size:0;box-shadow:none;overflow:visible;}
 .mt-pin-wrap::before{content:"";position:absolute;z-index:0;left:50%;bottom:-10px;width:26px;height:8px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(ellipse at center,rgb(76 81 80 / 42%) 0%,rgb(76 81 80 / 27%) 48%,rgb(76 81 80 / 0%) 100%);pointer-events:none;}
 .mt-pin-wrap svg{position:relative;z-index:1;display:block;width:32px;height:40px;overflow:visible;filter:drop-shadow(0 1px 1.5px rgb(72 78 74 / 30%));}
-.mt-pin-path{fill:#b44730;stroke:#fff;stroke-width:2;stroke-linejoin:round;}
+.mt-pin-path{fill:var(--mt-pin-gradient,#b44730);stroke:#fff;stroke-width:2;stroke-linejoin:round;}
 .mt-pin-wrap circle{fill:#fff;stroke:#b44730;stroke-width:1.4;}
 .mt-pin-wrap .mt-marker-number{fill:#8e3528;font:800 10px/1 system-ui,sans-serif;text-anchor:middle;}
 .mt-map .mt-marker.mt-active>span.mt-pin-wrap{background:transparent;outline:0;}
-.mt-marker.mt-active .mt-pin-path{fill:#244f40;stroke:#efca59;stroke-width:3;}
+.mt-marker.mt-active .mt-pin-path{fill:var(--mt-pin-active-gradient,#244f40);stroke:#efca59;stroke-width:3;}
 .mt-map .mt-marker>span.mt-mountain-label{position:absolute;top:46px;left:50%;display:block;box-sizing:border-box;width:max-content;max-width:170px;height:auto;padding:4px 7px;border:1px solid #81998a;border-radius:5px;transform:translateX(-50%);background:#fffef4;color:#173d2e;font:700 15px/1.3 system-ui,sans-serif;text-align:center;white-space:normal;overflow-wrap:anywhere;box-shadow:0 1px 4px #16231f50;outline:0;visibility:hidden;pointer-events:none;}
 .mt-map .mt-marker>span.mt-mountain-label.is-visible{visibility:visible;}
 .mt-map .mt-marker>span.mt-mountain-label.is-top{top:auto;bottom:46px;}
