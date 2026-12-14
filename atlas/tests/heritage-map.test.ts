@@ -3,6 +3,8 @@ import {readFileSync} from 'node:fs';
 import {beforeEach,afterEach,describe,it,expect,vi} from 'vitest';
 import {fixture} from './fixtures/heritage';
 import {HERITAGE_DATA} from '../src/heritage-data';
+import {getPlaceLocation} from '../src/place-locations';
+import heritageRaw from '../data/world-heritage.json';
 const state=vi.hoisted(()=>({markers:[] as any[],map:undefined as any,mapOptions:undefined as any,markerLayer:undefined as any}));
 vi.mock('leaflet',()=>({default:{
   DomEvent:{stop:vi.fn()},map:(_element:HTMLElement,options:any)=>{const map={fitBounds:vi.fn(),setView:vi.fn(),getZoom:vi.fn(()=>10),addLayer:vi.fn(),on:vi.fn(),invalidateSize:vi.fn(),remove:vi.fn(),closePopup:vi.fn(()=>state.markers.forEach(marker=>marker.popupOpen=false)),scrollWheelZoom:{enable:vi.fn(),disable:vi.fn()}};state.map=map;state.mapOptions=options;return map;},
@@ -104,7 +106,7 @@ describe('nationwide heritage interaction',()=>{
   it('aligns Hagi marker #35, its title and licensed photo with the selected representative location',()=>{
     const site=HERITAGE_DATA.sites.find(item=>item.id==='1484')!,index=site.places.findIndex(place=>place.label==='萩反射爐'),place=site.places[index];
     expect(index).toBeGreaterThanOrEqual(0);
-    expect(place).toMatchObject({code:'35',lat:34.4166666667,lon:131.4166666667});
+    expect(place).toMatchObject({code:'35',lat:34.42815278,lon:131.41829722});
     mountHeritage(root,new URLSearchParams(`site=1484&pref=35&place=${index}`),HERITAGE_DATA);
     const marker=state.markers.find(item=>item.options.title.includes('萩反射爐'))!;
     expect(marker.options.title).toContain('#35');expect(marker.point).toEqual([place.lat,place.lon]);
@@ -131,6 +133,45 @@ describe('nationwide heritage interaction',()=>{
     const selectedRow=article.querySelector('.wh-place-links li.is-selected');
     expect(selectedRow?.textContent).toContain('萩反射爐');
     expect(selectedRow?.querySelector('.wh-place-coordinates')?.textContent).toContain(`${place.lat.toFixed(5)}, ${place.lon.toFixed(5)}`);
+  });
+  it('moves heritage-map #33, #34, #35 and #40 to the Japanese Wikipedia primary coordinates',()=>{
+    const expected=[
+      {number:'#33',code:'03',label:'橋野鐵礦山',lat:39.34386111,lon:141.68241667,locationId:'heritage-component:1484:1',wiki:'https://ja.wikipedia.org/wiki/橋野高炉跡'},
+      {number:'#34',code:'22',label:'韮山反射爐',lat:35.03936111,lon:138.96202778,locationId:'heritage-component:1484:2',wiki:'https://ja.wikipedia.org/wiki/韮山反射炉'},
+      {number:'#35',code:'35',label:'萩反射爐',lat:34.42815278,lon:131.41829722,locationId:'heritage-component:1484:3',wiki:'https://ja.wikipedia.org/wiki/萩反射炉'},
+      {number:'#40',code:'46',label:'舊集成館',lat:31.61722222,lon:130.57694444,locationId:'heritage-component:1484:8',wiki:'https://ja.wikipedia.org/wiki/仙巌園'},
+    ];
+    const unchanged=[
+      {code:'40',label:'官營八幡製鐵所',lat:33.8666666667,lon:130.8},
+      {code:'41',label:'三重津海軍所跡',lat:33.2,lon:130.3333333333},
+      {code:'42',label:'舊哥拉巴住宅',lat:32.7333333333,lon:129.8666666667},
+      {code:'43',label:'三角西港',lat:32.6166666667,lon:130.45},
+    ];
+    const site=HERITAGE_DATA.sites.find(item=>item.id==='1484')!;
+    const rawSite=(heritageRaw.sites as {id:string;places:{code:string;label:string;lat:number;lon:number;photo?:{url:string}}[]}[]).find(item=>item.id==='1484')!;
+    let sequence=0;
+    const numbers=new Map<string,string>();
+    for(const item of HERITAGE_DATA.sites)for(const place of item.places)numbers.set(`${item.id}:${item.places.indexOf(place)}`,String(++sequence).padStart(2,'0'));
+    mountHeritage(root,new URLSearchParams(),HERITAGE_DATA);
+    for(const item of expected){
+      const index=site.places.findIndex(place=>place.label===item.label),place=site.places[index],raw=rawSite.places.find(candidate=>candidate.label===item.label)!;
+      const location=getPlaceLocation(item.locationId,item.label);
+      expect(numbers.get(`1484:${index}`)).toBe(item.number.slice(1));
+      expect(place).toMatchObject({code:item.code,lat:item.lat,lon:item.lon});
+      expect(raw).toMatchObject({code:item.code,lat:item.lat,lon:item.lon});
+      expect(location).toMatchObject({latitude:item.lat,longitude:item.lon,kind:'representative'});
+      expect(location?.label).toContain('維基百科');
+      expect(location?.sources.map(source=>source.url)).toContain(new URL(item.wiki).href);
+      const marker=state.markers.find(marker=>marker.options.title.startsWith(item.number)&&marker.options.title.includes(item.label))!;
+      expect(marker.point).toEqual([item.lat,item.lon]);
+    }
+    expect(site.places.find(place=>place.label==='萩反射爐')?.photo?.url).toBe('/photos/heritage-1484-hagi-01.jpg');
+    expect(rawSite.places.find(place=>place.label==='萩反射爐')?.photo?.url).toBe('/photos/heritage-1484-hagi-01.jpg');
+    for(const item of unchanged){
+      expect(site.places.find(place=>place.label===item.label)).toMatchObject(item);
+      expect(rawSite.places.find(place=>place.label===item.label)).toMatchObject(item);
+    }
+    expect(getPlaceLocation('heritage-site:1484','明治日本工業革命遺產')).toMatchObject({latitude:39.3166666667,longitude:141.6666666667});
   });
   it('keeps the Hashima photo as a clearly labelled series overview while the Hagi photo stays component-specific',()=>{
     const site=HERITAGE_DATA.sites.find(item=>item.id==='1484')!,hagi=site.places.find(place=>place.label==='萩反射爐')!;

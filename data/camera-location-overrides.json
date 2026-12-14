@@ -504,5 +504,30 @@
       "https://livecam.asia/okayama/maniwa/39sgf-yubaraonsen-asahigawa-sakuranamiki.html/",
       "https://www.youtube.com/watch?v=x_QaChqiMjk"
     ]
+  },
+  {
+    "pageUrl": "https://www.youtube.com/watch?v=KSMtPlNaoMM",
+    "latitude": 35.464806,
+    "longitude": 135.343583,
+    "place": "五老スカイタワー（塔樓／咖啡廳設施代表點；非精確相機 GPS）",
+    "pointType": "facility-representative",
+    "reason": "日文維基百科公布五老スカイタワー座標為北緯35.464806度、東經135.343583度。現行 pin 在塔以西，反查落在下安久。營運頁寫明直播相機來自展望台與併設的 GORO SKY CAFE。此點是塔樓／咖啡廳設施代表點，不是精確相機安裝 GPS。",
+    "sources": [
+      "https://ja.wikipedia.org/wiki/五老スカイタワー",
+      "https://goro-sky.jp/"
+    ]
+  },
+  {
+    "pageUrl": "https://www.youtube.com/watch?v=lTRrvWkNfEc",
+    "latitude": 33.90337,
+    "longitude": 132.74099,
+    "place": "堀江 Marine House（設施代表點；非精確相機安裝點）",
+    "pointType": "facility-representative",
+    "reason": "右側海面鏡頭與已發布的左側海面鏡頭同屬堀江町 Marine House。沿用該設施代表座標與相同標籤，不以被攝海面作機位。同 pin 的 4zuNIkJFlvU 與えひめの道記錄未改。",
+    "sources": [
+      "https://horie.eek.jp/%e3%82%a2%e3%82%af%e3%82%bb%e3%82%b9/",
+      "https://www.wcmap.net/c/9045.html",
+      "https://mapfan.com/spots/SCC3Y,J,K1"
+    ]
   }
 ]
