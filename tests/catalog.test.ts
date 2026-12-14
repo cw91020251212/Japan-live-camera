@@ -20,7 +20,9 @@ const csv = [
 const locationOverrides = JSON.parse(
   readFileSync(new URL("../data/camera-location-overrides.json", import.meta.url), "utf8"),
 ) as CameraLocationOverride[];
-
+const curatedCameras = JSON.parse(
+  readFileSync(new URL("../data/curated-cameras.json", import.meta.url), "utf8"),
+) as Parameters<typeof withCuratedCameras>[1];
 const doors: OfficialDoor[] = [
   {
     id: "tohoku-road",
@@ -39,10 +41,8 @@ const holdoutPageUrls = [
   "https://weather.jal.co.jp/livecam/spot.html?camid=410000169",
   "https://www.hbc.co.jp/info-cam/otaru.html",
   "https://www.stv.jp/webcam/kitahiroshima/index.html",
-  "https://www.terrace.co.jp/busena/livecam/",
   "https://www.youtube.com/watch?v=i5ZEjaFK-II", // 金澤站
   "https://www.youtube.com/watch?v=D67XXD7Wj7M", // 十勝帶廣機場
-  "https://www.youtube.com/watch?v=a49pXas0L4M", // 三春瀧櫻：未找到可確認的替代現行 ID
   "https://www.hbc.co.jp/info-cam/iwamizawa.html", // 第十批確認無誤
   "https://www.youtube.com/watch?v=v46k_f4bz_s", // 酒田市下安町／鳥海山，非河口湖站前
   // 福井市及福井站周邊的不同 ID；多筆沿用同一舊 pin，不能按座標批次改
@@ -94,8 +94,6 @@ const holdoutPageUrls = [
   "https://www.youtube.com/watch?v=Kdvg84_mL8Q", // 南丹紅葉峠
   "https://www.youtube.com/watch?v=MKMk5UqVLcc", // RBC 石垣
   "https://www.youtube.com/watch?v=-0wTh5KKSoE", // ヨナーズ
-  "https://www.youtube.com/watch?v=vALZRyqT_Jg", // 宮古島 OTV
-  "http://cam3.city.mima.lg.jp/#view", // 美馬穴吹川
   "https://www.youtube.com/watch?v=65mMpFTsYz0", // 攝津市府道19號
   "https://www.youtube.com/watch?v=sofT3B4sn2E", // 浜名大橋另一支
   "https://www.youtube.com/watch?v=6h1wjt49tYk", // 瀬戸大橋另一支
@@ -127,8 +125,6 @@ const sharedOldCoordinates = new Map<string, [number, number]>([
   ["https://www.youtube.com/watch?v=Kdvg84_mL8Q", [35.021279, 135.755635]],
   ["https://www.youtube.com/watch?v=MKMk5UqVLcc", [26.212365, 127.680975]],
   ["https://www.youtube.com/watch?v=-0wTh5KKSoE", [26.212365, 127.680975]],
-  ["https://www.youtube.com/watch?v=vALZRyqT_Jg", [24.8055, 125.2812]],
-  ["http://cam3.city.mima.lg.jp/#view", [34.065728, 134.559484]],
   ["https://www.youtube.com/watch?v=65mMpFTsYz0", [34.686394, 135.519994]],
   ["https://www.youtube.com/watch?v=sofT3B4sn2E", [34.6820668, 137.6072804]],
   ["https://www.youtube.com/watch?v=6h1wjt49tYk", [34.3851381, 133.8139442]],
@@ -692,6 +688,21 @@ const approvedBatchOriginalLocations: Record<string, { latitude: number; longitu
     longitude: 130.741134,
     place: "火山研究センターカメラ",
   },
+  "http://cam3.city.mima.lg.jp/#view": {
+    latitude: 34.065728,
+    longitude: 134.559484,
+    place: "穴吹川（二又の瀬）",
+  },
+  "https://www.youtube.com/watch?v=vALZRyqT_Jg": {
+    latitude: 24.8055,
+    longitude: 125.2812,
+    place: "宮古島（島內概略位置）",
+  },
+  "https://www.terrace.co.jp/busena/livecam/": {
+    latitude: 26.212365,
+    longitude: 127.680975,
+    place: "ザ･ブセナテラス | 沖縄リゾートホテル",
+  },
 };
 
 describe("catalog", () => {
@@ -728,9 +739,80 @@ describe("catalog", () => {
     expect(next.cameras.map((camera) => camera.pageUrl)).toEqual([existing.pageUrl, extra.pageUrl]);
   });
 
+  it("replaces a stale feed camera when a curated record has the same stable ID", () => {
+    const catalog = buildCatalog(csv, doors);
+    const stale = { ...catalog.cameras[0], id: "stable-camera", pageUrl: "https://example.jp/old" };
+    const replacement = { ...stale, name: "現行配信", pageUrl: "https://example.jp/current" };
+
+    const next = withCuratedCameras({ ...catalog, cameras: [stale] }, [replacement]);
+
+    expect(next.cameras).toHaveLength(1);
+    expect(next.cameras[0]).toMatchObject({ id: "stable-camera", name: "現行配信", pageUrl: "https://example.jp/current" });
+  });
+
+  it("publishes the five audited camera corrections in both catalogs", () => {
+    const locationCases = [
+      {
+        pageUrl: "http://cam3.city.mima.lg.jp/#view",
+        latitude: 34.0245242,
+        longitude: 134.1517232,
+        place: "穴吹川（二又の瀬）観光駐車場（設施代表點；非精確相機安裝點）",
+      },
+      {
+        pageUrl: "https://www.youtube.com/watch?v=vALZRyqT_Jg",
+        latitude: 24.805616,
+        longitude: 125.274512,
+        place: "ホテルアトールエメラルド宮古島（設施代表點；非精確相機安裝點）",
+      },
+      {
+        pageUrl: "https://www.terrace.co.jp/busena/livecam/",
+        latitude: 26.540494,
+        longitude: 127.935623,
+        place: "ザ・ブセナテラス（設施代表點；非精確相機安裝點）",
+      },
+    ];
+    for (const item of locationCases) {
+      expect(locationOverrides.find((override) => override.pageUrl === item.pageUrl)).toMatchObject({
+        latitude: item.latitude,
+        longitude: item.longitude,
+        place: item.place,
+        pointType: "facility-representative",
+      });
+    }
+
+    expect(curatedCameras.find((camera) => camera.pageUrl === "https://www.youtube.com/watch?v=taDZzy8yMTw")).toMatchObject({
+      id: "curated:youtube:taDZzy8yMTw",
+      embedUrl: "https://www.youtube.com/embed/taDZzy8yMTw",
+    });
+    expect(curatedCameras.find((camera) => camera.pageUrl === "https://www.youtube.com/watch?v=3iPNZyMhKv8")).toMatchObject({
+      id: "37.4076991,140.500067:三春滝桜 ライブカメラ 【2024.3.27～配信開始　4月10日満開】 - YouTube",
+      embedUrl: "https://www.youtube.com/embed/3iPNZyMhKv8",
+    });
+
+    for (const catalogUrl of [
+      new URL("../public/catalog.json", import.meta.url),
+      new URL("../atlas/public/catalog.json", import.meta.url),
+    ]) {
+      const published = JSON.parse(readFileSync(catalogUrl, "utf8")) as Catalog;
+      for (const item of locationCases) {
+        expect(published.cameras.find((camera) => camera.pageUrl === item.pageUrl)).toMatchObject(item);
+      }
+      expect(published.cameras.find((camera) => camera.pageUrl === "https://www.youtube.com/watch?v=taDZzy8yMTw")).toMatchObject({
+        id: "curated:youtube:taDZzy8yMTw",
+        latitude: 42.8642039,
+        longitude: 140.7013423,
+      });
+      expect(published.cameras.find((camera) => camera.pageUrl === "https://www.youtube.com/watch?v=3iPNZyMhKv8")).toMatchObject({
+        latitude: 37.4076991,
+        longitude: 140.500067,
+      });
+      expect(published.cameras.some((camera) => camera.pageUrl === "https://www.youtube.com/watch?v=a49pXas0L4M")).toBe(false);
+    }
+  });
+
   it("contains the sourced overrides and maps the eighth-, tenth-, eleventh-, twelfth-, thirteenth-, fifteenth-, and sixteenth-batch records by full page URL", () => {
-    expect(locationOverrides).toHaveLength(118);
-    expect(new Set(locationOverrides.map((override) => override.pageUrl)).size).toBe(118);
+    expect(locationOverrides).toHaveLength(121);
+    expect(new Set(locationOverrides.map((override) => override.pageUrl)).size).toBe(121);
     expect(locationOverrides.every((override) => {
       const pointLabelMatches = override.pointType === "official-camera-location"
         ? override.place.includes("國交省登錄相機點")
@@ -1737,11 +1819,7 @@ describe("catalog", () => {
       { pageUrl: "https://www.youtube.com/watch?v=-0wTh5KKSoE", id: "26.212365,127.680975:🔴【LIVE】那覇空港・瀬長島・沖縄ライブカメラ【海と飛行機の見えるステーキ専門店 ヨナーズガーデン】Okinawa Naha Airport Yonars Garden - YouTube", latitude: 26.212365, longitude: 127.680975, place: "瀬長島" },
       { pageUrl: "https://www.youtube.com/watch?v=0C2EK3VUdLw", id: "34.686394,135.519994:大阪空港ライブカメラ - YouTube", latitude: 34.686394, longitude: 135.519994, place: "大阪空港" },
       { pageUrl: "https://www.youtube.com/watch?v=MPVW-vMigkI", id: "34.686394,135.519994:大阪空港ライブカメラ裏 - YouTube", latitude: 34.686394, longitude: 135.519994, place: "大阪空港" },
-      { pageUrl: "https://www.terrace.co.jp/busena/livecam/", id: "26.212365,127.680975:ライブカメラ | 【公式】ザ･ブセナテラス | 沖縄リゾートホテル", latitude: 26.212365, longitude: 127.680975, place: "ザ･ブセナテラス | 沖縄リゾートホテル" },
       { pageUrl: "https://www.kashiwaya.org/live/", id: "36.589843,138.841075:ライブカメラ | 群馬 四万温泉柏屋旅館【公式サイト】", latitude: 36.589843, longitude: 138.841075, place: "四万温泉柏屋旅館" },
-      { pageUrl: "http://cam3.city.mima.lg.jp/#view", id: "34.065728,134.559484:【美馬市】観光サイト(穴吹川（二又の瀬）)", latitude: 34.065728, longitude: 134.559484, place: "穴吹川（二又の瀬）" },
-      { pageUrl: "https://www.youtube.com/watch?v=vALZRyqT_Jg", id: "curated:youtube:vALZRyqT_Jg", latitude: 24.8055, longitude: 125.2812, place: "宮古島（島內概略位置）" },
-      { pageUrl: "https://www.youtube.com/watch?v=a49pXas0L4M", id: "37.4076991,140.500067:三春滝桜 ライブカメラ 【2024.3.27～配信開始　4月10日満開】 - YouTube", latitude: 37.4076991, longitude: 140.500067, place: "三春滝桜" },
     ];
     for (const catalogUrl of [
       new URL("../public/catalog.json", import.meta.url),
@@ -1767,7 +1845,7 @@ describe("catalog", () => {
       expect(at(35.021279, 135.755635)).toHaveLength(23);
       expect(at(35.689568, 139.691717)).toHaveLength(16);
       expect(at(34.686394, 135.519994)).toHaveLength(8);
-      expect(at(26.212365, 127.680975)).toHaveLength(3);
+      expect(at(26.212365, 127.680975)).toHaveLength(2);
       const ehime = published.cameras.filter((camera) => camera.id.includes("えひめの道") || camera.name.includes("えひめの道"));
       const movedEhime = new Set([
         "https://www.pref.ehime.jp/dkanri/details.html?1_15",
@@ -2620,43 +2698,11 @@ describe("catalog", () => {
         hidden: true,
       },
       {
-        pageUrl: "http://cam3.city.mima.lg.jp/#view",
-        id: "34.065728,134.559484:【美馬市】観光サイト(穴吹川（二又の瀬）)",
-        latitude: 34.065728,
-        longitude: 134.559484,
-        place: "穴吹川（二又の瀬）",
-        hidden: false,
-      },
-      {
-        pageUrl: "https://www.youtube.com/watch?v=vALZRyqT_Jg",
-        id: "curated:youtube:vALZRyqT_Jg",
-        latitude: 24.8055,
-        longitude: 125.2812,
-        place: "宮古島（島內概略位置）",
-        hidden: false,
-      },
-      {
-        pageUrl: "https://www.terrace.co.jp/busena/livecam/",
-        id: "26.212365,127.680975:ライブカメラ | 【公式】ザ･ブセナテラス | 沖縄リゾートホテル",
-        latitude: 26.212365,
-        longitude: 127.680975,
-        place: "ザ･ブセナテラス | 沖縄リゾートホテル",
-        hidden: false,
-      },
-      {
         pageUrl: "https://www.youtube.com/watch?v=0C2EK3VUdLw",
         id: "34.686394,135.519994:大阪空港ライブカメラ - YouTube",
         latitude: 34.686394,
         longitude: 135.519994,
         place: "大阪空港",
-        hidden: false,
-      },
-      {
-        pageUrl: "https://www.youtube.com/watch?v=a49pXas0L4M",
-        id: "37.4076991,140.500067:三春滝桜 ライブカメラ 【2024.3.27～配信開始　4月10日満開】 - YouTube",
-        latitude: 37.4076991,
-        longitude: 140.500067,
-        place: "三春滝桜",
         hidden: false,
       },
       {
@@ -2823,11 +2869,11 @@ describe("catalog", () => {
       expect(at(35.021279, 135.755635)).toHaveLength(23);
       expect(at(35.689568, 139.691717)).toHaveLength(16);
       expect(at(34.686394, 135.519994)).toHaveLength(8);
-      expect(at(26.212365, 127.680975)).toHaveLength(3);
+      expect(at(26.212365, 127.680975)).toHaveLength(2);
       expect(at(34.976906, 138.383023)).toHaveLength(1);
       expect(at(35.663935, 138.568379)).toHaveLength(1);
       expect(at(35.4982362, 138.6164056)).toHaveLength(0);
-      expect(at(34.065728, 134.559484)).toHaveLength(1);
+      expect(at(34.065728, 134.559484)).toHaveLength(0);
       expect(at(36.719861, 139.698204)).toHaveLength(1);
       expect(at(32.790374, 130.741134)).toHaveLength(1);
       expect(at(36.065244, 136.221791)).toHaveLength(2);
@@ -2842,7 +2888,7 @@ describe("catalog", () => {
       expect(at(34.34016, 134.04339)).toHaveLength(2);
       expect(at(34.976906, 138.383023).map((camera) => camera.pageUrl)).toEqual(["https://www.youtube.com/watch?v=0lvLYEbuK8A"]);
       expect(at(35.663935, 138.568379).map((camera) => camera.pageUrl)).toEqual(["https://www.youtube.com/watch?v=54NpKx_efis"]);
-      expect(at(34.065728, 134.559484).map((camera) => camera.pageUrl)).toEqual(["http://cam3.city.mima.lg.jp/#view"]);
+      expect(at(34.065728, 134.559484).map((camera) => camera.pageUrl)).toEqual([]);
       expect(at(34.34016, 134.04339).map((camera) => camera.pageUrl)).toEqual([
         "https://www.youtube.com/watch?v=hEQioVpPGms",
         "https://www.youtube.com/watch?v=c2yEmi36pAc",
@@ -2857,7 +2903,7 @@ describe("catalog", () => {
     }
   });
 
-  it("reproduces both checked-in catalogs by changing only the 111 approved location corrections", () => {
+  it("reproduces both checked-in catalogs by changing only the 114 approved location corrections", () => {
     for (const catalogUrl of [
       new URL("../public/catalog.json", import.meta.url),
       new URL("../atlas/public/catalog.json", import.meta.url),

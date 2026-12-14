@@ -1474,5 +1474,45 @@
       "https://www.aso.vgs.kyoto-u.ac.jp/access/",
       "https://www.aso.vgs.kyoto-u.ac.jp/camera/avl/index.html"
     ]
+  },
+  {
+    "pageUrl": "http://cam3.city.mima.lg.jp/#view",
+    "latitude": 34.0245242,
+    "longitude": 134.1517232,
+    "place": "穴吹川（二又の瀬）観光駐車場（設施代表點；非精確相機安裝點）",
+    "pointType": "facility-representative",
+    "reason": "美馬市官方鏡頭頁定位於穴吹川（二又の瀬）觀光停車場一帶，市官方停車場頁提供中野宮 97、98-1、98-3，西阿波觀光目錄再確認地點；MapFan 設施點只作停車場代表點，非相機精確安裝點。",
+    "sources": [
+      "https://www.city.mima.lg.jp/kanko/livecamera/anabukigawa/",
+      "https://www.city.mima.lg.jp/kanko/map/list/11539.html",
+      "https://nishi-awa.jp/live_camera/",
+      "https://mapfan.com/spots/SCAQQ,F66K,3PK"
+    ]
+  },
+  {
+    "pageUrl": "https://www.terrace.co.jp/busena/livecam/",
+    "latitude": 26.540494,
+    "longitude": 127.935623,
+    "place": "ザ・ブセナテラス（設施代表點；非精確相機安裝點）",
+    "pointType": "facility-representative",
+    "reason": "獨立鏡頭目錄確認部瀬名海灘鏡頭設於ザ・ブセナテラス；NAVITIME列出酒店同一官方地址及其設施座標。採酒店設施代表點，不宣稱為精確相機安裝座標。",
+    "sources": [
+      "https://www.terrace.co.jp/busena/livecam/",
+      "https://livecam.asia/okinawa/nago/the-busena-terrace.html",
+      "https://www.navitime.co.jp/poi?spot=01140-RK5665"
+    ]
+  },
+  {
+    "pageUrl": "https://www.youtube.com/watch?v=vALZRyqT_Jg",
+    "latitude": 24.805616,
+    "longitude": 125.274512,
+    "place": "ホテルアトールエメラルド宮古島（設施代表點；非精確相機安裝點）",
+    "pointType": "facility-representative",
+    "reason": "宮古島 Hotel Miyakojima 的鏡頭介紹指出 OTV 鏡頭設於 Hotel Atoll Emerald；酒店官方地址為平良下里 108-7，與 NAVITIME 酒店設施點相符。設施點僅作代表位置，非精確相機安裝點。",
+    "sources": [
+      "https://hotelmiyakojima.jp/ライブカメラ/",
+      "https://www.atollemerald.jp/",
+      "https://www.navitime.co.jp/poi?spot=01140-RK8728"
+    ]
   }
 ]

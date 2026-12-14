@@ -162,7 +162,7 @@
     "hidden": false
   },
   {
-    "id": "curated:youtube:0zEQmoW6x8E",
+    "id": "curated:youtube:taDZzy8yMTw",
     "name": "ニセコ東急 グラン・ヒラフ キングゴンドラ 山麓駅",
     "place": "ニセコ東急 グラン・ヒラフ キングゴンドラ 山麓駅",
     "prefectureJa": "北海道",
@@ -2354,6 +2354,24 @@
     "mediaUrl": null,
     "embedUrl": "https://www.youtube.com/embed/zppA64fWxfE",
     "provider": "奈良テレビ放送",
+    "refreshSeconds": null,
+    "hidden": false
+  },
+  {
+    "id": "37.4076991,140.500067:三春滝桜 ライブカメラ 【2024.3.27～配信開始　4月10日満開】 - YouTube",
+    "name": "三春滝桜ライブカメラ（TUF）",
+    "place": "三春滝桜",
+    "prefectureJa": "福島県",
+    "prefectureZh": "福島縣",
+    "regionId": "tohoku",
+    "category": "tourism",
+    "kind": "video",
+    "latitude": 37.4076991,
+    "longitude": 140.500067,
+    "pageUrl": "https://www.youtube.com/watch?v=3iPNZyMhKv8",
+    "mediaUrl": null,
+    "embedUrl": "https://www.youtube.com/embed/3iPNZyMhKv8",
+    "provider": "テレビユー福島（TUF）",
     "refreshSeconds": null,
     "hidden": false
   }
