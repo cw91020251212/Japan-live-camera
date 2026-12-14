@@ -219,6 +219,11 @@ const approvedBatchOriginalLocations: Record<string, { latitude: number; longitu
     longitude: 138.807857,
     place: "富士山",
   },
+  "https://www.hrr.mlit.go.jp/kanazawa/bousai-info-ishikawa/bousai/camera/camera_jpeg/camera_frame.html?id=419": {
+    latitude: 36.302669,
+    longitude: 136.314685,
+    place: "片山津海岸塩浜地区",
+  },
 };
 
 describe("catalog", () => {
@@ -255,10 +260,14 @@ describe("catalog", () => {
     expect(next.cameras.map((camera) => camera.pageUrl)).toEqual([existing.pageUrl, extra.pageUrl]);
   });
 
-  it("contains the sourced overrides and maps the eighth-, tenth-, eleventh-, and twelfth-batch records by full page URL", () => {
-    expect(locationOverrides).toHaveLength(31);
-    expect(new Set(locationOverrides.map((override) => override.pageUrl)).size).toBe(31);
-    expect(locationOverrides.every((override) => override.place.includes("代表點") && override.sources.length > 0)).toBe(true);
+  it("contains the sourced overrides and maps the eighth-, tenth-, eleventh-, twelfth-, and thirteenth-batch records by full page URL", () => {
+    expect(locationOverrides).toHaveLength(32);
+    expect(new Set(locationOverrides.map((override) => override.pageUrl)).size).toBe(32);
+    expect(locationOverrides.every((override) => (
+      override.pointType === "official-camera-location"
+        ? override.place.includes("國交省登錄相機點")
+        : override.place.includes("代表點")
+    ) && override.sources.length > 0)).toBe(true);
 
     const eighthBatchExpected = [
       {
@@ -481,7 +490,36 @@ describe("catalog", () => {
     expect(next.cameras.filter((camera) => camera.id === "curated:youtube:6yBclgTId0w")).toHaveLength(1);
   });
 
-  it("reproduces both checked-in catalogs by changing only the 20 approved seventh- through twelfth-batch locations", () => {
+  it("applies the thirteenth-batch official camera point to only the exact ID 419 page URL", () => {
+    const pageUrl = "https://www.hrr.mlit.go.jp/kanazawa/bousai-info-ishikawa/bousai/camera/camera_jpeg/camera_frame.html?id=419";
+    const override = locationOverrides.find((candidate) => candidate.pageUrl === pageUrl)!;
+    const base = buildCatalog(csv, doors);
+    const original = {
+      ...base.cameras[0],
+      id: "36.302669,136.314685:国土交通省　片山津海岸塩浜地区",
+      name: "国土交通省　片山津海岸塩浜地区",
+      pageUrl,
+      latitude: 36.302669,
+      longitude: 136.314685,
+      place: "片山津海岸塩浜地区",
+    };
+    const sameNameDifferentUrl = { ...original, id: "other-record", pageUrl: `${pageUrl}&variant=other` };
+    const merged = withCuratedCameras(base, [original, sameNameDifferentUrl]);
+    const next = withCameraLocationOverrides(merged, [override]);
+    const updated = next.cameras.find((camera) => camera.id === original.id);
+    const untouched = next.cameras.find((camera) => camera.id === "other-record");
+
+    expect(override).toMatchObject({
+      latitude: 36.3588889,
+      longitude: 136.3341667,
+      place: expect.stringContaining("國交省登錄相機點"),
+      pointType: "official-camera-location",
+    });
+    expect(updated).toMatchObject({ pageUrl, latitude: 36.3588889, longitude: 136.3341667, place: override.place });
+    expect(untouched).toMatchObject({ latitude: 36.302669, longitude: 136.314685, place: "片山津海岸塩浜地区" });
+  });
+
+  it("reproduces both checked-in catalogs by changing only the 25 approved location corrections", () => {
     for (const catalogUrl of [
       new URL("../public/catalog.json", import.meta.url),
       new URL("../atlas/public/catalog.json", import.meta.url),

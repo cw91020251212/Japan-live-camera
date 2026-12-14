@@ -407,5 +407,19 @@
       "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E5%AF%8C%E5%A3%AB%E5%90%89%E7%94%B0%E5%B8%82%E4%B8%8A%E5%90%89%E7%94%B02%E4%B8%81%E7%9B%AE5",
       "https://nominatim.openstreetmap.org/search?q=Fujisan%20Station&format=jsonv2"
     ]
+  },
+  {
+    "pageUrl": "https://www.hrr.mlit.go.jp/kanazawa/bousai-info-ishikawa/bousai/camera/camera_jpeg/camera_frame.html?id=419",
+    "latitude": 36.3588889,
+    "longitude": 136.3341667,
+    "place": "片山津海岸塩浜地区（國交省登錄相機點；非獨立測量座標）",
+    "pointType": "official-camera-location",
+    "reason": "國交省官方相機 JSON 以名稱「片山津海岸塩浜地区」及 scamId=221565002 對應 ID 419，並列出 36.3588889,136.3341667；官方地圖以同一 scamId 的中心與此點相距約 1.79 米。現行 JSON 的 sysCamId=21565002 與舊地圖連結參數 17010002 不同，因此以相同 scamId、名稱及獨立目錄對 ID 419 的交叉識別確認關聯。獨立目錄支持相機位於塩浜町並列安裝高度 7.9 米，但不提供設備座標；採官方登錄相機點，不稱為獨立測量 GPS，也不使用周邊地圖中心或海岸 POI 冒充精確機位。",
+    "sources": [
+      "https://www.river.go.jp/kawabou/file/files/obslist/twninfo/obs/scam/1701.json",
+      "https://www.river.go.jp/kawabou/pc/tm?zm=15&clat=36.3588738294336&clon=136.33417367935184&fld=0&mapType=0&viewGrpStg=0&viewRd=1&viewRW=1&viewRiver=1&viewPoint=1&ext=0&itmkndCd=100&scamId=221565002&ownCd=21565&sysCamId=17010002",
+      "https://camera-map.com/ishikawa/kagashi/livecamera-katayamazu-coast.html",
+      "https://livecamera.fujiyamasan.com/ishikawa-kaga-shiohama-katayamazu-coast.html"
+    ]
   }
 ]

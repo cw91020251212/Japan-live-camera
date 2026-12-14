@@ -8,7 +8,7 @@ export type CameraLocationOverride = {
   latitude: number;
   longitude: number;
   place: string;
-  pointType: "facility-representative" | "neighborhood-representative" | "road-representative";
+  pointType: "facility-representative" | "neighborhood-representative" | "road-representative" | "official-camera-location";
   reason: string;
   sources: string[];
 };
@@ -93,7 +93,7 @@ export function withCameraLocationOverrides(catalog: Catalog, overrides: CameraL
       !override.place.trim() ||
       !override.reason.trim() ||
       override.sources.length === 0 ||
-      !["facility-representative", "neighborhood-representative", "road-representative"].includes(override.pointType)
+      !["facility-representative", "neighborhood-representative", "road-representative", "official-camera-location"].includes(override.pointType)
     ) {
       throw new Error(`Invalid camera location override: ${override.pageUrl}`);
     }
