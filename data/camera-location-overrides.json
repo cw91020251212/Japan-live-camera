@@ -354,5 +354,58 @@
       "https://nominatim.openstreetmap.org/search?format=jsonv2&q=Kakegawa%20Castle%2C%20Japan",
       "https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=34.7752055&lon=138.0113284&zoom=18"
     ]
+  },
+  {
+    "pageUrl": "https://weather.jal.co.jp/livecam/spot.html?camid=410000160",
+    "latitude": 35.553333,
+    "longitude": 139.781111,
+    "place": "東京国際空港（飛行場標點；設施代表點，非精確相機安裝點）",
+    "pointType": "facility-representative",
+    "reason": "JAL天氣鏡頭頁 camid 410000160 的目錄名稱是東京國際機場（羽田）1。東京都測量設計業協會技術筆記與 AIP RJTT 均記載飛行場標點為北緯35度33分12秒、東經139度46分52秒。原 pin 距該標點約 5.96 公里。此為機場設施代表點，不是相機安裝測點。同座標的羽田 2、3、4 與朝日新聞格納庫記錄未改。",
+    "sources": [
+      "https://weather.jal.co.jp/livecam/spot.html?camid=410000160",
+      "https://tokyo-geo.or.jp/technical_note/bv/No49/4.html",
+      "https://nagodede.github.io/aip/japan/documents/RJTT_full.pdf"
+    ]
+  },
+  {
+    "pageUrl": "https://weather.jal.co.jp/livecam/spot.html?camid=410000153",
+    "latitude": 34.784444,
+    "longitude": 135.439167,
+    "place": "大阪国際空港（飛行場標點；設施代表點，非精確相機安裝點）",
+    "pointType": "facility-representative",
+    "reason": "伊丹市與近畿地方整備局大阪港湾・空港事務所均記載大阪國際機場標點為北緯34度47分04秒、東經135度26分21秒。JAL camid 410000153 的原 pin 在大阪市中心附近，距該標點約 13.2 公里。此為機場設施代表點，不是相機安裝測點。同座標的朝日新聞格納庫、關西機場及其他大阪鏡頭未改。",
+    "sources": [
+      "https://weather.jal.co.jp/livecam/spot.html?camid=410000153",
+      "https://www.city.itami.lg.jp/SOSIKI/TOSHIKATSURYOKU/KUKOSEISAKU/kukou/48190.html",
+      "https://www.pa.kkr.mlit.go.jp/osakaport/sky/history/01.html"
+    ]
+  },
+  {
+    "pageUrl": "https://www.youtube.com/watch?v=apog1DBabJg",
+    "latitude": 34.773858,
+    "longitude": 135.4440923,
+    "place": "スカイランドHARADA（公園代表點；機場是被攝對象，非屋頂精確測點）",
+    "pointType": "facility-representative",
+    "reason": "採用 OSM 公園 way 368344954 的 Nominatim 中心 34.7738580, 135.4440923，該點在公園多邊形範圍內。維基百科記載北緯34.77389度、東經135.44417度，與公園中心約差數米。地理院原田西町1番地址點落在公園外的原田伊丹線，未採用。座標是公園代表點，不是屋頂相機測點。",
+    "sources": [
+      "https://www.youtube.com/watch?v=apog1DBabJg",
+      "https://nominatim.openstreetmap.org/lookup?osm_ids=W368344954&format=jsonv2",
+      "https://www.openstreetmap.org/way/368344954",
+      "https://ja.wikipedia.org/wiki/%E3%82%B9%E3%82%AB%E3%82%A4%E3%83%A9%E3%83%B3%E3%83%89HARADA"
+    ]
+  },
+  {
+    "pageUrl": "https://www.youtube.com/watch?v=0KMeH_vh0Bk",
+    "latitude": 35.483513,
+    "longitude": 138.79512,
+    "place": "富士山駅Q-STA（上吉田二丁目5番地址代表點；展望甲板是安裝位置，非精確測點）",
+    "pointType": "facility-representative",
+    "reason": "目錄標題寫明鏡頭在富士山站終端大樓 Q-STA 的富士山展望甲板。地理院地址檢索的富士吉田市上吉田二丁目5番代表點距原 pin 約 1.24 公里，並與 OSM 富士山站點相距約 30 米。座標是番地代表點，不是甲板設備測點。富士山是被攝山體。",
+    "sources": [
+      "https://www.youtube.com/watch?v=0KMeH_vh0Bk",
+      "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E5%AF%8C%E5%A3%AB%E5%90%89%E7%94%B0%E5%B8%82%E4%B8%8A%E5%90%89%E7%94%B02%E4%B8%81%E7%9B%AE5",
+      "https://nominatim.openstreetmap.org/search?q=Fujisan%20Station&format=jsonv2"
+    ]
   }
 ]
