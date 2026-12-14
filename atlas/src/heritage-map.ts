@@ -12,9 +12,12 @@ import './heritage-fullscreen.css';
 const mounted=new WeakMap<HTMLElement,()=>void>();
 function heritagePopup(site:HeritageSite,place:HeritagePlace,number:string):string{
   const prefectures=heritagePlacePrefectureCodes(place).map(code=>PREFECTURES.find(item=>item.code===code)?.zh).filter(Boolean).join('／');
-  const photo=site.photo,photoSrc=photo?.url.startsWith('/photos/')&&!photo.url.split('/').includes('..')&&!/[\\\u0000-\u001f]/.test(photo.url)?import.meta.env.BASE_URL+photo.url.slice(1):'';
+  const isHagi=site.id==='1484'&&place.label==='萩反射爐';
+  const headingTitle=isHagi?place.label:site.zh,headingContext=isHagi?`${site.zh} · `:'';
+  const photo=place.photo??site.photo,photoSrc=photo?.url.startsWith('/photos/')&&!photo.url.split('/').includes('..')&&!/[\\\u0000-\u001f]/.test(photo.url)?import.meta.env.BASE_URL+photo.url.slice(1):'';
   const photoMarkup=photoSrc&&photo?.alt?`<img class="wh-popup-thumbnail" src="${esc(photoSrc)}" alt="${esc(photo.alt)}"${photo.width?` width="${photo.width}"`:''}${photo.height?` height="${photo.height}"`:''} loading="lazy" decoding="async">`:'';
-  const heading=photoMarkup?`<div class="wh-popup-heading">${photoMarkup}<div><h3>${esc(site.zh)}</h3><p class="wh-popup-place">${esc(prefectures)} · ${esc(place.label)}</p></div></div>`:`<h3>${esc(site.zh)}</h3><p class="wh-popup-place">${esc(prefectures)} · ${esc(place.label)}</p>`;
+  const photoCaption=photoMarkup&&photo?.creditLine?`<p class="wh-popup-photo-caption">${esc(photo.creditLine)}</p>`:'';
+  const heading=photoMarkup?`<div class="wh-popup-heading">${photoMarkup}<div><h3>${esc(headingTitle)}</h3><p class="wh-popup-place">${esc(headingContext)}${esc(prefectures)} · ${esc(place.label)}</p></div>${photoCaption}</div>`:`<h3>${esc(headingTitle)}</h3><p class="wh-popup-place">${esc(headingContext)}${esc(prefectures)} · ${esc(place.label)}</p>`;
   return `<article class="wh-map-popup"><p class="wh-popup-number">#${number} · ${esc(heritageKindLabel(site.kind))}</p>${heading}<p class="wh-popup-summary">${esc(site.summary)}</p><button type="button" class="wh-popup-detail">查看完整世界遺產資料</button><a href="${heritageGoogleMapsUrl(place)}" target="_blank" rel="noopener noreferrer">Google 地圖定位 ↗</a></article>`;
 }
 export function mountHeritage(root:HTMLElement,params:URLSearchParams,data:HeritageData=HERITAGE_DATA):void {
@@ -134,12 +137,18 @@ export function mountHeritage(root:HTMLElement,params:URLSearchParams,data:Herit
     mapElement.focus({preventScroll:true});
   }
   function detailsForMap(site:HeritageSite,prefCode:string,returnPlace:HeritagePlace,inDialog=false):HTMLElement{
-    const article=createHeritageDetails(site,prefCode);
+    const article=createHeritageDetails(site,prefCode,false,returnPlace);
     const numberFor=(place:HeritagePlace)=>markerNumbers.get(key(site,place))??'??';
     const title=article.querySelector<HTMLElement>('.wh-detail-title');
+    let after:HTMLElement|null=title;
+    if(title&&site.id==='1484'&&returnPlace.label==='萩反射爐'){
+      title.textContent=`#${numberFor(returnPlace)} · ${returnPlace.label}`;
+      const context=document.createElement('p');context.className='wh-meta wh-selected-property';context.textContent=`所屬世界遺產：${site.zh}`;
+      title.after(context);after=context;
+    }
     const back=document.createElement('button');back.type='button';back.className='wh-return-map';back.textContent=`返回地圖上的 #${numberFor(returnPlace)} · ${returnPlace.label}`;
     back.addEventListener('click',()=>returnToMarker(site,returnPlace,inDialog));
-    title?.after(back);
+    after?.after(back);
     article.querySelectorAll<HTMLElement>('.wh-place-links li').forEach((row,index)=>{
       const place=site.places[index];if(!place)return;
       const locate=document.createElement('button');locate.type='button';locate.className='wh-place-locate';locate.textContent=`地圖定位 #${numberFor(place)}`;

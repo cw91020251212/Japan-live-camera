@@ -1,4 +1,4 @@
-import {HERITAGE_DATA, heritageCountyHref, heritageEntryId, heritageGoogleMapsUrl, heritageKindLabel, heritageMapHref, heritagePlaceHasPrefecture, heritagePlacePrefectureCodes, heritageSitesForPrefecture, type HeritageData, type HeritageSite} from './heritage-data';
+import {HERITAGE_DATA, heritageCountyHref, heritageEntryId, heritageGoogleMapsUrl, heritageKindLabel, heritageMapHref, heritagePlaceHasPrefecture, heritagePlacePrefectureCodes, heritageSitesForPrefecture, type HeritageData, type HeritagePlace, type HeritageSite} from './heritage-data';
 import {prefectureByCode, type Prefecture} from './regions';
 import {appendPlaceLocation, getPlaceLocation} from './place-locations';
 import './heritage.css';
@@ -7,7 +7,7 @@ import './place-location.css';
 function node<K extends keyof HTMLElementTagNameMap>(tag:K,text:string,className=''):HTMLElementTagNameMap[K] {
   const el=document.createElement(tag);el.textContent=text;el.className=className;return el;
 }
-export function createHeritageDetails(site:HeritageSite,prefCode?:string,county=false):HTMLElement {
+export function createHeritageDetails(site:HeritageSite,prefCode?:string,county=false,selectedPlace?:HeritagePlace):HTMLElement {
   const article=node('article','','wh-detail');
   article.dataset.site=site.id;
   const title=node(county?'h3':'h2',site.zh,'wh-detail-title');title.tabIndex=-1;
@@ -16,11 +16,16 @@ export function createHeritageDetails(site:HeritageSite,prefCode?:string,county=
   if(site.inscriptionNote)article.append(node('p',site.inscriptionNote,'wh-inscription-note'));
   if(site.criteria.length)article.append(node('p',`列入標準：${site.criteria.map(c=>`(${c})`).join('、')}`,'wh-criteria'));
   article.append(node('p',site.summary,'wh-summary'));
-  appendPlaceLocation(article,getPlaceLocation(`heritage-site:${site.id}`,site.zh));
+  const locationPlace=selectedPlace??(county&&prefCode?site.places.find(place=>heritagePlaceHasPrefecture(place,prefCode)):undefined);
+  const locationPlaceIndex=locationPlace?site.places.indexOf(locationPlace):-1;
+  const location=locationPlaceIndex>=0
+    ?getPlaceLocation(`heritage-component:${site.id}:${locationPlaceIndex+1}`,locationPlace!.label)
+    :getPlaceLocation(`heritage-site:${site.id}`,site.zh);
+  appendPlaceLocation(article,location);
   const source=node('a','UNESCO 官方名錄 ↗','wh-source');source.href=site.url;source.target='_blank';source.rel='noopener noreferrer';
   source.setAttribute('aria-label',`${site.zh}・UNESCO 官方名錄（新分頁）`);
   article.append(source);
-  const photo=site.photo;
+  const photo=locationPlace?.photo??site.photo;
   const safeCredit=(value:string)=>{try{const u=new URL(value);return ['https:','http:'].includes(u.protocol)&&!u.username&&!u.password;}catch{return false;}};
   if(!county&&photo&&photo.url.startsWith('/photos/')&&!photo.url.split('/').includes('..')
     && !/[\\\u0000-\u001f]/.test(photo.url) && photo.alt && photo.caption && photo.author && photo.license

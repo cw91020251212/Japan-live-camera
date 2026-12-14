@@ -68,6 +68,12 @@ describe('photo-first homepage edition', () => {
     expect(root.querySelector('#cover-heading')?.textContent).toBe('幾個街頭片刻');
   });
 
+  it('keeps the two mobile gallery icons compact so the photo location has caption width', () => {
+    expect(root.querySelectorAll('.gallery-summary button')).toHaveLength(2);
+    expect(css).toMatch(/\.home-main \.hero-caption \.gallery-summary button\s*\{[^}]*width: 26px;[^}]*height: 26px;[^}]*min-width: 26px;[^}]*min-height: 26px;/s);
+    expect(css).toMatch(/\.home-main \.hero-caption \.gallery-summary button svg\s*\{\s*width: 16px;\s*height: 16px;/);
+  });
+
   it('defines wrapping escape routes at 320px for default and XL reading modes (CSS contract)', () => {
     const narrow = css.slice(css.indexOf('@media (max-width: 380px)'));
     expect(narrow).toContain('.photo-description { grid-column: 1; grid-row: 1; min-width: 0; }');

@@ -14,6 +14,15 @@ import './map-corners.css';
 type Bounds = [number,number,number,number];
 const allBounds:Bounds=[0,0,MAP_FRAME.width,MAP_FRAME.height];
 const palette=['#a6cdb2','#f1b5a2','#e5ce88','#a8c8e4'];
+const gradientColors=[...new Set(['#82b58e',...palette])];
+const gradientId=(color:string)=>`pa-gradient-${color.slice(1)}`;
+const gradientFill=(color:string)=>`url(#${gradientId(color)})`;
+const tintColor=(color:string,lighten:boolean)=>{
+  const channels=[1,3,5].map(index=>parseInt(color.slice(index,index+2),16));
+  return `#${channels.map(value=>Math.round(value+(lighten?255-value:-value)*.22).toString(16).padStart(2,'0')).join('')}`;
+};
+const gradientDefinitions=()=>gradientColors.map(color=>`<linearGradient id="${gradientId(color)}" x1="0%" y1="100%" x2="100%" y2="0%" color-interpolation="sRGB"><stop offset="0%" stop-color="${tintColor(color,false)}"/><stop offset="100%" stop-color="${tintColor(color,true)}"/></linearGradient>`).join('');
+const prefectureColor=(pref:Prefecture)=>pref.code==='01'?'#82b58e':palette[PREF_GEOMETRY[pref.code].color];
 const areas=REGIONS.filter(r=>r.id!=='hokkaido'); // Single-prefecture views already live in the picker.
 const mounted=new WeakMap<HTMLElement,()=>void>();
 const rounded=(v:number)=>Number(v.toFixed(4));
@@ -32,8 +41,8 @@ export function mountPrefectureAtlas(root:HTMLElement,params:URLSearchParams):vo
   let scope:string=restore&&(oldScope==='free'||oldScope==='all'||prefectureByCode(oldScope)||regionBounds.has(oldScope))?oldScope:'all';
   let selected=prefectureByCode(scope)??(restore?prefectureByCode(state.selected):undefined)??origin;
   const shape=(p:Prefecture)=>{
-    const g=PREF_GEOMETRY[p.code],active=p===selected,l=PREFECTURE_ATLAS_LABELS[p.code];
-    return `<a class="pa-shape-link${active?' is-chosen':''}" href="${esc(backToPlace(p,params))}" data-map-code="${p.code}" aria-label="${esc(p.zh)}${active?'，目前查看':''}，開啟縣內頁"><title>${esc(p.zh)}</title><path class="pa-shape" fill="${selected?(active?'#df9656':'#fff'):p.code==='01'?'#82b58e':palette[g.color]}" d="${g.d}" vector-effect="non-scaling-stroke"/></a>`;
+    const g=PREF_GEOMETRY[p.code],active=p===selected,l=PREFECTURE_ATLAS_LABELS[p.code],base=prefectureColor(p);
+    return `<a class="pa-shape-link${active?' is-chosen':''}" href="${esc(backToPlace(p,params))}" data-map-code="${p.code}" aria-label="${esc(p.zh)}${active?'，目前查看':''}，開啟縣內頁"><title>${esc(p.zh)}</title><path class="pa-shape" fill="${gradientFill(base)}" d="${g.d}" vector-effect="non-scaling-stroke"/></a>`;
   };
   const [ix,iy,iw,ih]=MAP_FRAME.okinawa;
   root.innerHTML=`<section class="pa-atlas" aria-labelledby="pa-title">
@@ -47,6 +56,8 @@ export function mountPrefectureAtlas(root:HTMLElement,params:URLSearchParams):vo
   const get=<T extends Element>(s:string)=>root.querySelector<T>(s)!;
   const sheet=get<HTMLElement>('.pa-sheet'),toolbar=get<HTMLElement>('.pa-toolbar');
   const svg=get<SVGSVGElement>('.pa-svg'),world=get<SVGGElement>('.pa-world');
+  svg.insertAdjacentHTML('afterbegin',`<defs>${gradientDefinitions()}</defs>`);
+  world.querySelector('.pa-land-underlay')!.setAttribute('fill',gradientFill('#a6cdb2'));
   const region=get<HTMLSelectElement>('.pa-view select'),inBtn=get<HTMLButtonElement>('.pa-in'),outBtn=get<HTMLButtonElement>('.pa-out'),reset=get<HTMLButtonElement>('.pa-reset'),status=get<HTMLElement>('.pa-status');
   const shapes=new Map(Array.from(world.querySelectorAll<SVGAElement>('.pa-shape-link')).map(a=>[a.dataset.mapCode!,a]));
   const texts=new Map(Array.from(world.querySelectorAll<SVGTextElement>('.pa-name')).map(t=>[t.dataset.mapCode!,t]));
@@ -54,14 +65,12 @@ export function mountPrefectureAtlas(root:HTMLElement,params:URLSearchParams):vo
   function highlight(pref:Prefecture){
     if(pref===selected)return;
     selected=pref;svg.classList.add('pa-locator');
-    world.querySelector('.pa-land-underlay')!.setAttribute('fill','#fff');
     for(const p of PREFECTURES){
       const a=shapes.get(p.code)!,active=p===pref;
       a.classList.toggle('is-chosen',active);texts.get(p.code)!.classList.toggle('is-chosen',active);
       a.setAttribute('aria-label',`${p.zh}${active?'，目前查看':''}，開啟縣內頁`);
-      a.querySelector('path')!.setAttribute('fill',active?'#df9656':'#fff');
     }
-    // Keep the selected fill below the one-pass shared border network.
+    // Keep the selected outline above the one-pass shared border network.
     world.insertBefore(shapes.get(pref.code)!,world.querySelector('.pa-boundary-layer'));
   }
   function syncCaption(){

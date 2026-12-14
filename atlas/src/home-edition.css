@@ -226,6 +226,17 @@
   .home-main .hero-caption .photo-description { gap: 0 .4rem; }
   .home-main .hero-caption .photo-place { font-size: .9rem; }
   .home-main .hero-caption .gallery-summary { grid-column: 2; grid-row: 1; }
+  .home-main .hero-caption .gallery-summary button {
+    display: inline-grid;
+    place-items: center;
+    flex: 0 0 26px;
+    width: 26px;
+    height: 26px;
+    min-width: 26px;
+    min-height: 26px;
+    padding: 0;
+  }
+  .home-main .hero-caption .gallery-summary button svg { width: 16px; height: 16px; }
   .home-main .hero-caption .gallery-tools {
     grid-column: 1 / -1;
     grid-row: 2;

@@ -37,6 +37,7 @@
 .wh-map-popup .wh-popup-thumbnail{display:block;width:56px;height:42px;object-fit:cover;border-radius:4px;background:#e9eee6}
 .wh-map-popup .wh-popup-heading h3{min-width:0;margin:0 0 3px}
 .wh-map-popup .wh-popup-heading .wh-popup-place{margin:0}
+.wh-map-popup .wh-popup-photo-caption{grid-column:1 / -1;margin:0;color:#596962;font-size:.78rem;line-height:1.35}
 
 /* On a small map, leave enough room above the popup for the fullscreen button. */
 @media(max-width:760px){

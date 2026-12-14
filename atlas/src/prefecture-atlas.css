@@ -11,6 +11,7 @@
 .pa-svg:focus-visible { outline:3px solid #216293;outline-offset:-3px; }
 .pa-svg .pa-shape-link { cursor:pointer;outline:none;-webkit-tap-highlight-color:rgba(38,78,59,.13); }
 .pa-shape { stroke:none;fill-rule:evenodd; }
+.pa-svg .pa-shape-link.is-chosen .pa-shape { stroke:#315c43;stroke-width:2px; }
 .pa-internal-boundaries,.pa-coastline {fill:none;stroke:#000;stroke-linecap:round;stroke-linejoin:round;pointer-events:none;}
 .pa-internal-boundaries {stroke-width:.8px;}
 .pa-coastline {stroke-width:1px;}

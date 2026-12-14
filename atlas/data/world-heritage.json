@@ -729,7 +729,21 @@
           "code": "35",
           "label": "萩反射爐",
           "lat": 34.4166666667,
-          "lon": 131.4166666667
+          "lon": 131.4166666667,
+          "photo": {
+            "url": "/photos/heritage-1484-hagi-01.jpg",
+            "caption": "萩反射爐的兩座石造煙囪遺構（2015年拍攝）。",
+            "alt": "日本山口縣萩市的萩反射爐兩座石造煙囪遺構，前方有圍欄，背景有樹木。",
+            "author": "Indiana jo",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E8%90%A9%E5%8F%8D%E5%B0%84%E7%82%89_01.jpg",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "width": 1280,
+            "height": 854,
+            "creditLine": "照片：萩反射爐",
+            "creditUrl": "https://commons.wikimedia.org/wiki/File:%E8%90%A9%E5%8F%8D%E5%B0%84%E7%82%89_01.jpg",
+            "attributionNote": "照片等比例縮小，保留原構圖；衍生版本依 CC BY-SA 4.0 授權。"
+          }
         },
         {
           "code": "40",
@@ -772,7 +786,8 @@
         "licenseUrl": "https://creativecommons.org/licenses/by/3.0/deed.en",
         "width": 900,
         "height": 600,
-        "creditLine": "Gunkanjima.jpg",
+        "creditLine": "照片：端島（通稱軍艦島）",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:Gunkanjima.jpg",
         "attributionNote": "照片等比例縮小，保留原構圖。"
       }
     },

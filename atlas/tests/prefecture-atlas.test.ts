@@ -16,6 +16,8 @@ const shapes=()=>Array.from(root.querySelectorAll<SVGAElement>('.pa-shape-link')
 const region=()=>root.querySelector<HTMLSelectElement>('.pa-more .pa-view select')!;
 const pickedArea=(scope:string)=>{region().value=scope;region().dispatchEvent(new Event('change'));};
 const fill=(s:Element)=>s.querySelector('path')!.getAttribute('fill');
+const palette=['#a6cdb2','#f1b5a2','#e5ce88','#a8c8e4'];
+const expectedFill=(code:string)=>`url(#pa-gradient-${(code==='01'?'#82b58e':palette[PREF_GEOMETRY[code].color]).slice(1)})`;
 const button=(selector:string)=>root.querySelector<HTMLButtonElement>(selector)!;
 const map=()=>root.querySelector<SVGSVGElement>('.pa-svg')!;
 const zoom=()=>Number(map().dataset.zoom);
@@ -27,7 +29,7 @@ const pick=(code:string)=>{
   option(code).click();
 };
 const matrix=()=>root.querySelector('.pa-world')!.getAttribute('transform')!.slice(7,-1).split(/\s+/).map(Number);
-const coloured=()=>shapes().filter(s=>fill(s)!=='#fff').map(s=>s.dataset.mapCode);
+const coloured=()=>shapes().filter(s=>fill(s)?.startsWith('url(#pa-gradient-')).map(s=>s.dataset.mapCode);
 const areaIds=REGIONS.filter(r=>r.id!=='hokkaido').map(r=>r.id);
 type Bounds=[number,number,number,number];
 function boundsFor(scope:string):Bounds {
@@ -52,7 +54,8 @@ function expectFit(scope:string,width=375,height=455){
 }
 function expectSelection(code:string){
   const pref=PREFECTURES.find(p=>p.code===code)!;
-  expect(coloured()).toEqual([code]);expect(shapes().filter(s=>fill(s)==='#fff')).toHaveLength(46);
+  expect(coloured().sort()).toEqual(PREFECTURES.map(p=>p.code));
+  for(const shape of shapes())expect(fill(shape)).toBe(expectedFill(shape.dataset.mapCode!));
   expect(root.querySelectorAll('.pa-shape-link.is-chosen')).toHaveLength(1);
   expect(root.querySelector('.pa-shape-link.is-chosen')!.getAttribute('aria-label')).toContain('目前查看');
   expect(option(code).getAttribute('aria-selected')).toBe('true');
@@ -68,6 +71,11 @@ describe('continuously zoomable prefecture geography',()=>{
     mount();
     expect(shapes().map(s=>s.dataset.mapCode)).toEqual(PREFECTURES.map(p=>p.code));
     expect(new Set(shapes().map(fill)).size).toBeGreaterThanOrEqual(4);
+    expect(root.querySelectorAll('.pa-svg defs linearGradient')).toHaveLength(5);
+    for(const gradient of Array.from(root.querySelectorAll<SVGElement>('.pa-svg defs linearGradient'))){
+      expect(gradient.getAttribute('x1')).toBe('0%');expect(gradient.getAttribute('y1')).toBe('100%');
+      expect(gradient.getAttribute('x2')).toBe('100%');expect(gradient.getAttribute('y2')).toBe('0%');
+    }
     expect(root.querySelectorAll('.pa-name')).toHaveLength(47);
     expect(root.querySelectorAll('.pa-shape-link .pa-shape[stroke]')).toHaveLength(0);
     expect(root.querySelectorAll('.pa-internal-boundaries')).toHaveLength(1);
@@ -76,6 +84,7 @@ describe('continuously zoomable prefecture geography',()=>{
     expect(root.querySelector('.pa-coastline')?.getAttribute('d')).toBe(PREF_COASTLINE);
     const css=readFileSync('src/prefecture-atlas.css','utf8');
     expect(css).toContain('.pa-internal-boundaries,.pa-coastline {fill:none;stroke:#000;');
+    expect(css).toContain('.pa-svg .pa-shape-link.is-chosen .pa-shape { stroke:#315c43;stroke-width:2px; }');
     expect(PREF_COASTLINE.match(/M/g)?.length).toBe(PREF_COASTLINE.match(/Z/g)?.length);
     expect(visible().length).toBeLessThan(47);
     const underlay=root.querySelector<SVGPathElement>('.pa-land-underlay')!;
@@ -165,7 +174,7 @@ describe('continuously zoomable prefecture geography',()=>{
 
   it('regains the original origin highlight on locate while reset preserves the newly chosen prefecture',()=>{
     mount('pref=23&area=kanto&find=爱知&unwanted=https://example.com');
-    expect(root.querySelector('.pa-land-underlay')?.getAttribute('fill')).toBe('#fff');
+    expect(root.querySelector('.pa-land-underlay')?.getAttribute('fill')).toBe('url(#pa-gradient-a6cdb2)');
     pick('47');expectSelection('47');
     expect(root.querySelector('.pa-back')!.textContent).toContain('愛知縣');expect(button('.pa-locate').textContent).toContain('愛知縣');
     button('.pa-reset').click();expectSelection('47');expectFit('all');

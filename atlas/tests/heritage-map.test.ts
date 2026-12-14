@@ -101,6 +101,50 @@ describe('nationwide heritage interaction',()=>{
       });
     }
   });
+  it('aligns Hagi marker #35, its title and licensed photo with the selected representative location',()=>{
+    const site=HERITAGE_DATA.sites.find(item=>item.id==='1484')!,index=site.places.findIndex(place=>place.label==='萩反射爐'),place=site.places[index];
+    expect(index).toBeGreaterThanOrEqual(0);
+    expect(place).toMatchObject({code:'35',lat:34.4166666667,lon:131.4166666667});
+    mountHeritage(root,new URLSearchParams(`site=1484&pref=35&place=${index}`),HERITAGE_DATA);
+    const marker=state.markers.find(item=>item.options.title.includes('萩反射爐'))!;
+    expect(marker.options.title).toContain('#35');expect(marker.point).toEqual([place.lat,place.lon]);
+    expect(marker.popupContent).toContain('<h3>萩反射爐</h3>');
+    expect(marker.popupContent).toContain('明治日本工業革命遺產');
+    expect(marker.popupContent).toContain('heritage-1484-hagi-01.jpg');
+    expect(marker.popupContent).toContain('照片：萩反射爐');
+    expect(root.querySelector('.wh-selected-place')?.textContent).toContain('萩反射爐');
+    expect(root.querySelector('.wh-marker-readout-label')?.textContent).toContain(`${place.lat.toFixed(5)}, ${place.lon.toFixed(5)}`);
+    const article=root.querySelector<HTMLElement>('.wh-detail')!;
+    expect(article.querySelector('.wh-detail-title')?.textContent).toBe('#35 · 萩反射爐');
+    expect(article.querySelector('.wh-selected-property')?.textContent).toBe('所屬世界遺產：明治日本工業革命遺產');
+    const image=article.querySelector<HTMLImageElement>('.wh-photo img')!;
+    expect(image.getAttribute('src')).toContain('/photos/heritage-1484-hagi-01.jpg');
+    expect(image.alt).toContain('萩反射爐');
+    expect(article.querySelector('.wh-photo figcaption')?.textContent).toContain('萩反射爐');
+    const credits=article.querySelectorAll<HTMLAnchorElement>('.wh-photo figcaption a');
+    expect(credits[0].textContent).toBe('Indiana jo');
+    expect(credits[0].href).toContain('File:%E8%90%A9%E5%8F%8D%E5%B0%84%E7%82%89_01.jpg');
+    expect(credits[1].textContent).toBe('CC BY-SA 4.0');
+    expect(credits[1].href).toBe('https://creativecommons.org/licenses/by-sa/4.0/');
+    expect(article.querySelector<HTMLElement>('.place-location')?.dataset.locationId).toBe('heritage-component:1484:3');
+    expect(article.querySelector('.place-location-coordinates')?.textContent).toBe(`${place.lat.toFixed(5)}, ${place.lon.toFixed(5)}`);
+    const selectedRow=article.querySelector('.wh-place-links li.is-selected');
+    expect(selectedRow?.textContent).toContain('萩反射爐');
+    expect(selectedRow?.querySelector('.wh-place-coordinates')?.textContent).toContain(`${place.lat.toFixed(5)}, ${place.lon.toFixed(5)}`);
+  });
+  it('keeps the Hashima photo as a clearly labelled series overview while the Hagi photo stays component-specific',()=>{
+    const site=HERITAGE_DATA.sites.find(item=>item.id==='1484')!,hagi=site.places.find(place=>place.label==='萩反射爐')!;
+    expect(site.photo?.sourceUrl).toContain('File:Gunkanjima.jpg');
+    expect(site.photo?.creditLine).toBe('照片：端島（通稱軍艦島）');
+    expect(hagi.photo?.caption).toContain('萩反射爐');
+    mountHeritage(root,new URLSearchParams('site=1484&pref=03&place=0'),HERITAGE_DATA);
+    const article=root.querySelector<HTMLElement>('.wh-detail')!,overview=article.querySelector<HTMLImageElement>('.wh-photo img')!;
+    expect(overview.getAttribute('src')).toContain('/photos/article-42-f33f2a9ef6e1.webp');
+    expect(article.querySelector('.wh-photo-credit-line')?.textContent).toBe('照片：端島（通稱軍艦島）');
+    const hashino=state.markers.find(item=>item.options.title.includes('橋野鐵礦山'))!;
+    expect(hashino.popupContent).toContain('article-42-f33f2a9ef6e1.webp');
+    expect(hashino.popupContent).toContain('<p class="wh-popup-photo-caption">照片：端島（通稱軍艦島）</p>');
+  });
   it('pairs every real map pin number with its named component in the side directory',()=>{
     mountHeritage(root,new URLSearchParams(),HERITAGE_DATA);
     const rows=Array.from(root.querySelectorAll<HTMLButtonElement>('.wh-place-select'));
