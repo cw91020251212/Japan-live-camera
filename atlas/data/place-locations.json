@@ -8167,25 +8167,17 @@
       "id": "heritage-component:1484:8",
       "name": "舊集成館",
       "kind": "representative",
-      "label": "UNESCO官方構成資產座標（代表點，非入口）",
-      "latitude": 31.6166666667,
-      "longitude": 130.5666666667,
+      "label": "仙巌園已公布座標（舊集成館所在庭園代表點，非入口）",
+      "latitude": 31.61722222,
+      "longitude": 130.57694444,
       "sources": [
         {
-          "label": "UNESCO官方世界遺產名錄",
-          "url": "https://whc.unesco.org/en/list/1484/"
+          "label": "日文維基百科：仙巌園",
+          "url": "https://ja.wikipedia.org/wiki/%E4%BB%99%E5%B7%8C%E5%9C%92"
         },
         {
-          "label": "UNESCO官方構成地點GeoJSON（CC BY-SA 4.0）",
-          "url": "https://data.unesco.org/api/explore/v2.1/catalog/datasets/whc001/exports/geojson/?lang=en&timezone=UTC"
-        },
-        {
-          "label": "UNESCO GeoJSON資料集與授權說明",
-          "url": "https://data.unesco.org/explore/assets/whc001/export/"
-        },
-        {
-          "label": "CC BY-SA 4.0授權條款",
-          "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+          "label": "国土地理院逆地理編碼（鹿児島市吉野町）",
+          "url": "https://mreversegeocoder.gsi.go.jp/reverse-geocoder/LonLatToAddress?lat=31.61722222&lon=130.57694444"
         }
       ]
     },
