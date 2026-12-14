@@ -77,6 +77,15 @@ const holdoutPageUrls = [
   // 與 JAL 伊丹共用大阪市中心舊座標；只改 camid 410000153
   "https://www.youtube.com/watch?v=Tjr2tG_Wg70",
   "https://weather.jal.co.jp/livecam/spot.html?camid=410000158",
+  // 第十五批：來源未能確認精確影片 ID 的兩筆保持原樣
+  "https://www.youtube.com/watch?v=0C2EK3VUdLw",
+  "https://www.youtube.com/watch?v=aT3saBHTTyE",
+  // 用户明确指定的其他五条 holdout
+  "https://www.youtube.com/watch?v=MPVW-vMigkI",
+  "https://www.youtube.com/watch?v=8i9ltzhq80s",
+  "https://www.igaportal.co.jp/livecamera/shinai/02.html",
+  "https://www.igaportal.co.jp/livecamera/shinai/03.html",
+  "https://www.igaportal.co.jp/livecamera/shinai/04.html",
 ];
 
 const sharedOldCoordinates = new Map<string, [number, number]>([
@@ -224,6 +233,16 @@ const approvedBatchOriginalLocations: Record<string, { latitude: number; longitu
     longitude: 136.314685,
     place: "片山津海岸塩浜地区",
   },
+  "https://www.youtube.com/watch?v=_a8mtGByV5M": {
+    latitude: 34.686394,
+    longitude: 135.519994,
+    place: "大阪空港",
+  },
+  "https://www.madarao.jp/ski/live-camera": {
+    latitude: 37.025265,
+    longitude: 138.253485,
+    place: "Madarrao mountain resort",
+  },
 };
 
 describe("catalog", () => {
@@ -260,9 +279,9 @@ describe("catalog", () => {
     expect(next.cameras.map((camera) => camera.pageUrl)).toEqual([existing.pageUrl, extra.pageUrl]);
   });
 
-  it("contains the sourced overrides and maps the eighth-, tenth-, eleventh-, twelfth-, and thirteenth-batch records by full page URL", () => {
-    expect(locationOverrides).toHaveLength(32);
-    expect(new Set(locationOverrides.map((override) => override.pageUrl)).size).toBe(32);
+  it("contains the sourced overrides and maps the eighth-, tenth-, eleventh-, twelfth-, thirteenth-, and fifteenth-batch records by full page URL", () => {
+    expect(locationOverrides).toHaveLength(34);
+    expect(new Set(locationOverrides.map((override) => override.pageUrl)).size).toBe(34);
     expect(locationOverrides.every((override) => (
       override.pointType === "official-camera-location"
         ? override.place.includes("國交省登錄相機點")
@@ -519,7 +538,89 @@ describe("catalog", () => {
     expect(untouched).toMatchObject({ latitude: 36.302669, longitude: 136.314685, place: "片山津海岸塩浜地区" });
   });
 
-  it("reproduces both checked-in catalogs by changing only the 25 approved location corrections", () => {
+  it("updates only the exact 元祖 Itami video URL and preserves same-pin private videos", () => {
+    const pageUrl = "https://www.youtube.com/watch?v=_a8mtGByV5M";
+    const override = locationOverrides.find((candidate) => candidate.pageUrl === pageUrl)!;
+    const base = buildCatalog(csv, doors);
+    const original = {
+      ...base.cameras[0],
+      id: "34.686394,135.519994:元祖 大阪空港ライブカメラ - YouTube",
+      name: "元祖 大阪空港ライブカメラ - YouTube",
+      pageUrl,
+      latitude: 34.686394,
+      longitude: 135.519994,
+      place: "大阪空港",
+    };
+    const held = [
+      {
+        id: "34.686394,135.519994:大阪空港ライブカメラ - YouTube",
+        name: "大阪空港ライブカメラ - YouTube",
+        pageUrl: "https://www.youtube.com/watch?v=0C2EK3VUdLw",
+      },
+      {
+        id: "34.686394,135.519994:大阪空港ライブカメラ裏 - YouTube",
+        name: "大阪空港ライブカメラ裏 - YouTube",
+        pageUrl: "https://www.youtube.com/watch?v=MPVW-vMigkI",
+      },
+    ].map((record) => ({ ...original, ...record }));
+    const merged = withCuratedCameras(base, [original, ...held]);
+    const next = withCameraLocationOverrides(merged, [override]);
+    const updated = next.cameras.find((camera) => camera.id === original.id);
+
+    expect(override).toMatchObject({
+      latitude: 34.784444,
+      longitude: 135.439167,
+      place: expect.stringContaining("設施代表點"),
+      pointType: "facility-representative",
+    });
+    expect(updated).toMatchObject({ pageUrl, latitude: 34.784444, longitude: 135.439167, place: override.place });
+    for (const record of held) {
+      expect(next.cameras.find((camera) => camera.id === record.id)).toMatchObject({
+        pageUrl: record.pageUrl,
+        latitude: 34.686394,
+        longitude: 135.519994,
+        place: "大阪空港",
+      });
+    }
+  });
+
+  it("uses only the exact Madarao official live-camera URL for its resort representative point", () => {
+    const pageUrl = "https://www.madarao.jp/ski/live-camera";
+    const override = locationOverrides.find((candidate) => candidate.pageUrl === pageUrl)!;
+    const base = buildCatalog(csv, doors);
+    const original = {
+      ...base.cameras[0],
+      id: "37.025265,138.253485:Madarao mountain resort ライブカメラ",
+      name: "Madarao mountain resort ライブカメラ",
+      pageUrl,
+      latitude: 37.025265,
+      longitude: 138.253485,
+      place: "Madarrao mountain resort",
+    };
+    const otherUrl = { ...original, id: "other-madarao-record", pageUrl: `${pageUrl}?variant=other` };
+    const merged = withCuratedCameras(base, [original, otherUrl]);
+    const next = withCameraLocationOverrides(merged, [override]);
+
+    expect(override).toMatchObject({
+      latitude: 36.8525311,
+      longitude: 138.2895684,
+      place: expect.stringContaining("設施代表點"),
+      pointType: "facility-representative",
+    });
+    expect(next.cameras.find((camera) => camera.id === original.id)).toMatchObject({
+      pageUrl,
+      latitude: 36.8525311,
+      longitude: 138.2895684,
+      place: override.place,
+    });
+    expect(next.cameras.find((camera) => camera.id === "other-madarao-record")).toMatchObject({
+      latitude: 37.025265,
+      longitude: 138.253485,
+      place: "Madarrao mountain resort",
+    });
+  });
+
+  it("reproduces both checked-in catalogs by changing only the 27 approved location corrections", () => {
     for (const catalogUrl of [
       new URL("../public/catalog.json", import.meta.url),
       new URL("../atlas/public/catalog.json", import.meta.url),

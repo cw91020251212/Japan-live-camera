@@ -421,5 +421,32 @@
       "https://camera-map.com/ishikawa/kagashi/livecamera-katayamazu-coast.html",
       "https://livecamera.fujiyamasan.com/ishikawa-kaga-shiohama-katayamazu-coast.html"
     ]
+  },
+  {
+    "pageUrl": "https://www.youtube.com/watch?v=_a8mtGByV5M",
+    "latitude": 34.784444,
+    "longitude": 135.439167,
+    "place": "大阪國際空港（伊丹空港標點；設施代表點，非精確相機安裝點）",
+    "pointType": "facility-representative",
+    "reason": "ねとらぼ報導直接連結此精確 YouTube ID，並確認為伊丹空港的「元祖 大阪空港ライブカメラ」。伊丹市與近畿地方整備局的官方資料確認大阪國際空港，後者提供機場標點34°47′04″N, 135°26′21″E。採該機場標點作設施代表點；Camera-map只支持機場周邊景象，不提供精確設備座標；此點不是相機安裝點或獨立GPS測量。原 pin 距官方標點約13.17公里。",
+    "sources": [
+      "https://nlab.itmedia.co.jp/cont/articles/3383696/",
+      "https://www.city.itami.lg.jp/SOSIKI/TOSHIKATSURYOKU/KUKOSEISAKU/kukou/48190.html",
+      "https://www.pa.kkr.mlit.go.jp/osakaport/sky/history/01.html",
+      "https://camera-map.com/osaka/toyonakashi/livecam-osaka-international-airport.html"
+    ]
+  },
+  {
+    "pageUrl": "https://www.madarao.jp/ski/live-camera",
+    "latitude": 36.8525311,
+    "longitude": 138.2895684,
+    "place": "斑尾高原滑雪場（官方交通頁位置參考；設施代表點，非精確相機安裝點）",
+    "pointType": "facility-representative",
+    "reason": "斑尾官方直播頁只確認影像來自資訊中心，未公布精確架設座標；官方交通頁連結的地圖明列雪場位置36.8525311,138.2895684。採官方雪場設施位置作代表點，不稱為相機GPS；原 pin 至該點直線約19.47公里。",
+    "sources": [
+      "https://www.madarao.jp/ski/live-camera",
+      "https://www.madarao.jp/ski/access",
+      "https://maps.google.com/maps?q=36.8525311,138.2895684"
+    ]
   }
 ]
