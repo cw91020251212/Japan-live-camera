@@ -36,7 +36,13 @@
   .site-header.home-site-header nav > * { flex: 0 0 auto; }
 }
 body:has(.home-main, .place-main) {
-  background: linear-gradient(180deg, #faf9f6, #f2f1e9);
+  background-color: #e8e4d9;
+  background-image:
+    radial-gradient(ellipse at 12% 8%, rgb(255 245 225 / 42%), transparent 48%),
+    radial-gradient(ellipse at 88% 92%, rgb(166 199 189 / 28%), transparent 54%),
+    repeating-linear-gradient(0deg, rgb(105 79 51 / 4%) 0 2px, transparent 2px 10px),
+    repeating-linear-gradient(90deg, rgb(255 255 255 / 15%) 0 2px, rgb(105 79 51 / 2%) 2px 3px, transparent 3px 10px),
+    linear-gradient(180deg, #f2e7d8 0%, #e9e5d9 46%, #d1dfd9 100%);
   background-attachment: fixed;
 }
 .site-header { background: #faf9f6; border-bottom-color: #dfdfd7; }
