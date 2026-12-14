@@ -77,13 +77,17 @@ const holdoutPageUrls = [
   // 與 JAL 伊丹共用大阪市中心舊座標；只改 camid 410000153
   "https://www.youtube.com/watch?v=Tjr2tG_Wg70",
   "https://weather.jal.co.jp/livecam/spot.html?camid=410000158",
-  // 第十五批：來源未能確認精確影片 ID 的兩筆保持原樣
+  // 第十五批：來源未能確認精確影片 ID，保持原樣
   "https://www.youtube.com/watch?v=0C2EK3VUdLw",
-  "https://www.youtube.com/watch?v=aT3saBHTTyE",
-  // 用户明确指定的其他五条 holdout
+  // 與森信三郎商舗東本願寺直播共用舊 pin；只改 aT3saBHTTyE
+  "https://www.youtube.com/watch?v=HxXavkLizWM",
+  // 用户明确指定的其他 holdout
   "https://www.youtube.com/watch?v=MPVW-vMigkI",
-  "https://www.youtube.com/watch?v=x_QaChqiMjk", // 第十六批：精確影片 ID 未驗證
   "https://www.youtube.com/watch?v=8i9ltzhq80s",
+  // 與湯原菊之湯共用舊 pin；目錄備考引用 x_QaChqiMjk 的精確標題後只改該網址
+  "https://www.youtube.com/watch?v=PbqxYObjHms",
+  "https://www.youtube.com/watch?v=G61diEmt1_A",
+  "https://www.ibukinosato.co.jp/gelande/index.php",
   "https://www.igaportal.co.jp/livecamera/shinai/02.html",
   "https://www.igaportal.co.jp/livecamera/shinai/03.html",
   "https://www.igaportal.co.jp/livecamera/shinai/04.html",
@@ -106,6 +110,10 @@ const sharedOldCoordinates = new Map<string, [number, number]>([
   ["https://www.youtube.com/watch?v=CUGaNl8iOWQ", [35.56126, 139.715987]],
   ["https://www.youtube.com/watch?v=Tjr2tG_Wg70", [34.686394, 135.519994]],
   ["https://weather.jal.co.jp/livecam/spot.html?camid=410000158", [34.686394, 135.519994]],
+  ["https://www.youtube.com/watch?v=HxXavkLizWM", [35.021279, 135.755635]],
+  ["https://www.youtube.com/watch?v=PbqxYObjHms", [34.661759, 133.934894]],
+  ["https://www.youtube.com/watch?v=G61diEmt1_A", [34.661759, 133.934894]],
+  ["https://www.ibukinosato.co.jp/gelande/index.php", [34.661759, 133.934894]],
 ]);
 
 const approvedBatchOriginalLocations: Record<string, { latitude: number; longitude: number; place: string }> = {
@@ -254,6 +262,16 @@ const approvedBatchOriginalLocations: Record<string, { latitude: number; longitu
     longitude: 132.766103,
     place: "法皇トンネル（金砂町平野山側）",
   },
+  "https://www.youtube.com/watch?v=aT3saBHTTyE": {
+    latitude: 35.021279,
+    longitude: 135.755635,
+    place: "東本願寺",
+  },
+  "https://www.youtube.com/watch?v=x_QaChqiMjk": {
+    latitude: 34.661759,
+    longitude: 133.934894,
+    place: "湯原温泉",
+  },
 };
 
 describe("catalog", () => {
@@ -291,8 +309,8 @@ describe("catalog", () => {
   });
 
   it("contains the sourced overrides and maps the eighth-, tenth-, eleventh-, twelfth-, thirteenth-, fifteenth-, and sixteenth-batch records by full page URL", () => {
-    expect(locationOverrides).toHaveLength(36);
-    expect(new Set(locationOverrides.map((override) => override.pageUrl)).size).toBe(36);
+    expect(locationOverrides).toHaveLength(38);
+    expect(new Set(locationOverrides.map((override) => override.pageUrl)).size).toBe(38);
     expect(locationOverrides.every((override) => {
       const pointLabelMatches = override.pointType === "official-camera-location"
         ? override.place.includes("國交省登錄相機點")
@@ -689,7 +707,144 @@ describe("catalog", () => {
     });
   });
 
-  it("reproduces both checked-in catalogs by changing only the 29 approved location corrections", () => {
+  it("moves only the Morishin Saburo Higashi Honganji rooftop URL and leaves the same-pin weather camera", () => {
+    const pageUrl = "https://www.youtube.com/watch?v=aT3saBHTTyE";
+    const samePinUrl = "https://www.youtube.com/watch?v=HxXavkLizWM";
+    const override = locationOverrides.find((candidate) => candidate.pageUrl === pageUrl)!;
+    const base = buildCatalog(csv, doors);
+    const original = {
+      ...base.cameras[0],
+      id: "35.021279,135.755635:🔴🎥【LIVE】京都ライブカメラ 東本願寺 (KYOTO JAPAN LIVE CAMERA) 森信三郎商舗から生中継 即時影像 livecam　#nhk紅白歌合戦 #Ado #聖地 - YouTube",
+      name: "🔴🎥【LIVE】京都ライブカメラ 東本願寺 (KYOTO JAPAN LIVE CAMERA) 森信三郎商舗から生中継 即時影像 livecam　#nhk紅白歌合戦 #Ado #聖地 - YouTube",
+      pageUrl,
+      latitude: 35.021279,
+      longitude: 135.755635,
+      place: "東本願寺",
+      embedUrl: "https://www.youtube.com/embed/aT3saBHTTyE",
+    };
+    const samePin = {
+      ...original,
+      id: "35.021279,135.755635:4K Live Cam お天気カメラ 京都駅周辺　西の空　東本願寺 - YouTube",
+      name: "4K Live Cam お天気カメラ 京都駅周辺　西の空　東本願寺 - YouTube",
+      pageUrl: samePinUrl,
+      embedUrl: "https://www.youtube.com/embed/HxXavkLizWM",
+    };
+    expect(override).toMatchObject({
+      latitude: 34.990208,
+      longitude: 135.760712,
+      place: "森信三郎商舗（京都市下京区橘町78；店鋪地址代表點，非精確相機機位）",
+      pointType: "facility-representative",
+    });
+    const next = withCameraLocationOverrides(withCuratedCameras(base, [original, samePin]), [override]);
+    expect(next.cameras.find((camera) => camera.pageUrl === pageUrl)).toMatchObject({
+      id: original.id,
+      latitude: 34.990208,
+      longitude: 135.760712,
+      place: override.place,
+      embedUrl: original.embedUrl,
+    });
+    expect(next.cameras.find((camera) => camera.pageUrl === samePinUrl)).toEqual(samePin);
+    for (const catalogUrl of [
+      new URL("../public/catalog.json", import.meta.url),
+      new URL("../atlas/public/catalog.json", import.meta.url),
+    ]) {
+      const published = JSON.parse(readFileSync(catalogUrl, "utf8")) as Catalog;
+      expect(published.cameras.find((camera) => camera.pageUrl === pageUrl)).toMatchObject({
+        id: original.id,
+        latitude: 34.990208,
+        longitude: 135.760712,
+        place: override.place,
+        embedUrl: original.embedUrl,
+        mediaUrl: null,
+      });
+      expect(published.cameras.find((camera) => camera.pageUrl === samePinUrl)).toMatchObject({
+        id: samePin.id,
+        latitude: 35.021279,
+        longitude: 135.755635,
+        place: "東本願寺",
+        embedUrl: samePin.embedUrl,
+      });
+    }
+  });
+
+  it("moves only the Kikunoyu Yubara hotel camera and leaves the same-pin neighbors", () => {
+    const pageUrl = "https://www.youtube.com/watch?v=x_QaChqiMjk";
+    const neighbors = [
+      {
+        pageUrl: "https://www.youtube.com/watch?v=PbqxYObjHms",
+        id: "34.661759,133.934894:湯原温泉お天気ライブカメラ　青空・雨　岡山県真庭市 - YouTube",
+        place: "湯原温泉",
+        embedUrl: "https://www.youtube.com/embed/PbqxYObjHms",
+      },
+      {
+        pageUrl: "https://www.youtube.com/watch?v=G61diEmt1_A",
+        id: "34.661759,133.934894:鶴山公園 - YouTube",
+        place: "鶴山公園",
+        embedUrl: "https://www.youtube.com/embed/G61diEmt1_A",
+      },
+      {
+        pageUrl: "https://www.ibukinosato.co.jp/gelande/index.php",
+        id: "34.661759,133.934894:いぶきの里スキー場 | 本日のゲレンデ",
+        place: "いぶきの里スキー場",
+        embedUrl: null,
+      },
+    ];
+    const override = locationOverrides.find((candidate) => candidate.pageUrl === pageUrl)!;
+    expect(override).toMatchObject({
+      latitude: 35.2031926,
+      longitude: 133.7310836,
+      place: "湯原国際観光ホテル菊之湯（設施代表點；獨立目錄指為機位設施，非精確相機安裝點）",
+      pointType: "facility-representative",
+    });
+    const base = buildCatalog(csv, doors);
+    const original = {
+      ...base.cameras[0],
+      id: "34.661759,133.934894:湯原温泉ライブカメラ　砂湯手前・湯原国際観光ホテル菊之湯の対岸にある毘沙門天・伏見稲荷の桜並木　岡山県真庭市 - YouTube",
+      pageUrl,
+      latitude: 34.661759,
+      longitude: 133.934894,
+      place: "湯原温泉",
+      embedUrl: "https://www.youtube.com/embed/x_QaChqiMjk",
+      mediaUrl: null,
+    };
+    const held = neighbors.map((neighbor) => ({ ...original, ...neighbor, latitude: 34.661759, longitude: 133.934894 }));
+    const next = withCameraLocationOverrides(withCuratedCameras(base, [original, ...held]), [override]);
+    expect(next.cameras.find((camera) => camera.pageUrl === pageUrl)).toMatchObject({
+      id: original.id,
+      latitude: 35.2031926,
+      longitude: 133.7310836,
+      place: override.place,
+      embedUrl: original.embedUrl,
+      mediaUrl: null,
+    });
+    for (const neighbor of held) {
+      expect(next.cameras.find((camera) => camera.pageUrl === neighbor.pageUrl)).toEqual(neighbor);
+    }
+    for (const catalogUrl of [
+      new URL("../public/catalog.json", import.meta.url),
+      new URL("../atlas/public/catalog.json", import.meta.url),
+    ]) {
+      const published = JSON.parse(readFileSync(catalogUrl, "utf8")) as Catalog;
+      expect(published.cameras.find((camera) => camera.pageUrl === pageUrl)).toMatchObject({
+        id: original.id,
+        latitude: 35.2031926,
+        longitude: 133.7310836,
+        place: override.place,
+        embedUrl: original.embedUrl,
+        mediaUrl: null,
+      });
+      for (const neighbor of neighbors) {
+        expect(published.cameras.find((camera) => camera.pageUrl === neighbor.pageUrl)).toMatchObject({
+          id: neighbor.id,
+          latitude: 34.661759,
+          longitude: 133.934894,
+          place: neighbor.place,
+        });
+      }
+    }
+  });
+
+  it("reproduces both checked-in catalogs by changing only the 31 approved location corrections", () => {
     for (const catalogUrl of [
       new URL("../public/catalog.json", import.meta.url),
       new URL("../atlas/public/catalog.json", import.meta.url),

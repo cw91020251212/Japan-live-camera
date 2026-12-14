@@ -476,5 +476,33 @@
       "https://www.pref.ehime.jp/dkanri/js/details.js?ver=1",
       "https://www.pref.ehime.jp/dkanri/index.html"
     ]
+  },
+  {
+    "pageUrl": "https://www.youtube.com/watch?v=aT3saBHTTyE",
+    "latitude": 34.990208,
+    "longitude": 135.760712,
+    "place": "森信三郎商舗（京都市下京区橘町78；店鋪地址代表點，非精確相機機位）",
+    "pointType": "facility-representative",
+    "reason": "Wayback 存檔的此精確影片 ID 說明寫明直播相機設於京都站步行約 5 分鐘的佛具店屋頂，畫面包含東本願寺前、京都塔與清水寺；權利標示為株式会社森信三郎商舗。安裝設施是店鋪屋頂，東本願寺是被攝對象。沿用同店京都塔記錄已發布的國土地理院橘町78地址代表點，不把該點稱作精確屋頂 GPS。原 pin 反查落在上京区仕丁町，距店鋪約 3.5 公里。同座標的 HxXavkLizWM 未改。",
+    "sources": [
+      "http://web.archive.org/web/20240124072645/https://www.youtube.com/watch?v=aT3saBHTTyE",
+      "https://butsuguya.com/about/",
+      "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E4%B8%8B%E4%BA%AC%E5%8C%BA%E6%A9%98%E7%94%BA78",
+      "https://www.youtube.com/watch?v=aT3saBHTTyE"
+    ]
+  },
+  {
+    "pageUrl": "https://www.youtube.com/watch?v=x_QaChqiMjk",
+    "latitude": 35.2031926,
+    "longitude": 133.7310836,
+    "place": "湯原国際観光ホテル菊之湯（設施代表點；獨立目錄指為機位設施，非精確相機安裝點）",
+    "pointType": "facility-representative",
+    "reason": "官方飯店交通頁連結的 Google 地圖地點座標為 35.2031926,133.7310836。獨立目錄在備考引用此記錄的精確標題，並寫明設置設施為湯原国際観光ホテル菊之湯、岡山県真庭市湯原温泉16。此為飯店設施代表點，不是精確相機安裝點，也不是對岸的櫻並木被攝景物。同 pin 的湯原温泉お天氣相機、鶴山公園與いぶきの里スキー場未改。",
+    "sources": [
+      "https://yubara-kikunoyu.com/access/",
+      "https://www.google.com/maps/place/%E6%B9%AF%E5%8E%9F%E5%9B%BD%E9%9A%9B%E8%A6%B3%E5%85%89%E3%83%9B%E3%83%86%E3%83%AB+%E8%8F%8A%E4%B9%8B%E6%B9%AF/@35.2031926,133.7207839,15z/data=!4m9!3m8!1s0x355683e7d369ce9f:0x9b138c94d4e1e442!5m2!4m1!1i2!8m2!3d35.2031926!4d133.7310836!16s%2Fg%2F1thkv2w5?authuser=0&entry=ttu",
+      "https://livecam.asia/okayama/maniwa/39sgf-yubaraonsen-asahigawa-sakuranamiki.html/",
+      "https://www.youtube.com/watch?v=x_QaChqiMjk"
+    ]
   }
 ]
