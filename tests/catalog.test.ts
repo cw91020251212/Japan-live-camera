@@ -74,10 +74,7 @@ const holdoutPageUrls = [
   "https://weather.jal.co.jp/livecam/spot.html?camid=410000150",
   "https://www.youtube.com/watch?v=mYhkthVZUhY",
   "https://www.youtube.com/watch?v=CUGaNl8iOWQ",
-  // 與 JAL 伊丹共用大阪市中心舊座標；只改 camid 410000153
-  "https://www.youtube.com/watch?v=Tjr2tG_Wg70",
-  "https://weather.jal.co.jp/livecam/spot.html?camid=410000158",
-  // 第十五批：來源未能確認精確影片 ID，保持原樣
+  // 第十五批：來源未能確認精確影片 ID，保持原樣。與關西機場、伊丹格納庫、大阪站共用大阪市中心舊座標，本批不改。
   "https://www.youtube.com/watch?v=0C2EK3VUdLw",
   // 與森信三郎商舗東本願寺直播共用舊 pin；只改 aT3saBHTTyE
   "https://www.youtube.com/watch?v=HxXavkLizWM",
@@ -99,6 +96,12 @@ const holdoutPageUrls = [
   "https://www.igaportal.co.jp/livecamera/shinai/02.html",
   "https://www.igaportal.co.jp/livecamera/shinai/03.html",
   "https://www.igaportal.co.jp/livecamera/shinai/04.html",
+  // 本批只改列出的記錄；下列同 pin 或指定記錄保持原樣
+  "https://www.youtube.com/watch?v=Kdvg84_mL8Q", // 南丹紅葉峠
+  "https://www.youtube.com/watch?v=MKMk5UqVLcc", // RBC 石垣
+  "https://www.youtube.com/watch?v=-0wTh5KKSoE", // ヨナーズ
+  "https://www.youtube.com/watch?v=vALZRyqT_Jg", // 宮古島 OTV
+  "http://cam3.city.mima.lg.jp/#view", // 美馬穴吹川
 ];
 
 const sharedOldCoordinates = new Map<string, [number, number]>([
@@ -116,8 +119,6 @@ const sharedOldCoordinates = new Map<string, [number, number]>([
   ["https://weather.jal.co.jp/livecam/spot.html?camid=410000150", [35.56126, 139.715987]],
   ["https://www.youtube.com/watch?v=mYhkthVZUhY", [35.56126, 139.715987]],
   ["https://www.youtube.com/watch?v=CUGaNl8iOWQ", [35.56126, 139.715987]],
-  ["https://www.youtube.com/watch?v=Tjr2tG_Wg70", [34.686394, 135.519994]],
-  ["https://weather.jal.co.jp/livecam/spot.html?camid=410000158", [34.686394, 135.519994]],
   ["https://www.youtube.com/watch?v=HxXavkLizWM", [35.021279, 135.755635]],
   ["https://www.youtube.com/watch?v=PbqxYObjHms", [34.661759, 133.934894]],
   ["https://www.youtube.com/watch?v=G61diEmt1_A", [34.661759, 133.934894]],
@@ -128,6 +129,11 @@ const sharedOldCoordinates = new Map<string, [number, number]>([
   ["https://www.pref.ehime.jp/dkanri/details.html?4_26", [33.839157, 132.765556]],
   ["https://www.pref.ehime.jp/dkanri/details.html?4_25", [33.839157, 132.765556]],
   ["https://www.kashiwaya.org/live/", [36.589843, 138.841075]],
+  ["https://www.youtube.com/watch?v=Kdvg84_mL8Q", [35.021279, 135.755635]],
+  ["https://www.youtube.com/watch?v=MKMk5UqVLcc", [26.212365, 127.680975]],
+  ["https://www.youtube.com/watch?v=-0wTh5KKSoE", [26.212365, 127.680975]],
+  ["https://www.youtube.com/watch?v=vALZRyqT_Jg", [24.8055, 125.2812]],
+  ["http://cam3.city.mima.lg.jp/#view", [34.065728, 134.559484]],
 ]);
 
 const approvedBatchOriginalLocations: Record<string, { latitude: number; longitude: number; place: string }> = {
@@ -316,6 +322,66 @@ const approvedBatchOriginalLocations: Record<string, { latitude: number; longitu
     longitude: 132.765556,
     place: "堀江海水浴場",
   },
+  "https://www.youtube.com/watch?v=jqtsC5BYlIk": {
+    latitude: 35.021279,
+    longitude: 135.755635,
+    place: "嵯峨嵐山",
+  },
+  "https://www.youtube.com/watch?v=S6IkZhhwG4A": {
+    latitude: 35.021279,
+    longitude: 135.755635,
+    place: "哲学の道",
+  },
+  "https://www.youtube.com/watch?v=pgqwfZj9HPY": {
+    latitude: 35.021279,
+    longitude: 135.755635,
+    place: "伏見稲荷大社裏参道",
+  },
+  "https://www.youtube.com/watch?v=KHglGodzQ9g": {
+    latitude: 35.021279,
+    longitude: 135.755635,
+    place: "北野天満宮前",
+  },
+  "https://www.youtube.com/watch?v=fi5ysei0Bv4": {
+    latitude: 35.021279,
+    longitude: 135.755635,
+    place: "京都東山",
+  },
+  "https://www.youtube.com/watch?v=nOk4cd0kkp8": {
+    latitude: 35.689568,
+    longitude: 139.691717,
+    place: "浅草寺の境内（本堂側）",
+  },
+  "https://www.youtube.com/watch?v=hBiBadOukZA": {
+    latitude: 35.689568,
+    longitude: 139.691717,
+    place: "浅草寺の境内（雷門側）",
+  },
+  "https://weather.jal.co.jp/livecam/spot.html?camid=410000158": {
+    latitude: 34.686394,
+    longitude: 135.519994,
+    place: "関西国際空港",
+  },
+  "https://www.youtube.com/watch?v=Tjr2tG_Wg70": {
+    latitude: 34.686394,
+    longitude: 135.519994,
+    place: "大阪国際空港（伊丹空港）",
+  },
+  "https://www.youtube.com/watch?v=jDCCynfjX9I": {
+    latitude: 34.686394,
+    longitude: 135.519994,
+    place: "JR大阪駅 桜橋口タクシー乗場",
+  },
+  "https://www.youtube.com/watch?v=briBfx5IZbg": {
+    latitude: 26.212365,
+    longitude: 127.680975,
+    place: "美浜タウンリゾート・アメリカンビレッジ",
+  },
+  "https://www.youtube.com/watch?v=WXtpkBMD9SI": {
+    latitude: 35.689568,
+    longitude: 139.691717,
+    place: "目黒川",
+  },
 };
 
 describe("catalog", () => {
@@ -353,8 +419,8 @@ describe("catalog", () => {
   });
 
   it("contains the sourced overrides and maps the eighth-, tenth-, eleventh-, twelfth-, thirteenth-, fifteenth-, and sixteenth-batch records by full page URL", () => {
-    expect(locationOverrides).toHaveLength(44);
-    expect(new Set(locationOverrides.map((override) => override.pageUrl)).size).toBe(44);
+    expect(locationOverrides).toHaveLength(56);
+    expect(new Set(locationOverrides.map((override) => override.pageUrl)).size).toBe(56);
     expect(locationOverrides.every((override) => {
       const pointLabelMatches = override.pointType === "official-camera-location"
         ? override.place.includes("國交省登錄相機點")
@@ -1183,7 +1249,218 @@ describe("catalog", () => {
     }
   });
 
-  it("reproduces both checked-in catalogs by changing only the 37 approved location corrections", () => {
+  it("moves twelve shared-pin cameras onto subject representative points and leaves the other cameras on those pins", () => {
+    const expected = [
+      {
+        pageUrl: "https://www.youtube.com/watch?v=jqtsC5BYlIk",
+        id: "35.021279,135.755635:【LIVE】京都 嵯峨嵐山 渡月橋北詰ライブ中継カメラ（京都市観光協会公式）／Saga Arashiyama, Kyoto Live camera - YouTube",
+        latitude: 35.012806,
+        longitude: 135.677722,
+        place: "渡月橋（橋梁主題代表點；非北詰相機安裝點）",
+        pointType: "facility-representative" as const,
+        source: "https://www.wikidata.org/wiki/Q11561923",
+        embedUrl: "https://www.youtube.com/embed/jqtsC5BYlIk",
+      },
+      {
+        pageUrl: "https://www.youtube.com/watch?v=S6IkZhhwG4A",
+        id: "35.021279,135.755635:【LIVE】京都 哲学の道ライブカメラ（京都市観光協会公式）／The Philosopher’s Path, Kyoto Live camera - YouTube",
+        latitude: 35.02512778,
+        longitude: 135.79616667,
+        place: "哲学の道（步道主題代表點；非精確相機安裝點）",
+        pointType: "facility-representative" as const,
+        source: "https://ja.wikipedia.org/wiki/哲学の道",
+        embedUrl: "https://www.youtube.com/embed/S6IkZhhwG4A",
+      },
+      {
+        pageUrl: "https://www.youtube.com/watch?v=pgqwfZj9HPY",
+        id: "35.021279,135.755635:【LIVE】京都 伏見稲荷大社付近 裏参道ライブ中継カメラ（京都市観光協会公式）／Fushimi Inari Taisha Shrine, Kyoto Live camera - YouTube",
+        latitude: 34.96694444,
+        longitude: 135.77305556,
+        place: "伏見稲荷大社（神社代表點；標題為裏參道付近，非精確相機安裝點）",
+        pointType: "facility-representative" as const,
+        source: "https://ja.wikipedia.org/wiki/伏見稲荷大社",
+        embedUrl: "https://www.youtube.com/embed/pgqwfZj9HPY",
+      },
+      {
+        pageUrl: "https://www.youtube.com/watch?v=KHglGodzQ9g",
+        id: "35.021279,135.755635:【LIVE】京都 北野天満宮前付近ライブ中継カメラ（京都市観光協会公式）／Kitano Tenmangu Shrine, Kyoto Live camera - YouTube",
+        latitude: 35.02919444,
+        longitude: 135.735,
+        place: "北野天満宮（神社代表點；標題為宮前付近，非精確相機安裝點）",
+        pointType: "facility-representative" as const,
+        source: "https://ja.wikipedia.org/wiki/北野天満宮",
+        embedUrl: "https://www.youtube.com/embed/KHglGodzQ9g",
+      },
+      {
+        pageUrl: "https://www.youtube.com/watch?v=fi5ysei0Bv4",
+        id: "35.021279,135.755635:【LIVE】 京都ライブカメラ 🍁 東山 清水寺ライブカメラ お天気 / Kiyomizu-dera Temple, Kyoto Live camera 24/7 - YouTube",
+        latitude: 34.99483056,
+        longitude: 135.78500278,
+        place: "清水寺（寺院主題代表點；非精確相機安裝點）",
+        pointType: "facility-representative" as const,
+        source: "https://ja.wikipedia.org/wiki/清水寺",
+        embedUrl: "https://www.youtube.com/embed/fi5ysei0Bv4",
+      },
+      {
+        pageUrl: "https://www.youtube.com/watch?v=nOk4cd0kkp8",
+        id: "35.689568,139.691717:浅草寺の境内（本堂側）Precincts of Sensoji Temple (to Main Hall) - YouTube",
+        latitude: 35.71472222,
+        longitude: 139.79675,
+        place: "浅草寺（寺院代表點；本堂側畫面，非精確相機安裝點）",
+        pointType: "facility-representative" as const,
+        source: "https://ja.wikipedia.org/wiki/浅草寺",
+        embedUrl: "https://www.youtube.com/embed/nOk4cd0kkp8",
+      },
+      {
+        pageUrl: "https://www.youtube.com/watch?v=hBiBadOukZA",
+        id: "35.689568,139.691717:浅草寺の境内（雷門側）Precincts of Sensoji Temple (to Kaminarimon) - YouTube",
+        latitude: 35.71472222,
+        longitude: 139.79675,
+        place: "浅草寺（寺院代表點；雷門側畫面，非精確相機安裝點）",
+        pointType: "facility-representative" as const,
+        source: "https://ja.wikipedia.org/wiki/浅草寺",
+        embedUrl: "https://www.youtube.com/embed/hBiBadOukZA",
+      },
+      {
+        pageUrl: "https://weather.jal.co.jp/livecam/spot.html?camid=410000158",
+        id: "34.686394,135.519994:JAL-天気情報（関西国際空港）",
+        latitude: 34.43416667,
+        longitude: 135.23277778,
+        place: "関西国際空港（機場設施代表點；非精確相機安裝點）",
+        pointType: "facility-representative" as const,
+        source: "https://ja.wikipedia.org/wiki/関西国際空港",
+        embedUrl: null,
+      },
+      {
+        pageUrl: "https://www.youtube.com/watch?v=Tjr2tG_Wg70",
+        id: "34.686394,135.519994:【LIVE】大阪国際空港（伊丹空港）ライブカメラ　＠朝日新聞社格納庫 - YouTube",
+        latitude: 34.784444,
+        longitude: 135.439167,
+        place: "大阪国際空港（既有伊丹機場代表點；非朝日新聞社格納庫屋頂 GPS）",
+        pointType: "facility-representative" as const,
+        source: "https://ja.wikipedia.org/wiki/大阪国際空港",
+        embedUrl: "https://www.youtube.com/embed/Tjr2tG_Wg70",
+      },
+      {
+        pageUrl: "https://www.youtube.com/watch?v=jDCCynfjX9I",
+        id: "34.686394,135.519994:〔LIVE〕JR大阪駅 桜橋口タクシー乗場ライブ中継カメラ（大阪タクシーセンター公式) /OsakaStation SakurabashiGate TaxiStation LiveCamera - YouTube",
+        latitude: 34.70188889,
+        longitude: 135.49497222,
+        place: "大阪駅（車站代表點；非櫻橋口計程車乘車處柱位）",
+        pointType: "facility-representative" as const,
+        source: "https://ja.wikipedia.org/wiki/大阪駅",
+        embedUrl: "https://www.youtube.com/embed/jDCCynfjX9I",
+      },
+      {
+        pageUrl: "https://www.youtube.com/watch?v=briBfx5IZbg",
+        id: "26.212365,127.680975:【HD LIVE STREAM】 AMERICAN VILLAGE in Okinawa　沖縄ライブカメラ - YouTube",
+        latitude: 26.31618278,
+        longitude: 127.75666778,
+        place: "美浜タウンリゾート・アメリカンビレッジ（設施代表點；非精確相機安裝點）",
+        pointType: "facility-representative" as const,
+        source: "https://ja.wikipedia.org/wiki/美浜タウンリゾート・アメリカンビレッジ",
+        embedUrl: "https://www.youtube.com/embed/briBfx5IZbg",
+      },
+      {
+        pageUrl: "https://www.youtube.com/watch?v=WXtpkBMD9SI",
+        id: "35.689568,139.691717:(13) 【目黒川】船入場映像監視局[目黒区中目黒 1-8 (船入場調節池)] - YouTube",
+        latitude: 35.642696,
+        longitude: 139.702438,
+        place: "目黒区中目黒一丁目８番（地址街區代表點；非監視局設備測點）",
+        pointType: "neighborhood-representative" as const,
+        source: "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E7%9B%AE%E9%BB%92%E5%8C%BA%E4%B8%AD%E7%9B%AE%E9%BB%92%E4%B8%80%E4%B8%81%E7%9B%AE%EF%BC%98%E7%95%AA",
+        embedUrl: "https://www.youtube.com/embed/WXtpkBMD9SI",
+      },
+    ];
+    const itami = locationOverrides.find((override) => override.pageUrl === "https://weather.jal.co.jp/livecam/spot.html?camid=410000153")!;
+    const ganso = locationOverrides.find((override) => override.pageUrl === "https://www.youtube.com/watch?v=_a8mtGByV5M")!;
+    const hangar = expected.find((item) => item.pageUrl === "https://www.youtube.com/watch?v=Tjr2tG_Wg70")!;
+    expect([hangar.latitude, hangar.longitude]).toEqual([itami.latitude, itami.longitude]);
+    expect([hangar.latitude, hangar.longitude]).toEqual([ganso.latitude, ganso.longitude]);
+    const overrides = expected.map((item) => locationOverrides.find((candidate) => candidate.pageUrl === item.pageUrl)!);
+    for (const [item, override] of expected.map((item, index) => [item, overrides[index]] as const)) {
+      expect(override).toMatchObject({
+        latitude: item.latitude,
+        longitude: item.longitude,
+        place: item.place,
+        pointType: item.pointType,
+      });
+      expect(override.place).toContain("代表點");
+      expect(override.place).toMatch(/非/);
+      expect(override.sources).toContain(item.source);
+    }
+    const base = buildCatalog(csv, doors);
+    const originals = expected.map((item) => ({
+      ...base.cameras[0],
+      id: item.id,
+      pageUrl: item.pageUrl,
+      latitude: approvedBatchOriginalLocations[item.pageUrl].latitude,
+      longitude: approvedBatchOriginalLocations[item.pageUrl].longitude,
+      place: approvedBatchOriginalLocations[item.pageUrl].place,
+      embedUrl: item.embedUrl,
+      mediaUrl: null,
+    }));
+    const next = withCameraLocationOverrides(withCuratedCameras(base, originals), overrides);
+    for (const [item, original] of expected.map((item, index) => [item, originals[index]] as const)) {
+      expect(next.cameras.find((camera) => camera.pageUrl === item.pageUrl)).toMatchObject({
+        id: original.id,
+        latitude: item.latitude,
+        longitude: item.longitude,
+        place: item.place,
+        embedUrl: original.embedUrl,
+        mediaUrl: null,
+      });
+    }
+    const unchanged = [
+      { pageUrl: "https://www.youtube.com/watch?v=Kdvg84_mL8Q", id: "35.021279,135.755635:【LIVE CAMERA】#南丹 #紅葉峠展望台 #ライブカメラ #livecamera #nantan #momijitougetenboudai - YouTube", latitude: 35.021279, longitude: 135.755635, place: "【LIVE CAMERA】#南丹 #紅葉峠展望台 #ライブカメラ #livecamera #nantan #momijitougetenboudai - YouTube" },
+      { pageUrl: "https://www.youtube.com/watch?v=MKMk5UqVLcc", id: "26.212365,127.680975:【LIVE】沖縄・石垣島（Ishigaki Island) Okinawa JAPAN｜RBC News - YouTube", latitude: 26.212365, longitude: 127.680975, place: "石垣島" },
+      { pageUrl: "https://www.youtube.com/watch?v=-0wTh5KKSoE", id: "26.212365,127.680975:🔴【LIVE】那覇空港・瀬長島・沖縄ライブカメラ【海と飛行機の見えるステーキ専門店 ヨナーズガーデン】Okinawa Naha Airport Yonars Garden - YouTube", latitude: 26.212365, longitude: 127.680975, place: "瀬長島" },
+      { pageUrl: "https://www.youtube.com/watch?v=0C2EK3VUdLw", id: "34.686394,135.519994:大阪空港ライブカメラ - YouTube", latitude: 34.686394, longitude: 135.519994, place: "大阪空港" },
+      { pageUrl: "https://www.youtube.com/watch?v=MPVW-vMigkI", id: "34.686394,135.519994:大阪空港ライブカメラ裏 - YouTube", latitude: 34.686394, longitude: 135.519994, place: "大阪空港" },
+      { pageUrl: "https://www.terrace.co.jp/busena/livecam/", id: "26.212365,127.680975:ライブカメラ | 【公式】ザ･ブセナテラス | 沖縄リゾートホテル", latitude: 26.212365, longitude: 127.680975, place: "ザ･ブセナテラス | 沖縄リゾートホテル" },
+      { pageUrl: "https://www.kashiwaya.org/live/", id: "36.589843,138.841075:ライブカメラ | 群馬 四万温泉柏屋旅館【公式サイト】", latitude: 36.589843, longitude: 138.841075, place: "四万温泉柏屋旅館" },
+      { pageUrl: "http://cam3.city.mima.lg.jp/#view", id: "34.065728,134.559484:【美馬市】観光サイト(穴吹川（二又の瀬）)", latitude: 34.065728, longitude: 134.559484, place: "穴吹川（二又の瀬）" },
+      { pageUrl: "https://www.youtube.com/watch?v=vALZRyqT_Jg", id: "curated:youtube:vALZRyqT_Jg", latitude: 24.8055, longitude: 125.2812, place: "宮古島（島內概略位置）" },
+      { pageUrl: "https://www.youtube.com/watch?v=a49pXas0L4M", id: "37.4076991,140.500067:三春滝桜 ライブカメラ 【2024.3.27～配信開始　4月10日満開】 - YouTube", latitude: 37.4076991, longitude: 140.500067, place: "三春滝桜" },
+    ];
+    for (const catalogUrl of [
+      new URL("../public/catalog.json", import.meta.url),
+      new URL("../atlas/public/catalog.json", import.meta.url),
+    ]) {
+      const published = JSON.parse(readFileSync(catalogUrl, "utf8")) as Catalog;
+      for (const item of expected) {
+        expect(published.cameras.find((camera) => camera.pageUrl === item.pageUrl)).toMatchObject({
+          id: item.id,
+          latitude: item.latitude,
+          longitude: item.longitude,
+          place: item.place,
+          embedUrl: item.embedUrl,
+          mediaUrl: null,
+          hidden: false,
+        });
+      }
+      for (const item of unchanged) {
+        expect(published.cameras.find((camera) => camera.pageUrl === item.pageUrl)).toMatchObject(item);
+      }
+      const at = (latitude: number, longitude: number) =>
+        published.cameras.filter((camera) => camera.latitude === latitude && camera.longitude === longitude);
+      expect(at(35.021279, 135.755635)).toHaveLength(30);
+      expect(at(35.689568, 139.691717)).toHaveLength(26);
+      expect(at(34.686394, 135.519994)).toHaveLength(10);
+      expect(at(26.212365, 127.680975)).toHaveLength(5);
+      const ehime = published.cameras.filter((camera) => camera.id.includes("えひめの道") || camera.name.includes("えひめの道"));
+      const movedEhime = new Set([
+        "https://www.pref.ehime.jp/dkanri/details.html?1_15",
+        "https://www.pref.ehime.jp/dkanri/details.html?1_13",
+      ]);
+      const sharedEhime = ehime.filter((camera) => !movedEhime.has(camera.pageUrl));
+      expect(sharedEhime.filter((camera) => camera.latitude === 33.841646 && camera.longitude === 132.766103)).toHaveLength(45);
+      expect(sharedEhime.filter((camera) => camera.latitude === 33.839157 && camera.longitude === 132.765556)).toHaveLength(5);
+      expect(sharedEhime.every((camera) => !locationOverrides.some((override) => override.pageUrl === camera.pageUrl))).toBe(true);
+    }
+  });
+
+  it("reproduces both checked-in catalogs by changing only the 49 approved location corrections", () => {
     for (const catalogUrl of [
       new URL("../public/catalog.json", import.meta.url),
       new URL("../atlas/public/catalog.json", import.meta.url),
