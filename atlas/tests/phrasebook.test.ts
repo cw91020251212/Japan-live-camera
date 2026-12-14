@@ -110,6 +110,24 @@ describe('旅日一句通', () => {
     expect(document.querySelector('#pb-food-generated')?.textContent).toContain('請給我三份壽司。');
   });
 
+  it('offers udon, soba and chashu as restaurant meal choices', () => {
+    const select = field<HTMLSelectElement>('#pb-food-item');
+    for (const [ja, kana, romaji, zh] of [
+      ['うどん', 'うどん', 'udon', '烏冬'],
+      ['蕎麦', 'そば', 'soba', '蕎麥麵'],
+      ['チャーシュー', 'ちゃーしゅー', 'chaashuu', '叉燒'],
+    ]) {
+      const item = FOODS.find(food => food.ja === ja)!;
+      changeSelect('#pb-food-item', String(FOODS.indexOf(item)));
+      const generated = document.querySelector('#pb-food-generated')?.textContent ?? '';
+      expect(Array.from(select.options).map(option => option.textContent).join(' ')).toContain(`${zh}（${ja}）`);
+      expect(generated).toContain(`${ja}を一人前ください。`);
+      expect(generated).toContain(`${kana}をいちにんまえください。`);
+      expect(generated).toContain(`${romaji} o ichininmae kudasai`);
+      expect(generated).toContain(`請給我一份${zh}。`);
+    }
+  });
+
   it('combines multiple avoided foods, replacement choices and cooking preference into one spoken phrase', () => {
     const avoidChoices = document.querySelectorAll<HTMLInputElement>('input[name="pb-food-avoid"]');
     const replacementChoices = document.querySelectorAll<HTMLInputElement>('input[name="pb-food-replacement"]');

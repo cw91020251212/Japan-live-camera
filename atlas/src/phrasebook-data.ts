@@ -222,6 +222,9 @@ export const DRINKS: DrinkOption[] = [
 
 export const FOODS: FoodOption[] = [
   {ja: 'ラーメン', kana: 'らーめん', romaji: 'raamen', zh: '拉麵'},
+  {ja: 'うどん', kana: 'うどん', romaji: 'udon', zh: '烏冬'},
+  {ja: '蕎麦', kana: 'そば', romaji: 'soba', zh: '蕎麥麵'},
+  {ja: 'チャーシュー', kana: 'ちゃーしゅー', romaji: 'chaashuu', zh: '叉燒'},
   {ja: '寿司', kana: 'すし', romaji: 'sushi', zh: '壽司'},
   {ja: 'カレーライス', kana: 'かれーらいす', romaji: 'karee raisu', zh: '咖喱飯'},
   {ja: '天ぷら', kana: 'てんぷら', romaji: 'tempura', zh: '天婦羅'},
