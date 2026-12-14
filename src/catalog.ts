@@ -69,14 +69,22 @@ export function buildCatalog(csvText: string, doors: OfficialDoor[]): Catalog {
 }
 
 export function withCuratedCameras(catalog: Catalog, curated: Camera[]): Catalog {
-  const seenPageUrls = new Set(catalog.cameras.map((camera) => camera.pageUrl));
+  const byId = new Map(curated.map((camera) => [camera.id, camera]));
+  const replacedIds = new Set<string>();
+  const cameras = catalog.cameras.map((camera) => {
+    const replacement = byId.get(camera.id);
+    if (!replacement) return camera;
+    replacedIds.add(camera.id);
+    return replacement;
+  });
+  const seenPageUrls = new Set(cameras.map((camera) => camera.pageUrl));
   const additions: Camera[] = [];
   for (const camera of curated) {
-    if (seenPageUrls.has(camera.pageUrl)) continue;
+    if (replacedIds.has(camera.id) || seenPageUrls.has(camera.pageUrl)) continue;
     seenPageUrls.add(camera.pageUrl);
     additions.push(camera);
   }
-  return { ...catalog, cameras: [...catalog.cameras, ...additions] };
+  return { ...catalog, cameras: [...cameras, ...additions] };
 }
 
 export function withCameraLocationOverrides(catalog: Catalog, overrides: CameraLocationOverride[]): Catalog {
