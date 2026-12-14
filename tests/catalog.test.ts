@@ -88,13 +88,14 @@ const holdoutPageUrls = [
   "https://www.youtube.com/watch?v=PbqxYObjHms",
   "https://www.youtube.com/watch?v=G61diEmt1_A",
   "https://www.ibukinosato.co.jp/gelande/index.php",
-  // 與堀江マリンハウス右海面共用舊 pin；只改 lTRrvWkNfEc
-  "https://www.youtube.com/watch?v=4zuNIkJFlvU",
+  // 與堀江マリンハウス共用舊 pin；左右海面與可操作鏡頭已改，えひめの道保持原樣
   "https://www.pref.ehime.jp/dkanri/details.html?3_2",
   "https://www.pref.ehime.jp/dkanri/details.html?4_1",
   "https://www.pref.ehime.jp/dkanri/details.html?4_24",
   "https://www.pref.ehime.jp/dkanri/details.html?4_26",
   "https://www.pref.ehime.jp/dkanri/details.html?4_25",
+  // 與四万温泉柏屋カフェ共用舊 pin；只改咖啡廳直播，旅館是另一處設施
+  "https://www.kashiwaya.org/live/",
   "https://www.igaportal.co.jp/livecamera/shinai/02.html",
   "https://www.igaportal.co.jp/livecamera/shinai/03.html",
   "https://www.igaportal.co.jp/livecamera/shinai/04.html",
@@ -121,12 +122,12 @@ const sharedOldCoordinates = new Map<string, [number, number]>([
   ["https://www.youtube.com/watch?v=PbqxYObjHms", [34.661759, 133.934894]],
   ["https://www.youtube.com/watch?v=G61diEmt1_A", [34.661759, 133.934894]],
   ["https://www.ibukinosato.co.jp/gelande/index.php", [34.661759, 133.934894]],
-  ["https://www.youtube.com/watch?v=4zuNIkJFlvU", [33.839157, 132.765556]],
   ["https://www.pref.ehime.jp/dkanri/details.html?3_2", [33.839157, 132.765556]],
   ["https://www.pref.ehime.jp/dkanri/details.html?4_1", [33.839157, 132.765556]],
   ["https://www.pref.ehime.jp/dkanri/details.html?4_24", [33.839157, 132.765556]],
   ["https://www.pref.ehime.jp/dkanri/details.html?4_26", [33.839157, 132.765556]],
   ["https://www.pref.ehime.jp/dkanri/details.html?4_25", [33.839157, 132.765556]],
+  ["https://www.kashiwaya.org/live/", [36.589843, 138.841075]],
 ]);
 
 const approvedBatchOriginalLocations: Record<string, { latitude: number; longitude: number; place: string }> = {
@@ -295,6 +296,26 @@ const approvedBatchOriginalLocations: Record<string, { latitude: number; longitu
     longitude: 132.765556,
     place: "堀江海水浴場",
   },
+  "https://www.youtube.com/watch?v=z3TH-h6UtsE": {
+    latitude: 35.152211,
+    longitude: 140.320868,
+    place: "部原海岸",
+  },
+  "https://www.youtube.com/watch?v=02nSutIrF5w": {
+    latitude: 35.9838448,
+    longitude: 140.5193893,
+    place: "鹿島灘",
+  },
+  "https://www.onsen-cafe.com/camera": {
+    latitude: 36.589843,
+    longitude: 138.841075,
+    place: "四万ブルーの四万川",
+  },
+  "https://www.youtube.com/watch?v=4zuNIkJFlvU": {
+    latitude: 33.839157,
+    longitude: 132.765556,
+    place: "堀江海水浴場",
+  },
 };
 
 describe("catalog", () => {
@@ -332,8 +353,8 @@ describe("catalog", () => {
   });
 
   it("contains the sourced overrides and maps the eighth-, tenth-, eleventh-, twelfth-, thirteenth-, fifteenth-, and sixteenth-batch records by full page URL", () => {
-    expect(locationOverrides).toHaveLength(40);
-    expect(new Set(locationOverrides.map((override) => override.pageUrl)).size).toBe(40);
+    expect(locationOverrides).toHaveLength(44);
+    expect(new Set(locationOverrides.map((override) => override.pageUrl)).size).toBe(44);
     expect(locationOverrides.every((override) => {
       const pointLabelMatches = override.pointType === "official-camera-location"
         ? override.place.includes("國交省登錄相機點")
@@ -875,12 +896,6 @@ describe("catalog", () => {
     const horiePlace = "堀江 Marine House（設施代表點；非精確相機安裝點）";
     const neighbors = [
       {
-        pageUrl: "https://www.youtube.com/watch?v=4zuNIkJFlvU",
-        id: "33.839157,132.765556:カメラ操作ができます、 夕日3月～10月 が見える堀江マリンハウスライブカメラ You can operate the camera Japan Beach Live Cam - YouTube",
-        place: "堀江海水浴場",
-        embedUrl: "https://www.youtube.com/embed/4zuNIkJFlvU",
-      },
-      {
         pageUrl: "https://www.pref.ehime.jp/dkanri/details.html?3_2",
         id: "33.839157,132.765556:えひめの道ライブカメラ(水ヶ峠トンネル(今治市側))",
         place: "水ヶ峠トンネル(今治市側)",
@@ -1017,7 +1032,158 @@ describe("catalog", () => {
     }
   });
 
-  it("reproduces both checked-in catalogs by changing only the 33 approved location corrections", () => {
+  it("moves Sunset Town, Hasaki, Kashiwaya Cafe, and the third Horie camera without touching their neighbors", () => {
+    const expected = [
+      {
+        pageUrl: "https://www.youtube.com/watch?v=z3TH-h6UtsE",
+        id: "35.152211,140.320868:部原海岸ライブカメラ（千葉県勝浦市部原） - YouTube",
+        latitude: 35.1686509,
+        longitude: 140.3367054,
+        place: "サンセットタウン（部原；設施代表點；非精確相機安裝點）",
+        oldLatitude: 35.152211,
+        oldLongitude: 140.320868,
+        oldPlace: "部原海岸",
+        embedUrl: "https://www.youtube.com/embed/z3TH-h6UtsE",
+        hidden: false,
+      },
+      {
+        pageUrl: "https://www.youtube.com/watch?v=02nSutIrF5w",
+        id: "curated:youtube:02nSutIrF5w",
+        name: "鹿島灘",
+        latitude: 35.840165,
+        longitude: 140.760979,
+        place: "波崎海洋研究施設（設施代表點；非精確相機安裝點）",
+        oldLatitude: 35.9838448,
+        oldLongitude: 140.5193893,
+        oldPlace: "鹿島灘",
+        embedUrl: "https://www.youtube.com/embed/02nSutIrF5w",
+        hidden: false,
+      },
+      {
+        pageUrl: "https://www.onsen-cafe.com/camera",
+        id: "36.589843,138.841075:四万温泉 柏屋カフェ周辺（新湯地区、桐木平商店街）のライブ映像",
+        latitude: 36.6839134,
+        longitude: 138.7763197,
+        place: "四万温泉柏屋カフェ（設施代表點；非精確相機安裝點）",
+        oldLatitude: 36.589843,
+        oldLongitude: 138.841075,
+        oldPlace: "四万ブルーの四万川",
+        embedUrl: null,
+        hidden: true,
+      },
+      {
+        pageUrl: "https://www.youtube.com/watch?v=4zuNIkJFlvU",
+        id: "33.839157,132.765556:カメラ操作ができます、 夕日3月～10月 が見える堀江マリンハウスライブカメラ You can operate the camera Japan Beach Live Cam - YouTube",
+        latitude: 33.90337,
+        longitude: 132.74099,
+        place: "堀江 Marine House（設施代表點；非精確相機安裝點）",
+        oldLatitude: 33.839157,
+        oldLongitude: 132.765556,
+        oldPlace: "堀江海水浴場",
+        embedUrl: "https://www.youtube.com/embed/4zuNIkJFlvU",
+        hidden: false,
+      },
+    ];
+    const ryokan = {
+      pageUrl: "https://www.kashiwaya.org/live/",
+      id: "36.589843,138.841075:ライブカメラ | 群馬 四万温泉柏屋旅館【公式サイト】",
+      place: "四万温泉柏屋旅館",
+      latitude: 36.589843,
+      longitude: 138.841075,
+      hidden: true,
+    };
+    const ehimeRoads = [
+      ["https://www.pref.ehime.jp/dkanri/details.html?3_2", "33.839157,132.765556:えひめの道ライブカメラ(水ヶ峠トンネル(今治市側))", "水ヶ峠トンネル(今治市側)"],
+      ["https://www.pref.ehime.jp/dkanri/details.html?4_1", "33.839157,132.765556:えひめの道ライブカメラ(水ヶ峠トンネル(松山市側))", "水ヶ峠トンネル(松山市側)"],
+      ["https://www.pref.ehime.jp/dkanri/details.html?4_24", "33.839157,132.765556:えひめの道ライブカメラ(（国）440号（松山市久谷町）)", "（国）440号（松山市久谷町）"],
+      ["https://www.pref.ehime.jp/dkanri/details.html?4_26", "33.839157,132.765556:えひめの道ライブカメラ(（一）湯山北条線JRアンダー東側)", "（一）湯山北条線JRアンダー東側"],
+      ["https://www.pref.ehime.jp/dkanri/details.html?4_25", "33.839157,132.765556:えひめの道ライブカメラ(（一）湯山北条線JRアンダー西側)", "（一）湯山北条線JRアンダー西側"],
+    ] as const;
+    const overrides = expected.map((item) => locationOverrides.find((candidate) => candidate.pageUrl === item.pageUrl)!);
+    for (const [item, override] of expected.map((item, index) => [item, overrides[index]] as const)) {
+      expect(override).toMatchObject({
+        latitude: item.latitude,
+        longitude: item.longitude,
+        place: item.place,
+        pointType: "facility-representative",
+      });
+    }
+    expect([overrides[0].latitude, overrides[0].longitude]).not.toEqual([35.165243, 140.332695]);
+    expect([overrides[1].latitude, overrides[1].longitude]).not.toEqual([35.8401312, 140.7609667]);
+    expect(locationOverrides.map((override) => override.pageUrl)).not.toContain(ryokan.pageUrl);
+    const base = buildCatalog(csv, doors);
+    const originals = expected.map((item) => ({
+      ...base.cameras[0],
+      id: item.id,
+      name: item.name ?? item.oldPlace,
+      pageUrl: item.pageUrl,
+      latitude: item.oldLatitude,
+      longitude: item.oldLongitude,
+      place: item.oldPlace,
+      embedUrl: item.embedUrl,
+      mediaUrl: null,
+      hidden: item.hidden,
+    }));
+    const ryokanCamera = {
+      ...originals[2],
+      id: ryokan.id,
+      name: ryokan.place,
+      pageUrl: ryokan.pageUrl,
+      place: ryokan.place,
+      hidden: true,
+    };
+    const next = withCameraLocationOverrides(withCuratedCameras(base, [...originals, ryokanCamera]), overrides);
+    for (const [item, original] of expected.map((item, index) => [item, originals[index]] as const)) {
+      expect(next.cameras.find((camera) => camera.pageUrl === item.pageUrl)).toMatchObject({
+        id: original.id,
+        latitude: item.latitude,
+        longitude: item.longitude,
+        place: item.place,
+        embedUrl: original.embedUrl,
+        mediaUrl: null,
+        hidden: item.hidden,
+      });
+    }
+    expect(next.cameras.find((camera) => camera.pageUrl === ryokan.pageUrl)).toEqual(ryokanCamera);
+    for (const catalogUrl of [
+      new URL("../public/catalog.json", import.meta.url),
+      new URL("../atlas/public/catalog.json", import.meta.url),
+    ]) {
+      const published = JSON.parse(readFileSync(catalogUrl, "utf8")) as Catalog;
+      for (const item of expected) {
+        expect(published.cameras.find((camera) => camera.pageUrl === item.pageUrl)).toMatchObject({
+          id: item.id,
+          latitude: item.latitude,
+          longitude: item.longitude,
+          place: item.place,
+          embedUrl: item.embedUrl,
+          mediaUrl: null,
+          hidden: item.hidden,
+        });
+      }
+      expect(published.cameras.find((camera) => camera.pageUrl === ryokan.pageUrl)).toMatchObject(ryokan);
+      for (const [pageUrl, id, place] of ehimeRoads) {
+        expect(published.cameras.find((camera) => camera.pageUrl === pageUrl)).toMatchObject({
+          id,
+          latitude: 33.839157,
+          longitude: 132.765556,
+          place,
+        });
+      }
+      for (const pageUrl of [
+        "https://www.youtube.com/watch?v=8x2ugNQVZNo",
+        "https://www.youtube.com/watch?v=lTRrvWkNfEc",
+      ]) {
+        expect(published.cameras.find((camera) => camera.pageUrl === pageUrl)).toMatchObject({
+          latitude: 33.90337,
+          longitude: 132.74099,
+          place: "堀江 Marine House（設施代表點；非精確相機安裝點）",
+        });
+      }
+    }
+  });
+
+  it("reproduces both checked-in catalogs by changing only the 37 approved location corrections", () => {
     for (const catalogUrl of [
       new URL("../public/catalog.json", import.meta.url),
       new URL("../atlas/public/catalog.json", import.meta.url),

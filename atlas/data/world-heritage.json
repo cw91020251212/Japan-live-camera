@@ -723,7 +723,21 @@
           "code": "22",
           "label": "韮山反射爐",
           "lat": 35.03936111,
-          "lon": 138.96202778
+          "lon": 138.96202778,
+          "photo": {
+            "url": "/photos/heritage-1484-nirayama-01.jpg",
+            "caption": "韮山反射爐的連雙式爐體，磚砌煙囪由鐵架支撐（伊豆之國市）。",
+            "alt": "靜岡縣伊豆之國市的韮山反射爐，磚砌煙囪由鐵架支撐，前方有石階。",
+            "author": "melvil",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Nirayama_Reverberatory_Furnaces.jpg",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "width": 1280,
+            "height": 1708,
+            "creditLine": "照片：韮山反射爐",
+            "creditUrl": "https://commons.wikimedia.org/wiki/File:Nirayama_Reverberatory_Furnaces.jpg",
+            "attributionNote": "照片等比例縮小至 1280 × 1708，保留原構圖；衍生版本依 CC BY-SA 4.0 授權。"
+          }
         },
         {
           "code": "35",
@@ -749,7 +763,21 @@
           "code": "40",
           "label": "官營八幡製鐵所",
           "lat": 33.8666666667,
-          "lon": 130.8
+          "lon": 130.8,
+          "photo": {
+            "url": "/photos/heritage-1484-yawata-01.jpg",
+            "caption": "官營八幡製鐵所的修繕工場外觀。",
+            "alt": "官營八幡製鐵所修繕工場的金屬外牆廠房，牆上有藤蔓。",
+            "author": "Mr.Asylum",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E5%85%AB%E5%B9%A1%E8%A3%BD%E9%90%B5%E6%89%80_%E4%BF%AE%E7%B9%95%E5%B7%A5%E5%A0%B4.jpg",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "width": 390,
+            "height": 260,
+            "creditLine": "照片：官營八幡製鐵所修繕工場",
+            "creditUrl": "https://commons.wikimedia.org/wiki/File:%E5%85%AB%E5%B9%A1%E8%A3%BD%E9%90%B5%E6%89%80_%E4%BF%AE%E7%B9%95%E5%B7%A5%E5%A0%B4.jpg",
+            "attributionNote": "沒有修改；原圖 390 × 260。衍生版本依 CC BY-SA 4.0 授權。"
+          }
         },
         {
           "code": "41",
@@ -761,7 +789,21 @@
           "code": "42",
           "label": "舊哥拉巴住宅",
           "lat": 32.7333333333,
-          "lon": 129.8666666667
+          "lon": 129.8666666667,
+          "photo": {
+            "url": "/photos/heritage-1484-glover-01.jpg",
+            "caption": "舊哥拉巴住宅的客用寢室內部，告示寫著 Guest Room。",
+            "alt": "長崎市舊哥拉巴住宅客用寢室，紅地毯、壁爐與寫著 GLOVER 的行李箱。",
+            "author": "Masoud Akbari",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Inside_of_former_Glover_house_-_panoramio.jpg",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "width": 1280,
+            "height": 960,
+            "creditLine": "照片：舊哥拉巴住宅客用寢室",
+            "creditUrl": "https://commons.wikimedia.org/wiki/File:Inside_of_former_Glover_house_-_panoramio.jpg",
+            "attributionNote": "照片等比例縮小至 1280 × 960，保留原構圖；衍生版本依 CC BY-SA 3.0 授權。"
+          }
         },
         {
           "code": "43",
@@ -773,7 +815,21 @@
           "code": "46",
           "label": "舊集成館",
           "lat": 31.61722222,
-          "lon": 130.57694444
+          "lon": 130.57694444,
+          "photo": {
+            "url": "/photos/heritage-1484-shuseikan-01.jpg",
+            "caption": "舊集成館的尚古集成館機械工場外觀。",
+            "alt": "鹿兒島市吉野町尚古集成館的石造機械工場外觀，前方有草地。",
+            "author": "Christophe95",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Shoko_Shuseikan.jpg",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "width": 1280,
+            "height": 960,
+            "creditLine": "照片：尚古集成館",
+            "creditUrl": "https://commons.wikimedia.org/wiki/File:Shoko_Shuseikan.jpg",
+            "attributionNote": "照片等比例縮小至 1280 × 960，保留原構圖；衍生版本依 CC BY-SA 4.0 授權。"
+          }
         }
       ],
       "photo": {
