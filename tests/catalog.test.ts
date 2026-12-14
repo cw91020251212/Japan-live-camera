@@ -43,6 +43,8 @@ const holdoutPageUrls = [
   "https://www.youtube.com/watch?v=i5ZEjaFK-II", // 金澤站
   "https://www.youtube.com/watch?v=D67XXD7Wj7M", // 十勝帶廣機場
   "https://www.youtube.com/watch?v=a49pXas0L4M", // 三春瀧櫻：未找到可確認的替代現行 ID
+  "https://www.hbc.co.jp/info-cam/iwamizawa.html", // 第十批確認無誤
+  "https://www.youtube.com/watch?v=v46k_f4bz_s", // 酒田市下安町／鳥海山，非河口湖站前
   // 福井市及福井站周邊的不同 ID；多筆沿用同一舊 pin，不能按座標批次改
   "https://www.youtube.com/watch?v=Y1tPPc61i2Q",
   "https://www.youtube.com/watch?v=k3lKNrqtSyE", // 足羽川・木田橋
@@ -146,6 +148,41 @@ const approvedBatchOriginalLocations: Record<string, { latitude: number; longitu
     longitude: 136.221791,
     place: "南越前町河野地区の海",
   },
+  "https://www.hbc.co.jp/info-cam/shinchitose.html": {
+    latitude: 42.783915,
+    longitude: 141.695934,
+    place: "新千歳空港",
+  },
+  "https://www.youtube.com/watch?v=IQKJPxjnjUw": {
+    latitude: 35.021279,
+    longitude: 135.755635,
+    place: "京都タワー",
+  },
+  "https://www.hbc.co.jp/info-cam/sekihoku.html": {
+    latitude: 43.847128,
+    longitude: 142.770459,
+    place: "石北峠",
+  },
+  "https://www.hbc.co.jp/info-cam/nissyo.html": {
+    latitude: 42.795439,
+    longitude: 140.934532,
+    place: "日勝峠9合目",
+  },
+  "https://www.youtube.com/watch?v=_AzhRg67CCk": {
+    latitude: 43.061972,
+    longitude: 141.354374,
+    place: "藻岩山",
+  },
+  "https://www.youtube.com/watch?v=kYK9J6KNz0M": {
+    latitude: 35.663935,
+    longitude: 138.568379,
+    place: "河口湖駅",
+  },
+  "https://www.youtube.com/watch?v=6yBclgTId0w": {
+    latitude: 34.7752055,
+    longitude: 138.0113284,
+    place: "掛川城 天守閣",
+  },
 };
 
 describe("catalog", () => {
@@ -182,9 +219,9 @@ describe("catalog", () => {
     expect(next.cameras.map((camera) => camera.pageUrl)).toEqual([existing.pageUrl, extra.pageUrl]);
   });
 
-  it("contains 20 sourced overrides and maps the four eighth-batch records by full page URL", () => {
-    expect(locationOverrides).toHaveLength(20);
-    expect(new Set(locationOverrides.map((override) => override.pageUrl)).size).toBe(20);
+  it("contains 27 sourced overrides and maps the eighth-, tenth-, eleventh-, and twelfth-batch records by full page URL", () => {
+    expect(locationOverrides).toHaveLength(27);
+    expect(new Set(locationOverrides.map((override) => override.pageUrl)).size).toBe(27);
     expect(locationOverrides.every((override) => override.place.includes("代表點") && override.sources.length > 0)).toBe(true);
 
     const eighthBatchExpected = [
@@ -212,6 +249,34 @@ describe("catalog", () => {
     for (const expected of eighthBatchExpected) {
       expect(locationOverrides).toContainEqual(expect.objectContaining(expected));
     }
+    const tenthBatchExpected = [
+      { pageUrl: "https://www.hbc.co.jp/info-cam/shinchitose.html", latitude: 42.790486, longitude: 141.69934 },
+      { pageUrl: "https://www.youtube.com/watch?v=IQKJPxjnjUw", latitude: 34.990208, longitude: 135.760712 },
+      { pageUrl: "https://www.hbc.co.jp/info-cam/sekihoku.html", latitude: 43.65472, longitude: 143.16417 },
+      { pageUrl: "https://www.hbc.co.jp/info-cam/nissyo.html", latitude: 42.970038, longitude: 142.755004 },
+      { pageUrl: "https://www.youtube.com/watch?v=_AzhRg67CCk", latitude: 43.0222338, longitude: 141.3222712 },
+    ];
+    for (const expected of tenthBatchExpected) {
+      expect(locationOverrides).toContainEqual(expect.objectContaining(expected));
+    }
+    expect(locationOverrides).toContainEqual(
+      expect.objectContaining({
+        pageUrl: "https://www.youtube.com/watch?v=kYK9J6KNz0M",
+        latitude: 35.4988736,
+        longitude: 138.768518,
+        place: expect.stringContaining("富士観光開発本社ビル"),
+        pointType: "facility-representative",
+      }),
+    );
+    expect(locationOverrides).toContainEqual(
+      expect.objectContaining({
+        pageUrl: "https://www.youtube.com/watch?v=6yBclgTId0w",
+        latitude: 34.7751871,
+        longitude: 138.0139371,
+        place: expect.stringContaining("掛川城天守閣"),
+        pointType: "facility-representative",
+      }),
+    );
     expect(locationOverrides).toContainEqual(
       expect.objectContaining({
         pageUrl: "https://www.youtube.com/watch?v=HRPuSpah5Sw",
@@ -320,7 +385,67 @@ describe("catalog", () => {
     expect(next.cameras.filter((camera) => camera.id === "curated:youtube:HRPuSpah5Sw")).toHaveLength(1);
   });
 
-  it("reproduces both checked-in catalogs by changing only the 13 approved seventh-, eighth-, and ninth-batch locations", () => {
+  it("applies tenth-batch overrides to their exact feed and curated URLs", () => {
+    const expected = [
+      { pageUrl: "https://www.hbc.co.jp/info-cam/shinchitose.html", latitude: 42.790486, longitude: 141.69934 },
+      { pageUrl: "https://www.youtube.com/watch?v=IQKJPxjnjUw", latitude: 34.990208, longitude: 135.760712 },
+      { pageUrl: "https://www.hbc.co.jp/info-cam/sekihoku.html", latitude: 43.65472, longitude: 143.16417 },
+      { pageUrl: "https://www.hbc.co.jp/info-cam/nissyo.html", latitude: 42.970038, longitude: 142.755004 },
+      { pageUrl: "https://www.youtube.com/watch?v=_AzhRg67CCk", latitude: 43.0222338, longitude: 141.3222712 },
+    ];
+    const base = buildCatalog(csv, doors);
+    const curated = expected.map((item, index) => ({
+      ...base.cameras[0],
+      id: `curated:tenth-batch:${index}`,
+      name: `tenth batch ${index}`,
+      pageUrl: item.pageUrl,
+      latitude: 40.5,
+      longitude: 130.5,
+      place: "舊 pin",
+    }));
+    const merged = withCuratedCameras(base, curated);
+    const selectedOverrides = locationOverrides.filter((override) => expected.some((item) => item.pageUrl === override.pageUrl));
+    const next = withCameraLocationOverrides(merged, selectedOverrides);
+
+    for (const item of expected) {
+      const matches = next.cameras.filter((camera) => camera.pageUrl === item.pageUrl);
+      expect(matches).toHaveLength(1);
+      expect(matches[0]).toMatchObject({
+        latitude: item.latitude,
+        longitude: item.longitude,
+        place: expect.stringContaining("代表點"),
+      });
+    }
+  });
+
+  it("applies the twelfth-batch override to its exact curated camera ID", () => {
+    const pageUrl = "https://www.youtube.com/watch?v=6yBclgTId0w";
+    const override = locationOverrides.find((candidate) => candidate.pageUrl === pageUrl)!;
+    const base = buildCatalog(csv, doors);
+    const curatedCamera = {
+      ...base.cameras[0],
+      id: "curated:youtube:6yBclgTId0w",
+      name: "掛川城 天守閣",
+      pageUrl,
+      latitude: 34.7752055,
+      longitude: 138.0113284,
+      place: "掛川城 天守閣",
+    };
+    const merged = withCuratedCameras(base, [curatedCamera]);
+    const next = withCameraLocationOverrides(merged, [override]);
+    const updated = next.cameras.find((camera) => camera.id === "curated:youtube:6yBclgTId0w");
+
+    expect(updated).toMatchObject({
+      id: "curated:youtube:6yBclgTId0w",
+      pageUrl,
+      latitude: 34.7751871,
+      longitude: 138.0139371,
+      place: override.place,
+    });
+    expect(next.cameras.filter((camera) => camera.id === "curated:youtube:6yBclgTId0w")).toHaveLength(1);
+  });
+
+  it("reproduces both checked-in catalogs by changing only the 20 approved seventh- through twelfth-batch locations", () => {
     for (const catalogUrl of [
       new URL("../public/catalog.json", import.meta.url),
       new URL("../atlas/public/catalog.json", import.meta.url),

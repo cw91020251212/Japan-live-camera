@@ -253,5 +253,106 @@
       "https://livecamera.fujiyamasan.com/mie-toba-marine-terminal.html",
       "https://www.navitime.co.jp/poi?spot=02301-4400049"
     ]
+  },
+  {
+    "pageUrl": "https://www.hbc.co.jp/info-cam/shinchitose.html",
+    "latitude": 42.790486,
+    "longitude": 141.69934,
+    "place": "セイコーエプソン（株）千歳事業所（北海道千歳市美々758-173）地址代表點；非精確屋頂相機機位",
+    "pointType": "facility-representative",
+    "reason": "HBC官方明確指出相機設於Epson千歲事業所工場大樓屋頂；官方Epson頁列出美々758-173地址，NAVITIME及Yahoo!地圖對應該事業所並提供相互吻合的設施／地址代表座標，沒有把機場或遠景山岳當作相機位置。",
+    "sources": [
+      "https://www.hbc.co.jp/info-cam/shinchitose.html",
+      "https://corporate.epson/ja/about/network/",
+      "https://www.navitime.co.jp/poi?spot=00011-010160836",
+      "https://map.yahoo.co.jp/v3/place/PlKhINtCJZM/map"
+    ]
+  },
+  {
+    "pageUrl": "https://www.youtube.com/watch?v=IQKJPxjnjUw",
+    "latitude": 34.990208,
+    "longitude": 135.760712,
+    "place": "森信三郎商舗（京都市下京区橘町78；店鋪地址代表點，非精確相機機位）",
+    "pointType": "facility-representative",
+    "reason": "影片標題指明由森信三郎商舗直播；官方店鋪頁列出橘町78地址並稱位於東本願寺對面，國土地理院地址搜尋提供該地址代表座標。指定影片為Private，沒有用京都塔被攝景物代替相機所在地。",
+    "sources": [
+      "https://butsuguya.com/about/",
+      "https://maps.app.goo.gl/KVTN4P7X7k7w264c7",
+      "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E4%B8%8B%E4%BA%AC%E5%8C%BA%E6%A9%98%E7%94%BA78",
+      "https://www.youtube.com/watch?v=IQKJPxjnjUw"
+    ]
+  },
+  {
+    "pageUrl": "https://www.hbc.co.jp/info-cam/sekihoku.html",
+    "latitude": 43.65472,
+    "longitude": 143.16417,
+    "place": "石北峠頂上、國道39號89.7kp附近（峠頂道路代表點；非精確相機機位）",
+    "pointType": "road-representative",
+    "reason": "HBC官方／使用者提供的官方位置描述與獨立相機索引均指向國道39號89.7kp石北峠頂上上川側；國交省道路資訊確認峠頂上上川側道路影像點。採峠頂道路代表點，不宣稱精確設備位置，也不把被攝道路景物當成相機位置。",
+    "sources": [
+      "https://www.hbc.co.jp/info-cam/sekihoku.html",
+      "https://www.road-info-prvs.mlit.go.jp/roadinfo/sp/spImageList_81_1.html",
+      "https://camera-map.com/hokkaido/kamikawacho-hokkaido/livecam-kokudou-39gou-sekihoku-toge-chojyo.html",
+      "https://hokkaidodo.jp/mountain-passes/sekihoku/",
+      "http://pdb.the-orj.org/view.php?no=1346"
+    ]
+  },
+  {
+    "pageUrl": "https://www.hbc.co.jp/info-cam/nissyo.html",
+    "latitude": 42.970038,
+    "longitude": 142.755004,
+    "place": "國道274號日勝峠九合目、清水町清水（道路相機地點代表點；非已證實的HBC精確機位）",
+    "pointType": "road-representative",
+    "reason": "HBC頁與獨立索引確認日勝峠九合目；國交省道路資訊及獨立地圖索引標示國道274號日勝峠9合目、清水町清水，列出42.970038,142.755004及156.5kp。採道路相機地點代表點，不以調整中的畫面推測位置或方向。",
+    "sources": [
+      "https://www.hbc.co.jp/info-cam/nissyo.html",
+      "https://livecam.asia/hokkaido/shimizu/hbc-nissyotouge.html/",
+      "https://camera-map.com/hokkaido/shimizucho-hokkaido/livecam-kokudou-274gou-nissyotoge-9goume.html",
+      "https://www.road-info-prvs.mlit.go.jp/roadinfo/content.php?lang=jp&area=00&page=30&table=0&zoom=14&ido=42.970038&keido=142.755004",
+      "https://www.road-info-prvs.mlit.go.jp/roadinfo/sp/spImageList_81_1.html"
+    ]
+  },
+  {
+    "pageUrl": "https://www.youtube.com/watch?v=_AzhRg67CCk",
+    "latitude": 43.0222338,
+    "longitude": 141.3222712,
+    "place": "藻岩山山頂展望台（設施代表點；非精確相機機位）",
+    "pointType": "facility-representative",
+    "reason": "札幌藻岩山纜車官方頁確認山頂展望台直播並介紹展望台設施；MapFan及獨立展望台資料提供相互吻合的山頂展望台代表位置。此座標代表展望台設施，不宣稱是YouTube設備精確安裝點。",
+    "sources": [
+      "https://mt-moiwa.jp/",
+      "https://mt-moiwa.jp/facility/st-summit/observation-deck/",
+      "https://mapfan.com/spots/SCYQI,J,A",
+      "https://tenbodai.ks-product.com/spot/w342426740/",
+      "https://www.youtube.com/watch?v=_AzhRg67CCk"
+    ]
+  },
+  {
+    "pageUrl": "https://www.youtube.com/watch?v=kYK9J6KNz0M",
+    "latitude": 35.4988736,
+    "longitude": 138.768518,
+    "place": "富士観光開発本社ビル（山梨縣南都留郡富士河口湖町船津3633-1；設施代表點，非精確屋頂機位）",
+    "pointType": "facility-representative",
+    "reason": "目錄中完整標題與原座標唯一對應本 YouTube 網址 kYK9J6KNz0M；Naver與Voicy引用此精確影片ID並標示河口湖站前直播，Naver所列影片說明連至Fuji-Net。Fuji-Net官方頁明確稱河口湖站前相機設於富士觀光開發本社大樓，MapFan以同一地址船津3633-1標示本社代表點；距原 pin約25.777公里。官方頁目前嵌入另一新版ID lh-UzVVcowc，因此本修正只套用此精確舊記錄網址，座標代表本社大樓，不宣稱精確屋頂機位。",
+    "sources": [
+      "https://www.fuji-net.co.jp/report/cat-view-camera/2403/",
+      "https://mapfan.com/spots/SYHYQ,J,YD1G20",
+      "https://m.blog.naver.com/kjj1001001/223412879459",
+      "https://voicy.jp/channel/4573/1235652",
+      "https://www.youtube.com/watch?v=kYK9J6KNz0M"
+    ]
+  },
+  {
+    "pageUrl": "https://www.youtube.com/watch?v=6yBclgTId0w",
+    "latitude": 34.7751871,
+    "longitude": 138.0139371,
+    "place": "掛川城天守閣（設施代表點；相機位於天守閣最上層南側窗，非精確機位）",
+    "pointType": "facility-representative",
+    "reason": "掛川市觀光資訊官方公告指出，直播相機設於天守閣最上層南側窗；OpenStreetMap以「掛川城天守閣」標示觀光景點節點，提供設施代表座標34.7751871,138.0139371。原pin反查落在城西一丁目附近道路，與天守閣節點相距約238公尺。此座標代表天守閣設施，並非窗位的精確測量座標。",
+    "sources": [
+      "https://www.kakegawa-kankou.com/news/14336/",
+      "https://nominatim.openstreetmap.org/search?format=jsonv2&q=Kakegawa%20Castle%2C%20Japan",
+      "https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=34.7752055&lon=138.0113284&zoom=18"
+    ]
   }
 ]
