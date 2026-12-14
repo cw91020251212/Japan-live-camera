@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import {readFileSync} from 'node:fs';
+import {existsSync, readFileSync} from 'node:fs';
 import {beforeEach,afterEach,describe,it,expect,vi} from 'vitest';
 import {fixture} from './fixtures/heritage';
 import {HERITAGE_DATA} from '../src/heritage-data';
@@ -185,6 +185,59 @@ describe('nationwide heritage interaction',()=>{
     const hashino=state.markers.find(item=>item.options.title.includes('橋野鐵礦山'))!;
     expect(hashino.popupContent).toContain('article-42-f33f2a9ef6e1.webp');
     expect(hashino.popupContent).toContain('<p class="wh-popup-photo-caption">照片：端島（通稱軍艦島）</p>');
+  });
+  it('gives verified Meiji components their own photos and leaves the other site 1484 components on the Hashima overview',()=>{
+    const replacements=[
+      {number:'#34',label:'韮山反射爐',lat:35.03936111,lon:138.96202778,file:'heritage-1484-nirayama-01.jpg',source:'File:Nirayama_Reverberatory_Furnaces.jpg',credit:'照片：韮山反射爐'},
+      {number:'#36',label:'官營八幡製鐵所',lat:33.8666666667,lon:130.8,file:'heritage-1484-yawata-01.jpg',source:'File:%E5%85%AB%E5%B9%A1%E8%A3%BD%E9%90%B5%E6%89%80_%E4%BF%AE%E7%B9%95%E5%B7%A5%E5%A0%B4.jpg',credit:'照片：官營八幡製鐵所修繕工場'},
+      {number:'#38',label:'舊哥拉巴住宅',lat:32.7333333333,lon:129.8666666667,file:'heritage-1484-glover-01.jpg',source:'File:Inside_of_former_Glover_house_-_panoramio.jpg',credit:'照片：舊哥拉巴住宅客用寢室'},
+      {number:'#40',label:'舊集成館',lat:31.61722222,lon:130.57694444,file:'heritage-1484-shuseikan-01.jpg',source:'File:Shoko_Shuseikan.jpg',credit:'照片：尚古集成館'},
+    ];
+    const stillHashima=[
+      {number:'#33',label:'橋野鐵礦山',lat:39.34386111,lon:141.68241667},
+      {number:'#37',label:'三重津海軍所跡',lat:33.2,lon:130.3333333333},
+      {number:'#39',label:'三角西港',lat:32.6166666667,lon:130.45},
+    ];
+    const site=HERITAGE_DATA.sites.find(item=>item.id==='1484')!;
+    const rawSite=(heritageRaw.sites as {id:string;places:{label:string;lat:number;lon:number;photo?:{url:string;sourceUrl:string;creditLine?:string}}[]}[]).find(item=>item.id==='1484')!;
+    let sequence=0;
+    const numbers=new Map<string,string>();
+    for(const item of HERITAGE_DATA.sites)for(const place of item.places)numbers.set(`${item.id}:${item.places.indexOf(place)}`,String(++sequence).padStart(2,'0'));
+    for(const item of replacements){
+      const index=site.places.findIndex(place=>place.label===item.label);
+      const place=site.places[index],raw=rawSite.places.find(candidate=>candidate.label===item.label)!;
+      expect(numbers.get(`1484:${index}`)).toBe(item.number.slice(1));
+      expect(place).toMatchObject({lat:item.lat,lon:item.lon});
+      expect(raw).toMatchObject({lat:item.lat,lon:item.lon});
+      expect(place.photo?.url).toBe(`/photos/${item.file}`);
+      expect(raw.photo?.url).toBe(`/photos/${item.file}`);
+      expect(place.photo?.sourceUrl).toContain(item.source);
+      expect(place.photo?.creditLine).toBe(item.credit);
+      expect(existsSync(`public/photos/${item.file}`)).toBe(true);
+      mountHeritage(root,new URLSearchParams(`site=1484&pref=${place.code}&place=${index}`),HERITAGE_DATA);
+      const image=root.querySelector<HTMLImageElement>('.wh-detail .wh-photo img')!;
+      expect(image.getAttribute('src')).toContain(`/photos/${item.file}`);
+      expect(image.getAttribute('src')).not.toContain('article-42-f33f2a9ef6e1.webp');
+      const marker=state.markers.find(marker=>marker.options.title.startsWith(item.number)&&marker.options.title.includes(item.label))!;
+      expect(marker.popupContent).toContain(item.file);
+      expect(marker.popupContent).not.toContain('article-42-f33f2a9ef6e1.webp');
+      expect(marker.point).toEqual([item.lat,item.lon]);
+    }
+    expect(site.places.find(place=>place.label==='萩反射爐')?.photo?.url).toBe('/photos/heritage-1484-hagi-01.jpg');
+    for(const item of stillHashima){
+      const index=site.places.findIndex(place=>place.label===item.label);
+      const place=site.places[index],raw=rawSite.places.find(candidate=>candidate.label===item.label)!;
+      expect(numbers.get(`1484:${index}`)).toBe(item.number.slice(1));
+      expect(place).toMatchObject({lat:item.lat,lon:item.lon});
+      expect(raw).toMatchObject({lat:item.lat,lon:item.lon});
+      expect(place.photo).toBeUndefined();
+      expect(raw.photo).toBeUndefined();
+      mountHeritage(root,new URLSearchParams(`site=1484&pref=${place.code}&place=${index}`),HERITAGE_DATA);
+      const image=root.querySelector<HTMLImageElement>('.wh-detail .wh-photo img')!;
+      expect(image.getAttribute('src')).toContain('/photos/article-42-f33f2a9ef6e1.webp');
+      expect(root.querySelector('.wh-photo-credit-line')?.textContent).toBe('照片：端島（通稱軍艦島）');
+    }
+    expect(site.photo?.sourceUrl).toContain('File:Gunkanjima.jpg');
   });
   it('pairs every real map pin number with its named component in the side directory',()=>{
     mountHeritage(root,new URLSearchParams(),HERITAGE_DATA);

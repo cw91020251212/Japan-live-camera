@@ -523,8 +523,61 @@
     "longitude": 132.74099,
     "place": "堀江 Marine House（設施代表點；非精確相機安裝點）",
     "pointType": "facility-representative",
-    "reason": "右側海面鏡頭與已發布的左側海面鏡頭同屬堀江町 Marine House。沿用該設施代表座標與相同標籤，不以被攝海面作機位。同 pin 的 4zuNIkJFlvU 與えひめの道記錄未改。",
+    "reason": "右側海面鏡頭與已發布的左側海面鏡頭同屬堀江町 Marine House。沿用該設施代表座標與相同標籤，不以被攝海面作機位。同 pin 的えひめの道記錄未改。",
     "sources": [
+      "https://horie.eek.jp/%e3%82%a2%e3%82%af%e3%82%bb%e3%82%b9/",
+      "https://www.wcmap.net/c/9045.html",
+      "https://mapfan.com/spots/SCC3Y,J,K1"
+    ]
+  },
+  {
+    "pageUrl": "https://www.youtube.com/watch?v=z3TH-h6UtsE",
+    "latitude": 35.1686509,
+    "longitude": 140.3367054,
+    "place": "サンセットタウン（部原；設施代表點；非精確相機安裝點）",
+    "pointType": "facility-representative",
+    "reason": "YouTube 標題為部原海岸，提供者是サンセットタウン。Google 地圖地點「サンセットタウン」座標為 35.1686509,140.3367054。此為設施代表點，不是精確相機安裝點。未採用釣魚資料庫座標 35.165243,140.332695。",
+    "sources": [
+      "https://www.youtube.com/watch?v=z3TH-h6UtsE",
+      "https://www.google.com/maps/place/%E3%82%B5%E3%83%B3%E3%82%BB%E3%83%83%E3%83%88%E3%82%BF%E3%82%A6%E3%83%B3/@35.1686509,140.3367054,17z/data=!3m1!4b1!4m6!3m5!1s0x603d49f74a3ce33f:0x90e9f2684f0f5461!8m2!3d35.1686509!4d140.3367054!16s%2Fg%2F1tcxzz0v?hl=ja&entry=ttu&g_ep=EgoyMDI2MTIwNy4wIKXMDSoASAFQAw%3D%3D"
+    ]
+  },
+  {
+    "pageUrl": "https://www.youtube.com/watch?v=02nSutIrF5w",
+    "latitude": 35.840165,
+    "longitude": 140.760979,
+    "place": "波崎海洋研究施設（設施代表點；非精確相機安裝點）",
+    "pointType": "facility-representative",
+    "reason": "精選記錄的提供者是波崎海洋研究施設。OpenStreetMap building way 741024314 名為 Hasaki Ocean Research Facility，35.840165,140.760979 落在該建築多邊形內。此為設施代表點，不是精確相機安裝點，也不是 Nominatim 回傳的建築中心。",
+    "sources": [
+      "https://www.youtube.com/watch?v=02nSutIrF5w",
+      "https://www.openstreetmap.org/way/741024314",
+      "https://www.openstreetmap.org/api/0.6/way/741024314/full"
+    ]
+  },
+  {
+    "pageUrl": "https://www.onsen-cafe.com/camera",
+    "latitude": 36.6839134,
+    "longitude": 138.7763197,
+    "place": "四万温泉柏屋カフェ（設施代表點；非精確相機安裝點）",
+    "pointType": "facility-representative",
+    "reason": "官方頁是四万温泉柏屋カフェ的直播。Google 地圖地點 Kashiwaya Café 的座標為 36.6839134,138.7763197。OSM node 11256360437（四万温泉柏屋カフェ）約在 0.5 米外。此為咖啡廳設施代表點，不是相機設備測點。同 pin 的柏屋旅館直播是另一處設施，未改。",
+    "sources": [
+      "https://www.onsen-cafe.com/camera",
+      "https://maps.app.goo.gl/3QyoCzdAxLBK89hR7",
+      "https://www.openstreetmap.org/node/11256360437",
+      "https://nominatim.openstreetmap.org/lookup?osm_ids=N11256360437&format=jsonv2"
+    ]
+  },
+  {
+    "pageUrl": "https://www.youtube.com/watch?v=4zuNIkJFlvU",
+    "latitude": 33.90337,
+    "longitude": 132.74099,
+    "place": "堀江 Marine House（設施代表點；非精確相機安裝點）",
+    "pointType": "facility-representative",
+    "reason": "記錄標題寫明堀江マリンハウス。與已發布的左右海面鏡頭同屬該設施，沿用相同設施代表座標與標籤，不以被攝海面作機位。同 pin 的えひめの道記錄未改。",
+    "sources": [
+      "https://www.youtube.com/watch?v=4zuNIkJFlvU",
       "https://horie.eek.jp/%e3%82%a2%e3%82%af%e3%82%bb%e3%82%b9/",
       "https://www.wcmap.net/c/9045.html",
       "https://mapfan.com/spots/SCC3Y,J,K1"
