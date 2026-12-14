@@ -4,6 +4,8 @@ import { readFileSync } from 'node:fs';
 import { createExtraPhoto, normalizeExtraPhotos, type ExtraPhoto } from '../src/extra-photos';
 import type { ArticlePhoto } from '../src/article-photos';
 import { PREFECTURES } from '../src/regions';
+import mountainPhotos from '../src/mountain-photos.json';
+import { JAPAN_100_MOUNTAINS } from '../src/mountain-data';
 
 const articlePhotos = JSON.parse(readFileSync('data/article-photos.json', 'utf8')) as ArticlePhoto[];
 
@@ -63,6 +65,31 @@ function expectExactDirectory(list: Element): void {
       if ((rights as any).evidence) expect(row.textContent).not.toContain((rights as any).evidence);
     }
     row.querySelectorAll<HTMLAnchorElement>('a').forEach(link => {
+      expect(link.target).toBe('_blank');
+      expect(link.rel).toContain('noopener');
+    });
+  }
+}
+
+function expectMountainDirectory(list: Element): void {
+  const photos = mountainPhotos as Record<string, { caption: string; author: string; originalTitle?: string; sourceUrl: string; license: string; licenseUrl?: string; modification?: string }>;
+  const expected = JAPAN_100_MOUNTAINS.filter(mountain => photos[mountain.id]);
+  const rows = Array.from(list.children);
+  expect(rows).toHaveLength(expected.length);
+  for (const [index, mountain] of expected.entries()) {
+    const row = rows[index];
+    const photo = photos[mountain.id];
+    const links = Array.from(row.querySelectorAll('a'));
+    expect(row.tagName).toBe('LI');
+    expect(row.querySelector('strong')?.textContent).toBe(mountain.name);
+    expect(row.textContent).toContain(` — ${photo.caption}`);
+    expect(links.filter(link => link.getAttribute('href') === photo.sourceUrl && link.textContent === photo.author)).toHaveLength(1);
+    if (photo.originalTitle) expect(links.filter(link => link.getAttribute('href') === photo.sourceUrl && link.textContent === photo.originalTitle)).toHaveLength(1);
+    if (photo.licenseUrl) expect(links.filter(link => link.getAttribute('href') === photo.licenseUrl && link.textContent === photo.license)).toHaveLength(1);
+    else expect(row.textContent).toContain(photo.license);
+    if (photo.modification) expect(row.textContent).toContain(photo.modification);
+    if (photo.license.startsWith('CC BY-SA')) expect(row.textContent).toContain(`依 ${photo.license} 分享`);
+    links.forEach(link => {
       expect(link.target).toBe('_blank');
       expect(link.rel).toContain('noopener');
     });
@@ -157,6 +184,35 @@ describe('quiet photography captions and accessible credits', () => {
     const details = document.querySelector<HTMLDetailsElement>('#credit-prefectures')!;
     expect(details.open).toBe(true);
     await vi.waitFor(() => expectExactDirectory(document.querySelector('#prefecture-photo-credits')!));
+    details.open = false;
+    window.dispatchEvent(new HashChangeEvent('hashchange'));
+    expect(details.open).toBe(true);
+  });
+
+  it('loads the full mountain photo attribution directory on demand', async () => {
+    await import('../src/photo-credits');
+    const details = document.querySelector<HTMLDetailsElement>('#credit-mountains')!;
+    const list = document.querySelector('#mountain-photo-credits')!;
+    expect(details.open).toBe(false);
+    expect(list.children).toHaveLength(0);
+    details.open = true;
+    details.dispatchEvent(new Event('toggle'));
+    await vi.waitFor(() => expectMountainDirectory(list));
+    expect(list.textContent).toContain('十勝岳');
+    expect(list.textContent).toContain('武尊山');
+    expect(list.textContent).toContain('原作：');
+    details.open = false;
+    details.open = true;
+    details.dispatchEvent(new Event('toggle'));
+    expectMountainDirectory(list);
+  });
+
+  it('opens and renders the mountain directory from its index/deep link', async () => {
+    window.history.replaceState({}, '', '/photo-credits.html#credit-mountains');
+    await import('../src/photo-credits');
+    const details = document.querySelector<HTMLDetailsElement>('#credit-mountains')!;
+    expect(details.open).toBe(true);
+    await vi.waitFor(() => expectMountainDirectory(document.querySelector('#mountain-photo-credits')!));
     details.open = false;
     window.dispatchEvent(new HashChangeEvent('hashchange'));
     expect(details.open).toBe(true);

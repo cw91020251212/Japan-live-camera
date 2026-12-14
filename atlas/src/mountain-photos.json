@@ -59,6 +59,17 @@
     "licenseUrl": "",
     "modification": "轉為 WebP 格式（1280 × 854，尺寸不變）"
   },
+  "m007": {
+    "src": "photos/mountains/m007.webp",
+    "alt": "十勝岳望岳台的景色，前方可見十勝岳的火山山體。",
+    "caption": "從北海道美瑛町白金的十勝岳望岳台眺望十勝岳。",
+    "author": "我路・幌内画像倉庫",
+    "originalTitle": "Tokachidake-bogakudai 十勝岳望岳IMG_1192.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tokachidake-bogakudai_%E5%8D%81%E5%8B%9D%E5%B2%B3%E6%9C%9B%E5%B2%B3IMG_1192.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "modification": "轉為 WebP 格式（1024 × 768，尺寸不變）"
+  },
   "m008": {
     "src": "photos/mountains/m008.webp",
     "alt": "幌尻岳山頂附近嘅北側冰斗地形。",
@@ -98,6 +109,17 @@
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
     "modification": "縮細至 1600 × 1200，並轉為 WebP 格式"
+  },
+  "m012": {
+    "src": "photos/mountains/m012.webp",
+    "alt": "山路蜿蜒穿過綠色高山灌木和岩石地貌，遠處可見八幡平山頂一帶。",
+    "caption": "從 Aspite Line 眺望八幡平山頂。",
+    "author": "掬茶",
+    "originalTitle": "Peak of Mount Hachimantai, October 2023 (1).jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Peak_of_Mount_Hachimantai,_October_2023_(1).jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "modification": "縮細至 1600 × 900，並轉為 WebP 格式"
   },
   "m013": {
     "src": "photos/mountains/m013.webp",
@@ -269,6 +291,17 @@
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
     "modification": "縮細至 1600 × 1200，並轉為 WebP 格式"
   },
+  "m030": {
+    "src": "photos/mountains/m030.webp",
+    "alt": "谷川岳山脈稜線的景色。",
+    "caption": "谷川岳的稜線（2020 年 10 月 18 日）。",
+    "author": "Raita Futo (Tokyo, Japan)",
+    "originalTitle": "Mount Tanigawa (51982858582).jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mount_Tanigawa_(51982858582).jpg",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "modification": "縮細至 1600 × 1067，並轉為 WebP 格式"
+  },
   "m031": {
     "src": "photos/mountains/m031.webp",
     "alt": "從東南偏南方向拍攝嘅雨飾山。",
@@ -288,6 +321,94 @@
     "license": "CC BY-SA 2.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
     "modification": "縮細至 1600 × 1069，並轉為 WebP 格式"
+  },
+  "m033": {
+    "src": "photos/mountains/m033.webp",
+    "alt": "前景是高山步道木棧道，越過山脊可見遠處的妙高山。",
+    "caption": "從火打山遠眺妙高山。",
+    "author": "Koda6029",
+    "originalTitle": "火打山から見た妙高山.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E7%81%AB%E6%89%93%E5%B1%B1%E3%81%8B%E3%82%89%E8%A6%8B%E3%81%9F%E5%A6%99%E9%AB%98%E5%B1%B1.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "modification": "縮細至 1600 × 1200，並轉為 WebP 格式"
+  },
+  "m034": {
+    "src": "photos/mountains/m034.webp",
+    "alt": "晴朗天空下，綠色山坡環抱草地與池塘，水面映照山巒和雲朵。",
+    "caption": "從天狗之庭眺望火打山。",
+    "author": "Koda6029",
+    "originalTitle": "天狗の庭からの火打山.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E5%A4%A9%E7%8B%97%E3%81%AE%E5%BA%AD%E3%81%8B%E3%82%89%E3%81%AE%E7%81%AB%E6%89%93%E5%B1%B1.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "modification": "縮細至 1600 × 1200，並轉為 WebP 格式"
+  },
+  "m035": {
+    "src": "photos/mountains/m035.webp",
+    "alt": "藍天下的高妻山山體，山坡覆有濃密植被，前景有樹叢。",
+    "caption": "從 Gojizo 山（Rokumiroku，海拔 1,975 米）拍攝高妻山山頂（2023 年 6 月）。",
+    "author": "Naganojmmmm",
+    "originalTitle": "Summit of Takatsuma from Gojizo.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Summit_of_Takatsuma_from_Gojizo.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "modification": "取用 1,280 × 1,707 的 Commons 縮圖再縮細至 1,200 × 1,600，並轉為 WebP 格式"
+  },
+  "m036": {
+    "src": "photos/mountains/m036.webp",
+    "alt": "遠處可見男體山的山坡與山頂輪廓，前景有神社建築。",
+    "caption": "男體山與山頂附近的神社。",
+    "author": "Raita Futo from Tokyo, Japan",
+    "originalTitle": "Sacred Mount Nantai and the Shrine (52505159472).jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sacred_Mount_Nantai_and_the_Shrine_%2852505159472%29.jpg",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "modification": "縮細至 1600 × 1067，並轉為 WebP 格式"
+  },
+  "m037": {
+    "src": "photos/mountains/m037.webp",
+    "alt": "日光白根山山體與周邊山景。",
+    "caption": "日光白根山（栃木縣，2018 年 8 月 4 日）。",
+    "author": "Qwert1234",
+    "originalTitle": "Mount Nikko-Shirane 20180804.JPG",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mount_Nikko-Shirane_20180804.JPG",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "modification": "取用 1,280 × 960 的 Commons 縮圖並轉為 WebP 格式，尺寸不變"
+  },
+  "m038": {
+    "src": "photos/mountains/m038.webp",
+    "alt": "遠方的山脈景色；畫面左後方是皇海山，右後方是袈裟丸山。",
+    "caption": "從谷川岳向東南眺望，左後方為皇海山，右後方為袈裟丸山。",
+    "author": "Mass Ave 975",
+    "originalTitle": "Mount Sukai & Mount Kesamaru (2009-09-09).jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mount_Sukai_%26_Mount_Kesamaru_%282009-09-09%29.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "modification": "縮細至 1600 × 1200，並轉為 WebP 格式"
+  },
+  "m039": {
+    "src": "photos/mountains/m039.webp",
+    "alt": "群馬縣武尊山的冬季山景，照片由片品村 White World Oze Iwakura 滑雪場拍攝。",
+    "caption": "從群馬縣片品村 White World Oze Iwakura 滑雪場眺望武尊山（Mount Joshu-Hotaka）。",
+    "author": "Ski Mania",
+    "originalTitle": "Mount Joshu-Hotaka.JPG",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mount_Joshu-Hotaka.JPG",
+    "license": "Public domain (author release)",
+    "licenseUrl": "",
+    "modification": "縮細至 1600 × 1067，並轉為 WebP 格式"
+  },
+  "m040": {
+    "src": "photos/mountains/m040.webp",
+    "alt": "赤城山春季登山景色，綠色山坡上長有疏落樹木，左側遠方可見山稜。",
+    "caption": "赤城山春季登山景色，坡地上長滿綠色植被，樹木間可見遠山。",
+    "author": "Raita Futo from Tokyo, Japan",
+    "originalTitle": "Akagiyama hiking (39919306351).jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Akagiyama_hiking_(39919306351).jpg",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "modification": "縮細至 1600 × 1067，並轉為 WebP 格式"
   },
   "m041": {
     "src": "photos/mountains/m041.webp",

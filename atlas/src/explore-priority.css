@@ -121,6 +121,8 @@
   font-size: .9rem;
 }
 .photo-credit-page .credit-technical p { font-size: .85rem; color: #485349; }
+.photo-credit-page #mountain-photo-credits { padding-inline-start: 1.5rem; }
+.photo-credit-page #mountain-photo-credits li { margin-block: .7rem; line-height: 1.6; overflow-wrap: anywhere; }
 .photo-credit-page #credit-regions { margin-top: 1.3rem; }
 .photo-credit-page :is(section,h2)[id] { scroll-margin-top: 1rem; }
 @media (max-width: 650px) {

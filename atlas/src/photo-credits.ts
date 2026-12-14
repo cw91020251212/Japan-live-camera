@@ -4,6 +4,8 @@ import './explore-priority.css';
 import './interface-corners.css';
 import './photo-credits-corners.css';
 import { bindReadingSize } from './reading-size';
+import mountainPhotos from './mountain-photos.json';
+import { JAPAN_100_MOUNTAINS } from './mountain-data';
 
 const control = document.querySelector<HTMLButtonElement>('.reading-trigger');
 if (control) bindReadingSize(control);
@@ -16,6 +18,32 @@ function makeLink(label: string, href: string): HTMLAnchorElement {
   a.rel = 'noopener noreferrer';
   return a;
 }
+
+type MountainCreditPhoto = { caption: string; author: string; originalTitle?: string; sourceUrl: string; license: string; licenseUrl?: string; modification?: string };
+const mountainDisclosure = document.querySelector<HTMLDetailsElement>('#credit-mountains');
+let mountainCreditsRendered = false;
+mountainDisclosure?.addEventListener('toggle', () => {
+  if (!mountainDisclosure.open || mountainCreditsRendered) return;
+  const list = document.getElementById('mountain-photo-credits');
+  if (!list) return;
+  const items = document.createDocumentFragment();
+  const photos = mountainPhotos as Record<string, MountainCreditPhoto>;
+  for (const mountain of JAPAN_100_MOUNTAINS) {
+    const photo = photos[mountain.id];
+    if (!photo) continue;
+    const row = document.createElement('li');
+    const name = document.createElement('strong');
+    name.textContent = mountain.name;
+    row.append(name, ` — ${photo.caption} · 攝影：`, makeLink(photo.author, photo.sourceUrl), ' · 原作：', makeLink(photo.originalTitle || '來源頁作品', photo.sourceUrl), ' · 授權：');
+    if (photo.licenseUrl) row.append(makeLink(photo.license, photo.licenseUrl));
+    else row.append(photo.license);
+    if (photo.license.startsWith('CC BY-SA')) row.append(` · 本站轉檔版本依 ${photo.license} 分享。`);
+    if (photo.modification) row.append(` · 修改：${photo.modification}`);
+    items.append(row);
+  }
+  list.replaceChildren(items);
+  mountainCreditsRendered = true;
+});
 
 const disclosure = document.querySelector<HTMLDetailsElement>('#credit-prefectures');
 let rendered = false;
@@ -63,6 +91,7 @@ disclosure?.addEventListener('toggle', async () => {
 // A directory link should reveal the credits, not just scroll to a closed heading.
 function revealLinkedCredits() {
   if (window.location.hash === '#credit-prefectures' && disclosure) disclosure.open = true;
+  if (window.location.hash === '#credit-mountains' && mountainDisclosure) mountainDisclosure.open = true;
 }
 window.addEventListener('hashchange', revealLinkedCredits);
 revealLinkedCredits();
