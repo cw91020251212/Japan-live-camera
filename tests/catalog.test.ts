@@ -88,6 +88,13 @@ const holdoutPageUrls = [
   "https://www.youtube.com/watch?v=PbqxYObjHms",
   "https://www.youtube.com/watch?v=G61diEmt1_A",
   "https://www.ibukinosato.co.jp/gelande/index.php",
+  // 與堀江マリンハウス右海面共用舊 pin；只改 lTRrvWkNfEc
+  "https://www.youtube.com/watch?v=4zuNIkJFlvU",
+  "https://www.pref.ehime.jp/dkanri/details.html?3_2",
+  "https://www.pref.ehime.jp/dkanri/details.html?4_1",
+  "https://www.pref.ehime.jp/dkanri/details.html?4_24",
+  "https://www.pref.ehime.jp/dkanri/details.html?4_26",
+  "https://www.pref.ehime.jp/dkanri/details.html?4_25",
   "https://www.igaportal.co.jp/livecamera/shinai/02.html",
   "https://www.igaportal.co.jp/livecamera/shinai/03.html",
   "https://www.igaportal.co.jp/livecamera/shinai/04.html",
@@ -114,6 +121,12 @@ const sharedOldCoordinates = new Map<string, [number, number]>([
   ["https://www.youtube.com/watch?v=PbqxYObjHms", [34.661759, 133.934894]],
   ["https://www.youtube.com/watch?v=G61diEmt1_A", [34.661759, 133.934894]],
   ["https://www.ibukinosato.co.jp/gelande/index.php", [34.661759, 133.934894]],
+  ["https://www.youtube.com/watch?v=4zuNIkJFlvU", [33.839157, 132.765556]],
+  ["https://www.pref.ehime.jp/dkanri/details.html?3_2", [33.839157, 132.765556]],
+  ["https://www.pref.ehime.jp/dkanri/details.html?4_1", [33.839157, 132.765556]],
+  ["https://www.pref.ehime.jp/dkanri/details.html?4_24", [33.839157, 132.765556]],
+  ["https://www.pref.ehime.jp/dkanri/details.html?4_26", [33.839157, 132.765556]],
+  ["https://www.pref.ehime.jp/dkanri/details.html?4_25", [33.839157, 132.765556]],
 ]);
 
 const approvedBatchOriginalLocations: Record<string, { latitude: number; longitude: number; place: string }> = {
@@ -272,6 +285,16 @@ const approvedBatchOriginalLocations: Record<string, { latitude: number; longitu
     longitude: 133.934894,
     place: "湯原温泉",
   },
+  "https://www.youtube.com/watch?v=KSMtPlNaoMM": {
+    latitude: 35.4652514,
+    longitude: 135.3332283,
+    place: "舞鶴市 五老ヶ岳",
+  },
+  "https://www.youtube.com/watch?v=lTRrvWkNfEc": {
+    latitude: 33.839157,
+    longitude: 132.765556,
+    place: "堀江海水浴場",
+  },
 };
 
 describe("catalog", () => {
@@ -309,8 +332,8 @@ describe("catalog", () => {
   });
 
   it("contains the sourced overrides and maps the eighth-, tenth-, eleventh-, twelfth-, thirteenth-, fifteenth-, and sixteenth-batch records by full page URL", () => {
-    expect(locationOverrides).toHaveLength(38);
-    expect(new Set(locationOverrides.map((override) => override.pageUrl)).size).toBe(38);
+    expect(locationOverrides).toHaveLength(40);
+    expect(new Set(locationOverrides.map((override) => override.pageUrl)).size).toBe(40);
     expect(locationOverrides.every((override) => {
       const pointLabelMatches = override.pointType === "official-camera-location"
         ? override.place.includes("國交省登錄相機點")
@@ -844,7 +867,157 @@ describe("catalog", () => {
     }
   });
 
-  it("reproduces both checked-in catalogs by changing only the 31 approved location corrections", () => {
+  it("moves the Goro Sky Tower and Horie right-side cameras onto facility representative points and leaves the shared pin", () => {
+    const goroUrl = "https://www.youtube.com/watch?v=KSMtPlNaoMM";
+    const rightUrl = "https://www.youtube.com/watch?v=lTRrvWkNfEc";
+    const leftUrl = "https://www.youtube.com/watch?v=8x2ugNQVZNo";
+    const goroPlace = "五老スカイタワー（塔樓／咖啡廳設施代表點；非精確相機 GPS）";
+    const horiePlace = "堀江 Marine House（設施代表點；非精確相機安裝點）";
+    const neighbors = [
+      {
+        pageUrl: "https://www.youtube.com/watch?v=4zuNIkJFlvU",
+        id: "33.839157,132.765556:カメラ操作ができます、 夕日3月～10月 が見える堀江マリンハウスライブカメラ You can operate the camera Japan Beach Live Cam - YouTube",
+        place: "堀江海水浴場",
+        embedUrl: "https://www.youtube.com/embed/4zuNIkJFlvU",
+      },
+      {
+        pageUrl: "https://www.pref.ehime.jp/dkanri/details.html?3_2",
+        id: "33.839157,132.765556:えひめの道ライブカメラ(水ヶ峠トンネル(今治市側))",
+        place: "水ヶ峠トンネル(今治市側)",
+        embedUrl: null,
+      },
+      {
+        pageUrl: "https://www.pref.ehime.jp/dkanri/details.html?4_1",
+        id: "33.839157,132.765556:えひめの道ライブカメラ(水ヶ峠トンネル(松山市側))",
+        place: "水ヶ峠トンネル(松山市側)",
+        embedUrl: null,
+      },
+      {
+        pageUrl: "https://www.pref.ehime.jp/dkanri/details.html?4_24",
+        id: "33.839157,132.765556:えひめの道ライブカメラ(（国）440号（松山市久谷町）)",
+        place: "（国）440号（松山市久谷町）",
+        embedUrl: null,
+      },
+      {
+        pageUrl: "https://www.pref.ehime.jp/dkanri/details.html?4_26",
+        id: "33.839157,132.765556:えひめの道ライブカメラ(（一）湯山北条線JRアンダー東側)",
+        place: "（一）湯山北条線JRアンダー東側",
+        embedUrl: null,
+      },
+      {
+        pageUrl: "https://www.pref.ehime.jp/dkanri/details.html?4_25",
+        id: "33.839157,132.765556:えひめの道ライブカメラ(（一）湯山北条線JRアンダー西側)",
+        place: "（一）湯山北条線JRアンダー西側",
+        embedUrl: null,
+      },
+    ];
+    const goro = locationOverrides.find((candidate) => candidate.pageUrl === goroUrl)!;
+    const right = locationOverrides.find((candidate) => candidate.pageUrl === rightUrl)!;
+    const left = locationOverrides.find((candidate) => candidate.pageUrl === leftUrl)!;
+    expect(goro).toMatchObject({
+      latitude: 35.464806,
+      longitude: 135.343583,
+      place: goroPlace,
+      pointType: "facility-representative",
+      sources: expect.arrayContaining(["https://ja.wikipedia.org/wiki/五老スカイタワー", "https://goro-sky.jp/"]),
+    });
+    expect(right).toMatchObject({
+      latitude: 33.90337,
+      longitude: 132.74099,
+      place: horiePlace,
+      pointType: "facility-representative",
+    });
+    expect(left).toMatchObject({ latitude: 33.90337, longitude: 132.74099, place: horiePlace });
+    const base = buildCatalog(csv, doors);
+    const goroCamera = {
+      ...base.cameras[0],
+      id: "curated:youtube:KSMtPlNaoMM",
+      name: "舞鶴市 五老ヶ岳",
+      pageUrl: goroUrl,
+      latitude: 35.4652514,
+      longitude: 135.3332283,
+      place: "舞鶴市 五老ヶ岳",
+      embedUrl: "https://www.youtube.com/embed/KSMtPlNaoMM",
+      mediaUrl: null,
+    };
+    const rightCamera = {
+      ...base.cameras[0],
+      id: "33.839157,132.765556:堀江マリンハウス　右海面2Kライブカメラ Live Camera - YouTube",
+      name: "堀江マリンハウス　右海面2Kライブカメラ Live Camera - YouTube",
+      pageUrl: rightUrl,
+      latitude: 33.839157,
+      longitude: 132.765556,
+      place: "堀江海水浴場",
+      embedUrl: "https://www.youtube.com/embed/lTRrvWkNfEc",
+      mediaUrl: null,
+    };
+    const held = neighbors.map((neighbor) => ({
+      ...rightCamera,
+      ...neighbor,
+      latitude: 33.839157,
+      longitude: 132.765556,
+    }));
+    const next = withCameraLocationOverrides(withCuratedCameras(base, [goroCamera, rightCamera, ...held]), [goro, right]);
+    expect(next.cameras.find((camera) => camera.pageUrl === goroUrl)).toMatchObject({
+      id: goroCamera.id,
+      name: goroCamera.name,
+      latitude: 35.464806,
+      longitude: 135.343583,
+      place: goroPlace,
+      embedUrl: goroCamera.embedUrl,
+      mediaUrl: null,
+    });
+    expect(next.cameras.find((camera) => camera.pageUrl === rightUrl)).toMatchObject({
+      id: rightCamera.id,
+      latitude: 33.90337,
+      longitude: 132.74099,
+      place: horiePlace,
+      embedUrl: rightCamera.embedUrl,
+      mediaUrl: null,
+    });
+    for (const neighbor of held) {
+      expect(next.cameras.find((camera) => camera.pageUrl === neighbor.pageUrl)).toEqual(neighbor);
+    }
+    for (const catalogUrl of [
+      new URL("../public/catalog.json", import.meta.url),
+      new URL("../atlas/public/catalog.json", import.meta.url),
+    ]) {
+      const published = JSON.parse(readFileSync(catalogUrl, "utf8")) as Catalog;
+      expect(published.cameras.find((camera) => camera.pageUrl === goroUrl)).toMatchObject({
+        id: goroCamera.id,
+        name: goroCamera.name,
+        latitude: 35.464806,
+        longitude: 135.343583,
+        place: goroPlace,
+        embedUrl: goroCamera.embedUrl,
+        mediaUrl: null,
+      });
+      expect(published.cameras.find((camera) => camera.pageUrl === rightUrl)).toMatchObject({
+        id: rightCamera.id,
+        latitude: 33.90337,
+        longitude: 132.74099,
+        place: horiePlace,
+        embedUrl: rightCamera.embedUrl,
+        mediaUrl: null,
+      });
+      expect(published.cameras.find((camera) => camera.pageUrl === leftUrl)).toMatchObject({
+        id: "33.839157,132.765556:堀江マリンハウス　左海面2Kライブカメラ Live Camera - YouTube",
+        latitude: 33.90337,
+        longitude: 132.74099,
+        place: horiePlace,
+      });
+      for (const neighbor of neighbors) {
+        expect(published.cameras.find((camera) => camera.pageUrl === neighbor.pageUrl)).toMatchObject({
+          id: neighbor.id,
+          latitude: 33.839157,
+          longitude: 132.765556,
+          place: neighbor.place,
+        });
+      }
+    }
+  });
+
+  it("reproduces both checked-in catalogs by changing only the 33 approved location corrections", () => {
     for (const catalogUrl of [
       new URL("../public/catalog.json", import.meta.url),
       new URL("../atlas/public/catalog.json", import.meta.url),
