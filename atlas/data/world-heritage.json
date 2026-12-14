@@ -787,7 +787,21 @@
           "code": "46",
           "label": "舊集成館",
           "lat": 31.61722222,
-          "lon": 130.57694444
+          "lon": 130.57694444,
+          "photo": {
+            "url": "/photos/heritage-1484-shuseikan-01.jpg",
+            "caption": "舊集成館的尚古集成館機械工場外觀。",
+            "alt": "鹿兒島市吉野町尚古集成館的石造機械工場外觀，前方有草地。",
+            "author": "Christophe95",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Shoko_Shuseikan.jpg",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "width": 1280,
+            "height": 960,
+            "creditLine": "照片：尚古集成館",
+            "creditUrl": "https://commons.wikimedia.org/wiki/File:Shoko_Shuseikan.jpg",
+            "attributionNote": "照片等比例縮小至 1280 × 960，保留原構圖；衍生版本依 CC BY-SA 4.0 授權。"
+          }
         }
       ],
       "photo": {
