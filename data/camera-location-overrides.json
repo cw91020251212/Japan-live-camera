@@ -1,0 +1,86 @@
+[
+  {
+    "pageUrl": "https://weather.jal.co.jp/livecam/spot.html?camid=410000155",
+    "latitude": 33.597935,
+    "longitude": 130.447682,
+    "place": "福岡空港（設施代表點；非精確相機安裝點）",
+    "pointType": "facility-representative",
+    "reason": "國交省範圍圖與位置目錄顯示原 pin 位於機場範圍以西；改用機場設施代表點，未核實精確相機安裝位置。",
+    "sources": [
+      "https://www.mlit.go.jp/koku/koku_fr10_000038.html",
+      "https://www.wcmap.net/c/12541.html"
+    ]
+  },
+  {
+    "pageUrl": "https://weather.jal.co.jp/livecam/spot.html?camid=410000164",
+    "latitude": 43.040833,
+    "longitude": 144.193056,
+    "place": "釧路丹頂空港（設施代表點；非精確相機安裝點）",
+    "pointType": "facility-representative",
+    "reason": "採北海道開發局列出的釧路空港位置作設施代表點；未核實精確相機安裝位置。",
+    "sources": [
+      "https://www.hkd.mlit.go.jp/ky/kk/kuukou/ud49g7000000s0kn-att/slo5pa000001mki8.pdf",
+      "https://weather.jal.co.jp/livecam/spot.html?camid=410000164"
+    ]
+  },
+  {
+    "pageUrl": "https://weather.jal.co.jp/livecam/spot.html?camid=410000168",
+    "latitude": 33.479444,
+    "longitude": 131.737222,
+    "place": "大分空港（官方標點；設施代表點，非精確相機安裝點）",
+    "pointType": "facility-representative",
+    "reason": "官方概要提供大分空港標點；目錄確認畫面拍攝停機坪與跑道，但未提供精確相機安裝位置。",
+    "sources": [
+      "https://oita-airport.jp/about/",
+      "https://livecombs.com/oitaken/kunisakishi/oita-airport/"
+    ]
+  },
+  {
+    "pageUrl": "https://www.city.tateyama.chiba.jp/shoukan/page100190.html",
+    "latitude": 34.98979,
+    "longitude": 139.854788,
+    "place": "「渚之站」館山（設施代表點；夕日棧橋是被攝目標）",
+    "pointType": "facility-representative",
+    "reason": "市方確認相機位於設施範圍；座標為設施代表點，夕日棧橋是被攝目標而非相機安裝點。",
+    "sources": [
+      "https://www.city.tateyama.chiba.jp/shoukan/page100190.html",
+      "https://www.navitime.co.jp/poi?spot=02301-12800350"
+    ]
+  },
+  {
+    "pageUrl": "https://www.norn.co.jp/livecamera/index.html",
+    "latitude": 36.7433184,
+    "longitude": 138.9421857,
+    "place": "諾倫水上滑雪場（設施代表點；非精確相機安裝點）",
+    "pointType": "facility-representative",
+    "reason": "採官方雪場地址對應的設施地圖代表點；未核實精確相機安裝位置。",
+    "sources": [
+      "https://norn.co.jp/winter/access/",
+      "https://www.google.com/maps/search/?api=1&query=36.7433184%2C138.9421857"
+    ]
+  },
+  {
+    "pageUrl": "https://www.gozaisho.co.jp/livecamera/",
+    "latitude": 35.0197182,
+    "longitude": 136.4244564,
+    "place": "御在所纜車山上公園站（相機在站頂；座標為站點代表點）",
+    "pointType": "facility-representative",
+    "reason": "營運方確認相機在山上公園站屋頂；所用座標是地圖站點代表點，不是屋頂的精確測定座標。",
+    "sources": [
+      "https://www.gozaisho.co.jp/livecamera/",
+      "https://www.google.co.jp/maps/place/%E5%BE%A1%E5%9C%A8%E6%89%80%E5%B1%B1%E4%B8%8A%E5%85%AC%E5%9C%92%E9%A7%85/@35.0197226,136.4222624,17z/data=!4m5!3m4!1s0x6003e96c259caecf:0x8fba3104f5cc35b7!8m2!3d35.0197182!4d136.4244564?hl=ja"
+    ]
+  },
+  {
+    "pageUrl": "https://www.stv.jp/webcam/asahikawa/index.html",
+    "latitude": 43.7771,
+    "longitude": 142.354111,
+    "place": "旭川市九條通一丁目（街區代表點；非精確相機安裝點）",
+    "pointType": "neighborhood-representative",
+    "reason": "STV確認相機位於九條通一丁目；座標為該街區代表點，不以畫面中的新橋作相機位置。",
+    "sources": [
+      "https://www.stv.jp/webcam/asahikawa/index.html",
+      "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E5%8C%97%E6%B5%B7%E9%81%93%E6%97%AD%E5%B7%9D%E5%B8%829%E6%9D%A1%E9%80%9A1%E4%B8%81%E7%9B%AE"
+    ]
+  }
+]

@@ -3,6 +3,16 @@ import { shouldHide, type OfficialDoor } from "./select";
 
 export type Catalog = { cameras: Camera[]; doors: OfficialDoor[] };
 
+export type CameraLocationOverride = {
+  pageUrl: string;
+  latitude: number;
+  longitude: number;
+  place: string;
+  pointType: "facility-representative" | "neighborhood-representative";
+  reason: string;
+  sources: string[];
+};
+
 export function parseCsv(text: string): Record<string, string>[] {
   const rows: string[][] = [];
   let field = "";
@@ -67,6 +77,47 @@ export function withCuratedCameras(catalog: Catalog, curated: Camera[]): Catalog
     additions.push(camera);
   }
   return { ...catalog, cameras: [...catalog.cameras, ...additions] };
+}
+
+export function withCameraLocationOverrides(catalog: Catalog, overrides: CameraLocationOverride[]): Catalog {
+  const byPageUrl = new Map<string, CameraLocationOverride>();
+  for (const override of overrides) {
+    if (byPageUrl.has(override.pageUrl)) throw new Error(`Duplicate camera location override: ${override.pageUrl}`);
+    if (
+      !Number.isFinite(override.latitude) ||
+      !Number.isFinite(override.longitude) ||
+      override.latitude < 20 ||
+      override.latitude > 50 ||
+      override.longitude < 122 ||
+      override.longitude > 154 ||
+      !override.place.trim() ||
+      !override.reason.trim() ||
+      override.sources.length === 0 ||
+      !["facility-representative", "neighborhood-representative"].includes(override.pointType)
+    ) {
+      throw new Error(`Invalid camera location override: ${override.pageUrl}`);
+    }
+    byPageUrl.set(override.pageUrl, override);
+  }
+
+  const cameraCounts = new Map<string, number>();
+  for (const camera of catalog.cameras) {
+    cameraCounts.set(camera.pageUrl, (cameraCounts.get(camera.pageUrl) ?? 0) + 1);
+  }
+  for (const pageUrl of byPageUrl.keys()) {
+    const matches = cameraCounts.get(pageUrl) ?? 0;
+    if (matches !== 1) throw new Error(`Camera location override ${pageUrl} matched ${matches} catalog records`);
+  }
+
+  return {
+    ...catalog,
+    cameras: catalog.cameras.map((camera) => {
+      const override = byPageUrl.get(camera.pageUrl);
+      return override
+        ? { ...camera, latitude: override.latitude, longitude: override.longitude, place: override.place }
+        : camera;
+    }),
+  };
 }
 
 export function applyLinkChecks(catalog: Catalog, results: { url: string; status: number }[]): Catalog {

@@ -1,5 +1,13 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { applyLinkChecks, buildCatalog, parseCsv, withCuratedCameras } from "../src/catalog";
+import {
+  applyLinkChecks,
+  buildCatalog,
+  parseCsv,
+  withCameraLocationOverrides,
+  withCuratedCameras,
+  type CameraLocationOverride,
+} from "../src/catalog";
 import type { OfficialDoor } from "../src/select";
 
 const csv = [
@@ -7,6 +15,10 @@ const csv = [
   "浪岡IC,https://example.jp/a.jpg,TRUE,image,道路,浪岡IC,公開目錄,https://example.jp,青森県青森市,40.71,140.57",
   "壞鏡頭,https://example.jp/dead.jpg,FALSE,image,道路,壞,公開目錄,https://example.jp,青森県青森市,40.72,140.58",
 ].join("\n");
+
+const locationOverrides = JSON.parse(
+  readFileSync(new URL("../data/camera-location-overrides.json", import.meta.url), "utf8"),
+) as CameraLocationOverride[];
 
 const doors: OfficialDoor[] = [
   {
@@ -19,6 +31,13 @@ const doors: OfficialDoor[] = [
     note: "東北高速道路",
     hidden: false,
   },
+];
+
+const holdoutPageUrls = [
+  "https://weather.jal.co.jp/livecam/spot.html?camid=410000169",
+  "https://www.hbc.co.jp/info-cam/otaru.html",
+  "https://www.stv.jp/webcam/kitahiroshima/index.html",
+  "https://www.terrace.co.jp/busena/livecam/",
 ];
 
 describe("catalog", () => {
@@ -53,5 +72,60 @@ describe("catalog", () => {
     const next = withCuratedCameras(catalog, [duplicateFeed, extra, duplicateCurated]);
 
     expect(next.cameras.map((camera) => camera.pageUrl)).toEqual([existing.pageUrl, extra.pageUrl]);
+  });
+
+  it("applies the seven sourced overrides and leaves the three evidence-insufficient records and Busena untouched", () => {
+    expect(locationOverrides).toHaveLength(7);
+    expect(locationOverrides.every((override) => override.place.includes("代表點") && override.sources.length > 0)).toBe(true);
+    for (const pageUrl of holdoutPageUrls) {
+      expect(locationOverrides.map((override) => override.pageUrl)).not.toContain(pageUrl);
+    }
+
+    const template = buildCatalog(csv, doors).cameras[0];
+    const changed = locationOverrides.map((override, index) => ({
+      ...template,
+      id: `stable:${index}`,
+      pageUrl: override.pageUrl,
+      latitude: 40.5,
+      longitude: 130.5,
+      place: "舊目錄位置",
+    }));
+    const untouched = holdoutPageUrls.map((pageUrl, index) => ({
+      ...template,
+      id: `holdout:${index}`,
+      pageUrl,
+      latitude: 42 + index,
+      longitude: 132 + index,
+      place: `待保留項目 ${index}`,
+    }));
+    const cameras = [...changed, ...untouched];
+    const before = cameras.map((camera) => ({ ...camera }));
+    const base = { ...buildCatalog(csv, doors), cameras };
+    const next = withCameraLocationOverrides(base, locationOverrides);
+
+    locationOverrides.forEach((override, index) => {
+      expect(next.cameras[index].id).toBe(cameras[index].id);
+      expect(next.cameras[index].latitude).toBe(override.latitude);
+      expect(next.cameras[index].longitude).toBe(override.longitude);
+      expect(next.cameras[index].place).toBe(override.place);
+    });
+    expect(next.cameras.slice(locationOverrides.length)).toEqual(before.slice(locationOverrides.length));
+    expect(cameras).toEqual(before);
+  });
+
+  it("rejects duplicate, missing, ambiguous, or invalid location overrides", () => {
+    const override = locationOverrides[0];
+    const template = buildCatalog(csv, doors).cameras[0];
+    const matched = { ...template, pageUrl: override.pageUrl };
+    const catalog = { ...buildCatalog(csv, doors), cameras: [matched] };
+
+    expect(() => withCameraLocationOverrides(catalog, [override, override])).toThrow("Duplicate camera location override");
+    expect(() => withCameraLocationOverrides(buildCatalog(csv, doors), [override])).toThrow("matched 0 catalog records");
+    expect(() =>
+      withCameraLocationOverrides({ ...catalog, cameras: [matched, { ...matched, id: "duplicate" }] }, [override]),
+    ).toThrow("matched 2 catalog records");
+    expect(() => withCameraLocationOverrides(catalog, [{ ...override, latitude: 51 }])).toThrow(
+      "Invalid camera location override",
+    );
   });
 });
