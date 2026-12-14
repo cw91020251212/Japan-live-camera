@@ -7,6 +7,7 @@ import {
   withCameraLocationOverrides,
   withCuratedCameras,
   type CameraLocationOverride,
+  type Catalog,
 } from "../src/catalog";
 import type { OfficialDoor } from "../src/select";
 
@@ -34,11 +35,118 @@ const doors: OfficialDoor[] = [
 ];
 
 const holdoutPageUrls = [
+  // 既有證據不足項目
   "https://weather.jal.co.jp/livecam/spot.html?camid=410000169",
   "https://www.hbc.co.jp/info-cam/otaru.html",
   "https://www.stv.jp/webcam/kitahiroshima/index.html",
   "https://www.terrace.co.jp/busena/livecam/",
+  "https://www.youtube.com/watch?v=i5ZEjaFK-II", // 金澤站
+  "https://www.youtube.com/watch?v=D67XXD7Wj7M", // 十勝帶廣機場
+  "https://www.youtube.com/watch?v=a49pXas0L4M", // 三春瀧櫻：未找到可確認的替代現行 ID
+  // 福井市及福井站周邊的不同 ID；多筆沿用同一舊 pin，不能按座標批次改
+  "https://www.youtube.com/watch?v=Y1tPPc61i2Q",
+  "https://www.youtube.com/watch?v=k3lKNrqtSyE", // 足羽川・木田橋
+  "https://www.youtube.com/watch?v=IrXQ8JID0Gs", // 福井站西口
+  "https://www.youtube.com/watch?v=tHMEnSTnFd4",
+  "https://www.youtube.com/watch?v=kOKevC8ajFg",
+  "https://www.youtube.com/watch?v=kdTzzqRh4LQ",
+  // 與第八批三個目標共享舊座標的其他 YouTube ID
+  "https://www.youtube.com/watch?v=Vsoox52rygw",
+  "https://www.youtube.com/watch?v=acLJEotPVJc",
+  "https://www.youtube.com/watch?v=ejnUvdMmcbk",
+  // 其他第八批證據不足記錄
+  "https://www.youtube.com/watch?v=r74OyneNmg8",
+  // 第九批七條證據不足項目，以及可能同地區重複的其他 ID，全部保持原樣
+  "https://www.youtube.com/watch?v=9eFB6hE72Ro",
+  "https://www.youtube.com/watch?v=XJ-o3WNR6Fk",
+  "https://www.youtube.com/watch?v=WAb_fXdeQMs",
+  "https://www.youtube.com/watch?v=QMDsbbG3RTE",
+  "https://www.youtube.com/watch?v=CBQVtT67y9s",
+  "https://www.youtube.com/watch?v=oYVvQKqd_L4",
+  "https://www.youtube.com/watch?v=MrZqaRKs7NY",
+  "https://www.youtube.com/watch?v=Vj7Wk8up4aI",
+  "https://www.youtube.com/watch?v=q8CKL80CHsk",
 ];
+
+const sharedOldCoordinates = new Map<string, [number, number]>([
+  ["https://www.youtube.com/watch?v=Y1tPPc61i2Q", [36.06412, 136.219452]],
+  ["https://www.youtube.com/watch?v=k3lKNrqtSyE", [36.06412, 136.219452]],
+  ["https://www.youtube.com/watch?v=IrXQ8JID0Gs", [36.06412, 136.219452]],
+  ["https://www.youtube.com/watch?v=tHMEnSTnFd4", [36.06412, 136.219452]],
+  ["https://www.youtube.com/watch?v=kOKevC8ajFg", [36.06412, 136.219452]],
+  ["https://www.youtube.com/watch?v=kdTzzqRh4LQ", [36.06412, 136.219452]],
+  ["https://www.youtube.com/watch?v=Vsoox52rygw", [36.065244, 136.221791]],
+  ["https://www.youtube.com/watch?v=acLJEotPVJc", [36.065244, 136.221791]],
+  ["https://www.youtube.com/watch?v=ejnUvdMmcbk", [36.065244, 136.221791]],
+]);
+
+const approvedBatchOriginalLocations: Record<string, { latitude: number; longitude: number; place: string }> = {
+  "https://www.youtube.com/watch?v=HRPuSpah5Sw": {
+    latitude: 34.4901521,
+    longitude: 136.8354437,
+    place: "鳥羽マリンターミナル",
+  },
+  "https://www.youtube.com/watch?v=jLZ_T91paAU": {
+    latitude: 36.06412,
+    longitude: 136.219452,
+    place: "国道８号線　大和田方面",
+  },
+  "https://www.youtube.com/watch?v=-2E9g8flQNM": {
+    latitude: 35.689568,
+    longitude: 139.691717,
+    place: "東京・板橋仲宿交差点下り",
+  },
+  "https://www.youtube.com/watch?v=6S4qvf97cbQ": {
+    latitude: 34.976906,
+    longitude: 138.383023,
+    place: "静岡市さった峠「交通の要衝」",
+  },
+  "https://www.youtube.com/watch?v=GsD9QQEKSzQ": {
+    latitude: 34.976906,
+    longitude: 138.383023,
+    place: "静岡市さった峠の「広重の富士山」",
+  },
+  "https://www.okadama-airport.co.jp/camera_img/webcam.jpg": {
+    latitude: 43.076242,
+    longitude: 141.363662,
+    place: "札幌丘珠空港",
+  },
+  "https://www.youtube.com/watch?v=THy9p2xJSek": {
+    latitude: 37.230874,
+    longitude: 136.912479,
+    place: "能登鹿島駅",
+  },
+  "https://www.youtube.com/watch?v=8x2ugNQVZNo": {
+    latitude: 33.839157,
+    longitude: 132.765556,
+    place: "堀江海水浴場",
+  },
+  "https://www.youtube.com/watch?v=YonXVFE9C3g": {
+    latitude: 34.4815825,
+    longitude: 136.8431177,
+    place: "鳥羽水族館 ラッコ水槽",
+  },
+  "https://www.youtube.com/watch?v=ogfzNJJlEHo": {
+    latitude: 36.06412,
+    longitude: 136.219452,
+    place: "新九頭竜橋",
+  },
+  "https://www.youtube.com/watch?v=htp23noMgRo": {
+    latitude: 36.065244,
+    longitude: 136.221791,
+    place: "北陸自動車道南条ＳＡ付近",
+  },
+  "https://www.youtube.com/watch?v=CIjhFpsN-3k": {
+    latitude: 36.065244,
+    longitude: 136.221791,
+    place: "三国・サンセットビーチ",
+  },
+  "https://www.youtube.com/watch?v=cG_-7ItG0Mk": {
+    latitude: 36.065244,
+    longitude: 136.221791,
+    place: "南越前町河野地区の海",
+  },
+};
 
 describe("catalog", () => {
   it("parses quotes and builds only viewable cameras", () => {
@@ -74,43 +182,169 @@ describe("catalog", () => {
     expect(next.cameras.map((camera) => camera.pageUrl)).toEqual([existing.pageUrl, extra.pageUrl]);
   });
 
-  it("applies the seven sourced overrides and leaves the three evidence-insufficient records and Busena untouched", () => {
-    expect(locationOverrides).toHaveLength(7);
+  it("contains 20 sourced overrides and maps the four eighth-batch records by full page URL", () => {
+    expect(locationOverrides).toHaveLength(20);
+    expect(new Set(locationOverrides.map((override) => override.pageUrl)).size).toBe(20);
     expect(locationOverrides.every((override) => override.place.includes("代表點") && override.sources.length > 0)).toBe(true);
+
+    const eighthBatchExpected = [
+      {
+        pageUrl: "https://www.youtube.com/watch?v=ogfzNJJlEHo",
+        latitude: 36.10922,
+        longitude: 136.24478,
+      },
+      {
+        pageUrl: "https://www.youtube.com/watch?v=htp23noMgRo",
+        latitude: 35.825695,
+        longitude: 136.202107,
+      },
+      {
+        pageUrl: "https://www.youtube.com/watch?v=CIjhFpsN-3k",
+        latitude: 36.2209117,
+        longitude: 136.1358355,
+      },
+      {
+        pageUrl: "https://www.youtube.com/watch?v=cG_-7ItG0Mk",
+        latitude: 35.8261347,
+        longitude: 136.0682191,
+      },
+    ];
+    for (const expected of eighthBatchExpected) {
+      expect(locationOverrides).toContainEqual(expect.objectContaining(expected));
+    }
+    expect(locationOverrides).toContainEqual(
+      expect.objectContaining({
+        pageUrl: "https://www.youtube.com/watch?v=HRPuSpah5Sw",
+        latitude: 34.490033,
+        longitude: 136.844942,
+        place: expect.stringContaining("設施代表點"),
+        pointType: "facility-representative",
+      }),
+    );
     for (const pageUrl of holdoutPageUrls) {
       expect(locationOverrides.map((override) => override.pageUrl)).not.toContain(pageUrl);
     }
+  });
 
+  it("applies only exact-URL overrides and preserves same-coordinate holdouts and every unrelated field", () => {
     const template = buildCatalog(csv, doors).cameras[0];
     const changed = locationOverrides.map((override, index) => ({
       ...template,
-      id: `stable:${index}`,
+      id: `sourced:${index}`,
       pageUrl: override.pageUrl,
       latitude: 40.5,
       longitude: 130.5,
       place: "舊目錄位置",
     }));
-    const untouched = holdoutPageUrls.map((pageUrl, index) => ({
-      ...template,
-      id: `holdout:${index}`,
-      pageUrl,
-      latitude: 42 + index,
-      longitude: 132 + index,
-      place: `待保留項目 ${index}`,
-    }));
+    const untouched = holdoutPageUrls.map((pageUrl, index) => {
+      const sharedPoint = sharedOldCoordinates.get(pageUrl);
+      return {
+        ...template,
+        id: `holdout:${index}`,
+        pageUrl,
+        latitude: sharedPoint?.[0] ?? 42 + index,
+        longitude: sharedPoint?.[1] ?? 132 + index,
+        place: `待保留項目 ${index}`,
+      };
+    });
     const cameras = [...changed, ...untouched];
     const before = cameras.map((camera) => ({ ...camera }));
     const base = { ...buildCatalog(csv, doors), cameras };
     const next = withCameraLocationOverrides(base, locationOverrides);
 
     locationOverrides.forEach((override, index) => {
-      expect(next.cameras[index].id).toBe(cameras[index].id);
-      expect(next.cameras[index].latitude).toBe(override.latitude);
-      expect(next.cameras[index].longitude).toBe(override.longitude);
-      expect(next.cameras[index].place).toBe(override.place);
+      expect(next.cameras[index]).toEqual({
+        ...before[index],
+        latitude: override.latitude,
+        longitude: override.longitude,
+        place: override.place,
+      });
     });
     expect(next.cameras.slice(locationOverrides.length)).toEqual(before.slice(locationOverrides.length));
     expect(cameras).toEqual(before);
+  });
+
+  it("applies sourced locations after curated cameras are merged", () => {
+    const override = locationOverrides.find(
+      (candidate) => candidate.pageUrl === "https://www.youtube.com/watch?v=ogfzNJJlEHo",
+    )!;
+    const catalog = buildCatalog(csv, doors);
+    const curatedCamera = {
+      ...catalog.cameras[0],
+      id: "curated:new-kuzuryu",
+      name: "curated bridge feed",
+      pageUrl: override.pageUrl,
+      latitude: 36.06412,
+      longitude: 136.219452,
+      place: "舊 curated 標籤",
+    };
+    const merged = withCuratedCameras(catalog, [curatedCamera]);
+    const next = withCameraLocationOverrides(merged, [override]);
+    const updated = next.cameras.find((camera) => camera.pageUrl === override.pageUrl);
+
+    expect(updated).toMatchObject({
+      id: "curated:new-kuzuryu",
+      name: "curated bridge feed",
+      latitude: override.latitude,
+      longitude: override.longitude,
+      place: override.place,
+    });
+    expect(next.cameras.filter((camera) => camera.pageUrl === override.pageUrl)).toHaveLength(1);
+    expect(next.doors).toEqual(catalog.doors);
+  });
+
+  it("applies the Toba Marine Terminal override to its exact curated YouTube record", () => {
+    const override = locationOverrides.find(
+      (candidate) => candidate.pageUrl === "https://www.youtube.com/watch?v=HRPuSpah5Sw",
+    )!;
+    const base = buildCatalog(csv, doors);
+    const curatedTerminal = {
+      ...base.cameras[0],
+      id: "curated:youtube:HRPuSpah5Sw",
+      name: "鳥羽マリンターミナル",
+      pageUrl: override.pageUrl,
+      latitude: 34.4901521,
+      longitude: 136.8354437,
+      place: "鳥羽マリンターミナル",
+    };
+    const merged = withCuratedCameras(base, [curatedTerminal]);
+    const next = withCameraLocationOverrides(merged, [override]);
+    const updated = next.cameras.find((camera) => camera.id === "curated:youtube:HRPuSpah5Sw");
+
+    expect(updated).toMatchObject({
+      pageUrl: override.pageUrl,
+      latitude: 34.490033,
+      longitude: 136.844942,
+      place: override.place,
+    });
+    expect(next.cameras.filter((camera) => camera.id === "curated:youtube:HRPuSpah5Sw")).toHaveLength(1);
+  });
+
+  it("reproduces both checked-in catalogs by changing only the 13 approved seventh-, eighth-, and ninth-batch locations", () => {
+    for (const catalogUrl of [
+      new URL("../public/catalog.json", import.meta.url),
+      new URL("../atlas/public/catalog.json", import.meta.url),
+    ]) {
+      const published = JSON.parse(readFileSync(catalogUrl, "utf8")) as Catalog;
+      const terminal = published.cameras.find((camera) => camera.id === "curated:youtube:HRPuSpah5Sw");
+      expect(terminal?.pageUrl).toBe("https://www.youtube.com/watch?v=HRPuSpah5Sw");
+      const prior = {
+        ...published,
+        cameras: published.cameras.map((camera) => {
+          const oldLocation = approvedBatchOriginalLocations[camera.pageUrl];
+          return oldLocation ? { ...camera, ...oldLocation } : camera;
+        }),
+      };
+      const rebuilt = withCameraLocationOverrides(prior, locationOverrides);
+
+      expect(rebuilt).toEqual(published);
+      for (const pageUrl of holdoutPageUrls) {
+        const beforeCamera = prior.cameras.find((camera) => camera.pageUrl === pageUrl);
+        const afterCamera = rebuilt.cameras.find((camera) => camera.pageUrl === pageUrl);
+        expect(beforeCamera).toBeDefined();
+        expect(afterCamera).toEqual(beforeCamera);
+      }
+    }
   });
 
   it("rejects duplicate, missing, ambiguous, or invalid location overrides", () => {

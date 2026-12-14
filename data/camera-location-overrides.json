@@ -82,5 +82,176 @@
       "https://www.stv.jp/webcam/asahikawa/index.html",
       "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E5%8C%97%E6%B5%B7%E9%81%93%E6%97%AD%E5%B7%9D%E5%B8%829%E6%9D%A1%E9%80%9A1%E4%B8%81%E7%9B%AE"
     ]
+  },
+  {
+    "pageUrl": "https://www.youtube.com/watch?v=jLZ_T91paAU",
+    "latitude": 36.088821,
+    "longitude": 136.249237,
+    "place": "福井市新保北一丁目601（地址代表點；非精確相機安裝點）",
+    "pointType": "neighborhood-representative",
+    "reason": "FCTV官方頁確認國道8號大和田方面鏡頭；兩個獨立相機目錄均指向新保北，其中一方列出新保北一丁目601；採國土地理院對該地址的搜尋座標作地址代表點，不視為已測定相機安裝點。",
+    "sources": [
+      "https://www.fctv.jp/fctv-cam",
+      "https://livecombs.com/fukuiken/fukuishi/route8-ohwada/",
+      "https://livecam.asia/fukui/fukuishi/fctv-r8-owada.html/",
+      "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E7%A6%8F%E4%BA%95%E7%9C%8C%E7%A6%8F%E4%BA%95%E5%B8%82%E6%96%B0%E4%BF%9D%E5%8C%97%EF%BC%91%E4%B8%81%E7%9B%AE%EF%BC%96%EF%BC%90%EF%BC%91"
+    ]
+  },
+  {
+    "pageUrl": "https://www.youtube.com/watch?v=-2E9g8flQNM",
+    "latitude": 35.753626,
+    "longitude": 139.708527,
+    "place": "東京都板橋區仲宿交叉口（路口代表點；非精確相機安裝點）",
+    "pointType": "neighborhood-representative",
+    "reason": "營運方及兩個位置目錄均把鏡頭指向板橋仲宿交叉口；採該路口代表點，沒有聲稱為相機精確安裝座標。",
+    "sources": [
+      "https://houtoku-net.co.jp/live.html",
+      "https://www.wcmap.net/c/10987.html",
+      "https://www.cametan.com/map/2356.html"
+    ]
+  },
+  {
+    "pageUrl": "https://www.youtube.com/watch?v=6S4qvf97cbQ",
+    "latitude": 35.07029,
+    "longitude": 138.54126,
+    "place": "薩埵峠展望台（設施代表點；非精確相機安裝點）",
+    "pointType": "facility-representative",
+    "reason": "靜岡市及相機資料確認直播相機位於薩埵峠展望台；採展望台代表座標，不宣稱是精確機位。",
+    "sources": [
+      "https://www.city.shizuoka.lg.jp/s5423/s004423.html",
+      "https://livecam.asia/shizuoka/shizuoka-shimizu/sattatouge-kokudou1gou-youtube.html",
+      "https://mapcarta.com/N4644258835"
+    ]
+  },
+  {
+    "pageUrl": "https://www.youtube.com/watch?v=GsD9QQEKSzQ",
+    "latitude": 35.07029,
+    "longitude": 138.54126,
+    "place": "薩埵峠展望台（設施代表點；非精確相機安裝點）",
+    "pointType": "facility-representative",
+    "reason": "該官方薩埵峠直播項目沿用同一展望台相機點；採展望台代表座標，不宣稱是精確機位。",
+    "sources": [
+      "https://www.city.shizuoka.lg.jp/s5423/s004423.html",
+      "https://livecam.asia/shizuoka/shizuoka-shimizu/sattatouge-kokudou1gou-youtube.html",
+      "https://mapcarta.com/N4644258835"
+    ]
+  },
+  {
+    "pageUrl": "https://www.okadama-airport.co.jp/camera_img/webcam.jpg",
+    "latitude": 43.1175,
+    "longitude": 141.3813889,
+    "place": "札幌丘珠機場（設施代表點；非精確相機安裝點）",
+    "pointType": "facility-representative",
+    "reason": "官方丘珠機場提供定時相機快照，位置資料確認原 pin 在機場以外；改用機場設施代表點，未核實快照相機的精確安裝點。",
+    "sources": [
+      "https://okadama-airport.co.jp/",
+      "https://www.okadama-airport.co.jp/camera_img/webcam.jpg",
+      "https://www.openstreetmap.org/way/57008032",
+      "https://livecam.asia/hokkaido/sapporo-higashi/okadama-airport.html"
+    ]
+  },
+  {
+    "pageUrl": "https://www.youtube.com/watch?v=THy9p2xJSek",
+    "latitude": 37.18008,
+    "longitude": 136.898398,
+    "place": "能登鹿島站（車站代表點；非精確相機安裝點）",
+    "pointType": "facility-representative",
+    "reason": "穴水町與能登鐵道確認直播位於能登鹿島站；採站區代表座標，不宣稱為精確安裝位置。",
+    "sources": [
+      "https://www.youtube.com/watch?v=THy9p2xJSek",
+      "https://nototetsu.jp/news/%e8%83%bd%e7%99%bb%e9%b9%bf%e5%b3%b6%e9%a7%85%e3%83%a9%e3%82%a4%e3%83%96%e3%82%ab%e3%83%a1%e3%83%a9%e3%81%8c%e8%a8%ad%e7%bd%ae%e3%81%95%e3%82%8c%e3%81%be%e3%81%97%e3%81%9f/",
+      "https://camera-map.com/ishikawa/anamizumachi/livecam-notokashima-station.html"
+    ]
+  },
+  {
+    "pageUrl": "https://www.youtube.com/watch?v=8x2ugNQVZNo",
+    "latitude": 33.90337,
+    "longitude": 132.74099,
+    "place": "堀江 Marine House（設施代表點；非精確相機安裝點）",
+    "pointType": "facility-representative",
+    "reason": "營運方地址和相機資料將左側海面鏡頭定位在堀江町 Marine House；採設施附近代表座標，不以被攝海面作機位。",
+    "sources": [
+      "https://horie.eek.jp/%e3%82%a2%e3%82%af%e3%82%bb%e3%82%b9/",
+      "https://www.wcmap.net/c/9045.html",
+      "https://mapfan.com/spots/SCC3Y,J,K1"
+    ]
+  },
+  {
+    "pageUrl": "https://www.youtube.com/watch?v=YonXVFE9C3g",
+    "latitude": 34.481503908,
+    "longitude": 136.845761244,
+    "place": "鳥羽水族館（設施代表點；海獺水槽為被攝位置）",
+    "pointType": "facility-representative",
+    "reason": "水族館官方確認鏡頭拍攝海獺水槽；以場館代表座標取代落在建築外的舊 pin，並清楚區分場館位置與水槽被攝位置。",
+    "sources": [
+      "https://aquarium.co.jp/240415_01/",
+      "https://www.openstreetmap.org/way/183967154",
+      "https://www.bunka.pref.mie.lg.jp/Miebunka/detail?cls=mica_col07&pkey=0000000118"
+    ]
+  },
+  {
+    "pageUrl": "https://www.youtube.com/watch?v=ogfzNJJlEHo",
+    "latitude": 36.10922,
+    "longitude": 136.24478,
+    "place": "新九頭龍橋（橋梁代表點；非精確相機安裝點）",
+    "pointType": "facility-representative",
+    "reason": "FCTV與福井縣確認直播目標為新九頭龍橋；橋梁調查會提供橋梁點檢設施座標，作為橋梁代表點，不把候選機位當成已確認安裝位置。",
+    "sources": [
+      "https://www.fctv.jp/web-came/shinkansenbridge.html",
+      "https://www.pref.fukui.lg.jp/doc/fukui-doboku/fukuimoritamaruokasen.html",
+      "https://www.jbec.or.jp/photoarchives/18_shinkuzuryuugawakyouryou/"
+    ]
+  },
+  {
+    "pageUrl": "https://www.youtube.com/watch?v=htp23noMgRo",
+    "latitude": 35.825695,
+    "longitude": 136.202107,
+    "place": "北陸自動車道南條SA下行（設施代表點；非精確相機安裝點）",
+    "pointType": "facility-representative",
+    "reason": "FCTV列出南條SA附近直播；NEXCO確認下行SA地址，NAVITIME提供該設施代表座標。此點代表服務區，不代表未核實的精確機位。",
+    "sources": [
+      "https://www.fctv.jp/fctv-cam",
+      "https://sapa.c-nexco.co.jp/sapa?sapainfoid=91",
+      "https://www.navitime.co.jp/poi?spot=02007-00000000300"
+    ]
+  },
+  {
+    "pageUrl": "https://www.youtube.com/watch?v=CIjhFpsN-3k",
+    "latitude": 36.2209117,
+    "longitude": 136.1358355,
+    "place": "東尋坊三國溫泉ゆあぽ～と（設施代表點；三國夕日海灘為被攝對象）",
+    "pointType": "facility-representative",
+    "reason": "FCTV影片說明確認畫面由ゆあぽ～と戶外露台送出，設施官方資料及MapFan確認場址；標記設施代表點，並把海灘標為被攝對象而非相機位置。",
+    "sources": [
+      "https://www.youtube.com/watch?v=CIjhFpsN-3k",
+      "https://yourport.biz/access/",
+      "https://mapfan.com/spots/S5CWQ,J,GMIX80",
+      "https://kanko-sakai.com/stay/s003/"
+    ]
+  },
+  {
+    "pageUrl": "https://www.youtube.com/watch?v=cG_-7ItG0Mk",
+    "latitude": 35.8261347,
+    "longitude": 136.0682191,
+    "place": "河野北前船主右近家館舍區（西洋館為相機來源；設施代表點，非精確相機安裝點）",
+    "pointType": "facility-representative",
+    "reason": "FCTV影片說明確認影像由右近家西洋館送出，南越前町觀光資料確認館舍及地址，MapFan座標代表右近家設施區，不宣稱是西洋館或相機的精確測點。",
+    "sources": [
+      "https://www.youtube.com/watch?v=cG_-7ItG0Mk",
+      "https://www.minamiechizen.com/spot/3059/",
+      "https://mapfan.com/spots/SYHQ5,J,QGEMD0"
+    ]
+  },
+  {
+    "pageUrl": "https://www.youtube.com/watch?v=HRPuSpah5Sw",
+    "latitude": 34.490033,
+    "longitude": 136.844942,
+    "place": "鳥羽海洋終端（設施代表點；相機目錄列設置於一樓，非精確相機座標）",
+    "pointType": "facility-representative",
+    "reason": "獨立相機目錄明列鳥羽海洋終端一樓為設置位置；NAVITIME提供同地址終端設施座標作代表點。保留設施與機位樓層的區分，不把代表點稱作精確相機座標。",
+    "sources": [
+      "https://livecamera.fujiyamasan.com/mie-toba-marine-terminal.html",
+      "https://www.navitime.co.jp/poi?spot=02301-4400049"
+    ]
   }
 ]
