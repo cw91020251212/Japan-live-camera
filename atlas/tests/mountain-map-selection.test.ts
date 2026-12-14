@@ -5,7 +5,7 @@ import {mountainNumber} from '../src/mountain-map-labels';
 import {bindPhotoLightbox} from '../src/photo-lightbox';
 
 const state=vi.hoisted(()=>({map:undefined as any,mapOptions:undefined as any,tileLayers:[] as any[],markers:[] as any[],markerLayer:undefined as any,zoom:13}));
-vi.mock('../src/mountain-photos.json',()=>({default:{m001:{src:'photos/mountains/m001.webp',alt:'山 <景色>',caption:'日本語の景色 & caption',author:'A <B>',sourceUrl:'https://example.org/?a=1&b=2',license:'CC BY-SA 3.0',licenseUrl:'https://creativecommons.org/licenses/by-sa/3.0/',modification:'尺寸縮小、格式轉換'},m018:{src:'photos/mountains/m018.jpg',alt:'刈田岳望向熊野岳',caption:'熊野岳與御釜火口湖',author:'Redsugar',sourceUrl:'https://www.pakutaso.com/20210612180post-35449.html',license:'PAKUTASO 使用條款',licenseUrl:'https://www.pakutaso.com/userpolicy.html',modification:'沒有修改'},m041:{src:'photos/mountains/m041.webp',alt:'草津白根山嘅火山山坡同山脊',caption:'草津白根山山脊附近嘅火山地貌',author:'663highland',sourceUrl:'https://commons.wikimedia.org/wiki/File:Kusatsu-Shiranesan02n4272.jpg',license:'CC BY 2.5',licenseUrl:'https://creativecommons.org/licenses/by/2.5/',modification:'縮細至 1600 × 1067，並轉為 WebP 格式'},m049:{src:'photos/mountains/m049.webp',alt:'由黑部平望出去嘅立山景色',caption:'從黑部平眺望立山',author:'Alpsdake',sourceUrl:'https://commons.wikimedia.org/wiki/File:Tateyama_from_Kurobedaira_1994-10-9.jpg',license:'Public domain (author dedication)'},m092:{src:'photos/mountains/m092.webp',alt:'隔住夏日花田遠眺大山',caption:'夏天喺鳥取花迴廊花田遠眺大山',author:'Hiroaki Kaneko',sourceUrl:'https://commons.wikimedia.org/wiki/File:%E9%81%A5%E3%81%8B%E8%87%A8%E3%82%80%E5%A4%A7%E5%B1%B1_(Tottori_Hanakairo_Flower_Park_in_summer)_15_Jul,_2012_-_panoramio.jpg',license:'CC BY-SA 3.0',licenseUrl:'https://creativecommons.org/licenses/by-sa/3.0/',modification:'縮細至 1600 × 1200，並轉為 WebP 格式'}}}));
+vi.mock('../src/mountain-photos.json',()=>({default:{m001:{src:'photos/mountains/m001.webp',alt:'山 <景色>',caption:'日本語の景色 & caption',author:'A <B>',sourceUrl:'https://example.org/?a=1&b=2',license:'CC BY-SA 3.0',licenseUrl:'https://creativecommons.org/licenses/by-sa/3.0/',modification:'尺寸縮小、格式轉換'},m018:{src:'photos/mountains/m018.jpg',alt:'刈田岳望向熊野岳',caption:'熊野岳與御釜火口湖',author:'Redsugar',sourceUrl:'https://www.pakutaso.com/20210612180post-35449.html',license:'PAKUTASO 使用條款',licenseUrl:'https://www.pakutaso.com/userpolicy.html',modification:'沒有修改'},m041:{src:'photos/mountains/m041.webp',alt:'由西南面本白根山展望所望向本白根山山頂，左側凸起係最高點。',caption:'草津白根山入面嘅本白根山山頂；左側凸起係最高點，前面係火山口窪地。',author:'Ys-energy',sourceUrl:'https://commons.wikimedia.org/wiki/File:Mount_Motoshirane_2010-03-14.jpg',license:'Public domain (author release; PD-self)',licenseUrl:'',modification:'縮細至 1600 × 1067，並轉為 WebP 格式'},m049:{src:'photos/mountains/m049.webp',alt:'由黑部平望出去嘅立山景色',caption:'從黑部平眺望立山',author:'Alpsdake',sourceUrl:'https://commons.wikimedia.org/wiki/File:Tateyama_from_Kurobedaira_1994-10-9.jpg',license:'Public domain (author dedication)'},m092:{src:'photos/mountains/m092.webp',alt:'隔住夏日花田遠眺大山',caption:'夏天喺鳥取花迴廊花田遠眺大山',author:'Hiroaki Kaneko',sourceUrl:'https://commons.wikimedia.org/wiki/File:%E9%81%A5%E3%81%8B%E8%87%A8%E3%82%80%E5%A4%A7%E5%B1%B1_(Tottori_Hanakairo_Flower_Park_in_summer)_15_Jul,_2012_-_panoramio.jpg',license:'CC BY-SA 3.0',licenseUrl:'https://creativecommons.org/licenses/by-sa/3.0/',modification:'縮細至 1600 × 1200，並轉為 WebP 格式'}}}));
 vi.mock('leaflet',()=>({default:{
   map:(_element:HTMLElement,options:any)=>{
     const map={attributionControl:{setPrefix:vi.fn()},handlers:{} as Record<string,()=>void>,
@@ -117,15 +117,16 @@ describe('日本百名山清單選峰',()=>{
     expect(figure.querySelector('a[href="https://creativecommons.org/licenses/by-sa/3.0/"]')).not.toBeNull();
   });
 
-  it('草津白根山採用 CC BY 2.5 並呈現其來源、作者與修改說明',()=>{
+  it('草津白根山呈現本白根山山頂照片的作者、公有領域授權與修改說明',()=>{
     const mountain={...fuji,id:'m041'};
     mountJapaneseMountains(root,new URLSearchParams('mount=m041'),[mountain]);
     const figure=root.querySelector<HTMLElement>('.mt-detail .mt-mountain-photo')!;
     expect(figure.querySelector('img')?.getAttribute('src')).toBe('/photos/mountains/m041.webp');
-    expect(figure.querySelector('figcaption')?.textContent).toContain('663highland');
-    expect(figure.querySelector('figcaption')?.textContent).toContain('CC BY 2.5');
+    expect(figure.querySelector('figcaption')?.textContent).toContain('Ys-energy');
+    expect(figure.querySelector('figcaption')?.textContent).toContain('Public domain (author release; PD-self)');
     expect(figure.querySelector('figcaption')?.textContent).toContain('縮細至 1600 × 1067，並轉為 WebP 格式');
-    expect(figure.querySelector('a[href="https://creativecommons.org/licenses/by/2.5/"]')).not.toBeNull();
+    expect(figure.querySelector('a[href="https://commons.wikimedia.org/wiki/File:Mount_Motoshirane_2010-03-14.jpg"]')).not.toBeNull();
+    expect(figure.querySelector('a[href="https://creativecommons.org/licenses/by/2.5/"]')).toBeNull();
   });
 
   it('無照片時不輸出空相片區塊，且公共領域授權無網址時照原文呈現',()=>{

@@ -2,6 +2,7 @@
 import {existsSync} from 'node:fs';
 import {describe,expect,it} from 'vitest';
 import mountainPhotos from '../src/mountain-photos.json';
+import { JAPAN_100_MOUNTAINS } from '../src/mountain-data';
 
 type MountainPhoto={
   src:string;
@@ -68,15 +69,23 @@ describe('日本百名山相片資料與歸屬',()=>{
     });
   });
 
-  it('草津白根山的多重授權候選採用指定的 CC BY 2.5',()=>{
+  it('草津白根山改用本白根山山頂照片，地圖座標仍是本白根山',()=>{
     const photo=(mountainPhotos as Record<string,MountainPhoto>).m041;
     expect(photo).toMatchObject({
       src:'photos/mountains/m041.webp',
-      author:'663highland',
-      sourceUrl:'https://commons.wikimedia.org/wiki/File:Kusatsu-Shiranesan02n4272.jpg',
-      license:'CC BY 2.5',
-      licenseUrl:'https://creativecommons.org/licenses/by/2.5/',
+      alt:'由西南面本白根山展望所望向本白根山山頂，左側凸起係最高點。',
+      caption:'草津白根山入面嘅本白根山山頂；左側凸起係最高點，前面係火山口窪地。',
+      author:'Ys-energy',
+      sourceUrl:'https://commons.wikimedia.org/wiki/File:Mount_Motoshirane_2010-03-14.jpg',
+      license:'Public domain (author release; PD-self)',
+      licenseUrl:'',
       modification:'縮細至 1600 × 1067，並轉為 WebP 格式',
+    });
+    expect(photo.sourceUrl).not.toContain('Kusatsu-Shiranesan02n4272');
+    expect(JAPAN_100_MOUNTAINS.find((mountain)=>mountain.id==='m041')).toMatchObject({
+      name:'草津白根山',
+      latitude:36.622923,
+      longitude:138.531722,
     });
   });
 

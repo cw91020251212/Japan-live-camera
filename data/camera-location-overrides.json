@@ -582,5 +582,149 @@
       "https://www.wcmap.net/c/9045.html",
       "https://mapfan.com/spots/SCC3Y,J,K1"
     ]
+  },
+  {
+    "pageUrl": "https://www.youtube.com/watch?v=jqtsC5BYlIk",
+    "latitude": 35.012806,
+    "longitude": 135.677722,
+    "place": "渡月橋（橋梁主題代表點；非北詰相機安裝點）",
+    "pointType": "facility-representative",
+    "reason": "標題寫明嵯峨嵐山渡月橋北詰。Wikidata Q11561923（渡月橋）座標 35.012806, 135.677722 是橋梁主題代表點，不是北詰的相機安裝測點。原 pin 是京都市中心共用點。同 pin 的南丹紅葉峠及其他京都鏡頭未改。",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q11561923",
+      "https://www.youtube.com/watch?v=jqtsC5BYlIk"
+    ]
+  },
+  {
+    "pageUrl": "https://www.youtube.com/watch?v=S6IkZhhwG4A",
+    "latitude": 35.02512778,
+    "longitude": 135.79616667,
+    "place": "哲学の道（步道主題代表點；非精確相機安裝點）",
+    "pointType": "facility-representative",
+    "reason": "日文維基百科「哲学の道」主要座標是 35.02512778, 135.79616667。此為步道主題代表點，不是相機安裝測點。原 pin 是京都市中心共用點。同 pin 的其他鏡頭未改。",
+    "sources": [
+      "https://ja.wikipedia.org/wiki/哲学の道",
+      "https://www.youtube.com/watch?v=S6IkZhhwG4A"
+    ]
+  },
+  {
+    "pageUrl": "https://www.youtube.com/watch?v=pgqwfZj9HPY",
+    "latitude": 34.96694444,
+    "longitude": 135.77305556,
+    "place": "伏見稲荷大社（神社代表點；標題為裏參道付近，非精確相機安裝點）",
+    "pointType": "facility-representative",
+    "reason": "標題寫明伏見稲荷大社付近、裏參道。日文維基百科「伏見稲荷大社」主要座標 34.96694444, 135.77305556 是神社代表點，不是裏參道相機安裝測點。原 pin 是京都市中心共用點。同 pin 的其他鏡頭未改。",
+    "sources": [
+      "https://ja.wikipedia.org/wiki/伏見稲荷大社",
+      "https://www.youtube.com/watch?v=pgqwfZj9HPY"
+    ]
+  },
+  {
+    "pageUrl": "https://www.youtube.com/watch?v=KHglGodzQ9g",
+    "latitude": 35.02919444,
+    "longitude": 135.735,
+    "place": "北野天満宮（神社代表點；標題為宮前付近，非精確相機安裝點）",
+    "pointType": "facility-representative",
+    "reason": "標題寫明北野天満宮前付近。日文維基百科「北野天満宮」主要座標 35.02919444, 135.735 是神社代表點，不是宮前相機安裝測點。原 pin 是京都市中心共用點。同 pin 的其他鏡頭未改。",
+    "sources": [
+      "https://ja.wikipedia.org/wiki/北野天満宮",
+      "https://www.youtube.com/watch?v=KHglGodzQ9g"
+    ]
+  },
+  {
+    "pageUrl": "https://www.youtube.com/watch?v=fi5ysei0Bv4",
+    "latitude": 34.99483056,
+    "longitude": 135.78500278,
+    "place": "清水寺（寺院主題代表點；非精確相機安裝點）",
+    "pointType": "facility-representative",
+    "reason": "日文維基百科「清水寺」主要座標 34.99483056, 135.78500278 是寺院主題代表點，不是相機安裝測點。原 pin 是京都市中心共用點。同 pin 的其他鏡頭未改。",
+    "sources": [
+      "https://ja.wikipedia.org/wiki/清水寺",
+      "https://www.youtube.com/watch?v=fi5ysei0Bv4"
+    ]
+  },
+  {
+    "pageUrl": "https://www.youtube.com/watch?v=nOk4cd0kkp8",
+    "latitude": 35.71472222,
+    "longitude": 139.79675,
+    "place": "浅草寺（寺院代表點；本堂側畫面，非精確相機安裝點）",
+    "pointType": "facility-representative",
+    "reason": "日文維基百科「浅草寺」主要座標 35.71472222, 139.79675 是寺院代表點。本堂側與雷門側兩支鏡頭共用此點，都不是相機安裝測點。原 pin 是東京都心共用點。同 pin 的其他東京鏡頭未改。",
+    "sources": [
+      "https://ja.wikipedia.org/wiki/浅草寺",
+      "https://www.youtube.com/watch?v=nOk4cd0kkp8"
+    ]
+  },
+  {
+    "pageUrl": "https://www.youtube.com/watch?v=hBiBadOukZA",
+    "latitude": 35.71472222,
+    "longitude": 139.79675,
+    "place": "浅草寺（寺院代表點；雷門側畫面，非精確相機安裝點）",
+    "pointType": "facility-representative",
+    "reason": "與本堂側鏡頭共用日文維基百科「浅草寺」主要座標 35.71472222, 139.79675。此為寺院代表點，不是雷門側相機安裝測點。原 pin 是東京都心共用點。同 pin 的其他東京鏡頭未改。",
+    "sources": [
+      "https://ja.wikipedia.org/wiki/浅草寺",
+      "https://www.youtube.com/watch?v=hBiBadOukZA"
+    ]
+  },
+  {
+    "pageUrl": "https://weather.jal.co.jp/livecam/spot.html?camid=410000158",
+    "latitude": 34.43416667,
+    "longitude": 135.23277778,
+    "place": "関西国際空港（機場設施代表點；非精確相機安裝點）",
+    "pointType": "facility-representative",
+    "reason": "JAL camid 410000158 的目錄名稱是関西国際空港。日文維基百科「関西国際空港」主要座標 34.43416667, 135.23277778 是機場設施代表點，不是相機安裝測點。原 pin 在大阪市中心共用點。同 pin 的其他大阪鏡頭未改。",
+    "sources": [
+      "https://ja.wikipedia.org/wiki/関西国際空港",
+      "https://weather.jal.co.jp/livecam/spot.html?camid=410000158"
+    ]
+  },
+  {
+    "pageUrl": "https://www.youtube.com/watch?v=Tjr2tG_Wg70",
+    "latitude": 34.784444,
+    "longitude": 135.439167,
+    "place": "大阪国際空港（既有伊丹機場代表點；非朝日新聞社格納庫屋頂 GPS）",
+    "pointType": "facility-representative",
+    "reason": "日文維基百科「大阪国際空港」主要座標是北緯 34.78444444 度、東經 135.43916667 度，即 34°47′04″N、135°26′21″E。既有伊丹修正已把這個機場代表點發布為 34.784444, 135.439167。朝日新聞社格納庫鏡頭沿用同一代表點，不是格納庫屋頂 GPS。原 pin 在大阪市中心共用點。同 pin 的 0C2EK3VUdLw 等大阪鏡頭未改。",
+    "sources": [
+      "https://ja.wikipedia.org/wiki/大阪国際空港",
+      "https://www.youtube.com/watch?v=Tjr2tG_Wg70"
+    ]
+  },
+  {
+    "pageUrl": "https://www.youtube.com/watch?v=jDCCynfjX9I",
+    "latitude": 34.70188889,
+    "longitude": 135.49497222,
+    "place": "大阪駅（車站代表點；非櫻橋口計程車乘車處柱位）",
+    "pointType": "facility-representative",
+    "reason": "日文維基百科「大阪駅」主要座標 34.70188889, 135.49497222 是車站代表點，不是櫻橋口計程車排隊柱的相機安裝測點。原 pin 在大阪市中心共用點。同 pin 的其他大阪鏡頭未改。",
+    "sources": [
+      "https://ja.wikipedia.org/wiki/大阪駅",
+      "https://www.youtube.com/watch?v=jDCCynfjX9I"
+    ]
+  },
+  {
+    "pageUrl": "https://www.youtube.com/watch?v=briBfx5IZbg",
+    "latitude": 26.31618278,
+    "longitude": 127.75666778,
+    "place": "美浜タウンリゾート・アメリカンビレッジ（設施代表點；非精確相機安裝點）",
+    "pointType": "facility-representative",
+    "reason": "日文維基百科「美浜タウンリゾート・アメリカンビレッジ」主要座標 26.31618278, 127.75666778 是設施代表點，不是相機安裝測點。原 pin 是那霸共用點。同 pin 的 Busena、RBC 石垣與ヨナーズ未改。",
+    "sources": [
+      "https://ja.wikipedia.org/wiki/美浜タウンリゾート・アメリカンビレッジ",
+      "https://www.youtube.com/watch?v=briBfx5IZbg"
+    ]
+  },
+  {
+    "pageUrl": "https://www.youtube.com/watch?v=WXtpkBMD9SI",
+    "latitude": 35.642696,
+    "longitude": 139.702438,
+    "place": "目黒区中目黒一丁目８番（地址街區代表點；非監視局設備測點）",
+    "pointType": "neighborhood-representative",
+    "reason": "標題寫明目黒区中目黒1-8的船入場映像監視局。國土地理院地址檢索「目黒区中目黒一丁目８番」的代表點是 35.642696, 139.702438。此為地址街區代表點，不是監視局設備 GPS。原 pin 是東京都心共用點。同 pin 的其他東京鏡頭未改。",
+    "sources": [
+      "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E7%9B%AE%E9%BB%92%E5%8C%BA%E4%B8%AD%E7%9B%AE%E9%BB%92%E4%B8%80%E4%B8%81%E7%9B%AE%EF%BC%98%E7%95%AA",
+      "https://www.youtube.com/watch?v=WXtpkBMD9SI"
+    ]
   }
 ]
