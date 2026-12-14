@@ -68,15 +68,15 @@ describe('日本百名山相片資料與歸屬',()=>{
     });
   });
 
-  it('草津白根山的多重授權候選採用指定的 CC BY 2.5',()=>{
+  it('草津白根山使用本白根山山頂的公有領域照片',()=>{
     const photo=(mountainPhotos as Record<string,MountainPhoto>).m041;
     expect(photo).toMatchObject({
       src:'photos/mountains/m041.webp',
-      author:'663highland',
-      sourceUrl:'https://commons.wikimedia.org/wiki/File:Kusatsu-Shiranesan02n4272.jpg',
-      license:'CC BY 2.5',
-      licenseUrl:'https://creativecommons.org/licenses/by/2.5/',
-      modification:'縮細至 1600 × 1067，並轉為 WebP 格式',
+      author:'Ys-energy',
+      sourceUrl:'https://commons.wikimedia.org/wiki/File:Mount_Motoshirane_2010-03-14.jpg',
+      license:'Public domain',
+      licenseUrl:'https://commons.wikimedia.org/wiki/File:Mount_Motoshirane_2010-03-14.jpg#Licensing',
+      modification:'縮細至 1600 × 1066，並轉為 WebP 格式',
     });
   });
 
