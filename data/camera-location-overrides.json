@@ -448,5 +448,33 @@
       "https://www.madarao.jp/ski/access",
       "https://maps.google.com/maps?q=36.8525311,138.2895684"
     ]
+  },
+  {
+    "pageUrl": "https://www.pref.ehime.jp/dkanri/details.html?1_15",
+    "latitude": 33.96428,
+    "longitude": 133.62307,
+    "place": "愛媛縣道路資訊官方觀測站地圖標點（國道319號・馬立；非精確相機安裝點）",
+    "pointType": "official-observation-station-marker",
+    "reason": "愛媛縣官方地圖 JSON 以完整詳情頁 ID 1_15 對應相同名稱與座標，官方圖例說明此類地圖標記是相機／感測器觀測站或相機觀測站。採用官方觀測站地圖標點；未宣稱為經獨立測量的相機設備安裝 GPS。",
+    "sources": [
+      "https://www.pref.ehime.jp/dkanri/details.html?1_15",
+      "https://www.pref.ehime.jp/dkanri/json/ehime_maps.json",
+      "https://www.pref.ehime.jp/dkanri/js/details.js?ver=1",
+      "https://www.pref.ehime.jp/dkanri/index.html"
+    ]
+  },
+  {
+    "pageUrl": "https://www.pref.ehime.jp/dkanri/details.html?1_13",
+    "latitude": 33.93636,
+    "longitude": 133.53059,
+    "place": "愛媛縣道路資訊官方觀測站地圖標點（法皇隧道・金砂町平野山側；非精確相機安裝點）",
+    "pointType": "official-observation-station-marker",
+    "reason": "愛媛縣官方地圖 JSON 以完整詳情頁 ID 1_13 對應法皇隧道（金砂町平野山側）名稱與座標，與 1_15 是不同觀測站。採用該 ID 的官方觀測站地圖標點；未宣稱為經獨立測量的相機設備安裝 GPS。",
+    "sources": [
+      "https://www.pref.ehime.jp/dkanri/details.html?1_13",
+      "https://www.pref.ehime.jp/dkanri/json/ehime_maps.json",
+      "https://www.pref.ehime.jp/dkanri/js/details.js?ver=1",
+      "https://www.pref.ehime.jp/dkanri/index.html"
+    ]
   }
 ]

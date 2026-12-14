@@ -82,6 +82,7 @@ const holdoutPageUrls = [
   "https://www.youtube.com/watch?v=aT3saBHTTyE",
   // 用户明确指定的其他五条 holdout
   "https://www.youtube.com/watch?v=MPVW-vMigkI",
+  "https://www.youtube.com/watch?v=x_QaChqiMjk", // 第十六批：精確影片 ID 未驗證
   "https://www.youtube.com/watch?v=8i9ltzhq80s",
   "https://www.igaportal.co.jp/livecamera/shinai/02.html",
   "https://www.igaportal.co.jp/livecamera/shinai/03.html",
@@ -243,6 +244,16 @@ const approvedBatchOriginalLocations: Record<string, { latitude: number; longitu
     longitude: 138.253485,
     place: "Madarrao mountain resort",
   },
+  "https://www.pref.ehime.jp/dkanri/details.html?1_15": {
+    latitude: 33.841646,
+    longitude: 132.766103,
+    place: "（国）319号（四国中央市新宮町馬立）",
+  },
+  "https://www.pref.ehime.jp/dkanri/details.html?1_13": {
+    latitude: 33.841646,
+    longitude: 132.766103,
+    place: "法皇トンネル（金砂町平野山側）",
+  },
 };
 
 describe("catalog", () => {
@@ -279,14 +290,17 @@ describe("catalog", () => {
     expect(next.cameras.map((camera) => camera.pageUrl)).toEqual([existing.pageUrl, extra.pageUrl]);
   });
 
-  it("contains the sourced overrides and maps the eighth-, tenth-, eleventh-, twelfth-, thirteenth-, and fifteenth-batch records by full page URL", () => {
-    expect(locationOverrides).toHaveLength(34);
-    expect(new Set(locationOverrides.map((override) => override.pageUrl)).size).toBe(34);
-    expect(locationOverrides.every((override) => (
-      override.pointType === "official-camera-location"
+  it("contains the sourced overrides and maps the eighth-, tenth-, eleventh-, twelfth-, thirteenth-, fifteenth-, and sixteenth-batch records by full page URL", () => {
+    expect(locationOverrides).toHaveLength(36);
+    expect(new Set(locationOverrides.map((override) => override.pageUrl)).size).toBe(36);
+    expect(locationOverrides.every((override) => {
+      const pointLabelMatches = override.pointType === "official-camera-location"
         ? override.place.includes("國交省登錄相機點")
-        : override.place.includes("代表點")
-    ) && override.sources.length > 0)).toBe(true);
+        : override.pointType === "official-observation-station-marker"
+          ? override.place.includes("官方觀測站地圖標點")
+          : override.place.includes("代表點");
+      return pointLabelMatches && override.sources.length > 0;
+    })).toBe(true);
 
     const eighthBatchExpected = [
       {
@@ -620,7 +634,62 @@ describe("catalog", () => {
     });
   });
 
-  it("reproduces both checked-in catalogs by changing only the 27 approved location corrections", () => {
+  it("maps Ehime official station markers independently by the exact 1_15 and 1_13 detail URLs", () => {
+    const expected = [
+      {
+        pageUrl: "https://www.pref.ehime.jp/dkanri/details.html?1_15",
+        latitude: 33.96428,
+        longitude: 133.62307,
+      },
+      {
+        pageUrl: "https://www.pref.ehime.jp/dkanri/details.html?1_13",
+        latitude: 33.93636,
+        longitude: 133.53059,
+      },
+    ];
+    const base = buildCatalog(csv, doors);
+    const records = expected.map((item, index) => ({
+      ...base.cameras[0],
+      id: `ehime:${index}`,
+      name: `Ehime station ${index}`,
+      pageUrl: item.pageUrl,
+      latitude: 33.841646,
+      longitude: 132.766103,
+      place: "舊共用 pin",
+    }));
+    const otherVariant = {
+      ...records[1],
+      id: "ehime:1_13-other-variant",
+      pageUrl: "https://www.pref.ehime.jp/dkanri/details.html?1_13&variant=other",
+    };
+    const merged = withCuratedCameras(base, [...records, otherVariant]);
+    const selectedOverrides = locationOverrides.filter((override) =>
+      expected.some((item) => item.pageUrl === override.pageUrl),
+    );
+    const next = withCameraLocationOverrides(merged, selectedOverrides);
+
+    for (const item of expected) {
+      const override = selectedOverrides.find((candidate) => candidate.pageUrl === item.pageUrl)!;
+      expect(override).toMatchObject({
+        latitude: item.latitude,
+        longitude: item.longitude,
+        pointType: "official-observation-station-marker",
+        place: expect.stringContaining("官方觀測站地圖標點"),
+      });
+      expect(next.cameras.find((camera) => camera.pageUrl === item.pageUrl)).toMatchObject({
+        latitude: item.latitude,
+        longitude: item.longitude,
+        place: override.place,
+      });
+    }
+    expect(next.cameras.find((camera) => camera.pageUrl === otherVariant.pageUrl)).toMatchObject({
+      latitude: 33.841646,
+      longitude: 132.766103,
+      place: "舊共用 pin",
+    });
+  });
+
+  it("reproduces both checked-in catalogs by changing only the 29 approved location corrections", () => {
     for (const catalogUrl of [
       new URL("../public/catalog.json", import.meta.url),
       new URL("../atlas/public/catalog.json", import.meta.url),
