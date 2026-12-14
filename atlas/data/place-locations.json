@@ -8009,25 +8009,17 @@
       "id": "heritage-component:1484:1",
       "name": "橋野鐵礦山",
       "kind": "representative",
-      "label": "UNESCO官方構成資產座標（代表點，非入口）",
-      "latitude": 39.3166666667,
-      "longitude": 141.6666666667,
+      "label": "橋野高爐跡已公布座標（構成資產內的高爐遺構，非入口）",
+      "latitude": 39.34386111,
+      "longitude": 141.68241667,
       "sources": [
         {
-          "label": "UNESCO官方世界遺產名錄",
-          "url": "https://whc.unesco.org/en/list/1484/"
+          "label": "日文維基百科：橋野高炉跡",
+          "url": "https://ja.wikipedia.org/wiki/%E6%A9%8B%E9%87%8E%E9%AB%98%E7%82%89%E8%B7%A1"
         },
         {
-          "label": "UNESCO官方構成地點GeoJSON（CC BY-SA 4.0）",
-          "url": "https://data.unesco.org/api/explore/v2.1/catalog/datasets/whc001/exports/geojson/?lang=en&timezone=UTC"
-        },
-        {
-          "label": "UNESCO GeoJSON資料集與授權說明",
-          "url": "https://data.unesco.org/explore/assets/whc001/export/"
-        },
-        {
-          "label": "CC BY-SA 4.0授權條款",
-          "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+          "label": "国土地理院逆地理編碼（釜石市橋野町）",
+          "url": "https://mreversegeocoder.gsi.go.jp/reverse-geocoder/LonLatToAddress?lat=39.34386111&lon=141.68241667"
         }
       ]
     },
