@@ -12,7 +12,10 @@ import './heritage-fullscreen.css';
 const mounted=new WeakMap<HTMLElement,()=>void>();
 function heritagePopup(site:HeritageSite,place:HeritagePlace,number:string):string{
   const prefectures=heritagePlacePrefectureCodes(place).map(code=>PREFECTURES.find(item=>item.code===code)?.zh).filter(Boolean).join('／');
-  return `<article class="wh-map-popup"><p class="wh-popup-number">#${number} · ${esc(heritageKindLabel(site.kind))}</p><h3>${esc(site.zh)}</h3><p class="wh-popup-place">${esc(prefectures)} · ${esc(place.label)}</p><p class="wh-popup-summary">${esc(site.summary)}</p><button type="button" class="wh-popup-detail">查看完整世界遺產資料</button><a href="${heritageGoogleMapsUrl(place)}" target="_blank" rel="noopener noreferrer">Google 地圖定位 ↗</a></article>`;
+  const photo=site.photo,photoSrc=photo?.url.startsWith('/photos/')&&!photo.url.split('/').includes('..')&&!/[\\\u0000-\u001f]/.test(photo.url)?import.meta.env.BASE_URL+photo.url.slice(1):'';
+  const photoMarkup=photoSrc&&photo?.alt?`<img class="wh-popup-thumbnail" src="${esc(photoSrc)}" alt="${esc(photo.alt)}"${photo.width?` width="${photo.width}"`:''}${photo.height?` height="${photo.height}"`:''} loading="lazy" decoding="async">`:'';
+  const heading=photoMarkup?`<div class="wh-popup-heading">${photoMarkup}<div><h3>${esc(site.zh)}</h3><p class="wh-popup-place">${esc(prefectures)} · ${esc(place.label)}</p></div></div>`:`<h3>${esc(site.zh)}</h3><p class="wh-popup-place">${esc(prefectures)} · ${esc(place.label)}</p>`;
+  return `<article class="wh-map-popup"><p class="wh-popup-number">#${number} · ${esc(heritageKindLabel(site.kind))}</p>${heading}<p class="wh-popup-summary">${esc(site.summary)}</p><button type="button" class="wh-popup-detail">查看完整世界遺產資料</button><a href="${heritageGoogleMapsUrl(place)}" target="_blank" rel="noopener noreferrer">Google 地圖定位 ↗</a></article>`;
 }
 export function mountHeritage(root:HTMLElement,params:URLSearchParams,data:HeritageData=HERITAGE_DATA):void {
   mounted.get(root)?.();

@@ -38,6 +38,19 @@ describe('nationwide heritage interaction',()=>{
     expect(root.querySelector<HTMLElement>('.wh-selection')?.hidden).toBe(true);
     expect(root.querySelector('.wh-selection')?.textContent).toBe('');
   });
+  it('在有合適本地照片的遺產彈窗顯示小圖，並讓無相片或不安全路徑回退為純標題',()=>{
+    const photo={url:'/photos/heritage-test.webp',caption:'測試相片',alt:'測試遺產相片',author:'測試作者',license:'CC BY 4.0',sourceUrl:'https://example.org/photo',licenseUrl:'https://creativecommons.org/licenses/by/4.0/',width:1200,height:800};
+    const data={...fixture,sites:fixture.sites.map(site=>site.id==='1418'?{...site,photo}:site.id==='661'?{...site,photo:{...photo,url:'/photos/../outside.webp'}}:site)};
+    mountHeritage(root,new URLSearchParams(),data);
+    const withPhoto=popupFor(state.markers.find(marker=>marker.options.title.includes('三保松原'))!);
+    const image=withPhoto.querySelector<HTMLImageElement>('.wh-popup-thumbnail')!;
+    expect(image.getAttribute('src')).toContain('photos/heritage-test.webp');
+    expect(image.alt).toBe(photo.alt);expect(image.getAttribute('loading')).toBe('lazy');
+    expect(withPhoto.querySelector('.wh-popup-heading')?.textContent).toContain('富士山（測試）');
+    expect(popupFor(state.markers.find(marker=>marker.options.title.includes('屋久島'))!).querySelector('img')).toBeNull();
+    const unsafe=popupFor(state.markers.find(marker=>marker.options.title.includes('姬路城'))!);
+    expect(unsafe.querySelector('img')).toBeNull();expect(unsafe.querySelector('h3')?.textContent).toBe('姬路城（測試）');
+  });
   it('keeps popup auto-pan clear of the fullscreen control',()=>{
     mountHeritage(root,new URLSearchParams(),fixture);
     expect(state.markers.every(marker=>marker.popupOptions.autoPan&&marker.popupOptions.keepInView)).toBe(true);

@@ -5,6 +5,7 @@ import {readFileSync} from 'node:fs';
 import {mountMap} from '../src/map-page';
 import {PREFECTURES} from '../src/regions';
 import type {Catalog} from '../src/catalog';
+import scenePhotoBindings from '../data/camera-scene-photos.json';
 
 vi.hoisted(()=>Object.defineProperty(SVGSVGElement.prototype,'createSVGRect',{configurable:true,value:()=>({})}));
 const catalog:Catalog={cameras:[{id:'tokyo',name:'東京鏡頭',place:'東京',prefectureJa:'東京都',prefectureZh:'東京都',regionId:'kanto',category:'weather',kind:'link',latitude:35.7,longitude:139.7,pageUrl:'https://example.jp/camera',mediaUrl:null,embedUrl:null,provider:'測試來源',refreshSeconds:null,hidden:false}],doors:[]};
@@ -47,8 +48,25 @@ describe('camera map gesture contract',()=>{
     root.querySelector<HTMLElement>('.ma-camera-marker')!.click();
     expect(root.querySelector<HTMLElement>('.ma-camera-card')!.hidden).toBe(true);
     expect(root.querySelector('.ma-pin-summary')?.textContent).toContain('東京');
+    expect(root.querySelector('.ma-pin-summary .ma-pin-thumbnail')).toBeNull();
+    expect(root.querySelector('.ma-pin-heading')?.classList.contains('has-thumbnail')).toBe(false);
     expect(root.querySelector('.ma-pin-open-details')?.textContent).toContain('查看完整鏡頭資料');
     expect(map.getZoom()).toBeGreaterThanOrEqual(14);
+  });
+  it('只為已有核實場景相片的 LIVE CAM 顯示小型縮圖，載入失敗時收起圖片欄',()=>{
+    const binding=scenePhotoBindings[0];
+    const name=binding.ids[0].slice(binding.ids[0].indexOf(':')+1);
+    const camera={...catalog.cameras[0],id:binding.ids[0],name,place:'部瀨名',latitude:26.212365,longitude:127.680975};
+    mountMap(root,{...catalog,cameras:[camera]},'all',null);
+    root.querySelector<HTMLElement>('.ma-camera-marker')!.click();
+    const heading=root.querySelector<HTMLElement>('.ma-pin-heading')!,image=heading.querySelector<HTMLImageElement>('.ma-pin-thumbnail')!;
+    expect(image.getAttribute('src')).toContain(`photos/camera-scenes/${binding.file}`);
+    expect(image.width).toBe(56);expect(image.height).toBe(42);expect(image.loading).toBe('lazy');
+    expect(image.alt).toContain(`${binding.caption}（參考相片，非即時畫面）`);
+    expect(heading.classList.contains('has-thumbnail')).toBe(true);
+    image.dispatchEvent(new Event('error'));
+    expect(heading.querySelector('.ma-pin-thumbnail')).toBeNull();
+    expect(heading.classList.contains('has-thumbnail')).toBe(false);
   });
   it('returns from camera details centered on the exact numbered pin without reopening its summary popup',async()=>{
     const maps=vi.spyOn(L,'map');mountMap(root,catalog,'all',null);

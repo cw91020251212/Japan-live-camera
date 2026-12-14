@@ -24,7 +24,7 @@ import { mapRouteHref, singleRegionPrefecture } from "./place-route";
 import "./map-corners.css";
 import { clusterCameras } from "./map-cluster";
 import { createClusterYoutubePreview } from "./map-cluster-preview";
-import { createCameraScenePhoto } from "./camera-scene-photos";
+import { cameraScenePhotoFor, createCameraScenePhoto } from "./camera-scene-photos";
 import { appPathname } from "./pages-path";
 import { verifiedLocationFor, highlightVerifiedLocation, type VerifiedLocation } from "./camera-verified-locations";
 import { visibleMountainLabels as visiblePlaceLabels,type MountainLabelCandidate as PlaceLabelCandidate,type LabelRect } from "./mountain-map-labels";
@@ -723,8 +723,17 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
   }
   function markerSummary(camera:Camera,number:string,members:Camera[],openDetails:()=>void):HTMLElement{
     const summary=el('article','ma-pin-summary');
-    summary.append(el('p','ma-pin-number',`#${number} · LIVE CAM`),el('h3','ma-pin-place',camera.place||camera.name));
-    if(camera.name!==camera.place)summary.append(el('p','ma-pin-camera-name',camera.name));
+    summary.append(el('p','ma-pin-number',`#${number} · LIVE CAM`));
+    const heading=el('div','ma-pin-heading'),copy=el('div','ma-pin-heading-copy'),photo=cameraScenePhotoFor(camera);
+    if(photo){
+      heading.classList.add('has-thumbnail');
+      const image=el('img','ma-pin-thumbnail');image.alt=`${camera.name}：${photo.caption}（參考相片，非即時畫面）`;
+      image.src=`${import.meta.env.BASE_URL}photos/camera-scenes/${photo.file}`;image.width=56;image.height=42;image.loading='lazy';image.decoding='async';image.referrerPolicy='no-referrer';
+      image.addEventListener('error',()=>{image.remove();heading.classList.remove('has-thumbnail');},{once:true});heading.append(image);
+    }
+    copy.append(el('h3','ma-pin-place',camera.place||camera.name));
+    if(camera.name!==camera.place)copy.append(el('p','ma-pin-camera-name',camera.name));
+    heading.append(copy);summary.append(heading);
     summary.append(el('p','ma-pin-meta',members.length>1?`此固定座標有 ${members.length} 個鏡頭`:`${camera.prefectureZh} · ${categories[camera.category]} · ${kindNames[camera.kind]}`));
     if(members.length===1)summary.append(el('p','ma-pin-provider',`提供機構：${camera.provider.trim()||'來源未提供'}`));
     const action=button(members.length>1?'選擇同座標鏡頭':'查看完整鏡頭資料','ma-button ma-pin-open-details');

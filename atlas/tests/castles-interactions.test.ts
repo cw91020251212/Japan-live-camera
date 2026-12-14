@@ -5,6 +5,7 @@ import {afterEach, beforeEach, describe, expect, it, vi, type MockInstance} from
 import {CASTLES} from '../src/castle-data';
 import {CASTLE_FIGURE_SUBJECTS, CASTLE_HISTORY_SUPPLEMENTS} from '../src/castle-research';
 import {mountJapaneseCastles} from '../src/castles';
+import {mountCastleMap} from '../src/castle-map';
 import {getPlaceLocation, locationCoordinates} from '../src/place-locations';
 
 vi.hoisted(() => Object.defineProperty(SVGSVGElement.prototype, 'createSVGRect', {configurable:true, value:()=>({})}));
@@ -127,6 +128,10 @@ describe('名城互動地圖與人物',()=>{
     mountJapaneseCastles(root);
     const marker=markerLayer().getLayers()[0] as L.Marker;marker.fire('click');
     const popup=root.querySelector<HTMLElement>('.castle-map-popup')!;
+    const photo=popup.querySelector<HTMLImageElement>('.cm-popup-thumbnail')!;
+    expect(photo.getAttribute('src')).toContain('photos/castles/himeji.jpg');
+    expect(photo.alt).toBe(CASTLES[0].photo.alt);expect(photo.getAttribute('loading')).toBe('lazy');
+    expect(popup.querySelector('.cm-popup-heading')?.classList.contains('has-thumbnail')).toBe(true);
     expect(marker.getPopup()?.options).toMatchObject({autoPan:true,autoPanPaddingTopLeft:[8,64],autoPanPaddingBottomRight:[56,8]});
     expect(popup.querySelector('.cm-popup-introduction')?.textContent).toBeTruthy();
     expect(popup.querySelector('.castle-map-open-card')?.textContent).toContain('查看完整沿革');
@@ -135,6 +140,15 @@ describe('名城互動地圖與人物',()=>{
     expect(css).toContain('-webkit-line-clamp: 3');
     expect(css).toContain('.cm-popup-actions { position: sticky');
     expect(css).toContain('width: 44px !important');
+    expect(css).toContain('width: 56px;');expect(css).toContain('height: 42px;');
+  });
+  it('沒有可用本地城址照片時保留無空欄的標題',()=>{
+    const castle={...CASTLES[0],photo:{...CASTLES[0].photo,src:'/photos/../outside.jpg'}};
+    mountCastleMap(root,[castle],()=>{});
+    (markerLayer().getLayers()[0] as L.Marker).fire('click');
+    const heading=root.querySelector<HTMLElement>('.cm-popup-heading')!;
+    expect(heading.querySelector('img')).toBeNull();expect(heading.classList.contains('has-thumbnail')).toBe(false);
+    expect(heading.querySelector('h3')?.textContent).toBe(castle.name);
   });
   it('重複開啟重建後的地圖彈窗仍可開啟同一城堡的完整資料',()=>{
     mountJapaneseCastles(root);

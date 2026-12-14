@@ -33,6 +33,10 @@
 /* Keep the full-details action visible; the complete text remains in the detail view. */
 .wh-map-popup .wh-popup-summary,.wh-map-popup .wh-popup-place{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
 .wh-map .leaflet-popup-content .wh-map-popup p{margin:5px 0}.wh-map .leaflet-popup-content .wh-map-popup .wh-popup-number{margin:0 0 3px}
+.wh-map-popup .wh-popup-heading{display:grid;grid-template-columns:56px minmax(0,1fr);align-items:center;gap:8px;margin:2px 0 5px}
+.wh-map-popup .wh-popup-thumbnail{display:block;width:56px;height:42px;object-fit:cover;border-radius:4px;background:#e9eee6}
+.wh-map-popup .wh-popup-heading h3{min-width:0;margin:0 0 3px}
+.wh-map-popup .wh-popup-heading .wh-popup-place{margin:0}
 
 /* On a small map, leave enough room above the popup for the fullscreen button. */
 @media(max-width:760px){
