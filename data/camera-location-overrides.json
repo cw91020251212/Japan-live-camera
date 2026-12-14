@@ -726,5 +726,715 @@
       "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E7%9B%AE%E9%BB%92%E5%8C%BA%E4%B8%AD%E7%9B%AE%E9%BB%92%E4%B8%80%E4%B8%81%E7%9B%AE%EF%BC%98%E7%95%AA",
       "https://www.youtube.com/watch?v=WXtpkBMD9SI"
     ]
+  },
+  {
+    "pageUrl": "https://www.youtube.com/watch?v=wuC8wRvXock",
+    "latitude": 35.005,
+    "longitude": 135.765,
+    "place": "錦市場（地區代表點；非精確相機安裝點）",
+    "pointType": "neighborhood-representative",
+    "reason": "日文維基百科「錦市場」的主題座標。此為市場地區代表點，不是相機安裝測點。同一舊 pin 上的其他京都記錄未改。",
+    "sources": [
+      "https://ja.wikipedia.org/wiki/%E9%8C%A6%E5%B8%82%E5%A0%B4",
+      "https://www.youtube.com/watch?v=wuC8wRvXock"
+    ]
+  },
+  {
+    "pageUrl": "https://www.youtube.com/watch?v=Gxt3YCa2Phc",
+    "latitude": 35.0005286,
+    "longitude": 135.77995,
+    "place": "ねねの道（東山區下河原町；地圖代表點；非精確相機安裝點）",
+    "pointType": "facility-representative",
+    "reason": "OpenStreetMap 的ねねの道位於京都市東山區下河原町。此為道路地圖代表點，不是相機安裝測點。",
+    "sources": [
+      "https://nominatim.openstreetmap.org/search?format=jsonv2&q=%E3%81%AD%E3%81%AD%E3%81%AE%E9%81%93%20%E6%9D%B1%E5%B1%B1%E5%8C%BA%E4%B8%8B%E6%B2%B3%E5%8E%9F%E7%94%BA",
+      "https://www.youtube.com/watch?v=Gxt3YCa2Phc"
+    ]
+  },
+  {
+    "pageUrl": "https://www.youtube.com/watch?v=D30itjKa2go",
+    "latitude": 34.98545833,
+    "longitude": 135.75775556,
+    "place": "京都駅（車站代表點；非精確相機安裝點）",
+    "pointType": "facility-representative",
+    "reason": "日文維基百科「京都駅」的車站座標。此為車站代表點，不是新幹線相機的精確安裝位置。",
+    "sources": [
+      "https://ja.wikipedia.org/wiki/%E4%BA%AC%E9%83%BD%E9%A7%85",
+      "https://www.youtube.com/watch?v=D30itjKa2go"
+    ]
+  },
+  {
+    "pageUrl": "https://www.youtube.com/watch?v=v9rQqa_VTEY",
+    "latitude": 34.98545833,
+    "longitude": 135.75775556,
+    "place": "京都駅（車站代表點；標題為巴士乘車處、地點欄為烏丸口計程車乘車處，非該乘車處）",
+    "pointType": "facility-representative",
+    "reason": "標題寫巴士乘車處，目錄地點欄為京都駅烏丸口タクシー乗り場。採用與鐵路鏡頭相同的京都駅維基座標作車站代表點，不把該點稱為烏丸口乘車處或相機安裝位置。",
+    "sources": [
+      "https://ja.wikipedia.org/wiki/%E4%BA%AC%E9%83%BD%E9%A7%85",
+      "https://www.youtube.com/watch?v=v9rQqa_VTEY"
+    ]
+  },
+  {
+    "pageUrl": "https://www.youtube.com/watch?v=CO_ZjH6N7RE",
+    "latitude": 34.98545833,
+    "longitude": 135.75775556,
+    "place": "京都駅（車站代表點；非八條口計程車乘車處）",
+    "pointType": "facility-representative",
+    "reason": "標題為八條口計程車乘車處。採用京都駅維基座標作車站代表點，不是計程車乘車處的精確位置。",
+    "sources": [
+      "https://ja.wikipedia.org/wiki/%E4%BA%AC%E9%83%BD%E9%A7%85",
+      "https://www.youtube.com/watch?v=CO_ZjH6N7RE"
+    ]
+  },
+  {
+    "pageUrl": "https://www.youtube.com/watch?v=HxXavkLizWM",
+    "latitude": 34.99101667,
+    "longitude": 135.75845556,
+    "place": "東本願寺（設施代表點；寺院主題，非精確相機安裝點）",
+    "pointType": "facility-representative",
+    "reason": "日文維基百科「東本願寺」的寺院座標。畫面主題是寺院，此為設施代表點，不是天氣相機的安裝測點。同店屋頂鏡頭 aT3saBHTTyE 仍用橘町地址代表點。",
+    "sources": [
+      "https://ja.wikipedia.org/wiki/%E6%9D%B1%E6%9C%AC%E9%A1%98%E5%AF%BA",
+      "https://www.youtube.com/watch?v=HxXavkLizWM"
+    ]
+  },
+  {
+    "pageUrl": "https://www.youtube.com/watch?v=jp8YydpqWJA",
+    "latitude": 34.7590176,
+    "longitude": 135.9357301,
+    "place": "笠置キャンプ場（設施代表點；地點欄為笠置大橋，非精確相機安裝點）",
+    "pointType": "facility-representative",
+    "reason": "標題為笠置キャンプ場，目錄地點欄寫笠置大橋。採用 OpenStreetMap 笠置町營地作營地設施代表點，不是橋上或相機的精確位置。",
+    "sources": [
+      "https://nominatim.openstreetmap.org/search?format=jsonv2&q=%E7%AC%A0%E7%BD%AE%E3%82%AD%E3%83%A3%E3%83%B3%E3%83%97%E5%A0%B4%20%E7%AC%A0%E7%BD%AE%E7%94%BA",
+      "https://www.youtube.com/watch?v=jp8YydpqWJA"
+    ]
+  },
+  {
+    "pageUrl": "https://www.youtube.com/watch?v=slCbm8J9ngk",
+    "latitude": 35.68979,
+    "longitude": 139.74871,
+    "place": "千鳥ヶ淵（地圖代表點；非精確相機安裝點）",
+    "pointType": "facility-representative",
+    "reason": "Wikidata Q4204321 千鳥ヶ淵。此為濠池地圖代表點，不是相機安裝測點。",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q4204321",
+      "https://www.youtube.com/watch?v=slCbm8J9ngk"
+    ]
+  },
+  {
+    "pageUrl": "https://www.youtube.com/watch?v=Tz8NEpxF6zY",
+    "latitude": 35.65861111,
+    "longitude": 139.74555556,
+    "place": "東京タワー（設施代表點；塔體主題，非精確相機安裝點）",
+    "pointType": "facility-representative",
+    "reason": "Wikidata Q183536 東京タワー。此為塔體設施代表點，不是相機安裝測點。",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q183536",
+      "https://www.youtube.com/watch?v=Tz8NEpxF6zY"
+    ]
+  },
+  {
+    "pageUrl": "https://www.youtube.com/watch?v=x_fHq3B_UP4",
+    "latitude": 35.553333,
+    "longitude": 139.781111,
+    "place": "東京国際空港（設施代表點；與已發布羽田機場代表點相同，非第2航廈相機位置）",
+    "pointType": "facility-representative",
+    "reason": "與已發布的 JAL 羽田 camid 410000160 使用同一機場代表點。此點代表機場，不是第2航廈相機位置。其他羽田記錄未改。",
+    "sources": [
+      "https://tokyo-geo.or.jp/technical_note/bv/No49/4.html",
+      "https://nagodede.github.io/aip/japan/documents/RJTT_full.pdf",
+      "https://www.youtube.com/watch?v=x_fHq3B_UP4"
+    ]
+  },
+  {
+    "pageUrl": "https://www.youtube.com/watch?v=bKVGdsMVuMA",
+    "latitude": 35.664644,
+    "longitude": 139.770294,
+    "place": "築地（地區代表點；畫面朝向濱海，非精確相機安裝點）",
+    "pointType": "neighborhood-representative",
+    "reason": "Wikidata Q1201337 築地。標題寫畫面朝向灣岸與彩虹橋。此為地區代表點，不是相機安裝測點。",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q1201337",
+      "https://www.youtube.com/watch?v=bKVGdsMVuMA"
+    ]
+  },
+  {
+    "pageUrl": "https://www.youtube.com/watch?v=kmo17mb5LvI",
+    "latitude": 35.662778,
+    "longitude": 139.759847,
+    "place": "汐留（地區代表點；非精確相機安裝點）",
+    "pointType": "neighborhood-representative",
+    "reason": "Wikidata Q1185910 汐留。此為地區代表點，不是相機安裝測點。",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q1185910",
+      "https://www.youtube.com/watch?v=kmo17mb5LvI"
+    ]
+  },
+  {
+    "pageUrl": "https://www.youtube.com/watch?v=gohVImssDo0",
+    "latitude": 35.7110975,
+    "longitude": 139.7990765,
+    "place": "浅草・隅田川テラス（花川戸一丁目；地址代表點；非精確相機安裝點）",
+    "pointType": "neighborhood-representative",
+    "reason": "OpenStreetMap 將此點放在浅草、隅田川テラス、花川戸一丁目。此為地址代表點，不是相機安裝測點。",
+    "sources": [
+      "https://nominatim.openstreetmap.org/search?format=jsonv2&q=%E9%9A%85%E7%94%B0%E5%B7%9D%E3%83%86%E3%83%A9%E3%82%B9%20%E6%B5%85%E8%8D%89%20%E8%8A%B1%E5%B7%9D%E6%88%B8",
+      "https://www.youtube.com/watch?v=gohVImssDo0"
+    ]
+  },
+  {
+    "pageUrl": "https://www.youtube.com/watch?v=LVj4Pt1_q9I",
+    "latitude": 35.680042,
+    "longitude": 139.653351,
+    "place": "杉並区和泉四丁目（地址代表點；非番屋橋設備測點）",
+    "pointType": "neighborhood-representative",
+    "reason": "地理院地址檢索的杉並区和泉四丁目。標題為番屋橋映像監視局。此為地址代表點，不是監視設備測點。",
+    "sources": [
+      "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%9D%89%E4%B8%A6%E5%8C%BA%E5%92%8C%E6%B3%89%E5%9B%9B%E4%B8%81%E7%9B%AE",
+      "https://www.youtube.com/watch?v=LVj4Pt1_q9I"
+    ]
+  },
+  {
+    "pageUrl": "https://www.youtube.com/watch?v=HkEzkeijlew",
+    "latitude": 35.755238,
+    "longitude": 139.718094,
+    "place": "板橋区加賀一丁目（地址代表點；非加賀橋設備測點）",
+    "pointType": "neighborhood-representative",
+    "reason": "地理院地址檢索的板橋区加賀一丁目。標題為加賀橋映像監視局。此為地址代表點，不是監視設備測點。",
+    "sources": [
+      "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%9D%BF%E6%A9%8B%E5%8C%BA%E5%8A%A0%E8%B3%80%E4%B8%80%E4%B8%81%E7%9B%AE",
+      "https://www.youtube.com/watch?v=HkEzkeijlew"
+    ]
+  },
+  {
+    "pageUrl": "https://www.youtube.com/watch?v=93DsB7VeJ-w",
+    "latitude": 35.775669,
+    "longitude": 139.626648,
+    "place": "練馬区旭町三丁目（地址代表點；非子安橋設備測點）",
+    "pointType": "neighborhood-representative",
+    "reason": "地理院地址檢索的練馬区旭町三丁目。標題為子安橋映像監視局。此為地址代表點，不是監視設備測點。",
+    "sources": [
+      "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E6%9D%B1%E4%BA%AC%E9%83%BD%E7%B7%B4%E9%A6%AC%E5%8C%BA%E6%97%AD%E7%94%BA%E4%B8%89%E4%B8%81%E7%9B%AE",
+      "https://www.youtube.com/watch?v=93DsB7VeJ-w"
+    ]
+  },
+  {
+    "pageUrl": "https://www.youtube.com/watch?v=ec8nY1JZ6zA",
+    "latitude": 35.791016,
+    "longitude": 139.706329,
+    "place": "北区浮間一丁目（地址代表點；非浮間橋設備測點）",
+    "pointType": "neighborhood-representative",
+    "reason": "地理院地址檢索的北区浮間一丁目。標題為浮間橋映像監視局。此為地址代表點，不是監視設備測點。",
+    "sources": [
+      "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8C%97%E5%8C%BA%E6%B5%AE%E9%96%93%E4%B8%80%E4%B8%81%E7%9B%AE",
+      "https://www.youtube.com/watch?v=ec8nY1JZ6zA"
+    ]
+  },
+  {
+    "pageUrl": "https://www.youtube.com/watch?v=Xtf16Aa2n3o",
+    "latitude": 34.697067,
+    "longitude": 135.499649,
+    "place": "曽根崎新地一丁目7番12号（地址代表點；非精確相機安裝點）",
+    "pointType": "neighborhood-representative",
+    "reason": "湯木官方頁地址為大阪府大阪市北区曽根崎新地一丁目7番12号，地理院地址檢索對應該番地。此為地址代表點，不是相機安裝測點。",
+    "sources": [
+      "https://www.kitashinchiyuki.com/",
+      "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E5%8C%97%E5%8C%BA%E6%9B%BD%E6%A0%B9%E5%B4%8E%E6%96%B0%E5%9C%B0%E4%B8%80%E4%B8%81%E7%9B%AE7%E7%95%AA12%E5%8F%B7",
+      "https://www.youtube.com/watch?v=Xtf16Aa2n3o"
+    ]
+  },
+  {
+    "pageUrl": "https://www.youtube.com/watch?v=Kuqke5LvI2Y",
+    "latitude": 34.691722,
+    "longitude": 135.491021,
+    "place": "中之島（地區代表點；島嶼範圍，非朝日大樓）",
+    "pointType": "neighborhood-representative",
+    "reason": "Wikidata Q852067 中之島。此為島嶼地區代表點，不是朝日新聞大阪本社大樓，也不是相機安裝測點。",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q852067",
+      "https://www.youtube.com/watch?v=Kuqke5LvI2Y"
+    ]
+  },
+  {
+    "pageUrl": "https://www.youtube.com/watch?v=R9b_G-aE1Ns",
+    "latitude": 26.45111111,
+    "longitude": 127.803,
+    "place": "ムーンビーチ（地圖代表點；標題涵蓋三個視點，非精確相機安裝點）",
+    "pointType": "facility-representative",
+    "reason": "日文維基百科「ムーンビーチ」。標題同時寫前兼久漁港與真栄田岬。此為海灘地圖代表點，不是其中任一視點的相機安裝測點。",
+    "sources": [
+      "https://ja.wikipedia.org/wiki/%E3%83%A0%E3%83%BC%E3%83%B3%E3%83%93%E3%83%BC%E3%83%81",
+      "https://www.youtube.com/watch?v=R9b_G-aE1Ns"
+    ]
+  },
+  {
+    "pageUrl": "https://www.youtube.com/watch?v=prFHxkdE3GY",
+    "latitude": 26.515274,
+    "longitude": 127.924507,
+    "place": "恩納村名嘉真（地址代表點；名嘉真ヤーシ原2591-1一帶，非精確相機安裝點）",
+    "pointType": "neighborhood-representative",
+    "reason": "官方地址為名嘉真ヤーシ原2591-1。地理院對恩納村名嘉真的地址範圍作地址代表點，不是度假村建築的精確測點。",
+    "sources": [
+      "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E6%B2%96%E7%B8%84%E7%9C%8C%E5%9B%BD%E9%A0%AD%E9%83%A1%E6%81%A9%E7%B4%8D%E6%9D%91%E5%90%8D%E5%98%89%E7%9C%9F",
+      "https://www.youtube.com/watch?v=prFHxkdE3GY"
+    ]
+  },
+  {
+    "pageUrl": "https://www.youtube.com/watch?v=2RUChKtPxaY",
+    "latitude": 34.703425,
+    "longitude": 137.73440278,
+    "place": "浜松駅（車站代表點；非南口精確機位）",
+    "pointType": "facility-representative",
+    "reason": "日文維基百科「浜松駅」。此為車站代表點，不是南口相機的精確位置。同 pin 的氣田川記錄未改。",
+    "sources": [
+      "https://ja.wikipedia.org/wiki/%E6%B5%9C%E6%9D%BE%E9%A7%85",
+      "https://www.youtube.com/watch?v=2RUChKtPxaY"
+    ]
+  },
+  {
+    "pageUrl": "https://www.youtube.com/watch?v=ZpeR0ra_YMY",
+    "latitude": 34.70480556,
+    "longitude": 137.72908333,
+    "place": "ザザシティ浜松（設施代表點；非精確相機安裝點）",
+    "pointType": "facility-representative",
+    "reason": "日文維基百科「ザザシティ浜松」。此為商業設施代表點，不是相機安裝測點。",
+    "sources": [
+      "https://ja.wikipedia.org/wiki/%E3%82%B6%E3%82%B6%E3%82%B7%E3%83%86%E3%82%A3%E6%B5%9C%E6%9D%BE",
+      "https://www.youtube.com/watch?v=ZpeR0ra_YMY"
+    ]
+  },
+  {
+    "pageUrl": "https://www.youtube.com/watch?v=ubM5PnMsacc",
+    "latitude": 34.67891667,
+    "longitude": 137.59752778,
+    "place": "浜名大橋（地圖代表點；非精確相機安裝點）",
+    "pointType": "facility-representative",
+    "reason": "日文維基百科「浜名大橋」。此為橋樑地圖代表點，不是舞阪漁港相機的精確位置。另一支 sofT3B4sn2E 未改。",
+    "sources": [
+      "https://ja.wikipedia.org/wiki/%E6%B5%9C%E5%90%8D%E5%A4%A7%E6%A9%8B",
+      "https://www.youtube.com/watch?v=ubM5PnMsacc"
+    ]
+  },
+  {
+    "pageUrl": "https://www.youtube.com/watch?v=CSJ-pbEj69o",
+    "latitude": 34.76305556,
+    "longitude": 137.63333333,
+    "place": "浜松市フラワーパーク（設施代表點；非精確相機安裝點）",
+    "pointType": "facility-representative",
+    "reason": "日文維基百科「浜松市フラワーパーク」。此為園區設施代表點，不是相機安裝測點。",
+    "sources": [
+      "https://ja.wikipedia.org/wiki/%E6%B5%9C%E6%9D%BE%E5%B8%82%E3%83%95%E3%83%A9%E3%83%AF%E3%83%BC%E3%83%91%E3%83%BC%E3%82%AF",
+      "https://www.youtube.com/watch?v=CSJ-pbEj69o"
+    ]
+  },
+  {
+    "pageUrl": "https://www.youtube.com/watch?v=ZCssl60VdY0",
+    "latitude": 34.71341667,
+    "longitude": 137.59927778,
+    "place": "浜名湖ガーデンパーク（設施代表點；非精確相機安裝點）",
+    "pointType": "facility-representative",
+    "reason": "日文維基百科「浜名湖ガーデンパーク」。此為園區設施代表點，不是相機安裝測點。",
+    "sources": [
+      "https://ja.wikipedia.org/wiki/%E6%B5%9C%E5%90%8D%E6%B9%96%E3%82%AC%E3%83%BC%E3%83%87%E3%83%B3%E3%83%91%E3%83%BC%E3%82%AF",
+      "https://www.youtube.com/watch?v=ZCssl60VdY0"
+    ]
+  },
+  {
+    "pageUrl": "https://www.youtube.com/watch?v=uJChZdBiID8",
+    "latitude": 35.089844,
+    "longitude": 139.079437,
+    "place": "熱海市和田浜南町（地址代表點；非精確相機安裝點）",
+    "pointType": "neighborhood-representative",
+    "reason": "地理院地址檢索的熱海市和田浜南町。標題為熱海みのやホテル。此為地址代表點，不是飯店屋頂測點。",
+    "sources": [
+      "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E9%9D%99%E5%B2%A1%E7%9C%8C%E7%86%B1%E6%B5%B7%E5%B8%82%E5%92%8C%E7%94%B0%E6%B5%9C%E5%8D%97%E7%94%BA",
+      "https://www.youtube.com/watch?v=uJChZdBiID8"
+    ]
+  },
+  {
+    "pageUrl": "https://www.youtube.com/watch?v=boAL2Q_GXTg",
+    "latitude": 34.8716595,
+    "longitude": 139.0239347,
+    "place": "天城高原ゴルフコース（設施代表點；非精確相機安裝點）",
+    "pointType": "facility-representative",
+    "reason": "OpenStreetMap 的天城高原高爾夫球場。此為設施代表點，不是相機安裝測點。",
+    "sources": [
+      "https://nominatim.openstreetmap.org/search?format=jsonv2&q=%E5%A4%A9%E5%9F%8E%E9%AB%98%E5%8E%9F%E3%82%B4%E3%83%AB%E3%83%95%E3%82%B3%E3%83%BC%E3%82%B9",
+      "https://www.youtube.com/watch?v=boAL2Q_GXTg"
+    ]
+  },
+  {
+    "pageUrl": "https://www.youtube.com/watch?v=CGShW4uABuQ",
+    "latitude": 34.8925339,
+    "longitude": 139.0403397,
+    "place": "天城高原サービスセンター（設施代表點；非精確相機安裝點）",
+    "pointType": "facility-representative",
+    "reason": "OpenStreetMap 的天城高原服務中心。此為設施代表點，不是相機安裝測點。",
+    "sources": [
+      "https://nominatim.openstreetmap.org/search?format=jsonv2&q=%E5%A4%A9%E5%9F%8E%E9%AB%98%E5%8E%9F%E3%82%B5%E3%83%BC%E3%83%93%E3%82%B9%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC",
+      "https://www.youtube.com/watch?v=CGShW4uABuQ"
+    ]
+  },
+  {
+    "pageUrl": "https://www.youtube.com/watch?v=BpEsd-iMRlw",
+    "latitude": 34.8904493,
+    "longitude": 139.0301359,
+    "place": "あまぎスカイアドベンチャー（設施代表點；非精確相機安裝點）",
+    "pointType": "facility-representative",
+    "reason": "OpenStreetMap 的あまぎスカイアドベンチャー。此為設施代表點，不是相機安裝測點。",
+    "sources": [
+      "https://nominatim.openstreetmap.org/search?format=jsonv2&q=%E3%81%82%E3%81%BE%E3%81%8E%E3%82%B9%E3%82%AB%E3%82%A4%E3%82%A2%E3%83%89%E3%83%99%E3%83%B3%E3%83%81%E3%83%A3%E3%83%BC",
+      "https://www.youtube.com/watch?v=BpEsd-iMRlw"
+    ]
+  },
+  {
+    "pageUrl": "https://www.youtube.com/watch?v=ElrK4VHP1V0",
+    "latitude": 35.381921,
+    "longitude": 138.424843,
+    "place": "久遠寺（設施代表點；三門前廣場畫面，非精確相機安裝點）",
+    "pointType": "facility-representative",
+    "reason": "Wikidata Q1516881 久遠寺。三門前廣場鏡頭與境內鏡頭共用同一寺院代表點，不是相機安裝測點。同 pin 的七面山未改。",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q1516881",
+      "https://www.youtube.com/watch?v=ElrK4VHP1V0"
+    ]
+  },
+  {
+    "pageUrl": "https://www.youtube.com/watch?v=EjAS_uzVXaI",
+    "latitude": 35.381921,
+    "longitude": 138.424843,
+    "place": "久遠寺（設施代表點；非精確相機安裝點）",
+    "pointType": "facility-representative",
+    "reason": "Wikidata Q1516881 久遠寺。與三門前廣場鏡頭共用同一寺院設施代表點，不是境內相機的精確安裝位置。",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q1516881",
+      "https://www.youtube.com/watch?v=EjAS_uzVXaI"
+    ]
+  },
+  {
+    "pageUrl": "https://www.youtube.com/watch?v=_6nLps25Kws",
+    "latitude": 35.48763889,
+    "longitude": 138.77916944,
+    "place": "富士急ハイランド（設施代表點；FUJIYAMAタワー主題，非精確相機安裝點）",
+    "pointType": "facility-representative",
+    "reason": "日文維基百科「富士急ハイランド」。此為園區設施代表點，不是塔上相機的精確位置。",
+    "sources": [
+      "https://ja.wikipedia.org/wiki/%E5%AF%8C%E5%A3%AB%E6%80%A5%E3%83%8F%E3%82%A4%E3%83%A9%E3%83%B3%E3%83%89",
+      "https://www.youtube.com/watch?v=_6nLps25Kws"
+    ]
+  },
+  {
+    "pageUrl": "https://www.fuefuki-kanko.jp/livecam/",
+    "latitude": 35.546605,
+    "longitude": 138.7318336,
+    "place": "FUJIYAMAツインテラス（ファースト）（設施代表點；觀景點，非精確相機安裝點）",
+    "pointType": "facility-representative",
+    "reason": "OpenStreetMap 標為 FUJIYAMAツインテラス（ファースト）的 35.546605,138.7318336。此為觀景設施代表點。未採用附近セカンド平台 35.5462906,138.7311491。",
+    "sources": [
+      "https://nominatim.openstreetmap.org/search?format=jsonv2&q=FUJIYAMA%E3%83%84%E3%82%A4%E3%83%B3%E3%83%86%E3%83%A9%E3%82%B9",
+      "https://www.fuefuki-kanko.jp/livecam/"
+    ]
+  },
+  {
+    "pageUrl": "https://www.youtube.com/watch?v=ipbHUjTeUIw",
+    "latitude": 35.49821667,
+    "longitude": 138.76863333,
+    "place": "河口湖駅（車站代表點；非精進的舊 pin）",
+    "pointType": "facility-representative",
+    "reason": "日文維基百科「河口湖駅」。現行 pin 35.4982362,138.6164056 在精進。此為車站代表點，不是站前相機的精確位置。",
+    "sources": [
+      "https://ja.wikipedia.org/wiki/%E6%B2%B3%E5%8F%A3%E6%B9%96%E9%A7%85",
+      "https://www.youtube.com/watch?v=ipbHUjTeUIw"
+    ]
+  },
+  {
+    "pageUrl": "http://cam6.city.mima.lg.jp/live/index.html?Language=1&ViewMode=pull",
+    "latitude": 34.06805278,
+    "longitude": 134.14659167,
+    "place": "脇町南町（地區代表點；非精確相機安裝點）",
+    "pointType": "neighborhood-representative",
+    "reason": "Wikidata Q11612173 脇町南町。うだつの町並み①採用該町地區代表點。美馬穴吹川未改。",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q11612173",
+      "http://cam6.city.mima.lg.jp/live/index.html?Language=1&ViewMode=pull"
+    ]
+  },
+  {
+    "pageUrl": "https://www.city.mima.lg.jp/kanko/livecamera/",
+    "latitude": 34.06805278,
+    "longitude": 134.14659167,
+    "place": "脇町南町（地區代表點；非精確相機安裝點）",
+    "pointType": "neighborhood-representative",
+    "reason": "Wikidata Q11612173 脇町南町。うだつの町並み②與①共用該町地區代表點。美馬穴吹川未改。",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q11612173",
+      "https://www.city.mima.lg.jp/kanko/livecamera/"
+    ]
+  },
+  {
+    "pageUrl": "https://edelsnow.com/live_camera.php",
+    "latitude": 36.92222222,
+    "longitude": 139.75,
+    "place": "エーデルワイススキーリゾート（設施代表點；非精確相機安裝點）",
+    "pointType": "facility-representative",
+    "reason": "日文維基百科「エーデルワイス スキーリゾート」。此為滑雪場設施代表點，不是相機安裝測點。同 pin 的東武日光站前記錄未改。",
+    "sources": [
+      "https://ja.wikipedia.org/wiki/%E3%82%A8%E3%83%BC%E3%83%87%E3%83%AB%E3%83%AF%E3%82%A4%E3%82%B9_%E3%82%B9%E3%82%AD%E3%83%BC%E3%83%AA%E3%82%BE%E3%83%BC%E3%83%88",
+      "https://edelsnow.com/live_camera.php"
+    ]
+  },
+  {
+    "pageUrl": "https://weather.jal.co.jp/livecam/spot.html?camid=410000175",
+    "latitude": 32.83722222,
+    "longitude": 130.855,
+    "place": "熊本空港（設施代表點；非精確相機安裝點）",
+    "pointType": "facility-representative",
+    "reason": "日文維基百科「熊本空港」的主要座標。此為機場設施代表點，不是 JAL 相機安裝測點。阿蘇火山研究中心的兩支鏡頭未改。",
+    "sources": [
+      "https://ja.wikipedia.org/wiki/%E7%86%8A%E6%9C%AC%E7%A9%BA%E6%B8%AF",
+      "https://weather.jal.co.jp/livecam/spot.html?camid=410000175"
+    ]
+  },
+  {
+    "pageUrl": "https://www.youtube.com/watch?v=Vsoox52rygw",
+    "latitude": 35.95058333,
+    "longitude": 136.18227778,
+    "place": "西山公園（鯖江市）（設施代表點；非精確相機安裝點）",
+    "pointType": "facility-representative",
+    "reason": "Wikidata Q11627810 西山公園（鯖江市）。此為公園設施代表點。同 pin 的小浜市與越前町記錄未改。",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q11627810",
+      "https://www.youtube.com/watch?v=Vsoox52rygw"
+    ]
+  },
+  {
+    "pageUrl": "https://www.youtube.com/watch?v=X5Ew8btlVbQ",
+    "latitude": 43.16838889,
+    "longitude": 140.96980556,
+    "place": "天狗山（地圖代表點；非精確相機安裝點）",
+    "pointType": "facility-representative",
+    "reason": "Wikidata Q17176894 天狗山。此為山體地圖代表點，不是相機安裝測點。小樽運河與 STV 小樽記錄未改。",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q17176894",
+      "https://www.youtube.com/watch?v=X5Ew8btlVbQ"
+    ]
+  },
+  {
+    "pageUrl": "https://www.youtube.com/watch?v=g-90E4BogV4",
+    "latitude": 34.50361111,
+    "longitude": 135.84186111,
+    "place": "安倍文殊院（設施代表點；非精確相機安裝點）",
+    "pointType": "facility-representative",
+    "reason": "日文維基百科「安倍文殊院」。此為寺院設施代表點，不是境內相機的精確位置。",
+    "sources": [
+      "https://ja.wikipedia.org/wiki/%E5%AE%89%E5%80%8D%E6%96%87%E6%AE%8A%E9%99%A2",
+      "https://www.youtube.com/watch?v=g-90E4BogV4"
+    ]
+  },
+  {
+    "pageUrl": "https://www.youtube.com/watch?v=0WMFElixNQ0",
+    "latitude": 39.61555556,
+    "longitude": 140.21861111,
+    "place": "秋田空港（設施代表點；非精確相機安裝點）",
+    "pointType": "facility-representative",
+    "reason": "日文維基百科「秋田空港」。此為機場設施代表點。同 pin 的 AAB 本社記錄未改。",
+    "sources": [
+      "https://ja.wikipedia.org/wiki/%E7%A7%8B%E7%94%B0%E7%A9%BA%E6%B8%AF",
+      "https://www.youtube.com/watch?v=0WMFElixNQ0"
+    ]
+  },
+  {
+    "pageUrl": "https://www.youtube.com/watch?v=Q6xrfvPbYkk",
+    "latitude": 32.9169,
+    "longitude": 129.9136,
+    "place": "長崎空港（設施代表點；非精確相機安裝點）",
+    "pointType": "facility-representative",
+    "reason": "日文維基百科「長崎空港」。此為機場設施代表點，不是相機安裝測點。",
+    "sources": [
+      "https://ja.wikipedia.org/wiki/%E9%95%B7%E5%B4%8E%E7%A9%BA%E6%B8%AF",
+      "https://www.youtube.com/watch?v=Q6xrfvPbYkk"
+    ]
+  },
+  {
+    "pageUrl": "https://www.youtube.com/watch?v=ZYVfZpXO2_8",
+    "latitude": 42.84658333,
+    "longitude": 140.67613889,
+    "place": "ニセコビレッジ（設施代表點；非精確相機安裝點）",
+    "pointType": "facility-representative",
+    "reason": "日文維基百科「ニセコビレッジ」。此為度假村設施代表點，不是相機安裝測點。",
+    "sources": [
+      "https://ja.wikipedia.org/wiki/%E3%83%8B%E3%82%BB%E3%82%B3%E3%83%93%E3%83%AC%E3%83%83%E3%82%B8",
+      "https://www.youtube.com/watch?v=ZYVfZpXO2_8"
+    ]
+  },
+  {
+    "pageUrl": "https://www.youtube.com/watch?v=vaKOG2K-MVc",
+    "latitude": 31.263393,
+    "longitude": 130.313919,
+    "place": "枕崎市岩戸町（地址代表點；非屋頂精確測點）",
+    "pointType": "neighborhood-representative",
+    "reason": "地理院地址檢索的枕崎市岩戸町。標題為 Ocean Hotel Iwato 屋頂相機。此為地址代表點，不是屋頂設備測點。",
+    "sources": [
+      "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E9%B9%BF%E5%85%90%E5%B3%B6%E7%9C%8C%E6%9E%95%E5%B4%8E%E5%B8%82%E5%B2%A9%E6%88%B8%E7%94%BA",
+      "https://www.youtube.com/watch?v=vaKOG2K-MVc"
+    ]
+  },
+  {
+    "pageUrl": "https://www.youtube.com/watch?v=LcTF-evTuZ0",
+    "latitude": 31.5163887,
+    "longitude": 130.8552106,
+    "place": "大隅湖（地圖代表點；非精確相機安裝點）",
+    "pointType": "facility-representative",
+    "reason": "OpenStreetMap 的大隅湖。此為湖泊地圖代表點，不是相機安裝測點。",
+    "sources": [
+      "https://nominatim.openstreetmap.org/search?format=jsonv2&q=%E5%A4%A7%E9%9A%85%E6%B9%96",
+      "https://www.youtube.com/watch?v=LcTF-evTuZ0"
+    ]
+  },
+  {
+    "pageUrl": "https://www.youtube.com/watch?v=GgJ76QDmGEU",
+    "latitude": 31.3565622,
+    "longitude": 130.7916688,
+    "place": "海洋スポーツセンター（鹿屋市高須町；設施代表點；非精確相機安裝點）",
+    "pointType": "facility-representative",
+    "reason": "OpenStreetMap 的海洋スポーツセンター，位於鹿屋市高須町。此為設施代表點，不是相機安裝測點。",
+    "sources": [
+      "https://nominatim.openstreetmap.org/search?format=jsonv2&q=%E6%B5%B7%E6%B4%8B%E3%82%B9%E3%83%9D%E3%83%BC%E3%83%84%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC%20%E9%B9%BF%E5%B1%8B%E5%B8%82%E9%AB%98%E9%A0%88%E7%94%BA",
+      "https://www.youtube.com/watch?v=GgJ76QDmGEU"
+    ]
+  },
+  {
+    "pageUrl": "https://www.youtube.com/watch?v=G61diEmt1_A",
+    "latitude": 35.0628118,
+    "longitude": 134.005402,
+    "place": "津山城（鶴山公園）（設施代表點；非岡山城附近的舊 pin）",
+    "pointType": "facility-representative",
+    "reason": "岡山觀光官方景點頁已存的津山城（鶴山公園）座標，與 place-locations guide:33:6 相同。現行 pin 在岡山城附近。此為城址公園設施代表點，不是相機安裝測點。同 pin 的いぶきの里未改。",
+    "sources": [
+      "https://www.okayama-kanko.jp/spot/detail_10439.html",
+      "https://www.youtube.com/watch?v=G61diEmt1_A"
+    ]
+  },
+  {
+    "pageUrl": "https://www.youtube.com/watch?v=PbqxYObjHms",
+    "latitude": 35.20111111,
+    "longitude": 133.73236111,
+    "place": "湯原温泉（地區代表點；溫泉區，非菊之湯飯店點）",
+    "pointType": "neighborhood-representative",
+    "reason": "日文維基百科「湯原温泉」。此為溫泉區地區代表點，不是 x_QaChqiMjk 的菊之湯飯店座標，也不是相機安裝測點。",
+    "sources": [
+      "https://ja.wikipedia.org/wiki/%E6%B9%AF%E5%8E%9F%E6%B8%A9%E6%B3%89",
+      "https://www.youtube.com/watch?v=PbqxYObjHms"
+    ]
+  },
+  {
+    "pageUrl": "https://www.youtube.com/watch?v=Roba3d8E1HM",
+    "latitude": 35.38002778,
+    "longitude": 133.19413889,
+    "place": "足立美術館（設施代表點；非精確相機安裝點）",
+    "pointType": "facility-representative",
+    "reason": "日文維基百科「足立美術館」。此為美術館設施代表點，不是庭園相機的精確安裝位置。",
+    "sources": [
+      "https://ja.wikipedia.org/wiki/%E8%B6%B3%E7%AB%8B%E7%BE%8E%E8%A1%93%E9%A4%A8",
+      "https://www.youtube.com/watch?v=Roba3d8E1HM"
+    ]
+  },
+  {
+    "pageUrl": "https://www.youtube.com/watch?v=q4KnvTlsO7Y",
+    "latitude": 39.93361111,
+    "longitude": 139.87527778,
+    "place": "寒風山（地圖代表點；非旋轉展望台精確機位）",
+    "pointType": "facility-representative",
+    "reason": "日文維基百科「寒風山 (秋田県)」。標題為旋轉展望台。此為山體地圖代表點，不是展望台設備測點。",
+    "sources": [
+      "https://ja.wikipedia.org/wiki/%E5%AF%92%E9%A2%A8%E5%B1%B1_(%E7%A7%8B%E7%94%B0%E7%9C%8C)",
+      "https://www.youtube.com/watch?v=q4KnvTlsO7Y"
+    ]
+  },
+  {
+    "pageUrl": "https://www.youtube.com/watch?v=ak23Y7YxtEg",
+    "latitude": 35.44139,
+    "longitude": 133.2875,
+    "place": "米子水鳥公園（設施代表點；非精確相機安裝點）",
+    "pointType": "facility-representative",
+    "reason": "Wikidata Q11604109 米子水鳥公園。此為公園設施代表點，不是相機安裝測點。",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q11604109",
+      "https://www.youtube.com/watch?v=ak23Y7YxtEg"
+    ]
+  },
+  {
+    "pageUrl": "https://www.youtube.com/watch?v=pzmULgVLlQo",
+    "latitude": 36.826488,
+    "longitude": 136.753082,
+    "place": "宝達志水町今浜（地址代表點；非精確相機安裝點）",
+    "pointType": "neighborhood-representative",
+    "reason": "地理院地址檢索的宝達志水町今浜。標題為今浜海岸。此為地址代表點，不是海岸相機的精確安裝位置。",
+    "sources": [
+      "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E7%9F%B3%E5%B7%9D%E7%9C%8C%E7%BE%BD%E5%92%8B%E9%83%A1%E5%AE%9D%E9%81%94%E5%BF%97%E6%B0%B4%E7%94%BA%E4%BB%8A%E6%B5%9C",
+      "https://www.youtube.com/watch?v=pzmULgVLlQo"
+    ]
+  },
+  {
+    "pageUrl": "https://www.youtube.com/watch?v=2Hl_YCgM0g8",
+    "latitude": 35.727253,
+    "longitude": 139.17746,
+    "place": "あきる野市乙津（地址代表點；非監視局設備測點）",
+    "pointType": "neighborhood-representative",
+    "reason": "地理院地址檢索的あきる野市乙津。標題為養沢川・小宮ふるさと自然学校映像監視局。此為地址代表點，不是監視設備測點。",
+    "sources": [
+      "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E6%9D%B1%E4%BA%AC%E9%83%BD%E3%81%82%E3%81%8D%E3%82%8B%E9%87%8E%E5%B8%82%E4%B9%99%E6%B4%A5",
+      "https://www.youtube.com/watch?v=2Hl_YCgM0g8"
+    ]
+  },
+  {
+    "pageUrl": "https://www.youtube.com/watch?v=_tx5tWvV1EQ",
+    "latitude": 37.0500077,
+    "longitude": 140.0421764,
+    "place": "ホテル森の風那須（設施代表點；非精確相機安裝點）",
+    "pointType": "facility-representative",
+    "reason": "OpenStreetMap 的ホテル森の風那須。此為飯店設施代表點，不是相機安裝測點。同 pin 的國道4號記錄未改。",
+    "sources": [
+      "https://nominatim.openstreetmap.org/search?format=jsonv2&q=%E3%83%9B%E3%83%86%E3%83%AB%E6%A3%AE%E3%81%AE%E9%A2%A8%E9%82%A3%E9%A0%88",
+      "https://www.youtube.com/watch?v=_tx5tWvV1EQ"
+    ]
+  },
+  {
+    "pageUrl": "https://www.youtube.com/watch?v=bAWueJBFcT0",
+    "latitude": 45.2561444,
+    "longitude": 141.1996364,
+    "place": "利尻島鴛泊・富士岬（地區代表點；非前浜另一支鏡頭）",
+    "pointType": "neighborhood-representative",
+    "reason": "OpenStreetMap 的富士岬、鴛泊。此為鄰里地區代表點。另一支前浜 aqXQI-SRigk 未改。",
+    "sources": [
+      "https://nominatim.openstreetmap.org/search?format=jsonv2&q=%E5%AF%8C%E5%A3%AB%E5%B2%AC%20%E9%B4%9B%E6%B3%8A%20%E5%88%A9%E5%B0%BB",
+      "https://www.youtube.com/watch?v=bAWueJBFcT0"
+    ]
+  },
+  {
+    "pageUrl": "https://www.youtube.com/watch?v=XJ-o3WNR6Fk",
+    "latitude": 33.4585041,
+    "longitude": 132.4152624,
+    "place": "八幡浜港フェリーターミナル（設施代表點；非えひめの道記錄）",
+    "pointType": "facility-representative",
+    "reason": "OpenStreetMap 的八幡浜港渡輪碼頭。此為設施代表點，不是えひめの道。同一舊座標上的えひめの道記錄未改。",
+    "sources": [
+      "https://nominatim.openstreetmap.org/search?format=jsonv2&q=%E5%85%AB%E5%B9%A1%E6%B5%9C%E6%B8%AF%E3%83%95%E3%82%A7%E3%83%AA%E3%83%BC%E3%82%BF%E3%83%BC%E3%83%9F%E3%83%8A%E3%83%AB",
+      "https://www.youtube.com/watch?v=XJ-o3WNR6Fk"
+    ]
+  },
+  {
+    "pageUrl": "https://www.youtube.com/watch?v=TGxd6RJTLck",
+    "latitude": 34.39833333,
+    "longitude": 133.81,
+    "place": "瀬戸大橋（地圖代表點；非精確相機安裝點）",
+    "pointType": "facility-representative",
+    "reason": "日文維基百科「瀬戸大橋」。此為橋樑地圖代表點，不是相機安裝測點。另一支 6h1wjt49tYk 與同 pin 的高山航空公園未改。",
+    "sources": [
+      "https://ja.wikipedia.org/wiki/%E7%80%AC%E6%88%B8%E5%A4%A7%E6%A9%8B",
+      "https://www.youtube.com/watch?v=TGxd6RJTLck"
+    ]
   }
 ]
