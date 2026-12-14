@@ -723,7 +723,21 @@
           "code": "22",
           "label": "韮山反射爐",
           "lat": 35.03936111,
-          "lon": 138.96202778
+          "lon": 138.96202778,
+          "photo": {
+            "url": "/photos/heritage-1484-nirayama-01.jpg",
+            "caption": "韮山反射爐的連雙式石造爐體（伊豆之國市）。",
+            "alt": "靜岡縣伊豆之國市的韮山反射爐，石造爐體與煙囪連成一組。",
+            "author": "melvil",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Nirayama_Reverberatory_Furnaces.jpg",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "width": 1280,
+            "height": 1708,
+            "creditLine": "照片：韮山反射爐",
+            "creditUrl": "https://commons.wikimedia.org/wiki/File:Nirayama_Reverberatory_Furnaces.jpg",
+            "attributionNote": "照片等比例縮小至 1280 × 1708，保留原構圖；衍生版本依 CC BY-SA 4.0 授權。"
+          }
         },
         {
           "code": "35",
