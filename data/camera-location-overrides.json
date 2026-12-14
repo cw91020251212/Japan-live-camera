@@ -383,15 +383,16 @@
   },
   {
     "pageUrl": "https://www.youtube.com/watch?v=apog1DBabJg",
-    "latitude": 34.769676,
-    "longitude": 135.448883,
-    "place": "スカイランドHARADA（原田西町1番地址代表點；機場是被攝對象，非屋頂精確測點）",
+    "latitude": 34.773858,
+    "longitude": 135.4440923,
+    "place": "スカイランドHARADA（公園代表點；機場是被攝對象，非屋頂精確測點）",
     "pointType": "facility-representative",
-    "reason": "豐中市頁面寫明スカイランドHARADA在原田處理場屋頂、鄰接大阪國際機場，地址為豐中市原田西町1-1。地理院地址檢索的原田西町1番代表點距原 pin 約 4.7 公里，距機場標點約 1.9 公里。座標是町番代表點，不是屋頂相機測點。",
+    "reason": "採用 OSM 公園 way 368344954 的 Nominatim 中心 34.7738580, 135.4440923，該點在公園多邊形範圍內。維基百科記載北緯34.77389度、東經135.44417度，與公園中心約差數米。地理院原田西町1番地址點落在公園外的原田伊丹線，未採用。座標是公園代表點，不是屋頂相機測點。",
     "sources": [
       "https://www.youtube.com/watch?v=apog1DBabJg",
-      "https://www.city.toyonaka.osaka.jp/shisetsu/suidou/skyland_harada/",
-      "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E8%B1%8A%E4%B8%AD%E5%B8%82%E5%8E%9F%E7%94%B0%E8%A5%BF%E7%94%BA1-1"
+      "https://nominatim.openstreetmap.org/lookup?osm_ids=W368344954&format=jsonv2",
+      "https://www.openstreetmap.org/way/368344954",
+      "https://ja.wikipedia.org/wiki/%E3%82%B9%E3%82%AB%E3%82%A4%E3%83%A9%E3%83%B3%E3%83%89HARADA"
     ]
   },
   {
