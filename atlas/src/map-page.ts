@@ -118,6 +118,17 @@ function mapPoster(camera: Camera, context: "list" | "detail"): HTMLElement | nu
   wrap.append(poster, el("span", "ma-map-poster-label", "YouTube 影片封面 · 非即時畫面"));
   return wrap;
 }
+function cameraPopupThumbnail(camera: Camera): { src: string; alt: string } | null {
+  const scene = cameraScenePhotoFor(camera);
+  if (scene) return {
+    src: `${import.meta.env.BASE_URL}photos/camera-scenes/${scene.file}`,
+    alt: `${camera.name}：${scene.caption}（參考相片，非即時畫面）`,
+  };
+  const poster = createYoutubePoster(camera, "list")?.querySelector<HTMLImageElement>("img");
+  if (poster?.src) return { src: poster.src, alt: `${camera.name}：YouTube 影片封面（非即時畫面）` };
+  const media = mediaFor(camera);
+  return media?.kind === "image" ? { src: media.url, alt: `${camera.name}：來源圖片（非即時畫面）` } : null;
+}
 function externalLink(label: string, value: string | null): HTMLElement {
   const href = safeExternalUrl(value);
   if (!href) return el("span", "ma-link-unavailable", `${label}（網址不可用）`);
@@ -325,7 +336,10 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
   mapBasemapLabel.append(mapBasemapSelect);
   const mapFullscreen=button('', 'ma-map-fullscreen');mapFullscreen.dataset.iconOnly='true';mapFullscreen.setAttribute('aria-label','全螢幕');mapFullscreen.setAttribute('aria-pressed','false');mapFullscreen.title='全螢幕';
   mapFullscreen.innerHTML='<svg class="ma-expand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 9 3 3m0 5V3h5M15 9l6-6m-5 0h5v5M9 15l-6 6m0-5v5h5M15 15l6 6m-5 0h5v-5"/></svg><svg class="ma-collapse" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 3 6 6m-5 0h5V4M21 3l-6 6m0-5v5h5M3 21l6-6m-5 0v5h5M21 21l-6-6m0 5v-5h5"/></svg>';
-  mapStage.append(mapElement, mapBasemapLabel, mapFullscreen, mapAlert);
+  const mapScrollRailLeft=el('div','ma-map-scroll-rail ma-map-scroll-rail-left');
+  const mapScrollRailRight=el('div','ma-map-scroll-rail ma-map-scroll-rail-right');
+  mapScrollRailLeft.setAttribute('aria-hidden','true');mapScrollRailRight.setAttribute('aria-hidden','true');
+  mapStage.append(mapElement, mapScrollRailLeft, mapScrollRailRight, mapBasemapLabel, mapFullscreen, mapAlert);
   page.append(controls, mapStage, dock);
   root.replaceChildren(page);
 
@@ -742,7 +756,10 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
   }
   function markerSummary(camera:Camera,number:string,members:Camera[],openDetails:()=>void):HTMLElement{
     const summary=el('article','ma-pin-summary');
-    summary.append(el('p','ma-pin-number',`#${number} · LIVE CAM`));
+    const pinTopline=el('div','ma-pin-topline');pinTopline.append(el('p','ma-pin-number',`#${number} · LIVE CAM`));
+    const thumbnail=cameraPopupThumbnail(camera);
+    if(thumbnail){const image=el('img','ma-pin-thumbnail');image.src=thumbnail.src;image.alt=thumbnail.alt;image.width=56;image.height=42;image.loading='lazy';image.decoding='async';image.referrerPolicy='no-referrer';image.addEventListener('error',()=>image.remove(),{once:true});pinTopline.append(image);}
+    summary.append(pinTopline);
     const heading=el('div','ma-pin-heading'),copy=el('div','ma-pin-heading-copy'),photo=cameraScenePhotoFor(camera);
     if(photo){
       heading.classList.add('has-thumbnail');

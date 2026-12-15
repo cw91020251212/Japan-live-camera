@@ -120,7 +120,11 @@ describe('Atlas map inventory and shared overlay layout', () => {
     expect(mapPageTs).toContain('toolbox.open = false');
     expect(mapPageTs).toContain("'ma-map-basemap-control'");
     expect(mapPageTs).toContain("'ma-map-fullscreen'");
+    expect(mapPageTs).toContain("'ma-map-scroll-rail ma-map-scroll-rail-left'");
+    expect(mapPageTs).toContain('cameraPopupThumbnail');
     expect(read('map-page.css')).toContain('.ma-map-stage.is-fullscreen');
+    expect(read('map-page.css')).toContain('touch-action:pan-y');
+    expect(read('map-page.css')).toContain('.ma-map-stage.is-fullscreen .ma-map-scroll-rail');
     expect(read('camera-basemap.ts')).toContain('camera-pref-gradient');
   });
 });
