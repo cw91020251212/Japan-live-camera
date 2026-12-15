@@ -20,6 +20,10 @@ type Rect = {left:number; top:number; right:number; bottom:number};
 const geographyPane = 'cameraGeography';
 const namesPane = 'cameraGeographyNames';
 const palette = ['#b8d7c1','#f2c5b6','#ead99f','#b9d3ea'];
+const tintColor=(color:string,lighten:boolean)=>{const channels=[1,3,5].map(index=>parseInt(color.slice(index,index+2),16));return `#${channels.map(value=>Math.round(value+(lighten?255-value:-value)*.22).toString(16).padStart(2,'0')).join('')}`;};
+const gradientId=(index:number)=>`camera-pref-gradient-${index}`;
+const gradientFill=(index:number)=>`url(#${gradientId(index)})`;
+const gradientDefinitions=()=>palette.map((color,index)=>`<linearGradient id="${gradientId(index)}" x1="0%" y1="100%" x2="100%" y2="0%" color-interpolation="sRGB"><stop offset="0%" stop-color="${tintColor(color,false)}"/><stop offset="100%" stop-color="${tintColor(color,true)}"/></linearGradient>`).join('');
 const names = new Map(PREFECTURES.map(p=>[p.code,{short:p.zh.replace(/[縣府]$/u,'').replace(/東京都$/u,'東京'),full:p.zh}]));
 const mounted = new WeakMap<L.Map,CameraBasemap>();
 const HALO = 4;
@@ -82,7 +86,7 @@ export function mountCameraBasemap(map:L.Map,selectedCode:string|undefined,large
     const selected = properties.code===selectedCode;
     return {className:`ma-camera-land${selected?' is-selected':''}`,interactive:false,
       color:selected?'#006d72':'#000000', weight:selected?2.75:0.4,opacity:1,
-      fillColor:selected?'#c8e7df':selectedCode?'#fcfcf8':palette[properties.color] ?? palette[0],
+      fillColor:selected?gradientFill(properties.color):selectedCode?'#fcfcf8':gradientFill(properties.color),
       fillOpacity:mapStyle==='prefectures'?1:mapStyle==='minimal'?0:(selected?0.14:0.07),lineCap:'round',lineJoin:'round'};
   };
   const geography = L.geoJSON(collection,{
@@ -94,6 +98,9 @@ export function mountCameraBasemap(map:L.Map,selectedCode:string|undefined,large
       contextShapes.set(feature.properties.code,{shape,original:shape.getLatLngs()});
     },
   } as L.GeoJSONOptions<LandProperties> & L.PolylineOptions).addTo(map);
+  const firstGeography=geography.getLayers().find(layer => (layer as L.Path).getElement?.()) as L.Path|undefined;
+  const geographyRoot=(firstGeography?.getElement?.() as SVGPathElement|undefined)?.ownerSVGElement;
+  if(geographyRoot&&!geographyRoot.querySelector('defs[data-camera-pref-gradients]')) geographyRoot.insertAdjacentHTML('afterbegin',`<defs data-camera-pref-gradients="true">${gradientDefinitions()}</defs>`);
   function markPath(code:string,resolution:'bundled'|'detail'):void {
     const path=contextShapes.get(code)?.shape.getElement();
     if(path){path.setAttribute('data-camera-code',code);path.setAttribute('data-camera-resolution',resolution);}

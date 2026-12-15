@@ -18,6 +18,7 @@ import type { OfficialDoor } from "./select";
 import { JAPAN_BOUNDS, REGIONS, regionBounds, type RegionId, type Prefecture } from "./regions";
 import { watchCameraDetail } from "./camera-detail";
 import { mountCameraBasemap } from "./camera-basemap";
+import { bindAtlasFullscreen } from "./atlas-fullscreen";
 import { addLiveBoundary, fetchLiveBoundary, liveBoundaryBounds } from "./live-boundary";
 import { getPrefectureResource } from "./prefecture-resources";
 import { mapRouteHref, singleRegionPrefecture } from "./place-route";
@@ -176,7 +177,7 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
   toolHeading.append(el("strong", "", "地圖工具"), dismissTools);
   toolContent.append(toolHeading, regionLabel);
   toolbox.append(optionsSummary, toolContent);
-  toolbox.open = true;
+  toolbox.open = false;
   if (pref) {
     const back = el("a", "ma-prefecture-back", `返回${pref.zh}介紹`);
     back.href = backToPlace(pref,new URLSearchParams(window.location.search));
@@ -317,7 +318,14 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
   groupPanel.hidden = true;
   groupPanel.setAttribute("aria-label", "本組鏡頭與預覽");
   dock.append(drawer, card, groupPanel, sheet);
-  mapStage.append(mapElement, mapAlert);
+  const mapBasemapLabel=el('label','ma-map-basemap-control');
+  const mapBasemapSelect=el('select','ma-map-basemap-select');
+  mapBasemapSelect.setAttribute('aria-label','選擇地圖底圖');mapBasemapSelect.title='選擇地圖底圖';
+  for(const [value,text] of [['streets','道路地圖'],['minimal','OpenFreeMap Positron（道路／地名）'],['prefectures','都道府縣色塊']] as const){const option=el('option','',text);option.value=value;mapBasemapSelect.append(option);}
+  mapBasemapLabel.append(mapBasemapSelect);
+  const mapFullscreen=button('', 'ma-map-fullscreen');mapFullscreen.dataset.iconOnly='true';mapFullscreen.setAttribute('aria-label','全螢幕');mapFullscreen.setAttribute('aria-pressed','false');mapFullscreen.title='全螢幕';
+  mapFullscreen.innerHTML='<svg class="ma-expand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 9 3 3m0 5V3h5M15 9l6-6m-5 0h5v5M9 15l-6 6m0-5v5h5M15 15l6 6m-5 0h5v-5"/></svg><svg class="ma-collapse" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 3 6 6m-5 0h5V4M21 3l-6 6m0-5v5h5M3 21l6-6m-5 0v5h5M21 21l-6-6m0 5v-5h5"/></svg>';
+  mapStage.append(mapElement, mapBasemapLabel, mapFullscreen, mapAlert);
   page.append(controls, mapStage, dock);
   root.replaceChildren(page);
 
@@ -326,6 +334,7 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
   let boundaryRequest: AbortController | null = null;
   let markerLayer: L.LayerGroup | null = null;
   let basemap: ReturnType<typeof mountCameraBasemap> | null = null;
+  let stopMapFullscreen=()=>{};
   let stopCameraDetail: (() => void) | undefined;
   let selected: Camera | null = null;
   let query = new URLSearchParams(window.location.search).get("q") ?? "";
@@ -1312,7 +1321,9 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
   });
   mapStyleSelect.addEventListener("change", () => {
     basemap?.setMapStyle(mapStyleSelect.value as "streets" | "minimal" | "prefectures");
+    mapBasemapSelect.value=mapStyleSelect.value;
   });
+  mapBasemapSelect.addEventListener('change',()=>{mapStyleSelect.value=mapBasemapSelect.value;mapStyleSelect.dispatchEvent(new Event('change'));});
 
   sizePage();
   try {
@@ -1335,6 +1346,7 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
     });
     fitArea();
     basemap = mountCameraBasemap(map, pref?.code, largeLabels, {streetTiles:true});
+    stopMapFullscreen=bindAtlasFullscreen(mapStage,mapFullscreen,()=>map?.invalidateSize({pan:false}),()=>{});
     stopCameraDetail = watchCameraDetail(map, pref?.code, basemap.setContextGeometry);
     loadBoundary();
   } catch (error) {
@@ -1346,6 +1358,7 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
     boundaryNote.hidden = true;
     cue.replaceChildren(el("span", "", "LIVE CAM 鏡頭清單 · 互動地圖暫不可用"));
     stopCameraDetail?.();
+    stopMapFullscreen();
     basemap?.destroy(); basemap = null;
     try { map?.remove(); } catch { /* partially initialized map */ }
     map = null;
@@ -1412,6 +1425,7 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
     closeGroup(false);
     stopMedia();
     stopCameraDetail?.();
+    stopMapFullscreen();
     basemap?.destroy(); basemap = null;
     map?.remove();
     markers.clear();

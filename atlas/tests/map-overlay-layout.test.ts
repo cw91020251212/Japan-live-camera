@@ -117,5 +117,10 @@ describe('Atlas map inventory and shared overlay layout', () => {
     expect(castleCss).toContain('.castle-map-frame.is-fullscreen .castle-picker-slot { left: max(10px, env(safe-area-inset-left, 0px)); }');
     expect(heritageCss).toContain('.wh-map');
     expect(historyCss).toContain('.hm-zoom-controls');
+    expect(mapPageTs).toContain('toolbox.open = false');
+    expect(mapPageTs).toContain("'ma-map-basemap-control'");
+    expect(mapPageTs).toContain("'ma-map-fullscreen'");
+    expect(read('map-page.css')).toContain('.ma-map-stage.is-fullscreen');
+    expect(read('camera-basemap.ts')).toContain('camera-pref-gradient');
   });
 });
