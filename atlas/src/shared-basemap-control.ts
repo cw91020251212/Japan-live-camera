@@ -1,6 +1,7 @@
 import L from 'leaflet';
 import {mountOpenFreeMap, type OpenFreeMapBasemap} from './openfreemap-basemap';
 import land from './camera-land.json';
+import {PREFECTURES} from './regions';
 import './shared-basemap-control.css';
 
 export type SharedBasemapMode = 'original' | 'prefectures' | 'streets' | 'minimal';
@@ -13,6 +14,7 @@ export type SharedBasemapOptions = {
 
 const streetAttribution = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
 const prefecturePalette = ['#b8d7c1','#f2c5b6','#ead99f','#b9d3ea'];
+const prefectureNames = new Map(PREFECTURES.map(pref => [pref.code, pref.zh.replace(/[縣府]$/u, '').replace(/^東京都$/u, '東京')]));
 
 export function mountSharedBasemapControl(
   map: L.Map,
@@ -50,6 +52,40 @@ export function mountSharedBasemapControl(
   let mode: SharedBasemapMode = hasOriginal && initialMode === 'original' ? 'original' : initialMode === 'prefectures' ? 'prefectures' : initialMode === 'minimal' ? 'minimal' : 'streets';
   let streetLayer: L.TileLayer | null = null;
   let prefectureLayer: L.GeoJSON | null = null;
+  const prefectureNameHost = document.createElement('div');
+  prefectureNameHost.className = 'atlas-prefecture-names';
+  const prefectureNamesPane = typeof map.getPane === 'function' && typeof map.createPane === 'function'
+    ? (map.getPane('atlasPrefectureNames') ?? map.createPane('atlasPrefectureNames'))
+    : null;
+  if (prefectureNamesPane) {
+    prefectureNamesPane.style.zIndex = '430';
+    prefectureNamesPane.style.pointerEvents = 'none';
+    prefectureNamesPane.append(prefectureNameHost);
+  }
+  const prefectureNameElements = (land.features as unknown as Array<{properties?: {code?: string; anchor?: [number, number]}}>)
+    .map(feature => {
+      const code = feature.properties?.code;
+      const anchor = feature.properties?.anchor;
+      const name = code ? prefectureNames.get(code) : undefined;
+      if (!code || !name || !anchor) return null;
+      const element = document.createElement('span');
+      element.className = 'atlas-prefecture-name';
+      element.textContent = name;
+      element.dataset.code = code;
+      prefectureNameHost.append(element);
+      return {element, anchor: L.latLng(anchor[1], anchor[0])};
+    }).filter((item): item is {element: HTMLSpanElement; anchor: L.LatLng} => item !== null);
+  const refreshPrefectureNames = () => {
+    const visible = mode === 'prefectures' && map.getZoom() >= 6;
+    prefectureNameHost.hidden = !visible || !prefectureNamesPane;
+    if (!visible) return;
+    for (const item of prefectureNameElements) {
+      const point = map.latLngToLayerPoint(item.anchor);
+      item.element.style.left = `${point.x}px`;
+      item.element.style.top = `${point.y}px`;
+    }
+  };
+  map.on('moveend zoomend resize', refreshPrefectureNames);
   let openFreeMap: OpenFreeMapBasemap | null = null;
   let opening = false;
   let destroyed = false;
@@ -91,6 +127,7 @@ export function mountSharedBasemapControl(
     else if (mode === 'prefectures') { closeOpenFreeMap(); removeOriginal(); removeStreet(); addPrefectures(); }
     else if (mode === 'streets') { closeOpenFreeMap(); removeOriginal(); removePrefectures(); addStreet(); }
     else { removeOriginal(); removeStreet(); removePrefectures(); ensureOpenFreeMap(); }
+    refreshPrefectureNames();
   };
   const onChange = () => setMode(select.value as SharedBasemapMode);
   select.addEventListener('change', onChange);
@@ -106,6 +143,8 @@ export function mountSharedBasemapControl(
       removeStreet();
       removePrefectures();
       removeOriginal();
+      map.off?.('moveend zoomend resize', refreshPrefectureNames);
+      prefectureNameHost.remove();
       streetLayer = null;
       control.remove();
     },
