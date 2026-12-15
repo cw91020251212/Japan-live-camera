@@ -51,3 +51,7 @@ Leaflet 五個地圖頁共用 `bindLeafletUserLocation`。歷史疆界與都道�
 - `git diff --check`：passed。
 - 修正 `map-overlay-layout.test.ts` 的 markup contract，使測試驗證新的城堡 SVG `viewBox="0 0 24 24"`，不再鎖定舊山峰圖示。
 - 沒有跳過必要驗證；部署後仍需核對 GitHub Pages workflow 及公開六個地圖 route。
+
+## 2026-12-16 日本天守圖示再修正
+
+上一版城堡輪廓過於抽象，容易被看成普通建築或山形符號。名城選擇按鈕現改為更接近日本天守的 24×24 SVG：加入多層向外伸出的屋簷、中央逐層收窄的天守、最上方屋頂及小窗格；百名山的山峰圖示沒有改動。
