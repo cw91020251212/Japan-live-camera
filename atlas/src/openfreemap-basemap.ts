@@ -22,6 +22,11 @@ export async function mountOpenFreeMap(leafletMap:L.Map):Promise<OpenFreeMapBase
   const pane=leafletMap.getPane('openFreeMapBasemap') ?? leafletMap.createPane('openFreeMapBasemap');
   pane.style.zIndex='180';
   pane.style.pointerEvents='none';
+  // Leaflet translates `.leaflet-map-pane` during a drag. Keep the MapLibre
+  // pane as a sibling of that pane, fixed to the viewport, so the canvas is
+  // not translated once by Leaflet and once again by MapLibre's camera.
+  const mapContainer=leafletMap.getContainer();
+  if(pane.parentElement!==mapContainer)mapContainer.appendChild(pane);
   // Leaflet panes are absolutely positioned and have no intrinsic dimensions.
   // Give this custom pane the full map size so MapLibre can measure its canvas.
   const syncPaneSize=()=>{

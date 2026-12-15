@@ -8,22 +8,23 @@
 
 ## 根因
 
-Leaflet 的 EPSG:3857 地圖以 256px 世界寬度作為 zoom 0 基準，而 OpenFreeMap 的 MapLibre 向量圖磚以 512px tile world 作為基準。除此之外，MapLibre 畫布掛在 Leaflet pane 內；Leaflet 的 zoom 動畫會對整個 map pane 做 CSS transform，同一時間 MapLibre 又更新自己的 camera，兩套縮放變換會疊加，導致放大後底圖與標誌相對走位。
+Leaflet 的 EPSG:3857 地圖以 256px 世界寬度作為 zoom 0 基準，而 OpenFreeMap 的 MapLibre 向量圖磚以 512px tile world 作為基準。另一个問題是 MapLibre 畫布原本掛在 Leaflet 的 `.leaflet-map-pane` 內；Leaflet 拖動時會平移整個 map pane，如果同時同步 MapLibre camera，底圖就會發生雙重平移。
 
-## 修改
+## 最終修改
 
-- 在 `src/openfreemap-basemap.ts` 新增 `MAPLIBRE_ZOOM_OFFSET = -1`，讓 MapLibre 使用 `Leaflet zoom - 1`。
-- 保留 Leaflet `move`／`zoom`／`resize` 與 MapLibre 的中心、zoom 同步。
-- 在百名山地圖停用 `zoomAnimation` 及 `markerZoomAnimation`，避免 Leaflet pane transform 與 MapLibre canvas camera 同時變換；拖動仍維持同步。
-- 新增回歸測試，確保 OpenFreeMap 的 zoom offset 與百名山頁面的動畫設定不可被誤改。
+- 在 `src/openfreemap-basemap.ts` 保留 `MAPLIBRE_ZOOM_OFFSET = -1`，讓 MapLibre 使用 `Leaflet zoom - 1`。
+- 將 `openFreeMapBasemap` pane 從 Leaflet 的 `.leaflet-map-pane` 移到地圖容器的直接子層，讓底圖固定於 viewport，不會被 Leaflet 拖動 transform 一起平移。
+- 因為底圖已不再跟隨 Leaflet pane 平移，恢復在 `move`／`zoom`／`resize` 事件同步 MapLibre 中心，確保拖動和縮放中的底圖與標誌保持同一個地理中心。
+- 在百名山地圖停用 `zoomAnimation` 及 `markerZoomAnimation`，避免縮放期間兩套 transform 疊加。
+- 回歸測試確認 pane 已移出 Leaflet mapPane，且同步事件沒有退回錯誤的延遲或雙重平移方案。
 
 ## 驗證
 
-已在正確的本地預覽頁測試：
+測試連結：
 
 `https://3000-i3mtnss5mfyynykmw2uaz-ac31fce0.sg1.manus.computer/mountains/`
 
-切換「OpenFreeMap Positron（道路／地名）」後，直接連續放大三次；檢查到 Leaflet map pane 的 transform 保持 `translate3d(0px, 0px, 0px)`，沒有再出現縮放動畫期間的額外 pane transform。
+請切換「OpenFreeMap Positron（道路／地名）」後測試：橫向拖動、反向拖動、拖動後放大縮小，以及連續放大縮小。
 
 以下命令已成功完成：
 
