@@ -58,6 +58,7 @@
   .ma-map-page { height:auto!important; min-height:0!important; grid-template-rows:auto auto auto!important; }
   .ma-map-stage:not(.is-fullscreen) { margin-inline:19px!important; height:min(70dvh,680px)!important; min-height:420px!important; max-height:680px!important; }
   .wh-page,.mt-page,.hm-page { padding-inline:19px!important; }
+  .wh-page { width:100%!important; max-width:none!important; margin-inline:0!important; box-sizing:border-box!important; }
   .wh-map-frame:not(.is-fullscreen),
   .mt-map-frame:not(:fullscreen):not(.mt-map-expanded),
   .hm-map-frame:not(.is-fullscreen) { margin-inline:0!important; }
