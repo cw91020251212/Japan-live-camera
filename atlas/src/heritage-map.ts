@@ -35,7 +35,7 @@ export function mountHeritage(root:HTMLElement,params:URLSearchParams,data:Herit
   // A foreign county query never assigns that county to the selected property.
   if(selected && arrivalPref && !selected.places.some(place=>heritagePlaceHasPrefecture(place,arrivalPref))) {selected=undefined;selectedPlace=undefined;}
   root.innerHTML=`<section class="wh-page" aria-labelledby="wh-title">
-    <div class="wh-heading"><div><h1 id="wh-title">日本世界遺產地圖</h1><p>從地圖或文字目錄選遺產，再看各縣的組成地點。</p></div><a href="/#regions">← 選都道府縣</a></div>
+    <div class="wh-heading"><div><h1 id="wh-title">日本世界遺產地圖</h1></div></div>
     <details class="wh-filter-panel"><summary>篩選與顯示</summary><div class="wh-controls"><label>遺產類別<select class="wh-kind"><option value="all">全部遺產</option><option value="cultural">文化遺產</option><option value="natural">自然遺產</option></select></label>
     <label>都道府縣<select class="wh-pref"><option value="">全日本</option>${PREFECTURES.map(p=>`<option value="${p.code}">${esc(p.zh)}</option>`).join('')}</select></label>
     <label>排列<select class="wh-order"><option value="early">按列入年份（由早到近）</option><option value="late">按列入年份（由近到早）</option></select></label><button type="button" class="wh-reset">日本全圖</button></div></details>

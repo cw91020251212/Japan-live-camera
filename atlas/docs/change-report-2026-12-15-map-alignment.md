@@ -55,3 +55,11 @@ npm run build
 - `https://3000-i3mtnss5mfyynykmw2uaz-ac31fce0.sg1.manus.computer/mountains/`
 - `https://3000-i3mtnss5mfyynykmw2uaz-ac31fce0.sg1.manus.computer/castles/`
 - `https://3000-i3mtnss5mfyynykmw2uaz-ac31fce0.sg1.manus.computer/heritage/`
+
+## 世界遺產頁面手機版再修正
+
+根據手機截圖再移除世界遺產頁面上方被圈掉的三組內容：標題下的說明文字、返回都道府縣連結，以及地圖上方可見的遺產數量狀態行。頁面只保留「篩選與顯示」details 面板；狀態資訊仍保留給螢幕閱讀器使用，不佔用視覺版面。
+
+世界遺產地圖原本在手機 CSS 使用 `height:52vh; max-height:480px`，因此比都道府縣及百名山地圖短。現已改為與都道府縣地圖相同的 `clamp(210px, calc(100dvh - 101px), 900px)` 可視高度規則，並移除 480px 上限。
+
+本次追加回歸測試後，指定的 4 個測試檔共 54 個測試全部通過，`npm run build` 成功。

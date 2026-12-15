@@ -98,8 +98,12 @@ describe('Atlas map inventory and shared overlay layout', () => {
     expect(heritageMapCss).toMatch(/\.wh-map \.wh-marker\{[^}]*position:absolute[^}]*\}/);
     expect(heritageMapCss).not.toMatch(/\.wh-map \.wh-marker\{[^}]*position:relative[^}]*\}/);
     expect(heritageTs).toMatch(/<div class="wh-map-frame"><div class="wh-basemap-host"><\/div>/);
+    expect(heritageTs).toContain('<h1 id="wh-title">日本世界遺產地圖</h1></div></div>');
+    expect(heritageTs).not.toContain('從地圖或文字目錄選遺產');
+    expect(heritageTs).not.toContain('← 選都道府縣');
     expect(heritageTs).toContain("mountSharedBasemapControl(map,get<HTMLElement>('.wh-basemap-host'),{compact:true})");
     expect(heritageMapCss).toContain('.wh-basemap-host{position:absolute');
+    expect(heritageMapCss).toContain('height:clamp(210px,calc(100dvh - 101px),900px)');
   });
 
   it('hides plus/minus controls on phone widths across Leaflet and SVG maps, without a desktop hide rule', () => {
