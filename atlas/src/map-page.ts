@@ -169,13 +169,14 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
   listToggle.setAttribute("aria-expanded", "false");
   listToggle.setAttribute("aria-controls", "camera-finder");
   const toolbox = el("details", "ma-map-options ma-toolbox");
-  const optionsSummary = el("summary", "ma-tools-opener", "地圖工具");
+  const optionsSummary = el("summary", "ma-tools-opener", "地圖工具（選擇底圖）");
   const toolContent = el("div", "ma-tools-content");
   const toolHeading = el("div", "ma-tools-heading");
   const dismissTools = button("完成", "ma-tools-done");
   toolHeading.append(el("strong", "", "地圖工具"), dismissTools);
   toolContent.append(toolHeading, regionLabel);
   toolbox.append(optionsSummary, toolContent);
+  toolbox.open = true;
   if (pref) {
     const back = el("a", "ma-prefecture-back", `返回${pref.zh}介紹`);
     back.href = backToPlace(pref,new URLSearchParams(window.location.search));
@@ -188,7 +189,7 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
   const labelToggle = button(`大字縣名：${largeLabels ? "開" : "關"}`, "ma-button ma-label-toggle");
   labelToggle.setAttribute("aria-pressed", String(largeLabels));
   labelToggle.title = "放大縣名；鏡頭位置及地圖範圍不變";
-  const mapStyleLabel = el("label", "ma-map-style-label", "地圖");
+  const mapStyleLabel = el("label", "ma-map-style-label", "底圖");
   const mapStyleSelect = el("select", "ma-map-style-select");
   mapStyleSelect.setAttribute("aria-label", "選擇地圖樣式");
   for (const [value, text] of [["streets", "道路地圖"], ["minimal", "純白清晰道路"], ["prefectures", "都道府縣色塊"]] as const) {
@@ -1214,7 +1215,7 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
     for (const [key, item] of categoryButtons) item.setAttribute("aria-pressed", String(category === key));
     imageFilter.setAttribute("aria-pressed", String(imagesOnly));
     const filtered = category !== 'all' || imagesOnly;
-    optionsSummary.textContent = filtered ? '工具・已篩選' : '地圖工具';
+    optionsSummary.textContent = filtered ? '地圖工具（已篩選）' : '地圖工具（選擇底圖）';
     optionsSummary.title = `篩選：${categories[category]}${imagesOnly?'・只看有畫面':''}`;
     count.textContent = `${visibleCameras.length} 個鏡頭 / ${visibleDoors.length} 個入口`;
     if(pref)scopeCount.textContent=filtered?`顯示 ${visibleCameras.length}／${allCameras.length} 個鏡頭`:`${allCameras.length} 個鏡頭`;

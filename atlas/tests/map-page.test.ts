@@ -87,6 +87,8 @@ describe("mounted map view", () => {
     const select = root.querySelector<HTMLSelectElement>(".ma-map-style-select");
     expect(Array.from(select?.options ?? []).map(option => option.value)).toEqual(["streets", "minimal", "prefectures"]);
     expect(select?.value).toBe("streets");
+    expect(root.querySelector<HTMLDetailsElement>(".ma-map-options")?.open).toBe(true);
+    expect(root.querySelector(".ma-tools-opener")?.textContent).toContain("選擇底圖");
   });
   it("supports full encoded camera IDs, same-coordinate selection and exact Street View coordinates", () => {
     mountMap(root, catalog, "kanto", null);
