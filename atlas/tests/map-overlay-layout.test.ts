@@ -81,6 +81,8 @@ describe('Atlas map inventory and shared overlay layout', () => {
     expect(openFreeMapTs).toContain('const MAPLIBRE_ZOOM_OFFSET=-1;');
     expect(openFreeMapTs).toContain('zoom:leafletMap.getZoom()+MAPLIBRE_ZOOM_OFFSET');
     expect(openFreeMapTs).toContain('zoom:leafletMap.getZoom()+MAPLIBRE_ZOOM_OFFSET});');
+    expect(mountainTs).toContain('zoomAnimation:false');
+    expect(mountainTs).toContain('markerZoomAnimation:false');
   });
 
   it('keeps numbered heritage markers in Leaflet absolute-positioning flow', () => {

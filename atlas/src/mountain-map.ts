@@ -89,7 +89,11 @@ export function mountJapaneseMountains(root:HTMLElement,params:URLSearchParams,d
   let picker:MountainPicker|undefined;
   search.value=query;areaSelect.value=area;sort.value=order;
   const closeSettings=()=>{settings.open=false;settingsToggle.focus({preventScroll:true});};
-  const map=L.map(get<HTMLElement>('.mt-map'),{scrollWheelZoom:true,minZoom:4,maxZoom:17,zoomControl:true,zoomSnap:0.25,zoomDelta:0.25});
+  // OpenFreeMap is a MapLibre canvas mounted inside a Leaflet pane. Leaflet's
+  // zoom animation transforms the whole map pane while MapLibre also updates
+  // its own camera; disabling the animation keeps one transform source so the
+  // canvas and the Leaflet markers remain locked together after every zoom.
+  const map=L.map(get<HTMLElement>('.mt-map'),{scrollWheelZoom:true,minZoom:4,maxZoom:17,zoomControl:true,zoomSnap:0.25,zoomDelta:0.25,zoomAnimation:false,markerZoomAnimation:false});
   map.attributionControl.setPrefix(false);
   const gsiAttribution='<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener noreferrer">出典：國土地理院・地理院圖磚</a>';
   map.createPane('mt-base-pane');map.getPane('mt-base-pane')!.style.zIndex='190';
