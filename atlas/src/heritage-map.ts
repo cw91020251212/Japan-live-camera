@@ -5,7 +5,7 @@ import {createHeritageDetails} from './heritage-details';
 import {PREFECTURES} from './regions';
 import {escapeHtml as esc} from './ui';
 import {bindAtlasFullscreen} from './atlas-fullscreen';
-import {bindLeafletUserLocation} from './user-location';
+import {bindLeafletUserLocationWithHook,isJapanCoordinate} from './user-location';
 import {visibleMountainLabels as visiblePlaceLabels,type MountainLabelCandidate as PlaceLabelCandidate,type LabelRect} from './mountain-map-labels';
 import {mountSharedBasemapControl} from './shared-basemap-control';
 import './heritage.css';
@@ -246,7 +246,9 @@ export function mountHeritage(root:HTMLElement,params:URLSearchParams,data:Herit
   map.on('zoomend moveend',refreshPlaceLabels);
   render();if(selected&&selectedPlace)choose(selected,selectedPlace,false);
   const frame=get<HTMLElement>('.wh-map-frame');
-  const unbindUserLocation=bindLeafletUserLocation(userLocationButton,map);
+  const unbindUserLocation=bindLeafletUserLocationWithHook(userLocationButton,map,position=>{
+    if(!isJapanCoordinate(position))basemap.setMode('streets');
+  });
   const stopFullscreen=bindAtlasFullscreen(frame,get<HTMLButtonElement>('.wh-fullscreen'),()=>map.invalidateSize({pan:true}),()=>map.closePopup());
   const resize=typeof ResizeObserver!=='undefined'?new ResizeObserver(()=>map.invalidateSize({pan:false})):undefined;
   resize?.observe(get('.wh-map'));mounted.set(root,()=>{if(labelFrame&&typeof cancelAnimationFrame==='function')cancelAnimationFrame(labelFrame);document.body.classList.remove('wh-detail-open');document.removeEventListener('keydown',dialogKeydown);root.removeEventListener('click',openPopupDetail,true);mapElement.removeEventListener('click',onPopupCloseButton,true);unbindUserLocation();stopFullscreen();resize?.disconnect();basemap.destroy();map.remove();});

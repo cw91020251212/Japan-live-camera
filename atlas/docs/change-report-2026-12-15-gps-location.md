@@ -37,3 +37,17 @@ Leaflet 五個地圖頁共用 `bindLeafletUserLocation`。歷史疆界與都道�
 實測發現部分 Leaflet 地圖在 responsive layout 中雖然收到 GPS callback，地圖容器仍可能保留舊尺寸，導致新中心沒有即時重繪。`bindLeafletUserLocation` 現在會在定位前停止殘留動畫、先 `invalidateSize({pan:false})`，定位 marker 加入後置頂，並在下一個 animation frame 再刷新尺寸，確保名城、世界遺產、LIVE CAM、百名山的 Leaflet 地圖都會移到目前位置。
 
 六張地圖的定位按鈕改用標準「目前位置／座標準心」圖示：外圈定位環、中央定位點及四方座標線，不再使用容易被誤認為太陽的八向放射圖案。底圖切換仍使用地圖圖層圖示，山峰選單仍使用山峰圖示，全螢幕仍使用展開圖示，三者用途保持分開。
+
+## 2026-12-16 海外定位底圖及名城圖示修正
+
+都道府縣色塊底圖只包含日本範圍；如果裝置 GPS 位於日本境外，繼續使用該底圖會令地圖移到沒有任何圖像的位置。Leaflet 定位流程現在會辨識座標是否在日本範圍內；日本境外定位時，名城、世界遺產、LIVE CAM 及百名山會先自動切換至可顯示全球位置的道路底圖，再移動到 GPS 中心。日本境內定位則保留使用者原本選擇的底圖。
+
+名城地圖左上方的選擇按鈕原本誤用了山峰圖示，已改為城堡輪廓圖示；百名山仍使用山峰圖示，兩者用途明確分開。
+
+## 2026-12-16 最終驗證
+
+- 受影響的 8 個測試檔：144 tests passed。
+- `npm run build`：passed，包含 `tsc --noEmit` 及 Vite production build；只保留既有的大 chunk warning，沒有 build error。
+- `git diff --check`：passed。
+- 修正 `map-overlay-layout.test.ts` 的 markup contract，使測試驗證新的城堡 SVG `viewBox="0 0 24 24"`，不再鎖定舊山峰圖示。
+- 沒有跳過必要驗證；部署後仍需核對 GitHub Pages workflow 及公開六個地圖 route。

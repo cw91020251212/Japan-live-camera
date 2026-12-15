@@ -56,7 +56,7 @@ describe('Atlas map inventory and shared overlay layout', () => {
     expect(castleCss).toMatch(/\.castle-map \.leaflet-control-zoom\s*\{[^}]*margin:\s*10px/s);
     expect(castleTs).toMatch(/<div class="castle-map-frame"><div class="castle-basemap-host">/);
     expect(castleTs).toContain('class="castle-picker-toggle"');
-    expect(castleTs).toContain('<svg viewBox="0 0 32 24"');
+    expect(castleTs).toContain('<svg viewBox="0 0 24 24"');
     expect(castleCss).toMatch(/\.castle-picker-slot\{left:10px;max-width:calc\(100% - 120px\)/);
     expect(castleCss).toMatch(/\.castle-basemap-host\{position:absolute[^}]*left:60px/);
     expect(castleCss).toMatch(/\.castle-picker-panel\s*\{[^}]*top:\s*calc\(100% \+ 6px\);[^}]*left:\s*0/s);

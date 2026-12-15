@@ -12,6 +12,11 @@ const EQC_X_FACTOR = EARTH_RADIUS * Math.cos(LATITUDE_OF_TRUE_SCALE) /
 const MAINLAND = {scale:0.000384177288, tx:332.726443351015, ty:1961.127488351825};
 const OKINAWA = {scale:0.000312564634, tx:868.747403723149, ty:1504.889727792512};
 
+/** Japan bounds used by the prefecture-only basemap fallback. */
+export function isJapanCoordinate(position: Pick<UserLocation, 'latitude' | 'longitude'>): boolean {
+  return position.latitude >= 20 && position.latitude <= 50 && position.longitude >= 122 && position.longitude <= 154;
+}
+
 function projectionY(latitude: number): number {
   const phi = latitude * Math.PI / 180;
   const e2 = ECCENTRICITY_SQUARED, e4 = e2 ** 2, e6 = e2 ** 3, e8 = e2 ** 4;
@@ -90,12 +95,21 @@ export function bindUserLocation(
 }
 
 export function bindLeafletUserLocation(button: HTMLButtonElement, map: LeafletMap): () => void {
+	return bindLeafletUserLocationWithHook(button, map);
+}
+
+export function bindLeafletUserLocationWithHook(
+	button: HTMLButtonElement,
+	map: LeafletMap,
+	onPositionReady?: (position: UserLocation) => void,
+): () => void {
   let marker: CircleMarker | undefined;
   const stop = bindUserLocation(button, position => {
 	// Leaflet maps embedded in responsive panels can retain a stale viewport
 	// size. Refresh it before moving so the new GPS centre is painted reliably.
 	map.stop();
 	map.invalidateSize({pan: false});
+	onPositionReady?.(position);
     marker?.remove();
     marker = L.circleMarker([position.latitude, position.longitude], {
       radius: 8, color: '#fff', weight: 3, fillColor: '#1769aa', fillOpacity: 1,

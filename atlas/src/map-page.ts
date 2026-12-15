@@ -19,7 +19,7 @@ import { JAPAN_BOUNDS, REGIONS, regionBounds, type RegionId, type Prefecture } f
 import { watchCameraDetail } from "./camera-detail";
 import { mountCameraBasemap } from "./camera-basemap";
 import { bindAtlasFullscreen } from "./atlas-fullscreen";
-import { bindLeafletUserLocation } from "./user-location";
+import { bindLeafletUserLocationWithHook, isJapanCoordinate } from "./user-location";
 import { addLiveBoundary, fetchLiveBoundary, liveBoundaryBounds } from "./live-boundary";
 import { getPrefectureResource } from "./prefecture-resources";
 import { mapRouteHref, singleRegionPrefecture } from "./place-route";
@@ -1358,7 +1358,9 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
     L.control.zoom({ position: "topleft", zoomInTitle: "放大地圖", zoomOutTitle: "縮小地圖" }).addTo(map);
     map.attributionControl.addAttribution('<a href="https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N03-2019.html" target="_blank" rel="noopener noreferrer" aria-label="簡圖圖資：日本國土交通省行政區域資料，加工製作">圖資：國土交通省</a>');
     markerLayer = L.layerGroup().addTo(map);
-    stopUserLocation=bindLeafletUserLocation(userLocationButton,map);
+    stopUserLocation=bindLeafletUserLocationWithHook(userLocationButton,map,position=>{
+      if(!isJapanCoordinate(position))basemap?.setMapStyle('streets');
+    });
     mapElement.addEventListener('keydown', event => {
       if (event.key === ' ' && event.target instanceof HTMLElement && event.target.matches('.ma-camera-marker')) {
         event.preventDefault(); event.target.click();

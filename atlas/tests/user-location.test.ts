@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import {describe, expect, it, vi, afterEach} from 'vitest';
-import {atlasPointFromGeo, bindUserLocation} from '../src/user-location';
+import {atlasPointFromGeo, bindUserLocation, isJapanCoordinate} from '../src/user-location';
 
 describe('user location helper', () => {
   afterEach(() => vi.restoreAllMocks());
@@ -38,5 +38,11 @@ describe('user location helper', () => {
     expect(button.disabled).toBe(false);
     expect(button.getAttribute('aria-label')).toBe('定位權限被拒絕');
     stop();
+  });
+
+  it('recognizes when a GPS result is outside the prefecture-only Japan map', () => {
+    expect(isJapanCoordinate({latitude: 35.6812, longitude: 139.7671})).toBe(true);
+    expect(isJapanCoordinate({latitude: 51.5074, longitude: -0.1278})).toBe(false);
+    expect(isJapanCoordinate({latitude: 1.3521, longitude: 103.8198})).toBe(false);
   });
 });

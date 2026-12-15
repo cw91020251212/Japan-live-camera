@@ -7,7 +7,7 @@ import {escapeHtml as esc, normalize} from './ui';
 import {createStaticYoutubeThumbnail} from './youtube-poster';
 import {appendPlaceLocation, getPlaceLocation} from './place-locations';
 import {mountSharedBasemapControl} from './shared-basemap-control';
-import {bindLeafletUserLocation} from './user-location';
+import {bindLeafletUserLocationWithHook,isJapanCoordinate} from './user-location';
 import mountainPhotos from './mountain-photos.json';
 import './mountain-map.css';
 import './place-location.css';
@@ -108,7 +108,9 @@ export function mountJapaneseMountains(root:HTMLElement,params:URLSearchParams,d
     L.tileLayer('https://cyberjapandata.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png',{pane:'mt-contour-pane',minZoom:9,maxZoom:17,maxNativeZoom:18,opacity:0.24,attribution:gsiAttribution}),
   ];
   const basemap=mountSharedBasemapControl(map,get<HTMLElement>('.mt-basemap-host'),{originalLayers,originalLabel:'國土地理院地形圖',compact:true});
-  const unbindUserLocation=bindLeafletUserLocation(userLocationButton,map);
+  const unbindUserLocation=bindLeafletUserLocationWithHook(userLocationButton,map,position=>{
+    if(!isJapanCoordinate(position))basemap.setMode('streets');
+  });
   // Keep every summit as its own marker at every zoom; IDs do not change with scale.
   const markerLayer=L.layerGroup().addTo(map);
   const markers=new Map<string,L.Marker>();
