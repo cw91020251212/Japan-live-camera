@@ -6,6 +6,7 @@ import {PREFECTURES} from './regions';
 import {escapeHtml as esc} from './ui';
 import {bindAtlasFullscreen} from './atlas-fullscreen';
 import {visibleMountainLabels as visiblePlaceLabels,type MountainLabelCandidate as PlaceLabelCandidate,type LabelRect} from './mountain-map-labels';
+import {mountSharedBasemapControl} from './shared-basemap-control';
 import './heritage.css';
 import './heritage-fullscreen.css';
 
@@ -50,7 +51,7 @@ export function mountHeritage(root:HTMLElement,params:URLSearchParams,data:Herit
     <p class="wh-note wh-data-note">資料：UNESCO 世界遺產名錄${data.asOf?` · 更新至 ${esc(data.asOf)}`:''}。列入年份為首次列入名錄的年份；擴展另列。</p>
     <details class="wh-sources"><summary>地圖資料出處與授權</summary>
     <p>遺產名稱、列入年份、標準與構成地點資料來自 <a href="https://data.unesco.org/explore/assets/whc001/export/" target="_blank" rel="noopener noreferrer">UNESCO World Heritage Centre 官方資料集</a>（<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>）。地圖標示實際構成地點的代表座標；廣域自然遺產標為範圍代表點，不冒稱入口。地方細節來源列於各地點資料中。</p>
-    <p>底圖由 OpenStreetMap 提供，授權連結見地圖右下角；照片出處另見各遺產圖說。</p>
+    <p>底圖可選 OpenStreetMap 道路圖或 OpenFreeMap Positron 純白清晰道路／地名圖；授權及署名見地圖右下角；照片出處另見各遺產圖說。</p>
     </details></section>`;
   const get=<T extends Element>(s:string)=>root.querySelector<T>(s)!;
   const kindSelect=get<HTMLSelectElement>('.wh-kind'),prefSelect=get<HTMLSelectElement>('.wh-pref'),sort=get<HTMLSelectElement>('.wh-order');
@@ -59,7 +60,7 @@ export function mountHeritage(root:HTMLElement,params:URLSearchParams,data:Herit
   const markerReadout=get<HTMLElement>('.wh-marker-readout'),markerReadoutLabel=get<HTMLElement>('.wh-marker-readout-label'),googleMapLink=get<HTMLAnchorElement>('.wh-google-map');
   const dialog=get<HTMLElement>('.wh-detail-dialog'),dialogDetail=get<HTMLElement>('.wh-dialog-detail'),dialogClose=get<HTMLButtonElement>('.wh-dialog-close');
   const map=L.map(get<HTMLElement>('.wh-map'),{scrollWheelZoom:true,minZoom:4,maxZoom:18});
-  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);
+  const basemap=mountSharedBasemapControl(map,get<HTMLElement>('.wh-map-frame'));
   const markerLayer=L.layerGroup().addTo(map);
   const markers=new Map<string,L.Marker>();
   const key=(site:HeritageSite,place:HeritagePlace)=>`${site.id}:${site.places.indexOf(place)}`;
@@ -245,5 +246,5 @@ export function mountHeritage(root:HTMLElement,params:URLSearchParams,data:Herit
   const frame=get<HTMLElement>('.wh-map-frame');
   const stopFullscreen=bindAtlasFullscreen(frame,get<HTMLButtonElement>('.wh-fullscreen'),()=>map.invalidateSize({pan:true}),()=>map.closePopup());
   const resize=typeof ResizeObserver!=='undefined'?new ResizeObserver(()=>map.invalidateSize({pan:false})):undefined;
-  resize?.observe(get('.wh-map'));mounted.set(root,()=>{if(labelFrame&&typeof cancelAnimationFrame==='function')cancelAnimationFrame(labelFrame);document.body.classList.remove('wh-detail-open');document.removeEventListener('keydown',dialogKeydown);root.removeEventListener('click',openPopupDetail,true);mapElement.removeEventListener('click',onPopupCloseButton,true);stopFullscreen();resize?.disconnect();map.remove();});
+  resize?.observe(get('.wh-map'));mounted.set(root,()=>{if(labelFrame&&typeof cancelAnimationFrame==='function')cancelAnimationFrame(labelFrame);document.body.classList.remove('wh-detail-open');document.removeEventListener('keydown',dialogKeydown);root.removeEventListener('click',openPopupDetail,true);mapElement.removeEventListener('click',onPopupCloseButton,true);stopFullscreen();resize?.disconnect();basemap.destroy();map.remove();});
 }

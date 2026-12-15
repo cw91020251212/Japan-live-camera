@@ -6,6 +6,7 @@ import {type CastleRecord} from './castle-data';
 import {getPlaceLocation, locationCoordinates, googleMapsPlaceUrl} from './place-locations';
 import {escapeHtml as esc} from './ui';
 import './castle-map.css';
+import './shared-basemap-control.css';
 
 const mounted=new WeakMap<HTMLElement,()=>void>();
 
@@ -32,7 +33,7 @@ export function mountCastleMap(host:HTMLElement,castles:readonly CastleRecord[],
   host.innerHTML=`<section class="castle-map-section" aria-labelledby="castle-map-title">
     <div class="castle-map-heading"><div><p class="castle-map-eyebrow">CASTLES OF JAPAN</p><h2 id="castle-map-title">日本名城互動地圖</h2><p>固定編號標示各城址（非排名）；點選標記或選單互相定位。</p></div><button type="button" class="castle-map-reset">名城全圖</button></div>
     <div class="castle-map-frame"><div class="castle-map" id="castle-interactive-map" role="region" aria-label="日本名城互動地圖" tabindex="0"></div>
-      <div class="castle-map-scroll-rail castle-map-scroll-rail-left" aria-hidden="true"></div><div class="castle-map-scroll-rail castle-map-scroll-rail-right" aria-hidden="true"></div>
+      <div class="castle-map-scroll-rail castle-map-scroll-rail-left" aria-hidden="true"></div><div class="castle-map-scroll-rail castle-map-scroll-rail-right" aria-hidden="true"></div><div class="atlas-basemap-control castle-basemap-control"><label>底圖<select aria-label="選擇名城地圖底圖"><option value="prefectures">都道府縣色塊</option><option value="streets">道路地圖</option><option value="minimal">純白清晰道路</option></select></label></div>
       <div class="castle-picker-slot"><button type="button" class="castle-picker-toggle" aria-haspopup="listbox" aria-expanded="false">選擇城名</button>
         <div class="castle-picker-panel" hidden><div class="castle-picker-options" role="listbox" aria-label="日本名城列表"></div>
         </div>
@@ -44,10 +45,14 @@ export function mountCastleMap(host:HTMLElement,castles:readonly CastleRecord[],
   const get=<T extends Element>(selector:string)=>host.querySelector<T>(selector)!;
   const mapEl=get<HTMLElement>('.castle-map');
   const toggle=get<HTMLButtonElement>('.castle-picker-toggle'),panel=get<HTMLElement>('.castle-picker-panel'),options=get<HTMLElement>('.castle-picker-options'),status=get<HTMLElement>('.castle-map-status');
+  const basemapSelect=get<HTMLSelectElement>('.castle-basemap-control select');
   const map=L.map(mapEl,{scrollWheelZoom:true,minZoom:3,maxZoom:18,zoomControl:false,keyboard:true}).setView([36,138],3);
   L.control.zoom({position:'topleft'}).addTo(map);
   map.attributionControl.setPrefix(false);
   const basemap=mountCameraBasemap(map,undefined,false);
+  L.DomEvent.disableClickPropagation(get<HTMLElement>('.castle-basemap-control'));L.DomEvent.disableScrollPropagation(get<HTMLElement>('.castle-basemap-control'));
+  const onBasemapChange=()=>basemap.setMapStyle(basemapSelect.value as 'streets'|'minimal'|'prefectures');
+  basemapSelect.addEventListener('change',onBasemapChange);
   const markerLayer=L.layerGroup().addTo(map);
   const markers=new Map<string,L.Marker>();
   const numbers=new Map(castles.map((castle,index)=>[castle.id,String(index+1).padStart(2,'0')]));
@@ -185,5 +190,5 @@ export function mountCastleMap(host:HTMLElement,castles:readonly CastleRecord[],
       pendingReturnCastle=undefined;if(returnRestoreTimer){window.clearTimeout(returnRestoreTimer);returnRestoreTimer=0;}
     }else map.invalidateSize({pan:false});
   }):undefined;resize?.observe(mapEl);
-  const cleanup=()=>{if(markerLabelFrame.id)cancelAnimationFrame(markerLabelFrame.id);if(returnRestoreTimer)window.clearTimeout(returnRestoreTimer);resize?.disconnect();unbindFullscreen();host.removeEventListener('click',onPopupDetailClick,true);host.removeEventListener('click',onPopupCloseButton,true);document.removeEventListener('pointerdown',outside,true);basemap.destroy();map.remove();mounted.delete(host);};mounted.set(host,cleanup);return cleanup;
+  const cleanup=()=>{if(markerLabelFrame.id)cancelAnimationFrame(markerLabelFrame.id);if(returnRestoreTimer)window.clearTimeout(returnRestoreTimer);resize?.disconnect();unbindFullscreen();host.removeEventListener('click',onPopupDetailClick,true);host.removeEventListener('click',onPopupCloseButton,true);document.removeEventListener('pointerdown',outside,true);basemapSelect.removeEventListener('change',onBasemapChange);basemap.destroy();map.remove();mounted.delete(host);};mounted.set(host,cleanup);return cleanup;
 }

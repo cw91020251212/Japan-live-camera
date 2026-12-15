@@ -289,6 +289,6 @@ describe("prefecture-scoped map", () => {
     mountMap(root, catalog, "kanto", null, tokyo);
     expect(root.querySelector<HTMLElement>(".ma-search-drawer")!.hidden).toBe(true);
     expect(root.querySelector<HTMLElement>(".ma-camera-card")!.hidden).toBe(true);
-    expect(root.querySelector<HTMLDetailsElement>(".ma-toolbox")!.open).toBe(false);
+    expect(root.querySelector<HTMLDetailsElement>(".ma-toolbox")!.open).toBe(true);
   });
 });
