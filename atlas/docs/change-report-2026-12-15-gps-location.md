@@ -1,0 +1,33 @@
+# GPS「定位我目前位置」變更報告
+
+日期：2026-12-15
+專案：Japan-live-camera
+
+## 完成內容
+
+六張地圖均加入地圖內的「定位我目前位置」小按鈕：名城、世界遺產、LIVE CAM、百名山、歷史疆界及都道府縣位置圖。按鈕使用瀏覽器 Geolocation API，成功取得位置後會將地圖中心移到目前 GPS 座標，並顯示藍色目前位置 marker；Leaflet 地圖另外顯示約略誤差圓點提示。
+
+Leaflet 五個地圖頁共用 `bindLeafletUserLocation`。歷史疆界與都道府縣 SVG atlas 共用同一套 WGS84→atlas 投影轉換，再交給既有 `bindAtlasViewport`，沒有把經緯度直接錯當 SVG x/y，因此拖動、縮放及定位後仍使用同一個 viewport transform。
+
+定位流程包含載入中 disabled 狀態、瀏覽器不支援、權限拒絕、暫時無法取得位置及 timeout 的友善訊息；頁面重建或移除時會清理 click listener、marker、tooltip 及狀態 timer。按鈕具有 `aria-label="定位我目前位置"`，手機尺寸為地圖內 34px 控制項，不放到地圖上方。
+
+## 變更檔案
+
+- `src/user-location.ts`：共用 Geolocation、Leaflet marker、SVG projection helper。
+- `src/user-location.css`：GPS 控制項、載入動畫及位置 marker 樣式。
+- `src/castle-map.ts`、`src/heritage-map.ts`、`src/map-page.ts`、`src/mountain-map.ts`：Leaflet 地圖按鈕及清理流程。
+- `src/history-map.ts`、`src/prefecture-atlas.ts`：SVG atlas 按鈕、精確投影位置 marker 及 viewport 定位。
+- `tests/user-location.test.ts`：投影、成功定位、權限拒絕及 button 狀態測試。
+
+## 驗證
+
+- GPS helper：3 tests passed。
+- GPS 受影響回歸組：140 tests passed（map overlay、LIVE CAM、名城、百名山、歷史、都道府縣）。
+- 原本指定的 65 個地圖回歸測試：65 tests passed。
+- `npm run build`：passed；Vite 只保留既有的大 chunk warning，沒有 build error。
+- `git diff --check`：passed。
+- jsdom 測試中仍會顯示既有 `window.scrollTo` not implemented stderr，但不影響測試結果。
+
+## 使用限制
+
+瀏覽器只有在 HTTPS 或其他 secure context 通常才會提供定位權限；GitHub Pages 符合 HTTPS 條件。使用者第一次按掣時需要在瀏覽器允許定位。GPS 位置只在當次頁面執行期間使用，不會寫入網站資料或上傳伺服器。

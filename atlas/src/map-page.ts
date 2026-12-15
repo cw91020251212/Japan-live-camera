@@ -19,6 +19,7 @@ import { JAPAN_BOUNDS, REGIONS, regionBounds, type RegionId, type Prefecture } f
 import { watchCameraDetail } from "./camera-detail";
 import { mountCameraBasemap } from "./camera-basemap";
 import { bindAtlasFullscreen } from "./atlas-fullscreen";
+import { bindLeafletUserLocation } from "./user-location";
 import { addLiveBoundary, fetchLiveBoundary, liveBoundaryBounds } from "./live-boundary";
 import { getPrefectureResource } from "./prefecture-resources";
 import { mapRouteHref, singleRegionPrefecture } from "./place-route";
@@ -159,6 +160,9 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
   page.classList.toggle("ma-prefecture-map", Boolean(pref));
   page.setAttribute("aria-label", pref ? `${pref.zh}公開鏡頭地圖` : "日本公開鏡頭地圖");
   const mapStage = el("div", "ma-map-stage");
+  const userLocationButton = button("", "atlas-user-location ma-user-location");
+  userLocationButton.setAttribute("aria-label", "定位我目前位置"); userLocationButton.title = "定位我目前位置";
+  userLocationButton.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2.1 2.1M16.9 16.9 19 19M19 5l-2.1 2.1M7.1 16.9 5 19"/></svg>';
   const mapElement = el("div", "ma-map-canvas");
   mapElement.setAttribute("role", "region");
   mapElement.setAttribute("aria-label", "LIVE CAM 鏡頭地圖：雙指縮放、雙擊放大，或用加減按鈕；亦可用搜尋清單選取鏡頭");
@@ -338,7 +342,7 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
   const mapScrollRailLeft=el('div','ma-map-scroll-rail ma-map-scroll-rail-left');
   const mapScrollRailRight=el('div','ma-map-scroll-rail ma-map-scroll-rail-right');
   mapScrollRailLeft.setAttribute('aria-hidden','true');mapScrollRailRight.setAttribute('aria-hidden','true');
-  mapStage.append(mapElement, mapScrollRailLeft, mapScrollRailRight, mapBasemapLabel, mapFullscreen, mapAlert);
+  mapStage.append(mapElement, userLocationButton, mapScrollRailLeft, mapScrollRailRight, mapBasemapLabel, mapFullscreen, mapAlert);
   page.append(controls, mapStage, dock);
   root.replaceChildren(page);
 
@@ -348,6 +352,7 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
   let markerLayer: L.LayerGroup | null = null;
   let basemap: ReturnType<typeof mountCameraBasemap> | null = null;
   let stopMapFullscreen=()=>{};
+  let stopUserLocation=()=>{};
   let stopCameraDetail: (() => void) | undefined;
   let selected: Camera | null = null;
   let query = new URLSearchParams(window.location.search).get("q") ?? "";
@@ -1353,6 +1358,7 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
     L.control.zoom({ position: "topleft", zoomInTitle: "放大地圖", zoomOutTitle: "縮小地圖" }).addTo(map);
     map.attributionControl.addAttribution('<a href="https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N03-2019.html" target="_blank" rel="noopener noreferrer" aria-label="簡圖圖資：日本國土交通省行政區域資料，加工製作">圖資：國土交通省</a>');
     markerLayer = L.layerGroup().addTo(map);
+    stopUserLocation=bindLeafletUserLocation(userLocationButton,map);
     mapElement.addEventListener('keydown', event => {
       if (event.key === ' ' && event.target instanceof HTMLElement && event.target.matches('.ma-camera-marker')) {
         event.preventDefault(); event.target.click();
@@ -1372,6 +1378,7 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
     boundaryNote.hidden = true;
     cue.replaceChildren(el("span", "", "LIVE CAM 鏡頭清單 · 互動地圖暫不可用"));
     stopCameraDetail?.();
+    stopUserLocation(); stopUserLocation=()=>{};
     stopMapFullscreen();
     basemap?.destroy(); basemap = null;
     try { map?.remove(); } catch { /* partially initialized map */ }
@@ -1439,6 +1446,7 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
     closeGroup(false);
     stopMedia();
     stopCameraDetail?.();
+    stopUserLocation();
     stopMapFullscreen();
     basemap?.destroy(); basemap = null;
     map?.remove();

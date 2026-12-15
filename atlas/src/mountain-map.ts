@@ -7,6 +7,7 @@ import {escapeHtml as esc, normalize} from './ui';
 import {createStaticYoutubeThumbnail} from './youtube-poster';
 import {appendPlaceLocation, getPlaceLocation} from './place-locations';
 import {mountSharedBasemapControl} from './shared-basemap-control';
+import {bindLeafletUserLocation} from './user-location';
 import mountainPhotos from './mountain-photos.json';
 import './mountain-map.css';
 import './place-location.css';
@@ -45,7 +46,7 @@ export function mountJapaneseMountains(root:HTMLElement,params:URLSearchParams,d
       <label>排序<select class="mt-sort"><option value="name">山名順序</option><option value="high">標高由高至低</option></select></label>
       <button type="submit" class="mt-search-submit">搜尋</button><button type="button" class="mt-reset">重設日本全圖</button></form></details>
     <p class="mt-status" role="status" aria-live="polite" aria-atomic="true"></p>
-    <div class="mt-workspace"><div class="mt-map-column"><div class="mt-map-frame"><div class="mt-basemap-host"></div><button type="button" class="mt-fullscreen" aria-label="展開地圖" title="展開地圖" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M3 16v5h5M21 16v5h-5"/></svg></button><div class="mt-picker-slot"><div class="mt-picker"></div></div><div class="mt-map" role="region" aria-label="日本百名山地形互動地圖" aria-describedby="mt-map-help" tabindex="0"></div></div>
+    <div class="mt-workspace"><div class="mt-map-column"><div class="mt-map-frame"><div class="mt-basemap-host"></div><button type="button" class="atlas-user-location mt-user-location" aria-label="定位我目前位置" title="定位我目前位置"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2.1 2.1M16.9 16.9 19 19M19 5l-2.1 2.1M7.1 16.9 5 19"/></svg></button><button type="button" class="mt-fullscreen" aria-label="展開地圖" title="展開地圖" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M3 16v5h5M21 16v5h-5"/></svg></button><div class="mt-picker-slot"><div class="mt-picker"></div></div><div class="mt-map" role="region" aria-label="日本百名山地形互動地圖" aria-describedby="mt-map-help" tabindex="0"></div></div>
       <p class="mt-note" id="mt-map-help">地圖標示各山位置；放大可查看個別山名。</p></div>
     <div class="mt-side"><section class="mt-detail" aria-label="所選山峰資訊"><p class="mt-placeholder">從地圖或下方目錄選一座山，查看標高、所在地、登山指南及影片。</p></section>
       <section class="mt-directory" aria-labelledby="mt-list-title"><div class="mt-list-heading"><h2 id="mt-list-title">山峰目錄</h2><span class="mt-list-count"></span></div><ul class="mt-list"></ul></section></div></div>
@@ -76,7 +77,7 @@ export function mountJapaneseMountains(root:HTMLElement,params:URLSearchParams,d
   const search=get<HTMLInputElement>('.mt-search'),areaSelect=get<HTMLSelectElement>('.mt-area'),sort=get<HTMLSelectElement>('.mt-sort');
   const settings=get<HTMLDetailsElement>('.mt-settings'),settingsToggle=get<HTMLElement>('.mt-settings>summary'),settingsForm=get<HTMLFormElement>('.mt-controls');
   const status=get<HTMLElement>('.mt-status'),detail=get<HTMLElement>('.mt-detail'),dialog=get<HTMLElement>('.mt-detail-dialog'),dialogDetail=get<HTMLElement>('.mt-dialog-detail'),dialogClose=get<HTMLButtonElement>('.mt-dialog-close'),list=get<HTMLUListElement>('.mt-list'),listCount=get<HTMLElement>('.mt-list-count');
-  const mapFrame=get<HTMLElement>('.mt-map-frame'),fullscreenButton=get<HTMLButtonElement>('.mt-fullscreen');
+  const mapFrame=get<HTMLElement>('.mt-map-frame'),userLocationButton=get<HTMLButtonElement>('.mt-user-location'),fullscreenButton=get<HTMLButtonElement>('.mt-fullscreen');
   const onPopupDetailClick=(event:MouseEvent)=>{
     const target=event.target;
     if(!(target instanceof Element))return;
@@ -107,6 +108,7 @@ export function mountJapaneseMountains(root:HTMLElement,params:URLSearchParams,d
     L.tileLayer('https://cyberjapandata.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png',{pane:'mt-contour-pane',minZoom:9,maxZoom:17,maxNativeZoom:18,opacity:0.24,attribution:gsiAttribution}),
   ];
   const basemap=mountSharedBasemapControl(map,get<HTMLElement>('.mt-basemap-host'),{originalLayers,originalLabel:'國土地理院地形圖',compact:true});
+  const unbindUserLocation=bindLeafletUserLocation(userLocationButton,map);
   // Keep every summit as its own marker at every zoom; IDs do not change with scale.
   const markerLayer=L.layerGroup().addTo(map);
   const markers=new Map<string,L.Marker>();
@@ -310,5 +312,5 @@ export function mountJapaneseMountains(root:HTMLElement,params:URLSearchParams,d
   if(selected){renderDetail(selected);paintSelection();map.setView([selected.latitude,selected.longitude],9,{animate:false});markers.get(selected.id)?.openPopup();refreshMountainLabels();}
   else fitJapan();
   const resize=typeof ResizeObserver!=='undefined'?new ResizeObserver(()=>map.invalidateSize({pan:false})):undefined;
-  resize?.observe(get('.mt-map'));mounted.set(root,()=>{if(labelFrame)cancelAnimationFrame(labelFrame);resize?.disconnect();picker?.destroy();mapFrame.removeEventListener('click',onPopupDetailClick,true);mapFrame.removeEventListener('click',onPopupCloseButton,true);document.body.classList.remove('mt-mountain-detail-open');document.removeEventListener('fullscreenchange',onFullscreenChange);document.removeEventListener('keydown',onFullscreenKey);document.removeEventListener('keydown',onDialogKey);if(mapFrame.classList.contains('mt-map-expanded'))setFallbackFullscreen(false);basemap.destroy();map.remove();});
+  resize?.observe(get('.mt-map'));mounted.set(root,()=>{unbindUserLocation();if(labelFrame)cancelAnimationFrame(labelFrame);resize?.disconnect();picker?.destroy();mapFrame.removeEventListener('click',onPopupDetailClick,true);mapFrame.removeEventListener('click',onPopupCloseButton,true);document.body.classList.remove('mt-mountain-detail-open');document.removeEventListener('fullscreenchange',onFullscreenChange);document.removeEventListener('keydown',onFullscreenKey);document.removeEventListener('keydown',onDialogKey);if(mapFrame.classList.contains('mt-map-expanded'))setFallbackFullscreen(false);basemap.destroy();map.remove();});
 }

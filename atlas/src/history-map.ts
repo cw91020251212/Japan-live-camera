@@ -7,6 +7,7 @@ import {PREFECTURE_LABEL_FONT,visibleMapLabels} from './map-label-layout';
 import {bindAtlasViewport, type AtlasView} from './atlas-viewport';
 import {escapeHtml as esc} from './ui';
 import {bindAtlasFullscreen} from './atlas-fullscreen';
+import {atlasPointFromGeo, bindUserLocation} from './user-location';
 import './heritage-fullscreen.css';
 import './history-map.css';
 
@@ -205,7 +206,7 @@ export function mountHistory(root: HTMLElement): void {
     <header class="hm-heading"><div><p class="hm-kicker">古道分區・舊國歸屬・歷史切片</p><h1 id="hm-title">日本歷史疆界與五畿七道</h1></div></header>
     <div class="hm-workspace">
       <div class="hm-map-column">
-        <div class="wh-map-frame hm-map-frame"><svg class="hm-svg" id="hm-interactive-map" role="region" aria-label="日本歷史疆界互動地圖" viewBox="0 0 ${MAP_FRAME.width} ${MAP_FRAME.height}">
+        <div class="wh-map-frame hm-map-frame"><button type="button" class="atlas-user-location hm-user-location" aria-label="定位我目前位置" title="定位我目前位置"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2.1 2.1M16.9 16.9 19 19M19 5l-2.1 2.1M7.1 16.9 5 19"/></svg></button><svg class="hm-svg" id="hm-interactive-map" role="region" aria-label="日本歷史疆界互動地圖" viewBox="0 0 ${MAP_FRAME.width} ${MAP_FRAME.height}">
           <defs><clipPath id="hm-mainland-clip" clipPathUnits="userSpaceOnUse">${MAINLAND_CLIP}</clipPath>${PREFECTURE_CLIPS}<clipPath id="hm-okinawa-inset-clip" clipPathUnits="userSpaceOnUse"><path d="${PREF_GEOMETRY['47'].d}" clip-rule="evenodd"/></clipPath></defs>
           <g class="hm-world"><rect class="hm-inset" x="470" y="565" width="186" height="111" rx="4"/><path class="hm-land-underlay" d="${PREF_COASTLINE}" fill="${gradientFill('#d3ded5')}" fill-rule="evenodd" stroke="none" pointer-events="none" aria-hidden="true"/>${PREFECTURES.map(pref=>prefectureShape(pref.code)).join('')}
             <g class="hm-slices"><g class="hm-old-layer hm-year-slice hm-year-bakumatsu" data-slice="bakumatsu" aria-hidden="true"><g class="hm-old-shapes" clip-path="url(#hm-mainland-clip)"><g class="hm-old-underlays" pointer-events="none">${HISTORY_LAND_UNDERLAYS.map(item=>`<path data-kuni="${esc(item.name)}" d="${item.d}" fill="${gradientFill(keyColor(item.name))}" fill-rule="evenodd" stroke="none"/>`).join('')}</g></g><g class="hm-old-borders" clip-path="url(#hm-mainland-clip)"></g><g class="hm-old-names"></g></g>
@@ -214,7 +215,7 @@ export function mountHistory(root: HTMLElement): void {
 	          <g class="hm-road-names" aria-hidden="true"></g>
             <g class="hm-current-era hm-year-slice" data-slice="2019" aria-hidden="true"><g class="hm-current-layer" aria-hidden="true" style="display:none"><g class="hm-current-shapes" clip-path="url(#hm-mainland-clip)"><g class="hm-current-underlays" pointer-events="none">${PREFECTURES.filter(pref=>pref.code!=='47').map(pref=>`<path d="${PREF_GEOMETRY[pref.code].d}" fill="${gradientFill(pref.code==='01'?'#82b58e':PREFECTURE_PALETTE[PREF_GEOMETRY[pref.code].color])}" fill-rule="evenodd" stroke="none"/>`).join('')}</g></g><g class="hm-current-borders" clip-path="url(#hm-mainland-clip)"></g><g class="hm-current-names"></g></g>
             <g class="hm-current-okinawa-layer" aria-hidden="true" style="display:none"><g class="hm-current-okinawa-shapes" clip-path="url(#hm-okinawa-inset-clip)"><path class="hm-current-okinawa-underlay" d="${PREF_GEOMETRY['47'].d}" fill="${gradientFill(PREFECTURE_PALETTE[PREF_GEOMETRY['47'].color])}" fill-rule="evenodd" stroke="none" pointer-events="none"/></g><g class="hm-current-okinawa-names"></g></g>
-            <path class="hm-coastline" d="${PREF_COASTLINE}" vector-effect="non-scaling-stroke" aria-hidden="true"/></g>
+            <path class="hm-coastline" d="${PREF_COASTLINE}" vector-effect="non-scaling-stroke" aria-hidden="true"/><circle class="hm-user-location-marker" r="7" fill="#1769aa" stroke="#fff" stroke-width="3" vector-effect="non-scaling-stroke" hidden/></g>
           </g>
 	        </svg>
 	          <div class="hm-road-key" role="group" aria-label="五畿七道地圖圖例" hidden>${ROAD_GROUPS.map(group=>`<span class="hm-road-key-item"><i style="--road-color:${group.color}" aria-hidden="true"></i>${esc(group.label)}</span>`).join('')}</div>
@@ -256,7 +257,7 @@ export function mountHistory(root: HTMLElement): void {
 	  }
   const svg=get<SVGSVGElement>('#hm-interactive-map'),world=get<SVGGElement>('.hm-world');
   svg.querySelector('defs')?.insertAdjacentHTML('afterbegin',historyGradientDefinitions());
-	  const frame=get<HTMLElement>('.hm-map-frame'),fullscreen=get<HTMLButtonElement>('.wh-fullscreen'),eraSlices=get<SVGGElement>('.hm-slices');
+  const frame=get<HTMLElement>('.hm-map-frame'),fullscreen=get<HTMLButtonElement>('.wh-fullscreen'),userLocationButton=get<HTMLButtonElement>('.hm-user-location'),eraSlices=get<SVGGElement>('.hm-slices');
 	  const range=get<HTMLInputElement>('.hm-year-range'),output=get<HTMLOutputElement>('.hm-year-output');
   const status=get<HTMLElement>('.hm-timeline-status');
   const boundaryToggle=get<HTMLInputElement>('[data-boundary-layer]'),labelToggle=get<HTMLInputElement>('[data-label-layer]'),domainToggle=get<HTMLInputElement>('[data-domain-layer]');
@@ -277,6 +278,8 @@ export function mountHistory(root: HTMLElement): void {
   let focusPending=false,autoFocusTimer=0;
   const roadBounds=new Map<string,MapBounds>();
   const viewport=bindAtlasViewport(svg,{extent:{width:960,height:960},onChange:paint,onCommit:next=>{if(paintFrame){window.cancelAnimationFrame(paintFrame);paintFrame=0;pendingView=null;draw(next);}else updateLabels(next.k);}});
+  const userLocationMarker=get<SVGCircleElement>('.hm-user-location-marker');
+  const unbindUserLocation=bindUserLocation(userLocationButton,position=>{const [x,y]=atlasPointFromGeo(position.latitude,position.longitude);const next=viewport.getView();viewport.setView({k:Math.max(next.k,minK*1.8),cx:x,cy:y},{allowCenterOutside:true});userLocationMarker.setAttribute('cx',String(x));userLocationMarker.setAttribute('cy',String(y));userLocationMarker.removeAttribute('hidden');});
   function draw(next:AtlasView):void {const tx=width/2-next.cx*next.k,ty=height/2-next.cy*next.k;world.setAttribute('transform',`matrix(${next.k} 0 0 ${next.k} ${tx} ${ty})`);updateLabels(next.k);}
   function paint(next:AtlasView,continuous=false):void {if(!continuous){if(paintFrame)window.cancelAnimationFrame(paintFrame);paintFrame=0;pendingView=null;draw(next);return;}pendingView=next;if(!paintFrame)paintFrame=window.requestAnimationFrame(()=>{paintFrame=0;const latest=pendingView;pendingView=null;if(latest)draw(latest);});}
   function stopAutoCentering():void {if(autoFocusTimer)window.clearTimeout(autoFocusTimer);autoFocusTimer=0;world.classList.remove('hm-auto-centering');}
@@ -477,6 +480,6 @@ export function mountHistory(root: HTMLElement): void {
     }
   }
   const stopFullscreen=bindAtlasFullscreen(frame,fullscreen,()=>scheduleLayout(true),()=>{}),resize=typeof ResizeObserver!=='undefined'?new ResizeObserver(()=>scheduleLayout()):undefined,onWindowResize=()=>scheduleLayout();resize?.observe(svg);window.addEventListener('resize',onWindowResize);
-  const cleanup=()=>{controller.abort();stopFullscreen();resize?.disconnect();viewport.destroy();window.removeEventListener('resize',onWindowResize);if(layoutFrame)window.cancelAnimationFrame(layoutFrame);if(paintFrame)window.cancelAnimationFrame(paintFrame);};mounted.set(root,cleanup);
+  const cleanup=()=>{controller.abort();unbindUserLocation();stopFullscreen();resize?.disconnect();viewport.destroy();window.removeEventListener('resize',onWindowResize);if(layoutFrame)window.cancelAnimationFrame(layoutFrame);if(paintFrame)window.cancelAnimationFrame(paintFrame);};mounted.set(root,cleanup);
   layout(true);select(0);void loadOld();void loadCurrent();void loadStaticSlices();
 }

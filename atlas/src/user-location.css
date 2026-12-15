@@ -1,0 +1,10 @@
+.atlas-user-location{position:absolute;z-index:700;top:10px;right:10px;display:grid;place-items:center;width:34px;height:34px;padding:0;border:1px solid #87988d;border-radius:7px;background:#fffef4ef;color:#294d3e;box-shadow:0 1px 4px #1c2d2638;cursor:pointer;touch-action:manipulation}
+.atlas-user-location:hover{background:#e8efe6;color:#183e2f}
+.atlas-user-location:disabled{opacity:.65;cursor:wait}
+.atlas-user-location svg{display:block;width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.atlas-user-location[data-location-state="loading"] svg{animation:atlas-location-pulse 1s ease-in-out infinite}
+.castle-user-location,.wh-user-location,.hm-user-location,.mt-user-location,.ma-user-location{top:10px;right:52px}
+.pa-user-location{position:static!important;width:34px;height:34px;padding:0!important}
+.atlas-user-location-marker{filter:drop-shadow(0 1px 2px #163a2c88)}
+.hm-user-location-marker,.pa-user-location-marker{pointer-events:none}
+@keyframes atlas-location-pulse{50%{transform:scale(.78);opacity:.55}}

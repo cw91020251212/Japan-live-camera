@@ -7,6 +7,7 @@ import {PREFECTURE_LABEL_FONT,visibleMapLabels} from './map-label-layout';
 import {bindAtlasViewport, type AtlasView} from './atlas-viewport';
 import {bindPrefecturePicker} from './atlas-pref-picker';
 import {bindAtlasFullscreen} from './atlas-fullscreen';
+import {atlasPointFromGeo, bindUserLocation} from './user-location';
 import {escapeHtml as esc, icon} from './ui';
 import './map-corners.css';
 
@@ -47,7 +48,7 @@ export function mountPrefectureAtlas(root:HTMLElement,params:URLSearchParams):vo
   const [ix,iy,iw,ih]=MAP_FRAME.okinawa;
   root.innerHTML=`<section class="pa-atlas" aria-labelledby="pa-title">
     <div class="pa-heading"><h1 id="pa-title">都道府縣位置圖</h1><a class="pa-directory" href="${esc(backToDirectory(origin,params))}">${icon('list',17)}文字目錄</a></div>
-    <div class="pa-sheet"><div class="pa-toolbar" role="group" aria-label="位置圖工具"><div class="pa-picker"></div><div class="pa-actions"><div class="pa-zoom" role="group" aria-label="地圖縮放"><button type="button" class="pa-out" aria-label="縮小地圖" title="縮小">−</button><button type="button" class="pa-in" aria-label="放大地圖" title="放大">+</button></div><button type="button" class="pa-reset" hidden aria-label="還原日本全圖">全圖</button><button type="button" class="pa-fullscreen" data-icon-only aria-label="全螢幕" aria-controls="pa-svg" aria-pressed="false"><svg class="wh-expand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 9 3 3m0 5V3h5M15 9l6-6m-5 0h5v5M9 15l-6 6m0-5v5h5M15 15l6 6m-5 0v-5h5"/></svg><svg class="wh-collapse" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 3 6 6m-5 0h5V4M21 3l-6 6m0-5v5h5M3 21l6-6m-5 0h5v5M21 21l-6-6m0 5v-5h5"/></svg></button></div></div>
+    <div class="pa-sheet"><div class="pa-toolbar" role="group" aria-label="位置圖工具"><div class="pa-picker"></div><div class="pa-actions"><div class="pa-zoom" role="group" aria-label="地圖縮放"><button type="button" class="pa-out" aria-label="縮小地圖" title="縮小">−</button><button type="button" class="pa-in" aria-label="放大地圖" title="放大">+</button></div><button type="button" class="pa-reset" hidden aria-label="還原日本全圖">全圖</button><button type="button" class="pa-user-location atlas-user-location" aria-label="定位我目前位置" title="定位我目前位置"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2.1 2.1M16.9 16.9 19 19M19 5l-2.1 2.1M7.1 16.9 5 19"/></svg></button><button type="button" class="pa-fullscreen" data-icon-only aria-label="全螢幕" aria-controls="pa-svg" aria-pressed="false"><svg class="wh-expand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 9 3 3m0 5V3h5M15 9l6-6m-5 0h5v5M9 15l-6 6m0-5v5h5M15 15l6 6m-5 0v-5h5"/></svg><svg class="wh-collapse" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 3 6 6m-5 0h5V4M21 3l-6 6m0-5v5h5M3 21l6-6m-5 0h5v5M21 21l-6-6m0 5v-5h5"/></svg></button></div></div>
       <svg id="pa-svg" class="pa-svg${selected?' pa-locator':''}" xmlns="http://www.w3.org/2000/svg" role="group" tabindex="0" aria-labelledby="pa-svg-title pa-svg-desc"><title id="pa-svg-title">日本都道府縣位置圖</title><desc id="pa-svg-desc">地圖標示都道府縣名稱，放大後可查看更多。選單可定位都道府縣。雙指或加減鍵縮放，方向鍵移動。點縣或縣名可開啟內頁。</desc><g class="pa-world"><rect class="pa-inset" x="${ix}" y="${iy}" width="${iw}" height="${ih}" rx="4" vector-effect="non-scaling-stroke"/><path class="pa-land-underlay" d="${PREF_COASTLINE}" fill="${selected?'#fff':'#a6cdb2'}" fill-rule="evenodd" stroke="none" pointer-events="none" aria-hidden="true"/>${PREFECTURES.filter(p=>p!==selected).map(shape).join('')}${selected?shape(selected):''}<g class="pa-boundary-layer" aria-hidden="true" pointer-events="none"><path class="pa-internal-boundaries" d="${PREF_INTERNAL_BOUNDARIES}" vector-effect="non-scaling-stroke"/><path class="pa-coastline" d="${PREF_COASTLINE}" vector-effect="non-scaling-stroke"/></g><g class="pa-label-layer" aria-hidden="true" pointer-events="none">${PREFECTURES.map(p=>{const l=PREFECTURE_ATLAS_LABELS[p.code];return `<a class="pa-label-link" data-map-code="${p.code}" href="${esc(backToPlace(p,params))}" tabindex="-1" aria-hidden="true"><text class="pa-name${p===selected?' is-chosen':''}" data-map-code="${p.code}" x="${l.x}" y="${l.y}" font-size="${PREFECTURE_LABEL_FONT}" text-anchor="middle" dominant-baseline="central">${esc(p.zh)}</text></a>`;}).join('')}</g></g></svg>
       <p class="pa-sr pa-status" role="status" aria-live="polite" aria-atomic="true"></p>
     </div><div class="pa-foot"><p class="pa-note"><span class="pa-touch">雙指縮放，單指拖動。</span><span class="pa-mouse">滾輪縮放，拖動地圖。</span>點縣可看詳情。沖繩以小框另示。</p>
@@ -58,7 +59,7 @@ export function mountPrefectureAtlas(root:HTMLElement,params:URLSearchParams):vo
   const svg=get<SVGSVGElement>('.pa-svg'),world=get<SVGGElement>('.pa-world');
   svg.insertAdjacentHTML('afterbegin',`<defs>${gradientDefinitions()}</defs>`);
   world.querySelector('.pa-land-underlay')!.setAttribute('fill',gradientFill('#a6cdb2'));
-  const region=get<HTMLSelectElement>('.pa-view select'),inBtn=get<HTMLButtonElement>('.pa-in'),outBtn=get<HTMLButtonElement>('.pa-out'),reset=get<HTMLButtonElement>('.pa-reset'),status=get<HTMLElement>('.pa-status');
+  const region=get<HTMLSelectElement>('.pa-view select'),inBtn=get<HTMLButtonElement>('.pa-in'),outBtn=get<HTMLButtonElement>('.pa-out'),reset=get<HTMLButtonElement>('.pa-reset'),userLocationButton=get<HTMLButtonElement>('.pa-user-location'),status=get<HTMLElement>('.pa-status');
   const shapes=new Map(Array.from(world.querySelectorAll<SVGAElement>('.pa-shape-link')).map(a=>[a.dataset.mapCode!,a]));
   const texts=new Map(Array.from(world.querySelectorAll<SVGTextElement>('.pa-name')).map(t=>[t.dataset.mapCode!,t]));
   const picker=bindPrefecturePicker(get('.pa-picker'),go);
@@ -130,6 +131,8 @@ export function mountPrefectureAtlas(root:HTMLElement,params:URLSearchParams):vo
   const vp=bindAtlasViewport(svg,{onChange:draw,onCommit:v=>{
     if(!ready)return;if(latest)draw(v);scope=isGlobal(v)?'all':'free';region.value='';save(v);announce(v);
   }});
+  const userLocationMarker=document.createElementNS('http://www.w3.org/2000/svg','circle');userLocationMarker.classList.add('pa-user-location-marker');userLocationMarker.setAttribute('r','7');userLocationMarker.setAttribute('fill','#1769aa');userLocationMarker.setAttribute('stroke','#fff');userLocationMarker.setAttribute('stroke-width','3');userLocationMarker.setAttribute('vector-effect','non-scaling-stroke');userLocationMarker.setAttribute('hidden','');world.append(userLocationMarker);
+  const unbindUserLocation=bindUserLocation(userLocationButton,position=>{const [x,y]=atlasPointFromGeo(position.latitude,position.longitude),current=vp.getView();vp.setView({k:Math.max(current.k,minK*1.8),cx:x,cy:y},{allowCenterOutside:true});userLocationMarker.setAttribute('cx',String(x));userLocationMarker.setAttribute('cy',String(y));userLocationMarker.removeAttribute('hidden');});
   function go(id:string){
     const p=prefectureByCode(id);if(p)highlight(p);scope=id;syncCaption();
     measureFurniture(svg.getBoundingClientRect());vp.setView(fitted(id));const v=vp.getView();save(v);announce(v);
@@ -163,6 +166,6 @@ export function mountPrefectureAtlas(root:HTMLElement,params:URLSearchParams):vo
   const ro=typeof ResizeObserver==='undefined'?null:new ResizeObserver(schedule);ro?.observe(svg);
   const mo=new MutationObserver(()=>layout(true));mo.observe(document.documentElement,{attributes:true,attributeFilter:['data-reading-size']});
   window.addEventListener('resize',schedule);
-  mounted.set(root,()=>{ro?.disconnect();mo.disconnect();unbindFullscreen();picker.destroy();discardPaint();vp.destroy();window.removeEventListener('resize',schedule);if(frame)window.cancelAnimationFrame(frame);});
+  mounted.set(root,()=>{ro?.disconnect();mo.disconnect();unbindUserLocation();unbindFullscreen();picker.destroy();discardPaint();vp.destroy();window.removeEventListener('resize',schedule);if(frame)window.cancelAnimationFrame(frame);});
   syncCaption();layout();
 }
