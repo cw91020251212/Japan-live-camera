@@ -1,5 +1,6 @@
 import L from 'leaflet';
 import type {Map as MapLibreMap} from 'maplibre-gl';
+import './camera-basemap.css';
 
 const STYLE_URL='https://tiles.openfreemap.org/styles/positron';
 const ATTRIBUTION='OpenFreeMap · © OpenMapTiles · Data from OpenStreetMap';

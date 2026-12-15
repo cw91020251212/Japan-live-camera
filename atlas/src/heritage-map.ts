@@ -51,7 +51,7 @@ export function mountHeritage(root:HTMLElement,params:URLSearchParams,data:Herit
     <p class="wh-note wh-data-note">資料：UNESCO 世界遺產名錄${data.asOf?` · 更新至 ${esc(data.asOf)}`:''}。列入年份為首次列入名錄的年份；擴展另列。</p>
     <details class="wh-sources"><summary>地圖資料出處與授權</summary>
     <p>遺產名稱、列入年份、標準與構成地點資料來自 <a href="https://data.unesco.org/explore/assets/whc001/export/" target="_blank" rel="noopener noreferrer">UNESCO World Heritage Centre 官方資料集</a>（<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>）。地圖標示實際構成地點的代表座標；廣域自然遺產標為範圍代表點，不冒稱入口。地方細節來源列於各地點資料中。</p>
-    <p>底圖可選 OpenStreetMap 道路圖或 OpenFreeMap Positron 純白清晰道路／地名圖；授權及署名見地圖右下角；照片出處另見各遺產圖說。</p>
+    <p>底圖可選 OpenStreetMap 道路圖或舊站同一套 OpenFreeMap Positron 道路／地名圖；授權及署名見地圖右下角；照片出處另見各遺產圖說。</p>
     </details></section>`;
   const get=<T extends Element>(s:string)=>root.querySelector<T>(s)!;
   const kindSelect=get<HTMLSelectElement>('.wh-kind'),prefSelect=get<HTMLSelectElement>('.wh-pref'),sort=get<HTMLSelectElement>('.wh-order');

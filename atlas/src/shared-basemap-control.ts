@@ -37,7 +37,7 @@ export function mountSharedBasemapControl(
     option.textContent = options.originalLabel ?? '原有專題底圖';
     select.append(option);
   }
-  for (const [value, text] of [['prefectures', '都道府縣色塊'], ['streets', '道路地圖'], ['minimal', '純白清晰道路']] as const) {
+  for (const [value, text] of [['prefectures', '都道府縣色塊'], ['streets', '道路地圖'], ['minimal', 'OpenFreeMap Positron（道路／地名）']] as const) {
     const option = document.createElement('option');
     option.value = value;
     option.textContent = text;

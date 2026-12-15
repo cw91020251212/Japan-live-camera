@@ -192,7 +192,7 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
   const mapStyleLabel = el("label", "ma-map-style-label", "底圖");
   const mapStyleSelect = el("select", "ma-map-style-select");
   mapStyleSelect.setAttribute("aria-label", "選擇地圖樣式");
-  for (const [value, text] of [["streets", "道路地圖"], ["minimal", "純白清晰道路"], ["prefectures", "都道府縣色塊"]] as const) {
+  for (const [value, text] of [["streets", "道路地圖"], ["minimal", "OpenFreeMap Positron（道路／地名）"], ["prefectures", "都道府縣色塊"]] as const) {
     const option = el("option", "", text); option.value = value; mapStyleSelect.append(option);
   }
   mapStyleLabel.append(mapStyleSelect);
@@ -254,7 +254,7 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
   source.append(el("summary", "", "圖資與位置說明"));
   const sourceBody = el("div", "ma-source-body");
   sourceBody.append(
-    el("p", "", "道路地圖可選 OpenStreetMap 圖磚，或選用 OpenFreeMap 的純白 Positron 向量樣式；署名見地圖右下角。縣界及鏡頭位置按實際座標標示；沒有座標的鏡頭不會放在圖上。"),
+    el("p", "", "道路地圖可選 OpenStreetMap 圖磚，或選用舊站同一套 OpenFreeMap Positron 向量道路／地名圖；署名見地圖右下角。縣界及鏡頭位置按實際座標標示；沒有座標的鏡頭不會放在圖上。"),
     el("p", "", "縣名只在縣界內有足夠空間時顯示，可在地圖工具切換大字。"),
     el("p", "", "公開畫面及來源網頁的著作權屬原提供者。畫面是否直播、更新頻率與可播放狀態以原站為準。"),
     el("p", "ma-boundary-credit", "縣界按 2019 年 1 月 1 日資料簡化，供辨認位置，不作測量用途。"),
