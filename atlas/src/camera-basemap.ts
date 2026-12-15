@@ -1,11 +1,14 @@
 import L from 'leaflet';
-import type {Feature, FeatureCollection, MultiPolygon, Polygon} from 'geojson';
+import type {Feature,FeatureCollection,Geometry,MultiPolygon,Polygon} from 'geojson';
 import land from './camera-land.json';
 import {PREFECTURES} from './regions';
 import './camera-basemap.css';
+import {mountOpenFreeMap,type OpenFreeMapBasemap} from './openfreemap-basemap';
 
 export type CameraBasemap = {
   setLargeNames(v:boolean):void;
+  setStreetTiles(v:boolean):void;
+  setMapStyle(v:'streets'|'minimal'|'prefectures'):void;
   setSelectedDetail(visible:boolean):void;
   setContextGeometry(code:string,feature:Feature<Polygon|MultiPolygon>|null):void;
   refreshLabels():void;
@@ -55,9 +58,12 @@ export function mountCameraBasemap(map:L.Map,selectedCode:string|undefined,large
   const container = map.getContainer();
   const hadBackground = container.classList.contains('ma-camera-basemap');
   container.classList.add('ma-camera-basemap');
-  const streetLayer = options.streetTiles ? L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{
+  let mapStyle:'streets'|'minimal'|'prefectures'=options.streetTiles?'streets':'prefectures';
+  let streetLayer: L.TileLayer | null = mapStyle==='streets' ? L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{
     maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
   }).addTo(map) : null;
+  let openFreeMap:OpenFreeMapBasemap|null=null;
+  let openingOpenFreeMap=false;
   const ownPanes:HTMLElement[] = [];
   for(const [name,z] of [[geographyPane,250],[namesPane,410]] as const){
     const existing = map.getPane(name);
@@ -71,17 +77,17 @@ export function mountCameraBasemap(map:L.Map,selectedCode:string|undefined,large
   const selectedShapes:L.Path[] = [];
   const contextShapes=new Map<string,{shape:L.Polygon;original:ReturnType<L.Polygon['getLatLngs']>}>();
   const collection = land as unknown as FeatureCollection<Polygon|MultiPolygon,LandProperties>;
+  const styleFor = (feature: Feature<Geometry,LandProperties>|undefined): L.PathOptions => {
+    const properties = feature?.properties as LandProperties;
+    const selected = properties.code===selectedCode;
+    return {className:`ma-camera-land${selected?' is-selected':''}`,interactive:false,
+      color:selected?'#006d72':'#000000', weight:selected?2.75:0.4,opacity:1,
+      fillColor:selected?'#c8e7df':selectedCode?'#fcfcf8':palette[properties.color] ?? palette[0],
+      fillOpacity:mapStyle==='prefectures'?1:mapStyle==='minimal'?0:(selected?0.14:0.07),lineCap:'round',lineJoin:'round'};
+  };
   const geography = L.geoJSON(collection,{
     pane:geographyPane,renderer,interactive:false,bubblingMouseEvents:false,smoothFactor:0,
-    style:feature=>{
-      const properties = feature!.properties as LandProperties;
-      const selected = properties.code===selectedCode;
-      return {className:`ma-camera-land${selected?' is-selected':''}`,interactive:false,
-        color:selected?'#006d72':'#000000',
-        weight:selected?2.75:0.4,opacity:1,
-        fillColor:selected?'#c8e7df':selectedCode?'#fcfcf8':palette[properties.color] ?? palette[0],
-        fillOpacity:options.streetTiles?(selected?0.14:0.07):1,lineCap:'round',lineJoin:'round'};
-    },
+    style:styleFor,
     onEachFeature:(feature,layer)=>{
       if(feature.properties.code===selectedCode)selectedShapes.push(layer as L.Path);
       const shape=layer as L.Polygon;
@@ -162,6 +168,32 @@ export function mountCameraBasemap(map:L.Map,selectedCode:string|undefined,large
   map.on('moveend zoomend resize',onEnd);
   const api:CameraBasemap={
     setLargeNames(v){if(destroyed)return;largeNames=v;refreshLabels();},
+    setStreetTiles(v){api.setMapStyle(v?'streets':'prefectures');},
+    setMapStyle(v){
+      if(destroyed || mapStyle===v)return;
+      mapStyle=v;
+      if(mapStyle==='streets'){
+        openFreeMap?.destroy();openFreeMap=null;
+        streetLayer ??= L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{
+          maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+        });
+        streetLayer.addTo(map).bringToBack();
+      }else{
+        if(streetLayer && map.hasLayer(streetLayer))map.removeLayer(streetLayer);
+        if(mapStyle==='minimal'&&!openFreeMap&&!openingOpenFreeMap){
+          openingOpenFreeMap=true;
+          void mountOpenFreeMap(map).then(base=>{
+            openingOpenFreeMap=false;
+            if(destroyed||mapStyle!=='minimal'){base.destroy();return;}
+            openFreeMap=base;
+          }).catch(()=>{openingOpenFreeMap=false;});
+        }
+        else {openFreeMap?.destroy();openFreeMap=null;}
+      }
+      geography.setStyle(styleFor);
+      for(const shape of selectedShapes)if(map.hasLayer(shape))shape.bringToFront();
+      refreshLabels();
+    },
     setSelectedDetail(visible){
       if(destroyed || detail===visible)return;
       detail=visible;
@@ -195,6 +227,7 @@ export function mountCameraBasemap(map:L.Map,selectedCode:string|undefined,large
       host.remove();
       map.removeLayer(geography);
       if(streetLayer && map.hasLayer(streetLayer))map.removeLayer(streetLayer);
+      openFreeMap?.destroy();
       if(renderer && map.hasLayer(renderer))map.removeLayer(renderer);
       // Leaflet caches pane nodes; keep those empty reusable nodes registered.
       for(const pane of ownPanes)pane.replaceChildren();

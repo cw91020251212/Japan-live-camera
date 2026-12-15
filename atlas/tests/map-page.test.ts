@@ -82,6 +82,12 @@ describe("mounted map view", () => {
     expect(root.querySelectorAll(".ma-result-button")).toHaveLength(0);
     expect(root.querySelectorAll(".ma-door-item")).toHaveLength(0);
   });
+  it("offers streets, clean white streets, and prefecture colour blocks", () => {
+    mountMap(root, catalog, "kanto", null);
+    const select = root.querySelector<HTMLSelectElement>(".ma-map-style-select");
+    expect(Array.from(select?.options ?? []).map(option => option.value)).toEqual(["streets", "minimal", "prefectures"]);
+    expect(select?.value).toBe("streets");
+  });
   it("supports full encoded camera IDs, same-coordinate selection and exact Street View coordinates", () => {
     mountMap(root, catalog, "kanto", null);
     clickText("找鏡頭");

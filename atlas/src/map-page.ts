@@ -188,7 +188,15 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
   const labelToggle = button(`大字縣名：${largeLabels ? "開" : "關"}`, "ma-button ma-label-toggle");
   labelToggle.setAttribute("aria-pressed", String(largeLabels));
   labelToggle.title = "放大縣名；鏡頭位置及地圖範圍不變";
-  toolsFooter.append(labelToggle, fitButton);
+  const mapStyleLabel = el("label", "ma-map-style-label", "地圖");
+  const mapStyleSelect = el("select", "ma-map-style-select");
+  mapStyleSelect.setAttribute("aria-label", "選擇地圖樣式");
+  for (const [value, text] of [["streets", "道路地圖"], ["minimal", "純白清晰道路"], ["prefectures", "都道府縣色塊"]] as const) {
+    const option = el("option", "", text); option.value = value; mapStyleSelect.append(option);
+  }
+  mapStyleLabel.append(mapStyleSelect);
+  mapStyleSelect.title = "即時切換地圖樣式；鏡頭位置不變";
+  toolsFooter.append(labelToggle, mapStyleLabel, fitButton);
   const filters = el("div", "ma-map-filters");
   filters.setAttribute("role", "group");
   filters.setAttribute("aria-label", "鏡頭篩選");
@@ -245,13 +253,14 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
   source.append(el("summary", "", "圖資與位置說明"));
   const sourceBody = el("div", "ma-source-body");
   sourceBody.append(
-    el("p", "", "道路底圖由 OpenStreetMap 提供，署名見地圖右下角。縣界及鏡頭位置按實際座標標示；沒有座標的鏡頭不會放在圖上。"),
+    el("p", "", "道路地圖可選 OpenStreetMap 圖磚，或選用 OpenFreeMap 的純白 Positron 向量樣式；署名見地圖右下角。縣界及鏡頭位置按實際座標標示；沒有座標的鏡頭不會放在圖上。"),
     el("p", "", "縣名只在縣界內有足夠空間時顯示，可在地圖工具切換大字。"),
     el("p", "", "公開畫面及來源網頁的著作權屬原提供者。畫面是否直播、更新頻率與可播放狀態以原站為準。"),
     el("p", "ma-boundary-credit", "縣界按 2019 年 1 月 1 日資料簡化，供辨認位置，不作測量用途。"),
     externalLink("「国土数値情報（行政区域データ）」（国土交通省、2019年1月1日時点）を加工して作成", "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N03-2019.html"),
     externalLink("行政區合併圖資：© 2019 Fabio Crisci（MIT）", "https://github.com/piuccio/open-data-jp-prefectures-geojson/tree/513fb852832c99470e16b95a30ddd68bf3469dc0"),
     externalLink("Leaflet 地圖程式", "https://leafletjs.com"),
+    externalLink("OpenFreeMap・OpenMapTiles・OpenStreetMap 圖資說明", "https://openfreemap.org/"),
   );
   const retryBoundary=button("重試詳細縣界", "ma-text-button ma-retry-boundary");
   retryBoundary.hidden=true;
@@ -1299,6 +1308,9 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
     labelToggle.textContent = `大字縣名：${largeLabels ? "開" : "關"}`;
     labelToggle.setAttribute("aria-pressed", String(largeLabels));
     basemap?.setLargeNames(largeLabels);
+  });
+  mapStyleSelect.addEventListener("change", () => {
+    basemap?.setMapStyle(mapStyleSelect.value as "streets" | "minimal" | "prefectures");
   });
 
   sizePage();

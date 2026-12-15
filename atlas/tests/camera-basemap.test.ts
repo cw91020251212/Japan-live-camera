@@ -80,6 +80,19 @@ describe('synchronous vector camera basemap',()=>{
     basemap.destroy();basemap=undefined;
     expect(map.hasLayer(streetLayer!)).toBe(false);
   });
+  it('switches between streets and prefecture colour blocks without moving the map',()=>{
+    centerMiyazaki();
+    const before=map.getCenter(),zoom=map.getZoom(),tiles=vi.spyOn(L,'tileLayer');
+    basemap=mountCameraBasemap(map,'45',false,{streetTiles:true});
+    expect(container.querySelector('[data-camera-code="44"]')?.getAttribute('fill-opacity')).toBe('0.07');
+    basemap.setStreetTiles(false);
+    expect(map.getCenter()).toEqual(before);expect(map.getZoom()).toBe(zoom);
+    expect(container.querySelectorAll('.ma-camera-land')).toHaveLength(47);
+    expect(container.querySelector('[data-camera-code="44"]')?.getAttribute('fill-opacity')).toBe('1');
+    basemap.setStreetTiles(true);
+    expect(tiles).toHaveBeenCalledTimes(1);
+    expect(container.querySelector('[data-camera-code="44"]')?.getAttribute('fill-opacity')).toBe('0.07');
+  });
   it('shows useful default Miyazaki names even without any camera layers',()=>{
     centerMiyazaki();basemap=mountCameraBasemap(map,'45',false);
     const label=container.querySelector<HTMLElement>('.ma-prefecture-label[data-code="45"]')!;
