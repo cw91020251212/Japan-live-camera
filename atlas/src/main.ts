@@ -7,6 +7,7 @@ import './live-cam.css';
 import './share-site.css';
 import './site-edition.css';
 import './interface-corners.css';
+import './map-corners.css';
 import {bindPhotoLightbox} from './photo-lightbox';
 import './heritage.css';
 import './mountain-map.css';

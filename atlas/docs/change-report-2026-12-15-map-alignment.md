@@ -105,3 +105,23 @@ npm run build
 - 將 LIVE CAM、世界遺產、百名山、歷史、都道府縣及名城的共同尺寸規則集中到 `src/map-corners.css`；各頁面 CSS 不再各自維護另一套手機地圖寬高。
 - 全螢幕狀態仍由各地圖原有的滿版規則接管，不套用 19px 邊距。
 - 追加修正：原先把 19px 加在各頁面既有 padding 之後，造成世界遺產等頁面實際邊距被重複計算；現改由共用契約統一頁面內縮為 19px，地圖 frame 不再額外加內縮，確保最終螢幕外緣與名城相同。
+
+
+## 共用 contract 未載入的根因修正
+
+本輪以 Chromium 在同一 `393×852` 手機 viewport 直接量度 GitHub Pages 公開版六張地圖，發現上一版的共用 CSS 規則雖然存在於 `src/map-corners.css`，但只由 LIVE CAM 與都道府縣模組 import；世界遺產、百名山及歷史路由沒有載入它，故仍使用各頁舊有 padding、margin 與高度。
+
+部署前公開版實測如下：
+
+| 地圖 | selector | left | right | width | height |
+|---|---|---:|---:|---:|---:|
+| 名城 | `.castle-map` | 20 | 373 | 353 | 596.4 |
+| 世界遺產 | `.wh-map` | 35 | 358 | 323 | 443.0 |
+| LIVE CAM | `.ma-map-stage:not(.is-fullscreen)` | 19 | 374 | 355 | 596.4 |
+| 百名山 | `.mt-map` | 10 | 383 | 373 | 734.0 |
+| 歷史 | `.hm-map-frame:not(.is-fullscreen)` | 23 | 370 | 347 | 613.4 |
+| 都道府縣 | `.pa-sheet:not(.is-fullscreen)` | 19 | 374 | 355 | 596.4 |
+
+已在 `src/main.ts` 加入全域 `import './map-corners.css'`，令六個路由實際載入同一套手機尺寸 contract；沒有新增各頁重複尺寸規則。修正後重新完成指定 5 個測試檔共 65 個測試、`npm run build` 及 `git diff --check`。
+
+下一步會在新部署完成後，再以同一 Chromium viewport 重新量度公開版六張地圖，並只以實測結果確認是否全部與名城一致。
