@@ -162,7 +162,7 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
   const mapStage = el("div", "ma-map-stage");
   const userLocationButton = button("", "atlas-user-location ma-user-location");
   userLocationButton.setAttribute("aria-label", "定位我目前位置"); userLocationButton.title = "定位我目前位置";
-  userLocationButton.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2.1 2.1M16.9 16.9 19 19M19 5l-2.1 2.1M7.1 16.9 5 19"/></svg>';
+  userLocationButton.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>';
   const mapElement = el("div", "ma-map-canvas");
   mapElement.setAttribute("role", "region");
   mapElement.setAttribute("aria-label", "LIVE CAM 鏡頭地圖：雙指縮放、雙擊放大，或用加減按鈕；亦可用搜尋清單選取鏡頭");

@@ -31,3 +31,9 @@ Leaflet 五個地圖頁共用 `bindLeafletUserLocation`。歷史疆界與都道�
 ## 使用限制
 
 瀏覽器只有在 HTTPS 或其他 secure context 通常才會提供定位權限；GitHub Pages 符合 HTTPS 條件。使用者第一次按掣時需要在瀏覽器允許定位。GPS 位置只在當次頁面執行期間使用，不會寫入網站資料或上傳伺服器。
+
+## 2026-12-16 定位重繪及圖示修正
+
+實測發現部分 Leaflet 地圖在 responsive layout 中雖然收到 GPS callback，地圖容器仍可能保留舊尺寸，導致新中心沒有即時重繪。`bindLeafletUserLocation` 現在會在定位前停止殘留動畫、先 `invalidateSize({pan:false})`，定位 marker 加入後置頂，並在下一個 animation frame 再刷新尺寸，確保名城、世界遺產、LIVE CAM、百名山的 Leaflet 地圖都會移到目前位置。
+
+六張地圖的定位按鈕改用標準「目前位置／座標準心」圖示：外圈定位環、中央定位點及四方座標線，不再使用容易被誤認為太陽的八向放射圖案。底圖切換仍使用地圖圖層圖示，山峰選單仍使用山峰圖示，全螢幕仍使用展開圖示，三者用途保持分開。

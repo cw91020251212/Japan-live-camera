@@ -32,7 +32,7 @@ export function atlasPointFromGeo(latitude: number, longitude: number): [number,
 }
 
 export function locationButtonMarkup(className = 'atlas-user-location'): string {
-  return `<button type="button" class="${className}" aria-label="定位我目前位置" title="定位我目前位置"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2.1 2.1M16.9 16.9 19 19M19 5l-2.1 2.1M7.1 16.9 5 19"/></svg></button>`;
+	return `<button type="button" class="${className}" aria-label="定位我目前位置" title="定位我目前位置"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button>`;
 }
 
 export function bindUserLocation(
@@ -92,13 +92,19 @@ export function bindUserLocation(
 export function bindLeafletUserLocation(button: HTMLButtonElement, map: LeafletMap): () => void {
   let marker: CircleMarker | undefined;
   const stop = bindUserLocation(button, position => {
+	// Leaflet maps embedded in responsive panels can retain a stale viewport
+	// size. Refresh it before moving so the new GPS centre is painted reliably.
+	map.stop();
+	map.invalidateSize({pan: false});
     marker?.remove();
     marker = L.circleMarker([position.latitude, position.longitude], {
       radius: 8, color: '#fff', weight: 3, fillColor: '#1769aa', fillOpacity: 1,
       className: 'atlas-user-location-marker',
     }).addTo(map);
+	marker.bringToFront();
     marker.bindTooltip(`目前位置（誤差約 ${Math.round(position.accuracy)} 米）`, {direction: 'top', offset: [0, -8]});
     map.setView([position.latitude, position.longitude], Math.max(map.getZoom(), 10), {animate: false});
+	window.requestAnimationFrame(() => map.invalidateSize({pan: false}));
   });
   return () => { stop(); marker?.remove(); };
 }
