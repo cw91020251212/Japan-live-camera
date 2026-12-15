@@ -5,6 +5,9 @@ import './openfreemap-basemap.css';
 
 const STYLE_URL='https://tiles.openfreemap.org/styles/positron';
 const ATTRIBUTION='OpenFreeMap · © OpenMapTiles · Data from OpenStreetMap';
+// Leaflet's CRS.EPSG3857 uses a 256px world at zoom 0, while MapLibre's
+// vector source uses a 512px tile world.  Keep both views at the same scale.
+const MAPLIBRE_ZOOM_OFFSET=-1;
 
 export type OpenFreeMapBasemap={
   sync():void;
@@ -36,7 +39,7 @@ export async function mountOpenFreeMap(leafletMap:L.Map):Promise<OpenFreeMapBase
     container,
     style:STYLE_URL,
     center:[center.lng,center.lat],
-    zoom:leafletMap.getZoom(),
+    zoom:leafletMap.getZoom()+MAPLIBRE_ZOOM_OFFSET,
     interactive:false,
     attributionControl:false,
     fadeDuration:0,
@@ -47,7 +50,7 @@ export async function mountOpenFreeMap(leafletMap:L.Map):Promise<OpenFreeMapBase
     if(destroyed)return;
     syncPaneSize();
     const next=leafletMap.getCenter();
-    map.jumpTo({center:[next.lng,next.lat],zoom:leafletMap.getZoom()});
+    map.jumpTo({center:[next.lng,next.lat],zoom:leafletMap.getZoom()+MAPLIBRE_ZOOM_OFFSET});
     map.resize();
   };
   leafletMap.on('move zoom resize',sync);

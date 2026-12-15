@@ -78,6 +78,9 @@ describe('Atlas map inventory and shared overlay layout', () => {
     expect(openFreeMapTs).toContain('pane.style.width=`${size.x}px`');
     expect(openFreeMapTs).toContain('pane.style.height=`${size.y}px`');
     expect(openFreeMapTs).toContain('syncPaneSize();');
+    expect(openFreeMapTs).toContain('const MAPLIBRE_ZOOM_OFFSET=-1;');
+    expect(openFreeMapTs).toContain('zoom:leafletMap.getZoom()+MAPLIBRE_ZOOM_OFFSET');
+    expect(openFreeMapTs).toContain('zoom:leafletMap.getZoom()+MAPLIBRE_ZOOM_OFFSET});');
   });
 
   it('keeps numbered heritage markers in Leaflet absolute-positioning flow', () => {
