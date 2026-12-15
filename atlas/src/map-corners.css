@@ -51,3 +51,20 @@
 .pa-atlas .pa-sheet .pa-picker .pa-picker-option {
   border-radius: var(--atlas-radius-inner);
 }
+
+/* One mobile map contract for every Atlas map. The castle map is the visual
+   reference: 19px viewport edge, 70dvh height capped at 680px. */
+@media (max-width: 760px) {
+  .ma-map-page { height:auto!important; min-height:0!important; grid-template-rows:auto auto auto!important; }
+  .ma-map-stage:not(.is-fullscreen),
+  .wh-map-frame:not(.is-fullscreen),
+  .mt-map-frame:not(:fullscreen):not(.mt-map-expanded),
+  .hm-map-frame:not(.is-fullscreen) { margin-inline:19px!important; }
+  .ma-map-stage:not(.is-fullscreen) { height:min(70dvh,680px)!important; min-height:420px!important; max-height:680px!important; }
+  .wh-map { height:min(70dvh,680px)!important; min-height:420px!important; max-height:680px!important; }
+  .mt-map { height:min(70dvh,680px)!important; min-height:420px!important; max-height:680px!important; }
+  .hm-map-frame:not(.is-fullscreen) { height:min(70dvh,680px)!important; min-height:420px!important; max-height:680px!important; }
+  .pa-atlas { width:100%!important; }
+  .pa-sheet:not(.is-fullscreen) { height:min(70dvh,680px)!important; min-height:420px!important; max-height:680px!important; width:calc(100% - 38px)!important; margin-inline:19px!important; }
+  .castle-map { height:min(70dvh,680px)!important; min-height:420px!important; max-height:680px!important; }
+}

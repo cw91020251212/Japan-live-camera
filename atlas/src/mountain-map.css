@@ -65,7 +65,6 @@
 .mt-picker-empty{margin:0;padding:12px;color:#536458;font-size:.92rem;line-height:1.5;}
 .mt-picker :is(.pa-picker-toggle,.pa-picker-option,.mt-picker-search input):focus-visible{outline:3px solid #145c80;outline-offset:-3px;}
 .mt-map-frame:fullscreen,.mt-map-frame.mt-map-expanded{position:fixed!important;inset:0!important;z-index:12000!important;width:100vw!important;height:100dvh!important;max-width:none!important;margin:0!important;border:0!important;border-radius:0!important;background:#dcece9;}
-@media(max-width:760px){.mt-map-frame:not(:fullscreen):not(.mt-map-expanded){margin-inline:8px;}}
 .mt-map-frame:fullscreen .mt-map,.mt-map-frame.mt-map-expanded .mt-map{width:100%!important;height:100dvh!important;min-height:0!important;max-height:none!important;border:0!important;border-radius:0!important;}
 .mt-map-frame:fullscreen .mt-fullscreen,.mt-map-frame.mt-map-expanded .mt-fullscreen{top:max(10px,env(safe-area-inset-top));right:max(10px,env(safe-area-inset-right));}
 body.mt-mountain-fullscreen{overflow:hidden!important;}

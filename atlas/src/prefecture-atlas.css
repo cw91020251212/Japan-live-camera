@@ -54,7 +54,7 @@
   .pa-atlas {width:calc(100% - 12px);margin-top:0;}
   .pa-heading {padding:0 2px;}.pa-heading h1 {font-size:1.12rem;letter-spacing:0;}
   .pa-heading .pa-directory {font-size:.77rem;gap:.12em;}
-  .pa-sheet:not(.is-fullscreen) {height:clamp(210px,calc(100svh - 101px),900px);width:calc(100% - 8px);margin-inline:4px;}
+  .pa-sheet {height:clamp(210px,calc(100svh - 101px),900px);}
   .pa-toolbar>.pa-picker {margin-left:0;max-width:calc(100% - 48px);}
   .pa-actions .pa-fullscreen[data-icon-only] {width:38px;padding:0;}
 }

@@ -105,7 +105,7 @@ describe('Atlas map inventory and shared overlay layout', () => {
     expect(heritageTs).not.toContain('← 選都道府縣');
     expect(heritageTs).toContain("mountSharedBasemapControl(map,get<HTMLElement>('.wh-basemap-host'),{compact:true})");
     expect(heritageMapCss).toContain('.wh-basemap-host{position:absolute');
-    expect(heritageMapCss).toContain('height:clamp(210px,calc(100dvh - 101px),900px)');
+    expect(read('map-corners.css')).toContain('.wh-map { height:min(70dvh,680px)!important;');
     expect(heritageMapCss).toContain('.wh-filter-panel>summary::after');
     expect(heritageMapCss).toContain('content:"▾"');
   });
@@ -125,11 +125,14 @@ describe('Atlas map inventory and shared overlay layout', () => {
     expect(read('map-page.css')).toContain('.ma-map-stage.is-fullscreen');
     expect(read('map-page.css')).toContain('touch-action:pan-y');
     expect(read('map-page.css')).toContain('.ma-map-stage.is-fullscreen .ma-map-scroll-rail');
-    expect(read('map-page.css')).toContain('.ma-map-stage{margin-inline:8px}');
-    expect(read('heritage.css')).toContain('.wh-map-frame{margin-inline:4px}');
-    expect(read('history-map.css')).toContain('.hm-map-frame:not(.is-fullscreen){margin-inline:8px}');
-    expect(read('prefecture-atlas.css')).toContain('width:calc(100% - 8px);margin-inline:4px');
-    expect(read('mountain-map.css')).toContain('.mt-map-frame:not(:fullscreen):not(.mt-map-expanded){margin-inline:8px;}');
+    const sharedMapCss=read('map-corners.css');
+    expect(sharedMapCss).toContain('.ma-map-stage:not(.is-fullscreen)');
+    expect(sharedMapCss).toContain('.wh-map-frame:not(.is-fullscreen)');
+    expect(sharedMapCss).toContain('.mt-map-frame:not(:fullscreen):not(.mt-map-expanded)');
+    expect(sharedMapCss).toContain('.hm-map-frame:not(.is-fullscreen)');
+    expect(sharedMapCss).toContain('.pa-sheet:not(.is-fullscreen)');
+    expect(sharedMapCss).toContain('margin-inline:19px!important');
+    expect(sharedMapCss).toContain('height:min(70dvh,680px)!important');
     expect(read('camera-basemap.ts')).toContain('camera-pref-gradient');
   });
 });

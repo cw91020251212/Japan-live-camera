@@ -222,7 +222,7 @@
 .ma-map-scroll-rail{display:none}
 @media(max-width:760px){
   /* Match the castle map: a small visual breathing space plus wide touch rails. */
-  .ma-map-stage{margin-inline:8px}
+  .ma-map-stage{margin-inline:19px}
   .ma-map-scroll-rail{position:absolute;z-index:650;top:0;bottom:0;display:block;width:clamp(36px,12vw,48px);touch-action:pan-y}
   .ma-map-scroll-rail-left{left:0}.ma-map-scroll-rail-right{right:0}
   .ma-map-stage.is-fullscreen{margin-inline:0}
