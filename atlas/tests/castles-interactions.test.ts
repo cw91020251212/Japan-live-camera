@@ -227,14 +227,10 @@ describe('名城互動地圖與人物',()=>{
     expect(css).toContain('.castle-map-frame.is-fullscreen .castle-map-scroll-rail { display: none; }');
     expect(css).not.toContain('touch-action: none');
   });
-  it('名城全圖重設後仍涵蓋所有城址標記',()=>{
+  it('名城地圖不顯示說明文字或額外的全圖按鈕',()=>{
     mountJapaneseCastles(root);
-    const reset=root.querySelector<HTMLButtonElement>('.castle-map-reset')!;
-    expect(reset.textContent).toBe('名城全圖');
-    map().setView([35,135],10,{animate:false});
-    reset.click();
-    expect(root.querySelector('.castle-map-status')?.textContent).toContain('名城全圖');
-    expect(markerLayer().getLayers().every((layer:L.Layer)=>map().getBounds().contains((layer as L.Marker).getLatLng()))).toBe(true);
+    expect(root.querySelector('.castle-map-heading p:not(.castle-map-eyebrow)')).toBeNull();
+    expect(root.querySelector('.castle-map-reset')).toBeNull();
   });
   it('全日本總覽不擠滿城名，地區縮放時顯示城堡標籤',async()=>{
     mountJapaneseCastles(root);

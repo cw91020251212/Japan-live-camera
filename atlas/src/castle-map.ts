@@ -31,7 +31,7 @@ function popupMarkup(castle:CastleRecord,number:string):string{
 export function mountCastleMap(host:HTMLElement,castles:readonly CastleRecord[],openCard:(castle:CastleRecord,returnToMap:()=>void)=>void,registerReturnToMap?:(castle:CastleRecord,returnToMap:()=>void)=>void):()=>void{
   mounted.get(host)?.();
   host.innerHTML=`<section class="castle-map-section" aria-labelledby="castle-map-title">
-    <div class="castle-map-heading"><div><p class="castle-map-eyebrow">CASTLES OF JAPAN</p><h2 id="castle-map-title">日本名城互動地圖</h2><p>固定編號標示各城址（非排名）；點選標記或選單互相定位。</p></div><button type="button" class="castle-map-reset">名城全圖</button></div>
+    <div class="castle-map-heading"><div><p class="castle-map-eyebrow">CASTLES OF JAPAN</p><h2 id="castle-map-title">日本名城互動地圖</h2></div></div>
     <div class="castle-map-frame"><div class="castle-basemap-host"><div class="atlas-basemap-control atlas-basemap-control--icon castle-basemap-control"><label><select class="atlas-basemap-icon-select" aria-label="選擇名城地圖底圖"><option value="prefectures">都道府縣色塊</option><option value="streets">道路地圖</option><option value="minimal">OpenFreeMap Positron（道路／地名）</option></select></label></div></div><div class="castle-map" id="castle-interactive-map" role="region" aria-label="日本名城互動地圖" tabindex="0"></div>
       <div class="castle-map-scroll-rail castle-map-scroll-rail-left" aria-hidden="true"></div><div class="castle-map-scroll-rail castle-map-scroll-rail-right" aria-hidden="true"></div>
       <div class="castle-picker-slot"><button type="button" class="castle-picker-toggle" aria-label="選擇城名" title="選擇城名" aria-haspopup="listbox" aria-expanded="false"><svg viewBox="0 0 32 24" aria-hidden="true"><path d="M2 21 11 5l6 9 4-5 9 12H2Z"/><path d="m2 21 8-4 6 2 6-3 8 5"/></svg></button>
@@ -181,7 +181,6 @@ export function mountCastleMap(host:HTMLElement,castles:readonly CastleRecord[],
   const outside=(event:PointerEvent)=>{if(!event.composedPath().includes(host))closePicker();};document.addEventListener('pointerdown',outside,true);
   L.DomEvent.disableClickPropagation(host.querySelector<HTMLElement>('.castle-picker-slot')!);L.DomEvent.disableScrollPropagation(panel);
   map.on('click',recenterSelectedCastle);map.on('zoomend moveend',refreshLabels);
-  get<HTMLButtonElement>('.castle-map-reset').addEventListener('click',()=>{selected=undefined;map.closePopup();toggle.setAttribute('aria-label','選擇城名');toggle.title='選擇城名';status.textContent=`名城全圖 · 共 ${castles.length} 座名城`;for(const button of pickerButtons)button.setAttribute('aria-selected','false');for(const marker of markers.values()){marker.getElement()?.classList.remove('is-selected');marker.setZIndexOffset(0);}refreshLabels();fitJapan();});
   const unbindFullscreen=bindAtlasFullscreen(get<HTMLElement>('.castle-map-frame'),get<HTMLButtonElement>('.castle-map-expand'),()=>map.invalidateSize({pan:false}),()=>closePicker());
   fitJapan();refreshLabels();
   const resize=typeof ResizeObserver!=='undefined'?new ResizeObserver(()=>{

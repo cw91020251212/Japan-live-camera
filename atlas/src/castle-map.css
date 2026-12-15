@@ -29,7 +29,6 @@
   font: 700 .68rem/1.3 'Courier New', monospace;
   letter-spacing: .1em;
 }
-.castle-map-reset,
 .castle-map-expand {
   min-height: 40px;
   padding: 7px 10px;
@@ -40,8 +39,6 @@
   font: 650 .88rem/1.3 system-ui, sans-serif;
   cursor: pointer;
 }
-.castle-map-reset { flex: none; }
-.castle-map-reset:hover,
 .castle-map-expand:hover { background: #e7eee7; }
 .castle-map-frame {
   position: relative;
@@ -374,7 +371,6 @@
   .castle-map-heading { align-items: center; gap: 7px; margin-bottom: 6px; }
   .castle-map-heading h2 { font-size: 1.2rem; }
   .castle-map-heading p:last-child { font-size: .84rem; }
-  .castle-map-reset { min-height: 38px; padding: 6px 8px; font-size: .82rem; }
   .castle-map { height: min(70svh, 680px); height: min(70dvh, 680px); min-height: 420px; }
   .castle-map .cm-marker-label { max-width: 132px; font-size: 13px; }
   .castle-picker-slot { top: 10px; left: 10px; max-width: calc(100% - 56px); }
@@ -393,7 +389,6 @@
   .castle-map-section { padding: 8px; }
   .castle-map { height: min(68svh, 640px); height: min(68dvh, 640px); min-height: 400px; }
   .castle-map-heading h2 { font-size: 1.12rem; }
-  .castle-map-reset { padding: 5px 7px; font-size: .78rem; }
   .castle-picker-toggle { max-width: calc(100vw - 100px); padding: 6px 8px; }
 }
 @media (max-height: 520px) and (orientation: landscape) {
