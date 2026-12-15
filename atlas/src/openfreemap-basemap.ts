@@ -19,6 +19,7 @@ export async function mountOpenFreeMap(leafletMap:L.Map):Promise<OpenFreeMapBase
   pane.style.pointerEvents='none';
   const container=document.createElement('div');
   container.className='ma-openfreemap-basemap';
+  Object.assign(container.style,{position:'absolute',inset:'0',width:'100%',height:'100%'});
   pane.replaceChildren(container);
   const center=leafletMap.getCenter();
   const map:MapLibreMap=new maplibregl.Map({

@@ -1,8 +1,9 @@
 import L from 'leaflet';
 import {mountOpenFreeMap, type OpenFreeMapBasemap} from './openfreemap-basemap';
+import land from './camera-land.json';
 import './shared-basemap-control.css';
 
-export type SharedBasemapMode = 'original' | 'streets' | 'minimal';
+export type SharedBasemapMode = 'original' | 'prefectures' | 'streets' | 'minimal';
 export type SharedBasemapControl = {destroy(): void; setMode(mode: SharedBasemapMode): void};
 export type SharedBasemapOptions = {
   originalLayers?: readonly L.Layer[];
@@ -11,6 +12,7 @@ export type SharedBasemapOptions = {
 };
 
 const streetAttribution = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
+const prefecturePalette = ['#b8d7c1','#f2c5b6','#ead99f','#b9d3ea'];
 
 export function mountSharedBasemapControl(
   map: L.Map,
@@ -33,7 +35,7 @@ export function mountSharedBasemapControl(
     option.textContent = options.originalLabel ?? '原有專題底圖';
     select.append(option);
   }
-  for (const [value, text] of [['streets', '道路地圖'], ['minimal', '純白清晰道路']] as const) {
+  for (const [value, text] of [['prefectures', '都道府縣色塊'], ['streets', '道路地圖'], ['minimal', '純白清晰道路']] as const) {
     const option = document.createElement('option');
     option.value = value;
     option.textContent = text;
@@ -45,8 +47,9 @@ export function mountSharedBasemapControl(
   L.DomEvent?.disableClickPropagation?.(control);
   L.DomEvent?.disableScrollPropagation?.(control);
 
-  let mode: SharedBasemapMode = hasOriginal && initialMode === 'original' ? 'original' : initialMode === 'minimal' ? 'minimal' : 'streets';
+  let mode: SharedBasemapMode = hasOriginal && initialMode === 'original' ? 'original' : initialMode === 'prefectures' ? 'prefectures' : initialMode === 'minimal' ? 'minimal' : 'streets';
   let streetLayer: L.TileLayer | null = null;
+  let prefectureLayer: L.GeoJSON | null = null;
   let openFreeMap: OpenFreeMapBasemap | null = null;
   let opening = false;
   let destroyed = false;
@@ -61,6 +64,14 @@ export function mountSharedBasemapControl(
     streetLayer.addTo(map);
     streetLayer.bringToBack?.();
   };
+  const removePrefectures = () => { if (prefectureLayer) removeLayer(prefectureLayer); };
+  const addPrefectures = () => {
+    prefectureLayer ??= L.geoJSON(land as never, {
+      style: feature => ({color: '#3e5348', weight: 0.7, opacity: 0.9, fillColor: prefecturePalette[(feature?.properties as {color?: number})?.color ?? 0] ?? prefecturePalette[0], fillOpacity: 1}),
+      interactive: false,
+    });
+    prefectureLayer.addTo(map).bringToBack();
+  };
   const closeOpenFreeMap = () => { openFreeMap?.destroy(); openFreeMap = null; };
   const ensureOpenFreeMap = () => {
     if (opening || openFreeMap || destroyed) return;
@@ -74,11 +85,12 @@ export function mountSharedBasemapControl(
 
   const setMode = (next: SharedBasemapMode) => {
     if (destroyed) return;
-    mode = next === 'original' && hasOriginal ? 'original' : next === 'minimal' ? 'minimal' : 'streets';
+    mode = next === 'original' && hasOriginal ? 'original' : next === 'prefectures' ? 'prefectures' : next === 'minimal' ? 'minimal' : 'streets';
     select.value = mode;
-    if (mode === 'original') { closeOpenFreeMap(); removeStreet(); addOriginal(); }
-    else if (mode === 'streets') { closeOpenFreeMap(); removeOriginal(); addStreet(); }
-    else { removeOriginal(); removeStreet(); ensureOpenFreeMap(); }
+    if (mode === 'original') { closeOpenFreeMap(); removeStreet(); removePrefectures(); addOriginal(); }
+    else if (mode === 'prefectures') { closeOpenFreeMap(); removeOriginal(); removeStreet(); addPrefectures(); }
+    else if (mode === 'streets') { closeOpenFreeMap(); removeOriginal(); removePrefectures(); addStreet(); }
+    else { removeOriginal(); removeStreet(); removePrefectures(); ensureOpenFreeMap(); }
   };
   const onChange = () => setMode(select.value as SharedBasemapMode);
   select.addEventListener('change', onChange);
@@ -92,6 +104,7 @@ export function mountSharedBasemapControl(
       select.removeEventListener('change', onChange);
       closeOpenFreeMap();
       removeStreet();
+      removePrefectures();
       removeOriginal();
       streetLayer = null;
       control.remove();

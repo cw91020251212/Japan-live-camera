@@ -32,8 +32,8 @@ export function mountCastleMap(host:HTMLElement,castles:readonly CastleRecord[],
   mounted.get(host)?.();
   host.innerHTML=`<section class="castle-map-section" aria-labelledby="castle-map-title">
     <div class="castle-map-heading"><div><p class="castle-map-eyebrow">CASTLES OF JAPAN</p><h2 id="castle-map-title">日本名城互動地圖</h2><p>固定編號標示各城址（非排名）；點選標記或選單互相定位。</p></div><button type="button" class="castle-map-reset">名城全圖</button></div>
-    <div class="castle-map-frame"><div class="castle-map" id="castle-interactive-map" role="region" aria-label="日本名城互動地圖" tabindex="0"></div>
-      <div class="castle-map-scroll-rail castle-map-scroll-rail-left" aria-hidden="true"></div><div class="castle-map-scroll-rail castle-map-scroll-rail-right" aria-hidden="true"></div><div class="atlas-basemap-control castle-basemap-control"><label>底圖<select aria-label="選擇名城地圖底圖"><option value="prefectures">都道府縣色塊</option><option value="streets">道路地圖</option><option value="minimal">純白清晰道路</option></select></label></div>
+    <div class="castle-map-frame"><div class="atlas-map-toolbar"><div class="atlas-basemap-control castle-basemap-control"><label>底圖<select aria-label="選擇名城地圖底圖"><option value="prefectures">都道府縣色塊</option><option value="streets">道路地圖</option><option value="minimal">純白清晰道路</option></select></label></div></div><div class="castle-map" id="castle-interactive-map" role="region" aria-label="日本名城互動地圖" tabindex="0"></div>
+      <div class="castle-map-scroll-rail castle-map-scroll-rail-left" aria-hidden="true"></div><div class="castle-map-scroll-rail castle-map-scroll-rail-right" aria-hidden="true"></div>
       <div class="castle-picker-slot"><button type="button" class="castle-picker-toggle" aria-haspopup="listbox" aria-expanded="false">選擇城名</button>
         <div class="castle-picker-panel" hidden><div class="castle-picker-options" role="listbox" aria-label="日本名城列表"></div>
         </div>
