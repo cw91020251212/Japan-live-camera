@@ -758,13 +758,11 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
     const summary=el('article','ma-pin-summary');
     const pinTopline=el('div','ma-pin-topline');pinTopline.append(el('p','ma-pin-number',`#${number} · LIVE CAM`));
     const thumbnail=cameraPopupThumbnail(camera);
-    if(thumbnail){const image=el('img','ma-pin-thumbnail');image.src=thumbnail.src;image.alt=thumbnail.alt;image.width=56;image.height=42;image.loading='lazy';image.decoding='async';image.referrerPolicy='no-referrer';image.addEventListener('error',()=>image.remove(),{once:true});pinTopline.append(image);}
     summary.append(pinTopline);
-    const heading=el('div','ma-pin-heading'),copy=el('div','ma-pin-heading-copy'),photo=cameraScenePhotoFor(camera);
-    if(photo){
+    const heading=el('div','ma-pin-heading'),copy=el('div','ma-pin-heading-copy');
+    if(thumbnail){
       heading.classList.add('has-thumbnail');
-      const image=el('img','ma-pin-thumbnail');image.alt=`${camera.name}：${photo.caption}（參考相片，非即時畫面）`;
-      image.src=`${import.meta.env.BASE_URL}photos/camera-scenes/${photo.file}`;image.width=56;image.height=42;image.loading='lazy';image.decoding='async';image.referrerPolicy='no-referrer';
+      const image=el('img','ma-pin-thumbnail');image.src=thumbnail.src;image.alt=thumbnail.alt;image.width=56;image.height=42;image.loading='lazy';image.decoding='async';image.referrerPolicy='no-referrer';
       image.addEventListener('error',()=>{image.remove();heading.classList.remove('has-thumbnail');},{once:true});heading.append(image);
     }
     copy.append(el('h3','ma-pin-place',camera.place||camera.name));
