@@ -110,6 +110,7 @@ https://3000-i3mtnss5mfyynykmw2uaz-ac31fce0.sg1.manus.computer/
 - `tests/map-overlay-layout.test.ts`：共用布局及控制項 contract 回歸測試。
 - `tests/live-cam-maps.test.ts`：LIVE CAM 互動及 cue 文字回歸測試。
 - `docs/change-report-2026-12-15-map-alignment.md`：完整歷史變更報告；其中較早段落的「尚未部署」文字屬於當時歷史狀態，最新部署狀態以本 V1.0 文件及 GitHub Actions 為準。
+- `docs/ponytail-japan-live-camera-v1.0.md`：已按本專案改寫的 Ponytail 工作模式；本機目前使用的 skill 位置是 `/home/ubuntu/skills/ponytail/SKILL.md`。
 
 ## 接手時的規則
 
@@ -119,5 +120,9 @@ https://3000-i3mtnss5mfyynykmw2uaz-ac31fce0.sg1.manus.computer/
 4. push 後要等 GitHub Pages build/deploy 成功，再用公開 URL 重跑六圖 rect 實測；commit 未部署前不可稱為公開版已更新。
 5. 世界遺產尤其要檢查完整 ancestor chain，因為其 route 使用 `home-main`，容易把 16px 外距與頁面 padding 疊加。
 6. 如果需要再次新增報告，請保留此 V1.0 文件作為交接基準，新增日期與 commit，不要覆寫既有報告。
+
+## 本專案 Ponytail 工作模式
+
+已將外部 Ponytail 原則改寫成 Japan-live-camera 專用版，保留最小完整修改、先查根因、優先使用現有架構等原則，並補上本專案不可省略的 65 個測試、六圖公開版 DOM 實測、GitHub Pages build/deploy 核對、變更報告及 Git attribution 規則。預設使用 `full`；使用者說 `stop ponytail` 或 `normal mode` 時停止。
 
 **V1.0 交接結論：** 目前六張手機地圖已完成統一尺寸、左右留白及公開版實測，GitHub Pages 已成功部署；後續 AI 可由最新 `origin/main` 及本文件繼續開發。
