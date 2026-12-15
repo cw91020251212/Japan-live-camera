@@ -137,3 +137,9 @@ npm run build
 回歸測試以固定 selector 文字確認共用規則，因此保留 `.wh-page,.mt-page,.hm-page` 的共同 padding selector，再由同一 media block 的 `.wh-page` override 清除世界遺產頁面外層的寬度收窄。這不是獨立地圖尺寸規則，而是讓世界遺產與其他地圖共享相同 viewport contract 的父層修正。
 
 修正後指定 5 個測試檔共 65 個測試全部通過，`npm run build` 成功，`git diff --check` 通過。
+
+## 最後發現的 route 父層外縮
+
+公開版最後一次量度仍顯示世界遺產為 `left 35 / width 323`。追查完整 DOM ancestor 後確認，世界遺產 route 的 `<main>` class 是 `home-main`，帶有 `margin-inline:16px`、width `361px`；因此 `.wh-page` 即使設為 `width:100%`，仍只能填滿 361px。
+
+已在共用手機 contract 加入 `#main.home-main:has(.wh-page)` 的滿 viewport 規則，只針對包含世界遺產頁面的 main 清除外層左右 margin，其他首頁 `home-main` 不受影響。之後將重新跑測試、部署及公開版六圖量度。
