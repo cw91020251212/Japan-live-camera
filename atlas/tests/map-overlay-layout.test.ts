@@ -125,6 +125,11 @@ describe('Atlas map inventory and shared overlay layout', () => {
     expect(read('map-page.css')).toContain('.ma-map-stage.is-fullscreen');
     expect(read('map-page.css')).toContain('touch-action:pan-y');
     expect(read('map-page.css')).toContain('.ma-map-stage.is-fullscreen .ma-map-scroll-rail');
+    expect(read('map-page.css')).toContain('.ma-map-stage{margin-inline:8px}');
+    expect(read('heritage.css')).toContain('.wh-map-frame{margin-inline:4px}');
+    expect(read('history-map.css')).toContain('.hm-map-frame:not(.is-fullscreen){margin-inline:8px}');
+    expect(read('prefecture-atlas.css')).toContain('width:calc(100% - 8px);margin-inline:4px');
+    expect(read('mountain-map.css')).toContain('.mt-map-frame:not(:fullscreen):not(.mt-map-expanded){margin-inline:8px;}');
     expect(read('camera-basemap.ts')).toContain('camera-pref-gradient');
   });
 });

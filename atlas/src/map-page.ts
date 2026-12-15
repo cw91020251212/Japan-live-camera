@@ -255,8 +255,7 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
   const cue = el("p", "ma-map-cue");
   cue.id = "camera-map-cue";
   cue.append(document.createRange().createContextualFragment(icon('video',20)),
-    el("span", "ma-live-cam-label", "LIVE CAM"),
-    el("span", "", "固定編號對應來源座標；同一座標多鏡頭會列出成員"));
+    el("span", "ma-live-cam-label", "LIVE CAM"));
   controls.append(cue);
   const mapAlert = el("div", "ma-map-alert");
   mapAlert.hidden = true;
