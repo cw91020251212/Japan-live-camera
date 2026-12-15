@@ -80,6 +80,8 @@ describe('Atlas map inventory and shared overlay layout', () => {
     expect(mountainTs).toContain("compact:true");
     expect(read('shared-basemap-control.ts')).toContain("select.setAttribute('aria-label', '選擇地圖底圖')");
     expect(read('shared-basemap-control.css')).toContain('.atlas-basemap-control--icon .atlas-basemap-icon-select');
+    expect(read('shared-basemap-control.ts')).toContain('x1="0%" y1="100%" x2="100%" y2="0%"');
+    expect(read('shared-basemap-control.ts')).toContain('fillColor: prefectureGradientFill(index)');
     expect(openFreeMapTs).toContain('pane.style.width=`${size.x}px`');
     expect(openFreeMapTs).toContain('pane.style.height=`${size.y}px`');
     expect(openFreeMapTs).toContain('syncPaneSize();');
@@ -104,6 +106,8 @@ describe('Atlas map inventory and shared overlay layout', () => {
     expect(heritageTs).toContain("mountSharedBasemapControl(map,get<HTMLElement>('.wh-basemap-host'),{compact:true})");
     expect(heritageMapCss).toContain('.wh-basemap-host{position:absolute');
     expect(heritageMapCss).toContain('height:clamp(210px,calc(100dvh - 101px),900px)');
+    expect(heritageMapCss).toContain('.wh-filter-panel>summary::after');
+    expect(heritageMapCss).toContain('content:"▾"');
   });
 
   it('hides plus/minus controls on phone widths across Leaflet and SVG maps, without a desktop hide rule', () => {

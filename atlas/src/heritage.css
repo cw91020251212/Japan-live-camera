@@ -12,6 +12,12 @@
 .wh-filter-panel{margin:0 0 12px;background:#f2f5f1;border:1px solid #cddbd1;border-radius:8px}.wh-filter-panel>summary{display:flex;align-items:center;min-height:44px;padding:8px 14px;cursor:pointer;font-weight:750;color:#274c40;list-style-position:inside}.wh-filter-panel>summary:focus-visible{outline:3px solid #a95919;outline-offset:2px;border-radius:7px}.wh-filter-panel[open]>.wh-controls{margin:0;border:0;border-top:1px solid #cddbd1;border-radius:0 0 8px 8px}.wh-selection[hidden],.wh-marker-readout[hidden]{display:none}.wh-marker-readout{display:flex;align-items:center;justify-content:space-between;gap:6px 12px;flex-wrap:wrap;margin:10px 0;padding:9px 12px;border:1px solid #c8d6ce;border-radius:7px;background:#f2f6f1;color:#263b38;font-size:.92rem;line-height:1.55;overflow-wrap:anywhere}.wh-google-map,.wh-place-map{display:inline-flex;align-items:center;min-height:44px;padding:4px 0;color:#245c43;font-weight:700;text-underline-offset:3px}.wh-place-coordinates{display:block;margin-top:3px;color:#596962;font-size:.88rem;line-height:1.5;font-variant-numeric:tabular-nums}.wh-place-map{margin-top:0;font-size:.9rem}.wh-map .wh-marker>span{font-size:14px;font-variant-numeric:tabular-nums}
 @media(max-width:760px){.wh-filter-panel{margin-bottom:10px}.wh-filter-panel>summary{min-height:46px;padding-inline:12px}.wh-marker-readout{align-items:flex-start}.wh-google-map{min-height:44px}}
 
+/* Compact filter trigger with an explicit downward disclosure arrow. */
+.wh-filter-panel>summary{position:relative;width:max-content;min-width:0;min-height:40px;padding:6px 34px 6px 12px;border:1px solid #cddbd1;border-radius:8px;background:#fffef9;list-style:none;cursor:pointer}
+.wh-filter-panel>summary::-webkit-details-marker{display:none}
+.wh-filter-panel>summary::after{position:absolute;right:12px;top:50%;content:"▾";transform:translateY(-52%);color:#315c48;font-size:1.05rem;line-height:1}
+.wh-filter-panel[open]>summary::after{content:"▴"}
+
 /* Match the mobile map viewport used by the prefecture and mountain maps. */
 @media(max-width:760px){.wh-map{height:clamp(210px,calc(100svh - 101px),900px);height:clamp(210px,calc(100dvh - 101px),900px);min-height:0;max-height:none}.wh-status{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}}
 

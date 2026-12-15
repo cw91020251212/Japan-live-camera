@@ -15,6 +15,13 @@ export type SharedBasemapOptions = {
 
 const streetAttribution = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
 const prefecturePalette = ['#b8d7c1','#f2c5b6','#ead99f','#b9d3ea'];
+const tintColor=(color:string,lighten:boolean)=>{
+  const channels=[1,3,5].map(index=>parseInt(color.slice(index,index+2),16));
+  return `#${channels.map(value=>Math.round(value+(lighten?255-value:-value)*.22).toString(16).padStart(2,'0')).join('')}`;
+};
+const prefectureGradientId=(index:number)=>`atlas-pref-gradient-${index}`;
+const prefectureGradientFill=(index:number)=>`url(#${prefectureGradientId(index)})`;
+const prefectureGradientDefinitions=()=>prefecturePalette.map((color,index)=>`<linearGradient id="${prefectureGradientId(index)}" x1="0%" y1="100%" x2="100%" y2="0%" color-interpolation="sRGB"><stop offset="0%" stop-color="${tintColor(color,false)}"/><stop offset="100%" stop-color="${tintColor(color,true)}"/></linearGradient>`).join('');
 const prefectureNames = new Map(PREFECTURES.map(pref => [pref.code, pref.zh.replace(/[縣府]$/u, '').replace(/^東京都$/u, '東京')]));
 
 export function mountSharedBasemapControl(
@@ -108,10 +115,14 @@ export function mountSharedBasemapControl(
   const removePrefectures = () => { if (prefectureLayer) removeLayer(prefectureLayer); };
   const addPrefectures = () => {
     prefectureLayer ??= L.geoJSON(land as never, {
-      style: feature => ({color: '#3e5348', weight: 0.7, opacity: 0.9, fillColor: prefecturePalette[(feature?.properties as {color?: number})?.color ?? 0] ?? prefecturePalette[0], fillOpacity: 1}),
+      style: feature => { const index=(feature?.properties as {color?: number})?.color ?? 0; return {color: '#3e5348', weight: 0.7, opacity: 0.9, fillColor: prefectureGradientFill(index), fillOpacity: 1}; },
       interactive: false,
     });
     prefectureLayer.addTo(map).bringToBack();
+    const first=prefectureLayer.getLayers().find(layer => (layer as L.Path).getElement?.()) as L.Path|undefined;
+    const element=first?.getElement?.();
+    const root=(element as SVGPathElement|undefined)?.ownerSVGElement;
+    if(root&&!root.querySelector('defs[data-atlas-prefecture-gradients]')) root.insertAdjacentHTML('afterbegin',`<defs data-atlas-prefecture-gradients="true">${prefectureGradientDefinitions()}</defs>`);
   };
   const closeOpenFreeMap = () => { openFreeMap?.destroy(); openFreeMap = null; };
   const ensureOpenFreeMap = () => {
