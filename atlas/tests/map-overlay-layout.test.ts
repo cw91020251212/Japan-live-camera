@@ -14,6 +14,7 @@ const castleTs = read('castle-map.ts');
 const castleCss = read('castle-map.css');
 const prefectureCss = read('prefecture-atlas.css');
 const mountainCss = read('mountain-map.css');
+const openFreeMapTs = read('openfreemap-basemap.ts');
 const heritageCss = read('heritage-fullscreen.css');
 const historyCss = read('history-map.css');
 const pickerCss = read('atlas-pref-picker.css');
@@ -66,6 +67,17 @@ describe('Atlas map inventory and shared overlay layout', () => {
     expect(mountainCss).toMatch(/\.mt-picker-slot\s*\{[^}]*top:\s*10px;[^}]*left:\s*52px/s);
     expect(mountainCss).toMatch(/\.mt-picker-slot\s*\{[^}]*left:\s*10px/s);
     expect(pickerCss).toMatch(/top:\s*calc\(100% \+ 6px\);/);
+  });
+
+  it('keeps mountain basemap controls outside the map overlay and gives OpenFreeMap a measurable pane', () => {
+    expect(mountainTs).toMatch(/<div class="mt-map-column"><div class="atlas-map-toolbar"><div class="mt-basemap-host"><\/div><\/div><div class="mt-map-frame">/);
+    expect(mountainTs).not.toMatch(/<div class="mt-map-frame"><div class="atlas-map-toolbar">/);
+    expect(mountainTs).toContain("compact:true");
+    expect(read('shared-basemap-control.ts')).toContain("select.setAttribute('aria-label', '選擇地圖底圖')");
+    expect(read('shared-basemap-control.css')).toContain('.atlas-basemap-control--icon .atlas-basemap-icon-select');
+    expect(openFreeMapTs).toContain('pane.style.width=`${size.x}px`');
+    expect(openFreeMapTs).toContain('pane.style.height=`${size.y}px`');
+    expect(openFreeMapTs).toContain('syncPaneSize();');
   });
 
   it('keeps numbered heritage markers in Leaflet absolute-positioning flow', () => {

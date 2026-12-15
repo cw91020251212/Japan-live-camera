@@ -10,6 +10,7 @@ export type SharedBasemapOptions = {
   originalLayers?: readonly L.Layer[];
   originalLabel?: string;
   initialMode?: SharedBasemapMode;
+  compact?: boolean;
 };
 
 const streetAttribution = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
@@ -25,12 +26,16 @@ export function mountSharedBasemapControl(
   const hasOriginal = originalLayers.length > 0;
   const initialMode = options.initialMode ?? (hasOriginal ? 'original' : 'streets');
   const control = document.createElement('div');
-  control.className = 'atlas-basemap-control';
+  control.className = options.compact ? 'atlas-basemap-control atlas-basemap-control--icon' : 'atlas-basemap-control';
   control.setAttribute('aria-label', '地圖底圖選擇');
   const label = document.createElement('label');
-  label.textContent = '底圖';
+  if (!options.compact) label.textContent = '底圖';
   const select = document.createElement('select');
   select.setAttribute('aria-label', '選擇地圖底圖');
+  if (options.compact) {
+    select.classList.add('atlas-basemap-icon-select');
+    select.title = '選擇地圖底圖';
+  }
   if (hasOriginal) {
     const option = document.createElement('option');
     option.value = 'original';

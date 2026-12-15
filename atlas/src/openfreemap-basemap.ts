@@ -19,6 +19,14 @@ export async function mountOpenFreeMap(leafletMap:L.Map):Promise<OpenFreeMapBase
   const pane=leafletMap.getPane('openFreeMapBasemap') ?? leafletMap.createPane('openFreeMapBasemap');
   pane.style.zIndex='180';
   pane.style.pointerEvents='none';
+  // Leaflet panes are absolutely positioned and have no intrinsic dimensions.
+  // Give this custom pane the full map size so MapLibre can measure its canvas.
+  const syncPaneSize=()=>{
+    const size=leafletMap.getSize();
+    pane.style.width=`${size.x}px`;
+    pane.style.height=`${size.y}px`;
+  };
+  syncPaneSize();
   const container=document.createElement('div');
   container.className='ma-openfreemap-basemap';
   Object.assign(container.style,{position:'absolute',inset:'0',width:'100%',height:'100%'});
@@ -37,6 +45,7 @@ export async function mountOpenFreeMap(leafletMap:L.Map):Promise<OpenFreeMapBase
   let destroyed=false;
   const sync=()=>{
     if(destroyed)return;
+    syncPaneSize();
     const next=leafletMap.getCenter();
     map.jumpTo({center:[next.lng,next.lat],zoom:leafletMap.getZoom()});
     map.resize();
