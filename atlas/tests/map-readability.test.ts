@@ -105,11 +105,11 @@ describe("readable map controls", () => {
     expect(card.scrollIntoView).toHaveBeenCalledWith({ block: "start", inline: "nearest", behavior: "instant" });
   });
 
-  it("has one map finder and keeps region, layers, filters and reset inside a closed tool disclosure", () => {
+  it("has one map finder and keeps region, layers, filters and reset inside the visible tool disclosure", () => {
     mountMap(root,catalog,"kanto",null);
     const tools=root.querySelector<HTMLDetailsElement>(".ma-toolbox")!;
     const opener=tools.querySelector("summary")!;
-    expect(tools.open).toBe(false);
+    expect(tools.open).toBe(true);
     expect(root.querySelectorAll(".ma-find")).toHaveLength(1);
     for(const sel of [".ma-region-select", ".ma-label-toggle", ".ma-map-filters", ".ma-fit", ".ma-map-source"])
       expect(tools.contains(root.querySelector(sel))).toBe(true);
