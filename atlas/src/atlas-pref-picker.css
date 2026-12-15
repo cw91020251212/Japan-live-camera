@@ -37,11 +37,23 @@
 .pa-picker .pa-picker-toggle[aria-expanded='true']::after {
   transform: translateY(.12em) rotate(225deg);
 }
+.pa-picker .mt-picker-toggle {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  min-height: 44px;
+  padding: 7px;
+  border-radius: 7px;
+}
+.pa-picker .mt-picker-toggle svg { display: block; width: 100%; height: 100%; fill: #d7a34a; stroke: #284b3a; stroke-width: 1.6; stroke-linejoin: round; }
+.pa-picker .mt-picker-toggle::after { position: absolute; right: 4px; bottom: 4px; width: 6px; height: 6px; border-width: 0 1.5px 1.5px 0; background: #fffef9; }
 .pa-picker .pa-picker-panel {
   position: absolute;
   top: calc(100% + 6px);
   left: 0;
-  width: min(320px, calc(100vw - 32px), var(--pa-picker-width, 320px));
+  width: fit-content;
+  min-width: min(220px, calc(100vw - 32px));
+  max-width: min(320px, calc(100vw - 32px), var(--pa-picker-width, 320px));
   max-height: min(400px, calc(var(--pa-sheet-h, 100svh) - 72px), var(--pa-picker-room, 400px));
   margin: 0;
   padding: 4px;

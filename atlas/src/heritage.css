@@ -66,3 +66,10 @@ body.wh-detail-open{overflow:hidden!important;overscroll-behavior:none}
 /* Numbered heritage markers retain their original category colours with the shared lower-left to upper-right gradient. */
 .wh-cultural{background:linear-gradient(to top right,color-mix(in srgb,#a45228 78%,#000),color-mix(in srgb,#a45228 82%,#fff))}
 .wh-natural{background:linear-gradient(to top right,color-mix(in srgb,#22694d 78%,#000),color-mix(in srgb,#22694d 82%,#fff))}
+
+/* Keep the basemap trigger inside the map, clear of the fullscreen control. */
+.wh-map-frame{position:relative}
+.wh-basemap-host{position:absolute;z-index:700;top:10px;left:10px;width:44px;height:44px}
+.wh-page .wh-basemap-host .atlas-basemap-control--icon{width:44px;min-width:44px;height:44px;box-sizing:border-box;padding:0}
+.wh-map-frame.is-fullscreen .wh-basemap-host{top:max(10px,env(safe-area-inset-top,0px));left:max(10px,env(safe-area-inset-left,0px))}
+@media(max-width:760px){.wh-basemap-host{top:10px;left:10px}.wh-map-frame.is-fullscreen .wh-basemap-host{top:max(10px,env(safe-area-inset-top,0px));left:max(10px,env(safe-area-inset-left,0px))}}

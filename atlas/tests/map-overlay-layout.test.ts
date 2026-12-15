@@ -51,10 +51,14 @@ describe('Atlas map inventory and shared overlay layout', () => {
     expect(pagesRoutes().filter(route => route.startsWith('places/'))).toHaveLength(47);
   });
 
-  it('places zoom on the left and the castle chooser to its right, with the list opening below', () => {
+  it('places compact castle chooser and basemap controls inside the map', () => {
     expect(castleTs).toContain("L.control.zoom({position:'topleft'})");
     expect(castleCss).toMatch(/\.castle-map \.leaflet-control-zoom\s*\{[^}]*margin:\s*10px/s);
-    expect(castleCss).toMatch(/\.castle-picker-slot\s*\{[^}]*top:\s*10px;[^}]*left:\s*52px/s);
+    expect(castleTs).toMatch(/<div class="castle-map-frame"><div class="castle-basemap-host">/);
+    expect(castleTs).toContain('class="castle-picker-toggle"');
+    expect(castleTs).toContain('<svg viewBox="0 0 32 24"');
+    expect(castleCss).toMatch(/\.castle-picker-slot\{left:10px;max-width:calc\(100% - 120px\)/);
+    expect(castleCss).toMatch(/\.castle-basemap-host\{position:absolute[^}]*left:60px/);
     expect(castleCss).toMatch(/\.castle-picker-panel\s*\{[^}]*top:\s*calc\(100% \+ 6px\);[^}]*left:\s*0/s);
     expect(castleTs).not.toMatch(/castle-picker[^`]*<input|<input[^`]*castle-picker/is);
     expect(castleCss).toContain('touch-action: pan-y');
@@ -64,14 +68,15 @@ describe('Atlas map inventory and shared overlay layout', () => {
     expect(prefectureCss).toMatch(/\.pa-toolbar\s*\{[^}]*top:\s*10px;[^}]*left:\s*10px/s);
     expect(prefectureCss).toMatch(/\.pa-toolbar>\.pa-picker\s*\{[^}]*margin-left:\s*42px/s);
     expect(prefectureCss).toMatch(/\.pa-actions \.pa-zoom\s*\{[^}]*top:\s*0;left:\s*0;[^}]*flex-direction:\s*column-reverse/s);
-    expect(mountainCss).toMatch(/\.mt-picker-slot\s*\{[^}]*top:\s*10px;[^}]*left:\s*52px/s);
+    expect(mountainCss).toMatch(/\.mt-picker-slot\s*\{[^}]*top:\s*10px;[^}]*left:\s*10px/s);
     expect(mountainCss).toMatch(/\.mt-picker-slot\s*\{[^}]*left:\s*10px/s);
+    expect(mountainCss).toMatch(/\.mt-basemap-host\s*\{[^}]*top:\s*10px;[^}]*left:\s*60px/s);
     expect(pickerCss).toMatch(/top:\s*calc\(100% \+ 6px\);/);
   });
 
   it('keeps mountain basemap controls outside the map overlay and gives OpenFreeMap a measurable pane', () => {
-    expect(mountainTs).toMatch(/<div class="mt-map-column"><div class="atlas-map-toolbar"><div class="mt-basemap-host"><\/div><\/div><div class="mt-map-frame">/);
-    expect(mountainTs).not.toMatch(/<div class="mt-map-frame"><div class="atlas-map-toolbar">/);
+    expect(mountainTs).toMatch(/<div class="mt-map-column"><div class="mt-map-frame"><div class="mt-basemap-host"><\/div>/);
+    expect(mountainTs).toContain('<div class="mt-picker-slot"><div class="mt-picker"></div></div>');
     expect(mountainTs).toContain("compact:true");
     expect(read('shared-basemap-control.ts')).toContain("select.setAttribute('aria-label', '選擇地圖底圖')");
     expect(read('shared-basemap-control.css')).toContain('.atlas-basemap-control--icon .atlas-basemap-icon-select');
@@ -83,6 +88,7 @@ describe('Atlas map inventory and shared overlay layout', () => {
     expect(openFreeMapTs).toContain('zoom:leafletMap.getZoom()+MAPLIBRE_ZOOM_OFFSET});');
     expect(mountainTs).toContain('zoomAnimation:false');
     expect(mountainTs).toContain('markerZoomAnimation:false');
+    expect(read('mountain-map-picker.ts')).toContain('className=\'pa-picker-toggle mt-picker-toggle\'');
     expect(openFreeMapTs).toContain("if(pane.parentElement!==mapContainer)mapContainer.appendChild(pane)");
     expect(openFreeMapTs).toContain("leafletMap.on('move zoom resize',sync)");
   });
@@ -91,6 +97,9 @@ describe('Atlas map inventory and shared overlay layout', () => {
     const heritageMapCss = read('heritage.css');
     expect(heritageMapCss).toMatch(/\.wh-map \.wh-marker\{[^}]*position:absolute[^}]*\}/);
     expect(heritageMapCss).not.toMatch(/\.wh-map \.wh-marker\{[^}]*position:relative[^}]*\}/);
+    expect(heritageTs).toMatch(/<div class="wh-map-frame"><div class="wh-basemap-host"><\/div>/);
+    expect(heritageTs).toContain("mountSharedBasemapControl(map,get<HTMLElement>('.wh-basemap-host'),{compact:true})");
+    expect(heritageMapCss).toContain('.wh-basemap-host{position:absolute');
   });
 
   it('hides plus/minus controls on phone widths across Leaflet and SVG maps, without a desktop hide rule', () => {

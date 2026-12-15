@@ -10,8 +10,9 @@ let nextId=0;
 /** In-map, keyboard-accessible listbox following the prefecture map picker pattern. */
 export function bindMountainPicker(host:HTMLElement,mountains:readonly JapaneseMountain[],onPick:(id:string)=>void):MountainPicker{
   const doc=host.ownerDocument,win=doc.defaultView;
-  const toggle=doc.createElement('button');toggle.type='button';toggle.className='pa-picker-toggle';toggle.textContent='選百名山';
-  toggle.setAttribute('aria-haspopup','listbox');toggle.setAttribute('aria-expanded','false');
+  const toggle=doc.createElement('button');toggle.type='button';toggle.className='pa-picker-toggle mt-picker-toggle';
+  toggle.innerHTML='<svg viewBox="0 0 32 24" aria-hidden="true"><path d="M2 21 11 5l6 9 4-5 9 12H2Z"/><path d="m2 21 8-4 6 2 6-3 8 5"/></svg>';
+  toggle.setAttribute('aria-label','選百名山');toggle.title='選百名山';toggle.setAttribute('aria-haspopup','listbox');toggle.setAttribute('aria-expanded','false');
   const panel=doc.createElement('div');panel.className='pa-picker-panel mt-picker-panel';panel.id=`mt-picker-panel-${++nextId}`;panel.setAttribute('role','group');panel.setAttribute('aria-label','日本百名山選單');panel.hidden=true;
   const searchLabel=doc.createElement('label');searchLabel.className='mt-picker-search';
   const search=doc.createElement('input');search.type='search';search.placeholder='搜尋山名或地區';search.autocomplete='off';search.setAttribute('aria-label','搜尋百名山');searchLabel.append(search);
@@ -86,7 +87,7 @@ export function bindMountainPicker(host:HTMLElement,mountains:readonly JapaneseM
   const observer=typeof ResizeObserver==='undefined'?null:new ResizeObserver(measure);const frame=host.closest('.mt-map-frame');if(frame)observer?.observe(frame);
   const byId=new Map(options.map(option=>[option.dataset.mountId!,option]));
   const api:MountainPicker={
-    setCurrent(id){if(destroyed)return;byId.get(current??'')?.setAttribute('aria-selected','false');current=id&&byId.has(id)?id:null;byId.get(current??'')?.setAttribute('aria-selected','true');const mountain=sorted.find(item=>item.id===current);toggle.textContent=mountain?.name??'選百名山';toggle.setAttribute('aria-label',mountain?`選百名山，目前選擇${mountain.name}`:'選百名山');},
+    setCurrent(id){if(destroyed)return;byId.get(current??'')?.setAttribute('aria-selected','false');current=id&&byId.has(id)?id:null;byId.get(current??'')?.setAttribute('aria-selected','true');const mountain=sorted.find(item=>item.id===current);toggle.setAttribute('aria-label',mountain?`選百名山，目前選擇${mountain.name}`:'選百名山');toggle.title=mountain?`選百名山：${mountain.name}`:'選百名山';},
     close(){close(panel.contains(doc.activeElement));},
     destroy(){if(destroyed)return;close(panel.contains(doc.activeElement));destroyed=true;observer?.disconnect();host.removeEventListener('click',click);host.removeEventListener('keydown',keydown);host.removeEventListener('pointerdown',stop);host.removeEventListener('focusout',focusout);search.removeEventListener('input',filter);panel.removeEventListener('wheel',wheel);panel.removeEventListener('touchstart',touchstart);panel.removeEventListener('touchmove',touchmove);doc.removeEventListener('pointerdown',outside,true);win?.removeEventListener('resize',measure);toggle.remove();panel.remove();host.classList.remove('pa-picker');}
   };

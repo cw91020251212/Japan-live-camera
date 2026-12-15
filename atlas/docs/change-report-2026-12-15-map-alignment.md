@@ -38,3 +38,20 @@ npm run build
 ## 發布狀態
 
 目前修正只存在本地工作副本，尚未 push 到 GitHub Pages；正式 GitHub push 仍因執行環境沒有 GitHub 登入認證而未完成。公開頁面因此仍可能載入舊版本，不能視為已發布。
+
+## 手機版地圖控制項版面修正
+
+本輪一併檢查百名山、名城／古城及世界遺產三種 Leaflet 地圖：
+
+- 百名山的選擇器改為 44px 山形 SVG 圖示按鈕，底圖按鈕移入地圖左上角，兩者並排；選擇清單使用內容所需寬度，避免右側大片空白。
+- 名城／古城的城名選擇器改為城山圖示按鈕，底圖控制項移入地圖 frame 並改為 icon-only，兩個控制項在左上角並排；全螢幕模式仍避開安全區及右上角全螢幕按鈕。
+- 世界遺產的底圖控制項由地圖上方 toolbar 移入地圖 frame，啟用共用 `compact:true` icon-only 模式，並加入手機及全螢幕安全區定位。
+- 歷史 SVG 地圖沒有同類底圖／地點浮動選擇器，因此保留年份時間軸與縮放工具；LIVE CAM 的底圖選擇仍是其既有 details 工具箱，不強行改成不相容的浮動按鈕。
+
+新增版面回歸測試確認名城與世界遺產的控制項結構、icon-only 樣式及無障礙標籤；指定的 4 個測試檔共 54 個測試全部通過，`npm run build` 亦成功。
+
+手機預覽：
+
+- `https://3000-i3mtnss5mfyynykmw2uaz-ac31fce0.sg1.manus.computer/mountains/`
+- `https://3000-i3mtnss5mfyynykmw2uaz-ac31fce0.sg1.manus.computer/castles/`
+- `https://3000-i3mtnss5mfyynykmw2uaz-ac31fce0.sg1.manus.computer/heritage/`
