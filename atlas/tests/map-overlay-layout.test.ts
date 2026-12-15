@@ -131,6 +131,8 @@ describe('Atlas map inventory and shared overlay layout', () => {
     expect(sharedMapCss).toContain('.mt-map-frame:not(:fullscreen):not(.mt-map-expanded)');
     expect(sharedMapCss).toContain('.hm-map-frame:not(.is-fullscreen)');
     expect(sharedMapCss).toContain('.pa-sheet:not(.is-fullscreen)');
+    expect(sharedMapCss).toContain('.wh-page,.mt-page,.hm-page { padding-inline:19px!important; }');
+    expect(sharedMapCss).toContain('margin-inline:0!important');
     expect(sharedMapCss).toContain('margin-inline:19px!important');
     expect(sharedMapCss).toContain('height:min(70dvh,680px)!important');
     expect(read('camera-basemap.ts')).toContain('camera-pref-gradient');

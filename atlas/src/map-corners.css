@@ -56,15 +56,15 @@
    reference: 19px viewport edge, 70dvh height capped at 680px. */
 @media (max-width: 760px) {
   .ma-map-page { height:auto!important; min-height:0!important; grid-template-rows:auto auto auto!important; }
-  .ma-map-stage:not(.is-fullscreen),
+  .ma-map-stage:not(.is-fullscreen) { margin-inline:19px!important; height:min(70dvh,680px)!important; min-height:420px!important; max-height:680px!important; }
+  .wh-page,.mt-page,.hm-page { padding-inline:19px!important; }
   .wh-map-frame:not(.is-fullscreen),
   .mt-map-frame:not(:fullscreen):not(.mt-map-expanded),
-  .hm-map-frame:not(.is-fullscreen) { margin-inline:19px!important; }
-  .ma-map-stage:not(.is-fullscreen) { height:min(70dvh,680px)!important; min-height:420px!important; max-height:680px!important; }
+  .hm-map-frame:not(.is-fullscreen) { margin-inline:0!important; }
   .wh-map { height:min(70dvh,680px)!important; min-height:420px!important; max-height:680px!important; }
   .mt-map { height:min(70dvh,680px)!important; min-height:420px!important; max-height:680px!important; }
   .hm-map-frame:not(.is-fullscreen) { height:min(70dvh,680px)!important; min-height:420px!important; max-height:680px!important; }
-  .pa-atlas { width:100%!important; }
-  .pa-sheet:not(.is-fullscreen) { height:min(70dvh,680px)!important; min-height:420px!important; max-height:680px!important; width:calc(100% - 38px)!important; margin-inline:19px!important; }
+  .pa-atlas { width:calc(100% - 38px)!important; }
+  .pa-sheet:not(.is-fullscreen) { height:min(70dvh,680px)!important; min-height:420px!important; max-height:680px!important; width:100%!important; margin-inline:0!important; }
   .castle-map { height:min(70dvh,680px)!important; min-height:420px!important; max-height:680px!important; }
 }
