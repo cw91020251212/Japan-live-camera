@@ -276,3 +276,11 @@ nested-base photo matching 修正已提交並推送至 `main`，commit `d34cd4eb
 变更文件：`src/map-page.css`、`src/map-corners.css`、六张地图的 DOM 轨道插入及对应 `tests/live-cam-maps.test.ts`、`tests/map-overlay-layout.test.ts`。LIVE CAM 与地图布局回归测试 **19 passed**；`npm run build`（包含 `tsc --noEmit` 及 Vite production build）通过；`git diff --check` 通过。完整 `npm test -- --run` 为 **1866 passed、16 failed、1 skipped**；失败集中在交接记录中已经存在的工具默认开合、YouTube poster、山岳 picker、地方资料及旧地图 contract，未归因于本轮触控轨道或 LIVE CAM CSS；本轮没有把完整回归报告成全通过。
 
 截至本节写入时尚未完成 commit、push、GitHub Pages workflow 及公开移动版核对；完成前不可视为已部署。
+
+## 2026-12-16 LIVE CAM 工具及全地图触控轨道已部署并公开核对完成
+
+修正已提交并推送至 `main`，commit `ad742f0`。GitHub Pages workflow `49747680088` 的 build 与 deploy jobs 均成功；workflow build 内的 `npm test`、production build 及 Pages URL 检查均通过。仅有 GitHub Actions 既有 Node.js 20 弃用提示，没有失败。
+
+公开 URL `https://cw91020251212.github.io/Japan-live-camera/atlas/` 使用 cache-busting 参数核对：主 CSS 已包含 `.atlas-map-scroll-rail`、`width:clamp(44px,16vw,72px)` 及 `touch-action:pan-y`；动态 `map-page-Q--ehtFg.css` 已包含 `.ma-map-page:has(.ma-toolbox[open])`，并将 LIVE CAM 底图、全屏、定位、Leaflet 缩放、attribution 及移动触控轨道设为 `visibility:hidden;pointer-events:none`。`/map/all` 路由返回预期 301，`/heritage/` 重试后 HTTP 200。
+
+公开版已确认本轮规则不是只存在本地；地图工具关闭时没有加入全局隐藏规则，全屏／expanded 状态仍按各地图 contract 隐藏轨道。完整本地 Vitest 的 16 个既有失败仍按上一节记录，没有把它们归因于本轮改动。
