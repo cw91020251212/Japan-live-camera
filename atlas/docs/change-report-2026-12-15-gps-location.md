@@ -134,3 +134,11 @@ Leaflet 五個地圖頁共用 `bindLeafletUserLocation`。歷史疆界與都道�
 上一版只把 `camera-basemap` 的簡化行政區圖層改為街道透明，但都道府縣頁載入成功後，`src/live-boundary.ts` 另外建立的 `.ma-county-boundary` 詳細縣界仍固定使用 `fill-opacity: 1`，因此街道圖內仍被淺綠色蓋住。今次在底圖控制器加入 `ma-camera-street-mode` 狀態，並以 CSS 將詳細縣界在道路／地名模式設為 `fill: none`；切換回都道府縣色塊模式時則自動恢復填色。白色 halo 及深色縣界線保留不變。
 
 驗證：街道／色塊切換的 2 個 camera basemap 測試通過；詳細福島縣界的 prefecture map 測試通過；`npm run build` 及 `git diff --check` 通過，只有既有大 chunk warning。沒有跳過本次修正必要驗證。
+
+## 2026-12-16 原創達摩吉祥物 SVG 圖標
+
+按要求參考達摩不倒翁的辨識元素重新繪製網站專用單色 SVG，沒有直接使用或描摹參考圖片資產。新 `daruma` 圖標以略扁圓外輪廓、兩隻圓眼、對稱捲鬍鬚笑臉及下方四條短線組成，沿用共用 `icon()` helper 的 `currentColor` 線條風格，適合 20px 主選單及 22px 首頁探索卡片。
+
+吉祥物入口只替換圖標，保留「吉祥物目錄」／「日本吉祥物目錄」文字、路由、active、`aria-current` 及原有互動行為；`icon()` 仍輸出 `aria-hidden="true"` 的 SVG。舊 `grid` helper 保留供其他用途，不影響既有圖標。
+
+驗證：將執行受影響首頁／主選單測試、`npm run build` 及 `git diff --check`；部署後再核對 GitHub Pages workflow、首頁及 `/mascots/` 公開頁面。
