@@ -398,3 +398,10 @@ nested-base photo matching 修正已提交並推送至 `main`，commit `d34cd4eb
 公开 URL `https://cw91020251212.github.io/Japan-live-camera/atlas/` 及 cache-busting `?v=20261217-final` 核对结果：根页、`/map/all/`、`/mountains/`、`/heritage/`、`/castles/`、`/prefecture-map/`、`/history/`、`/places/34/`、`/mascots/` 全部 HTTP **200**；9 页对应关键 DOM 均正常挂载，标题与移动版 DOM 抽检通过：DOM 数量分别约为 601、2643、1735、779、1909、620、1851、864、1033。六张地图的标记／SVG／历史疆界选择器均可在公开页面找到，说明并非只构建了本地版本。
 
 本节完成后，第二轮性能优化、GitHub 推送、Pages 构建部署及公开核对全部完成。
+
+
+## 2026-12-17 历史地图移动端首尾按钮遮挡修复
+
+移动端历史地图的 `.atlas-map-scroll-rail` 原本直接覆盖在 `.hm-map-frame` 全高区域，因 `z-index:650` 截获时间轴最左侧「幕末」和最右侧「五畿七道」按钮的触控。现在新增 `.hm-map-surface`，仅将左右滚动护栏、定位按钮及 SVG 地图放入画布层；时间轴和道路图例留在画布层外，避免触控层重叠。
+
+回归断言验证两个护栏位于 surface 内、时间轴位于 surface 外，并保留年份及道路视图交互。受影响的 `history-map.test.ts` **12/12 passed**；独立 Chromium 在 **393×852** 移动视口中确认两个按钮的文字命中区域位于按钮内部，点击后分别切换至「幕末六十八國」及「五畿七道」，道路滑杆正确 disabled。完整 atlas 回归为 **1868 passed、14 failed、1 skipped**；14 个失败为本轮前已记录的旧 contract／资料差异，与本修复无关。

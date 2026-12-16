@@ -11,6 +11,7 @@
 
 /* Keep the year controls docked to the map, including in fullscreen. */
 .hm-map-frame{display:flex;flex-direction:column;height:min(72vh,760px);min-height:540px}
+.hm-map-surface{position:relative;display:flex;flex:1 1 0;flex-direction:column;min-height:0}
 .hm-svg,.hm-map-frame.is-fullscreen .hm-svg{flex:1 1 0;min-height:0;height:0}
 .hm-timeline{flex:none;display:grid;grid-template-columns:1fr;gap:2px;margin:0;padding:7px 10px 5px;border:0;border-top:1px solid #c0d0c6;border-radius:0;background:#f2f5f1}
 .hm-year-buttons{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}

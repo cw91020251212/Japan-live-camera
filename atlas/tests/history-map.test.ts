@@ -61,6 +61,9 @@ describe('Japan historical map slices and five-capitals/seven-circuits overlay',
     expect(root.querySelector('.hm-roads')).not.toBeNull();
     expect(root.querySelector('.hm-heading h1')?.textContent).toContain('五畿七道');
     expect(root.querySelector('.hm-legend')?.textContent).toContain('舊國按各國分色');
+    const surface=root.querySelector<HTMLElement>('.hm-map-surface')!;
+    expect(surface.querySelectorAll('.atlas-map-scroll-rail')).toHaveLength(2);
+    expect(surface.contains(root.querySelector('.hm-timeline'))).toBe(false);
     expect(root.querySelectorAll('.hm-year-buttons button')).toHaveLength(7);
     expect(root.querySelector('[data-map-view="roads"]')?.getAttribute('aria-pressed')).toBe('false');
     expect(root.querySelector<HTMLElement>('.hm-roads')?.hidden).toBe(true);
