@@ -258,3 +258,11 @@ nested-base photo matching 修正已提交並推送至 `main`，commit `d34cd4eb
 同时压缩世界遗产地图移动版标题区域的垂直空白：页面顶部 padding 调整为 8px、标题下方保留 4px、标题区到筛选按钮的间距调整为 8px，地图本身高度及全屏功能不变。新增首页色彩 contract 及世界遗产标题间距 contract。
 
 验证：`tests/home-edition.test.ts` **6 passed**；地图布局回归测试通过；`npm run build`、`npm run build:pages`、`npm run test:pages` **11 passed**、`npm run verify:pages` **64 route URLs / 1356 asset-link requests** 及 `git diff --check` 均通过。下一步完成 commit、push、GitHub Pages workflow 及公开 CSS 核对后再视为已部署。
+
+## 2026-12-16 世界遗产地图左右页面滚动触摸轨道修正
+
+公开移动版检查发现，世界遗产地图左右边缘只剩很窄的边线，无法像名城及 LIVE CAM 地图一样从地图两侧拖动页面去查看下方目录。根因是世界遗产地图没有左右 `scroll-rail`，而 Pages 共用布局又让地图框接近屏幕边缘。
+
+`src/heritage-map.ts` 现在在地图框内加入左右两个 `.wh-map-scroll-rail`；`src/heritage.css` 在手机宽度为轨道提供 `clamp(36px,12vw,48px)` 的可触摸宽度及 `touch-action:pan-y`，允许手指上下拖动页面，同时不改变地图内部 Leaflet 拖动；进入全屏时轨道隐藏，避免遮挡全屏地图。新增 DOM 与 CSS contract，并同步更新旧 DOM contract。
+
+验证：世界遗产互动、地图布局及首页相关测试 **49 passed**；`npm run build`、`npm run build:pages`、`npm run test:pages` **11 passed**、`npm run verify:pages` **64 route URLs / 1356 asset-link requests** 及 `git diff --check` 均通过。待本节追加 commit、push、workflow 及公开 CSS 核对完成后视为已部署。

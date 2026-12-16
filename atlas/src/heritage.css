@@ -89,3 +89,12 @@ body.wh-detail-open{overflow:hidden!important;overscroll-behavior:none}
 .wh-heading{margin-bottom:8px}
 .wh-heading h1{margin-bottom:4px}
 @media(max-width:760px){.wh-page{padding-top:8px}}
+
+/* The map keeps usable side strips for vertical page scrolling on touch screens. */
+.wh-map-scroll-rail{display:none}
+@media(max-width:760px){
+  .wh-map-scroll-rail{position:absolute;z-index:650;top:0;bottom:0;display:block;width:clamp(36px,12vw,48px);touch-action:pan-y}
+  .wh-map-scroll-rail-left{left:0}
+  .wh-map-scroll-rail-right{right:0}
+  .wh-map-frame.is-fullscreen .wh-map-scroll-rail{display:none}
+}

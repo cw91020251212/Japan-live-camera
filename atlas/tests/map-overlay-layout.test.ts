@@ -113,11 +113,13 @@ describe('Atlas map inventory and shared overlay layout', () => {
     const heritageMapCss = read('heritage.css');
     expect(heritageMapCss).toMatch(/\.wh-map \.wh-marker\{[^}]*position:absolute[^}]*\}/);
     expect(heritageMapCss).not.toMatch(/\.wh-map \.wh-marker\{[^}]*position:relative[^}]*\}/);
-    expect(heritageTs).toMatch(/<div class="wh-map-frame"><div class="wh-basemap-host"><\/div>/);
+    expect(heritageTs).toMatch(/<div class="wh-map-frame"><div class="wh-map-scroll-rail wh-map-scroll-rail-left" aria-hidden="true"><\/div><div class="wh-map-scroll-rail wh-map-scroll-rail-right" aria-hidden="true"><\/div><div class="wh-basemap-host"><\/div>/);
     expect(heritageTs).toContain('<h1 id="wh-title">日本世界遺產地圖</h1></div></div>');
     expect(heritageTs).not.toContain('從地圖或文字目錄選遺產');
     expect(heritageTs).not.toContain('← 選都道府縣');
     expect(heritageTs).toContain("mountSharedBasemapControl(map,get<HTMLElement>('.wh-basemap-host'),{compact:true})");
+    expect(heritageTs).toContain('class="wh-map-scroll-rail wh-map-scroll-rail-left"');
+    expect(heritageTs).toContain('class="wh-map-scroll-rail wh-map-scroll-rail-right"');
     expect(heritageMapCss).toContain('.wh-basemap-host{position:absolute');
     expect(read('map-corners.css')).toContain('.wh-map { height:min(70dvh,680px)!important;');
     expect(heritageMapCss).toContain('.wh-filter-panel>summary::after');
@@ -125,6 +127,8 @@ describe('Atlas map inventory and shared overlay layout', () => {
     expect(heritageMapCss).toContain('.wh-page{padding-top:clamp(8px,1.5vw,18px)}');
     expect(heritageMapCss).toContain('.wh-heading{margin-bottom:8px}');
     expect(heritageMapCss).toContain('@media(max-width:760px){.wh-page{padding-top:8px}}');
+    expect(heritageMapCss).toContain('width:clamp(36px,12vw,48px);touch-action:pan-y');
+    expect(heritageMapCss).toContain('.wh-map-frame.is-fullscreen .wh-map-scroll-rail{display:none}');
   });
 
   it('hides plus/minus controls on phone widths across Leaflet and SVG maps, without a desktop hide rule', () => {
