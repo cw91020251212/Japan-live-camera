@@ -216,3 +216,12 @@ nested-base photo matching 修正已提交並推送至 `main`，commit `d34cd4eb
 公開 URL 核對結果：首頁、`/places/13/`、`/places/34/` 及東京五張與廣島三張本地 WebP 均 HTTP 200。以 cache-busting URL 讀取公開 DOM：東京 `.pf-tokyo-core-photo` 為 5，五張 `extra-13-*.webp` 均實際出現在核心卡片且沒有出現在普通 gallery；廣島 `.pf-hiroshima-history-photo .pf-extra-image` 為 3，三張 `extra-34-*.webp` 均實際出現在大久野島／吳市歷史核心卡片且沒有出現在普通 gallery。廣島公開 DOM 亦確認 6 個歷史 card、授權連結及大久野島、吳市軍港、戰艦大和、展示潛水艦文字存在。
 
 最終本地核驗：受影響測試、`npm run build`、`npm run build:pages`、`npm run test:pages`（11 passed）、`npm run verify:pages`（64 route URLs、1356 asset/link requests）及 `git diff --check` 均通過。完整 `npm test` 仍有 inherited branch 的 15 個既有失敗，集中於地圖工具／舊 selector／YouTube poster／地址 contract 等，沒有廣島或本次 nested-base 相片核對失敗；本輪未擴大修改不相關功能。
+
+
+## 2026-12-16 廣島同地點資料集中合併
+
+按公開頁面檢查發現，原有地方故事中的「大久野島戰爭遺跡」與新增核心區的大久野島／毒氣資料館被拆成前後兩處；新增的吳市軍港、戰艦大和及展示潛水艦亦屬同一個吳市海事脈絡，過度分卡。這次沒有只修單一標題，而是按實際地點重排：廣島核心歷史區由原本 6 張卡合併為 2 張，分別集中為「大久野島（兔仔島）：毒氣工廠、戰爭遺跡與和平教育」及「吳市軍港、吳海軍工廠與海事歷史」。
+
+大久野島卡合併舊文章的貯藏庫、砲台、發電所殘壁及建築內部禁止進入等資料，並保留毒氣資料館、官方戰爭遺構來源及原有 CC BY-SA 4.0 圖片。吳市卡集中軍港、吳海軍工廠、戰艦大和、1/10 模型、吳海自史料館及退役展示艦「秋潮」，並保留大和模型與秋潮兩張 CC BY-SA 4.0 圖片。舊地方故事資料及相片 attribution records 仍保留在資料目錄，但頁面不再於下方重複渲染已合併的大久野島文章。
+
+新增核心卡片支援多張本地相片及相關官方來源連結；東京現有核心卡片行為不變。受影響測試 `tests/prefecture-page.test.ts` 及 `tests/photo-credit-editorial.test.ts` 共 **109 passed**。`npm run build`、`npm run build:pages`、`npm run test:pages`（11 passed）、`npm run verify:pages`（64 route URLs、1356 asset/link requests）及 `git diff --check` 均通過。截至本節寫入時尚未 commit、push、GitHub Pages workflow 或公開 DOM 核對，不可視為已部署。

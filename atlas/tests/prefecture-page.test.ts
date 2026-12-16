@@ -183,18 +183,21 @@ describe('prefecture tourism page with one scoped camera destination', () => {
     expect(root.textContent).toContain('攝影出處');
   });
 
-  it('renders Hiroshima history with Okunoshima, Kure, Yamato and three credited local thumbnails', async () => {
+  it('groups Hiroshima history by locality with three credited local thumbnails', async () => {
     const actualProfiles = await vi.importActual<typeof import('../src/prefecture-profiles')>('../src/prefecture-profiles');
     sources.profile.mockImplementation(actualProfiles.getPrefectureProfile);
     window.history.replaceState({}, '', '/places/34');
     mountPrefecture(root, catalog(), hiroshima);
     expect(root.querySelector('#pf-hiroshima-history-title')?.textContent).toBe('廣島歷史：大久野島、吳市與海事記憶');
-    expect(root.querySelectorAll('.pf-hiroshima-history-item')).toHaveLength(6);
-    expect(root.textContent).toContain('大久野島（兔仔島）');
+    expect(root.querySelectorAll('.pf-hiroshima-history-item')).toHaveLength(2);
+    expect(root.textContent).toContain('大久野島（兔仔島）：毒氣工廠、戰爭遺跡與和平教育');
+    expect(root.textContent).toContain('貯藏庫、砲台與發電所遺跡');
+    expect(root.textContent).toContain('大久野島毒氣資料館');
     expect(root.textContent).toContain('秘密大量製造毒氣武器');
-    expect(root.textContent).toContain('吳市軍港與吳海軍工廠');
+    expect(root.textContent).toContain('吳市軍港、吳海軍工廠與海事歷史');
     expect(root.textContent).toContain('戰艦大和');
     expect(root.textContent).toContain('展示潛水艦');
+    expect(root.textContent).toContain('吳大和博物館：1/10 戰艦大和模型');
     expect(root.querySelectorAll('.pf-hiroshima-history-photo .pf-extra-image')).toHaveLength(3);
     expect(root.textContent).toContain('攝影出處');
     expect(root.querySelectorAll('.pf-hiroshima-history-photo a.pf-extra-license')).toHaveLength(3);

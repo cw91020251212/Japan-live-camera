@@ -26,7 +26,9 @@ import './journal-place.css';
 
 const CHAPTER_NAMES: Record<string, string> = { north: '北海道・東北', kanto: '關東', chubu: '中部', kansai: '關西', chugoku: '中國', shikoku: '四國', kyushu: '九州・沖繩' };
 
-const TOKYO_CORE: ReadonlyArray<{ name: string; description: string; url: string; photo?: string }> = [
+type CoreItem = { name: string; description: string; url: string; photo?: string; photos?: string[]; related?: Array<{ name: string; url: string }> };
+
+const TOKYO_CORE: ReadonlyArray<CoreItem> = [
   { name: '東京的前身：江戶與德川家康', description: '東京以前的城市名稱是江戶，不是近江。GO TOKYO 資料指出，德川家康在 1603 年於江戶建立幕府；1868 年明治維新後，江戶改稱東京並成為日本首都，今日城市仍保留大量江戶時代文化。', url: 'https://www.gotokyo.org/en/see-and-do/history/index.html' },
   { name: '新宿名稱的由來：內藤新宿宿場', description: '新宿不是單純因為「新的住宿」而得名：甲州街道由日本橋往甲府，原有高井戶宿距離較遠，後來在內藤氏交還幕府的屋敷地設置新宿場，因此稱為「內藤新宿」，成為今日新宿地名的起源。', url: 'https://www.city.shinjuku.lg.jp/kanko/file02_00002.html' },
   { name: '池袋與巢鴨監獄舊址', description: '豐島區官方資料記載，現今 Sunshine City 一帶曾先後是巢鴨監獄、巢鴨刑務所、東京拘置所及巢鴨 Prison 舊址，1978 年改建為複合商業設施；池袋則在鐵路開通後逐步發展成大型轉乘樞紐。', url: 'https://www.city.toshima.lg.jp/296/machizukuri/toshikekaku/kekan/1902271613.html' },
@@ -52,13 +54,9 @@ const TOKYO_CORE: ReadonlyArray<{ name: string; description: string; url: string
   { name: '東京鐵塔與晴空塔：廣播角色演變', description: '東京鐵塔仍保留廣播／通信及展望觀光功能；晴空塔啟用後承擔主要地上數碼廣播傳送，以更高位置改善市中心遮擋，不能簡化成東京鐵塔完全停止通信。', url: 'https://www.gov-online.go.jp/eng/publicity/book/hlj/html/202007/202007_02_en.html' },
 ];
 
-const HIROSHIMA_CORE: ReadonlyArray<{ name: string; description: string; url: string; photo?: string }> = [
-  { name: '大久野島（兔仔島）：毒氣工廠與和平教育', description: '大久野島位於竹原市，1902 年曾作芸予要塞；1929 年日本陸軍在島上設置毒氣工廠，因軍事機密一度從地圖上消失。戰後按聯軍指示進行破壞與消毒，島上毒氣資料館於 1988 年開館，保存受害歷史並作和平教育；今日島嶼屬瀨戶內海國立公園，並以約 700 隻以上野生兔子聞名。', url: 'https://www.pref.hiroshima.lg.jp/soshiki_file/tatemonogatari/page026.html', photo: '/photos/extra-34-okunoshima.webp' },
-  { name: '大久野島毒氣資料館', description: '竹原市官方觀光資料說明，大久野島曾秘密大量製造毒氣武器，令島被稱為「地圖消失的島」；毒氣資料館以實物、紀錄及和平學習傳承這段不能遺忘的歷史。', url: 'https://www.takeharakankou.jp/spot/7202/' },
-  { name: '吳市軍港與吳海軍工廠', description: '吳市是廣島縣另一個港灣城市；明治以後發展成日本重要軍港，吳海軍工廠從事軍艦建造、造船及相關工業，形成今日吳市的海事歷史脈絡。', url: 'https://www.city.kure.lg.jp/soshiki/67/m000050.html' },
-  { name: '戰艦大和：在吳建造的海軍歷史', description: '大和於昭和 16（1941）年由吳海軍工廠建造，全長 263 米、裝備 46 cm 主砲 9 門；現今大和博物館以 1/10 比例模型及資料介紹吳的造船技術與戰時歷史，模型不是實艦。', url: 'https://yamato-museum.com/%E5%A4%A7%E5%92%8C%E3%83%9F%E3%83%A5%E3%83%BC%E3%82%B8%E3%82%A2%E3%83%A0%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6/10%E5%88%86%E3%81%AE1%E6%88%A6%E8%89%A6%E3%80%8C%E5%A4%A7%E5%92%8C%E3%80%8D/', photo: '/photos/extra-34-yamato.webp' },
-  { name: '吳海自史料館與展示潛水艦', description: '吳海自史料館（JMSDF Kure Museum）展示海上自衛隊的掃雷及潛水艦相關歷史，館外可見退役展示艦「秋潮」（あきしお）；它是博物館展示艦，不應寫成現役潛艇。', url: 'https://www.city.kure.lg.jp/site/kure-japanheritage/nihonisan-bunkazai-yamato.html', photo: '/photos/extra-34-akishio.webp' },
-  { name: '廣島縣內位置區分', description: '大久野島在竹原市、靠近忠海港，官方資料所列船程約 15 分鐘；吳市則是另一個廣島縣港灣城市。兩地都在廣島縣，但不是同一個地方。', url: 'https://www.takeharakankou.jp/spot/7205/' },
+const HIROSHIMA_CORE: ReadonlyArray<CoreItem> = [
+  { name: '大久野島（兔仔島）：毒氣工廠、戰爭遺跡與和平教育', description: '大久野島位於竹原市，1902 年曾作芸予要塞；1929 年日本陸軍在島上秘密大量製造毒氣武器，因軍事機密一度從地圖上消失。島上仍留有貯藏庫、砲台與發電所遺跡，第二棧橋附近的發電所殘壁可從外側觀看，建築內部禁止進入。戰後按聯軍指示進行破壞與消毒，毒氣資料館於 1988 年開館，以實物、紀錄及和平學習傳承受害歷史；今日島嶼屬瀨戶內海國立公園，並以約 700 隻以上野生兔子聞名。', url: 'https://www.pref.hiroshima.lg.jp/soshiki_file/tatemonogatari/page026.html', photo: '/photos/extra-34-okunoshima.webp', related: [{ name: '大久野島毒氣資料館', url: 'https://www.takeharakankou.jp/spot/7202/' }, { name: '竹原市觀光協會・大久野島戰爭遺構', url: 'https://www.takeharakankou.jp/beginner/war-heritage-site-ohkunoshima/' }] },
+  { name: '吳市軍港、吳海軍工廠與海事歷史', description: '吳市是廣島縣另一個港灣城市；明治以後發展成重要軍港，吳海軍工廠從事軍艦建造、造船及相關工業。戰艦大和於昭和 16（1941）年由吳海軍工廠建造，全長 263 米、裝備 46 cm 主砲 9 門；今日大和博物館以 1/10 比例模型及資料介紹吳的造船技術與戰時歷史，模型不是實艦。吳海自史料館展示海上自衛隊掃雷及潛水艦相關歷史，館外可見退役展示艦「秋潮」（あきしお）；它是博物館展示艦，不是現役潛艇。大久野島在竹原市、靠近忠海港，吳市則是另一個廣島縣港灣城市，兩地不是同一個地方。', url: 'https://www.city.kure.lg.jp/soshiki/67/m000050.html', photos: ['/photos/extra-34-yamato.webp', '/photos/extra-34-akishio.webp'], related: [{ name: '吳大和博物館：1/10 戰艦大和模型', url: 'https://yamato-museum.com/%E5%A4%A7%E5%92%8C%E3%83%9F%E3%83%A5%E3%83%BC%E3%83%A0%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6/10%E5%88%86%E3%81%AE1%E6%88%A6%E8%89%A6%E3%80%8C%E5%A4%A7%E5%92%8C%E3%80%8D/' }, { name: '吳海自史料館與展示潛水艦', url: 'https://www.city.kure.lg.jp/site/kure-japanheritage/nihonisan-bunkazai-yamato.html' }, { name: '廣島縣內位置區分', url: 'https://www.takeharakankou.jp/spot/7205/' }] },
 ];
 
 function element<K extends keyof HTMLElementTagNameMap>(tag: K, className: string, text?: string): HTMLElementTagNameMap[K] {
@@ -132,7 +130,7 @@ export function mountPrefecture(root: HTMLElement, catalog: Catalog, pref: Prefe
   const corePhotoUrls = pref.code === '13'
     ? new Set(TOKYO_CORE.flatMap(item => item.photo ? [item.photo] : []))
     : pref.code === '34'
-      ? new Set(HIROSHIMA_CORE.flatMap(item => item.photo ? [item.photo] : []))
+      ? new Set(HIROSHIMA_CORE.flatMap(item => [item.photo, ...(item.photos ?? [])].filter((photo): photo is string => Boolean(photo))))
       : new Set<string>();
   const extraPhotos = allExtraPhotos.filter(photo => !Array.from(corePhotoUrls).some(requested => matchesLocalPhotoUrl(photo.url, requested)));
   const suppliedSights = getPrefectureSights(pref.code);
@@ -272,8 +270,10 @@ export function mountPrefecture(root: HTMLElement, catalog: Catalog, pref: Prefe
     for (const item of items) {
       const entry = element('article', isTokyo ? 'pf-tokyo-core-item' : 'pf-hiroshima-history-item');
       entry.append(externalLink(item.name, item.url, isTokyo ? 'pf-tokyo-core-link pf-external' : 'pf-hiroshima-history-link pf-external'));
-      const corePhoto = item.photo ? allExtraPhotos.find(photo => matchesLocalPhotoUrl(photo.url, item.photo!)) : undefined;
-      if (corePhoto) {
+      const requestedPhotos = [item.photo, ...(item.photos ?? [])].filter((photo): photo is string => Boolean(photo));
+      for (const requestedPhoto of requestedPhotos) {
+        const corePhoto = allExtraPhotos.find(photo => matchesLocalPhotoUrl(photo.url, requestedPhoto));
+        if (!corePhoto) continue;
         const figure = createExtraPhoto(corePhoto);
         figure.classList.add(isTokyo ? 'pf-tokyo-core-photo' : 'pf-hiroshima-history-photo');
         const caption = figure.querySelector('figcaption');
@@ -282,6 +282,15 @@ export function mountPrefecture(root: HTMLElement, catalog: Catalog, pref: Prefe
         entry.append(figure);
       }
       entry.append(element('p', isTokyo ? 'pf-tokyo-core-description' : 'pf-hiroshima-history-description', item.description));
+      if (item.related?.length) {
+        const sources = element('p', 'pf-hiroshima-history-sources');
+        sources.append('相關官方資料：');
+        item.related.forEach((related, index) => {
+          if (index) sources.append(' · ');
+          sources.append(externalLink(related.name, related.url, 'pf-external'));
+        });
+        entry.append(sources);
+      }
       list.append(entry);
     }
     core.append(list);
@@ -420,6 +429,12 @@ export function mountPrefecture(root: HTMLElement, catalog: Catalog, pref: Prefe
     }
     const localGuide = createLocalGuide(pref, existingSources);
     if (localGuide) {
+      // The Okunoshima war-ruins article is now merged into the Hiroshima
+      // core locality card; keep its source/photo data, but do not render a
+      // second copy later in the page.
+      if (pref.code === '34') {
+        localGuide.querySelector('[aria-label="大久野島戰爭遺跡"]')?.remove();
+      }
       appendMascotStoryShortcuts(shortcuts, localGuide);
       // Shared URLs outlive replaced or withdrawn portraits. Keep this retired
       // Gifu photo fragment on the real athlete article, even for external-only photos.
