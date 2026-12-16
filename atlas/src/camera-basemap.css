@@ -30,6 +30,7 @@
 }
 .ma-prefecture-labels.is-large .ma-prefecture-label { font-size: 24px; }
 .ma-prefecture-label.is-selected { color: #005d61; font-weight: 750; }
+.ma-camera-basemap.ma-camera-street-mode .ma-county-boundary { fill: none !important; }
 .ma-prefecture-labels[hidden], .ma-prefecture-label[hidden] { display: none !important; }
 @media (forced-colors: active) {
   .leaflet-container.ma-camera-basemap { background: Canvas; }

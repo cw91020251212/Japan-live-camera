@@ -63,6 +63,7 @@ export function mountCameraBasemap(map:L.Map,selectedCode:string|undefined,large
   const hadBackground = container.classList.contains('ma-camera-basemap');
   container.classList.add('ma-camera-basemap');
   let mapStyle:'streets'|'minimal'|'prefectures'=options.streetTiles?'streets':'prefectures';
+  container.classList.toggle('ma-camera-street-mode',mapStyle!=='prefectures');
   let streetLayer: L.TileLayer | null = mapStyle==='streets' ? L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{
     maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
   }).addTo(map) : null;
@@ -179,6 +180,7 @@ export function mountCameraBasemap(map:L.Map,selectedCode:string|undefined,large
     setMapStyle(v){
       if(destroyed || mapStyle===v)return;
       mapStyle=v;
+      container.classList.toggle('ma-camera-street-mode',mapStyle!=='prefectures');
       if(mapStyle==='streets'){
         openFreeMap?.destroy();openFreeMap=null;
         streetLayer ??= L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{

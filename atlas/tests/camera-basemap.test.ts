@@ -68,6 +68,7 @@ describe('synchronous vector camera basemap',()=>{
   it('can mount attributed OpenStreetMap streets with visible boundaries and no opaque geography fill',()=>{
     centerMiyazaki();const tiles=vi.spyOn(L,'tileLayer');
     basemap=mountCameraBasemap(map,'45',false,{streetTiles:true});
+    expect(container.classList.contains('ma-camera-street-mode')).toBe(true);
     expect(tiles).toHaveBeenCalledWith('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',expect.objectContaining({
       maxZoom:19,attribution:expect.stringContaining('OpenStreetMap'),
     }));
@@ -87,11 +88,13 @@ describe('synchronous vector camera basemap',()=>{
     expect(container.querySelector('[data-camera-code="44"]')?.getAttribute('fill-opacity')).toBe('0');
     basemap.setStreetTiles(false);
     expect(map.getCenter()).toEqual(before);expect(map.getZoom()).toBe(zoom);
+    expect(container.classList.contains('ma-camera-street-mode')).toBe(false);
     expect(container.querySelectorAll('.ma-camera-land')).toHaveLength(47);
     expect(container.querySelector('[data-camera-code="44"]')?.getAttribute('fill-opacity')).toBe('1');
     basemap.setStreetTiles(true);
     expect(tiles).toHaveBeenCalledTimes(1);
     expect(container.querySelector('[data-camera-code="44"]')?.getAttribute('fill-opacity')).toBe('0');
+    expect(container.classList.contains('ma-camera-street-mode')).toBe(true);
   });
   it('shows useful default Miyazaki names even without any camera layers',()=>{
     centerMiyazaki();basemap=mountCameraBasemap(map,'45',false);

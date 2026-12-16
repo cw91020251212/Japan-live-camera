@@ -128,3 +128,9 @@ Leaflet 五個地圖頁共用 `bindLeafletUserLocation`。歷史疆界與都道�
 更新 camera basemap 測試，確認街道模式兩個行政區的 `fill-opacity` 為 `0`、邊界仍存在；切換至都道府縣色塊模式仍維持 `fill-opacity: 1`，且地圖中心及縮放不變。
 
 驗證：直接受影響的 2 個 camera basemap 測試通過；`npm run build` 通過（只有既有大 chunk warning）；`git diff --check` 通過。整組相關測試另有 3 個既有 UI／漸變契約失敗，與本次街道透明填色修改無關，未修改其不相關行為。
+
+## 2026-12-16 都道府縣詳細縣界填色修正
+
+上一版只把 `camera-basemap` 的簡化行政區圖層改為街道透明，但都道府縣頁載入成功後，`src/live-boundary.ts` 另外建立的 `.ma-county-boundary` 詳細縣界仍固定使用 `fill-opacity: 1`，因此街道圖內仍被淺綠色蓋住。今次在底圖控制器加入 `ma-camera-street-mode` 狀態，並以 CSS 將詳細縣界在道路／地名模式設為 `fill: none`；切換回都道府縣色塊模式時則自動恢復填色。白色 halo 及深色縣界線保留不變。
+
+驗證：街道／色塊切換的 2 個 camera basemap 測試通過；詳細福島縣界的 prefecture map 測試通過；`npm run build` 及 `git diff --check` 通過，只有既有大 chunk warning。沒有跳過本次修正必要驗證。
