@@ -243,9 +243,8 @@ export function mountJapaneseMountains(root:HTMLElement,params:URLSearchParams,d
     if(snapshot){
       window.requestAnimationFrame(()=>window.requestAnimationFrame(()=>{
         if(!map.getContainer().isConnected)return;
-        const mountain=data.find(item=>item.id===snapshot.mountainId);
         map.closePopup();
-        if(mountain)map.setView([mountain.latitude,mountain.longitude],snapshot.zoom,{animate:false});
+        map.setView(snapshot.center,snapshot.zoom,{animate:false});
         if(window.matchMedia('(max-width:760px)').matches)mapFrame.scrollIntoView({block:'center',behavior:'smooth'});
         else window.scrollTo(snapshot.x,snapshot.y);
         paintSelection();refreshMountainLabels();
@@ -253,11 +252,17 @@ export function mountJapaneseMountains(root:HTMLElement,params:URLSearchParams,d
     }
     get<HTMLElement>('.mt-map').focus({preventScroll:true});
   }
-  dialogClose.addEventListener('click',closeDetailDialog);
-  dialog.addEventListener('click',event=>{if(event.target===dialog)closeDetailDialog();});
+  const clearDialogHistory=()=>{
+    if(!history.state?.mountainDialog)return;
+    const next={...history.state};delete next.mountainDialog;
+    history.replaceState(next,'',location.href);
+  };
+  const dismissDialog=()=>{clearDialogHistory();closeDetailDialog();};
+  dialogClose.addEventListener('click',dismissDialog);
+  dialog.addEventListener('click',event=>{if(event.target===dialog)dismissDialog();});
   const onDialogKey=(event:KeyboardEvent)=>{
     if(dialog.hidden||event.defaultPrevented)return;
-    if(event.key==='Escape'){event.preventDefault();closeDetailDialog();}
+    if(event.key==='Escape'){event.preventDefault();dismissDialog();}
     else if(event.key==='Tab'){
       const focusables=Array.from(dialog.querySelectorAll<HTMLElement>('button,a[href],input,select,[tabindex]:not([tabindex="-1"])')).filter(el=>!el.hasAttribute('disabled'));
       if(!focusables.length)return;
@@ -267,13 +272,19 @@ export function mountJapaneseMountains(root:HTMLElement,params:URLSearchParams,d
     }
   };
   document.addEventListener('keydown',onDialogKey);
-  function openDetailDialog(mountain:JapaneseMountain,trigger:HTMLElement){
+  function openDetailDialog(mountain:JapaneseMountain,trigger:HTMLElement,recordHistory=true){
     const center=map.getCenter();dialogSnapshot={center:L.latLng(center.lat,center.lng),zoom:map.getZoom(),x:window.scrollX,y:window.scrollY,returnFocus:trigger,mountainId:mountain.id};
+    if(recordHistory)history.pushState({...history.state,mountainDialog:mountain.id},'',location.href);
     renderDetail(mountain,dialogDetail);dialog.hidden=false;document.body.classList.add('mt-mountain-detail-open');
     dialog.querySelector<HTMLElement>('.mt-detail-title')?.focus({preventScroll:true});
   }
   function locateMountain(mountain:JapaneseMountain,fromDialog=false){
-    if(fromDialog&&!dialog.hidden){closeDetailDialog();return;}
+    if(fromDialog&&!dialog.hidden){
+      closeDetailDialog();
+      const next={...history.state};delete next.mountainDialog;next.mountainMap=mountain.id;
+      history.pushState(next,'',location.href);
+      return;
+    }
     map.setView([mountain.latitude,mountain.longitude],Math.max(map.getZoom(),9),{animate:false});
     markers.get(mountain.id)?.openPopup();
     paintSelection();refreshMountainLabels();
@@ -281,6 +292,14 @@ export function mountJapaneseMountains(root:HTMLElement,params:URLSearchParams,d
     if(window.matchMedia('(max-width:760px)').matches)mapFrame.scrollIntoView({block:'start',behavior:'smooth'});
     mapElement.focus({preventScroll:true});
   }
+  const onMountainHistory=()=>{
+    const mountainId=history.state?.mountainDialog;
+    const mountain=typeof mountainId==='string'?data.find(item=>item.id===mountainId):undefined;
+    if(mountain){
+      if(dialog.hidden)openDetailDialog(mountain,get<HTMLElement>('.mt-map'),false);
+    }else if(!dialog.hidden)closeDetailDialog();
+  };
+  window.addEventListener('popstate',onMountainHistory);
   function choose(mountain:JapaneseMountain,source:'list'|'marker',focus:boolean){
     selected=mountain;
     if(!markers.has(mountain.id)){query='';search.value='';area='全部區域';areaSelect.value=area;render();}
@@ -341,5 +360,5 @@ export function mountJapaneseMountains(root:HTMLElement,params:URLSearchParams,d
     if(!observedInitialResize){observedInitialResize=true;return;}
     map.invalidateSize({pan:false});
   }):undefined;
-  resize?.observe(get('.mt-map'));mounted.set(root,()=>{unbindMapOverlayDismissal();unbindUserLocation();if(labelFrame)cancelAnimationFrame(labelFrame);resize?.disconnect();picker?.destroy();mapFrame.removeEventListener('click',onPopupDetailClick,true);mapFrame.removeEventListener('click',onPopupCloseButton,true);document.body.classList.remove('mt-mountain-detail-open');document.removeEventListener('fullscreenchange',onFullscreenChange);document.removeEventListener('keydown',onFullscreenKey);document.removeEventListener('keydown',onDialogKey);if(mapFrame.classList.contains('mt-map-expanded'))setFallbackFullscreen(false);basemap.destroy();map.remove();});
+  resize?.observe(get('.mt-map'));mounted.set(root,()=>{unbindMapOverlayDismissal();unbindUserLocation();if(labelFrame)cancelAnimationFrame(labelFrame);resize?.disconnect();picker?.destroy();mapFrame.removeEventListener('click',onPopupDetailClick,true);mapFrame.removeEventListener('click',onPopupCloseButton,true);document.body.classList.remove('mt-mountain-detail-open');document.removeEventListener('fullscreenchange',onFullscreenChange);document.removeEventListener('keydown',onFullscreenKey);document.removeEventListener('keydown',onDialogKey);window.removeEventListener('popstate',onMountainHistory);if(mapFrame.classList.contains('mt-map-expanded'))setFallbackFullscreen(false);basemap.destroy();map.remove();});
 }

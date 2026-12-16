@@ -41,12 +41,11 @@ describe('mountain marker two-step details UX',()=>{
     expect(css).toContain('body.mt-mountain-detail-open{overflow:hidden!important');
   });
 
-  it('centers the same mountain, restores zoom and does not reopen the popup on close',()=>{
+  it('restores the saved map center and zoom without reopening the popup on close',()=>{
     expect(source).toContain('center:L.latLng(center.lat,center.lng)');
     expect(source).toContain('zoom:map.getZoom(),x:window.scrollX,y:window.scrollY');
-    expect(source).toContain('data.find(item=>item.id===snapshot.mountainId)');
     expect(source).toContain('map.closePopup()');
-    expect(source).toContain('map.setView([mountain.latitude,mountain.longitude],snapshot.zoom,{animate:false})');
+    expect(source).toContain('map.setView(snapshot.center,snapshot.zoom,{animate:false})');
     expect(source).toContain('paintSelection();refreshMountainLabels()');
     expect(source).toContain('window.requestAnimationFrame(()=>window.requestAnimationFrame(');
     expect(source).toContain('if(!map.getContainer().isConnected)return');

@@ -417,3 +417,16 @@ nested-base photo matching 修正已提交並推送至 `main`，commit `d34cd4eb
 部分景物照片使用 `<dialog>` 全屏视窗时，遮罩点击可以较快关闭，但右上角关闭按钮缺少 `touch-action: manipulation`，移动浏览器可能延迟派发点击。现为 `.photo-lightbox-close` 加入即时触控声明；关闭逻辑、Escape 及焦点恢复保持不变。
 
 照片视窗行为及样式测试 **10/10 passed**。
+
+
+## 2026-12-17 山峰资料视窗 Back 返回位置修复
+
+修复日本百名山页面从山峰资料视窗进入「在本页地图定位」后按浏览器 Back 会跳出当前页面、回到默认地图或错误位置的问题。根因是详情关闭时虽然保存了 `dialogSnapshot`，却仍以所选山峰坐标覆盖原地图中心；同时资料视窗与定位后的地图状态没有写入浏览器历史。
+
+本次调整包括：
+- `closeDetailDialog()` 改为使用 `snapshot.center` 与 `snapshot.zoom` 恢复打开资料前的地图中心和缩放，并继续恢复移动端地图框位置、桌面页面滚动位置、焦点及选中状态。
+- 资料视窗打开时记录 `mountainDialog` 历史状态；从资料视窗点击「在本页地图定位」后记录 `mountainMap` 状态。
+- 新增 `popstate` 恢复逻辑：定位后按 Back 会重新打开刚才的山峰资料视窗；直接关闭、Escape 或遮罩关闭则保持即时关闭，不污染后续历史。
+- `mountain-map-selection.test.ts` 新增 Back 回归测试，详情关闭及定位恢复断言改为验证原始中心；详情 contract 测试同步锁定 `snapshot.center` 恢复行为。
+
+验证：山峰选择与资料行为测试 **22/22 passed**；山峰详情 contract 测试 **4/4 passed**；`git diff --check` 已通过。待完成 atlas build、Pages 构建／部署及公开线上核对。
