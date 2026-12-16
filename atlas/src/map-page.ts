@@ -824,7 +824,7 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
     if(!map||!selected)return;
     map.closePopup();map.setView([selected.latitude,selected.longitude],map.getZoom(),{animate:false});
   }
-  const onPopupCloseButton=(event:MouseEvent)=>{const target=event.target;if(!(target instanceof Element)||!target.closest('.leaflet-popup-close-button'))return;event.preventDefault();window.requestAnimationFrame(recenterSelectedCamera);};
+  const onPopupCloseButton=(event:MouseEvent)=>{const target=event.target;if(!(target instanceof Element)||!target.closest('.leaflet-popup-close-button'))return;event.preventDefault();event.stopPropagation();map?.closePopup();window.requestAnimationFrame(recenterSelectedCamera);};
   mapElement.addEventListener('click',onPopupCloseButton,true);
   function returnToCameraPin(camera:Camera):void{
     if(!map)return;

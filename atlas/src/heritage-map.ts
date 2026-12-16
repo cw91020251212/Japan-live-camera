@@ -295,7 +295,7 @@ export function mountHeritage(root:HTMLElement,params:URLSearchParams,data:Herit
   get<HTMLButtonElement>('.wh-reset').addEventListener('click',national);
   const recenterSelectedPlace=()=>{if(!selected||!selectedPlace)return;map.closePopup();map.setView([selectedPlace.lat,selectedPlace.lon],map.getZoom(),{animate:false});};
   const mapElement=get<HTMLElement>('.wh-map');
-  const onPopupCloseButton=(event:MouseEvent)=>{const target=event.target;if(!(target instanceof Element)||!target.closest('.leaflet-popup-close-button'))return;event.preventDefault();window.requestAnimationFrame(recenterSelectedPlace);};
+  const onPopupCloseButton=(event:MouseEvent)=>{const target=event.target;if(!(target instanceof Element)||!target.closest('.leaflet-popup-close-button'))return;event.preventDefault();event.stopPropagation();map.closePopup();window.requestAnimationFrame(recenterSelectedPlace);};
   mapElement.addEventListener('click',onPopupCloseButton,true);
   map.on('click',recenterSelectedPlace);
   map.on('zoomend moveend',refreshPlaceLabels);

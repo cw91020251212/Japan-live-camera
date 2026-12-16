@@ -73,7 +73,7 @@ export function mountCastleMap(host:HTMLElement,castles:readonly CastleRecord[],
     const coordinates=locationCoordinates(getPlaceLocationFromData(`castle:${selected.id}`,selected.name,CASTLE_LOCATIONS),selected.coordinates);
     map.closePopup();map.setView([coordinates[0],coordinates[1]],map.getZoom(),{animate:false});
   };
-  const onPopupCloseButton=(event:MouseEvent)=>{const target=event.target;if(!(target instanceof Element)||!target.closest('.leaflet-popup-close-button'))return;event.preventDefault();window.requestAnimationFrame(recenterSelectedCastle);};
+  const onPopupCloseButton=(event:MouseEvent)=>{const target=event.target;if(!(target instanceof Element)||!target.closest('.leaflet-popup-close-button'))return;event.preventDefault();event.stopPropagation();map.closePopup();window.requestAnimationFrame(recenterSelectedCastle);};
   host.addEventListener('click',onPopupCloseButton,true);
   const onPopupDetailClick=(event:MouseEvent)=>{
     const target=event.target;

@@ -84,7 +84,8 @@ export function mountSharedBasemapControl(
   if (prefectureNamesPane) {
     prefectureNamesPane.style.zIndex = '430';
     prefectureNamesPane.style.pointerEvents = 'none';
-    prefectureNamesPane.append(prefectureNameHost);
+    if (typeof prefectureNamesPane.append === 'function') prefectureNamesPane.append(prefectureNameHost);
+    else prefectureNamesPane.appendChild?.(prefectureNameHost);
   }
   let prefectureNameElements: Array<{element: HTMLSpanElement; anchor: L.LatLng}> = [];
   const ensurePrefectureNames = (land: LandData) => {

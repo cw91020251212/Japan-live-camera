@@ -185,7 +185,7 @@ export function mountJapaneseMountains(root:HTMLElement,params:URLSearchParams,d
   });
   document.addEventListener('fullscreenchange',onFullscreenChange);document.addEventListener('keydown',onFullscreenKey);
   const recenterSelectedMountain=()=>{if(!selected)return;map.closePopup();map.setView([selected.latitude,selected.longitude],map.getZoom(),{animate:false});};
-  const onPopupCloseButton=(event:MouseEvent)=>{const target=event.target;if(!(target instanceof Element)||!target.closest('.leaflet-popup-close-button'))return;event.preventDefault();window.requestAnimationFrame(recenterSelectedMountain);};
+  const onPopupCloseButton=(event:MouseEvent)=>{const target=event.target;if(!(target instanceof Element)||!target.closest('.leaflet-popup-close-button'))return;event.preventDefault();event.stopPropagation();map.closePopup();window.requestAnimationFrame(recenterSelectedMountain);};
   mapFrame.addEventListener('click',onPopupCloseButton,true);
   map.on('click',recenterSelectedMountain);
   map.on('zoomend',refreshMountainLabels);
