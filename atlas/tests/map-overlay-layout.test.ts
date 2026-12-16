@@ -122,6 +122,9 @@ describe('Atlas map inventory and shared overlay layout', () => {
     expect(read('map-corners.css')).toContain('.wh-map { height:min(70dvh,680px)!important;');
     expect(heritageMapCss).toContain('.wh-filter-panel>summary::after');
     expect(heritageMapCss).toContain('content:"▾"');
+    expect(heritageMapCss).toContain('.wh-page{padding-top:clamp(8px,1.5vw,18px)}');
+    expect(heritageMapCss).toContain('.wh-heading{margin-bottom:8px}');
+    expect(heritageMapCss).toContain('@media(max-width:760px){.wh-page{padding-top:8px}}');
   });
 
   it('hides plus/minus controls on phone widths across Leaflet and SVG maps, without a desktop hide rule', () => {

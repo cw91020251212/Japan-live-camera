@@ -250,3 +250,11 @@ nested-base photo matching 修正已提交並推送至 `main`，commit `d34cd4eb
 公开 URL `https://cw91020251212.github.io/Japan-live-camera/atlas/` 以 cache-busting 参数核对成功。公开 HTML 使用 `assets/user-location-CST9hga3.css`，其中实际包含 `.castle-map-frame.is-fullscreen .castle-user-location`、`.mt-map-frame:fullscreen .mt-user-location` 及 `top:max(10px,env(safe-area-inset-top,0px))`，确认本次规则已部署到公开 CSS，而不是只存在本地构建目录。
 
 最终验证：地图布局 contract **7 passed**；production build、Pages build、`tests/github-pages.test.ts` **11 passed**、Pages verify **64 route URLs / 1356 asset-link requests**、`git diff --check` 及公开 CSS 核对均通过。完整本地 Vitest 在本次会话长时间运行后被超时中止，部分结果显示既有失败集中于山岳选单、历史资料及旧 contract；GitHub Actions 的完整 `npm test` build job 已成功，因此没有将本地中止误报为完整本地通过。
+
+## 2026-12-16 首页 LIVE CAM 黄色强调与世界遗产标题间距压缩
+
+按最新界面反馈，首页「LIVE CAM 全國鏡頭地圖」入口中的摄像机图标及 `LIVE CAM` 英文标签改为黄色 `#f4d35e`，按钮背景、全国镜头地图文字及入口功能保持不变；样式限定在首页 `.home-map-entry`，不会影响其他页面的 LIVE CAM 文字。
+
+同时压缩世界遗产地图移动版标题区域的垂直空白：页面顶部 padding 调整为 8px、标题下方保留 4px、标题区到筛选按钮的间距调整为 8px，地图本身高度及全屏功能不变。新增首页色彩 contract 及世界遗产标题间距 contract。
+
+验证：`tests/home-edition.test.ts` **6 passed**；地图布局回归测试通过；`npm run build`、`npm run build:pages`、`npm run test:pages` **11 passed**、`npm run verify:pages` **64 route URLs / 1356 asset-link requests** 及 `git diff --check` 均通过。下一步完成 commit、push、GitHub Pages workflow 及公开 CSS 核对后再视为已部署。

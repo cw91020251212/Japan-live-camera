@@ -55,6 +55,8 @@ describe('photo-first homepage edition', () => {
     expect(readingCss).toContain('.home-main .spot-search > svg');
     expect(css).toContain('flex-wrap: nowrap;');
     expect(css).toContain('align-items: baseline;');
+    expect(css).toContain('.home-map-entry > svg');
+    expect(css).toContain('.live-cam-label { color: #f4d35e; }');
     expect(css).toContain('border-bottom: 1px solid currentColor;');
     expect(css).toContain('text-decoration: none;');
     expect(root.querySelector('.home-camera-search label')?.getAttribute('for')).toBe('spot');

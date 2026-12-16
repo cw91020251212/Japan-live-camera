@@ -120,6 +120,8 @@
   max-width: 100%;
   text-decoration: none;
 }
+.home-main .hero-inner .home-start .home-map-entry > svg,
+.home-main .hero-inner .home-start .home-map-entry .live-cam-label { color: #f4d35e; }
 .home-main .hero-inner .home-start .home-map-entry-label {
   display: inline-flex;
   align-items: baseline;

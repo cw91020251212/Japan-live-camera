@@ -83,3 +83,9 @@ body.wh-detail-open{overflow:hidden!important;overscroll-behavior:none}
 .wh-page .wh-basemap-host .atlas-basemap-control--icon{width:44px;min-width:44px;height:44px;box-sizing:border-box;padding:0}
 .wh-map-frame.is-fullscreen .wh-basemap-host{top:max(10px,env(safe-area-inset-top,0px));left:max(10px,env(safe-area-inset-left,0px))}
 @media(max-width:760px){.wh-basemap-host{top:10px;left:10px}.wh-map-frame.is-fullscreen .wh-basemap-host{top:max(10px,env(safe-area-inset-top,0px));left:max(10px,env(safe-area-inset-left,0px))}}
+
+/* Keep the mobile title and filter trigger close together without shrinking the map. */
+.wh-page{padding-top:clamp(8px,1.5vw,18px)}
+.wh-heading{margin-bottom:8px}
+.wh-heading h1{margin-bottom:4px}
+@media(max-width:760px){.wh-page{padding-top:8px}}
