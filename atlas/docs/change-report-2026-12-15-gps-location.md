@@ -207,3 +207,12 @@ Leaflet 五個地圖頁共用 `bindLeafletUserLocation`。歷史疆界與都道�
 部署後以公開廣島頁 DOM 核對時發現：Tokyo／Hiroshima core item 的 `photo` 是 Vite build 會改寫成 `/Japan-live-camera/atlas/photos/...` 的 local literal，而 `extra-photos.json` record 保留 `/photos/...`；原本以字串直接比較，導致 core card 找不到相片，新增圖片被錯誤留在普通 gallery。這個問題在 root-base 的 jsdom 測試不會出現，但在 GitHub Pages nested base 會出現，屬於部署後才揭示的 integration bug。
 
 `src/prefecture-page.ts` 現已加入共用 `matchesLocalPhotoUrl()`，同時接受原始 local photo URL 及 Vite nested base URL；Tokyo 五張核心相片及 Hiroshima 三張歷史相片都會按核心卡顯示，並從普通 gallery 排除重複。已重新通過地方頁／photo credit 受影響測試、production build、Pages build、Pages verify 及 diff check；修正尚待 commit、push、workflow 及公開 DOM 第二次核對，寫入本節時不可視為已部署。
+
+
+## 2026-12-16 公開版核對完成：核心縮圖已恢復
+
+nested-base photo matching 修正已提交並推送至 `main`，commit `d34cd4eb3be91e3cd9f85ffcc85fd5d0197d9546`。GitHub Pages workflow `49712030053` 的 build 及 deploy jobs 均成功；workflow 同時完成專案頁面 URL 檢查。
+
+公開 URL 核對結果：首頁、`/places/13/`、`/places/34/` 及東京五張與廣島三張本地 WebP 均 HTTP 200。以 cache-busting URL 讀取公開 DOM：東京 `.pf-tokyo-core-photo` 為 5，五張 `extra-13-*.webp` 均實際出現在核心卡片且沒有出現在普通 gallery；廣島 `.pf-hiroshima-history-photo .pf-extra-image` 為 3，三張 `extra-34-*.webp` 均實際出現在大久野島／吳市歷史核心卡片且沒有出現在普通 gallery。廣島公開 DOM 亦確認 6 個歷史 card、授權連結及大久野島、吳市軍港、戰艦大和、展示潛水艦文字存在。
+
+最終本地核驗：受影響測試、`npm run build`、`npm run build:pages`、`npm run test:pages`（11 passed）、`npm run verify:pages`（64 route URLs、1356 asset/link requests）及 `git diff --check` 均通過。完整 `npm test` 仍有 inherited branch 的 15 個既有失敗，集中於地圖工具／舊 selector／YouTube poster／地址 contract 等，沒有廣島或本次 nested-base 相片核對失敗；本輪未擴大修改不相關功能。
