@@ -112,3 +112,11 @@ Leaflet 五個地圖頁共用 `bindLeafletUserLocation`。歷史疆界與都道�
 驗證：`npm run build` 通過，包含 `tsc --noEmit` 及 Vite production build；只保留既有的大 chunk warning。受影響的 `tests/home-edition.test.ts`、`tests/site-edition.test.ts` 共 15 tests passed；新增 icon contract 驗證五張探索卡片各有 aria-hidden SVG、文字及路由不變，主要導覽各目的地均有 aria-hidden SVG 且可讀文字保留。`git diff --check` 通過。
 
 完整 `npm test` 目前為 1,863 passed、14 failed、1 skipped；失敗集中於本分支原有的資產缺漏、攝影機地理資料、既有地圖 CSS／行為 contract 及 header 既有 button-count contract，與本次 icon 測試及 production build 無關；本次新增／受影響的測試均通過。
+
+## 2026-12-16 搜尋、地圖及篩選入口圖示
+
+按要求完成三項增量圖示改善：首頁搜尋框左側顯示放大鏡；首頁「從地圖選」入口加入地圖圖示；世界遺產「篩選與顯示」及百名山「搜尋、篩選與排序」入口加入篩選器圖示。所有新圖示均沿用共用 `icon()` SVG helper、標記 `aria-hidden="true"`，原有文字、路由、active／aria 行為不變。
+
+修正手機窄版 responsive 規則中把 `.spot-search > svg` 隱藏的覆蓋問題，並為三個入口補上固定圖示寬度、間距及 flex 對齊，避免 320px–393px 版面擠壓文字或控制箭頭走位。百名山與世界遺產的原生 `<details>` 摘要仍保留原有向下／向上 disclosure arrow。
+
+驗證：受影響的 6 個測試檔共 83 tests passed；`npm run build` 通過（包含 `tsc --noEmit` 及 Vite production build，只有既有大 chunk warning）；`git diff --check` 通過。沒有跳過必要驗證。

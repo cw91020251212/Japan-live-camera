@@ -18,7 +18,7 @@ describe('日本百名山專區',()=>{
   });
   it('以收合設定面板呈現精簡介紹並保留中性作品與來源文案',()=>{
     const source=readFileSync('src/mountain-map.ts','utf8');
-    expect(source).toContain('<details class="mt-settings"><summary>搜尋、篩選與排序</summary>');
+    expect(source).toContain('<details class="mt-settings"><summary>${icon(\'filter\',18)}<span>搜尋、篩選與排序</span></summary>');
     expect(source).toContain('<button type="submit" class="mt-search-submit">搜尋</button>');
     expect(source).toContain('YAMAP「日本百名山一覧」');
     expect(source).toContain('日本國土地理院 2026年3月31日版山岳資料');

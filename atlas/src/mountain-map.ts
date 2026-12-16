@@ -3,7 +3,7 @@ import 'leaflet/dist/leaflet.css';
 import {JAPAN_100_MOUNTAINS, type JapaneseMountain, type JapaneseMountainVideo} from './mountain-data';
 import {bindMountainPicker,type MountainPicker} from './mountain-map-picker';
 import {mountainNumber,visibleMountainLabels,type MountainLabelCandidate} from './mountain-map-labels';
-import {escapeHtml as esc, normalize} from './ui';
+import {escapeHtml as esc, icon, normalize} from './ui';
 import {createStaticYoutubeThumbnail} from './youtube-poster';
 import {appendPlaceLocation, getPlaceLocation} from './place-locations';
 import {mountSharedBasemapControl} from './shared-basemap-control';
@@ -42,7 +42,7 @@ export function mountJapaneseMountains(root:HTMLElement,params:URLSearchParams,d
   let selected=data.find(m=>m.id===params.get('mount'));
   root.innerHTML=`<section class="mt-page" aria-labelledby="mt-title">
     <div class="mt-heading"><div><p class="mt-eyebrow">JAPAN · 100 SUMMITS</p><h1 id="mt-title">日本百名山互動地圖</h1><p>以互動地圖查看日本百名山的位置、標高與登山資料。</p></div><span class="mt-count"><strong>100</strong><span>座名山</span></span></div>
-    <details class="mt-settings"><summary>搜尋、篩選與排序</summary><form class="mt-controls"><label class="mt-search-label">搜尋山名或地區<input class="mt-search" type="search" placeholder="例如：富士山、北海道" autocomplete="off" aria-label="搜尋百名山"></label>
+    <details class="mt-settings"><summary>${icon('filter',18)}<span>搜尋、篩選與排序</span></summary><form class="mt-controls"><label class="mt-search-label">搜尋山名或地區<input class="mt-search" type="search" placeholder="例如：富士山、北海道" autocomplete="off" aria-label="搜尋百名山"></label>
       <label>區域<select class="mt-area"><option value="全部區域">全部區域</option>${areas.map(a=>`<option value="${esc(a)}">${esc(a)}</option>`).join('')}</select></label>
       <label>排序<select class="mt-sort"><option value="name">山名順序</option><option value="high">標高由高至低</option></select></label>
       <button type="submit" class="mt-search-submit">搜尋</button><button type="button" class="mt-reset">重設日本全圖</button></form></details>

@@ -120,6 +120,7 @@ body.mt-mountain-fullscreen{overflow:hidden!important;}
 /* Collapsible summit search and filters. */
 .mt-settings{margin:0 0 14px;}
 .mt-settings>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;width:max-content;max-width:100%;min-height:48px;box-sizing:border-box;padding:10px 14px;border:1px solid #9bac9e;border-radius:8px;background:#f2f5f1;color:#243c34;font-weight:750;cursor:pointer;list-style:none;}
+.mt-settings>summary>svg{flex:0 0 18px}
 .mt-settings>summary::-webkit-details-marker{display:none;}
 .mt-settings>summary::after{content:"";flex:none;width:8px;height:8px;margin-left:4px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);transition:transform .15s;}
 .mt-settings[open]>summary{border-radius:8px 8px 0 0;background:#e7eee7;}

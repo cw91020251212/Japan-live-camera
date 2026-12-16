@@ -3,7 +3,7 @@ import 'leaflet/dist/leaflet.css';
 import {HERITAGE_DATA, filterHeritageSites, heritageGoogleMapsUrl, heritageKindLabel, heritagePlaceHasPrefecture, heritagePlacePrefectureCodes, type HeritageData, type HeritageSite, type HeritagePlace} from './heritage-data';
 import {createHeritageDetails} from './heritage-details';
 import {PREFECTURES} from './regions';
-import {escapeHtml as esc} from './ui';
+import {escapeHtml as esc, icon} from './ui';
 import {bindAtlasFullscreen} from './atlas-fullscreen';
 import {bindLeafletUserLocationWithHook,isJapanCoordinate} from './user-location';
 import {visibleMountainLabels as visiblePlaceLabels,type MountainLabelCandidate as PlaceLabelCandidate,type LabelRect} from './mountain-map-labels';
@@ -38,7 +38,7 @@ export function mountHeritage(root:HTMLElement,params:URLSearchParams,data:Herit
   if(selected && arrivalPref && !selected.places.some(place=>heritagePlaceHasPrefecture(place,arrivalPref))) {selected=undefined;selectedPlace=undefined;}
   root.innerHTML=`<section class="wh-page" aria-labelledby="wh-title">
     <div class="wh-heading"><div><h1 id="wh-title">日本世界遺產地圖</h1></div></div>
-    <details class="wh-filter-panel"><summary>篩選與顯示</summary><div class="wh-controls"><label>遺產類別<select class="wh-kind"><option value="all">全部遺產</option><option value="cultural">文化遺產</option><option value="natural">自然遺產</option></select></label>
+    <details class="wh-filter-panel"><summary>${icon('filter',18)}<span>篩選與顯示</span></summary><div class="wh-controls"><label>遺產類別<select class="wh-kind"><option value="all">全部遺產</option><option value="cultural">文化遺產</option><option value="natural">自然遺產</option></select></label>
     <label>都道府縣<select class="wh-pref"><option value="">全日本</option>${PREFECTURES.map(p=>`<option value="${p.code}">${esc(p.zh)}</option>`).join('')}</select></label>
     <label>排列<select class="wh-order"><option value="early">按列入年份（由早到近）</option><option value="late">按列入年份（由近到早）</option></select></label><button type="button" class="wh-reset">日本全圖</button></div></details>
     <p class="wh-status" role="status" aria-live="polite" aria-atomic="true"></p>

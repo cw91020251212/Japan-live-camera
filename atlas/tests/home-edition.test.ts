@@ -7,6 +7,7 @@ import type { Catalog } from '../src/catalog';
 
 const catalog: Catalog = JSON.parse(readFileSync('public/catalog.json', 'utf8'));
 const css = readFileSync('src/home-edition.css', 'utf8');
+const readingCss = readFileSync('src/home-reading.css', 'utf8');
 let root: HTMLElement;
 beforeEach(() => {
   localStorage.clear();
@@ -49,6 +50,9 @@ describe('photo-first homepage edition', () => {
     const mapEntry=root.querySelector<HTMLAnchorElement>('.home-editorial-intro .home-map-entry')!;
     expect(mapEntry.getAttribute('href')).toBe('/map/all');
     expect(Array.from(mapEntry.querySelector('.home-map-entry-label')!.children).map(child=>child.textContent)).toEqual(['LIVE CAM','全國鏡頭地圖']);
+    expect(mapEntry.querySelector('svg')?.getAttribute('aria-hidden')).toBe('true');
+    expect(root.querySelector('.spot-search > svg')?.getAttribute('aria-hidden')).toBe('true');
+    expect(readingCss).toContain('.home-main .spot-search > svg');
     expect(css).toContain('flex-wrap: nowrap;');
     expect(css).toContain('align-items: baseline;');
     expect(css).toContain('border-bottom: 1px solid currentColor;');

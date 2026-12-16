@@ -88,6 +88,7 @@
   padding: .3rem 0;
 }
 .home-main .spot-search input::placeholder { color: #858d86; opacity: 1; }
+.home-main .spot-search > svg { flex: 0 0 22px; width: 22px; height: 22px; align-self: center; color: var(--home-accent); }
 .home-main .spot-search button {
   height: auto;
   min-height: 2.4rem;
@@ -297,7 +298,7 @@
 }
 @media (max-width: 380px) {
   .home-main .spot-search { padding: .4rem; gap: .3rem; }
-  .home-main .spot-search > svg { display: none; }
+  .home-main .spot-search > svg { flex-basis: 20px; width: 20px; height: 20px; }
   .home-main .spot-search button { padding: .4rem .55rem; }
   .home-main .hero-caption { padding: .7rem; }
   .home-main .region-card, .home-main .list-mode .region-card { display: block; }
@@ -312,7 +313,7 @@ html[data-reading-size='xl'] .home-main .region-grid.list-mode { grid-template-c
   html[data-reading-size='xl'] .home-main .region-card { display: block; }
   html[data-reading-size='xl'] .home-main .region-photo { width: 100%; min-height: 0; height: 8rem; }
   html[data-reading-size='xl'] .home-main .spot-search input { flex-basis: 100%; width: 100%; padding-inline: .3rem; }
-  html[data-reading-size='xl'] .home-main .spot-search > svg { display: none; }
+  html[data-reading-size='xl'] .home-main .spot-search > svg { flex-basis: 20px; width: 20px; height: 20px; }
   html[data-reading-size='xl'] .home-main .spot-search button { width: 100%; }
 }
 
@@ -340,7 +341,7 @@ html[data-reading-size='xl'] .home-main .region-grid.list-mode { grid-template-c
   .home-main .has-poster > svg { grid-column: 2; grid-row: 1; }
   .home-main .has-poster .match-label { grid-column: 1 / -1; grid-row: 2; }
   html:not([data-reading-size='xl']) .home-main .spot-search {flex-wrap:nowrap;padding:.3rem;}
-  html:not([data-reading-size='xl']) .home-main .spot-search>svg {display:none;}
+  html:not([data-reading-size='xl']) .home-main .spot-search>svg {display:block;flex:0 0 20px;width:20px;height:20px;}
   html:not([data-reading-size='xl']) .home-main .spot-search input {flex:1 1 0;padding-inline:.2rem;}
   html:not([data-reading-size='xl']) .home-main .spot-search button {flex:0 0 auto;}
 }
@@ -427,7 +428,8 @@ html[data-reading-size='xl'] .home-main .region-grid.list-mode { grid-template-c
   .home-main .compact-map { display: inline-flex; align-items: center; gap: .18rem; color: #294435; font-size: .8rem; font-weight: 500; min-height: 44px; white-space: nowrap; }
   .home-main .hero .search-hint { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .home-main .spot-search, html[data-reading-size='xl'] .home-main .spot-search { flex-wrap: nowrap; gap: .22rem; width: 100%; padding: .18rem; min-height: 0; margin: 0; }
-  .home-main .spot-search > svg, .home-main .spot-search button svg { display: none; }
+  .home-main .spot-search > svg { display: block; flex: 0 0 20px; width: 20px; height: 20px; }
+  .home-main .spot-search button svg { display: none; }
   .home-main .spot-search input, html[data-reading-size='xl'] .home-main .spot-search input { flex: 1 1 0; width: 0; padding-inline: .25rem; min-height: 44px; font-size: .9rem; font-weight: 400; }
   .home-main .spot-search button, html[data-reading-size='xl'] .home-main .spot-search button { flex: 0 0 auto; min-height: max(44px, 2rem); width: auto; padding: .15rem .55rem; font-size: .85rem; font-weight: 550; }
   .home-main .popular { gap: .2rem .55rem; margin: .1rem 0 0; }

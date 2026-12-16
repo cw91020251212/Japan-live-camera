@@ -13,7 +13,8 @@
 @media(max-width:760px){.wh-filter-panel{margin-bottom:10px}.wh-filter-panel>summary{min-height:46px;padding-inline:12px}.wh-marker-readout{align-items:flex-start}.wh-google-map{min-height:44px}}
 
 /* Compact filter trigger with an explicit downward disclosure arrow. */
-.wh-filter-panel>summary{position:relative;width:max-content;min-width:0;min-height:40px;padding:6px 34px 6px 12px;border:1px solid #cddbd1;border-radius:8px;background:#fffef9;list-style:none;cursor:pointer}
+.wh-filter-panel>summary{position:relative;width:max-content;min-width:0;min-height:40px;padding:6px 34px 6px 12px;border:1px solid #cddbd1;border-radius:8px;background:#fffef9;list-style:none;cursor:pointer;display:flex;align-items:center;gap:7px}
+.wh-filter-panel>summary>svg{flex:0 0 18px}
 .wh-filter-panel>summary::-webkit-details-marker{display:none}
 .wh-filter-panel>summary::after{position:absolute;right:12px;top:50%;content:"▾";transform:translateY(-52%);color:#315c48;font-size:1.05rem;line-height:1}
 .wh-filter-panel[open]>summary::after{content:"▴"}

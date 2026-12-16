@@ -1,7 +1,8 @@
 /* Text-first chapter directory. Type follows the shared reading preference. */
 .home-main .prefecture-directory { margin: clamp(1.6rem, 5vw, 3rem) 0 2rem; }
 .home-main .directory-intro { display: flex; flex-wrap: wrap; align-items: center; gap: .2rem 1rem; margin-bottom: .75rem; }
-.home-main .directory-atlas-link { display: inline-flex; align-items: center; min-height: 44px; padding: .2rem .15rem; color: #294435; font-size: .85rem; text-decoration: underline; text-underline-offset: .2em; white-space: nowrap; }
+.home-main .directory-atlas-link { display: inline-flex; align-items: center; gap: .35rem; min-height: 44px; padding: .2rem .15rem; color: #294435; font-size: .85rem; text-decoration: underline; text-underline-offset: .2em; white-space: nowrap; }
+.home-main .directory-atlas-link > svg { flex: 0 0 18px; }
 .home-main .prefecture-directory h2#regions { font: 700 clamp(1.5rem, 3vw, 2rem)/1.4 var(--serif); margin: 0; scroll-margin-top: 1rem; }
 .home-main .directory-sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .home-main .directory-controls { display: flex; flex-wrap: wrap; align-items: start; gap: .6rem; margin-bottom: .55rem; }
