@@ -9,8 +9,6 @@ import './site-edition.css';
 import './interface-corners.css';
 import './map-corners.css';
 import {bindPhotoLightbox} from './photo-lightbox';
-import './heritage.css';
-import './mountain-map.css';
 import './map-zoom-controls.css';
 import './journal-shell.css';
 import {bindSiteShare,homepageShareUrl,registerShareCameraIds,registerShareHeritageSites,shareButtonMarkup,shareHomeButtonMarkup} from './share-site';
@@ -182,8 +180,8 @@ async function run(){
     }
     if(route.kind==='heritage'){
       document.title='日本世界遺產地圖｜日本在望';
-      const {HERITAGE_DATA}=await import('./heritage-data');registerShareHeritageSites(HERITAGE_DATA.sites);
-      const {mountHeritage}=await import('./heritage-map');
+      const [{HERITAGE_DATA},{mountHeritage}]=await Promise.all([import('./heritage-data'),import('./heritage-map')]);
+      registerShareHeritageSites(HERITAGE_DATA.sites);
       mountHeritage(root,params);
       return;
     }
@@ -201,15 +199,20 @@ async function run(){
       mountPrefectureAtlas(root,atlasParams);
       return;
     }
-    const response=await fetch(`${import.meta.env.BASE_URL}catalog.json`);if(!response.ok)throw Error('catalog');
-    const catalog=await response.json() as Catalog;
-    registerShareCameraIds(catalog.cameras.map(camera=>camera.id));
     if(route.kind==='map'){
       document.title=`${mapLabel==='全國地圖'?'全國':mapLabel}・LIVE CAM 鏡頭地圖｜日本在望`;
-      const {mountMap}=await import('./map-page');mountMap(root,catalog,route.region,params.get('camera'),route.pref);
+      const [catalog,{mountMap}]=await Promise.all([fetchCatalog(),import('./map-page')]);
+      mountMap(root,catalog,route.region,params.get('camera'),route.pref);
     }else if(route.kind==='place'){
       document.title=`${route.pref.zh}・景點與鏡頭｜日本在望`;
-      const {mountPrefecture}=await import('./prefecture-page');mountPrefecture(root,catalog,route.pref);
+      const [catalog,{mountPrefecture},,{HERITAGE_DATA},{attachPrefectureHeritage}]=await Promise.all([
+        fetchCatalog(),
+        import('./prefecture-page'),
+        import('./prefecture-bundle-loader').then(mod=>mod.loadPrefectureBundle(route.pref.code)),
+        import('./heritage-data'),
+        import('./heritage-details'),
+      ]);
+      mountPrefecture(root,catalog,route.pref);
       // DOM-only reciprocal links preserve the article's own photo handling and lazy directory data.
       for(const article of Array.from(root.querySelectorAll<HTMLElement>('article[data-mascot-story]'))){
         if(!article.id.startsWith('travel-guide-')||article.querySelector('.lg-mascot-directory-link'))continue;
@@ -220,12 +223,24 @@ async function run(){
         link.setAttribute('aria-label',`${title}：返回全日本吉祥物目錄`);
         const paragraph=document.createElement('p');paragraph.append(link);article.append(paragraph);
       }
-      const {HERITAGE_DATA}=await import('./heritage-data');registerShareHeritageSites(HERITAGE_DATA.sites);
-      const {attachPrefectureHeritage}=await import('./heritage-details');attachPrefectureHeritage(root,route.pref);
+      registerShareHeritageSites(HERITAGE_DATA.sites);
+      attachPrefectureHeritage(root,route.pref);
     }else{
-      const {mountHome}=await import('./home');mountHome(root,catalog);
+      const catalogPromise=fetchCatalog();
+      const hydratePromise=import('./home-hydrate');
+      const {mountHomeShell}=await import('./home');
+      const shell=mountHomeShell(root);
       if(location.hash==='#regions')document.getElementById('regions')?.scrollIntoView?.({block:'start',behavior:'instant'});
+      const [catalog,{hydrateHome}]=await Promise.all([catalogPromise,hydratePromise]);
+      hydrateHome(root,catalog,shell);
     }
   }catch(error){console.error(error);root.innerHTML='<section class="error-block"><h1>暫時未能載入</h1><p>請確認網絡連線後再試。</p><button onclick="location.reload()">重新載入</button></section>';}
+}
+async function fetchCatalog():Promise<Catalog>{
+  const response=await fetch(`${import.meta.env.BASE_URL}catalog.json`);
+  if(!response.ok)throw Error('catalog');
+  const catalog=await response.json() as Catalog;
+  registerShareCameraIds(catalog.cameras.map(camera=>camera.id));
+  return catalog;
 }
 void run();

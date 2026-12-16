@@ -51,10 +51,15 @@ export function normalizeCameraScenePhotos(input: unknown): CameraScenePhoto[] {
 }
 
 const photos = normalizeCameraScenePhotos(bindings);
+const photosById = new Map<string, CameraScenePhoto>();
+for (const photo of photos) {
+  for (const id of photo.ids) photosById.set(id, photo);
+}
 
 export function cameraScenePhotoFor(camera: Pick<Camera, 'id' | 'hidden'>,
   input: readonly CameraScenePhoto[] = photos): CameraScenePhoto | undefined {
-  return camera.hidden ? undefined : input.find(photo => photo.ids.includes(camera.id));
+  if (camera.hidden) return undefined;
+  return input === photos ? photosById.get(camera.id) : input.find(photo => photo.ids.includes(camera.id));
 }
 
 export function createCameraScenePhoto(camera: Pick<Camera, 'id' | 'name' | 'hidden'>,

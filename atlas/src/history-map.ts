@@ -361,7 +361,13 @@ export function mountHistory(root: HTMLElement): void {
 	    status.textContent=roads?(oldFailed?'五畿七道資料載入失敗。':selectedRoadGroup?`只顯示${selectedRoadGroup.label}（${selectedRoadGroup.subtitle}）；再按該道顯示全部。不含北海道。`:'五畿七道：同道同色，深色國界；點選道名只看該道，再按一次顯示全部。不含北海道。'):statusText(key);
 	    updateLabels();
 	  }
-	  function select(index:number):void {view='history';selectedRoad=null;selected=Math.max(0,Math.min(SLICES.length-1,Math.round(index)));updateSlice();}
+		  function select(index:number):void {
+		    view='history';selectedRoad=null;selected=Math.max(0,Math.min(SLICES.length-1,Math.round(index)));
+		    const key=SLICES[selected].key;
+		    if(key==='2019')void ensureCurrent();
+		    else if(staticGroups.has(key))void ensureStaticSlice(key);
+		    updateSlice();
+		  }
 	  range.addEventListener('input',()=>{if(view==='roads'){range.value=String(selected);return;}select(Number(range.value));});root.querySelectorAll<HTMLButtonElement>('[data-year]').forEach(button=>button.addEventListener('click',()=>select(SLICES.findIndex(s=>s.key===button.dataset.year))));
 	  root.querySelector<HTMLButtonElement>('[data-map-view="roads"]')!.addEventListener('click',()=>{view='roads';updateSlice();});
 	  boundaryToggle.addEventListener('change',updateSlice);labelToggle.addEventListener('change',updateSlice);domainToggle.addEventListener('change',()=>{updateSlice();if(domainToggle.checked&&!domainReady&&!domainLoading)void loadDomains();});
@@ -476,9 +482,19 @@ export function mountHistory(root: HTMLElement): void {
     }
   }
   async function loadDomains():Promise<void>{domainLoading=true;try{const data=await fetchJson<AreaCollection>(`${BASE}history-data/domains-1868.geojson`,controller.signal);if(!validCollection(data))throw new Error('Invalid 1868 domains GeoJSON');if(controller.signal.aborted)return;data.features.forEach((feature,index)=>{const wrapper=document.createElementNS(svgNS,'g');wrapper.innerHTML=featureMarkup(feature,index,'domain');const boundary=wrapper.querySelector<SVGPathElement>('.hm-domain-boundary');if(boundary){boundary.dataset.name=text(feature.properties?.name);domainShapes.append(boundary);}const label=wrapper.querySelector<SVGTextElement>('.hm-domain-label');if(label){label.dataset.slice='domain';domainNames.append(label);domainLabels.push(label);}});domainReady=true;updateSlice();}catch(error){if(!controller.signal.aborted){domainToggle.checked=false;console.error('Historical map domains data failed',error);updateSlice();}}finally{domainLoading=false;}}
-  async function loadStaticSlices():Promise<void>{
-    try{
-      await Promise.all(SLICES.filter(slice=>['1868','1920','1950','2000'].includes(slice.key)).map(async slice=>{
+  let currentPromise:Promise<void>|null=null;
+  const ensureCurrent=():Promise<void>=>{
+    if(currentReady||currentFailed)return Promise.resolve();
+    return (currentPromise??=loadCurrent());
+  };
+  const staticSlicePromises=new Map<string,Promise<void>>();
+  const ensureStaticSlice=(key:string):Promise<void>=>{
+    const existing=staticSlicePromises.get(key);
+    if(existing)return existing;
+    const slice=SLICES.find(item=>item.key===key);
+    if(!slice)return Promise.resolve();
+    const task=(async()=>{
+      try{
         const [data,borders]=await Promise.all([
           fetchJson<AreaCollection>(`${BASE}history-data/${slice.file}`,controller.signal),
           fetchJson<LineCollection>(`${BASE}history-data/internal-borders-${slice.key}.geojson`,controller.signal),
@@ -506,16 +522,23 @@ export function mountHistory(root: HTMLElement): void {
         const borderGroup=svgElement<SVGGElement>('g',{class:'hm-static-borders','clip-path':'url(#hm-mainland-clip)','pointer-events':'none'});
         borderGroup.append(svgElement<SVGPathElement>('path',{class:'hm-boundary-network hm-slice-boundaries','d':borders.features.map(feature=>pathForLineGeometry(feature.geometry)).join(''),fill:'none','vector-effect':'non-scaling-stroke','aria-hidden':'true'}));
         group.insertBefore(borderGroup,names);
-      }));
-      updateSlice();
-    }catch(error){
-      if(!controller.signal.aborted){
-        console.error('Historical map source slice failed',error);
-        status.textContent=`${SLICES[selected].label}資料載入失敗，請重新整理。`;
+        updateSlice();
+      }catch(error){
+        if(!controller.signal.aborted){
+          console.error('Historical map source slice failed',error);
+          status.textContent=`${SLICES[selected].label}資料載入失敗，請重新整理。`;
+        }
       }
-    }
+    })();
+    staticSlicePromises.set(key,task);
+    return task;
+  };
+  async function loadRemainingSlicesInBackground():Promise<void>{
+    // Load the active Bakumatsu slice first so startup bandwidth stays clear, then warm remaining eras.
+    if(controller.signal.aborted)return;
+    await Promise.all([ensureCurrent(),...['1868','1920','1950','2000'].map(key=>ensureStaticSlice(key))]);
   }
   const stopFullscreen=bindAtlasFullscreen(frame,fullscreen,()=>scheduleLayout(true),()=>{}),resize=typeof ResizeObserver!=='undefined'?new ResizeObserver(()=>scheduleLayout()):undefined,onWindowResize=()=>scheduleLayout();resize?.observe(svg);window.addEventListener('resize',onWindowResize);
   const cleanup=()=>{controller.abort();unbindMapOverlayDismissal();unbindUserLocation();stopFullscreen();resize?.disconnect();viewport.destroy();window.removeEventListener('resize',onWindowResize);if(layoutFrame)window.cancelAnimationFrame(layoutFrame);if(paintFrame)window.cancelAnimationFrame(paintFrame);};mounted.set(root,cleanup);
-  layout(true);select(0);void loadOld();void loadCurrent();void loadStaticSlices();
+  layout(true);select(0);void loadOld().then(()=>{if(!controller.signal.aborted)void loadRemainingSlicesInBackground();});
 }

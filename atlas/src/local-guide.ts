@@ -1,16 +1,20 @@
-import mascotSourceImages from '../data/mascot-source-images.json';
 import { categoryName } from './local-guide-categories';
 import type { Prefecture } from './regions';
-import { getLocalGuide, type LocalGuide } from './local-guide-data';
+import type { LocalGuide } from './local-guide-data';
 import { createPronunciationPlayer, createTermPronunciationLine, stopPronunciationWithin } from './pronunciation-player';
-import { getTermPronunciations } from './pronunciation-terms';
 import { travelAnchor } from './travel-anchor';
 import { markTravelTarget } from './travel-target';
-import { appendGuideArticlePhoto } from './article-photos';
 import { appendOfficialGuideMedia } from './official-guide-media';
-import { appendMascotStaticEmbed } from './mascot-static-embeds';
-import { appendEditorialQuotation } from './editorial-quotations';
-import { appendPlaceLocation, getPlaceLocation } from './place-locations';
+import { appendPlaceLocation } from './place-locations-ui';
+import {
+  applyEditorialQuotation,
+  applyGuideArticlePhoto,
+  applyMascotStaticEmbed,
+  resolveLocalGuide,
+  resolveMascotSourceImage,
+  resolvePlaceLocation,
+  resolveTermPronunciations,
+} from './prefecture-slot';
 import './local-guide.css';
 import './place-location.css';
 
@@ -54,14 +58,14 @@ function renderItem(code: string, item: Item, source: (label: string, url: strin
   markTravelTarget(entry, travelAnchor('guide', item.title));
   entry.setAttribute('aria-label', clean(item.title));
   entry.append(node('h3', 'lg-item-title', clean(item.title)), node('p', 'lg-item-text', clean(item.text)));
-  const readings = getTermPronunciations(code, clean(item.title))
+  const readings = resolveTermPronunciations(code, clean(item.title))
     .map(sample => createTermPronunciationLine(sample, clean(item.title)))
     .filter((reading): reading is HTMLElement => reading !== null);
   entry.querySelector('h3')!.after(...readings);
-  appendGuideArticlePhoto(entry, code, clean(item.title), item.category);
+  applyGuideArticlePhoto(entry, code, clean(item.title), item.category);
   if (item.destination) entry.dataset.destination = 'true';
   if (clean(item.detail)) entry.append(node('p', 'lg-item-detail', `${categoryName(item.category)} · ${clean(item.detail)}`));
-  if (locationId) appendPlaceLocation(entry, getPlaceLocation(locationId, clean(item.title)));
+  if (locationId) appendPlaceLocation(entry, resolvePlaceLocation(code, locationId, clean(item.title)));
   const credit = node('p', 'lg-item-source');
   credit.append(source(clean(item.sourceLabel), localGuideHttpsUrl(item.url)!));
   const extra = item.extraSource;
@@ -71,7 +75,7 @@ function renderItem(code: string, item: Item, source: (label: string, url: strin
   }
   if (item.category === 'mascot') {
     entry.dataset.mascotStory = '';
-    const imagePage = localGuideHttpsUrl((mascotSourceImages as Record<string, string>)[code]);
+    const imagePage = localGuideHttpsUrl(resolveMascotSourceImage(code));
     const appendImageFallback = (): void => {
       if (!entry.querySelector('.pf-article-photo img, .lg-mascot-static-embed img') && !credit.querySelector('.lg-mascot-image-fallback')
         && imagePage && imagePage !== extraUrl && imagePage !== localGuideHttpsUrl(item.url)) {
@@ -79,10 +83,10 @@ function renderItem(code: string, item: Item, source: (label: string, url: strin
         fallback.classList.add('lg-mascot-image-fallback'); credit.append(' · ', fallback);
       }
     };
-    if (uniqueMascot) appendMascotStaticEmbed(entry, code, clean(item.title), item.category, appendImageFallback);
+    if (uniqueMascot) applyMascotStaticEmbed(entry, code, clean(item.title), item.category, appendImageFallback);
     appendOfficialGuideMedia(entry, code, clean(item.title), item.category);
     appendImageFallback();
-    if (uniqueMascot && appendEditorialQuotation(entry, code, clean(item.title), item.category, appendImageFallback)) credit.querySelector('.lg-mascot-image-fallback')?.remove();
+    if (uniqueMascot && applyEditorialQuotation(entry, code, clean(item.title), item.category, appendImageFallback)) credit.querySelector('.lg-mascot-image-fallback')?.remove();
   }
   entry.append(credit);
   return entry;
@@ -268,6 +272,6 @@ export function appendMascotStoryShortcuts(nav: HTMLElement, guide: HTMLElement)
 }
 
 export function createLocalGuide(pref: Prefecture, existingSources?: ReadonlyMap<string, string>): HTMLElement | null {
-  const guide = getLocalGuide(pref.code);
+  const guide = resolveLocalGuide(pref.code);
   return guide ? renderLocalGuide(pref, guide, existingSources) : null;
 }

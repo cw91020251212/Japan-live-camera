@@ -4,20 +4,24 @@ import type { Prefecture } from './regions';
 import { backToDirectory, chapterOf, directoryContext, prefectureAtlasHref } from './directory-context';
 import { getPrefectureProfile } from './prefecture-profiles';
 import { getPrefectureResource } from './prefecture-resources';
-import { getPrefectureSights } from './prefecture-sights';
 import { getLocalTourism } from './prefecture-tourism';
 import { PREFECTURE_PROFILES } from './prefecture-profiles.generated';
-import { createExtraPhoto, getExtraPhotos } from './extra-photos';
+import { createExtraPhoto } from './extra-photo-render';
 import { appendMascotStoryShortcuts, createLocalGuide } from './local-guide';
 import { getGuideHeroTitle } from './guide-hero-links';
 import { travelAnchor } from './travel-anchor';
 import { bindTravelTargets, findTravelTarget, markTravelTarget } from './travel-target';
 import { bindGuideInlinePhotos } from './guide-inline-photos';
-import { bindHistoryArticles } from './history-articles';
-import { createSightPhoto } from './sight-photos';
-import { appendPlaceLocation, getPlaceLocation } from './place-locations';
+import { appendPlaceLocation } from './place-locations-ui';
 import { createJapaneseReading, createPronunciationPlayer, createTermPronunciationLine, getPrefecturePronunciation } from './pronunciation-player';
-import { getTermPronunciations } from './pronunciation-terms';
+import {
+  applyHistoryArticles,
+  applySightPhoto,
+  resolveExtraPhotos,
+  resolvePlaceLocation,
+  resolvePrefectureSights,
+  resolveTermPronunciations,
+} from './prefecture-slot';
 import './prefecture-page.css';
 import './place-location.css';
 import './place-edition.css';
@@ -126,14 +130,14 @@ export function mountPrefecture(root: HTMLElement, catalog: Catalog, pref: Prefe
   const isCanonicalProfile = Boolean(canonicalProfile && canonicalSource
     && profile?.sourceName === canonicalProfile.sourceName
     && externalUrl(profile.sourceUrl) === canonicalSource);
-  const allExtraPhotos = isCanonicalProfile ? getExtraPhotos(pref.code) : [];
+  const allExtraPhotos = isCanonicalProfile ? resolveExtraPhotos(pref.code) : [];
   const corePhotoUrls = pref.code === '13'
     ? new Set(TOKYO_CORE.flatMap(item => item.photo ? [item.photo] : []))
     : pref.code === '34'
       ? new Set(HIROSHIMA_CORE.flatMap(item => [item.photo, ...(item.photos ?? [])].filter((photo): photo is string => Boolean(photo))))
       : new Set<string>();
   const extraPhotos = allExtraPhotos.filter(photo => !Array.from(corePhotoUrls).some(requested => matchesLocalPhotoUrl(photo.url, requested)));
-  const suppliedSights = getPrefectureSights(pref.code);
+  const suppliedSights = resolvePrefectureSights(pref.code);
   const sights = (Array.isArray(suppliedSights) ? suppliedSights : []).filter(sight => sight && externalUrl(sight.url) && text(sight.name) && text(sight.description) && text(sight.sourceName)).slice(0, 2);
   const localTourism = getLocalTourism(pref.code);
   const languages = { 'zh-Hant': '繁體中文', ja: '日文', en: '英文' };
@@ -331,8 +335,8 @@ export function mountPrefecture(root: HTMLElement, catalog: Catalog, pref: Prefe
       name.append(official ?? document.createTextNode(sight.name));
       entry.append(name, element('p','pf-sight-description',sight.description));
       const locationIndex = suppliedSights.indexOf(sight) + 1;
-      appendPlaceLocation(entry, getPlaceLocation(`sight:${pref.code}:${locationIndex}`, sight.name));
-      const readings = getTermPronunciations(pref.code, sight.name)
+      appendPlaceLocation(entry, resolvePlaceLocation(pref.code, `sight:${pref.code}:${locationIndex}`, sight.name));
+      const readings = resolveTermPronunciations(pref.code, sight.name)
         .map(sample => createTermPronunciationLine(sample, sight.name))
         .filter((reading): reading is HTMLElement => reading !== null);
       name.after(...readings);
@@ -375,8 +379,8 @@ export function mountPrefecture(root: HTMLElement, catalog: Catalog, pref: Prefe
     const entries = page.querySelectorAll<HTMLElement>('.pf-sight');
     sights.forEach((sight, index) => {
       const heroFigure = hero.querySelector<HTMLElement>('.pf-photo');
-      const figure = createSightPhoto(pref.code, sight, allExtraPhotos,
-        imageUrl && heroFigure && photo ? { url: photo.url, figure: heroFigure } : undefined, undefined, page);
+      const figure = applySightPhoto(pref.code, sight, allExtraPhotos,
+        imageUrl && heroFigure && photo ? { url: photo.url, figure: heroFigure } : undefined, page);
       if (figure) entries[index].append(figure);
     });
   }
@@ -491,6 +495,6 @@ export function mountPrefecture(root: HTMLElement, catalog: Catalog, pref: Prefe
   }
   root.replaceChildren(page);
   bindGuideInlinePhotos(page, pref.code, allExtraPhotos);
-  if (isCanonicalProfile) bindHistoryArticles(page, pref.code);
+  if (isCanonicalProfile) applyHistoryArticles(page, pref.code);
   bindTravelTargets(root, page);
 }

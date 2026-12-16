@@ -26,11 +26,13 @@ function isPhotoImage(image: HTMLImageElement, container: HTMLElement): boolean 
   const cameraCard = image.closest<HTMLElement>('article.card.image');
   const declaredPhoto=image.classList.contains('photo')||image.classList.contains('photograph')
     ||image.classList.contains('portrait-photo')||image.dataset.photoLightbox==='true';
-  const width=Number(image.getAttribute('width'))||image.naturalWidth||image.width;
-  const height=Number(image.getAttribute('height'))||image.naturalHeight||image.height;
   // Most site photos carry a figure and attribution. Also cover standalone editorial
   // photos without making small thumbnails, controls, portraits-as-icons or maps clickable.
-  if (!figure && !(cameraCard && image.parentElement === cameraCard) && !declaredPhoto && !(width>=200&&height>=120)) return false;
+  if (!figure && !(cameraCard && image.parentElement === cameraCard) && !declaredPhoto) {
+    const width=Number(image.getAttribute('width'))||image.naturalWidth||image.width;
+    const height=Number(image.getAttribute('height'))||image.naturalHeight||image.height;
+    if (!(width>=200&&height>=120)) return false;
+  }
   const link = image.closest<HTMLAnchorElement>('a[href]');
   if (link) {
     if (link.matches('.video-preview,[data-video],.youtube-link')) return false;

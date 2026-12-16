@@ -1,5 +1,5 @@
 import './official-guide-media.css';
-import {createStaticYoutubeThumbnail} from './youtube-poster';
+import {createStaticYoutubeThumbnail} from './youtube-thumbnail';
 
 /** Publisher-offered players only; this allowlist is independent of photo permissions.
  * Evidence and the camera-player policy distinction: docs/official-guide-media.md. */

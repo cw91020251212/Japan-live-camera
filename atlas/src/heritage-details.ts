@@ -1,6 +1,7 @@
 import {HERITAGE_DATA, heritageCountyHref, heritageEntryId, heritageGoogleMapsUrl, heritageKindLabel, heritageMapHref, heritagePlaceHasPrefecture, heritagePlacePrefectureCodes, heritageSitesForPrefecture, type HeritageData, type HeritagePlace, type HeritageSite} from './heritage-data';
 import {prefectureByCode, type Prefecture} from './regions';
-import {appendPlaceLocation, getPlaceLocation} from './place-locations';
+import HERITAGE_LOCATIONS from 'virtual:place-locations/heritage';
+import {appendPlaceLocation, getPlaceLocationFromData} from './place-locations-ui';
 import './heritage.css';
 import './place-location.css';
 
@@ -19,8 +20,8 @@ export function createHeritageDetails(site:HeritageSite,prefCode?:string,county=
   const locationPlace=selectedPlace??(county&&prefCode?site.places.find(place=>heritagePlaceHasPrefecture(place,prefCode)):undefined);
   const locationPlaceIndex=locationPlace?site.places.indexOf(locationPlace):-1;
   const location=locationPlaceIndex>=0
-    ?getPlaceLocation(`heritage-component:${site.id}:${locationPlaceIndex+1}`,locationPlace!.label)
-    :getPlaceLocation(`heritage-site:${site.id}`,site.zh);
+    ?getPlaceLocationFromData(`heritage-component:${site.id}:${locationPlaceIndex+1}`,locationPlace!.label,HERITAGE_LOCATIONS)
+    :getPlaceLocationFromData(`heritage-site:${site.id}`,site.zh,HERITAGE_LOCATIONS);
   appendPlaceLocation(article,location);
   const source=node('a','UNESCO 官方名錄 ↗','wh-source');source.href=site.url;source.target='_blank';source.rel='noopener noreferrer';
   source.setAttribute('aria-label',`${site.zh}・UNESCO 官方名錄（新分頁）`);
@@ -60,7 +61,7 @@ export function createHeritageDetails(site:HeritageSite,prefCode?:string,county=
     const mapLink=node('a','Google 地圖定位 ↗','wh-place-map');mapLink.href=heritageGoogleMapsUrl(place);mapLink.target='_blank';mapLink.rel='noopener noreferrer';
     mapLink.setAttribute('aria-label',`${site.zh}・${place.label}・Google 地圖座標 ${place.lat}, ${place.lon}（新分頁）`);
     li.append(link,coordinates,mapLink);places.append(li);
-    appendPlaceLocation(li,getPlaceLocation(`heritage-component:${site.id}:${placeIndex+1}`,place.label));
+    appendPlaceLocation(li,getPlaceLocationFromData(`heritage-component:${site.id}:${placeIndex+1}`,place.label,HERITAGE_LOCATIONS));
   }
   article.append(node('p',county?'本縣收錄地點':'涉及都道府縣與代表地點','wh-places-title'),places);
   return article;

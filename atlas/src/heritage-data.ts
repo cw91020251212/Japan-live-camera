@@ -1,6 +1,7 @@
 import raw from '../data/world-heritage.json';
 import {prefectureByCode} from './regions';
-import {getPlaceLocation} from './place-locations';
+import HERITAGE_LOCATIONS from 'virtual:place-locations/heritage';
+import {getPlaceLocationFromData} from './place-locations-ui';
 
 export type HeritageKind = 'cultural' | 'natural';
 export interface HeritagePlace {code:string; label:string; lat:number; lon:number; alsoCodes?:string[]; photo?:HeritagePhoto}
@@ -31,7 +32,7 @@ export function normalizeHeritageData(input:unknown):HeritageData {
       if(!place || !prefectureByCode(place.code) || typeof place.label!=='string' || !place.label.trim()
         || !Number.isFinite(place.lat) || !Number.isFinite(place.lon) || place.lat<20 || place.lat>46 || place.lon<122 || place.lon>154) return [];
       const alsoCodes=Array.isArray(place.alsoCodes)?Array.from(new Set(place.alsoCodes.filter(code=>typeof code==='string'&&prefectureByCode(code)&&code!==place.code))):[];
-      const location=getPlaceLocation(`heritage-component:${site.id}:${index+1}`,place.label);
+      const location=getPlaceLocationFromData(`heritage-component:${site.id}:${index+1}`,place.label,HERITAGE_LOCATIONS);
       return [{...place,...(alsoCodes.length?{alsoCodes}:{}),...(location&&Number.isFinite(location.latitude)&&Number.isFinite(location.longitude)?{lat:location.latitude,lon:location.longitude}:{})}];
     });
     if (!places.length) continue;

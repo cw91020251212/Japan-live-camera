@@ -1,7 +1,8 @@
 import {CASTLES, CASTLE_GROUP_LABELS, CASTLE_RELATION_LABELS, type CastleGroup, type CastleFigureSubject, type CastleRecord} from './castle-data';
 import {CASTLE_FIGURE_SUBJECTS, CASTLE_HISTORY_SUPPLEMENTS} from './castle-research';
 import {mountCastleMap} from './castle-map';
-import {appendPlaceLocation, getPlaceLocation, locationCoordinates} from './place-locations';
+import CASTLE_LOCATIONS from 'virtual:place-locations/castle';
+import {appendPlaceLocation, getPlaceLocationFromData, locationCoordinates} from './place-locations-ui';
 import {escapeHtml as esc} from './ui';
 import './castles.css';
 import './place-location.css';
@@ -27,7 +28,7 @@ function subjectMarkup(castle:CastleRecord,figureIndex:number,subject:CastleFigu
 }
 
 function castleCard(castle: CastleRecord, number:string): string {
-  const location = getPlaceLocation(`castle:${castle.id}`, castle.name);
+  const location = getPlaceLocationFromData(`castle:${castle.id}`, castle.name, CASTLE_LOCATIONS);
   const [mapLat, mapLon] = locationCoordinates(location, castle.coordinates);
   const additions=CASTLE_HISTORY_SUPPLEMENTS[castle.id]??[];
   const sources=[...castle.sources,...additions.map(({label,url})=>({label,url}))];
@@ -81,7 +82,7 @@ export function mountJapaneseCastles(root: HTMLElement): void {
     <div class="castle-portrait-dialog" hidden role="dialog" aria-modal="true" aria-label="人物肖像資料"><div class="castle-portrait-panel"><button type="button" class="castle-portrait-close" aria-label="關閉肖像資料">關閉</button><div class="castle-portrait-content"></div></div></div>
   </section>`;
   for (const castle of CASTLES) {
-    const location = getPlaceLocation(`castle:${castle.id}`, castle.name);
+    const location = getPlaceLocationFromData(`castle:${castle.id}`, castle.name, CASTLE_LOCATIONS);
     const body = root.querySelector<HTMLElement>(`#castle-${castle.id} .castle-card-body`);
     if (!body || !location) continue;
     appendPlaceLocation(body, location);

@@ -1,14 +1,11 @@
-import type { ExtraPhoto } from './extra-photos';
-import { getLocalGuide } from './local-guide-data';
+import type { ExtraPhoto } from './extra-photo-render';
 import { findTravelTarget } from './travel-target';
-import { bindSightArticlePhotos } from './article-photos';
+import { applySightArticlePhotos, resolveLocalGuide, resolvePersonPortraits } from './prefecture-slot';
 import './guide-inline-photos.css';
 
 type PortraitSubject = { subject: string; sourceUrl?: string; photoUrl?: string };
 export type PersonPortrait = PortraitSubject & { otherSubjects?: PortraitSubject[] };
 export type PersonPortraits = Record<string, Record<string, PersonPortrait>>;
-const datasets = import.meta.glob<unknown>('../data/person-portraits.json', { eager: true, import: 'default' });
-const portraits = datasets['../data/person-portraits.json'] as PersonPortraits | undefined;
 const bindings = new WeakMap<HTMLElement, () => void>();
 
 function https(value: unknown): string | null {
@@ -22,14 +19,14 @@ function https(value: unknown): string | null {
 /** Every bound photo lives only in its exact article, retaining its original anchors and credits.
  * Move even into closed disclosures; native lazy loading handles the image request.
  * External portraits remain links; only existing credited photos are embedded. */
-export function bindGuideInlinePhotos(page: HTMLElement, code: string, photos: readonly ExtraPhoto[], portraitData: PersonPortraits | undefined = portraits): () => void {
-  bindSightArticlePhotos(page, code);
+export function bindGuideInlinePhotos(page: HTMLElement, code: string, photos: readonly ExtraPhoto[], portraitData: PersonPortraits | undefined = resolvePersonPortraits(code)): () => void {
+  applySightArticlePhotos(page, code);
   bindings.get(page)?.();
   const win = page.ownerDocument.defaultView;
   if (!win) return () => {};
   const entries = Array.from(page.querySelectorAll<HTMLElement>('.lg-item'));
   if (!entries.length) return () => {};
-  const guide = getLocalGuide(code);
+  const guide = resolveLocalGuide(code);
   const people = new Set(guide?.code === code ? guide.items.filter(item => ['people', 'athlete'].includes(item.category)).map(item => item.title.trim()) : []);
   const mounted = new Map<HTMLElement, HTMLElement>();
   let disposed = false;

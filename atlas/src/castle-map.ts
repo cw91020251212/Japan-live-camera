@@ -5,7 +5,8 @@ import {bindAtlasFullscreen} from './atlas-fullscreen';
 import {bindMapOverlayDismissal} from './map-overlay-dismissal';
 import {bindLeafletUserLocationWithHook,isJapanCoordinate} from './user-location';
 import {type CastleRecord} from './castle-data';
-import {getPlaceLocation, locationCoordinates, googleMapsPlaceUrl} from './place-locations';
+import CASTLE_LOCATIONS from 'virtual:place-locations/castle';
+import {getPlaceLocationFromData, locationCoordinates, googleMapsPlaceUrl} from './place-locations-ui';
 import {escapeHtml as esc} from './ui';
 import './castle-map.css';
 import './shared-basemap-control.css';
@@ -20,7 +21,7 @@ export function castlePopupPhotoSrc(src:string,alt:string,base=import.meta.env.B
 }
 
 function popupMarkup(castle:CastleRecord,number:string):string{
-  const location=getPlaceLocation(`castle:${castle.id}`,castle.name);
+  const location=getPlaceLocationFromData(`castle:${castle.id}`,castle.name,CASTLE_LOCATIONS);
   const [lat,lon]=locationCoordinates(location,castle.coordinates);
   const mapUrl=location?googleMapsPlaceUrl(location):`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${lat},${lon}`)}`;
   const locationLabel=location?.label??'城郭代表位置';
@@ -64,12 +65,12 @@ export function mountCastleMap(host:HTMLElement,castles:readonly CastleRecord[],
   let selected:CastleRecord|undefined,pendingReturnCastle:CastleRecord|undefined,returnRestoreTimer=0;
   const restoreCastleAfterLayout=(castle:CastleRecord)=>{
     if(selected!==castle||!mapEl.isConnected||!mapEl.clientWidth||!mapEl.clientHeight)return false;
-    const coordinates=locationCoordinates(getPlaceLocation(`castle:${castle.id}`,castle.name),castle.coordinates);
+    const coordinates=locationCoordinates(getPlaceLocationFromData(`castle:${castle.id}`,castle.name,CASTLE_LOCATIONS),castle.coordinates);
     map.invalidateSize({pan:false});map.setView([coordinates[0],coordinates[1]],Math.max(11,map.getZoom()),{animate:false});return true;
   };
   const recenterSelectedCastle=()=>{
     if(!selected)return;
-    const coordinates=locationCoordinates(getPlaceLocation(`castle:${selected.id}`,selected.name),selected.coordinates);
+    const coordinates=locationCoordinates(getPlaceLocationFromData(`castle:${selected.id}`,selected.name,CASTLE_LOCATIONS),selected.coordinates);
     map.closePopup();map.setView([coordinates[0],coordinates[1]],map.getZoom(),{animate:false});
   };
   const onPopupCloseButton=(event:MouseEvent)=>{const target=event.target;if(!(target instanceof Element)||!target.closest('.leaflet-popup-close-button'))return;event.preventDefault();window.requestAnimationFrame(recenterSelectedCastle);};
@@ -95,9 +96,11 @@ export function mountCastleMap(host:HTMLElement,castles:readonly CastleRecord[],
   host.addEventListener('click',onPopupDetailClick,true);
   const markerLabelFrame={id:0};
 
+  const pickerFragment=document.createDocumentFragment();
   const pickerButtons=castles.map(castle=>{
-    const button=document.createElement('button');button.type='button';button.className='castle-picker-option';button.dataset.castleId=castle.id;button.setAttribute('role','option');button.setAttribute('aria-selected','false');button.textContent=`#${numbers.get(castle.id)} · ${castle.name} · ${castle.prefecture}`;options.append(button);return button;
+    const button=document.createElement('button');button.type='button';button.className='castle-picker-option';button.dataset.castleId=castle.id;button.setAttribute('role','option');button.setAttribute('aria-selected','false');button.textContent=`#${numbers.get(castle.id)} · ${castle.name} · ${castle.prefecture}`;pickerFragment.append(button);return button;
   });
+  options.append(pickerFragment);
   function closePicker(restore=false){panel.hidden=true;toggle.setAttribute('aria-expanded','false');if(restore)toggle.focus({preventScroll:true});}
   function setSelected(castle:CastleRecord){
     selected=castle;toggle.setAttribute('aria-label',`選擇城名，目前為${castle.name}`);toggle.title=`選擇城名：${castle.name}`;status.textContent=`已選擇：#${numbers.get(castle.id)} · ${castle.name} · ${castle.prefecture}・${castle.city}`;
@@ -107,7 +110,7 @@ export function mountCastleMap(host:HTMLElement,castles:readonly CastleRecord[],
   }
   function showOnMap(castle:CastleRecord,focusMap=false){
     setSelected(castle);closePicker();
-    const marker=markers.get(castle.id),coordinates=locationCoordinates(getPlaceLocation(`castle:${castle.id}`,castle.name),castle.coordinates);
+    const marker=markers.get(castle.id),coordinates=locationCoordinates(getPlaceLocationFromData(`castle:${castle.id}`,castle.name,CASTLE_LOCATIONS),castle.coordinates);
     map.closePopup();
     if(focusMap){
       pendingReturnCastle=castle;if(returnRestoreTimer)window.clearTimeout(returnRestoreTimer);
@@ -194,10 +197,16 @@ export function mountCastleMap(host:HTMLElement,castles:readonly CastleRecord[],
     });
   }
   for(const castle of castles){
-    const coordinates=locationCoordinates(getPlaceLocation(`castle:${castle.id}`,castle.name),castle.coordinates);
+    const coordinates=locationCoordinates(getPlaceLocationFromData(`castle:${castle.id}`,castle.name,CASTLE_LOCATIONS),castle.coordinates);
     const number=numbers.get(castle.id)!;
     const marker=L.marker([coordinates[0],coordinates[1]],{keyboard:true,title:`#${number} · ${castle.name}`,alt:`#${number} · ${castle.name}位置`,icon:L.divIcon({className:'castle-map-marker',html:`<span class="cm-marker-dot" aria-hidden="true"><span>${number}</span></span><span class="cm-marker-label">${esc(castle.name)}</span>`,iconSize:[32,34],iconAnchor:[16,16]})});
-    marker.bindPopup(popupMarkup(castle,number),{maxWidth:330,minWidth:240,autoPan:true,keepInView:true,autoPanPaddingTopLeft:[8,64],autoPanPaddingBottomRight:[56,8]});
+    let popupBuilt=false;
+    marker.bindPopup('',{maxWidth:330,minWidth:240,autoPan:true,keepInView:true,autoPanPaddingTopLeft:[8,64],autoPanPaddingBottomRight:[56,8]});
+    marker.on('popupopen',()=>{
+      if(popupBuilt)return;
+      popupBuilt=true;
+      marker.setPopupContent(popupMarkup(castle,number));
+    });
     marker.on('click',()=>showOnMap(castle));
     registerReturnToMap?.(castle,()=>showOnMap(castle,true));
     markers.set(castle.id,marker);markerLayer.addLayer(marker);
@@ -218,7 +227,9 @@ export function mountCastleMap(host:HTMLElement,castles:readonly CastleRecord[],
     if(!isJapanCoordinate(position))basemap.setMapStyle('streets');
   });
   fitJapan();refreshLabels();
+  let observedInitialResize=false;
   const resize=typeof ResizeObserver!=='undefined'?new ResizeObserver(()=>{
+    if(!observedInitialResize){observedInitialResize=true;return;}
     const pending=pendingReturnCastle;
     if(pending&&selected===pending&&restoreCastleAfterLayout(pending)){
       pendingReturnCastle=undefined;if(returnRestoreTimer){window.clearTimeout(returnRestoreTimer);returnRestoreTimer=0;}

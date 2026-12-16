@@ -10,7 +10,7 @@ import "./map-page.css";
 import "./map-workspace.css";
 import "./live-boundary.css";
 import "./camera-priority.css";
-import { icon } from "./ui";
+import { escapeHtml, icon } from "./ui";
 import { backToPlace } from "./directory-context";
 import type { Catalog } from "./catalog";
 import type { Camera, Category } from "./classify";
@@ -451,12 +451,30 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
   }
   retryBoundary.addEventListener("click",loadBoundary);
 
+  let lastAvailableHeight = "";
+  let lastControlsHeight = "";
+  let lastDockHeight = "";
   function sizePage(): void {
     if (!alive) return;
     const viewportHeight = window.visualViewport?.height ?? window.innerHeight;
-    page.style.setProperty("--ma-available-height", `${Math.max(1, viewportHeight - Math.max(0, root.getBoundingClientRect().top))}px`);
-    page.style.setProperty("--ma-controls-height", `${controls.getBoundingClientRect().height}px`);
-    page.style.setProperty("--ma-dock-height", `${dock.getBoundingClientRect().height}px`);
+    const rootTop = root.getBoundingClientRect().top;
+    const controlsHeight = controls.getBoundingClientRect().height;
+    const dockHeight = dock.getBoundingClientRect().height;
+    const nextAvailable = `${Math.max(1, viewportHeight - Math.max(0, rootTop))}px`;
+    const nextControls = `${controlsHeight}px`;
+    const nextDock = `${dockHeight}px`;
+    if (nextAvailable !== lastAvailableHeight) {
+      lastAvailableHeight = nextAvailable;
+      page.style.setProperty("--ma-available-height", nextAvailable);
+    }
+    if (nextControls !== lastControlsHeight) {
+      lastControlsHeight = nextControls;
+      page.style.setProperty("--ma-controls-height", nextControls);
+    }
+    if (nextDock !== lastDockHeight) {
+      lastDockHeight = nextDock;
+      page.style.setProperty("--ma-dock-height", nextDock);
+    }
     map?.invalidateSize({ pan: false });
   }
   function scheduleSize(): void {
@@ -734,13 +752,9 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
     reveal(drawerReturn);
   }
   function markerIcon(camera: Camera, number: string): L.DivIcon {
-    const content=el("span","ma-marker-content");
-    const dot=el("span","ma-marker-dot");dot.append(el("span","",number));
-    const placeLabel=el("span","ma-marker-place-label",camera.place||camera.name);placeLabel.setAttribute("aria-hidden","true");
-    content.append(dot,placeLabel);
     return L.divIcon({
       className: `ma-camera-marker ma-marker-${camera.kind}`,
-      html: content.outerHTML,
+      html: `<span class="ma-marker-content"><span class="ma-marker-dot"><span>${escapeHtml(number)}</span></span><span class="ma-marker-place-label" aria-hidden="true">${escapeHtml(camera.place||camera.name)}</span></span>`,
       iconSize: [38, 38], iconAnchor: [19, 19],
     });
   }
@@ -1435,7 +1449,11 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
     openDrawer(true);
   } else if (query || !map) openDrawer(true);
   rememberSelection(initialCamera?.id ?? null);
-  const resizeObserver = typeof ResizeObserver !== "undefined" ? new ResizeObserver(scheduleSize) : null;
+  let observedInitialResize = false;
+  const resizeObserver = typeof ResizeObserver !== "undefined" ? new ResizeObserver(() => {
+    if (!observedInitialResize) { observedInitialResize = true; return; }
+    scheduleSize();
+  }) : null;
   resizeObserver?.observe(dock);
   resizeObserver?.observe(controls);
   resizeObserver?.observe(mapStage);

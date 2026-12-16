@@ -1,11 +1,10 @@
-import previewJson from '../data/mascot-link-previews.json?raw';
-import {createArticlePhoto,getArticlePhotos} from './article-photos';
-import {appendMascotStaticEmbed} from './mascot-static-embeds';
+import {createArticlePhoto} from './article-photo-render';
+import {appendMascotPreviewStaticEmbed,findMascotGuideArticlePhoto,getMascotLinkPreviews,type MascotSourcePreview} from './mascot-boot-source';
 import {travelAnchor} from './travel-anchor';
 import type {MascotEntry} from './mascot-directory';
 
-type SourcePreview={url:string;sourceUrl:string};
-const previews=JSON.parse(previewJson).items as Record<string,SourcePreview>;
+type SourcePreview=MascotSourcePreview;
+const previews=getMascotLinkPreviews();
 /** Link previews are source-hosted, not a claim of an open image licence. */
 export function sourceMascotPreview(entry:MascotEntry):SourcePreview|undefined {
   const preview=previews[entry.id];
@@ -35,14 +34,14 @@ export function appendMascotPreview(card:HTMLElement,entry:MascotEntry,entries:r
   if(card.querySelector('figure img'))return;
   let figure:HTMLElement|undefined;
   if(entry.articleTitle){
-    const article=getArticlePhotos(entry.code).find(item=>item.kind==='guide'&&item.title===entry.articleTitle);
+    const article=findMascotGuideArticlePhoto(entry.code,entry.articleTitle);
     if(article)figure=createArticlePhoto(article);
     else {
       // Reuse the exact reviewed source embed and its full attribution without widening its allowlist.
       const holder=document.createElement('article');holder.id=travelAnchor('guide',entry.articleTitle);
       holder.setAttribute('aria-label',entry.articleTitle);
       const text=document.createElement('div');text.className='lg-item-text';holder.append(text);
-      if(appendMascotStaticEmbed(holder,entry.code,entry.articleTitle,'mascot'))figure=holder.querySelector<HTMLElement>('figure')!;
+      if(appendMascotPreviewStaticEmbed(holder,entry.code,entry.articleTitle))figure=holder.querySelector<HTMLElement>('figure')!;
     }
   }
   if(!figure){

@@ -1,9 +1,8 @@
-import guideJson from '../data/local-guides.json?raw';
-import supplementalJson from '../data/mascot-directory.json?raw';
 import type {GuideCard} from './local-guide-data';
 import {PREFECTURES} from './regions';
 import {travelAnchor,travelPassageHref} from './travel-anchor';
 import {escapeHtml as esc} from './ui';
+import {loadMascotDirectoryBoot} from './mascot-boot-source';
 import {appendMascotPreview} from './mascot-previews';
 import './mascot-directory.css';
 
@@ -59,8 +58,9 @@ export function buildMascotEntries(guides:Record<string,GuideCard>,data:MascotDi
   }
   return entries.sort((a,b)=>a.code.localeCompare(b.code));
 }
-export const MASCOT_DATA:MascotDirectoryData=JSON.parse(supplementalJson);
-export const MASCOT_ENTRIES=buildMascotEntries(JSON.parse(guideJson),MASCOT_DATA);
+const mascotBoot=loadMascotDirectoryBoot(buildMascotEntries);
+export const MASCOT_DATA:MascotDirectoryData=mascotBoot.data;
+export const MASCOT_ENTRIES=mascotBoot.entries;
 export function mascotArticleHref(entry:MascotEntry):string|undefined {
   return entry.articleTitle?travelPassageHref(entry.code,travelAnchor('guide',entry.articleTitle)):undefined;
 }

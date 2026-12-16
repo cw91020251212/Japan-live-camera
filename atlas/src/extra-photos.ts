@@ -1,22 +1,7 @@
-type AttributionLicense = `CC BY${'' | '-SA'} ${'1.0' | '2.0' | '2.1' | '2.5' | '3.0' | '4.0'}`;
+import type { ExtraPhoto, PhotoCreditDescriptor } from './extra-photo-render';
+export type { ExtraPhoto, PhotoCreditDescriptor };
 
-export type ExtraPhoto = {
-  code: string;
-  url: string;
-  caption: string;
-  alt: string;
-  guideTitle?: string;
-  role?: 'portrait' | 'photo';
-  media?: 'illustration';
-  attributionNote?: string;
-  originalTitle?: string;
-  author: string;
-  sourceUrl: string;
-  license: 'CC0 1.0' | '公有領域' | AttributionLicense;
-  licenseUrl: string;
-  width: number;
-  height: number;
-};
+type AttributionLicense = `CC BY${'' | '-SA'} ${'1.0' | '2.0' | '2.1' | '2.5' | '3.0' | '4.0'}`;
 
 // An eager glob lets parallel asset work arrive without a temporary data file.
 // Vite includes the real JSON on the next build once it is present.
@@ -114,10 +99,6 @@ function creditLink(label: string, url: string, className: string): HTMLAnchorEl
   link.setAttribute('aria-label', `${label}（新分頁）`);
   return link;
 }
-
-export type PhotoCreditDescriptor = Pick<ExtraPhoto,
-  'url' | 'caption' | 'alt' | 'author' | 'sourceUrl' | 'licenseUrl' | 'width' | 'height' | 'attributionNote' | 'originalTitle'
-> & { license: string; media?: 'photo' | 'illustration' };
 
 /** Full attribution remains available without interrupting the descriptive caption. */
 export function createExtraPhoto(photo: PhotoCreditDescriptor): HTMLElement {

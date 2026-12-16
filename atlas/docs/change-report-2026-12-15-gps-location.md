@@ -373,3 +373,19 @@ nested-base photo matching 修正已提交並推送至 `main`，commit `d34cd4eb
 - 线上压缩图片字节核对：`/photos/extra-34-okunoshima.webp` 为 **390.8 KB**（原 2,488 KB），`/photos/article-42-mascot-3b6f5dd61019.jpg` 为 **286.3 KB**（原 10,692 KB）。
 
 本次优化已在 GitHub Pages 公开环境真实生效；没有跳过必要验证。
+
+
+## 2026-12-17 第二轮极致开机加速（本地验证完成，待部署）
+
+本轮继续以 `393×852`、2x DPR、4x CPU、4G（40ms / 12Mbps）为统一基准，在不改变原有视觉风格、地图交互、GPS、全屏、筛选、搜索、照片、吉祥物与历史资料功能的前提下，完成第二轮首屏与运行时减负。核心改造包括：
+
+1. `scripts/data-split-plugin.ts` 接入 Vite：发音、山岳／名城／世界遗产坐标及 47 个都道府县资料改为虚拟按域／按县拆包；生产构建移除 `prefecture-slot-fallback`，压缩吉祥物 boot source，去重 `terms`、`searchText`、`linkPreviews`，并在构建期拦截 `evidence`／`checkedOn` 字段进入前端资产。
+2. `src/prefecture-slot.ts`、`prefecture-bundle-loader.ts`、`mascot-boot-source.ts` 及各纯渲染桥接模块完成调用方迁移；`place` 路由并行加载对应县分片，首页壳与 `home-hydrate` 解耦。已删除无引用的冗余 `src/home-shell.ts`。
+3. `scripts/pages-plugin.ts` 为每条路由静态注入专属 stylesheet、modulepreload、首页 Hero WebP、catalog、历史首屏 GeoJSON 及瓦片 preconnect，并去重 preload 请求。
+4. `photo-lightbox.ts`、`camera-basemap.ts`、`map-page.ts` 完成读写分离和条件布局读取：图片 lightbox 不再对已知 figure 重复读取尺寸；相机底图只在无标点／回退标点时读取容器几何；地图 `sizePage()` 集中读取 3 个矩形并仅在值改变时写 CSS 变量，消除强制同步回流。
+
+最终本地启动基准（与第二轮前基线对比）：首页 JS **406→253KB**、CSS **142→108KB**；`/mountains/` JS **772→350KB**；`/heritage/` **575→349KB**；`/castles/` **831→557KB**；`/prefecture-map/` 保持约 **345KB**；`/history/` JSON **14,577→2,503KB**；`/places/34/` JS **3,308→402KB**；`/mascots/` JS **2,370→1,198KB**。最终实测为：`home` ready 1406ms / LCP 1112ms，`map/all` ready 2841ms / LCP 2700ms / LongTask 1686ms（最大 809ms），`mountains` LCP 1724ms，`heritage` LCP 1264ms，`castles` LCP 1720ms，`prefecture-map` LCP 704ms，`history` LCP 1676ms，`places/34` LCP 1624ms，`mascots` LCP 1488ms；9 页面均无重复网络请求。`map/all` 的 `sizePage()` 修正后，原先 558 次布局热点已消除，最大长任务较第二轮前约 1590ms 明显下降。
+
+回归与安全验证：`npm run build`、`npm run build:pages`、`npm run test:pages` **11 passed**、`npm run verify:pages` **64 route URLs / 1364 asset-link requests**、`git diff --check` 均通过；完整本地 Vitest 为 **1868 passed、14 failed、1 skipped**。14 个失败属于交接记录中已存在的旧 contract／旧资料差异（地图工具旧默认展开断言、渐变填充旧断言、地图 corner selector、聚合数量、YouTube poster、官方媒体超时、广岛旧条目数量、地址文字及 prefecture-map 旧开合断言），没有回退本轮已确认的工具默认收起、渐变、资料集中合并或按需加载行为。构建资产及 public 未发现真实 `"evidence":`／`"checkedOn":` 数据字段；产物中的同名字符串仅为运行时字段白名单／校验代码，不含审计资料值。
+
+移动视口关键页面已用 Chromium 做 DOM readiness 与截图抽检：首页、`/map/all/`、`/places/34/`、`/mascots/` 均挂载各自关键节点并生成 `/tmp/*-final.png` 截图；其中 `/places/34/` DOM 847 节点、`/mascots/` DOM 1016 节点，页面标题及核心内容正常。当前仍未 commit、push、GitHub Pages workflow 或公开 URL 核对；在后续部署完成前，本节不可视为线上已生效。

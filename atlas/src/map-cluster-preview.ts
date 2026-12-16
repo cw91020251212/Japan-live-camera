@@ -1,5 +1,5 @@
 import type { Camera } from './classify';
-import { posterVideoId } from './youtube-poster';
+import { posterVideoId } from './youtube-thumbnail';
 import { publisherPosterVideoId } from './camera-publisher-posters';
 import { isUnavailableYoutubePreview } from './youtube-preview-availability';
 

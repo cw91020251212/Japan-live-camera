@@ -91,7 +91,7 @@ export function mountCameraBasemap(map:L.Map,selectedCode:string|undefined,large
       fillOpacity:mapStyle==='prefectures'?1:0,lineCap:'round',lineJoin:'round'};
   };
   const geography = L.geoJSON(collection,{
-    pane:geographyPane,renderer,interactive:false,bubblingMouseEvents:false,smoothFactor:0,
+    pane:geographyPane,renderer,interactive:false,bubblingMouseEvents:false,smoothFactor:0.5,
     style:styleFor,
     onEachFeature:(feature,layer)=>{
       if(feature.properties.code===selectedCode)selectedShapes.push(layer as L.Path);
@@ -133,8 +133,7 @@ export function mountCameraBasemap(map:L.Map,selectedCode:string|undefined,large
     if(destroyed || moving)return;
     const font=largeNames?24:16;
     const size=map.getSize(),zoom=map.getZoom();
-    // Read layout before any DOM writes to avoid forced synchronous reflow.
-    const origin=container.getBoundingClientRect();
+    let origin:DOMRect|null=null;
     const fitting:Array<{item:(typeof labels)[number];rect:Rect}>=[];
     let minX=Infinity,minY=Infinity,maxX=-Infinity,maxY=-Infinity;
     for(const item of labels){
@@ -156,6 +155,7 @@ export function mountCameraBasemap(map:L.Map,selectedCode:string|undefined,large
     }};
     if(fitting.length>0){
       const icons=map.getPane('markerPane')?.querySelectorAll<HTMLElement>('.leaflet-marker-icon') ?? [];
+      if(icons.length===0)origin=container.getBoundingClientRect();
       for(const icon of Array.from(icons)){
         if(icon.hidden || icon.style.display==='none' || icon.style.visibility==='hidden' || icon.style.opacity==='0')continue;
         const pos=(icon as HTMLElement & {_leaflet_pos?:L.Point})._leaflet_pos;
@@ -168,6 +168,7 @@ export function mountCameraBasemap(map:L.Map,selectedCode:string|undefined,large
         }else{
           const bounds=icon.getBoundingClientRect();
           if(bounds.width<=0 || bounds.height<=0)continue;
+          origin ??= container.getBoundingClientRect();
           rect={left:bounds.left-origin.left-CAMERA_GAP,top:bounds.top-origin.top-CAMERA_GAP,
             right:bounds.right-origin.left+CAMERA_GAP,bottom:bounds.bottom-origin.top+CAMERA_GAP};
         }

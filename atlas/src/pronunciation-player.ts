@@ -1,4 +1,4 @@
-import sources from '../data/pronunciation-sources.json';
+import sources from 'virtual:prefecture-pronunciations';
 import './pronunciation-player.css';
 
 export type Pronunciation = { id: string; ja: string; kana: string };
