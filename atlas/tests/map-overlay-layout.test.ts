@@ -18,6 +18,7 @@ const openFreeMapTs = read('openfreemap-basemap.ts');
 const heritageCss = read('heritage-fullscreen.css');
 const historyCss = read('history-map.css');
 const pickerCss = read('atlas-pref-picker.css');
+const userLocationCss = read('user-location.css');
 const count = (source: string, pattern: RegExp) => [...source.matchAll(pattern)].length;
 
 const mapRoutes = () => {
@@ -95,6 +96,17 @@ describe('Atlas map inventory and shared overlay layout', () => {
     expect(read('mountain-map-picker.ts')).toContain('className=\'pa-picker-toggle mt-picker-toggle\'');
     expect(openFreeMapTs).toContain("if(pane.parentElement!==mapContainer)mapContainer.appendChild(pane)");
     expect(openFreeMapTs).toContain("leafletMap.on('move zoom resize',sync)");
+  });
+
+  it('keeps the location control aligned with fullscreen on every Leaflet map', () => {
+    expect(userLocationCss).toContain('.castle-map-frame.is-fullscreen .castle-user-location');
+    expect(userLocationCss).toContain('.wh-map-frame.is-fullscreen .wh-user-location');
+    expect(userLocationCss).toContain('.hm-map-frame.is-fullscreen .hm-user-location');
+    expect(userLocationCss).toContain('.ma-map-stage.is-fullscreen .ma-user-location');
+    expect(userLocationCss).toContain('.mt-map-frame:fullscreen .mt-user-location');
+    expect(userLocationCss).toContain('.mt-map-frame.mt-map-expanded .mt-user-location');
+    expect(userLocationCss).toContain('top:max(10px,env(safe-area-inset-top,0px))');
+    expect(userLocationCss).toContain('right:calc(max(10px,env(safe-area-inset-right,0px)) + 42px)');
   });
 
   it('keeps numbered heritage markers in Leaflet absolute-positioning flow', () => {

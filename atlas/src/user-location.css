@@ -4,6 +4,7 @@
 .atlas-user-location svg{display:block;width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .atlas-user-location[data-location-state="loading"] svg{animation:atlas-location-pulse 1s ease-in-out infinite}
 .castle-user-location,.wh-user-location,.hm-user-location,.mt-user-location,.ma-user-location{top:10px;right:52px}
+.castle-map-frame.is-fullscreen .castle-user-location,.wh-map-frame.is-fullscreen .wh-user-location,.hm-map-frame.is-fullscreen .hm-user-location,.ma-map-stage.is-fullscreen .ma-user-location,.mt-map-frame:fullscreen .mt-user-location,.mt-map-frame.mt-map-expanded .mt-user-location{top:max(10px,env(safe-area-inset-top,0px));right:calc(max(10px,env(safe-area-inset-right,0px)) + 42px)}
 .pa-user-location{position:static!important;width:34px;height:34px;padding:0!important}
 .atlas-user-location-marker{filter:drop-shadow(0 1px 2px #163a2c88)}
 .hm-user-location-marker,.pa-user-location-marker{pointer-events:none}

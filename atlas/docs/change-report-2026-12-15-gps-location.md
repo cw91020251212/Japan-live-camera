@@ -234,3 +234,11 @@ nested-base photo matching 修正已提交並推送至 `main`，commit `d34cd4eb
 公開廣島頁 `/places/34/` 使用 cache-busting URL 核對結果：`.pf-hiroshima-history-item` 為 **2**，卡片分別為大久野島及吳市；三張圖片仍在核心卡片，且 `/photos/extra-34-okunoshima.webp`、`extra-34-yamato.webp`、`extra-34-akishio.webp` 均正常。舊的 `大久野島戰爭遺跡` 地方故事文章在公開 DOM 出現次數為 **0**；大久野島毒氣資料館、戰爭遺跡、貯藏庫／砲台／發電所、戰艦大和及展示潛水艦文字與 5 個相關官方來源連結均存在。
 
 本次已完成「同一地點集中放置」而不是只調整大久野島單一標題：大久野島內容集中為一張卡，吳市軍港／海軍工廠／大和／海自史料館／秋潮集中為另一張卡。東京核心資料沒有發現同類型舊文章重複，保持原有 23 項及五張核心縮圖不變。
+
+## 2026-12-16 地图全屏定位与全屏按钮对齐修正（进行中）
+
+本轮针对移动设备进入全屏后右上角定位按钮高于全屏按钮的问题，确认根因是全屏按钮已经使用 `max(10px, env(safe-area-inset-top))`，而共用定位按钮仍固定为 `top:10px`；在有顶部安全区的全屏环境，两者因此产生垂直偏移。修正集中放在 `src/user-location.css`，没有改变普通模式的 `top:10px; right:52px` 对齐规则。
+
+全屏及山岳 fallback expanded 状态现在统一让名城、世界遗产、历史疆界、LIVE CAM、百名山定位按钮使用与全屏按钮相同的 `safe-area-inset-top`，并以右侧安全区加 42px 保持与 34px 全屏按钮及 8px 间距一致：`.castle-map-frame.is-fullscreen`、`.wh-map-frame.is-fullscreen`、`.hm-map-frame.is-fullscreen`、`.ma-map-stage.is-fullscreen`、`.mt-map-frame:fullscreen` 及 `.mt-map-frame.mt-map-expanded` 均已覆盖。`tests/map-overlay-layout.test.ts` 新增跨地图 CSS contract，防止只修单一地图。
+
+受影响回归测试已通过：地图布局测试 **7 passed**，其中新增的全屏定位对齐 contract 通过；`git diff --check` 在该测试阶段通过。完整 `npm test -- --run` 已启动但在本次会话长时间运行后被会话超时中止，取得的部分汇总显示当时已执行 863 个测试、11 个既有失败测试文件，失败集中于既有山岳选单、历史资料及其他交接中已知 contract，未完成全量统计，因此不把它记为完整通过。生产 build、Pages build、Pages test、Pages verify、commit、push、workflow 及公开页面核对将在本节后续追加，完成前不可视为已部署。
