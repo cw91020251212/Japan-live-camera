@@ -411,3 +411,9 @@ nested-base photo matching 修正已提交並推送至 `main`，commit `d34cd4eb
 补充为历史地图年份及「五畿七道」时间轴按钮加入 `touch-action: manipulation`，让移动浏览器立即将触控识别为按钮操作，减少手势判定造成的点击迟滞；事件处理及地图资料逻辑保持不变。
 
 `history-map.test.ts` **12/12 passed**，atlas production build passed。
+
+## 2026-12-17 照片视窗关闭按钮触控迟滞修复
+
+部分景物照片使用 `<dialog>` 全屏视窗时，遮罩点击可以较快关闭，但右上角关闭按钮缺少 `touch-action: manipulation`，移动浏览器可能延迟派发点击。现为 `.photo-lightbox-close` 加入即时触控声明；关闭逻辑、Escape 及焦点恢复保持不变。
+
+照片视窗行为及样式测试 **10/10 passed**。

@@ -11,6 +11,7 @@ describe('photo lightbox presentation',()=>{
   });
   it('provides a visible, touch-sized close control and a legible caption area',()=>{
     expect(css).toContain('width:52px;height:52px;min-width:52px;min-height:52px');
+    expect(css).toContain('cursor:pointer;touch-action:manipulation');
     expect(css).toContain('.photo-lightbox-caption');
     expect(css).toContain('safe-area-inset-top');
   });
