@@ -225,3 +225,12 @@ nested-base photo matching 修正已提交並推送至 `main`，commit `d34cd4eb
 大久野島卡合併舊文章的貯藏庫、砲台、發電所殘壁及建築內部禁止進入等資料，並保留毒氣資料館、官方戰爭遺構來源及原有 CC BY-SA 4.0 圖片。吳市卡集中軍港、吳海軍工廠、戰艦大和、1/10 模型、吳海自史料館及退役展示艦「秋潮」，並保留大和模型與秋潮兩張 CC BY-SA 4.0 圖片。舊地方故事資料及相片 attribution records 仍保留在資料目錄，但頁面不再於下方重複渲染已合併的大久野島文章。
 
 新增核心卡片支援多張本地相片及相關官方來源連結；東京現有核心卡片行為不變。受影響測試 `tests/prefecture-page.test.ts` 及 `tests/photo-credit-editorial.test.ts` 共 **109 passed**。`npm run build`、`npm run build:pages`、`npm run test:pages`（11 passed）、`npm run verify:pages`（64 route URLs、1356 asset/link requests）及 `git diff --check` 均通過。截至本節寫入時尚未 commit、push、GitHub Pages workflow 或公開 DOM 核對，不可視為已部署。
+
+
+## 2026-12-16 廣島集中合併公開核對完成
+
+集中合併修正已提交並推送至 `main`，commit `f4a34663e5cef1ebc15dc96b58c56532215f56a8`。GitHub Pages workflow `49714993636` 的 build 及 deploy 均成功。
+
+公開廣島頁 `/places/34/` 使用 cache-busting URL 核對結果：`.pf-hiroshima-history-item` 為 **2**，卡片分別為大久野島及吳市；三張圖片仍在核心卡片，且 `/photos/extra-34-okunoshima.webp`、`extra-34-yamato.webp`、`extra-34-akishio.webp` 均正常。舊的 `大久野島戰爭遺跡` 地方故事文章在公開 DOM 出現次數為 **0**；大久野島毒氣資料館、戰爭遺跡、貯藏庫／砲台／發電所、戰艦大和及展示潛水艦文字與 5 個相關官方來源連結均存在。
+
+本次已完成「同一地點集中放置」而不是只調整大久野島單一標題：大久野島內容集中為一張卡，吳市軍港／海軍工廠／大和／海自史料館／秋潮集中為另一張卡。東京核心資料沒有發現同類型舊文章重複，保持原有 23 項及五張核心縮圖不變。
