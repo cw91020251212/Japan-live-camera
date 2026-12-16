@@ -105,7 +105,7 @@ export function mountJapaneseMountains(root:HTMLElement,params:URLSearchParams,d
   map.createPane('mt-contour-pane');map.getPane('mt-contour-pane')!.style.zIndex='210';
   const originalLayers=[
     L.tileLayer('https://cyberjapandata.gsi.go.jp/xyz/std/{z}/{x}/{y}.png',{pane:'mt-base-pane',minZoom:4,maxZoom:4,maxNativeZoom:4,attribution:gsiAttribution}),
-    L.tileLayer('https://cyberjapandata.gsi.go.jp/xyz/relief/{z}/{x}/{y}.png',{pane:'mt-relief-pane',minZoom:4,maxZoom:17,maxNativeZoom:15,attribution:gsiAttribution}),
+    L.tileLayer('https://cyberjapandata.gsi.go.jp/xyz/relief/{z}/{x}/{y}.png',{pane:'mt-relief-pane',minZoom:4,minNativeZoom:5,maxZoom:17,maxNativeZoom:15,attribution:gsiAttribution}),
     L.tileLayer('https://cyberjapandata.gsi.go.jp/xyz/hillshademap/{z}/{x}/{y}.png',{pane:'mt-shade-pane',minZoom:4,maxZoom:17,maxNativeZoom:16,opacity:0.38,attribution:gsiAttribution}),
     L.tileLayer('https://cyberjapandata.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png',{pane:'mt-contour-pane',minZoom:9,maxZoom:17,maxNativeZoom:18,opacity:0.24,attribution:gsiAttribution}),
   ];

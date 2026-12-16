@@ -323,3 +323,11 @@ nested-base photo matching 修正已提交並推送至 `main`，commit `d34cd4eb
 本轮将标准图层限制为最低 `zoom 4`，并让彩色地形图从 `zoom 4` 开始覆盖至 `zoom 17`；阴影起伏图继续从 `zoom 4` 显示。这样最低倍率和所有中间倍率都保持深色地形底图，近距离的淡色等高线图仍从 `zoom 9` 加入。同步更新页面资料说明和底图测试 contract，没有改变道路图、定位、全屏或山峰 marker。
 
 受影响的百名山底图、picker、地图选择及覆盖层测试 **32 passed**；`npm run build` 和 `git diff --check` 已通过。Pages build、Pages test、Pages verify、commit、push、workflow 及公开页面核对将在本节后续追加。
+
+## 2026-12-16 百名山远景仍为浅色的根因修正（待部署）
+
+公开复核后确认上一轮只把彩色 relief 图层的 `minZoom` 提前到 `4`，但 GSI 的 `relief/4/{x}/{y}.png` 实际返回 HTTP 404；因此远景没有可显示的深色 relief 图块，Leaflet 仍显示下方的浅色标准图。`relief` 在 zoom 5 的相同区域图块返回 HTTP 200。
+
+本轮在百名山 relief 图层加入 `minNativeZoom:5`，同时保留 `minZoom:4`。地图处于 zoom 4 或中间缩放级别时，Leaflet 会使用可用的 zoom 5 relief 图块进行缩放显示，不再因 zoom 4 图块缺失而退回浅色标准图。同步更新底图 contract 测试，标准图、阴影图、道路图和其他地图功能不变。
+
+本地验证：百名山受影响测试通过；`npm run build`、`npm run build:pages`、`npm run test:pages`（11 passed）、`npm run verify:pages`（64 route URLs / 1356 asset-link requests）及 `git diff --check` 均通过。当前尚未完成 commit、push、GitHub Pages workflow 和公开页面核对；完成前不视为已部署。
