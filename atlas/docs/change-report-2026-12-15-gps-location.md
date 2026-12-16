@@ -331,3 +331,11 @@ nested-base photo matching 修正已提交並推送至 `main`，commit `d34cd4eb
 本轮在百名山 relief 图层加入 `minNativeZoom:5`，同时保留 `minZoom:4`。地图处于 zoom 4 或中间缩放级别时，Leaflet 会使用可用的 zoom 5 relief 图块进行缩放显示，不再因 zoom 4 图块缺失而退回浅色标准图。同步更新底图 contract 测试，标准图、阴影图、道路图和其他地图功能不变。
 
 本地验证：百名山受影响测试通过；`npm run build`、`npm run build:pages`、`npm run test:pages`（11 passed）、`npm run verify:pages`（64 route URLs / 1356 asset-link requests）及 `git diff --check` 均通过。当前尚未完成 commit、push、GitHub Pages workflow 和公开页面核对；完成前不视为已部署。
+
+## 2026-12-16 百名山远景深色底图修正已部署并公开核对完成
+
+本轮修正已提交并推送至 `main`，commit `7f75b22`。GitHub Pages workflow `49766137793` 的 build 与 deploy jobs 均成功。
+
+公开百名山页面 `https://cw91020251212.github.io/Japan-live-camera/atlas/mountains/?v=20261216-2` 返回 HTTP 200，公开根页面也返回 HTTP 200。线上懒加载文件 `assets/mountain-map-Q6q4R-Q0.js` 已核对包含 `minZoom:4,minNativeZoom:5,maxZoom:17,maxNativeZoom:15`。GSI 实际图块核对显示 relief zoom 4 返回 404，zoom 5 返回 200，因此线上现在会在远景复用 zoom 5 的深色 relief 图块，不会再因为缺少 zoom 4 图块而显示浅色标准图。
+
+本次公开核对确认修复已经进入 GitHub Pages；没有把只存在本地的修改当成已部署版本。
