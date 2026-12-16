@@ -315,3 +315,11 @@ nested-base photo matching 修正已提交並推送至 `main`，commit `d34cd4eb
 编号排序修正已提交至 `main`，功能 commit 为 `87595c6`。GitHub Pages workflow `49755210278` 的 build 与 deploy jobs 均成功；workflow 内完整 `npm test`、production build、Pages artifact 上传和 atlas URL 检查均通过。仅有 GitHub Actions 现有 Node.js 20 弃用提示，没有失败。
 
 公开百名山页面 `https://cw91020251212.github.io/Japan-live-camera/atlas/mountains/?v=20261216` 返回 HTTP 200，公开根路径也返回 HTTP 200。线上版本已更新为按 `m001` 至 `m100` 数字升序生成目录，目录标签改为「按编号排序」。本次公开核对没有修改任何代码。
+
+## 2026-12-16 百名山缩放时底图变浅修正（待部署）
+
+用户反馈百名山地图缩小时会突然变成非常浅的标准图，放大后又恢复深色地形图，导致无法稳定停在中间缩放级别。根因是 GSI 标准图层原本覆盖 `zoom 4–5`，彩色地形图从 `zoom 5` 才开始；地图使用 `0.25` 缩放步长，因此 `4.25、4.5、4.75` 会处于两套底图交界，出现明显颜色跳变。
+
+本轮将标准图层限制为最低 `zoom 4`，并让彩色地形图从 `zoom 4` 开始覆盖至 `zoom 17`；阴影起伏图继续从 `zoom 4` 显示。这样最低倍率和所有中间倍率都保持深色地形底图，近距离的淡色等高线图仍从 `zoom 9` 加入。同步更新页面资料说明和底图测试 contract，没有改变道路图、定位、全屏或山峰 marker。
+
+受影响的百名山底图、picker、地图选择及覆盖层测试 **32 passed**；`npm run build` 和 `git diff --check` 已通过。Pages build、Pages test、Pages verify、commit、push、workflow 及公开页面核对将在本节后续追加。
