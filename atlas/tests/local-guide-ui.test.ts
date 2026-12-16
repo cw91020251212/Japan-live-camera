@@ -183,7 +183,8 @@ describe('local guide visitor UI', () => {
     sources.guide.mockReturnValue(guide);
     mountPrefecture(root, { cameras: [], doors: [] }, pref);
     expect(root.querySelector('.pf-hero')?.nextElementSibling).toBe(root.querySelector('.pf-local-guide'));
-    expect(root.querySelector('.pf-local-guide')?.nextElementSibling).toBe(root.querySelector('.pf-sights'));
+    expect(root.querySelector('.pf-local-guide')?.nextElementSibling).toBe(root.querySelector('.pf-tokyo-core'));
+    expect(root.querySelector('.pf-tokyo-core')?.nextElementSibling).toBe(root.querySelector('.pf-sights'));
     expect(root.querySelector('.pf-photo-image')?.getAttribute('src')).toBe(photo.url);
     expect(root.querySelector('.pf-photo-image')?.getAttribute('alt')).toBe(photo.alt);
     expect(root.querySelectorAll('.pf-sight')).toHaveLength(2);

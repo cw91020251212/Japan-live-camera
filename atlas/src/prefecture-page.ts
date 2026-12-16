@@ -26,6 +26,15 @@ import './journal-place.css';
 
 const CHAPTER_NAMES: Record<string, string> = { north: '北海道・東北', kanto: '關東', chubu: '中部', kansai: '關西', chugoku: '中國', shikoku: '四國', kyushu: '九州・沖繩' };
 
+const TOKYO_CORE = [
+  { name: '皇居與皇居東御苑', description: '皇居自 1868 年起是歷代天皇的居所，亦是天皇履行公務及舉行儀式的地方；東御苑位於皇居東側並對外開放。', url: 'https://sankan.kunaicho.go.jp/english/guide/koukyo.html' },
+  { name: '國會與首都政府核心', description: '東京的首都核心不等同東京都廳：國會及中央政府機構集中於永田町、霞關一帶；國會參議院官方網站亦提供國會議事堂參觀資訊。', url: 'https://www.sangiin.go.jp/eng/index.htm' },
+  { name: '東京都廳・西新宿', description: '東京都政府總部位於新宿區西新宿 2-8-1。第一本廳舍地上 48 層、第二本廳舍地上 34 層，另有東京都議會議事堂；這是東京都政府，不是日本中央政府總部。', url: 'https://www.english.metro.tokyo.lg.jp/w/000-101-000543' },
+  { name: '新宿站與 Busta Shinjuku', description: '新宿是東京大型鐵路及跨區交通樞紐；Busta Shinjuku 提供高速巴士路線搜尋、班次、樓層圖及交通圖。由此可乘高速巴士前往河口湖／富士五湖方向，亦有往長野的路線。', url: 'https://shinjuku-busterminal.co.jp/en/' },
+  { name: '富士五湖與長野方向巴士', description: '富士急官方列出新宿往河口湖約 1 小時 45 分鐘；ALPICO 官方列出新宿往長野的高速巴士。實際時間、班次及票價須以最新預約頁及路況為準。', url: 'https://bus.fujikyu.co.jp/en/highway/fujisan/shinjuku-kawaguchiko/' },
+  { name: '羽田與成田航空門戶', description: '羽田是東京國際機場，較接近市中心；成田機場位於千葉縣，距離東京較遠，但有鐵路、巴士及的士等交通連接，是東京的重要國際航空門戶。', url: 'https://www.gotokyo.org/en/plan/airport-access/index.html' },
+] as const;
+
 function element<K extends keyof HTMLElementTagNameMap>(tag: K, className: string, text?: string): HTMLElementTagNameMap[K] {
   const node = document.createElement(tag);
   node.className = className;
@@ -213,6 +222,23 @@ export function mountPrefecture(root: HTMLElement, catalog: Catalog, pref: Prefe
     hero.append(lead);
   }
   page.append(hero);
+
+  if (pref.code === '13') {
+    const core = element('section', 'pf-tokyo-core');
+    core.setAttribute('aria-labelledby', 'pf-tokyo-core-title');
+    const heading = element('h2', 'pf-section-title', '東京核心：首都、政府與交通樞紐');
+    heading.id = 'pf-tokyo-core-title';
+    core.append(heading);
+    const list = element('div', 'pf-tokyo-core-list');
+    for (const item of TOKYO_CORE) {
+      const entry = element('article', 'pf-tokyo-core-item');
+      entry.append(externalLink(item.name, item.url, 'pf-tokyo-core-link pf-external'));
+      entry.append(element('p', 'pf-tokyo-core-description', item.description));
+      list.append(entry);
+    }
+    core.append(list);
+    page.append(core);
+  }
 
   if (sights.length || guides.length) {
     const sightsSection = element('section', 'pf-sights');

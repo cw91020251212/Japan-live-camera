@@ -154,3 +154,24 @@ Leaflet 五個地圖頁共用 `bindLeafletUserLocation`。歷史疆界與都道�
 使用者確認採用 B 款。正式網站圖標改用 B 款黑色圓臉、圓耳、白色雙眼、黑色瞳孔及白色高光、白色口鼻區、中心鼻嘴和左右紅面頰；所有左右元素以對稱幾何配置，並在共用 `icon()` SVG helper 中明確取消不需要的 inherited stroke，避免白眼被黑色線條蓋住。主選單及首頁吉祥物入口沿用 `bear` key，文字、路由及無障礙行為不變。
 
 驗證：將執行主選單／首頁測試、production build、`git diff --check`，再推送並核對 GitHub Pages workflow 及公開頁面。
+
+
+## 2026-12-16 東京都首都核心、政府與交通資料
+
+### 研究與資料範圍
+
+本次沒有只照搬使用者舉例，而是按「首都功能、中央／地方政府、都市交通樞紐、跨區通道、航空門戶及代表性地標」補充東京都頁面。資料保留於 `docs/research-tokyo-overview-2026-12-16.md`，並以官方來源為主：宮內廳皇居指南 `https://sankan.kunaicho.go.jp/english/guide/koukyo.html`、日本參議院／國會 `https://www.sangiin.go.jp/eng/index.htm`、東京都政府大樓 `https://www.english.metro.tokyo.lg.jp/w/000-101-000543`、Busta Shinjuku `https://shinjuku-busterminal.co.jp/en/`、富士急巴士 `https://bus.fujikyu.co.jp/en/highway/fujisan/shinjuku-kawaguchiko/`、ALPICO 長野巴士 `https://visit-nagano.alpico.co.jp/timetable/nagano-shinjuku` 及 GO TOKYO 機場交通 `https://www.gotokyo.org/en/plan/airport-access/index.html`。
+
+皇居資料確認其為歷代天皇居所及履行公務、舉行儀式的地方，東御苑位於東側並對外開放。東京都廳資料確認西新宿地址及第一、第二本廳舍樓層。富士急只寫「約 1 小時 45 分鐘」並注明實際時間受班次及路況影響；長野巴士沒有寫死未確認的票價／班次。成田機場明確標示在千葉縣，僅描述為東京的重要國際航空門戶。
+
+### 實作內容
+
+`src/prefecture-page.ts` 只對東京都 code `13` 增加「東京核心：首都、政府與交通樞紐」區塊，列出皇居與皇居東御苑、國會與首都政府核心、東京都廳／西新宿、新宿站與 Busta Shinjuku、富士五湖與長野方向巴士、羽田與成田航空門戶六項資料及官方外部連結。`src/prefecture-page.css` 新增桌面雙欄及手機單欄 responsive 版面，沿用現有地方頁樣式。
+
+`data/prefecture-profiles.editorial.json`、`src/prefecture-profiles.generated.ts` 及 `docs/prefecture-profiles-sources.json` 更新東京都 intro，保留原本新宿、淺草、澀谷、原宿內容，並加入東京站／丸之內、東京灣等同類型城市核心脈絡。文字特別區分東京都政府總部與日本中央政府／國會，不把東京都廳誤稱為日本政府總部。`tests/prefecture-page.test.ts`、`tests/local-guide-ui.test.ts` 新增東京核心、六個項目、皇居官方連結、成田所在地及內容順序回歸檢查。
+
+### 驗證
+
+受影響測試 `tests/prefecture-page.test.ts`、`tests/prefecture-profiles.test.ts`、`tests/local-guide-ui.test.ts` 共 **116 passed、1 skipped**。`npm run build` 通過，包含 `tsc --noEmit` 及 Vite production build；只有既有的大 chunk warning，沒有 build error。`git diff --check` 通過。
+
+完整 `npm test`：1,863 passed、14 failed、1 skipped（共 1,878 tests）。14 個失敗集中於既有 map-corners／map-page／map-poster／map-readability、mountain picker、place-location-coverage 及 prefecture-map contract，內容涉及地圖工具預設開合、舊圖示／CSS selector、poster 建立時機及既有地址清理；今次東京都頁面受影響測試組獨立通過，未見與東京都核心區塊相關的失敗。依目前專案既有交接紀錄，這些全套失敗不是本次資料頁修改引入，今次沒有擴大修改不相關地圖行為。

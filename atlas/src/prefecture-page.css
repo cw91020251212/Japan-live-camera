@@ -49,6 +49,11 @@
 .pf-page .pf-hero-text .pf-title { font-size: clamp(2.3rem, 5.4vw, 4rem); }
 .pf-page .pf-hero-text .pf-intro { max-width: 45ch; }
 .pf-page :is(.pf-sights, .pf-original-section) { margin-top: 1.6rem; }
+.pf-page .pf-tokyo-core { margin-top: 1.6rem; padding: 1rem 1.1rem; border-left: 3px solid var(--pf-green); background: #eef0e7; }
+.pf-page .pf-tokyo-core-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem 1.4rem; margin-top: .7rem; }
+.pf-page .pf-tokyo-core-item { min-width: 0; border-top: 1px solid var(--pf-rule); padding-top: .55rem; }
+.pf-page .pf-tokyo-core-link { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }
+.pf-page .pf-tokyo-core-description { max-width: 48ch; font-size: .92rem; line-height: 1.6; }
 .pf-page .pf-section-title { font: 800 1.55rem/1.45 var(--serif, serif); overflow-wrap: anywhere; }
 .pf-page .pf-section-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .2rem 1rem; }
 .pf-page .pf-section-hint { font-size: .8rem; color: var(--pf-muted); }
@@ -86,7 +91,7 @@
   .pf-page .pf-photo { grid-column:1/-1; grid-row:3; margin-top: .4rem; }
   .pf-page .pf-photo-image { aspect-ratio: 1.85; max-height: 35svh; }
   .pf-page .pf-intro { grid-column: 1 / -1; grid-row: 4; margin: .5rem 0 0; font-size: .9rem; line-height: 1.65; }
-  .pf-page :is(.pf-original-list, .pf-sights-list) { grid-template-columns: minmax(0, 1fr); }
+  .pf-page :is(.pf-original-list, .pf-sights-list, .pf-tokyo-core-list) { grid-template-columns: minmax(0, 1fr); }
   .pf-page :is(.pf-sights, .pf-original-section) { margin-top: 1rem; }
   .pf-page .pf-sights-list { gap: .85rem; }
   .pf-page .pf-sight-description { font-size: .92rem; line-height: 1.55; }

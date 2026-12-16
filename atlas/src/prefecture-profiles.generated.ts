@@ -63,7 +63,7 @@ export const PREFECTURE_PROFILES: Record<string, Omit<PrefectureProfile, "photo"
     "sourceName": "日本政府觀光局（JNTO）・千葉縣"
   },
   "13": {
-    "intro": "東京可看新宿高樓與小巷並存的街景，也可在淺草找到寺院和傳統商店。澀谷與原宿的購物街區，則呈現當代都市生活。",
+    "intro": "東京是日本首都：可看新宿高樓與小巷並存的街景，也可在淺草找到寺院和傳統商店。由皇居、國會與霞關一帶的國家中樞，到西新宿東京都廳、新宿交通樞紐、東京站與丸之內、東京灣及羽田機場，城市功能與觀光地標交織；澀谷與原宿則呈現當代都市生活。",
     "sourceUrl": "https://www.japan.travel/tw/destinations/kanto/tokyo/?language=tw",
     "sourceName": "日本政府觀光局（JNTO）・東京都"
   },

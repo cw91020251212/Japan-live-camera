@@ -11,7 +11,7 @@
   {"code":"10","name":"群馬縣","intro":"群馬的山地與火山孕育多處溫泉，草津仍可看傳統湯揉表演。水上地區有河川與湖泊的戶外景觀，冬季則可探索滑雪山區。","supportTerms":["volcanos","Kusatsu","yumomi","Minakami","ski"]},
   {"code":"11","name":"埼玉縣","intro":"埼玉的川越保留倉庫街區，可看江戶時代留下的城鎮面貌。往秩父與狹山丘陵走，景色轉為山谷、季節花田和茶園。","supportTerms":["Kawagoe","warehouse","Chichibu","Sayama","tea"]},
   {"code":"12","name":"千葉縣","intro":"千葉的房總海岸有綿延沙灘與衝浪風景，內陸則有鋸山等山地。九十九里海濱與東京灣側的都市設施，呈現不同的沿海生活。","supportTerms":["surf","Mt. Nokogiri","Kujukuri","bay"]},
-  {"code":"13","name":"東京都","intro":"東京可看新宿高樓與小巷並存的街景，也可在淺草找到寺院和傳統商店。澀谷與原宿的購物街區，則呈現當代都市生活。","supportTerms":["Shinjuku","back streets","Asakusa","Shibuya","Harajuku"]},
+  {"code":"13","name":"東京都","intro":"東京是日本首都：可看新宿高樓與小巷並存的街景，也可在淺草找到寺院和傳統商店。由皇居、國會與霞關一帶的國家中樞，到西新宿東京都廳、新宿交通樞紐、東京站與丸之內、東京灣及羽田機場，城市功能與觀光地標交織；澀谷與原宿則呈現當代都市生活。","supportTerms":["Shinjuku","back streets","Asakusa","Shibuya","Harajuku"]},
   {"code":"14","name":"神奈川縣","intro":"神奈川的橫濱保留國際港城背景，海灣高樓形成夜景。沿海的鎌倉可看寺院街區，往箱根則轉為山地、溫泉與富士山遠景。","supportTerms":["Yokohama","trading port","Kamakura","Hakone","Mt. Fuji"]},
   {"code":"15","name":"新潟縣","intro":"新潟可看十日町一帶的梯田，以及日本海沿岸與佐渡島的鄉村景色。冬季越後湯澤換成滑雪地形，稻米與清酒則貫穿地方飲食。","supportTerms":["Tokamachi","rice","Sado","Echigo-Yuzawa","sake"]},
   {"code":"16","name":"富山縣","intro":"富山的立山山區在春季可看高聳雪牆，融雪後則呈現森林與溪谷。五箇山的合掌造聚落保留茅草屋頂，冬季雪景與山地生活相連。","supportTerms":["Tateyama","snow walls","Gokayama","thatched"]},

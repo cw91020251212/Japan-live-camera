@@ -143,8 +143,12 @@ describe('prefecture tourism page with one scoped camera destination', () => {
 
   it('keeps a tourism-only document flow and accessible legacy fragments on the one focusable action', () => {
     mountPrefecture(root, catalog(), tokyo);
-    expect(Array.from(root.querySelector('.pf-page')!.children).map(node => node.className)).toEqual(['pf-return', 'pf-hero pf-hero-text', 'pf-sights']);
+    expect(Array.from(root.querySelector('.pf-page')!.children).map(node => node.className)).toEqual(['pf-return', 'pf-hero pf-hero-text', 'pf-tokyo-core', 'pf-sights']);
     expect(root.querySelector('.pf-intro')?.firstChild?.textContent).toBe(profile.intro);
+    expect(root.querySelector('#pf-tokyo-core-title')?.textContent).toBe('東京核心：首都、政府與交通樞紐');
+    expect(root.querySelectorAll('.pf-tokyo-core-item')).toHaveLength(6);
+    expect(root.textContent).toContain('成田機場位於千葉縣');
+    expect(root.querySelector<HTMLAnchorElement>('.pf-tokyo-core-link')?.href).toBe('https://sankan.kunaicho.go.jp/english/guide/koukyo.html');
     expect(root.querySelector('#pf-cameras-title')).toBe(mapLink());
     expect(root.querySelector('#pf-map-title')?.contains(mapLink())).toBe(true);
     expect(root.querySelectorAll('#pf-cameras-title, #pf-map-title')).toHaveLength(2);
