@@ -34,7 +34,8 @@ function key(target: HTMLElement, value: string) {
 describe('日本百名山地圖選單', () => {
   it('以地圖內按鈕開啟 100 座山的清單，沒有重複的原生下拉選單', () => {
     const { host, toggle, panel, options, search } = setup();
-    expect(toggle.textContent).toBe('選百名山');
+    expect(toggle.textContent).toBe('');
+    expect(toggle.getAttribute('aria-label')).toBe('選百名山');
     expect(host.querySelectorAll('.pa-picker-toggle')).toHaveLength(1);
     expect(options).toHaveLength(100);
     expect(host.querySelector('select')).toBeNull();
@@ -50,7 +51,7 @@ describe('日本百名山地圖選單', () => {
   it('可依山名或地區篩選，選取後收合清單並更新目前山峰', () => {
     const { onPick, picker, toggle, panel, options, search } = setup();
     picker.setCurrent(fuji.id);
-    expect(toggle.textContent).toBe('富士山');
+    expect(toggle.getAttribute('aria-label')).toBe('選百名山，目前選擇富士山');
     expect(options.filter(option => option.getAttribute('aria-selected') === 'true').map(option => option.dataset.mountId)).toEqual([fuji.id]);
 
     toggle.click();
@@ -67,7 +68,7 @@ describe('日本百名山地圖選單', () => {
     expect(panel.hidden).toBe(true);
     expect(toggle.getAttribute('aria-expanded')).toBe('false');
     expect(document.activeElement).toBe(toggle);
-    expect(toggle.textContent).toBe('富士山');
+    expect(toggle.getAttribute('aria-label')).toBe('選百名山，目前選擇富士山');
   });
 
   it('支援以區域搜尋、無結果提示及唯一結果 Enter 選取', () => {

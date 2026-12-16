@@ -284,3 +284,14 @@ nested-base photo matching 修正已提交並推送至 `main`，commit `d34cd4eb
 公开 URL `https://cw91020251212.github.io/Japan-live-camera/atlas/` 使用 cache-busting 参数核对：主 CSS 已包含 `.atlas-map-scroll-rail`、`width:clamp(44px,16vw,72px)` 及 `touch-action:pan-y`；动态 `map-page-Q--ehtFg.css` 已包含 `.ma-map-page:has(.ma-toolbox[open])`，并将 LIVE CAM 底图、全屏、定位、Leaflet 缩放、attribution 及移动触控轨道设为 `visibility:hidden;pointer-events:none`。`/map/all` 路由返回预期 301，`/heritage/` 重试后 HTTP 200。
 
 公开版已确认本轮规则不是只存在本地；地图工具关闭时没有加入全局隐藏规则，全屏／expanded 状态仍按各地图 contract 隐藏轨道。完整本地 Vitest 的 16 个既有失败仍按上一节记录，没有把它们归因于本轮改动。
+
+
+## 2026-12-16 日本百名山选择目录按钮层级修正（待部署）
+
+用户反馈百名山地图左上角红圈内的山峰选择按钮完全没有反应，而右侧底图按钮仍可点击。根因是六张地图共用的移动端 `.atlas-map-scroll-rail` 位于地图框内，使用 `z-index:650`；百名山 `.mt-picker-slot` 与 `.mt-basemap-host` 原本只有 `z-index:600`，左侧触控轨道因此覆盖了 picker 的点击区域。右侧底图按钮位置避开了左轨道，所以没有出现同样现象。
+
+本轮以最小改动将百名山 `.mt-picker-slot`、`.mt-basemap-host` 及 `.mt-fullscreen` 提升至 `z-index:700`，确保山峰目录、底图及全屏控件都高于触控轨道；触控轨道本身仍保留普通移动版边缘上下拖动功能，并继续在全屏／expanded 状态隐藏。同步把 picker 单元测试从旧的可见文字断言更新为现行的图标按钮契约：按钮保持无文字，使用 `aria-label/title` 暴露「选百名山」及当前选择，目录仍可通过点击展开、筛选、选择山峰并收合。
+
+验证结果：百名山 picker、百名山地图选择及地图覆盖层测试 **32 passed**；`npm run build`、`npm run build:pages`、`npm run test:pages`（11 passed）、`npm run verify:pages`（64 route URLs、1356 asset/link requests）及 `git diff --check` 均通过。完整本地 `npm test -- --run` 为 **1867 passed、15 failed、1 skipped**；15 个失败属于交接中已有的 header、camera 聚合数量、地图 contract、YouTube poster、工具默认开合、官方资料／地方资料等问题，未将其归因于本轮百名山 z-index 修复，也未把完整回归报告成全通过。
+
+截至本节写入时尚未完成 commit、push、GitHub Pages workflow 及公开百名山页面核对；完成前不可视为已部署。

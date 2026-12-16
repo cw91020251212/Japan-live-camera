@@ -74,6 +74,8 @@ describe('Atlas map inventory and shared overlay layout', () => {
     expect(mountainCss).toMatch(/\.mt-picker-slot\s*\{[^}]*top:\s*10px;[^}]*left:\s*10px/s);
     expect(mountainCss).toMatch(/\.mt-picker-slot\s*\{[^}]*left:\s*10px/s);
     expect(mountainCss).toMatch(/\.mt-basemap-host\s*\{[^}]*top:\s*10px;[^}]*left:\s*60px/s);
+    expect(mountainCss).toMatch(/\.mt-picker-slot\s*\{[^}]*z-index:\s*700/s);
+    expect(mountainCss).toMatch(/\.mt-basemap-host\s*\{[^}]*z-index:\s*700/s);
     expect(pickerCss).toMatch(/top:\s*calc\(100% \+ 6px\);/);
   });
 
