@@ -7,6 +7,7 @@ import {PREFECTURE_LABEL_FONT,visibleMapLabels} from './map-label-layout';
 import {bindAtlasViewport, type AtlasView} from './atlas-viewport';
 import {escapeHtml as esc} from './ui';
 import {bindAtlasFullscreen} from './atlas-fullscreen';
+import {bindMapOverlayDismissal} from './map-overlay-dismissal';
 import {atlasPointFromGeo, bindUserLocation} from './user-location';
 import './heritage-fullscreen.css';
 import './history-map.css';
@@ -258,6 +259,7 @@ export function mountHistory(root: HTMLElement): void {
   const svg=get<SVGSVGElement>('#hm-interactive-map'),world=get<SVGGElement>('.hm-world');
   svg.querySelector('defs')?.insertAdjacentHTML('afterbegin',historyGradientDefinitions());
   const frame=get<HTMLElement>('.hm-map-frame'),fullscreen=get<HTMLButtonElement>('.wh-fullscreen'),userLocationButton=get<HTMLButtonElement>('.hm-user-location'),eraSlices=get<SVGGElement>('.hm-slices');
+  const unbindMapOverlayDismissal=bindMapOverlayDismissal(root);
 	  const range=get<HTMLInputElement>('.hm-year-range'),output=get<HTMLOutputElement>('.hm-year-output');
   const status=get<HTMLElement>('.hm-timeline-status');
   const boundaryToggle=get<HTMLInputElement>('[data-boundary-layer]'),labelToggle=get<HTMLInputElement>('[data-label-layer]'),domainToggle=get<HTMLInputElement>('[data-domain-layer]');
@@ -480,6 +482,6 @@ export function mountHistory(root: HTMLElement): void {
     }
   }
   const stopFullscreen=bindAtlasFullscreen(frame,fullscreen,()=>scheduleLayout(true),()=>{}),resize=typeof ResizeObserver!=='undefined'?new ResizeObserver(()=>scheduleLayout()):undefined,onWindowResize=()=>scheduleLayout();resize?.observe(svg);window.addEventListener('resize',onWindowResize);
-  const cleanup=()=>{controller.abort();unbindUserLocation();stopFullscreen();resize?.disconnect();viewport.destroy();window.removeEventListener('resize',onWindowResize);if(layoutFrame)window.cancelAnimationFrame(layoutFrame);if(paintFrame)window.cancelAnimationFrame(paintFrame);};mounted.set(root,cleanup);
+  const cleanup=()=>{controller.abort();unbindMapOverlayDismissal();unbindUserLocation();stopFullscreen();resize?.disconnect();viewport.destroy();window.removeEventListener('resize',onWindowResize);if(layoutFrame)window.cancelAnimationFrame(layoutFrame);if(paintFrame)window.cancelAnimationFrame(paintFrame);};mounted.set(root,cleanup);
   layout(true);select(0);void loadOld();void loadCurrent();void loadStaticSlices();
 }

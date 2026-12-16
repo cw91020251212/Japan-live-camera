@@ -79,3 +79,18 @@ Leaflet 五個地圖頁共用 `bindLeafletUserLocation`。歷史疆界與都道�
 ## 2026-12-16 最底層第二次加大
 
 按要求再將最底層屋簷擴至接近整個 24×24 圖示寬度，底層塔身及基座再次向左右伸出；上層、小天守及窗格結構保持不變。
+
+
+## 2026-12-16 彈出目錄按背景收起
+
+六張地圖現在共用 `src/map-overlay-dismissal.ts`：當使用者在已開啟的原生 `<details>` 目錄／工具欄以外按下地圖背景、其他地圖區域或另一個控制項時，已開啟的目錄會立即收起並還原；點選單內容或該選單的 `summary` 不會被誤關。這涵蓋世界遺產篩選、百名山設定與來源、歷史資料來源、都道府縣地區目錄、LIVE CAM 工具／資料說明，以及名城頁的原生控制區；名城、都道府縣及百名山的自訂 picker 仍保留各自的 outside、Escape、focus restore 與選擇行為。原生 `<select>`、Leaflet marker popup、詳細資料 modal 及全螢幕流程沒有被攔截。
+
+新增 `tests/map-overlay-dismissal.test.ts`，驗證點地圖背景會關閉目錄，以及點另一個目錄時只保留目前選取的目錄。
+
+## 2026-12-16 彈出目錄修正驗證
+
+- 新增 dismissal 測試：2 tests passed。
+- 既有 overlay layout、名城互動回歸：23 tests passed。
+- `npm run build`：passed，包含 `tsc --noEmit` 及 Vite production build；只保留既有的大 chunk warning，沒有 build error。
+- `git diff --check`：passed。
+- 完整回歸共 1,861 tests passed、14 tests failed、1 skipped；失敗為既有資料／資產／CSS contract 及與已確認「LIVE CAM 工具預設關閉」相反的舊測試，不是本次 dismissal 專項測試失敗。

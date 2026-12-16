@@ -2,6 +2,7 @@ import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import {mountCameraBasemap} from './camera-basemap';
 import {bindAtlasFullscreen} from './atlas-fullscreen';
+import {bindMapOverlayDismissal} from './map-overlay-dismissal';
 import {bindLeafletUserLocationWithHook,isJapanCoordinate} from './user-location';
 import {type CastleRecord} from './castle-data';
 import {getPlaceLocation, locationCoordinates, googleMapsPlaceUrl} from './place-locations';
@@ -44,6 +45,7 @@ export function mountCastleMap(host:HTMLElement,castles:readonly CastleRecord[],
     <p class="castle-map-credit">底圖界線依國土交通省 <a href="https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N03-2019.html" target="_blank" rel="noopener noreferrer">國土數值資訊・行政區域資料（2019）</a> 簡化製作。</p><p class="castle-map-status" role="status" aria-live="polite" aria-atomic="true"></p>
   </section>`;
   const get=<T extends Element>(selector:string)=>host.querySelector<T>(selector)!;
+  const unbindMapOverlayDismissal=bindMapOverlayDismissal(host);
   const mapEl=get<HTMLElement>('.castle-map');
   const userLocationButton=get<HTMLButtonElement>('.castle-user-location');
   const toggle=get<HTMLButtonElement>('.castle-picker-toggle'),panel=get<HTMLElement>('.castle-picker-panel'),options=get<HTMLElement>('.castle-picker-options'),status=get<HTMLElement>('.castle-map-status');
@@ -194,5 +196,5 @@ export function mountCastleMap(host:HTMLElement,castles:readonly CastleRecord[],
       pendingReturnCastle=undefined;if(returnRestoreTimer){window.clearTimeout(returnRestoreTimer);returnRestoreTimer=0;}
     }else map.invalidateSize({pan:false});
   }):undefined;resize?.observe(mapEl);
-  const cleanup=()=>{if(markerLabelFrame.id)cancelAnimationFrame(markerLabelFrame.id);if(returnRestoreTimer)window.clearTimeout(returnRestoreTimer);resize?.disconnect();unbindUserLocation();unbindFullscreen();host.removeEventListener('click',onPopupDetailClick,true);host.removeEventListener('click',onPopupCloseButton,true);document.removeEventListener('pointerdown',outside,true);basemapSelect.removeEventListener('change',onBasemapChange);basemap.destroy();map.remove();mounted.delete(host);};mounted.set(host,cleanup);return cleanup;
+  const cleanup=()=>{if(markerLabelFrame.id)cancelAnimationFrame(markerLabelFrame.id);if(returnRestoreTimer)window.clearTimeout(returnRestoreTimer);resize?.disconnect();unbindMapOverlayDismissal();unbindUserLocation();unbindFullscreen();host.removeEventListener('click',onPopupDetailClick,true);host.removeEventListener('click',onPopupCloseButton,true);document.removeEventListener('pointerdown',outside,true);basemapSelect.removeEventListener('change',onBasemapChange);basemap.destroy();map.remove();mounted.delete(host);};mounted.set(host,cleanup);return cleanup;
 }

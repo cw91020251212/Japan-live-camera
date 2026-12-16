@@ -7,6 +7,7 @@ import {PREFECTURE_LABEL_FONT,visibleMapLabels} from './map-label-layout';
 import {bindAtlasViewport, type AtlasView} from './atlas-viewport';
 import {bindPrefecturePicker} from './atlas-pref-picker';
 import {bindAtlasFullscreen} from './atlas-fullscreen';
+import {bindMapOverlayDismissal} from './map-overlay-dismissal';
 import {atlasPointFromGeo, bindUserLocation} from './user-location';
 import {escapeHtml as esc, icon} from './ui';
 import './map-corners.css';
@@ -56,6 +57,7 @@ export function mountPrefectureAtlas(root:HTMLElement,params:URLSearchParams):vo
       ${origin?`<div class="pa-origin"><button class="pa-locate" type="button">定位${esc(origin.zh)}</button><a class="pa-back" href="${esc(backToPlace(origin,params))}">返回${esc(origin.zh)}內頁 ${icon('right',15)}</a></div>`:''}</div></section>`;
   const get=<T extends Element>(s:string)=>root.querySelector<T>(s)!;
   const sheet=get<HTMLElement>('.pa-sheet'),toolbar=get<HTMLElement>('.pa-toolbar');
+  const unbindMapOverlayDismissal=bindMapOverlayDismissal(root);
   const svg=get<SVGSVGElement>('.pa-svg'),world=get<SVGGElement>('.pa-world');
   svg.insertAdjacentHTML('afterbegin',`<defs>${gradientDefinitions()}</defs>`);
   world.querySelector('.pa-land-underlay')!.setAttribute('fill',gradientFill('#a6cdb2'));
@@ -166,6 +168,6 @@ export function mountPrefectureAtlas(root:HTMLElement,params:URLSearchParams):vo
   const ro=typeof ResizeObserver==='undefined'?null:new ResizeObserver(schedule);ro?.observe(svg);
   const mo=new MutationObserver(()=>layout(true));mo.observe(document.documentElement,{attributes:true,attributeFilter:['data-reading-size']});
   window.addEventListener('resize',schedule);
-  mounted.set(root,()=>{ro?.disconnect();mo.disconnect();unbindUserLocation();unbindFullscreen();picker.destroy();discardPaint();vp.destroy();window.removeEventListener('resize',schedule);if(frame)window.cancelAnimationFrame(frame);});
+  mounted.set(root,()=>{ro?.disconnect();mo.disconnect();unbindMapOverlayDismissal();unbindUserLocation();unbindFullscreen();picker.destroy();discardPaint();vp.destroy();window.removeEventListener('resize',schedule);if(frame)window.cancelAnimationFrame(frame);});
   syncCaption();layout();
 }

@@ -32,6 +32,8 @@ import { appPathname } from "./pages-path";
 import { verifiedLocationFor, highlightVerifiedLocation, type VerifiedLocation } from "./camera-verified-locations";
 import { visibleMountainLabels as visiblePlaceLabels,type MountainLabelCandidate as PlaceLabelCandidate,type LabelRect } from "./mountain-map-labels";
 
+import { bindMapOverlayDismissal } from './map-overlay-dismissal';
+
 /** Prefecture vectors, OSM street tiles and catalog cameras share real-world
  * coordinates at every zoom. No geocoding or inset relocations are used. */
 const categories: Record<Category | "all", string> = {
@@ -345,6 +347,7 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
   mapStage.append(mapElement, userLocationButton, mapScrollRailLeft, mapScrollRailRight, mapBasemapLabel, mapFullscreen, mapAlert);
   page.append(controls, mapStage, dock);
   root.replaceChildren(page);
+  const unbindMapOverlayDismissal=bindMapOverlayDismissal(root);
 
   let alive = true;
   let map: L.Map | null = null;
@@ -1438,6 +1441,7 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
     cancelAnimationFrame(revealFrame);
     resizeObserver?.disconnect();
     removalObserver.disconnect();
+    unbindMapOverlayDismissal();
     document.removeEventListener("pointerdown", outsideTools);
     document.removeEventListener("focusin", outsideTools);
     window.removeEventListener("atlas-memory-change", memoryChanged);
