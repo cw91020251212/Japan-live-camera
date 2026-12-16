@@ -142,3 +142,9 @@ Leaflet 五個地圖頁共用 `bindLeafletUserLocation`。歷史疆界與都道�
 吉祥物入口只替換圖標，保留「吉祥物目錄」／「日本吉祥物目錄」文字、路由、active、`aria-current` 及原有互動行為；`icon()` 仍輸出 `aria-hidden="true"` 的 SVG。舊 `grid` helper 保留供其他用途，不影響既有圖標。
 
 驗證：將執行受影響首頁／主選單測試、`npm run build` 及 `git diff --check`；部署後再核對 GitHub Pages workflow、首頁及 `/mascots/` 公開頁面。
+
+## 2026-12-16 熊本熊風格吉祥物圖標重繪
+
+上一版達摩線稿與使用者提供的方向差距太大，今次按新參考圖改為原創圓臉熊頭 SVG：兩側獨立圓耳、寬圓臉、雙圓眼、橢圓口鼻區、鼻嘴線及兩側面頰。圖標仍使用網站共用 `currentColor` 單色 SVG helper，沒有直接拷貝熊本熊原圖、商標或圖片資產；主選單及首頁吉祥物入口均由 `daruma` 改為 `bear`，文字、路由及無障礙行為維持不變。
+
+驗證：重新執行主選單／首頁測試、production build 及 `git diff --check`，確認後再推送並等待 GitHub Pages workflow 成功。

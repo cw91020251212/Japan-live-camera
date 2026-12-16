@@ -62,7 +62,7 @@ export function mountHome(root:HTMLElement,catalog:Catalog){
 		   <nav aria-label="更多探索功能">
 		   <a href="${import.meta.env.BASE_URL}heritage/">${icon('globe',22)}<span>日本世界遺產地圖</span></a>
 		   <a href="${import.meta.env.BASE_URL}history/">${icon('layers',22)}<span>日本歷史疆界地圖</span></a>
-		   <a href="${import.meta.env.BASE_URL}mascots/">${icon('daruma',22)}<span>日本吉祥物目錄</span></a>
+		   <a href="${import.meta.env.BASE_URL}mascots/">${icon('bear',22)}<span>日本吉祥物目錄</span></a>
 	   <a href="${import.meta.env.BASE_URL}mountains/">${icon('mountain',22)}<span>日本百名山</span></a>
 	   <a href="${import.meta.env.BASE_URL}castles/">${icon('castle',22)}<span>日本名城</span></a>
 	  </nav>
