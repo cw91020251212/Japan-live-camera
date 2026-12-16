@@ -80,6 +80,8 @@
   }
   .site-header.home-site-header nav a,
   .site-header.home-site-header nav .share-home-trigger,
+  .site-header.home-site-header nav .trip-trigger,
+  .site-header.home-site-header nav .holiday-folder summary,
   .site-header.home-site-header .guide-trigger {
     display: flex;
     justify-content: flex-start;
@@ -99,8 +101,10 @@
   }
   .site-header.home-site-header nav a.active { background: #f5eae0; }
   .site-header.home-site-header nav a.active:after { display: none; }
-  .site-header.home-site-header nav svg,
-  .site-header.home-site-header .guide-trigger svg { display: none; }
+  .site-header.home-site-header nav a > svg,
+  .site-header.home-site-header nav .share-home-trigger > svg,
+  .site-header.home-site-header nav .trip-trigger > svg,
+  .site-header.home-site-header .holiday-folder summary > svg { display: block; flex: 0 0 20px; width: 20px; height: 20px; }
 }
 
 @media (max-width: 360px) {

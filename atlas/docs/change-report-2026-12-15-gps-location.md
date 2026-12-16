@@ -101,3 +101,14 @@ Leaflet 五個地圖頁共用 `bindLeafletUserLocation`。歷史疆界與都道�
 上一版共用 `<details>` dismiss 已正確處理原生目錄，但名城選單是自訂 `.castle-picker-panel`，其 outside listener 錯誤使用整個名城頁 `host` 作為邊界，導致地圖背景也被判定為選單內。現已改用 `.castle-picker-slot` 作為唯一選單邊界；按地圖、定位按鈕、全螢幕按鈕或其他名城頁區域時，城堡選單會立即隱藏並將 `aria-expanded` 還原為 `false`。
 
 新增名城背景點擊回歸測試；名城互動及共用 dismissal 測試合計 20 tests passed，`npm run build` 及 `git diff --check` 均通過。
+
+
+## 2026-12-16 主選單及更多探索功能圖標
+
+按要求為主選單及首頁「更多探索功能」加入一致風格的共用 SVG 線條圖標，沒有改變任何路由、文字、active、`aria-current` 或點擊行為。新增的語意圖標包括世界遺產 globe、歷史疆界 layers、百名山 mountain、日本名城 castle、吉祥物 grid、旅日一句通 book、行前資料 checklist 及日本公眾假期 calendar；名城動態插入的選單項目亦使用同一個 castle helper。所有 SVG 均標記 `aria-hidden="true"`，文字仍由原本可讀的 `<span>` 提供。
+
+首頁五張探索卡片加入同一組圖標並固定 22px 圖標欄寬；主選單在手機版不再隱藏目的地圖標，圖標與文字使用固定間距及可換行的全寬 menu row，避免 320px–393px 手機版遮住或擠壓文字。分享首頁、行前資料及公眾假期也保留／加入相同的對齊規則。
+
+驗證：`npm run build` 通過，包含 `tsc --noEmit` 及 Vite production build；只保留既有的大 chunk warning。受影響的 `tests/home-edition.test.ts`、`tests/site-edition.test.ts` 共 15 tests passed；新增 icon contract 驗證五張探索卡片各有 aria-hidden SVG、文字及路由不變，主要導覽各目的地均有 aria-hidden SVG 且可讀文字保留。`git diff --check` 通過。
+
+完整 `npm test` 目前為 1,863 passed、14 failed、1 skipped；失敗集中於本分支原有的資產缺漏、攝影機地理資料、既有地圖 CSS／行為 contract 及 header 既有 button-count contract，與本次 icon 測試及 production build 無關；本次新增／受影響的測試均通過。

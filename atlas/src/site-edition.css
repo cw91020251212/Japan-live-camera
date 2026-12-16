@@ -25,6 +25,7 @@ body:has(.home-main, .place-main) {
 }
 .site-header nav .trip-trigger:hover,
 .site-header nav .trip-trigger:focus-visible { color: var(--red); }
+.site-header nav .trip-trigger > svg { flex: 0 0 20px; }
 .site-header nav .holiday-folder {
   position: relative;
   color: #63675e;
@@ -39,6 +40,7 @@ body:has(.home-main, .place-main) {
 }
 .site-header nav .holiday-folder summary:hover,
 .site-header nav .holiday-folder summary:focus-visible { color: var(--red); }
+.site-header nav .holiday-folder summary > svg { flex: 0 0 20px; margin-inline-end: 7px; }
 .site-header nav .holiday-folder > a {
   display: block;
   padding: .65rem .8rem;

@@ -56,6 +56,17 @@ describe('website colophon', () => {
     expect(dialog.open).toBe(false);
     expect(document.activeElement).toBe(document.querySelector('.home-menu-trigger'));
   });
+  it('keeps semantic icons on every primary destination while preserving visible labels', async () => {
+    history.replaceState({}, '', '/');
+    await import('../src/main');
+    const nav = document.querySelector('nav[aria-label="主要導覽"]')!;
+    const labels = ['地方探索','鏡頭地圖','世界遺產地圖','日本歷史疆界','日本百名山','日本名城','吉祥物目錄','旅日一句通','分享首頁','行前資料','日本公眾假期'];
+    for (const label of labels) {
+      const item = Array.from(nav.querySelectorAll<HTMLElement>('a,button,summary')).find(node => node.textContent?.includes(label));
+      expect(item, label).not.toBeUndefined();
+      expect(item?.querySelector('svg')?.getAttribute('aria-hidden'), label).toBe('true');
+    }
+  });
   it('provides a native holiday folder in the menu and resets it when the mobile menu closes', async () => {
     history.replaceState({}, '', '/');
     await import('../src/main');

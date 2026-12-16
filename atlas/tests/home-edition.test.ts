@@ -63,9 +63,11 @@ describe('photo-first homepage edition', () => {
     const featureLinks = root.querySelector('.home-feature-links')?.querySelectorAll('a');
     expect(featureLinks).toHaveLength(5);
     expect(featureLinks?.[1].textContent).toBe('日本歷史疆界地圖');
-    expect(featureLinks?.[1].getAttribute('href')).toBe(`${import.meta.env.BASE_URL}history/`);
-    expect(featureLinks?.[4].getAttribute('href')).toBe(`${import.meta.env.BASE_URL}castles/`);
-    expect(root.querySelector('#cover-heading')?.textContent).toBe('幾個街頭片刻');
+	  expect(featureLinks?.[1].getAttribute('href')).toBe(`${import.meta.env.BASE_URL}history/`);
+	  expect(featureLinks?.[4].getAttribute('href')).toBe(`${import.meta.env.BASE_URL}castles/`);
+	  expect(Array.from(featureLinks ?? []).map(link => link.querySelector('svg')?.getAttribute('aria-hidden'))).toEqual(['true','true','true','true','true']);
+	  expect(Array.from(featureLinks ?? []).map(link => link.textContent?.trim())).toEqual(['日本世界遺產地圖','日本歷史疆界地圖','日本吉祥物目錄','日本百名山','日本名城']);
+	  expect(root.querySelector('#cover-heading')?.textContent).toBe('幾個街頭片刻');
   });
 
   it('keeps the two mobile gallery icons compact so the photo location has caption width', () => {

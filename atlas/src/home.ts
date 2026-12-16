@@ -59,12 +59,12 @@ export function mountHome(root:HTMLElement,catalog:Catalog){
 	 mountHomeSearch(root,catalog);
 	 root.querySelector('.directory-mount')!.insertAdjacentHTML('afterend',`<section class="home-feature-links" aria-labelledby="home-feature-links-heading">
 		  <h2 id="home-feature-links-heading">更多探索功能</h2>
-		  <nav aria-label="更多探索功能">
-		   <a href="${import.meta.env.BASE_URL}heritage/">日本世界遺產地圖</a>
-		   <a href="${import.meta.env.BASE_URL}history/">日本歷史疆界地圖</a>
-		   <a href="${import.meta.env.BASE_URL}mascots/">日本吉祥物目錄</a>
-	   <a href="${import.meta.env.BASE_URL}mountains/">日本百名山</a>
-	   <a href="${import.meta.env.BASE_URL}castles/">日本名城</a>
+		   <nav aria-label="更多探索功能">
+		   <a href="${import.meta.env.BASE_URL}heritage/">${icon('globe',22)}<span>日本世界遺產地圖</span></a>
+		   <a href="${import.meta.env.BASE_URL}history/">${icon('layers',22)}<span>日本歷史疆界地圖</span></a>
+		   <a href="${import.meta.env.BASE_URL}mascots/">${icon('grid',22)}<span>日本吉祥物目錄</span></a>
+	   <a href="${import.meta.env.BASE_URL}mountains/">${icon('mountain',22)}<span>日本百名山</span></a>
+	   <a href="${import.meta.env.BASE_URL}castles/">${icon('castle',22)}<span>日本名城</span></a>
 	  </nav>
 	 </section>`);
 	 const resume=document.createElement('div');resume.className='resume-last';root.querySelector('.home-feature-links')!.after(resume);

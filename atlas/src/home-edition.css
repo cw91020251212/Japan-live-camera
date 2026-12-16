@@ -198,6 +198,7 @@
   text-underline-offset: .2em;
   overflow-wrap: anywhere;
 }
+.home-main .home-feature-links a > svg { flex: 0 0 22px; margin-inline-end: .55rem; color: var(--home-accent); }
 .home-main .home-feature-links a:hover { color: var(--home-accent); background: var(--edition-paper); }
 .home-main .featured-covers {
   margin: 1.6rem 0 2rem;
