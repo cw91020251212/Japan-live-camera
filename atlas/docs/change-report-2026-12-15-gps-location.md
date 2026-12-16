@@ -148,3 +148,9 @@ Leaflet 五個地圖頁共用 `bindLeafletUserLocation`。歷史疆界與都道�
 上一版達摩線稿與使用者提供的方向差距太大，今次按新參考圖改為原創圓臉熊頭 SVG：兩側獨立圓耳、寬圓臉、雙圓眼、橢圓口鼻區、鼻嘴線及兩側面頰。圖標仍使用網站共用 `currentColor` 單色 SVG helper，沒有直接拷貝熊本熊原圖、商標或圖片資產；主選單及首頁吉祥物入口均由 `daruma` 改為 `bear`，文字、路由及無障礙行為維持不變。
 
 驗證：重新執行主選單／首頁測試、production build 及 `git diff --check`，確認後再推送並等待 GitHub Pages workflow 成功。
+
+## 2026-12-16 採用 B 款熊頭吉祥物圖標
+
+使用者確認採用 B 款。正式網站圖標改用 B 款黑色圓臉、圓耳、白色雙眼、黑色瞳孔及白色高光、白色口鼻區、中心鼻嘴和左右紅面頰；所有左右元素以對稱幾何配置，並在共用 `icon()` SVG helper 中明確取消不需要的 inherited stroke，避免白眼被黑色線條蓋住。主選單及首頁吉祥物入口沿用 `bear` key，文字、路由及無障礙行為不變。
+
+驗證：將執行主選單／首頁測試、production build、`git diff --check`，再推送並核對 GitHub Pages workflow 及公開頁面。
