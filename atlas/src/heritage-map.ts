@@ -157,7 +157,11 @@ export function mountHeritage(root:HTMLElement,params:URLSearchParams,data:Herit
     }
   }
   function returnToMarker(site:HeritageSite,place:HeritagePlace,closeDialog=false){
-    if(closeDialog)hideDetailDialog();
+    if(closeDialog){
+      hideDetailDialog();
+      const next={...history.state};delete next.heritageDialog;next.heritageMap=`${site.id}:${site.places.indexOf(place)}`;
+      history.pushState(next,'',location.href);
+    }
     map.closePopup();
     choose(site,place,false);
     const mapElement=get<HTMLElement>('.wh-map');
@@ -189,18 +193,30 @@ export function mountHeritage(root:HTMLElement,params:URLSearchParams,data:Herit
     dialog.hidden=true;dialogDetail.replaceChildren();
     document.body.classList.remove('wh-detail-open');
   }
+  let dialogSnapshot:{center:L.LatLng;zoom:number;x:number;y:number}|undefined;
   function closeDetailDialog(){
     if(dialog.hidden)return;
     hideDetailDialog();
-    if(selected&&selectedPlace)returnToMarker(selected,selectedPlace);
+    const snapshot=dialogSnapshot;dialogSnapshot=undefined;
+    if(snapshot){
+      map.closePopup();map.setView(snapshot.center,snapshot.zoom,{animate:false});
+      if(window.matchMedia?.('(max-width:760px)').matches)get<HTMLElement>('.wh-map').scrollIntoView?.({block:'center',behavior:'smooth'});
+      else window.scrollTo(snapshot.x,snapshot.y);
+    }else if(selected&&selectedPlace)returnToMarker(selected,selectedPlace);
   }
+  const clearDialogHistory=()=>{
+    if(!history.state?.heritageDialog)return;
+    const next={...history.state};delete next.heritageDialog;
+    history.replaceState(next,'',location.href);
+  };
+  const dismissDialog=()=>{clearDialogHistory();closeDetailDialog();};
   function chooseMarker(site:HeritageSite,place:HeritagePlace,marker:L.Marker){
     choose(site,place,false);
     marker.openPopup();
   }
   function dialogKeydown(event:KeyboardEvent){
     if(dialog.hidden||!root.isConnected)return;
-    if(event.key==='Escape'){event.preventDefault();event.stopPropagation();closeDetailDialog();return;}
+    if(event.key==='Escape'){event.preventDefault();event.stopPropagation();dismissDialog();return;}
     if(event.key==='Tab'){
       const focusable=Array.from(dialog.querySelectorAll<HTMLElement>('button:not([disabled]),a[href]'));
       const first=focusable[0],last=focusable.at(-1);
@@ -209,15 +225,29 @@ export function mountHeritage(root:HTMLElement,params:URLSearchParams,data:Herit
       }
     }
   }
-  dialogClose.addEventListener('click',closeDetailDialog);
-  dialog.addEventListener('click',event=>{if(event.target===dialog)closeDetailDialog();});
+  dialogClose.addEventListener('click',dismissDialog);
+  dialog.addEventListener('click',event=>{if(event.target===dialog)dismissDialog();});
   document.addEventListener('keydown',dialogKeydown);
   // Leaflet can replace popup content when reopening it; delegation survives that replacement.
+  const openDialog=(site:HeritageSite,place:HeritagePlace,recordHistory=true)=>{
+    const center=typeof map.getCenter==='function'?map.getCenter():undefined;
+    dialogSnapshot=center?{center:L.latLng(center.lat,center.lng),zoom:map.getZoom(),x:window.scrollX,y:window.scrollY}:undefined;
+    if(recordHistory)history.pushState({...history.state,heritageDialog:`${site.id}:${site.places.indexOf(place)}`},'',location.href);
+    dialogDetail.replaceChildren(detailsForMap(site,selectedPrefCode,place,true));
+    dialogDetail.scrollTop=0;dialog.hidden=false;document.body.classList.add('wh-detail-open');dialogClose.focus({preventScroll:true});
+  };
+  const onHeritageHistory=()=>{
+    const value=history.state?.heritageDialog;
+    if(typeof value==='string'){
+      const [siteId,indexText]=value.split(':');const site=data.sites.find(item=>item.id===siteId);const index=Number(indexText);const place=site?.places[index];
+      if(site&&place)openDialog(site,place,false);
+    }else if(!dialog.hidden)closeDetailDialog();
+  };
+  window.addEventListener('popstate',onHeritageHistory);
   const openPopupDetail=(event:MouseEvent)=>{
     const button=(event.target as Element).closest<HTMLButtonElement>('.wh-popup-detail');
     if(!button||!root.contains(button)||!selected||!selectedPlace)return;
-    dialogDetail.replaceChildren(detailsForMap(selected,selectedPrefCode,selectedPlace,true));
-    dialogDetail.scrollTop=0;dialog.hidden=false;document.body.classList.add('wh-detail-open');dialogClose.focus({preventScroll:true});
+    openDialog(selected,selectedPlace);
   };
   root.addEventListener('click',openPopupDetail,true);
   function render(fit=true){
@@ -277,5 +307,5 @@ export function mountHeritage(root:HTMLElement,params:URLSearchParams,data:Herit
   });
   const stopFullscreen=bindAtlasFullscreen(frame,get<HTMLButtonElement>('.wh-fullscreen'),()=>map.invalidateSize({pan:true}),()=>map.closePopup());
   const resize=typeof ResizeObserver!=='undefined'?new ResizeObserver(()=>map.invalidateSize({pan:false})):undefined;
-  resize?.observe(get('.wh-map'));mounted.set(root,()=>{if(labelFrame&&typeof cancelAnimationFrame==='function')cancelAnimationFrame(labelFrame);document.body.classList.remove('wh-detail-open');document.removeEventListener('keydown',dialogKeydown);root.removeEventListener('click',openPopupDetail,true);mapElement.removeEventListener('click',onPopupCloseButton,true);unbindMapOverlayDismissal();unbindUserLocation();stopFullscreen();resize?.disconnect();basemap.destroy();map.remove();});
+  resize?.observe(get('.wh-map'));mounted.set(root,()=>{if(labelFrame&&typeof cancelAnimationFrame==='function')cancelAnimationFrame(labelFrame);document.body.classList.remove('wh-detail-open');document.removeEventListener('keydown',dialogKeydown);window.removeEventListener('popstate',onHeritageHistory);root.removeEventListener('click',openPopupDetail,true);mapElement.removeEventListener('click',onPopupCloseButton,true);unbindMapOverlayDismissal();unbindUserLocation();stopFullscreen();resize?.disconnect();basemap.destroy();map.remove();});
 }

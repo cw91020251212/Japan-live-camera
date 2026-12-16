@@ -288,6 +288,26 @@ describe('nationwide heritage interaction',()=>{
     expect(marker.popupOpen).toBe(false);
     if(fullscreen)toggle.click();
   });
+  it('returns from the heritage map to the same detail view with the saved map center',()=>{
+    vi.spyOn(window,'scrollTo').mockImplementation(()=>undefined);
+    mountHeritage(root,new URLSearchParams(),HERITAGE_DATA);
+    state.map.getCenter=()=>({lat:35,lng:138});
+    const marker=state.markers[0];marker.handlers.click();
+    popupFor(marker).querySelector<HTMLButtonElement>('.wh-popup-detail')!.click();
+    const dialog=root.querySelector<HTMLElement>('.wh-detail-dialog')!;
+    expect(history.state.heritageDialog).toContain(':');
+    state.map.setView.mockClear();
+    dialog.querySelector<HTMLButtonElement>('.wh-dialog-close')!.click();
+    expect(state.map.setView).toHaveBeenLastCalledWith([35,138],10,{animate:false});
+    marker.openPopup();
+    popupFor(marker).querySelector<HTMLButtonElement>('.wh-popup-detail')!.click();
+    dialog.querySelector<HTMLButtonElement>('.wh-return-map')!.click();
+    expect(history.state.heritageMap).toContain(':');
+    history.pushState({heritageDialog:history.state.heritageMap},'',location.href);
+    window.dispatchEvent(new PopStateEvent('popstate',{state:history.state}));
+    expect(dialog.hidden).toBe(false);
+    expect(state.map.setView).toHaveBeenLastCalledWith(state.markers[0].point,11,{animate:false});
+  });
   it('keeps heritage full details limited to the selected site and contains detail scrolling',()=>{
     mountHeritage(root,new URLSearchParams(),HERITAGE_DATA);
     const marker=state.markers[0],popup=popupFor(marker);

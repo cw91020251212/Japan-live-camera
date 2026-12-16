@@ -430,3 +430,27 @@ nested-base photo matching 修正已提交並推送至 `main`，commit `d34cd4eb
 - `mountain-map-selection.test.ts` 新增 Back 回归测试，详情关闭及定位恢复断言改为验证原始中心；详情 contract 测试同步锁定 `snapshot.center` 恢复行为。
 
 验证：山峰选择与资料行为测试 **22/22 passed**；山峰详情 contract 测试 **4/4 passed**；`git diff --check` 已通过。待完成 atlas build、Pages 构建／部署及公开线上核对。
+
+## 2026-12-17 山峰资料视窗 Back 返回位置修复
+
+修复日本百名山页面从山峰资料视窗进入「在本页地图定位」后按浏览器 Back 会跳出当前页面、回到默认地图或错误位置的问题。根因是详情关闭时虽然保存了 `dialogSnapshot`，却仍以所选山峰坐标覆盖原地图中心；同时资料视窗与定位后的地图状态没有写入浏览器历史。
+
+本次调整包括：
+- `closeDetailDialog()` 改为使用 `snapshot.center` 与 `snapshot.zoom` 恢复打开资料前的地图中心和缩放，并继续恢复移动端地图框位置、桌面页面滚动位置、焦点及选中状态。
+- 资料视窗打开时记录 `mountainDialog` 历史状态；从资料视窗点击「在本页地图定位」后记录 `mountainMap` 状态。
+- 新增 `popstate` 恢复逻辑：定位后按 Back 会重新打开刚才的山峰资料视窗；直接关闭、Escape 或遮罩关闭则保持即时关闭，不污染后续历史。
+- `mountain-map-selection.test.ts` 新增 Back 回归测试，详情关闭及定位恢复断言改为验证原始中心；详情 contract 测试同步锁定 `snapshot.center` 恢复行为。
+
+验证：山峰选择与资料行为测试 **22/22 passed**；山峰详情 contract 测试 **4/4 passed**；`git diff --check` 已通过。
+
+## 2026-12-17 其他资料视窗主动审查与世界遗产返回修复
+
+针对“山峰视窗只是一个例子”的反馈，主动扫描了地图详情、资料卡、照片灯箱、地图聚合面板、阅读设置及历史文章相关视窗。确认世界遗产 `.wh-detail-dialog` 存在同类问题：关闭时会将地图强制定位到选中遗产点，且详情视窗与定位后的地图没有浏览器历史状态。
+
+本次补充修复 `src/heritage-map.ts`：
+- 世界遗产详情打开时保存地图中心、缩放及页面滚动位置，并写入 `heritageDialog` history 状态。
+- 详情关闭、Escape、关闭键和遮罩关闭恢复原地图视图；详情内“返回地图／地图定位”仍按用户主动选择定位到目标点，并写入 `heritageMap` 状态。
+- 从主动定位后的地图按 Back 可重新打开原世界遗产详情；卸载页面时清理 `popstate` 监听。
+- 名城目前是页面资料卡而非同类全屏详情视窗；照片灯箱仅负责照片关闭和焦点恢复，没有地图位置返回语义，已确认不应套用地图视窗逻辑。
+
+世界遗产交互测试 **37/37 passed**；山峰与详情测试、照片灯箱测试 **73/73 passed**；atlas production build 已通过。
