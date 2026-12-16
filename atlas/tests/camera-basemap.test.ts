@@ -65,7 +65,7 @@ describe('synchronous vector camera basemap',()=>{
       expect(path.getAttribute('stroke-width')).toBe('0.4');
     }
   });
-  it('can mount attributed OpenStreetMap streets beneath readable geography overlays',()=>{
+  it('can mount attributed OpenStreetMap streets with visible boundaries and no opaque geography fill',()=>{
     centerMiyazaki();const tiles=vi.spyOn(L,'tileLayer');
     basemap=mountCameraBasemap(map,'45',false,{streetTiles:true});
     expect(tiles).toHaveBeenCalledWith('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',expect.objectContaining({
@@ -75,8 +75,8 @@ describe('synchronous vector camera basemap',()=>{
     map.eachLayer(layer=>{if(layer instanceof L.TileLayer)streetLayer=layer;});
     expect(streetLayer).toBeDefined();expect(map.hasLayer(streetLayer!)).toBe(true);
     expect(container.querySelector('.leaflet-control-attribution')?.textContent).toContain('OpenStreetMap');
-    expect(container.querySelector('[data-camera-code="45"]')?.getAttribute('fill-opacity')).toBe('0.14');
-    expect(container.querySelector('[data-camera-code="44"]')?.getAttribute('fill-opacity')).toBe('0.07');
+    expect(container.querySelector('[data-camera-code="45"]')?.getAttribute('fill-opacity')).toBe('0');
+    expect(container.querySelector('[data-camera-code="44"]')?.getAttribute('fill-opacity')).toBe('0');
     basemap.destroy();basemap=undefined;
     expect(map.hasLayer(streetLayer!)).toBe(false);
   });
@@ -84,14 +84,14 @@ describe('synchronous vector camera basemap',()=>{
     centerMiyazaki();
     const before=map.getCenter(),zoom=map.getZoom(),tiles=vi.spyOn(L,'tileLayer');
     basemap=mountCameraBasemap(map,'45',false,{streetTiles:true});
-    expect(container.querySelector('[data-camera-code="44"]')?.getAttribute('fill-opacity')).toBe('0.07');
+    expect(container.querySelector('[data-camera-code="44"]')?.getAttribute('fill-opacity')).toBe('0');
     basemap.setStreetTiles(false);
     expect(map.getCenter()).toEqual(before);expect(map.getZoom()).toBe(zoom);
     expect(container.querySelectorAll('.ma-camera-land')).toHaveLength(47);
     expect(container.querySelector('[data-camera-code="44"]')?.getAttribute('fill-opacity')).toBe('1');
     basemap.setStreetTiles(true);
     expect(tiles).toHaveBeenCalledTimes(1);
-    expect(container.querySelector('[data-camera-code="44"]')?.getAttribute('fill-opacity')).toBe('0.07');
+    expect(container.querySelector('[data-camera-code="44"]')?.getAttribute('fill-opacity')).toBe('0');
   });
   it('shows useful default Miyazaki names even without any camera layers',()=>{
     centerMiyazaki();basemap=mountCameraBasemap(map,'45',false);

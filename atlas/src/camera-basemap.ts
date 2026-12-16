@@ -87,7 +87,7 @@ export function mountCameraBasemap(map:L.Map,selectedCode:string|undefined,large
     return {className:`ma-camera-land${selected?' is-selected':''}`,interactive:false,
       color:selected?'#006d72':'#000000', weight:selected?2.75:0.4,opacity:1,
       fillColor:selected?gradientFill(properties.color):selectedCode?'#fcfcf8':gradientFill(properties.color),
-      fillOpacity:mapStyle==='prefectures'?1:mapStyle==='minimal'?0:(selected?0.14:0.07),lineCap:'round',lineJoin:'round'};
+      fillOpacity:mapStyle==='prefectures'?1:0,lineCap:'round',lineJoin:'round'};
   };
   const geography = L.geoJSON(collection,{
     pane:geographyPane,renderer,interactive:false,bubblingMouseEvents:false,smoothFactor:0,

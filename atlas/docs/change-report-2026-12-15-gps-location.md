@@ -120,3 +120,11 @@ Leaflet 五個地圖頁共用 `bindLeafletUserLocation`。歷史疆界與都道�
 修正手機窄版 responsive 規則中把 `.spot-search > svg` 隱藏的覆蓋問題，並為三個入口補上固定圖示寬度、間距及 flex 對齊，避免 320px–393px 版面擠壓文字或控制箭頭走位。百名山與世界遺產的原生 `<details>` 摘要仍保留原有向下／向上 disclosure arrow。
 
 驗證：受影響的 6 個測試檔共 83 tests passed；`npm run build` 通過（包含 `tsc --noEmit` 及 Vite production build，只有既有大 chunk warning）；`git diff --check` 通過。沒有跳過必要驗證。
+
+## 2026-12-16 都道府縣街道底圖保留道路資料
+
+修正都道府縣 LIVE CAM 地圖在選用「道路地圖」時被行政區單色填色洗掉街道、地名及海岸資料的問題。`src/camera-basemap.ts` 現在只在「都道府縣色塊」模式使用漸變填色；「道路地圖」及 OpenFreeMap 道路／地名模式的行政區填色透明，仍保留原有深色行政邊界線及選取縣的較粗輪廓，因此可以直接閱讀底圖內的街道資料。
+
+更新 camera basemap 測試，確認街道模式兩個行政區的 `fill-opacity` 為 `0`、邊界仍存在；切換至都道府縣色塊模式仍維持 `fill-opacity: 1`，且地圖中心及縮放不變。
+
+驗證：直接受影響的 2 個 camera basemap 測試通過；`npm run build` 通過（只有既有大 chunk warning）；`git diff --check` 通過。整組相關測試另有 3 個既有 UI／漸變契約失敗，與本次街道透明填色修改無關，未修改其不相關行為。
