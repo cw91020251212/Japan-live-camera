@@ -8,7 +8,7 @@ import {bindAtlasViewport, type AtlasView} from './atlas-viewport';
 import {escapeHtml as esc} from './ui';
 import {bindAtlasFullscreen} from './atlas-fullscreen';
 import {bindMapOverlayDismissal} from './map-overlay-dismissal';
-import {atlasPointFromGeo, bindUserLocation} from './user-location';
+import {atlasPointFromGeo, bindUserLocation} from './user-location-core';
 import './heritage-fullscreen.css';
 import './history-map.css';
 
@@ -279,6 +279,8 @@ export function mountHistory(root: HTMLElement): void {
 	  let paintFrame=0,pendingView:AtlasView|null=null;
   let focusPending=false,autoFocusTimer=0;
   const roadBounds=new Map<string,MapBounds>();
+  const labelMeta=new WeakMap<SVGTextElement,{x:number;y:number;w:number;key:string}>();
+  let lastLabelK=-1,lastLabelCount=-1;
   const viewport=bindAtlasViewport(svg,{extent:{width:960,height:960},onChange:paint,onCommit:next=>{if(paintFrame){window.cancelAnimationFrame(paintFrame);paintFrame=0;pendingView=null;draw(next);}else updateLabels(next.k);}});
   const userLocationMarker=get<SVGCircleElement>('.hm-user-location-marker');
   const unbindUserLocation=bindUserLocation(userLocationButton,position=>{const [x,y]=atlasPointFromGeo(position.latitude,position.longitude);const next=viewport.getView();viewport.setView({k:Math.max(next.k,minK*1.8),cx:x,cy:y},{allowCenterOutside:true});userLocationMarker.setAttribute('cx',String(x));userLocationMarker.setAttribute('cy',String(y));userLocationMarker.removeAttribute('hidden');});
@@ -308,10 +310,29 @@ export function mountHistory(root: HTMLElement): void {
     const key=SLICES[selected].key,zoom=k/Math.max(minK,.001),candidates:SVGTextElement[]=[];
 	    if(labelToggle.checked){if((view==='roads'||key==='bakumatsu')&&oldReady)candidates.push(...oldLabels);if(view==='history'&&key==='2019'&&currentReady)candidates.push(...currentLabels);if(view==='history')candidates.push(...(staticLabels.get(key)||[]));if(view==='history'&&key==='1868'&&domainReady&&domainToggle.checked&&zoom>=2.2)candidates.push(...domainLabels);}
 	    if(view==='roads'&&selectedRoad!==null){for(let i=candidates.length-1;i>=0;i--){const label=candidates[i];if(label.classList.contains('hm-old-label')&&ROAD_BY_KUNI.get(label.dataset.name||'')?.key!==selectedRoad)candidates.splice(i,1);}}
-	    const keyOf=(label:SVGTextElement)=>`${label.dataset.slice||label.classList.contains('hm-current-label')?'current':''}-${label.dataset.code||label.dataset.index||label.dataset.name}`;
-    const boxes=candidates.map(label=>{const x=Number(label.getAttribute('x'))*k,y=Number(label.getAttribute('y'))*k,w=Array.from(label.textContent||'').length*PREFECTURE_LABEL_FONT*1.25;return{code:keyOf(label),left:x-w/2,top:y-PREFECTURE_LABEL_FONT*.72,right:x+w/2,bottom:y+PREFECTURE_LABEL_FONT*.72};});
-	    const visible=visibleMapLabels(boxes,null),all=[...oldLabels,...domainLabels,...currentLabels,...Array.from(staticLabels.values()).flat()];
-    for(const label of all){label.style.fontSize=`${PREFECTURE_LABEL_FONT/k}px`;label.style.strokeWidth=`${1.7/k}px`;label.style.display=visible.has(keyOf(label))?'':'none';}
+    const metaOf=(label:SVGTextElement)=>{
+      let meta=labelMeta.get(label);
+      if(!meta){
+        meta={
+          x:Number(label.getAttribute('x')),
+          y:Number(label.getAttribute('y')),
+          w:Array.from(label.textContent||'').length*PREFECTURE_LABEL_FONT*1.25,
+          key:`${label.dataset.slice||label.classList.contains('hm-current-label')?'current':''}-${label.dataset.code||label.dataset.index||label.dataset.name}`,
+        };
+        labelMeta.set(label,meta);
+      }
+      return meta;
+    };
+    const boxes=candidates.map(label=>{const m=metaOf(label),x=m.x*k,y=m.y*k;return{code:m.key,left:x-m.w/2,top:y-PREFECTURE_LABEL_FONT*.72,right:x+m.w/2,bottom:y+PREFECTURE_LABEL_FONT*.72};});
+    const visible=visibleMapLabels(boxes,null),all=[...oldLabels,...domainLabels,...currentLabels,...Array.from(staticLabels.values()).flat()];
+    const scaleChanged=k!==lastLabelK||all.length!==lastLabelCount;
+    const fontSize=scaleChanged?`${PREFECTURE_LABEL_FONT/k}px`:'',strokeWidth=scaleChanged?`${1.7/k}px`:'';
+    for(const label of all){
+      if(scaleChanged){label.style.fontSize=fontSize;label.style.strokeWidth=strokeWidth;}
+      const nextDisplay=visible.has(metaOf(label).key)?'':'none';
+      if(label.style.display!==nextDisplay)label.style.display=nextDisplay;
+    }
+    lastLabelK=k;lastLabelCount=all.length;
   }
   function statusText(key:string):string {if(key==='bakumatsu')return oldFailed?'幕末六十八國資料載入失敗。':'幕末六十八國復原圖：不含北海道。';if(key==='1868')return `1868年73區切片：不含北海道。${domainToggle.checked?'藩領分組僅為局部示意，非完整藩界。':''}`;const slice=SLICES.find(s=>s.key===key)!;if(key==='1950')return '1950-10-01：47區資料；沖繩及奄美當時由美國軍政管理。';if(key==='2019')return currentFailed?'2019年縣界資料載入失敗。':currentReady?'2019-01-01：47都道府縣，含北海道。':'正在載入2019年都道府縣資料…';return `${slice.date}：47都道府縣，含北海道。`;}
   function updateSlice():void {
@@ -367,24 +388,30 @@ export function mountHistory(root: HTMLElement): void {
 
       const mainlandClip=svg.querySelector<SVGClipPathElement>('#hm-mainland-clip')!;
       const okinawaClip=svg.querySelector<SVGClipPathElement>('#hm-okinawa-inset-clip')!;
-      mainlandClip.replaceChildren();
-      okinawaClip.replaceChildren();
+      const mainlandClipFrag=document.createDocumentFragment(),okinawaClipFrag=document.createDocumentFragment();
+      const pathByCode=new Map<string,string>();
+      const mainlandParts:string[]=[];
       for(const feature of features){
         const code=text(feature.properties?.code),inset=code==='47',d=pathForGeometry(feature.geometry,inset);
+        pathByCode.set(code,d);
+        if(!inset)mainlandParts.push(d);
         const clipShape=svgElement<SVGPathElement>('path',{d,'clip-rule':'evenodd'});
-        (inset?okinawaClip:mainlandClip).append(clipShape);
+        (inset?okinawaClipFrag:mainlandClipFrag).append(clipShape);
         const neutral=svg.querySelector<SVGPathElement>(`.hm-prefecture[data-code="${code}"] .hm-pref-shape`);
         if(!neutral)throw new Error(`Missing neutral base shape for prefecture ${code}`);
         neutral.setAttribute('d',d);
       }
-      const mainlandFeatures=features.filter(feature=>text(feature.properties?.code)!=='47');
-      const mainlandD=mainlandFeatures.map(feature=>pathForGeometry(feature.geometry)).join('');
+      mainlandClip.replaceChildren(mainlandClipFrag);
+      okinawaClip.replaceChildren(okinawaClipFrag);
+      const mainlandD=mainlandParts.join('');
       svg.querySelector<SVGPathElement>('.hm-land-underlay')?.setAttribute('d',mainlandD);
       currentShapes.querySelector('.hm-current-underlays')?.remove();
       currentOkinawaShapes.querySelector('.hm-current-okinawa-underlay')?.remove();
 
+      const curShapeFrag=document.createDocumentFragment(),curNameFrag=document.createDocumentFragment();
+      const okiShapeFrag=document.createDocumentFragment(),okiNameFrag=document.createDocumentFragment();
       for(const feature of features){
-        const code=text(feature.properties?.code),inset=code==='47',d=pathForGeometry(feature.geometry,inset),fill=gradientFill(code==='01'?'#82b58e':PREFECTURE_PALETTE[PREF_GEOMETRY[code].color]);
+        const code=text(feature.properties?.code),inset=code==='47',d=pathByCode.get(code)!,fill=gradientFill(code==='01'?'#82b58e':PREFECTURE_PALETTE[PREF_GEOMETRY[code].color]);
         const path=svgElement<SVGPathElement>('path',{class:'hm-current-boundary','data-code':code,d,fill,'fill-opacity':'1',stroke:'none','vector-effect':'non-scaling-stroke'});
         path.dataset.name=modernName(feature.properties??{});
         path.append(svgElement<SVGTitleElement>('title'));
@@ -392,9 +419,11 @@ export function mountHistory(root: HTMLElement): void {
         const wrapper=document.createElementNS(svgNS,'g');
         wrapper.innerHTML=prefectureLabelMarkup(code);
         const label=wrapper.querySelector<SVGTextElement>('.hm-current-label');
-        (inset?currentOkinawaShapes:currentShapes).append(path);
-        if(label){(inset?currentOkinawaNames:currentNames).append(label);currentLabels.push(label);}
+        (inset?okiShapeFrag:curShapeFrag).append(path);
+        if(label){(inset?okiNameFrag:curNameFrag).append(label);currentLabels.push(label);}
       }
+      currentShapes.append(curShapeFrag);currentNames.append(curNameFrag);
+      currentOkinawaShapes.append(okiShapeFrag);currentOkinawaNames.append(okiNameFrag);
       const network=svgElement<SVGPathElement>('path',{class:'hm-boundary-network hm-current-boundaries',d:borders.features.map(feature=>pathForLineGeometry(feature.geometry)).join(''),fill:'none','vector-effect':'non-scaling-stroke','aria-hidden':'true'});
       currentBorders.append(network);
 
@@ -422,6 +451,7 @@ export function mountHistory(root: HTMLElement): void {
       if(unclassified.length)throw new Error(`Unclassified Bakumatsu countries: ${unclassified.join(', ')}`);
       if(!validLineCollection(borders))throw new Error('Invalid Bakumatsu internal-border GeoJSON');
       if(controller.signal.aborted)return;
+      const shapeFrag=document.createDocumentFragment(),nameFrag=document.createDocumentFragment();
       data.features.forEach((feature,index)=>{
         const name=text(feature.properties?.kuni68)||text(feature.properties?.kuni),group=ROAD_BY_KUNI.get(name);
         if(group){
@@ -433,10 +463,11 @@ export function mountHistory(root: HTMLElement): void {
         }
         const wrapper=document.createElementNS(svgNS,'g');wrapper.innerHTML=featureMarkup(feature,index,'old');
         const boundary=wrapper.querySelector<SVGPathElement>('.hm-old-boundary');
-        if(boundary){boundary.dataset.slice='bakumatsu';oldShapes.append(boundary);}
+        if(boundary){boundary.dataset.slice='bakumatsu';shapeFrag.append(boundary);}
         const label=wrapper.querySelector<SVGTextElement>('.hm-old-label');
-        if(label){label.dataset.slice='bakumatsu';oldNames.append(label);oldLabels.push(label);}
+        if(label){label.dataset.slice='bakumatsu';nameFrag.append(label);oldLabels.push(label);}
       });
+      oldShapes.append(shapeFrag);oldNames.append(nameFrag);
       const network=svgElement<SVGPathElement>('path',{class:'hm-boundary-network hm-old-boundaries',d:borders.features.map(feature=>pathForLineGeometry(feature.geometry)).join(''),fill:'none','vector-effect':'non-scaling-stroke','aria-hidden':'true'});
       oldBorders.append(network);oldReady=true;updateSlice();
       if(focusPending&&selectedRoad)focusRoad(selectedRoad);
@@ -452,23 +483,26 @@ export function mountHistory(root: HTMLElement): void {
           fetchJson<AreaCollection>(`${BASE}history-data/${slice.file}`,controller.signal),
           fetchJson<LineCollection>(`${BASE}history-data/internal-borders-${slice.key}.geojson`,controller.signal),
         ]);
+        if(controller.signal.aborted)return;
         const expected=slice.key==='1868'?73:47;
         if(!validCollection(data)||data.features.length!==expected)throw new Error(`Invalid ${slice.key} history collection`);
         if(!validLineCollection(borders))throw new Error(`Invalid ${slice.key} internal-border GeoJSON`);
         if(slice.key==='1868'&&data.features.some(feature=>!ROAD_BY_KUNI.has(text(feature.properties?.kuni68)||text(feature.properties?.kuni))))throw new Error('Unclassified 1868 province in route system');
         if(slice.key!=='1868'&&data.features.some(feature=>feature.properties?.dataDate!==slice.date))throw new Error(`Wrong source date for ${slice.key}`);
         const group=staticGroups.get(slice.key)!,shapes=staticShapes.get(slice.key)!,names=staticNames.get(slice.key)!,labels=staticLabels.get(slice.key)!;
+        const shapeFrag=document.createDocumentFragment(),nameFrag=document.createDocumentFragment();
         data.features.forEach((feature,index)=>{
           const p=feature.properties??{},code=text(p.code),old=slice.key==='1868',name=old?text(p.kuni)||text(p.kuni68,'名稱未標示'):text(p.name)||modernName(p),inset=code==='47',color=old?keyColor(name):PALETTES[slice.key][Number(code||index)%PALETTES[slice.key].length],path=svgElement<SVGPathElement>('path',{class:'hm-slice-boundary','data-name':name,'data-code':code||String(index),d:pathForGeometry(feature.geometry!,inset),fill:gradientFill(color),'fill-opacity':'1',stroke:'none','clip-path':inset?'url(#hm-okinawa-inset-clip)':'url(#hm-mainland-clip)','vector-effect':'non-scaling-stroke'});
           path.dataset.slice=slice.key;
           path.append(svgElement<SVGTitleElement>('title'));
           path.querySelector('title')!.textContent=`${name}・${slice.date}・${old?'原始73區圖層':'MLIT N03歷史都道府縣'}`;
-          shapes.append(path);
+          shapeFrag.append(path);
           const[x,y]=centerOf(feature.geometry!,inset),label=svgElement<SVGTextElement>('text',{class:'hm-overlay-label hm-slice-label','data-name':name,'data-code':code||String(index),'data-slice':slice.key,x:x.toFixed(2),y:y.toFixed(2),'text-anchor':'middle','dominant-baseline':'central','font-size':String(PREFECTURE_LABEL_FONT)});
           label.textContent=name;
-          names.append(label);
+          nameFrag.append(label);
           labels.push(label);
         });
+        shapes.append(shapeFrag);names.append(nameFrag);
         const borderGroup=svgElement<SVGGElement>('g',{class:'hm-static-borders','clip-path':'url(#hm-mainland-clip)','pointer-events':'none'});
         borderGroup.append(svgElement<SVGPathElement>('path',{class:'hm-boundary-network hm-slice-boundaries','d':borders.features.map(feature=>pathForLineGeometry(feature.geometry)).join(''),fill:'none','vector-effect':'non-scaling-stroke','aria-hidden':'true'}));
         group.insertBefore(borderGroup,names);

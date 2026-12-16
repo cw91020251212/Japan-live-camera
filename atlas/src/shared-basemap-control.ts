@@ -1,8 +1,19 @@
 import L from 'leaflet';
 import {mountOpenFreeMap, type OpenFreeMapBasemap} from './openfreemap-basemap';
-import land from './camera-land.json';
 import {PREFECTURES} from './regions';
 import './shared-basemap-control.css';
+
+type LandData = typeof import('./camera-land.json');
+let cachedLand: LandData | null = null;
+let landPromise: Promise<LandData> | null = null;
+function loadLand(): Promise<LandData> {
+  if (cachedLand) return Promise.resolve(cachedLand);
+  landPromise ??= import('./camera-land.json').then(mod => {
+    cachedLand = mod.default;
+    return cachedLand;
+  });
+  return landPromise;
+}
 
 export type SharedBasemapMode = 'original' | 'prefectures' | 'streets' | 'minimal';
 export type SharedBasemapControl = {destroy(): void; setMode(mode: SharedBasemapMode): void};
@@ -64,6 +75,7 @@ export function mountSharedBasemapControl(
   let mode: SharedBasemapMode = hasOriginal && initialMode === 'original' ? 'original' : initialMode === 'prefectures' ? 'prefectures' : initialMode === 'minimal' ? 'minimal' : 'streets';
   let streetLayer: L.TileLayer | null = null;
   let prefectureLayer: L.GeoJSON | null = null;
+  let loadingPrefectures = false;
   const prefectureNameHost = document.createElement('div');
   prefectureNameHost.className = 'atlas-prefecture-names';
   const prefectureNamesPane = typeof map.getPane === 'function' && typeof map.createPane === 'function'
@@ -74,19 +86,23 @@ export function mountSharedBasemapControl(
     prefectureNamesPane.style.pointerEvents = 'none';
     prefectureNamesPane.append(prefectureNameHost);
   }
-  const prefectureNameElements = (land.features as unknown as Array<{properties?: {code?: string; anchor?: [number, number]}}>)
-    .map(feature => {
-      const code = feature.properties?.code;
-      const anchor = feature.properties?.anchor;
-      const name = code ? prefectureNames.get(code) : undefined;
-      if (!code || !name || !anchor) return null;
-      const element = document.createElement('span');
-      element.className = 'atlas-prefecture-name';
-      element.textContent = name;
-      element.dataset.code = code;
-      prefectureNameHost.append(element);
-      return {element, anchor: L.latLng(anchor[1], anchor[0])};
-    }).filter((item): item is {element: HTMLSpanElement; anchor: L.LatLng} => item !== null);
+  let prefectureNameElements: Array<{element: HTMLSpanElement; anchor: L.LatLng}> = [];
+  const ensurePrefectureNames = (land: LandData) => {
+    if (prefectureNameElements.length) return;
+    prefectureNameElements = (land.features as unknown as Array<{properties?: {code?: string; anchor?: [number, number]}}>)
+      .map(feature => {
+        const code = feature.properties?.code;
+        const anchor = feature.properties?.anchor;
+        const name = code ? prefectureNames.get(code) : undefined;
+        if (!code || !name || !anchor) return null;
+        const element = document.createElement('span');
+        element.className = 'atlas-prefecture-name';
+        element.textContent = name;
+        element.dataset.code = code;
+        prefectureNameHost.append(element);
+        return {element, anchor: L.latLng(anchor[1], anchor[0])};
+      }).filter((item): item is {element: HTMLSpanElement; anchor: L.LatLng} => item !== null);
+  };
   const refreshPrefectureNames = () => {
     const visible = mode === 'prefectures' && map.getZoom() >= 6;
     prefectureNameHost.hidden = !visible || !prefectureNamesPane;
@@ -108,12 +124,14 @@ export function mountSharedBasemapControl(
   const addOriginal = () => { for (const layer of originalLayers) if (!hasLayer(layer)) layer.addTo(map); };
   const removeStreet = () => { if (streetLayer) removeLayer(streetLayer); };
   const addStreet = () => {
-    streetLayer ??= L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom: 19, attribution: streetAttribution});
+    streetLayer ??= L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom: 19, updateWhenZooming: false, keepBuffer: 1, attribution: streetAttribution});
     streetLayer.addTo(map);
     streetLayer.bringToBack?.();
   };
   const removePrefectures = () => { if (prefectureLayer) removeLayer(prefectureLayer); };
-  const addPrefectures = () => {
+  const mountPrefectureLayer = (land: LandData) => {
+    if (destroyed || mode !== 'prefectures') return;
+    ensurePrefectureNames(land);
     prefectureLayer ??= L.geoJSON(land as never, {
       style: feature => { const index=(feature?.properties as {color?: number})?.color ?? 0; return {color: '#3e5348', weight: 0.7, opacity: 0.9, fillColor: prefectureGradientFill(index), fillOpacity: 1}; },
       interactive: false,
@@ -123,6 +141,16 @@ export function mountSharedBasemapControl(
     const element=first?.getElement?.();
     const root=(element as SVGPathElement|undefined)?.ownerSVGElement;
     if(root&&!root.querySelector('defs[data-atlas-prefecture-gradients]')) root.insertAdjacentHTML('afterbegin',`<defs data-atlas-prefecture-gradients="true">${prefectureGradientDefinitions()}</defs>`);
+    refreshPrefectureNames();
+  };
+  const addPrefectures = () => {
+    if (cachedLand) { mountPrefectureLayer(cachedLand); return; }
+    if (loadingPrefectures) return;
+    loadingPrefectures = true;
+    void loadLand().then(land => {
+      loadingPrefectures = false;
+      mountPrefectureLayer(land);
+    }).catch(() => { loadingPrefectures = false; });
   };
   const closeOpenFreeMap = () => { openFreeMap?.destroy(); openFreeMap = null; };
   const ensureOpenFreeMap = () => {

@@ -8,7 +8,7 @@ import {bindAtlasViewport, type AtlasView} from './atlas-viewport';
 import {bindPrefecturePicker} from './atlas-pref-picker';
 import {bindAtlasFullscreen} from './atlas-fullscreen';
 import {bindMapOverlayDismissal} from './map-overlay-dismissal';
-import {atlasPointFromGeo, bindUserLocation} from './user-location';
+import {atlasPointFromGeo, bindUserLocation} from './user-location-core';
 import {escapeHtml as esc, icon} from './ui';
 import './map-corners.css';
 

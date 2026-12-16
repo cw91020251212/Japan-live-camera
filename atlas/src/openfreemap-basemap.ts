@@ -29,10 +29,14 @@ export async function mountOpenFreeMap(leafletMap:L.Map):Promise<OpenFreeMapBase
   if(pane.parentElement!==mapContainer)mapContainer.appendChild(pane);
   // Leaflet panes are absolutely positioned and have no intrinsic dimensions.
   // Give this custom pane the full map size so MapLibre can measure its canvas.
+  let lastWidth=-1,lastHeight=-1;
   const syncPaneSize=()=>{
     const size=leafletMap.getSize();
+    if(size.x===lastWidth&&size.y===lastHeight)return false;
+    lastWidth=size.x;lastHeight=size.y;
     pane.style.width=`${size.x}px`;
     pane.style.height=`${size.y}px`;
+    return true;
   };
   syncPaneSize();
   const container=document.createElement('div');
@@ -53,11 +57,12 @@ export async function mountOpenFreeMap(leafletMap:L.Map):Promise<OpenFreeMapBase
   let destroyed=false;
   const sync=()=>{
     if(destroyed)return;
-    syncPaneSize();
+    const resized=syncPaneSize();
     const next=leafletMap.getCenter();
     map.jumpTo({center:[next.lng,next.lat],zoom:leafletMap.getZoom()+MAPLIBRE_ZOOM_OFFSET});
-    map.resize();
+    if(resized)map.resize();
   };
+  const onLoad=()=>{if(destroyed)return;lastWidth=-1;sync();};
   leafletMap.on('move zoom resize',sync);
   const api:OpenFreeMapBasemap={
     sync,
@@ -70,7 +75,7 @@ export async function mountOpenFreeMap(leafletMap:L.Map):Promise<OpenFreeMapBase
       container.remove();
     },
   };
-  map.once('load',sync);
-  sync();
+  map.once('load',onLoad);
+  lastWidth=-1;sync();
   return api;
 }

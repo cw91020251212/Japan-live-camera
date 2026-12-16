@@ -69,6 +69,7 @@ export function mountHeritage(root:HTMLElement,params:URLSearchParams,data:Herit
   const key=(site:HeritageSite,place:HeritagePlace)=>`${site.id}:${site.places.indexOf(place)}`;
   const markerNumbers=new Map<string,string>();let sequence=0;
   let labelFrame=0;
+  let activePlaceLabels:HTMLElement[]=[];
   for(const site of data.sites)for(const place of site.places)markerNumbers.set(key(site,place),String(++sequence).padStart(2,'0'));
   const national=()=>map.fitBounds([[24,122],[46,149]],{padding:[14,14],animate:false});
   function updateUrl(){
@@ -93,16 +94,39 @@ export function mountHeritage(root:HTMLElement,params:URLSearchParams,data:Herit
   function refreshPlaceLabels(){
     if(labelFrame&&typeof cancelAnimationFrame==='function')cancelAnimationFrame(labelFrame);
     const update=()=>{
-      labelFrame=0;const mapRect=get<HTMLElement>('.wh-map').getBoundingClientRect();
-      const entries=Array.from(markers,([id,marker])=>({id,marker,element:marker.getElement(),placeLabel:marker.getElement()?.querySelector<HTMLElement>('.wh-place-label')}))
-        .filter((entry):entry is typeof entry&{element:HTMLElement;placeLabel:HTMLElement}=>Boolean(entry.element&&entry.placeLabel));
-      for(const entry of entries)entry.placeLabel.classList.remove('is-visible','is-top','is-right','is-left','is-bottom');
-      const candidates:PlaceLabelCandidate[]=entries.filter(({id})=>map.getZoom()>=8||Boolean(selected&&selectedPlace&&id===key(selected,selectedPlace))).map(({id,element,placeLabel})=>({id,selected:Boolean(selected&&selectedPlace&&id===key(selected,selectedPlace)),pin:element.getBoundingClientRect(),label:placeLabel.getBoundingClientRect()}));
+      labelFrame=0;
+      const showAll=map.getZoom()>=8;
+      const selectedId=selected&&selectedPlace?key(selected,selectedPlace):null;
+      if(!showAll&&!selectedId){
+        for(const label of activePlaceLabels)label.classList.remove('is-visible','is-top','is-right','is-left','is-bottom');
+        activePlaceLabels=[];
+        return;
+      }
+      const mapRect=get<HTMLElement>('.wh-map').getBoundingClientRect();
+      const viewBounds=showAll&&typeof map.getBounds==='function'?map.getBounds().pad(0.15):null;
+      const labelById=new Map<string,HTMLElement>();
+      const candidates:PlaceLabelCandidate[]=[];
+      for(const [id,marker] of markers){
+        const isSelected=id===selectedId;
+        if(!showAll&&!isSelected)continue;
+        if(!isSelected&&viewBounds&&typeof marker.getLatLng==='function'&&!viewBounds.contains(marker.getLatLng()))continue;
+        const element=marker.getElement(),placeLabel=element?.querySelector<HTMLElement>('.wh-place-label');
+        if(!element||!placeLabel)continue;
+        labelById.set(id,placeLabel);
+        candidates.push({id,selected:isSelected,pin:element.getBoundingClientRect(),label:placeLabel.getBoundingClientRect()});
+      }
       const rect=(element:Element|null):LabelRect|null=>{if(!element)return null;const r=element.getBoundingClientRect();return r.width&&r.height?{left:r.left,top:r.top,right:r.right,bottom:r.bottom}:null;};
       const frame=get<HTMLElement>('.wh-map-frame');
       const obstacles=[...Array.from(frame.querySelectorAll<HTMLElement>('.leaflet-control')),get<HTMLButtonElement>('.wh-fullscreen'),get<HTMLElement>('.wh-marker-readout')].filter(element=>!element.hidden).map(rect).filter((item):item is LabelRect=>Boolean(item));
       const placements=visiblePlaceLabels(candidates,{left:mapRect.left,top:mapRect.top,right:mapRect.right,bottom:mapRect.bottom},obstacles);
-      for(const [id,side] of placements){const label=entries.find(entry=>entry.id===id)?.placeLabel;if(!label)continue;label.classList.add('is-visible',`is-${side}`);}
+      for(const label of activePlaceLabels)label.classList.remove('is-visible','is-top','is-right','is-left','is-bottom');
+      const nextActive:HTMLElement[]=[];
+      for(const [id,side] of placements){
+        const label=labelById.get(id);if(!label)continue;
+        label.classList.add('is-visible',`is-${side}`);
+        nextActive.push(label);
+      }
+      activePlaceLabels=nextActive;
     };
     if(typeof requestAnimationFrame==='function')labelFrame=requestAnimationFrame(update);else update();
   }

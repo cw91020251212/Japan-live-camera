@@ -65,7 +65,7 @@ export function mountCameraBasemap(map:L.Map,selectedCode:string|undefined,large
   let mapStyle:'streets'|'minimal'|'prefectures'=options.streetTiles?'streets':'prefectures';
   container.classList.toggle('ma-camera-street-mode',mapStyle!=='prefectures');
   let streetLayer: L.TileLayer | null = mapStyle==='streets' ? L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{
-    maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+    maxZoom:19,updateWhenZooming:false,keepBuffer:1,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
   }).addTo(map) : null;
   let openFreeMap:OpenFreeMapBasemap|null=null;
   let openingOpenFreeMap=false;
@@ -131,43 +131,73 @@ export function mountCameraBasemap(map:L.Map,selectedCode:string|undefined,large
 
   function refreshLabels():void {
     if(destroyed || moving)return;
-    host.hidden=false;
     const font=largeNames?24:16;
-    host.classList.toggle('is-large',largeNames);
     const size=map.getSize(),zoom=map.getZoom();
+    // Read layout before any DOM writes to avoid forced synchronous reflow.
     const origin=container.getBoundingClientRect();
-    // Read rendered fixed-pin rectangles once; a small spatial grid keeps 47 label checks inexpensive.
-    const occupied=new Map<string,Rect[]>();
-    const add=(rect:Rect)=>{for(const key of cells(rect)){
-      const bucket=occupied.get(key) ?? [];bucket.push(rect);occupied.set(key,bucket);
-    }};
-    const icons=map.getPane('markerPane')?.querySelectorAll<HTMLElement>('.leaflet-marker-icon') ?? [];
-    for(const icon of Array.from(icons)){
-      const bounds=icon.getBoundingClientRect();
-      if(bounds.width<=0 || bounds.height<=0)continue;
-      const style=getComputedStyle(icon);
-      if(style.visibility==='hidden' || style.display==='none' || style.opacity==='0')continue;
-      const rect={left:bounds.left-origin.left-CAMERA_GAP,top:bounds.top-origin.top-CAMERA_GAP,
-        right:bounds.right-origin.left+CAMERA_GAP,bottom:bounds.bottom-origin.top+CAMERA_GAP};
-      if(rect.right<0 || rect.bottom<0 || rect.left>size.x || rect.top>size.y)continue;
-      // Clip gigantic custom icons to the viewport before allocating grid cells.
-      add({left:Math.max(-CAMERA_GAP,rect.left),top:Math.max(-CAMERA_GAP,rect.top),
-        right:Math.min(size.x+CAMERA_GAP,rect.right),bottom:Math.min(size.y+CAMERA_GAP,rect.bottom)});
-    }
+    const fitting:Array<{item:(typeof labels)[number];rect:Rect}>=[];
+    let minX=Infinity,minY=Infinity,maxX=-Infinity,maxY=-Infinity;
     for(const item of labels){
-      const element=item.element;
-      element.hidden=true;
       const center=map.latLngToContainerPoint(item.latLng);
       // Conservative CJK advance and line-height; fixed px, no shrink/displacement/leaders.
       const width=Array.from(item.name).length*font+HALO*2,height=font*1.25+HALO*2;
       if(!cameraLabelFits(item.properties.clearM,zoom,center,size,width,height))continue;
       const rect={left:center.x-width/2,top:center.y-height/2,right:center.x+width/2,bottom:center.y+height/2};
+      fitting.push({item,rect});
+      if(rect.left<minX)minX=rect.left;
+      if(rect.top<minY)minY=rect.top;
+      if(rect.right>maxX)maxX=rect.right;
+      if(rect.bottom>maxY)maxY=rect.bottom;
+    }
+    // Read rendered fixed-pin rectangles once; a small spatial grid keeps 47 label checks inexpensive.
+    const occupied=new Map<string,Rect[]>();
+    const add=(rect:Rect)=>{for(const key of cells(rect)){
+      const bucket=occupied.get(key) ?? [];bucket.push(rect);occupied.set(key,bucket);
+    }};
+    if(fitting.length>0){
+      const icons=map.getPane('markerPane')?.querySelectorAll<HTMLElement>('.leaflet-marker-icon') ?? [];
+      for(const icon of Array.from(icons)){
+        if(icon.hidden || icon.style.display==='none' || icon.style.visibility==='hidden' || icon.style.opacity==='0')continue;
+        const pos=(icon as HTMLElement & {_leaflet_pos?:L.Point})._leaflet_pos;
+        const w=parseFloat(icon.style.width),h=parseFloat(icon.style.height);
+        let rect:Rect;
+        if(pos && w>0 && h>0){
+          const pt=map.layerPointToContainerPoint(pos);
+          const ml=parseFloat(icon.style.marginLeft)||0,mt=parseFloat(icon.style.marginTop)||0;
+          rect={left:pt.x+ml-CAMERA_GAP,top:pt.y+mt-CAMERA_GAP,right:pt.x+ml+w+CAMERA_GAP,bottom:pt.y+mt+h+CAMERA_GAP};
+        }else{
+          const bounds=icon.getBoundingClientRect();
+          if(bounds.width<=0 || bounds.height<=0)continue;
+          rect={left:bounds.left-origin.left-CAMERA_GAP,top:bounds.top-origin.top-CAMERA_GAP,
+            right:bounds.right-origin.left+CAMERA_GAP,bottom:bounds.bottom-origin.top+CAMERA_GAP};
+        }
+        if(rect.right<minX || rect.bottom<minY || rect.left>maxX || rect.top>maxY)continue;
+        if(rect.right<0 || rect.bottom<0 || rect.left>size.x || rect.top>size.y)continue;
+        // Clip gigantic custom icons to the viewport before allocating grid cells.
+        add({left:Math.max(-CAMERA_GAP,rect.left),top:Math.max(-CAMERA_GAP,rect.top),
+          right:Math.min(size.x+CAMERA_GAP,rect.right),bottom:Math.min(size.y+CAMERA_GAP,rect.bottom)});
+      }
+    }
+    const shown=new Set<(typeof labels)[number]>();
+    for(const {item,rect} of fitting){
       if(cells(rect).some(key=>occupied.get(key)?.some(other=>intersects(rect,other))))continue;
-      const point=map.latLngToLayerPoint(item.latLng);
-      element.style.left=`${point.x}px`;element.style.top=`${point.y}px`;
-      element.hidden=false;
+      shown.add(item);
       // Padding is both the geometric halo budget and the neighbouring-name gap.
       add(rect);
+    }
+    if(host.hidden)host.hidden=false;
+    host.classList.toggle('is-large',largeNames);
+    for(const item of labels){
+      const element=item.element;
+      if(!shown.has(item)){
+        if(!element.hidden)element.hidden=true;
+        continue;
+      }
+      const point=map.latLngToLayerPoint(item.latLng);
+      const left=`${point.x}px`,top=`${point.y}px`;
+      if(element.style.left!==left)element.style.left=left;
+      if(element.style.top!==top)element.style.top=top;
+      if(element.hidden)element.hidden=false;
     }
   }
   function onStart():void {if(!destroyed){moving=true;host.hidden=true;}}
@@ -184,7 +214,7 @@ export function mountCameraBasemap(map:L.Map,selectedCode:string|undefined,large
       if(mapStyle==='streets'){
         openFreeMap?.destroy();openFreeMap=null;
         streetLayer ??= L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{
-          maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+          maxZoom:19,updateWhenZooming:false,keepBuffer:1,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
         });
         streetLayer.addTo(map).bringToBack();
       }else{

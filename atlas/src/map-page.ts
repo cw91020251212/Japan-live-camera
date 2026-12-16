@@ -1,7 +1,7 @@
 import { homeContentSearchHref } from "./travel-anchor";
 import L from "leaflet";
 import { officialWatchUrl, prefersOfficialYoutube, youtubeChoice } from "./youtube-preference";
-import { createYoutubePoster } from "./youtube-poster";
+import { createYoutubePoster, youtubePosterUrl } from "./youtube-poster";
 import { sourceMode, setSourceMode, lastFilters, setFilters, rememberMap, getLargeMapLabels, saveLargeMapLabels } from "./memory";
 // @ts-ignore Stylesheets are resolved by the project's browser bundler.
 import "leaflet/dist/leaflet.css";
@@ -127,8 +127,8 @@ function cameraPopupThumbnail(camera: Camera): { src: string; alt: string } | nu
     src: `${import.meta.env.BASE_URL}photos/camera-scenes/${scene.file}`,
     alt: `${camera.name}：${scene.caption}（參考相片，非即時畫面）`,
   };
-  const poster = createYoutubePoster(camera, "list")?.querySelector<HTMLImageElement>("img");
-  if (poster?.src) return { src: poster.src, alt: `${camera.name}：YouTube 影片封面（非即時畫面）` };
+  const posterUrl = youtubePosterUrl(camera, "list");
+  if (posterUrl) return { src: posterUrl, alt: `${camera.name}：YouTube 影片封面（非即時畫面）` };
   const media = mediaFor(camera);
   return media?.kind === "image" ? { src: media.url, alt: `${camera.name}：來源圖片（非即時畫面）` } : null;
 }
@@ -368,6 +368,7 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
   let resizeFrame = 0;
   let revealFrame = 0;
   let markerLabelFrame = 0;
+  let activePlaceLabels: HTMLElement[] = [];
   let drawerReturn: HTMLElement = listToggle;
   const markers = new Map<string, L.Marker>();
   let resultLimit = 80;
@@ -748,17 +749,41 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
     if(markerLabelFrame)cancelAnimationFrame(markerLabelFrame);
     markerLabelFrame=requestAnimationFrame(()=>{
       markerLabelFrame=0;if(!map||!alive)return;
-      const viewport=mapElement.getBoundingClientRect(),unique=[...new Set(markers.values())];
-      const entries=unique.map((marker,index)=>({marker,id:String((marker as L.Marker&{locationNumber?:string}).locationNumber??index),element:marker.getElement(),label:marker.getElement()?.querySelector<HTMLElement>(".ma-marker-place-label")}))
-        .filter((entry):entry is typeof entry&{element:HTMLElement;label:HTMLElement}=>Boolean(entry.element&&entry.label));
-      for(const entry of entries)entry.label.classList.remove("is-visible","is-top","is-right","is-left","is-bottom");
       const selectedMarker=selected?markers.get(selected.id):undefined;
-      const candidates:PlaceLabelCandidate[]=entries.filter(({marker})=>map!.getZoom()>=9||marker===selectedMarker).map(({marker,id,element,label})=>({id,selected:marker===selectedMarker,pin:element.getBoundingClientRect(),label:label.getBoundingClientRect()}));
+      const showAll=map!.getZoom()>=9;
+      if(!showAll&&!selectedMarker){
+        for(const label of activePlaceLabels)label.classList.remove("is-visible","is-top","is-right","is-left","is-bottom");
+        activePlaceLabels=[];
+        return;
+      }
+      const viewport=mapElement.getBoundingClientRect();
+      const viewBounds=showAll&&typeof map!.getBounds==="function"?map!.getBounds().pad(0.15):null;
+      const unique=showAll?[...new Set(markers.values())]:[selectedMarker!];
+      const labelById=new Map<string,HTMLElement>();
+      const candidates:PlaceLabelCandidate[]=[];
+      let index=0;
+      for(const marker of unique){
+        const isSelected=marker===selectedMarker;
+        if(!isSelected&&viewBounds&&!viewBounds.contains(marker.getLatLng())){index++;continue;}
+        const element=marker.getElement();
+        const label=element?.querySelector<HTMLElement>(".ma-marker-place-label");
+        if(!element||!label){index++;continue;}
+        const id=String((marker as L.Marker&{locationNumber?:string}).locationNumber??index++);
+        labelById.set(id,label);
+        candidates.push({id,selected:isSelected,pin:element.getBoundingClientRect(),label:label.getBoundingClientRect()});
+      }
       const rect=(element:Element|null):LabelRect|null=>{if(!element)return null;const r=element.getBoundingClientRect();return r.width&&r.height?{left:r.left,top:r.top,right:r.right,bottom:r.bottom}:null;};
       const obstacles=Array.from(mapElement.querySelectorAll<HTMLElement>(".leaflet-control")).map(rect).filter((item):item is LabelRect=>Boolean(item));
       if(!mapAlert.hidden){const alertRect=rect(mapAlert);if(alertRect)obstacles.push(alertRect);}
       const placements=visiblePlaceLabels(candidates,{left:viewport.left,top:viewport.top,right:viewport.right,bottom:viewport.bottom},obstacles);
-      for(const [id,side] of placements){const label=entries.find(entry=>entry.id===id)?.label;if(!label)continue;label.classList.add("is-visible",`is-${side}`);}
+      for(const label of activePlaceLabels)label.classList.remove("is-visible","is-top","is-right","is-left","is-bottom");
+      const nextActive:HTMLElement[]=[];
+      for(const [id,side] of placements){
+        const label=labelById.get(id);if(!label)continue;
+        label.classList.add("is-visible",`is-${side}`);
+        nextActive.push(label);
+      }
+      activePlaceLabels=nextActive;
     });
   }
   function markerSummary(camera:Camera,number:string,members:Camera[],openDetails:()=>void):HTMLElement{
@@ -1271,9 +1296,14 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
         });
         (marker as L.Marker & { cameraId: string; locationNumber: string }).cameraId = camera.id;
         (marker as L.Marker & { cameraId: string; locationNumber: string }).locationNumber = number;
-        const tooltip = el("span", "", `${label}${suffix}`);
-        marker.bindTooltip(tooltip, { direction: "top", offset: [0, -9] });
-        marker.bindPopup(markerSummary(camera,number,members,()=>members.length>1?openGroup(members,marker.getElement()??mapElement):selectCamera(camera,true,true,true)),{autoPan:true,autoPanPaddingTopLeft:[8,56],autoPanPaddingBottomRight:[56,8],closeButton:true});
+        marker.bindTooltip(`${label}${suffix}`, { direction: "top", offset: [0, -9] });
+        let popupBuilt = false;
+        marker.bindPopup("",{autoPan:true,autoPanPaddingTopLeft:[8,56],autoPanPaddingBottomRight:[56,8],closeButton:true});
+        marker.on("popupopen", () => {
+          if (popupBuilt) return;
+          popupBuilt = true;
+          marker.setPopupContent(markerSummary(camera,number,members,()=>members.length>1?openGroup(members,marker.getElement()??mapElement):selectCamera(camera,true,true,true)));
+        });
         marker.on("click", () => {
           marker.closeTooltip();
           map?.setView([camera.latitude,camera.longitude],Math.max(map.getZoom(),14),{animate:false});
@@ -1430,7 +1460,12 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
   const removalObserver = new MutationObserver(() => {
     if (!page.isConnected || !root.contains(page)) cleanup();
   });
-  removalObserver.observe(document.body, { childList: true, subtree: true });
+  // Observe only root and its direct ancestor chain (never subtree:true on body)
+  // so Leaflet tile, marker, and popup DOM updates never wake the observer.
+  for (let node: Node | null = root; node; node = node.parentNode) {
+    removalObserver.observe(node, { childList: true });
+    if (node === document.body) break;
+  }
   function cleanup(): void {
     if (!alive) return;
     alive = false;

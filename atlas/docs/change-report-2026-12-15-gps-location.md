@@ -339,3 +339,24 @@ nested-base photo matching 修正已提交並推送至 `main`，commit `d34cd4eb
 公开百名山页面 `https://cw91020251212.github.io/Japan-live-camera/atlas/mountains/?v=20261216-2` 返回 HTTP 200，公开根页面也返回 HTTP 200。线上懒加载文件 `assets/mountain-map-Q6q4R-Q0.js` 已核对包含 `minZoom:4,minNativeZoom:5,maxZoom:17,maxNativeZoom:15`。GSI 实际图块核对显示 relief zoom 4 返回 404，zoom 5 返回 200，因此线上现在会在远景复用 zoom 5 的深色 relief 图块，不会再因为缺少 zoom 4 图块而显示浅色标准图。
 
 本次公开核对确认修复已经进入 GitHub Pages；没有把只存在本地的修改当成已部署版本。
+
+## 2026-12-16 全站卡顿与断续流畅度综合性能优化（待部署）
+
+针对用户反馈全站执行明显卡顿、断断续续的问题，本轮在 `393×852` 移动视口（2x DPR、4x CPU 限速）下对全站主要页面进行 CDP CPU 剖析与逐帧拖动实测，并从共同瓶颈与单页热点统一落地以下最小根因优化，保留所有既有功能与视觉效果（含百名山深色远景底图、编号排序、渐变色、GPS 定位、全屏及移动版左右触控轨道）：
+
+1. **OpenFreeMap 拖动零重建（`src/openfreemap-basemap.ts`）**：`sync()` 原本在每帧 `move`/`zoom` 都无条件写 `pane.style.width/height` 并调用 `map.resize()`，导致每帧强制回流并重建 WebGL framebuffer。现缓存容器宽高，仅在尺寸变化或首次 `load` 时写样式并调 `map.resize()`。实测 `/heritage/` 切换 `minimal` 底图拖动最大单帧耗时从 **567ms 降至 17ms（60 FPS）**。
+2. **LIVE CAM 底图与弹窗懒构建（`src/camera-basemap.ts`、`src/map-page.ts`、`src/youtube-poster.ts`）**：
+   - `camera-basemap.ts` `refreshLabels()` 移除 300+ 次 `getComputedStyle(icon)`，先以纯数学筛选可放下县名，对标准 Leaflet 标记优先通过 `_leaflet_pos` + `layerPointToContainerPoint` + 尺寸样式直接算出包围盒（435/435 镜头全走零回流路径），所有 DOM 写入延后至测量完毕。
+   - `youtube-poster.ts` 导出纯 URL 计算函数 `youtubePosterUrl()`，替代 `cameraPopupThumbnail()` 每次创建临时 DOM 与图片对象；`map-page.ts` 将 350+ 镜头弹窗改为 `popupopen` 按需构建，tooltip 改为纯文本字符串，`refreshPlaceLabels()` 改做视口裁剪与读写分离，`removalObserver` 改为仅观察 `root` 直接祖先链（取消 `document.body` 全子树监听）。实测 `/map/all` 首屏 LongTask 总耗时由 **2464ms 降至 1759ms（-28.6%）**，最大单次阻塞由 **2210ms 降至 1552ms（-29.8%）**，拖动期间 `camera-basemap` JS 采样归零。
+3. **百名山 SVG 共享渐变、去百重滤镜与底图按需加载（`src/mountain-map.ts`、`src/mountain-map.css`、`src/mountain-map-labels.ts`、`src/shared-basemap-control.ts`）**：
+   - 将 100 个山峰标记各自内联的 200 个 `<linearGradient>` 抽为 `.mt-map-frame` 内 2 个共享 `<linearGradient>`，移除 100 个 SVG `filter:drop-shadow(...)` 实时离屏滤镜（保留底部径向阴影与白描边），为 4 层 GSI 瓦片加上 `updateWhenZooming:false, keepBuffer:1`，优化 `refreshMountainLabels()` 视口裁剪与 `visibleMountainLabels()` 内层循环零重复数组分配，详情图增加 `loading="lazy" decoding="async"`。
+   - `shared-basemap-control.ts` 将 264 KB 的 `camera-land.json` 改为切到 `prefectures` 模式时才动态按需 `import()`，为 `/mountains/` 与 `/heritage/` 各立省 **264 KB** 初始 JS 解析。实测 `/mountains/` JS 由 **1035 KB 降至 772 KB**、DOM 由 **2453 降至 1711**、渐变节点由 **200 降至 2**、filter 元素由 **100 降至 0**、拖动最大帧耗时由 **167ms 降至 83ms（-50%）**。
+4. **纯 SVG 地图移除无用 Leaflet 依赖（`src/user-location-core.ts`、`src/user-location.ts`、`src/prefecture-atlas.ts`、`src/history-map.ts`）**：抽离零 Leaflet 依赖的 `user-location-core.ts` 并由 `user-location.ts` 统一 re-export，使纯 SVG 的都道府县位置图与历史疆界地图不再打包 149 KB Leaflet。实测 `/prefecture-map/` JS 由 **492 KB 降至 345 KB（-30%）**，LongTask 总耗时由 **413ms 降至 218ms（-47%）**，拖动稳定 **17ms（60 FPS）**。
+5. **名城、世界遗产、历史疆界与首页轮播运行时解卡（`src/castle-map.ts`、`src/heritage-map.ts`、`src/history-map.ts`、`src/street-gallery.ts`）**：
+   - `castle-map.ts` `refreshLabels()` 消除循环内反复改 class + 读 `getBoundingClientRect()` 的 4× 强制回流抖动，改为一次读取后纯数学计算四方位避让再批量写入，实测 `/castles/` 拖动最大帧耗时由 **50ms 降至 33ms（-34%）**。
+   - `heritage-map.ts` `refreshPlaceLabels()` 改为视口裁剪、读写分离与 `Map` 查找；`/heritage/` JS 由 **839 KB 降至 575 KB（-31.5%）**。
+   - `history-map.ts` 缓存 2019 几何投影路径消除 3× 重复计算、各切片改用 `DocumentFragment` 批量挂载、`updateLabels()` 缓存坐标并在缩放比例不变的平移帧跳过重写 350 个标签字号与描边，拖动最大帧耗时由 **83ms 降至 67ms**。
+   - `street-gallery.ts` 已挂载时收窄 `MutationObserver` 为祖先链 `{childList:true}`，避免监听全页 `subtree`。
+6. **超大非 intact 图片安全压缩（`public/photos/` 及 `data/article-photos.json`、`data/extra-photos.json`、`data/history-articles.json`、`data/world-heritage.json`）**：严格跳过 `data/article-intact-photo-approvals.json`（11 张完整原图）与 `data/article-photo-origins.json`（上游 SHA-256 校验原图），其余 79 张大于 400 KB 的仓库跟踪大图按原格式等比缩放至最长边 ≤ 1600px 并同步更新 JSON 宽高，总计由 **72.70 MB 降至 28.16 MB（节省 44.54 MB / -61.3%）**；实测广岛页 `/places/34/` 图片下载体积由 **3786 KB 降至 711 KB（-81.2%）**。
+
+验证结果：受影响的 13 个核心测试文件 **251 passed (13/13)**（含 `map-overlay-layout`、`mountain-map-selection`、`castles-interactions`、`heritage-map`、`history-map`、`street-gallery`、`prefecture-atlas`、`user-location`、`article-intact-photos`、`article-intact-normalization`、`article-photos-data`、`extra-photos-data`、`github-pages`）；`npm run build`、`npm run build:pages`（含 `prepare-article-photos.mjs` SHA-256 校验）、`npm run test:pages`（11 passed）、`npm run verify:pages`（64 route URLs / 1356 asset-link requests）及 `git diff --check` 全部通过。当前尚未完成 commit、push、GitHub Pages workflow 与线上公开核对；完成前不视为已部署。

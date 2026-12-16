@@ -180,11 +180,28 @@ export function mountStreetGallery(scene:HTMLElement):void {
   }) : undefined;
   intersection?.observe(scene);
   // Also supports mounting before insertion; no timer until the scene is attached.
+  let watchingSubtree = false;
+  const watchRemoval = () => {
+    removal.disconnect();
+    if (scene.isConnected) {
+      watchingSubtree = false;
+      for (let node: Node | null = scene.parentNode; node; node = node.parentNode) {
+        removal.observe(node, {childList:true});
+        if (node === doc.documentElement) break;
+      }
+    } else {
+      watchingSubtree = true;
+      removal.observe(doc.documentElement, {childList:true, subtree:true});
+    }
+  };
   const removal = new win.MutationObserver(() => {
     if (!scene.isConnected) cleanup();
-    else if (timer === undefined && active()) schedule();
+    else {
+      if (watchingSubtree) watchRemoval();
+      if (timer === undefined && active()) schedule();
+    }
   });
-  removal.observe(doc.documentElement, {childList:true, subtree:true});
+  watchRemoval();
   function cleanup():void {
     if (disposed) return;
     disposed = true;

@@ -131,39 +131,66 @@ export function mountCastleMap(host:HTMLElement,castles:readonly CastleRecord[],
     if(fromList){setSelected(castle);closePicker(true);showOnMap(castle);}
     else showOnMap(castle);
   }
+  let activeLabels:HTMLElement[]=[];
   function refreshLabels(){
     if(markerLabelFrame.id)cancelAnimationFrame(markerLabelFrame.id);
     markerLabelFrame.id=requestAnimationFrame(()=>{
-      markerLabelFrame.id=0;const zoom=map.getZoom(),mapRect=mapEl.getBoundingClientRect();
+      markerLabelFrame.id=0;
+      const zoom=map.getZoom();
       const positions=['cm-label-left','cm-label-above','cm-label-below'] as const;
-      const entries=Array.from(markers,([id,marker])=>({id,marker,label:marker.getElement()?.querySelector<HTMLElement>('.cm-marker-label')}))
-        .filter((entry):entry is typeof entry&{label:HTMLElement}=>Boolean(entry.label))
-        .sort((a,b)=>Number(b.id===selected?.id)-Number(a.id===selected?.id)
-          ||map.latLngToContainerPoint(a.marker.getLatLng()).distanceTo(map.getSize().divideBy(2))
-            -map.latLngToContainerPoint(b.marker.getLatLng()).distanceTo(map.getSize().divideBy(2)));
-      const visible=entries.filter(entry=>zoom>=6||entry.id===selected?.id);
-      for(const entry of entries){entry.label.classList.remove('is-visible',...positions);}
+      const showAll=zoom>=6,selectedId=selected?.id;
+      if(!showAll&&!selectedId){
+        for(const label of activeLabels)label.classList.remove('is-visible',...positions);
+        activeLabels=[];
+        return;
+      }
+      const mapRect=mapEl.getBoundingClientRect();
+      const center=map.getSize().divideBy(2);
+      const viewBounds=showAll&&typeof map.getBounds==='function'?map.getBounds().pad(0.15):null;
+      const visible=Array.from(markers,([id,marker])=>{
+        const isSelected=id===selectedId;
+        if(!showAll&&!isSelected)return null;
+        if(!isSelected&&viewBounds&&!viewBounds.contains(marker.getLatLng()))return null;
+        const element=marker.getElement();
+        const label=element?.querySelector<HTMLElement>('.cm-marker-label');
+        if(!element||!label)return null;
+        const pinRect=element.getBoundingClientRect();
+        const labelRect=label.getBoundingClientRect();
+        const dist=map.latLngToContainerPoint(marker.getLatLng()).distanceTo(center);
+        return {id,isSelected,label,pinRect,width:labelRect.width,height:labelRect.height,dist};
+      }).filter((entry):entry is NonNullable<typeof entry>=>Boolean(entry))
+        .sort((a,b)=>Number(b.isSelected)-Number(a.isSelected)||a.dist-b.dist);
       const placed:Array<{left:number;right:number;top:number;bottom:number}>=[];
-      for(const {id,label} of visible){
-        label.classList.add('is-visible');
-        let accepted=false;
-        for(const position of ['',...positions]){
-          label.classList.remove(...positions);
-          if(position)label.classList.add(position);
-          const rect=label.getBoundingClientRect();
+      const chosen:Array<{label:HTMLElement;position:''|(typeof positions)[number]}>=[];
+      const candidateRect=(pin:DOMRect,w:number,h:number,pos:''|(typeof positions)[number])=>{
+        if(pos==='cm-label-left')return {left:pin.right-34-w,right:pin.right-34,top:pin.top+1,bottom:pin.top+1+h};
+        if(pos==='cm-label-above'){const cx=(pin.left+pin.right)/2;return {left:cx-w/2,right:cx+w/2,top:pin.bottom-34-h,bottom:pin.bottom-34};}
+        if(pos==='cm-label-below'){const cx=(pin.left+pin.right)/2;return {left:cx-w/2,right:cx+w/2,top:pin.top+34,bottom:pin.top+34+h};}
+        return {left:pin.left+34,right:pin.left+34+w,top:pin.top+1,bottom:pin.top+1+h};
+      };
+      for(const {isSelected,label,pinRect,width,height} of visible){
+        let picked:''|(typeof positions)[number]|null=null;
+        for(const position of ['',...positions] as const){
+          const rect=candidateRect(pinRect,width,height,position);
           const inMap=mapRect.width===0||mapRect.height===0
             ||(rect.left>=mapRect.left+2&&rect.right<=mapRect.right-2&&rect.top>=mapRect.top+2&&rect.bottom<=mapRect.bottom-2);
-          const noOverlap=rect.width===0||rect.height===0||placed.every(other=>rect.right+4<=other.left||rect.left-4>=other.right||rect.bottom+4<=other.top||rect.top-4>=other.bottom);
+          const noOverlap=width===0||height===0||placed.every(other=>rect.right+4<=other.left||rect.left-4>=other.right||rect.bottom+4<=other.top||rect.top-4>=other.bottom);
           if(inMap&&noOverlap){
-            if(rect.width&&rect.height)placed.push({left:rect.left-4,right:rect.right+4,top:rect.top-4,bottom:rect.bottom+4});
-            accepted=true;break;
+            if(width&&height)placed.push({left:rect.left-4,right:rect.right+4,top:rect.top-4,bottom:rect.bottom+4});
+            picked=position;break;
           }
         }
-        if(!accepted){
-          if(id===selected?.id){label.classList.remove(...positions);}
-          else label.classList.remove('is-visible',...positions);
-        }
+        if(picked!==null)chosen.push({label,position:picked});
+        else if(isSelected)chosen.push({label,position:''});
       }
+      for(const label of activeLabels)label.classList.remove('is-visible',...positions);
+      const nextActive:HTMLElement[]=[];
+      for(const {label,position} of chosen){
+        label.classList.add('is-visible');
+        if(position)label.classList.add(position);
+        nextActive.push(label);
+      }
+      activeLabels=nextActive;
     });
   }
   for(const castle of castles){

@@ -64,6 +64,16 @@ export function posterVideoId(camera: Pick<Camera,'hidden'|'kind'|'embedUrl'|'pa
   return watch ? new URL(watch).searchParams.get('v') : null;
 }
 
+/** Pure URL lookup without allocating detached DOM nodes or triggering image fetches. */
+export function youtubePosterUrl(camera: Camera, size: PosterSize): string | null {
+  const publisher = publisherPosterVideoId(camera);
+  const id = publisher ?? posterVideoId(camera);
+  if (!id || isUnavailableYoutubePreview(id)) return null;
+  const isPublisher = Boolean(publisher && camera.kind === 'video');
+  const quality = size === 'detail' || isPublisher ? 'hqdefault' : 'mqdefault';
+  return `https://i.ytimg.com/vi/${id}/${quality}.jpg`;
+}
+
 /** Static cover only, never a player; use inside the caller's link or button. */
 export function createYoutubePoster(camera: Camera, size: PosterSize):HTMLElement|null {
   const publisher = publisherPosterVideoId(camera);

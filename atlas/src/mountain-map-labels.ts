@@ -27,10 +27,13 @@ export function visibleMountainLabels(candidates:MountainLabelCandidate[],viewpo
   const accepted:LabelRect[]=[];
   const ordered=[...candidates].sort((a,b)=>Number(b.selected)-Number(a.selected)||a.pin.top-b.pin.top||a.pin.left-b.pin.left||a.id.localeCompare(b.id));
   for(const candidate of ordered){
-    const others=ordered.filter(other=>other.id!==candidate.id).map(other=>other.pin);
     for(const side of ['bottom','top','right','left'] as const){
       const label=atSide(candidate,side);
-      if(!inside(label,viewport)||others.some(pin=>overlaps(label,pin))||obstacles.some(obstacle=>overlaps(label,obstacle))||accepted.some(previous=>overlaps(label,previous)))continue;
+      if(!inside(label,viewport))continue;
+      let blocked=false;
+      for(const other of ordered){if(other.id!==candidate.id&&overlaps(label,other.pin)){blocked=true;break;}}
+      if(blocked)continue;
+      if(obstacles.some(obstacle=>overlaps(label,obstacle))||accepted.some(previous=>overlaps(label,previous)))continue;
       accepted.push(label);result.set(candidate.id,side);break;
     }
   }
