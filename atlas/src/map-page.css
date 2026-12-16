@@ -228,3 +228,6 @@
   .ma-map-stage.is-fullscreen{margin-inline:0}
   .ma-map-stage.is-fullscreen .ma-map-scroll-rail{display:none}
 }
+
+/* The open toolbox owns the interaction surface; map overlays must not sit above it. */
+.ma-map-page:has(.ma-toolbox[open]) .ma-map-stage :is(.ma-map-scroll-rail,.ma-map-basemap-control,.ma-map-fullscreen,.ma-user-location,.leaflet-control-zoom,.leaflet-control-attribution){visibility:hidden;pointer-events:none}

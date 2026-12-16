@@ -70,3 +70,22 @@
   .pa-sheet:not(.is-fullscreen) { height:min(70dvh,680px)!important; min-height:420px!important; max-height:680px!important; width:100%!important; margin-inline:0!important; }
   .castle-map { height:min(70dvh,680px)!important; min-height:420px!important; max-height:680px!important; }
 }
+
+/* All Atlas maps expose a generous, non-map side strip for page scrolling. */
+@media (max-width: 760px) {
+  .atlas-map-scroll-rail {
+    position: absolute;
+    z-index: 650;
+    top: 0;
+    bottom: 0;
+    display: block;
+    width: clamp(44px, 16vw, 72px);
+    touch-action: pan-y;
+    pointer-events: auto;
+  }
+  .atlas-map-scroll-rail-left { left: 0; }
+  .atlas-map-scroll-rail-right { right: 0; }
+  :is(.wh-map-frame,.hm-map-frame,.mt-map-frame,.castle-map-frame,.pa-sheet,.ma-map-stage).is-fullscreen .atlas-map-scroll-rail,
+  .mt-map-frame.mt-map-expanded .atlas-map-scroll-rail,
+  .pa-sheet.is-fullscreen .atlas-map-scroll-rail { display: none; }
+}

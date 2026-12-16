@@ -266,3 +266,13 @@ nested-base photo matching 修正已提交並推送至 `main`，commit `d34cd4eb
 `src/heritage-map.ts` 现在在地图框内加入左右两个 `.wh-map-scroll-rail`；`src/heritage.css` 在手机宽度为轨道提供 `clamp(36px,12vw,48px)` 的可触摸宽度及 `touch-action:pan-y`，允许手指上下拖动页面，同时不改变地图内部 Leaflet 拖动；进入全屏时轨道隐藏，避免遮挡全屏地图。新增 DOM 与 CSS contract，并同步更新旧 DOM contract。
 
 验证：世界遗产互动、地图布局及首页相关测试 **49 passed**；`npm run build`、`npm run build:pages`、`npm run test:pages` **11 passed**、`npm run verify:pages` **64 route URLs / 1356 asset-link requests** 及 `git diff --check` 均通过。待本节追加 commit、push、workflow 及公开 CSS 核对完成后视为已部署。
+
+## 2026-12-16 LIVE CAM 工具层级及全地图侧边触控轨道修正（待部署）
+
+本轮确认 LIVE CAM 地图工具展开时的两个问题：移动版地图左右触控轨道可能覆盖地图边缘控件，造成点击命中错误并让画面像是离开当前页；同时工具展开期间底图按钮、放大／缩小、定位、全屏及 attribution 等地图覆盖控件仍留在下方，遮挡工具内容。`src/map-page.css` 现在以 `.ma-map-page:has(.ma-toolbox[open])` 精确隐藏这些覆盖控件，并停用 LIVE CAM 轨道的 pointer events；工具面板自身仍可正常点击，关闭工具后地图控件恢复。
+
+用户进一步指出其他地图也存在两侧留白太窄、手指难以推动页面的问题。今次没有只修世界遗产或 LIVE CAM，而是把左右 `.atlas-map-scroll-rail` 统一加入 LIVE CAM、世界遗产、历史疆界、百名山、名城及都道府县位置图。移动端统一使用 `width: clamp(44px, 16vw, 72px)`、`touch-action: pan-y` 及独立 z-index；各地图进入全屏／expanded 状态时隐藏轨道，避免轨道遮挡全屏地图控制。地图内部 SVG／Leaflet 拖动仍保留在中间地图区域。
+
+变更文件：`src/map-page.css`、`src/map-corners.css`、六张地图的 DOM 轨道插入及对应 `tests/live-cam-maps.test.ts`、`tests/map-overlay-layout.test.ts`。LIVE CAM 与地图布局回归测试 **19 passed**；`npm run build`（包含 `tsc --noEmit` 及 Vite production build）通过；`git diff --check` 通过。完整 `npm test -- --run` 为 **1866 passed、16 failed、1 skipped**；失败集中在交接记录中已经存在的工具默认开合、YouTube poster、山岳 picker、地方资料及旧地图 contract，未归因于本轮触控轨道或 LIVE CAM CSS；本轮没有把完整回归报告成全通过。
+
+截至本节写入时尚未完成 commit、push、GitHub Pages workflow 及公开移动版核对；完成前不可视为已部署。

@@ -120,4 +120,16 @@ describe('camera map gesture contract',()=>{
     expect(workspace).toContain('min-height: 240px');expect(workspace).toContain('width: 32px; min-width: 32px; max-width: 32px');
     expect(readFileSync('index.html','utf8')).not.toMatch(/user-scalable|maximum-scale/);
   });
+  it('keeps the open map toolbox interactive instead of routing away from the map',()=>{
+    mountMap(root,catalog,'all',null);
+    const toolbox=root.querySelector<HTMLDetailsElement>('.ma-toolbox')!;
+    toolbox.querySelector('summary')!.click();
+    expect(toolbox.open).toBe(true);
+    const imageFilter=root.querySelector<HTMLButtonElement>('.ma-image-filter')!;
+    imageFilter.click();
+    expect(imageFilter.getAttribute('aria-pressed')).toBe('true');
+    expect(toolbox.open).toBe(true);
+    root.querySelector<HTMLButtonElement>('.ma-tools-done')!.click();
+    expect(toolbox.open).toBe(false);
+  });
 });

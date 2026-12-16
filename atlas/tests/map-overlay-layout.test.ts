@@ -78,8 +78,11 @@ describe('Atlas map inventory and shared overlay layout', () => {
   });
 
   it('keeps mountain basemap controls outside the map overlay and gives OpenFreeMap a measurable pane', () => {
-    expect(mountainTs).toMatch(/<div class="mt-map-column"><div class="mt-map-frame"><div class="mt-basemap-host"><\/div>/);
+    expect(mountainTs).toMatch(/<div class="mt-map-column"><div class="mt-map-frame"><div class="atlas-map-scroll-rail atlas-map-scroll-rail-left" aria-hidden="true"><\/div><div class="atlas-map-scroll-rail atlas-map-scroll-rail-right" aria-hidden="true"><\/div><div class="mt-basemap-host"><\/div>/);
     expect(mountainTs).toContain('<div class="mt-picker-slot"><div class="mt-picker"></div></div>');
+    expect(historyTs).toContain('class="atlas-map-scroll-rail atlas-map-scroll-rail-left"');
+    expect(prefectureTs).toContain('class="atlas-map-scroll-rail atlas-map-scroll-rail-right"');
+    expect(castleTs).toContain('class="castle-map-scroll-rail castle-map-scroll-rail-left atlas-map-scroll-rail"');
     expect(mountainTs).toContain("compact:true");
     expect(read('shared-basemap-control.ts')).toContain("select.setAttribute('aria-label', '選擇地圖底圖')");
     expect(read('shared-basemap-control.css')).toContain('.atlas-basemap-control--icon .atlas-basemap-icon-select');
@@ -113,13 +116,13 @@ describe('Atlas map inventory and shared overlay layout', () => {
     const heritageMapCss = read('heritage.css');
     expect(heritageMapCss).toMatch(/\.wh-map \.wh-marker\{[^}]*position:absolute[^}]*\}/);
     expect(heritageMapCss).not.toMatch(/\.wh-map \.wh-marker\{[^}]*position:relative[^}]*\}/);
-    expect(heritageTs).toMatch(/<div class="wh-map-frame"><div class="wh-map-scroll-rail wh-map-scroll-rail-left" aria-hidden="true"><\/div><div class="wh-map-scroll-rail wh-map-scroll-rail-right" aria-hidden="true"><\/div><div class="wh-basemap-host"><\/div>/);
+    expect(heritageTs).toMatch(/<div class="wh-map-frame"><div class="wh-map-scroll-rail wh-map-scroll-rail-left atlas-map-scroll-rail" aria-hidden="true"><\/div><div class="wh-map-scroll-rail wh-map-scroll-rail-right atlas-map-scroll-rail" aria-hidden="true"><\/div><div class="wh-basemap-host"><\/div>/);
     expect(heritageTs).toContain('<h1 id="wh-title">日本世界遺產地圖</h1></div></div>');
     expect(heritageTs).not.toContain('從地圖或文字目錄選遺產');
     expect(heritageTs).not.toContain('← 選都道府縣');
     expect(heritageTs).toContain("mountSharedBasemapControl(map,get<HTMLElement>('.wh-basemap-host'),{compact:true})");
-    expect(heritageTs).toContain('class="wh-map-scroll-rail wh-map-scroll-rail-left"');
-    expect(heritageTs).toContain('class="wh-map-scroll-rail wh-map-scroll-rail-right"');
+    expect(heritageTs).toContain('class="wh-map-scroll-rail wh-map-scroll-rail-left atlas-map-scroll-rail"');
+    expect(heritageTs).toContain('class="wh-map-scroll-rail wh-map-scroll-rail-right atlas-map-scroll-rail"');
     expect(heritageMapCss).toContain('.wh-basemap-host{position:absolute');
     expect(read('map-corners.css')).toContain('.wh-map { height:min(70dvh,680px)!important;');
     expect(heritageMapCss).toContain('.wh-filter-panel>summary::after');
@@ -141,11 +144,15 @@ describe('Atlas map inventory and shared overlay layout', () => {
     expect(mapPageTs).toContain('toolbox.open = false');
     expect(mapPageTs).toContain("'ma-map-basemap-control'");
     expect(mapPageTs).toContain("'ma-map-fullscreen'");
-    expect(mapPageTs).toContain("'ma-map-scroll-rail ma-map-scroll-rail-left'");
+    expect(mapPageTs).toContain("'ma-map-scroll-rail ma-map-scroll-rail-left atlas-map-scroll-rail'");
     expect(mapPageTs).toContain('cameraPopupThumbnail');
     expect(read('map-page.css')).toContain('.ma-map-stage.is-fullscreen');
     expect(read('map-page.css')).toContain('touch-action:pan-y');
     expect(read('map-page.css')).toContain('.ma-map-stage.is-fullscreen .ma-map-scroll-rail');
+    expect(read('map-page.css')).toContain('.ma-map-page:has(.ma-toolbox[open]) .ma-map-stage');
+    expect(read('map-page.css')).toContain('.ma-map-scroll-rail,.ma-map-basemap-control,.ma-map-fullscreen,.ma-user-location');
+    expect(read('map-corners.css')).toContain('width: clamp(44px, 16vw, 72px);');
+    expect(read('map-corners.css')).toContain('touch-action: pan-y;');
     const sharedMapCss=read('map-corners.css');
     expect(sharedMapCss).toContain('.ma-map-stage:not(.is-fullscreen)');
     expect(sharedMapCss).toContain('.wh-map-frame:not(.is-fullscreen)');
