@@ -360,3 +360,16 @@ nested-base photo matching 修正已提交並推送至 `main`，commit `d34cd4eb
 6. **超大非 intact 图片安全压缩（`public/photos/` 及 `data/article-photos.json`、`data/extra-photos.json`、`data/history-articles.json`、`data/world-heritage.json`）**：严格跳过 `data/article-intact-photo-approvals.json`（11 张完整原图）与 `data/article-photo-origins.json`（上游 SHA-256 校验原图），其余 79 张大于 400 KB 的仓库跟踪大图按原格式等比缩放至最长边 ≤ 1600px 并同步更新 JSON 宽高，总计由 **72.70 MB 降至 28.16 MB（节省 44.54 MB / -61.3%）**；实测广岛页 `/places/34/` 图片下载体积由 **3786 KB 降至 711 KB（-81.2%）**。
 
 验证结果：受影响的 13 个核心测试文件 **251 passed (13/13)**（含 `map-overlay-layout`、`mountain-map-selection`、`castles-interactions`、`heritage-map`、`history-map`、`street-gallery`、`prefecture-atlas`、`user-location`、`article-intact-photos`、`article-intact-normalization`、`article-photos-data`、`extra-photos-data`、`github-pages`）；`npm run build`、`npm run build:pages`（含 `prepare-article-photos.mjs` SHA-256 校验）、`npm run test:pages`（11 passed）、`npm run verify:pages`（64 route URLs / 1356 asset-link requests）及 `git diff --check` 全部通过。当前尚未完成 commit、push、GitHub Pages workflow 与线上公开核对；完成前不视为已部署。
+
+## 2026-12-16 全站卡顿与流畅度性能优化已部署并公开核对完成
+
+本轮全站性能优化已提交并推送至 `main`，功能 commit 为 `05b08ad`。GitHub Pages workflow `49776271092` 的 `build` 与 `deploy` jobs 均成功（55 秒完成），workflow 内完整 `npm test`、生产 build、Pages artifact 上传与 atlas URL 校验均通过。
+
+公开页面以 cache-busting 参数 `?v=20261216-perf` 核对结果如下：
+- 公开路由 `/`、`/mountains/`、`/heritage/`、`/castles/`、`/prefecture-map/`、`/history/`、`/map/all/`、`/places/34/` 均返回 **HTTP 200**。
+- 线上 `assets/mountain-map-DCZhtNUY.js` 已确认包含 `mt-shared-defs` 共享渐变、`minNativeZoom:5` 与 `updateWhenZooming:!1`。
+- 线上 `assets/map-page-C3UgHqe2.js` 与对应 `camera-basemap-*.js` 已确认包含 `popupopen` 按需弹窗构建、`_leaflet_pos` 零回流标记包围盒路径，并已移除 `getComputedStyle` 与 `document.body` 全子树 `MutationObserver`。
+- 线上 `assets/prefecture-atlas-BVcptEhT.js` 已确认移除 Leaflet 依赖。
+- 线上压缩图片字节核对：`/photos/extra-34-okunoshima.webp` 为 **390.8 KB**（原 2,488 KB），`/photos/article-42-mascot-3b6f5dd61019.jpg` 为 **286.3 KB**（原 10,692 KB）。
+
+本次优化已在 GitHub Pages 公开环境真实生效；没有跳过必要验证。
