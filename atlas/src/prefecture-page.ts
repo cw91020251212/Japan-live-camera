@@ -87,6 +87,10 @@ function photoUrl(value: unknown): string | null {
   return url?.startsWith('https:') ? url : null;
 }
 
+function matchesLocalPhotoUrl(photo: string, requested: string): boolean {
+  return photo === requested || import.meta.env.BASE_URL + photo.slice(1) === requested;
+}
+
 function externalLink(text: string, href: string, className = 'pf-external'): HTMLAnchorElement {
   const link = element('a', className, `${text} ↗`);
   link.href = href;
@@ -130,7 +134,7 @@ export function mountPrefecture(root: HTMLElement, catalog: Catalog, pref: Prefe
     : pref.code === '34'
       ? new Set(HIROSHIMA_CORE.flatMap(item => item.photo ? [item.photo] : []))
       : new Set<string>();
-  const extraPhotos = allExtraPhotos.filter(photo => !corePhotoUrls.has(photo.url));
+  const extraPhotos = allExtraPhotos.filter(photo => !Array.from(corePhotoUrls).some(requested => matchesLocalPhotoUrl(photo.url, requested)));
   const suppliedSights = getPrefectureSights(pref.code);
   const sights = (Array.isArray(suppliedSights) ? suppliedSights : []).filter(sight => sight && externalUrl(sight.url) && text(sight.name) && text(sight.description) && text(sight.sourceName)).slice(0, 2);
   const localTourism = getLocalTourism(pref.code);
@@ -268,7 +272,7 @@ export function mountPrefecture(root: HTMLElement, catalog: Catalog, pref: Prefe
     for (const item of items) {
       const entry = element('article', isTokyo ? 'pf-tokyo-core-item' : 'pf-hiroshima-history-item');
       entry.append(externalLink(item.name, item.url, isTokyo ? 'pf-tokyo-core-link pf-external' : 'pf-hiroshima-history-link pf-external'));
-      const corePhoto = item.photo ? allExtraPhotos.find(photo => photo.url === item.photo) : undefined;
+      const corePhoto = item.photo ? allExtraPhotos.find(photo => matchesLocalPhotoUrl(photo.url, item.photo!)) : undefined;
       if (corePhoto) {
         const figure = createExtraPhoto(corePhoto);
         figure.classList.add(isTokyo ? 'pf-tokyo-core-photo' : 'pf-hiroshima-history-photo');

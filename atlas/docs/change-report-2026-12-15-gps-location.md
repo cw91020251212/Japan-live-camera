@@ -200,3 +200,10 @@ Leaflet 五個地圖頁共用 `bindLeafletUserLocation`。歷史疆界與都道�
 本輪下載並轉換三張本地 WebP：`extra-34-okunoshima.webp`、`extra-34-yamato.webp` 及 `extra-34-akishio.webp`。三筆 provenance 已追加至 `data/extra-photos.json`，包含作者、Commons source URL、CC BY-SA 4.0 license URL、原始尺寸、`role: "photo"` 及 evidence。廣島核心卡使用三張縮圖，普通 gallery 排除重複；現有廣島地方相片仍保留。
 
 程式改動限於 `src/prefecture-page.ts`、`src/prefecture-page.css` 及 `tests/prefecture-page.test.ts`，並新增 code 34 DOM、三張 credited thumbnails 及非廣島頁不出現專用區的測試。官方研究及全部圖片 provenance 追加於 `docs/research-tokyo-overview-2026-12-16.md`。截至本節寫入時，仍未完成完整測試、pages build／verify、commit、push、GitHub Pages workflow 或公開 URL 核對；不可視為已部署。
+
+
+## 2026-12-16 公開版東京／廣島核心縮圖 base URL 修正
+
+部署後以公開廣島頁 DOM 核對時發現：Tokyo／Hiroshima core item 的 `photo` 是 Vite build 會改寫成 `/Japan-live-camera/atlas/photos/...` 的 local literal，而 `extra-photos.json` record 保留 `/photos/...`；原本以字串直接比較，導致 core card 找不到相片，新增圖片被錯誤留在普通 gallery。這個問題在 root-base 的 jsdom 測試不會出現，但在 GitHub Pages nested base 會出現，屬於部署後才揭示的 integration bug。
+
+`src/prefecture-page.ts` 現已加入共用 `matchesLocalPhotoUrl()`，同時接受原始 local photo URL 及 Vite nested base URL；Tokyo 五張核心相片及 Hiroshima 三張歷史相片都會按核心卡顯示，並從普通 gallery 排除重複。已重新通過地方頁／photo credit 受影響測試、production build、Pages build、Pages verify 及 diff check；修正尚待 commit、push、workflow 及公開 DOM 第二次核對，寫入本節時不可視為已部署。
