@@ -242,3 +242,11 @@ nested-base photo matching 修正已提交並推送至 `main`，commit `d34cd4eb
 全屏及山岳 fallback expanded 状态现在统一让名城、世界遗产、历史疆界、LIVE CAM、百名山定位按钮使用与全屏按钮相同的 `safe-area-inset-top`，并以右侧安全区加 42px 保持与 34px 全屏按钮及 8px 间距一致：`.castle-map-frame.is-fullscreen`、`.wh-map-frame.is-fullscreen`、`.hm-map-frame.is-fullscreen`、`.ma-map-stage.is-fullscreen`、`.mt-map-frame:fullscreen` 及 `.mt-map-frame.mt-map-expanded` 均已覆盖。`tests/map-overlay-layout.test.ts` 新增跨地图 CSS contract，防止只修单一地图。
 
 受影响回归测试已通过：地图布局测试 **7 passed**，其中新增的全屏定位对齐 contract 通过；`git diff --check` 在该测试阶段通过。完整 `npm test -- --run` 已启动但在本次会话长时间运行后被会话超时中止，取得的部分汇总显示当时已执行 863 个测试、11 个既有失败测试文件，失败集中于既有山岳选单、历史资料及其他交接中已知 contract，未完成全量统计，因此不把它记为完整通过。生产 build、Pages build、Pages test、Pages verify、commit、push、workflow 及公开页面核对将在本节后续追加，完成前不可视为已部署。
+
+## 2026-12-16 全屏控件对齐修正已部署并公开核对完成
+
+本轮修正已提交并推送至 `main`，commit `09e5782cb5db0e82ccaf2f4a9c7221568024efec`。GitHub Pages workflow `49742445691` 的 `build` 与 `deploy` jobs 均成功；workflow build 同时通过项目既有的 `npm test` 与 production build。GitHub Actions 仅提示现有 actions 的 Node.js 20 弃用迁移提醒，没有失败。
+
+公开 URL `https://cw91020251212.github.io/Japan-live-camera/atlas/` 以 cache-busting 参数核对成功。公开 HTML 使用 `assets/user-location-CST9hga3.css`，其中实际包含 `.castle-map-frame.is-fullscreen .castle-user-location`、`.mt-map-frame:fullscreen .mt-user-location` 及 `top:max(10px,env(safe-area-inset-top,0px))`，确认本次规则已部署到公开 CSS，而不是只存在本地构建目录。
+
+最终验证：地图布局 contract **7 passed**；production build、Pages build、`tests/github-pages.test.ts` **11 passed**、Pages verify **64 route URLs / 1356 asset-link requests**、`git diff --check` 及公开 CSS 核对均通过。完整本地 Vitest 在本次会话长时间运行后被超时中止，部分结果显示既有失败集中于山岳选单、历史资料及旧 contract；GitHub Actions 的完整 `npm test` build job 已成功，因此没有将本地中止误报为完整本地通过。
