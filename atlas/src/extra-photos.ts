@@ -6,7 +6,7 @@ export type ExtraPhoto = {
   caption: string;
   alt: string;
   guideTitle?: string;
-  role?: 'portrait';
+  role?: 'portrait' | 'photo';
   media?: 'illustration';
   attributionNote?: string;
   originalTitle?: string;
@@ -74,10 +74,10 @@ export function normalizeExtraPhotos(input: unknown): ExtraPhoto[] {
     if (!['caption', 'alt', 'author'].every(key => typeof photo[key] === 'string' && (photo[key] as string).trim())) continue;
     const legacyLicense = photo.license === 'CC0 1.0' || photo.license === '公有領域';
     if (!legacyLicense && !isAttributionLicense(photo.license, photo.licenseUrl)) continue;
-    if (photo.role === 'portrait' || !legacyLicense) {
-      if (photo.role !== 'portrait' || !isPortraitGuide(photo.code, photo.guideTitle)
-        || typeof photo.attributionNote !== 'string' || !portraitNotes.has(photo.attributionNote)) continue;
-    }
+    if (photo.role === 'portrait'
+      && (!isPortraitGuide(photo.code, photo.guideTitle)
+        || typeof photo.attributionNote !== 'string' || !portraitNotes.has(photo.attributionNote))) continue;
+    if (!legacyLicense && photo.role !== 'portrait' && photo.role !== 'photo') continue;
     if (typeof photo.width !== 'number' || !Number.isSafeInteger(photo.width) || photo.width <= 0
       || typeof photo.height !== 'number' || !Number.isSafeInteger(photo.height) || photo.height <= 0) continue;
     const sourceUrl = safeExternal(photo.sourceUrl);

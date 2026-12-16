@@ -175,3 +175,28 @@ Leaflet 五個地圖頁共用 `bindLeafletUserLocation`。歷史疆界與都道�
 受影響測試 `tests/prefecture-page.test.ts`、`tests/prefecture-profiles.test.ts`、`tests/local-guide-ui.test.ts` 共 **116 passed、1 skipped**。`npm run build` 通過，包含 `tsc --noEmit` 及 Vite production build；只有既有的大 chunk warning，沒有 build error。`git diff --check` 通過。
 
 完整 `npm test`：1,863 passed、14 failed、1 skipped（共 1,878 tests）。14 個失敗集中於既有 map-corners／map-page／map-poster／map-readability、mountain picker、place-location-coverage 及 prefecture-map contract，內容涉及地圖工具預設開合、舊圖示／CSS selector、poster 建立時機及既有地址清理；今次東京都頁面受影響測試組獨立通過，未見與東京都核心區塊相關的失敗。依目前專案既有交接紀錄，這些全套失敗不是本次資料頁修改引入，今次沒有擴大修改不相關地圖行為。
+
+
+## 2026-12-16 東京都第二輪：景點、大學、箱根驛傳及來源相片（進行中）
+
+按新增要求，東京都核心資料由原有 6 項擴充為首都／政府、Busta Shinjuku 官方路線方向、東京鐵塔、晴空塔、淺草雷門、台場、彩虹橋、神奈川近郊區分、代表性大學及箱根驛傳等資料卡。文字明確保留：東京都廳是東京都政府總部，不是日本中央政府；成田機場位於千葉縣；橫濱與鎌倉屬神奈川縣；東京鐵塔仍有通信／觀光角色，晴空塔承擔主要地上數碼廣播傳送。
+
+東京都官方 2025 學校基本統計 CSV 已下載並解析：大學本部所在地口徑共 143 所（國立 11、公立 2、私立 130）。另按箱根驛傳官方資料加入 1920 年起的東京讀賣新聞社前—箱根蘆之湖往返大學生接力賽，使用 10 區、217.1 公里的官方數字，沒有把賽事寫成單程或未核實的普通馬拉松。
+
+本輪新增五張本地 WebP 縮圖，均附作者、Commons 來源、授權 URL 及尺寸欄位：皇居（Pierre Blaché，CC0 1.0）、東京都廳（Markus Leupold-Löwenthal，CC BY-SA 3.0）、新宿站南口（nesnad，CC BY 3.0）、Busta Shinjuku 四樓 C 區（MaedaAkihiko，CC BY-SA 4.0）、東京鐵塔（Akonnchiroll，CC BY-SA 4.0）。核心卡片使用對應縮圖，普通地方 gallery 排除已使用的五張，並保留圖片失敗時的文字卡片。
+
+本節記錄截至目前的程式及資料修改；測試、commit、GitHub Pages workflow 及公開網址核對將在完成後補記，不把未部署狀態誤稱為已更新。
+
+
+## 2026-12-16 東京城市史及地名沿革補充
+
+應新增要求，東京核心開頭加入城市史資料卡：以 GO TOKYO 官方資料說明江戶、1603 年德川家康建立幕府及 1868 年改稱東京；明確更正東京舊名是江戶而不是近江。另加入新宿區官方核實的「內藤新宿」宿場名稱起源，以及豐島區官方核實的巢鴨監獄／巢鴨 Prison 舊址與池袋發展脈絡。三項內容均附官方外部來源，未把傳聞當成歷史事實。
+
+
+## 2026-12-16 廣島縣大久野島與吳市海事歷史（進行中）
+
+按新增要求，廣島縣頁面加入 code 34 專用歷史區，涵蓋竹原市大久野島（兔仔島）毒氣工廠、地圖消失、1945 年戰後破壞／消毒、1988 年毒氣資料館及瀨戶內海國立公園兔子現況；同時區分吳市這個廣島縣另一個港灣城市，補充吳軍港、吳海軍工廠、1941 年在吳建造的戰艦大和、吳海自史料館及展示潛水艦「秋潮」。文字特別避免把 1/10 大和模型寫成實艦，也避免把展示艦寫成現役潛艇。
+
+本輪下載並轉換三張本地 WebP：`extra-34-okunoshima.webp`、`extra-34-yamato.webp` 及 `extra-34-akishio.webp`。三筆 provenance 已追加至 `data/extra-photos.json`，包含作者、Commons source URL、CC BY-SA 4.0 license URL、原始尺寸、`role: "photo"` 及 evidence。廣島核心卡使用三張縮圖，普通 gallery 排除重複；現有廣島地方相片仍保留。
+
+程式改動限於 `src/prefecture-page.ts`、`src/prefecture-page.css` 及 `tests/prefecture-page.test.ts`，並新增 code 34 DOM、三張 credited thumbnails 及非廣島頁不出現專用區的測試。官方研究及全部圖片 provenance 追加於 `docs/research-tokyo-overview-2026-12-16.md`。截至本節寫入時，仍未完成完整測試、pages build／verify、commit、push、GitHub Pages workflow 或公開 URL 核對；不可視為已部署。

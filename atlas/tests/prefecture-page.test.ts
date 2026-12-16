@@ -17,6 +17,7 @@ vi.mock('../src/prefecture-tourism', () => ({ getLocalTourism: sources.tourism }
 import { mountPrefecture } from '../src/prefecture-page';
 
 const tokyo: Prefecture = { code: '13', ja: '東京都', zh: '東京都', regionId: 'kanto' };
+const hiroshima: Prefecture = { code: '34', ja: '広島県', zh: '廣島縣', regionId: 'chugoku' };
 const camera: Camera = {
   id: 'river / & ? 東京', name: '河畔攝影機', place: '隅田川', prefectureJa: '東京都', prefectureZh: '東京都',
   regionId: 'kanto', category: 'tourism', kind: 'image', latitude: 35.71, longitude: 139.79,
@@ -146,9 +147,21 @@ describe('prefecture tourism page with one scoped camera destination', () => {
     expect(Array.from(root.querySelector('.pf-page')!.children).map(node => node.className)).toEqual(['pf-return', 'pf-hero pf-hero-text', 'pf-tokyo-core', 'pf-sights']);
     expect(root.querySelector('.pf-intro')?.firstChild?.textContent).toBe(profile.intro);
     expect(root.querySelector('#pf-tokyo-core-title')?.textContent).toBe('東京核心：首都、政府與交通樞紐');
-    expect(root.querySelectorAll('.pf-tokyo-core-item')).toHaveLength(6);
+    expect(root.querySelectorAll('.pf-tokyo-core-item')).toHaveLength(23);
+    expect(root.textContent).toContain('Busta 官方路線：東北');
+    expect(root.textContent).toContain('東京鐵塔');
+    expect(root.textContent).toContain('東京以前的城市名稱是江戶，不是近江');
+    expect(root.textContent).toContain('內藤新宿宿場');
+    expect(root.textContent).toContain('巢鴨監獄、巢鴨刑務所');
+    expect(root.textContent).toContain('東京晴空塔');
+    expect(root.textContent).toContain('淺草雷門');
+    expect(root.textContent).toContain('台場');
+    expect(root.textContent).toContain('彩虹橋');
+    expect(root.textContent).toContain('橫濱及鎌倉是東京常見的近郊延伸目的地，但兩者都屬神奈川縣');
+    expect(root.textContent).toContain('143 所大學');
+    expect(root.textContent).toContain('箱根驛傳');
     expect(root.textContent).toContain('成田機場位於千葉縣');
-    expect(root.querySelector<HTMLAnchorElement>('.pf-tokyo-core-link')?.href).toBe('https://sankan.kunaicho.go.jp/english/guide/koukyo.html');
+    expect(root.querySelector<HTMLAnchorElement>('.pf-tokyo-core-link')?.href).toBe('https://www.gotokyo.org/en/see-and-do/history/index.html');
     expect(root.querySelector('#pf-cameras-title')).toBe(mapLink());
     expect(root.querySelector('#pf-map-title')?.contains(mapLink())).toBe(true);
     expect(root.querySelectorAll('#pf-cameras-title, #pf-map-title')).toHaveLength(2);
@@ -158,6 +171,38 @@ describe('prefecture tourism page with one scoped camera destination', () => {
     expect(mapLink().target).toBe('');
     expect(sources.profile).toHaveBeenCalledWith('13');
     expect(sources.sights).toHaveBeenCalledWith('13');
+  });
+
+  it('renders the five credited Tokyo core thumbnails from canonical photo data without gallery duplicates', async () => {
+    const actualProfiles = await vi.importActual<typeof import('../src/prefecture-profiles')>('../src/prefecture-profiles');
+    sources.profile.mockImplementation(actualProfiles.getPrefectureProfile);
+    mountPrefecture(root, catalog(), tokyo);
+    expect(root.querySelectorAll('.pf-tokyo-core-photo')).toHaveLength(5);
+    expect(root.querySelectorAll('.pf-tokyo-core-photo .pf-extra-image')).toHaveLength(5);
+    expect(root.querySelectorAll('.pf-extra-gallery .pf-extra-image')).toHaveLength(0);
+    expect(root.textContent).toContain('攝影出處');
+  });
+
+  it('renders Hiroshima history with Okunoshima, Kure, Yamato and three credited local thumbnails', async () => {
+    const actualProfiles = await vi.importActual<typeof import('../src/prefecture-profiles')>('../src/prefecture-profiles');
+    sources.profile.mockImplementation(actualProfiles.getPrefectureProfile);
+    window.history.replaceState({}, '', '/places/34');
+    mountPrefecture(root, catalog(), hiroshima);
+    expect(root.querySelector('#pf-hiroshima-history-title')?.textContent).toBe('廣島歷史：大久野島、吳市與海事記憶');
+    expect(root.querySelectorAll('.pf-hiroshima-history-item')).toHaveLength(6);
+    expect(root.textContent).toContain('大久野島（兔仔島）');
+    expect(root.textContent).toContain('秘密大量製造毒氣武器');
+    expect(root.textContent).toContain('吳市軍港與吳海軍工廠');
+    expect(root.textContent).toContain('戰艦大和');
+    expect(root.textContent).toContain('展示潛水艦');
+    expect(root.querySelectorAll('.pf-hiroshima-history-photo .pf-extra-image')).toHaveLength(3);
+    expect(root.textContent).toContain('攝影出處');
+    expect(root.querySelectorAll('.pf-hiroshima-history-photo a.pf-extra-license')).toHaveLength(3);
+  });
+
+  it('does not render Hiroshima history on a non-Hiroshima page', () => {
+    mountPrefecture(root, catalog(), tokyo);
+    expect(root.querySelector('.pf-hiroshima-history')).toBeNull();
   });
 
   it('carries only valid cross-chapter area and trimmed find, not old map filters or camera selection', () => {

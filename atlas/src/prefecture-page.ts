@@ -26,14 +26,40 @@ import './journal-place.css';
 
 const CHAPTER_NAMES: Record<string, string> = { north: '北海道・東北', kanto: '關東', chubu: '中部', kansai: '關西', chugoku: '中國', shikoku: '四國', kyushu: '九州・沖繩' };
 
-const TOKYO_CORE = [
-  { name: '皇居與皇居東御苑', description: '皇居自 1868 年起是歷代天皇的居所，亦是天皇履行公務及舉行儀式的地方；東御苑位於皇居東側並對外開放。', url: 'https://sankan.kunaicho.go.jp/english/guide/koukyo.html' },
+const TOKYO_CORE: ReadonlyArray<{ name: string; description: string; url: string; photo?: string }> = [
+  { name: '東京的前身：江戶與德川家康', description: '東京以前的城市名稱是江戶，不是近江。GO TOKYO 資料指出，德川家康在 1603 年於江戶建立幕府；1868 年明治維新後，江戶改稱東京並成為日本首都，今日城市仍保留大量江戶時代文化。', url: 'https://www.gotokyo.org/en/see-and-do/history/index.html' },
+  { name: '新宿名稱的由來：內藤新宿宿場', description: '新宿不是單純因為「新的住宿」而得名：甲州街道由日本橋往甲府，原有高井戶宿距離較遠，後來在內藤氏交還幕府的屋敷地設置新宿場，因此稱為「內藤新宿」，成為今日新宿地名的起源。', url: 'https://www.city.shinjuku.lg.jp/kanko/file02_00002.html' },
+  { name: '池袋與巢鴨監獄舊址', description: '豐島區官方資料記載，現今 Sunshine City 一帶曾先後是巢鴨監獄、巢鴨刑務所、東京拘置所及巢鴨 Prison 舊址，1978 年改建為複合商業設施；池袋則在鐵路開通後逐步發展成大型轉乘樞紐。', url: 'https://www.city.toshima.lg.jp/296/machizukuri/toshikekaku/kekan/1902271613.html' },
+  { name: '皇居與皇居東御苑', description: '皇居自 1868 年起是歷代天皇的居所，亦是天皇履行公務及舉行儀式的地方；東御苑位於皇居東側並對外開放。', url: 'https://sankan.kunaicho.go.jp/english/guide/koukyo.html', photo: '/photos/extra-13-imperial.webp' },
   { name: '國會與首都政府核心', description: '東京的首都核心不等同東京都廳：國會及中央政府機構集中於永田町、霞關一帶；國會參議院官方網站亦提供國會議事堂參觀資訊。', url: 'https://www.sangiin.go.jp/eng/index.htm' },
-  { name: '東京都廳・西新宿', description: '東京都政府總部位於新宿區西新宿 2-8-1。第一本廳舍地上 48 層、第二本廳舍地上 34 層，另有東京都議會議事堂；這是東京都政府，不是日本中央政府總部。', url: 'https://www.english.metro.tokyo.lg.jp/w/000-101-000543' },
-  { name: '新宿站與 Busta Shinjuku', description: '新宿是東京大型鐵路及跨區交通樞紐；Busta Shinjuku 提供高速巴士路線搜尋、班次、樓層圖及交通圖。由此可乘高速巴士前往河口湖／富士五湖方向，亦有往長野的路線。', url: 'https://shinjuku-busterminal.co.jp/en/' },
+  { name: '東京都廳・西新宿', description: '東京都政府總部位於新宿區西新宿 2-8-1。第一本廳舍地上 48 層、第二本廳舍地上 34 層，另有東京都議會議事堂；這是東京都政府，不是日本中央政府總部。', url: 'https://www.english.metro.tokyo.lg.jp/w/000-101-000543', photo: '/photos/extra-13-government.webp' },
+  { name: '新宿站與 Busta Shinjuku', description: '新宿是東京大型鐵路及跨區交通樞紐；Busta 直接連接 JR 新宿站新南口，設有高速巴士路線搜尋、班次、樓層圖及交通圖。', url: 'https://shinjuku-busterminal.co.jp/en/#routes-kanto', photo: '/photos/extra-13-shinjuku.webp' },
   { name: '富士五湖與長野方向巴士', description: '富士急官方列出新宿往河口湖約 1 小時 45 分鐘；ALPICO 官方列出新宿往長野的高速巴士。實際時間、班次及票價須以最新預約頁及路況為準。', url: 'https://bus.fujikyu.co.jp/en/highway/fujisan/shinjuku-kawaguchiko/' },
   { name: '羽田與成田航空門戶', description: '羽田是東京國際機場，較接近市中心；成田機場位於千葉縣，距離東京較遠，但有鐵路、巴士及的士等交通連接，是東京的重要國際航空門戶。', url: 'https://www.gotokyo.org/en/plan/airport-access/index.html' },
-] as const;
+  { name: 'Busta 官方路線：關東', description: 'Busta Shinjuku 官方路線搜尋列出的代表性關東方向包括羽田、成田、東京迪士尼、千葉／新浦安、木更津／館山、御殿場／箱根，以及群馬草津、伊香保、高崎、栃木那須等；不是乘客量排名。', url: 'https://shinjuku-busterminal.co.jp/en/#routes-koshinetsu' },
+  { name: 'Busta 官方路線：甲信越', description: '官方路線索引列出富士五湖／河口湖、甲府、松本、長野、白馬、上高地、諏訪／岡谷、飯田、木曾福島，以及新潟／長岡等甲信越方向。', url: 'https://shinjuku-busterminal.co.jp/en/#routes-tokai-chubu' },
+  { name: 'Busta 官方路線：東海與中部', description: '官方路線索引涵蓋靜岡、濱松、名古屋、岐阜、高山、伊勢／鳥羽等東海與中部方向；班次及到站時間會按日期、營運商及路況變化。', url: 'https://shinjuku-busterminal.co.jp/en/#routes-tohoku' },
+  { name: 'Busta 官方路線：東北', description: '官方路線索引列出福島、會津若松、仙台、石卷、山形、秋田、盛岡、青森及弘前等東北方向，實際班次以營運商預約頁為準。', url: 'https://shinjuku-busterminal.co.jp/en/' },
+  { name: 'Busta 官方路線：關西', description: '官方高速巴士資料涵蓋京都、大阪、難波、USJ、神戶、姬路、奈良、和歌山及南紀等關西方向；部分路線途經長岡京及 USJ。', url: 'https://www.highwaybus.com/gp/inbound/index' , photo: '/photos/extra-13-busta.webp' },
+  { name: '東京鐵塔', description: '東京鐵塔位於東京都港區，1958 年開業、高 333 米；建造目的包括集中電視廣播訊號、覆蓋關東平原，並以展望台及觀光收入支援營運。設計意念是超越巴黎埃菲爾鐵塔，詳情以官方歷史資料為準。', url: 'https://www.tokyotower.co.jp/en/', photo: '/photos/extra-13-tokyo-tower.webp' },
+  { name: '東京晴空塔', description: '東京晴空塔位於東京都墨田區，是地上數碼廣播傳送塔；提高傳送高度以減少市中心高樓遮擋，亦兼具防災功能。', url: 'https://www.tokyo-skytree.jp/en/' },
+  { name: '淺草雷門', description: '淺草雷門是東京都內的代表性歷史景點，通往淺草寺及仲見世一帶；景點位置屬東京都台東區。', url: 'https://www.senso-ji.jp/english/' },
+  { name: '台場與東京灣', description: '台場是東京都港灣地區的代表性觀光與公共空間，連接彩虹橋及東京灣景觀，屬東京都內，不是近郊縣份。', url: 'https://www.gotokyo.org/en/destinations/waterfront/index.html' },
+  { name: '彩虹橋', description: '彩虹橋跨越東京灣，連接東京都港區芝浦與台場方向，是東京灣交通及城市景觀的重要地標。', url: 'https://www.kouwan.metro.tokyo.lg.jp/en/' },
+  { name: '東京近郊／神奈川：橫濱與鎌倉', description: '橫濱及鎌倉是東京常見的近郊延伸目的地，但兩者都屬神奈川縣，不是東京都；頁面特別分開標示，避免與東京都內景點混淆。', url: 'https://www.kanagawa-kankou.or.jp/' },
+  { name: '東京都與日本代表性大學', description: '東京都 2025 年學校基本統計（大學本部所在地口徑）記錄 143 所大學：國立 11、公立 2、私立 130。代表性官方校址包括東京大學、早稻田、慶應、上智、一橋及 2024 年合併成立的東京科學大學。', url: 'https://www.toukei.metro.tokyo.lg.jp/gakkou/2025/gk25qg10000.htm' },
+  { name: '箱根驛傳：東京與箱根的往返大學生接力', description: '正式名稱為「東京箱根間往復大學驛傳競走」：由大學生隊伍競逐，官方概述為東京讀賣新聞社前至箱根蘆之湖，往路 5 區、復路 5 區，合共 10 區、217.1 公里。賽事始於 1920 年，並非單程由箱根跑到東京。', url: 'https://www.hakone-ekiden.jp/about/' },
+  { name: '東京鐵塔與晴空塔：廣播角色演變', description: '東京鐵塔仍保留廣播／通信及展望觀光功能；晴空塔啟用後承擔主要地上數碼廣播傳送，以更高位置改善市中心遮擋，不能簡化成東京鐵塔完全停止通信。', url: 'https://www.gov-online.go.jp/eng/publicity/book/hlj/html/202007/202007_02_en.html' },
+];
+
+const HIROSHIMA_CORE: ReadonlyArray<{ name: string; description: string; url: string; photo?: string }> = [
+  { name: '大久野島（兔仔島）：毒氣工廠與和平教育', description: '大久野島位於竹原市，1902 年曾作芸予要塞；1929 年日本陸軍在島上設置毒氣工廠，因軍事機密一度從地圖上消失。戰後按聯軍指示進行破壞與消毒，島上毒氣資料館於 1988 年開館，保存受害歷史並作和平教育；今日島嶼屬瀨戶內海國立公園，並以約 700 隻以上野生兔子聞名。', url: 'https://www.pref.hiroshima.lg.jp/soshiki_file/tatemonogatari/page026.html', photo: '/photos/extra-34-okunoshima.webp' },
+  { name: '大久野島毒氣資料館', description: '竹原市官方觀光資料說明，大久野島曾秘密大量製造毒氣武器，令島被稱為「地圖消失的島」；毒氣資料館以實物、紀錄及和平學習傳承這段不能遺忘的歷史。', url: 'https://www.takeharakankou.jp/spot/7202/' },
+  { name: '吳市軍港與吳海軍工廠', description: '吳市是廣島縣另一個港灣城市；明治以後發展成日本重要軍港，吳海軍工廠從事軍艦建造、造船及相關工業，形成今日吳市的海事歷史脈絡。', url: 'https://www.city.kure.lg.jp/soshiki/67/m000050.html' },
+  { name: '戰艦大和：在吳建造的海軍歷史', description: '大和於昭和 16（1941）年由吳海軍工廠建造，全長 263 米、裝備 46 cm 主砲 9 門；現今大和博物館以 1/10 比例模型及資料介紹吳的造船技術與戰時歷史，模型不是實艦。', url: 'https://yamato-museum.com/%E5%A4%A7%E5%92%8C%E3%83%9F%E3%83%A5%E3%83%BC%E3%82%B8%E3%82%A2%E3%83%A0%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6/10%E5%88%86%E3%81%AE1%E6%88%A6%E8%89%A6%E3%80%8C%E5%A4%A7%E5%92%8C%E3%80%8D/', photo: '/photos/extra-34-yamato.webp' },
+  { name: '吳海自史料館與展示潛水艦', description: '吳海自史料館（JMSDF Kure Museum）展示海上自衛隊的掃雷及潛水艦相關歷史，館外可見退役展示艦「秋潮」（あきしお）；它是博物館展示艦，不應寫成現役潛艇。', url: 'https://www.city.kure.lg.jp/site/kure-japanheritage/nihonisan-bunkazai-yamato.html', photo: '/photos/extra-34-akishio.webp' },
+  { name: '廣島縣內位置區分', description: '大久野島在竹原市、靠近忠海港，官方資料所列船程約 15 分鐘；吳市則是另一個廣島縣港灣城市。兩地都在廣島縣，但不是同一個地方。', url: 'https://www.takeharakankou.jp/spot/7205/' },
+];
 
 function element<K extends keyof HTMLElementTagNameMap>(tag: K, className: string, text?: string): HTMLElementTagNameMap[K] {
   const node = document.createElement(tag);
@@ -99,7 +125,12 @@ export function mountPrefecture(root: HTMLElement, catalog: Catalog, pref: Prefe
     && profile?.sourceName === canonicalProfile.sourceName
     && externalUrl(profile.sourceUrl) === canonicalSource);
   const allExtraPhotos = isCanonicalProfile ? getExtraPhotos(pref.code) : [];
-  const extraPhotos = allExtraPhotos.slice();
+  const corePhotoUrls = pref.code === '13'
+    ? new Set(TOKYO_CORE.flatMap(item => item.photo ? [item.photo] : []))
+    : pref.code === '34'
+      ? new Set(HIROSHIMA_CORE.flatMap(item => item.photo ? [item.photo] : []))
+      : new Set<string>();
+  const extraPhotos = allExtraPhotos.filter(photo => !corePhotoUrls.has(photo.url));
   const suppliedSights = getPrefectureSights(pref.code);
   const sights = (Array.isArray(suppliedSights) ? suppliedSights : []).filter(sight => sight && externalUrl(sight.url) && text(sight.name) && text(sight.description) && text(sight.sourceName)).slice(0, 2);
   const localTourism = getLocalTourism(pref.code);
@@ -223,17 +254,30 @@ export function mountPrefecture(root: HTMLElement, catalog: Catalog, pref: Prefe
   }
   page.append(hero);
 
-  if (pref.code === '13') {
-    const core = element('section', 'pf-tokyo-core');
-    core.setAttribute('aria-labelledby', 'pf-tokyo-core-title');
-    const heading = element('h2', 'pf-section-title', '東京核心：首都、政府與交通樞紐');
-    heading.id = 'pf-tokyo-core-title';
+  if (pref.code === '13' || pref.code === '34') {
+    const isTokyo = pref.code === '13';
+    const items = isTokyo ? TOKYO_CORE : HIROSHIMA_CORE;
+    const coreClass = isTokyo ? 'pf-tokyo-core' : 'pf-hiroshima-history';
+    const coreId = isTokyo ? 'pf-tokyo-core-title' : 'pf-hiroshima-history-title';
+    const core = element('section', coreClass);
+    core.setAttribute('aria-labelledby', coreId);
+    const heading = element('h2', 'pf-section-title', isTokyo ? '東京核心：首都、政府與交通樞紐' : '廣島歷史：大久野島、吳市與海事記憶');
+    heading.id = coreId;
     core.append(heading);
-    const list = element('div', 'pf-tokyo-core-list');
-    for (const item of TOKYO_CORE) {
-      const entry = element('article', 'pf-tokyo-core-item');
-      entry.append(externalLink(item.name, item.url, 'pf-tokyo-core-link pf-external'));
-      entry.append(element('p', 'pf-tokyo-core-description', item.description));
+    const list = element('div', isTokyo ? 'pf-tokyo-core-list' : 'pf-hiroshima-history-list');
+    for (const item of items) {
+      const entry = element('article', isTokyo ? 'pf-tokyo-core-item' : 'pf-hiroshima-history-item');
+      entry.append(externalLink(item.name, item.url, isTokyo ? 'pf-tokyo-core-link pf-external' : 'pf-hiroshima-history-link pf-external'));
+      const corePhoto = item.photo ? allExtraPhotos.find(photo => photo.url === item.photo) : undefined;
+      if (corePhoto) {
+        const figure = createExtraPhoto(corePhoto);
+        figure.classList.add(isTokyo ? 'pf-tokyo-core-photo' : 'pf-hiroshima-history-photo');
+        const caption = figure.querySelector('figcaption');
+        if (caption) markTravelTarget(caption, travelAnchor('photo', corePhoto.caption));
+        figure.querySelector('img')!.addEventListener('error', () => figure.remove(), { once: true });
+        entry.append(figure);
+      }
+      entry.append(element('p', isTokyo ? 'pf-tokyo-core-description' : 'pf-hiroshima-history-description', item.description));
       list.append(entry);
     }
     core.append(list);
