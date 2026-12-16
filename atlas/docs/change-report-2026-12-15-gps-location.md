@@ -94,3 +94,10 @@ Leaflet 五個地圖頁共用 `bindLeafletUserLocation`。歷史疆界與都道�
 - `npm run build`：passed，包含 `tsc --noEmit` 及 Vite production build；只保留既有的大 chunk warning，沒有 build error。
 - `git diff --check`：passed。
 - 完整回歸共 1,861 tests passed、14 tests failed、1 skipped；失敗為既有資料／資產／CSS contract 及與已確認「LIVE CAM 工具預設關閉」相反的舊測試，不是本次 dismissal 專項測試失敗。
+
+
+## 2026-12-16 名城自訂選單背景收起修正
+
+上一版共用 `<details>` dismiss 已正確處理原生目錄，但名城選單是自訂 `.castle-picker-panel`，其 outside listener 錯誤使用整個名城頁 `host` 作為邊界，導致地圖背景也被判定為選單內。現已改用 `.castle-picker-slot` 作為唯一選單邊界；按地圖、定位按鈕、全螢幕按鈕或其他名城頁區域時，城堡選單會立即隱藏並將 `aria-expanded` 還原為 `false`。
+
+新增名城背景點擊回歸測試；名城互動及共用 dismissal 測試合計 20 tests passed，`npm run build` 及 `git diff --check` 均通過。

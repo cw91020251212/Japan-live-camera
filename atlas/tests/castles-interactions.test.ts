@@ -95,6 +95,16 @@ describe('名城互動地圖與人物',()=>{
     expect(root.querySelector('.castle-map-popup h3')?.textContent).toBe(castle.name);
     expect(root.querySelector('.castle-map-status')?.textContent).toContain(castle.name);
   });
+  it('按名城地圖背景會立即收起城堡選單',()=>{
+    mountJapaneseCastles(root);
+    const toggle=root.querySelector<HTMLButtonElement>('.castle-picker-toggle')!;
+    const panel=root.querySelector<HTMLElement>('.castle-picker-panel')!;
+    toggle.click();
+    expect(panel.hidden).toBe(false);
+    root.querySelector<HTMLElement>('.castle-map')!.dispatchEvent(new Event('pointerdown',{bubbles:true}));
+    expect(panel.hidden).toBe(true);
+    expect(toggle.getAttribute('aria-expanded')).toBe('false');
+  });
   it.each(['blank map','summary close button'] as const)('%s 關閉名城摘要後將原城址居中，且不重新開啟摘要',async closeVia=>{
     mountJapaneseCastles(root);
     const castle=CASTLES.find(item=>item.id==='matsumoto')!;

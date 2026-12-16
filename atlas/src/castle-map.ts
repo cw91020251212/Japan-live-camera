@@ -48,6 +48,7 @@ export function mountCastleMap(host:HTMLElement,castles:readonly CastleRecord[],
   const unbindMapOverlayDismissal=bindMapOverlayDismissal(host);
   const mapEl=get<HTMLElement>('.castle-map');
   const userLocationButton=get<HTMLButtonElement>('.castle-user-location');
+  const pickerSlot=get<HTMLElement>('.castle-picker-slot');
   const toggle=get<HTMLButtonElement>('.castle-picker-toggle'),panel=get<HTMLElement>('.castle-picker-panel'),options=get<HTMLElement>('.castle-picker-options'),status=get<HTMLElement>('.castle-map-status');
   const basemapSelect=get<HTMLSelectElement>('.castle-basemap-control select');
   const map=L.map(mapEl,{scrollWheelZoom:true,minZoom:3,maxZoom:18,zoomControl:false,keyboard:true}).setView([36,138],3);
@@ -182,8 +183,8 @@ export function mountCastleMap(host:HTMLElement,castles:readonly CastleRecord[],
     const castle=castles.find(item=>item.id===button.dataset.castleId);if(castle)choose(castle,true);
   });
   panel.addEventListener('keydown',event=>{if(event.key==='Escape'){event.preventDefault();closePicker(true);return;}if(event.key==='ArrowDown'||event.key==='ArrowUp'){const visible=pickerButtons.filter(button=>!button.hidden);const current=visible.indexOf(event.target as HTMLButtonElement);if(current>=0){event.preventDefault();visible[Math.max(0,Math.min(visible.length-1,current+(event.key==='ArrowDown'?1:-1)))].focus();}}});
-  const outside=(event:PointerEvent)=>{if(!event.composedPath().includes(host))closePicker();};document.addEventListener('pointerdown',outside,true);
-  L.DomEvent.disableClickPropagation(host.querySelector<HTMLElement>('.castle-picker-slot')!);L.DomEvent.disableScrollPropagation(panel);
+  const outside=(event:PointerEvent)=>{if(!event.composedPath().includes(pickerSlot))closePicker();};document.addEventListener('pointerdown',outside,true);
+  L.DomEvent.disableClickPropagation(pickerSlot);L.DomEvent.disableScrollPropagation(panel);
   map.on('click',recenterSelectedCastle);map.on('zoomend moveend',refreshLabels);
   const unbindFullscreen=bindAtlasFullscreen(get<HTMLElement>('.castle-map-frame'),get<HTMLButtonElement>('.castle-map-expand'),()=>map.invalidateSize({pan:false}),()=>closePicker());
   const unbindUserLocation=bindLeafletUserLocationWithHook(userLocationButton,map,position=>{
