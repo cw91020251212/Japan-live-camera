@@ -16,9 +16,9 @@ export function bindMountainPicker(host:HTMLElement,mountains:readonly JapaneseM
   const panel=doc.createElement('div');panel.className='pa-picker-panel mt-picker-panel';panel.id=`mt-picker-panel-${++nextId}`;panel.setAttribute('role','group');panel.setAttribute('aria-label','日本百名山選單');panel.hidden=true;
   const searchLabel=doc.createElement('label');searchLabel.className='mt-picker-search';
   const search=doc.createElement('input');search.type='search';search.placeholder='搜尋山名或地區';search.autocomplete='off';search.setAttribute('aria-label','搜尋百名山');searchLabel.append(search);
-  const list=doc.createElement('div');list.className='mt-picker-list';list.id=`mt-picker-list-${nextId}`;list.setAttribute('role','listbox');list.setAttribute('aria-label','百名山（按山名排序）');toggle.setAttribute('aria-controls',list.id);
+  const list=doc.createElement('div');list.className='mt-picker-list';list.id=`mt-picker-list-${nextId}`;list.setAttribute('role','listbox');list.setAttribute('aria-label','百名山（按编号排序）');toggle.setAttribute('aria-controls',list.id);
   const empty=doc.createElement('p');empty.className='mt-picker-empty';empty.textContent='沒有符合條件的山峰。';empty.hidden=true;
-  const sorted=[...mountains].sort((a,b)=>a.name.localeCompare(b.name,'ja'));
+  const sorted=[...mountains].sort((a,b)=>Number(a.id.slice(1))-Number(b.id.slice(1)));
   const options=sorted.map(mountain=>{
     const button=doc.createElement('button');button.type='button';button.className='pa-picker-option';button.dataset.mountId=mountain.id;button.dataset.searchText=normalize(`${mountain.name} ${mountain.region} ${mountain.prefecture}`);button.setAttribute('role','option');button.setAttribute('aria-selected','false');button.setAttribute('aria-label',`${mountain.name}，${mountain.region}`);button.tabIndex=-1;
     const number=doc.createElement('span');number.className='pa-picker-code';number.setAttribute('aria-hidden','true');number.textContent=mountainNumber(mountain.id);button.append(number,doc.createTextNode(mountain.name));list.append(button);return button;

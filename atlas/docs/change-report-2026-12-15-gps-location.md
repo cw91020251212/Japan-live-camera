@@ -303,3 +303,9 @@ nested-base photo matching 修正已提交並推送至 `main`，commit `d34cd4eb
 公开 URL `https://cw91020251212.github.io/Japan-live-camera/atlas/mountains/?v=20261216` 返回 HTTP 200。公开 HTML 引用的 CSS 实际包含 `.mt-fullscreen{...z-index:700`、`.mt-basemap-host{...z-index:700` 及 `.mt-picker-slot{...z-index:700`；共用 `.atlas-map-scroll-rail` 仍为 `z-index:650`、`touch-action:pan-y`，证明百名山目录按钮已经位于触控轨道之上。公开根路径及 `/heritage/` 也均返回 HTTP 200。
 
 本节记录时公开部署已完成；随后仅会为本变更报告的最终追加内容触发一次新的 Pages workflow，不改变功能代码。
+
+## 2026-12-16 百名山目录改为按编号排序（待部署）
+
+用户确认百名山弹出目录不应按日文山名或日文发音排序，而应与地图上的百名山编号一致。`src/mountain-map-picker.ts` 现改为按内部编号 `m001` 至 `m100` 的数字部分升序排列；目录的 listbox 无障碍标签同步改为「按编号排序」。山名、搜索功能、当前选择、键盘操作和目录展开行为保持不变。
+
+回归测试新增第一项为 `m001`、最后一项为 `m100` 的顺序断言，并确认 listbox 排序标签。百名山 picker、百名山地图选择及地图覆盖层测试 **32 passed**；`npm run build` 和 `git diff --check` 已通过。Pages build、Pages test、Pages verify、commit、push、workflow 及公开页面核对将在本节后续追加。

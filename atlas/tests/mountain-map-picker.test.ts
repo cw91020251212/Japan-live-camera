@@ -41,6 +41,9 @@ describe('日本百名山地圖選單', () => {
     expect(host.querySelector('select')).toBeNull();
     expect(panel.hidden).toBe(true);
     expect(panel.getAttribute('aria-label')).toBe('日本百名山選單');
+    expect(host.querySelector('[role="listbox"]')?.getAttribute('aria-label')).toBe('百名山（按编号排序）');
+    expect(options[0].dataset.mountId).toBe('m001');
+    expect(options.at(-1)?.dataset.mountId).toBe('m100');
     expect(toggle.getAttribute('aria-controls')).toBe(host.querySelector('[role="listbox"]')?.id);
     expect(search.getAttribute('aria-label')).toBe('搜尋百名山');
     expect(search.placeholder).toBe('搜尋山名或地區');
