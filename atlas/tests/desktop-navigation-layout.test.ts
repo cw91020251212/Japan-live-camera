@@ -4,6 +4,8 @@ import {readFileSync} from 'node:fs';
 const home=readFileSync('src/home-header.css','utf8');
 const map=readFileSync('src/map-header.css','utf8');
 const main=readFileSync('src/main.ts','utf8');
+const back=readFileSync('src/site-back.css','utf8');
+const prefecture=readFileSync('src/prefecture-page.css','utf8');
 
 describe('responsive desktop primary navigation',()=>{
   it('keeps the direct mountain and heritage destinations in a legible two-row layout',()=>{
@@ -22,5 +24,15 @@ describe('responsive desktop primary navigation',()=>{
     expect(map).toContain('@media (max-width: 768px)');
     expect(home).toContain('font-size: 1.1rem');
     expect(map).toContain('font-size: 1rem');
+  });
+  it('keeps a persistent desktop history back action outside page mount roots',()=>{
+    expect(main).toContain('site-history-back-button');
+    expect(main).toContain("if(history.length>1)history.back()");
+    expect(main).toContain('else location.assign(indexHref)');
+    expect(back).toContain('@media (max-width: 768px)');
+    expect(back).toContain('.site-history-back { display: none; }');
+    expect(prefecture).toContain('@media (min-width: 761px)');
+    expect(prefecture).toContain('.pf-page { width: min(1440px, calc(100% - 3rem)); }');
+    expect(prefecture).toContain('.pf-page .pf-tokyo-core-photo,');
   });
 });

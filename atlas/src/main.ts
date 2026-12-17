@@ -11,6 +11,7 @@ import './map-corners.css';
 import {bindPhotoLightbox} from './photo-lightbox';
 import './map-zoom-controls.css';
 import './journal-shell.css';
+import './site-back.css';
 import {bindSiteShare,homepageShareUrl,registerShareCameraIds,registerShareHeritageSites,shareButtonMarkup,shareHomeButtonMarkup} from './share-site';
 import {getGalleryPreferences} from './memory';
 import {bindMemoryControls} from './memory-controls';
@@ -58,7 +59,7 @@ app.innerHTML=`<header class="site-header ${compactHeader?'map-site-header':'hom
   <div class="nav-row" id="${compactHeader?'map-navigation':'home-navigation'}"><nav aria-label="主要導覽"><a href="/" class="${route.kind==='home'?'active':''}" ${route.kind==='home'?'aria-current="page"':''}>${icon('compass',20)} <span>地方探索</span></a><a href="/map/all" aria-label="LIVE CAM 全國鏡頭地圖" class="${route.kind==='map'?'active':''}" ${route.kind==='map'&&route.region==='all'?'aria-current="page"':''}>${icon('video',24)} <span><span lang="en">LIVE CAM</span> 鏡頭地圖</span></a><a href="/heritage/" class="${route.kind==='heritage'?'active':''}" ${route.kind==='heritage'?'aria-current="page"':''}>${icon('globe',20)} <span>世界遺產地圖</span></a><a href="${import.meta.env.BASE_URL}history/" class="${historyPage?'active':''}" ${historyPage?'aria-current="page"':''}>${icon('layers',20)} <span>日本歷史疆界</span></a><a href="${import.meta.env.BASE_URL}mountains/" class="${mountainPage?'active':''}" ${mountainPage?'aria-current="page"':''}>${icon('mountain',20)} <span>日本百名山</span></a><a href="${import.meta.env.BASE_URL}mascots/" class="${route.kind==='mascots'?'active':''}" ${route.kind==='mascots'?'aria-current="page"':''}>${icon('bear',20)} <span>吉祥物目錄</span></a><a href="${import.meta.env.BASE_URL}phrasebook/" class="${route.kind==='phrasebook'?'active':''}" ${route.kind==='phrasebook'?'aria-current="page"':''}>${icon('book',20)} <span>旅日一句通</span></a>${shareHomeButtonMarkup}<button type="button" class="trip-trigger" aria-haspopup="dialog">${icon('checklist',20)} <span>行前資料</span></button><details class="holiday-folder"><summary>${icon('calendar',20)}<span>日本公眾假期</span></summary><a href="https://www8.cao.go.jp/chosei/shukujitsu/gaiyou.html" target="_blank" rel="noopener noreferrer">日本內閣府：國民祝日（按年更新）</a></details></nav>
   ${compactHeader?readingButton:''}
   <button type="button" class="guide-trigger" aria-label="使用指南" aria-haspopup="dialog">${icon('book',20)} <span>指南</span></button></div>
-</div></header><main id="main" class="${mapPage||mountainPage?'map-main':castlePage?'castle-main':placePage?'place-main':'home-main'}${route.kind==='phrasebook'?' phrasebook-main':''}" tabindex="-1"></main>
+</div></header>${route.kind==='home'?'':`<nav class="site-history-back" aria-label="頁面返回"><button type="button" class="site-history-back-button">← 返回上一頁</button></nav>`}<main id="main" class="${mapPage||mountainPage?'map-main':castlePage?'castle-main':placePage?'place-main':'home-main'}${route.kind==='phrasebook'?' phrasebook-main':''}" tabindex="-1"></main>
 ${mapPage||mountainPage?'':siteFooter}
 <dialog class="guide" aria-labelledby="guide-title"><div class="guide-wrap"><div class="guide-top"><h2 id="guide-title">使用指南</h2><button type="button" class="guide-close" aria-label="關閉使用指南">關閉</button></div>
 <ol class="guide-steps"><li>想找地方，在首頁「選都道府縣」點縣名，或按「從地圖選」。</li><li>想看鏡頭，可開全國 LIVE CAM 地圖，或在地方介紹按 LIVE CAM 只看當地。</li><li>無法播放時，到原站觀看。</li></ol>
@@ -147,6 +148,11 @@ modal.onclick=e=>{if(e.target===modal)modal.close();};
 modal.onclose=()=>{if(opener)restoreVisibleOpener(opener);};
 bindMemoryControls(modal);
 const root=document.getElementById('main')!;
+const historyBack=document.querySelector<HTMLButtonElement>('.site-history-back-button');
+historyBack?.addEventListener('click',()=>{
+  if(history.length>1)history.back();
+  else location.assign(indexHref);
+});
 bindPhotoLightbox(root);
 async function run(){
   try{

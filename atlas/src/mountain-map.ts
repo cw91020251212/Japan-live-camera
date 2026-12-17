@@ -45,7 +45,7 @@ export function mountJapaneseMountains(root:HTMLElement,params:URLSearchParams,d
     <div class="mt-heading"><div><p class="mt-eyebrow">JAPAN · 100 SUMMITS</p><h1 id="mt-title">日本百名山互動地圖</h1><p>以互動地圖查看日本百名山的位置、標高與登山資料。</p></div><span class="mt-count"><strong>100</strong><span>座名山</span></span></div>
     <details class="mt-settings"><summary>${icon('filter',18)}<span>搜尋、篩選與排序</span></summary><form class="mt-controls"><label class="mt-search-label">搜尋山名或地區<input class="mt-search" type="search" placeholder="例如：富士山、北海道" autocomplete="off" aria-label="搜尋百名山"></label>
       <label>區域<select class="mt-area"><option value="全部區域">全部區域</option>${areas.map(a=>`<option value="${esc(a)}">${esc(a)}</option>`).join('')}</select></label>
-      <label>排序<select class="mt-sort"><option value="name">山名順序</option><option value="high">標高由高至低</option></select></label>
+      <label>排序<select class="mt-sort"><option value="name">編號順序（001–100）</option><option value="high">標高由高至低</option></select></label>
       <button type="submit" class="mt-search-submit">搜尋</button><button type="button" class="mt-reset">重設日本全圖</button></form></details>
     <p class="mt-status" role="status" aria-live="polite" aria-atomic="true"></p>
     <div class="mt-workspace"><div class="mt-map-column"><div class="mt-map-frame"><div class="atlas-map-scroll-rail atlas-map-scroll-rail-left" aria-hidden="true"></div><div class="atlas-map-scroll-rail atlas-map-scroll-rail-right" aria-hidden="true"></div><div class="mt-basemap-host"></div><svg class="mt-shared-defs" aria-hidden="true" width="0" height="0" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden;pointer-events:none"><defs><linearGradient id="mt-pin-gradient" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#893626"/><stop offset="100%" stop-color="#c66f5c"/></linearGradient><linearGradient id="mt-pin-active-gradient" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#1c3d31"/><stop offset="100%" stop-color="#4f7163"/></linearGradient></defs></svg><button type="button" class="atlas-user-location mt-user-location" aria-label="定位我目前位置" title="定位我目前位置"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button><button type="button" class="mt-fullscreen" aria-label="展開地圖" title="展開地圖" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M3 16v5h5M21 16v5h-5"/></svg></button><div class="mt-picker-slot"><div class="mt-picker"></div></div><div class="mt-map" role="region" aria-label="日本百名山地形互動地圖" aria-describedby="mt-map-help" tabindex="0"></div></div>
@@ -323,7 +323,7 @@ export function mountJapaneseMountains(root:HTMLElement,params:URLSearchParams,d
   function render(fit=false){
     const normalized=normalize(query);
     let mountains=data.filter(m=>(area==='全部區域'||m.region===area)&&(!normalized||normalize(`${m.name} ${m.region} ${m.prefecture}`).includes(normalized)));
-    mountains.sort(order==='high'?(a,b)=>b.heightMeters-a.heightMeters||a.name.localeCompare(b.name,'ja'):(a,b)=>a.name.localeCompare(b.name,'ja'));
+    mountains.sort(order==='high'?(a,b)=>b.heightMeters-a.heightMeters||Number(a.id.slice(1))-Number(b.id.slice(1)):(a,b)=>Number(a.id.slice(1))-Number(b.id.slice(1)));
     markerLayer.clearLayers();markers.clear();list.replaceChildren();
     const listFragment=document.createDocumentFragment();
     for(const mountain of mountains){

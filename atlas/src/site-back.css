@@ -1,0 +1,22 @@
+.site-history-back {
+  width: min(1440px, calc(100% - 2rem));
+  margin: .55rem auto 0;
+}
+.site-history-back-button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: .35rem .7rem;
+  border: 1px solid #879687;
+  border-radius: .3rem;
+  background: #fffdf6;
+  color: #294b3d;
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+.site-history-back-button:hover { background: #eef0e7; color: #8b452e; }
+.site-history-back-button:focus-visible { outline: 3px solid #145c80; outline-offset: 3px; }
+@media (max-width: 768px) {
+  .site-history-back { display: none; }
+}

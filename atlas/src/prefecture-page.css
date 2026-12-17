@@ -124,6 +124,18 @@ html[data-reading-size='xl'] .pf-page :is(.pf-original-list, .pf-sights-list) { 
 .pf-page .pf-extra-provenance a { text-decoration: underline; text-underline-offset: .2em; }
 .pf-page .pf-extra-lead { align-self: center; }
 .pf-page .pf-extra-lead .pf-extra-caption { padding-inline: .7rem; }
+@media (min-width: 761px) {
+  .pf-page { width: min(1440px, calc(100% - 3rem)); }
+  .pf-page .pf-hero-text .pf-hero-copy { max-width: none; }
+  .pf-page .pf-hero-text .pf-intro { max-width: 65ch; }
+  .pf-page .pf-sight-description,
+  .pf-page .pf-tokyo-core-description,
+  .pf-page .pf-hiroshima-history-description { max-width: 65ch; }
+  .pf-page .pf-tokyo-core-photo,
+  .pf-page .pf-hiroshima-history-photo { max-width: 100%; }
+  .pf-page .pf-tokyo-core-photo .pf-extra-image,
+  .pf-page .pf-hiroshima-history-photo .pf-extra-image { max-height: none; }
+}
 @media (max-width: 760px) {
   .pf-page .pf-extra-grid { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
   .pf-page .pf-extra-gallery { margin-top: 1rem; }
@@ -139,11 +151,11 @@ html[data-reading-size='xl'] .pf-page .pf-extra-grid { grid-template-columns: mi
 .pf-page .pf-sight-photo { margin-top: .6rem; }
 .pf-page .pf-sight-photo .pf-extra-image { width: 100%; height: auto; max-height: none; aspect-ratio: auto; object-fit: contain; }
 .pf-page .pf-tokyo-core-photo { margin: .45rem 0 .35rem; max-width: 18rem; }
-.pf-page .pf-tokyo-core-photo .pf-extra-image { display: block; width: 100%; max-height: 10rem; object-fit: cover; }
+  .pf-page .pf-tokyo-core-photo .pf-extra-image { display: block; width: 100%; max-height: 10rem; object-fit: contain; }
 .pf-page .pf-tokyo-core-photo .pf-extra-caption { padding: .25rem 0 0; font-size: .8rem; }
 .pf-page .pf-tokyo-core-photo .pf-extra-credits summary { min-height: 36px; }
 .pf-page .pf-hiroshima-history-photo { margin: .45rem 0 .35rem; max-width: 20rem; }
-.pf-page .pf-hiroshima-history-photo .pf-extra-image { display: block; width: 100%; max-height: 12rem; object-fit: cover; }
+  .pf-page .pf-hiroshima-history-photo .pf-extra-image { display: block; width: 100%; max-height: 12rem; object-fit: contain; }
 .pf-page .pf-hiroshima-history-photo .pf-extra-caption { padding: .25rem 0 0; font-size: .8rem; }
 .pf-page .pf-hiroshima-history-photo .pf-extra-credits summary { min-height: 36px; }
 @media (max-width: 760px) {

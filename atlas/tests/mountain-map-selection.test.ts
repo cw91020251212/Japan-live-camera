@@ -219,6 +219,16 @@ describe('日本百名山清單選峰',()=>{
     expect(root.querySelector('.mt-detail-title')?.textContent).toBe('富士山');
   });
 
+  it('主要山峰目錄按固定編號而非資料或山名順序排列',()=>{
+    const mountains=[
+      JAPAN_100_MOUNTAINS.find(mountain=>mountain.id==='m097')!,
+      JAPAN_100_MOUNTAINS.find(mountain=>mountain.id==='m004')!,
+      JAPAN_100_MOUNTAINS.find(mountain=>mountain.id==='m021')!,
+    ];
+    mountJapaneseMountains(root,new URLSearchParams(),mountains);
+    expect(Array.from(root.querySelectorAll<HTMLButtonElement>('.mt-list-item'),button=>button.dataset.mountain)).toEqual(['m004','m021','m097']);
+  });
+
   it.each(['地圖內山名選單','下方山峰目錄'])('手機從%s選取時顯示完整資料並定位地圖',source=>{
     mountJapaneseMountains(root,new URLSearchParams(),[fuji]);
     state.map.fitBounds.mockClear();state.map.setView.mockClear();scrolled=[];
