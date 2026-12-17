@@ -46,7 +46,8 @@ const readingButton=`<button type="button" class="reading-trigger" aria-label="å
 if(route.kind==='home'&&getGalleryPreferences().season==='all'){
   const photo=document.createElement('link');
   photo.rel='preload';photo.as='image';photo.fetchPriority='high';
-  photo.href=window.matchMedia('(max-width: 640px)').matches?'/photos/hero-shinjuku-sm.webp':'/photos/hero-shinjuku.webp';
+  const hero=window.matchMedia('(max-width: 640px)').matches?'hero-shinjuku-sm.webp':'hero-shinjuku.webp';
+  photo.href=`${import.meta.env.BASE_URL}photos/${hero}`;
   document.head.append(photo);
 }
 app.innerHTML=`<header class="site-header ${compactHeader?'map-site-header':'home-site-header'}"><div class="header-inner">
