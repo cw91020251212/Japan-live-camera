@@ -49,7 +49,8 @@ describe('Atlas map inventory and shared overlay layout', () => {
     expect(routes).toHaveLength(14);
     expect(routeHostedCanvases).toBe(14);
     expect(PREFECTURES).toHaveLength(47);
-    expect(pagesRoutes().filter(route => route.startsWith('places/'))).toHaveLength(47);
+    expect(pagesRoutes().filter(route => route.startsWith('places/'))).toHaveLength(46);
+    expect(pagesRoutes()).not.toContain('places/20');
   });
 
   it('places compact castle chooser and basemap controls inside the map', () => {
