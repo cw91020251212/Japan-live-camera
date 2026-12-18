@@ -123,7 +123,7 @@ export function mountCameraBasemap(map:L.Map,selectedCode:string|undefined,large
     label.setAttribute('aria-label',`${name.full}${p.code===selectedCode?'，目前查看':''}`);
     label.hidden=true;
     host.append(label);
-    return [{properties:p,name:name.short,element:label,latLng:L.latLng(p.anchor[1],p.anchor[0])}];
+    return [{properties:p,name:name.short,nameLength:Array.from(name.short).length,element:label,latLng:L.latLng(p.anchor[1],p.anchor[0])}];
   }).sort((a,b)=>Number(b.properties.code===selectedCode)-Number(a.properties.code===selectedCode)
     || a.properties.code.localeCompare(b.properties.code));
   let destroyed=false, moving=false;
@@ -139,7 +139,7 @@ export function mountCameraBasemap(map:L.Map,selectedCode:string|undefined,large
     for(const item of labels){
       const center=map.latLngToContainerPoint(item.latLng);
       // Conservative CJK advance and line-height; fixed px, no shrink/displacement/leaders.
-      const width=Array.from(item.name).length*font+HALO*2,height=font*1.25+HALO*2;
+      const width=item.nameLength*font+HALO*2,height=font*1.25+HALO*2;
       if(!cameraLabelFits(item.properties.clearM,zoom,center,size,width,height))continue;
       const rect={left:center.x-width/2,top:center.y-height/2,right:center.x+width/2,bottom:center.y+height/2};
       fitting.push({item,rect});
