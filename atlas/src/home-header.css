@@ -82,7 +82,8 @@
   .site-header.home-site-header nav .share-home-trigger,
   .site-header.home-site-header nav .trip-trigger,
   .site-header.home-site-header nav .holiday-folder summary,
-  .site-header.home-site-header .guide-trigger {
+  .site-header.home-site-header .guide-trigger,
+  .site-header.home-site-header .mobile-guide-trigger {
     display: flex;
     justify-content: flex-start;
     gap: 8px;
@@ -104,6 +105,7 @@
   .site-header.home-site-header nav a > svg,
   .site-header.home-site-header nav .share-home-trigger > svg,
   .site-header.home-site-header nav .trip-trigger > svg,
+  .site-header.home-site-header nav .mobile-guide-trigger > svg,
   .site-header.home-site-header .holiday-folder summary > svg { display: block; flex: 0 0 20px; width: 20px; height: 20px; }
 }
 
