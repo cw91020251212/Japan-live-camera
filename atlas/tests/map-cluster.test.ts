@@ -51,6 +51,7 @@ describe('camera map fixed location pins', () => {
   it('dedupes camera IDs in visible catalog order when preparing same-location members', () => {
     const rows = [video, { ...video, id: 'hidden', hidden: true }, members[1], video, members[2]];
     expect(clusterCameras(rows, [members[1].id, video.id, video.id, 'hidden', 'missing']).map(camera => camera.id)).toEqual([video.id, members[1].id]);
+    expect(clusterCameras(rows).map(camera => camera.id)).toEqual([video.id, members[1].id, members[2].id]);
   });
 
   it('uses one immutable numbered pin for the 14 cameras at the exact same source coordinate', () => {

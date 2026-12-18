@@ -403,7 +403,7 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
   const locationNumbers = new Map(Array.from(globalLocations.entries())
     .sort(([, a], [, b]) => a.latitude - b.latitude || a.longitude - b.longitude)
     .map(([key], index) => [key, String(index + 1).padStart(3, '0')]));
-  const allCameras = clusterCameras(catalog.cameras, catalog.cameras.map(camera => camera.id)).filter((camera) => isMappableCamera(camera)
+  const allCameras = clusterCameras(catalog.cameras).filter((camera) => isMappableCamera(camera)
     && (region === "all" || camera.regionId === region)
     && (!pref || (camera.prefectureJa === pref.ja && camera.regionId === pref.regionId)));
   const resource = pref && !allCameras.length ? getPrefectureResource(pref.code) : undefined;
