@@ -449,6 +449,17 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
       retryBoundary.hidden=false;
     }).finally(()=>{if(boundaryRequest===controller)boundaryRequest=null;});
   }
+  // Detailed boundary geometry is useful after the map is visible, but it is
+  // not needed to paint the first map or create the camera markers. Let those
+  // interactions get the first turn on the main thread.
+  let boundaryLoadTimer: ReturnType<typeof setTimeout> | null = null;
+  function scheduleBoundaryLoad(): void {
+    if (!pref || !map || boundaryRequest || boundaryLoadTimer !== null) return;
+    boundaryLoadTimer = setTimeout(() => {
+      boundaryLoadTimer = null;
+      if (alive) loadBoundary();
+    }, 120);
+  }
   retryBoundary.addEventListener("click",loadBoundary);
 
   let lastAvailableHeight = "";
@@ -1417,7 +1428,7 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
     basemap = mountCameraBasemap(map, pref?.code, largeLabels, {streetTiles:true});
     stopMapFullscreen=bindAtlasFullscreen(mapStage,mapFullscreen,()=>map?.invalidateSize({pan:false}),()=>{});
     stopCameraDetail = watchCameraDetail(map, pref?.code, basemap.setContextGeometry);
-    loadBoundary();
+    scheduleBoundaryLoad();
   } catch (error) {
     // Map runtime failure must not prevent catalog browsing.
     console.error("Map initialization failed", error);
@@ -1488,6 +1499,7 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
     if (!alive) return;
     alive = false;
     if(markerLabelFrame&&typeof cancelAnimationFrame==='function')cancelAnimationFrame(markerLabelFrame);
+    if (boundaryLoadTimer !== null) { clearTimeout(boundaryLoadTimer); boundaryLoadTimer = null; }
     boundaryRequest?.abort();
     clearTimeout(searchTimer);
     cancelAnimationFrame(resizeFrame);
