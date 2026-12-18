@@ -28,6 +28,18 @@ describe('website colophon', () => {
     expect(document.querySelector<HTMLDialogElement>('.guide')?.open).toBe(true);
     expect(document.querySelector<HTMLDetailsElement>('.guide-sources')?.open).toBe(true);
   });
+  it('opens the browser print dialog from the guide as the PDF save action', async () => {
+    history.replaceState({}, '', '/');
+    const print = vi.fn();
+    Object.defineProperty(window, 'print', { configurable: true, value: print });
+    await import('../src/main');
+    document.querySelector<HTMLButtonElement>('.guide-trigger')!.click();
+    const pdf = document.querySelector<HTMLButtonElement>('.print-trigger')!;
+    expect(pdf.textContent).toBe('儲存 PDF');
+    pdf.click();
+    expect(print).toHaveBeenCalledTimes(1);
+    expect(document.querySelector<HTMLDialogElement>('.guide')?.open).toBe(false);
+  });
   it('opens and focuses the trip-planning references from the primary navigation', async () => {
     history.replaceState({}, '', '/');
     await import('../src/main');

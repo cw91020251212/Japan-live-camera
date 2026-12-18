@@ -61,7 +61,7 @@ app.innerHTML=`<header class="site-header ${compactHeader?'map-site-header':'hom
   <button type="button" class="guide-trigger" aria-label="使用指南" aria-haspopup="dialog">${icon('book',20)} <span>指南</span></button></div>
 </div></header>${route.kind==='home'?'':`<nav class="site-history-back" aria-label="頁面返回"><button type="button" class="site-history-back-button">← 返回上一頁</button></nav>`}<main id="main" class="${mapPage||mountainPage?'map-main':castlePage?'castle-main':placePage?'place-main':'home-main'}${route.kind==='phrasebook'?' phrasebook-main':''}" tabindex="-1"></main>
 ${mapPage||mountainPage?'':siteFooter}
-<dialog class="guide" aria-labelledby="guide-title"><div class="guide-wrap"><div class="guide-top"><h2 id="guide-title">使用指南</h2><button type="button" class="guide-close" aria-label="關閉使用指南">關閉</button></div>
+<dialog class="guide" aria-labelledby="guide-title"><div class="guide-wrap"><div class="guide-top"><h2 id="guide-title">使用指南</h2><button type="button" class="print-trigger">儲存 PDF</button><button type="button" class="guide-close" aria-label="關閉使用指南">關閉</button></div>
 <ol class="guide-steps"><li>想找地方，在首頁「選都道府縣」點縣名，或按「從地圖選」。</li><li>想看鏡頭，可開全國 LIVE CAM 地圖，或在地方介紹按 LIVE CAM 只看當地。</li><li>無法播放時，到原站觀看。</li></ol>
 <details><summary>怎樣使用地圖？</summary><p>「從地圖選」以色塊區分都道府縣。在縣內頁按「看位置」，就只會標示該縣。LIVE CAM 鏡頭地圖上的數字是收錄鏡頭數，不代表目前在線。位置圖左上角可選 47 個都道府縣，在同一幅圖放大縣界。按「全圖」看它在日本的位置，按「全螢幕」可專注看圖。兩種地圖都可雙指縮放及拖動。</p></details>
 <details><summary>YouTube 要求登入怎麼辦？</summary><p>在鏡頭卡選「在 YouTube 觀看並記住」，再到 YouTube 登入。同一瀏覽器或 YouTube App 可沿用仍有效的登入。</p><p>本站不儲存帳號或密碼。登出、清除 Cookie 或 Google 要求驗證時，可能要再次登入。</p></details>
@@ -143,6 +143,11 @@ document.querySelectorAll<HTMLButtonElement>('.guide-trigger,.sources-trigger,.t
   if(b.classList.contains('trip-trigger'))trip.open=true;
   modal.showModal();if(b.classList.contains('sources-trigger'))sources.querySelector('summary')?.focus();else if(b.classList.contains('trip-trigger'))trip.querySelector('summary')?.focus();
 }));
+document.querySelector<HTMLButtonElement>('.print-trigger')!.addEventListener('click',()=>{
+  closeMenu?.();
+  if(modal.open)modal.close();
+  window.print();
+});
 modal.querySelector<HTMLButtonElement>('.guide-close')!.onclick=()=>modal.close();
 modal.onclick=e=>{if(e.target===modal)modal.close();};
 modal.onclose=()=>{if(opener)restoreVisibleOpener(opener);};

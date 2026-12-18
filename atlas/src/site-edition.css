@@ -147,6 +147,12 @@ body:has(.home-main, .place-main) {
   .edition-foot .edition-sources { justify-content: flex-start; border-top: 1px solid #657782; padding-top: .35rem; }
 }
 @media print {
+  .site-header,
+  .guide,
+  .share-dialog,
+  .reading-dialog,
+  .print-trigger { display: none !important; }
+  body { background: white; }
   .site-foot.edition-foot { background: transparent; border-top: 1px solid; }
   .edition-foot :is(.edition-name, .edition-byline, .edition-sources small) { color: #222; }
   .edition-foot .sources-trigger { display: none; }
