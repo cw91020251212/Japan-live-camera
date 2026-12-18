@@ -65,14 +65,18 @@ export async function mountOpenFreeMap(leafletMap:L.Map):Promise<OpenFreeMapBase
     fadeDuration:0,
   });
   leafletMap.attributionControl.addAttribution(ATTRIBUTION);
-  let destroyed=false;
-  const sync=()=>{
+  let destroyed=false,syncFrame=0;
+  const syncNow=()=>{
     if(destroyed)return;
     const resized=syncPaneSize();
     syncPaneTransform();
     const next=leafletMap.getCenter();
     map.jumpTo({center:[next.lng,next.lat],zoom:leafletMap.getZoom()+MAPLIBRE_ZOOM_OFFSET});
     if(resized)map.resize();
+  };
+  const sync=()=>{
+    if(destroyed||syncFrame)return;
+    syncFrame=requestAnimationFrame(()=>{syncFrame=0;syncNow();});
   };
   const onLoad=()=>{if(destroyed)return;lastWidth=-1;sync();};
   leafletMap.on('move zoom resize',sync);
@@ -81,6 +85,7 @@ export async function mountOpenFreeMap(leafletMap:L.Map):Promise<OpenFreeMapBase
     destroy(){
       if(destroyed)return;
       destroyed=true;
+      if(syncFrame)cancelAnimationFrame(syncFrame);
       leafletMap.off('move zoom resize',sync);
       map.remove();
       leafletMap.attributionControl.removeAttribution(ATTRIBUTION);
