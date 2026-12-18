@@ -491,19 +491,23 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
     const nextAvailable = `${Math.max(1, viewportHeight - Math.max(0, rootTop))}px`;
     const nextControls = `${controlsHeight}px`;
     const nextDock = `${dockHeight}px`;
+    let dimensionsChanged = false;
     if (nextAvailable !== lastAvailableHeight) {
       lastAvailableHeight = nextAvailable;
       page.style.setProperty("--ma-available-height", nextAvailable);
+      dimensionsChanged = true;
     }
     if (nextControls !== lastControlsHeight) {
       lastControlsHeight = nextControls;
       page.style.setProperty("--ma-controls-height", nextControls);
+      dimensionsChanged = true;
     }
     if (nextDock !== lastDockHeight) {
       lastDockHeight = nextDock;
       page.style.setProperty("--ma-dock-height", nextDock);
+      dimensionsChanged = true;
     }
-    map?.invalidateSize({ pan: false });
+    if (dimensionsChanged) map?.invalidateSize({ pan: false });
   }
   function scheduleSize(): void {
     cancelAnimationFrame(resizeFrame);
