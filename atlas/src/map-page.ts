@@ -104,10 +104,13 @@ export function cameraPlaceCredit(camera: Pick<Camera, 'place' | 'provider' | 'n
 }
 export function matchesMapSearch(camera: Camera, query: string): boolean {
   const haystack = normalized([camera.place, camera.prefectureJa, camera.prefectureZh, camera.name, camera.provider].join(" "));
-  return searchMatchesText(haystack, query);
+  return searchMatchesText(haystack, searchTerms(query));
 }
-function searchMatchesText(haystack: string, query: string): boolean {
-  return normalized(query).split(" ").filter(Boolean).every((term) => haystack.includes(term));
+function searchTerms(query: string): string[] {
+  return normalized(query).split(" ").filter(Boolean);
+}
+function searchMatchesText(haystack: string, terms: readonly string[]): boolean {
+  return terms.every((term) => haystack.includes(term));
 }
 
 function el<K extends keyof HTMLElementTagNameMap>(tag: K, className = "", text?: string): HTMLElementTagNameMap[K] {
@@ -1198,8 +1201,9 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
     // Do not create a hidden catalogue of poster requests or outgoing links.
     // Rebuild on opening; the shared poster component handles visible-row loading.
     if (drawer.hidden) return;
-    const cameraMatches = visibleCameras.filter((camera) => searchMatchesText(cameraSearchText.get(camera.id) ?? "", query));
-    const doorMatches = visibleDoors.filter((door) => searchMatchesText(doorSearchText.get(door.id) ?? "", query));
+    const terms = searchTerms(query);
+    const cameraMatches = visibleCameras.filter((camera) => searchMatchesText(cameraSearchText.get(camera.id) ?? "", terms));
+    const doorMatches = visibleDoors.filter((door) => searchMatchesText(doorSearchText.get(door.id) ?? "", terms));
     resultSummary.textContent = `${cameraMatches.length} 個鏡頭 · ${doorMatches.length} 個無座標入口${query ? `，搜尋「${query}」` : ""}`;
     if (regionalSources.length) resultSummary.textContent += ` · ${regionalSources.length} 個地方索引`;
     if (cameraMatches.length) {
