@@ -20,13 +20,15 @@ export async function mountOpenFreeMap(leafletMap:L.Map):Promise<OpenFreeMapBase
     import('maplibre-gl/dist/maplibre-gl.css'),
   ]);
   const pane=leafletMap.getPane('openFreeMapBasemap') ?? leafletMap.createPane('openFreeMapBasemap');
-  pane.style.zIndex='180';
+  pane.style.zIndex='250';
   pane.style.pointerEvents='none';
-  // Leaflet translates `.leaflet-map-pane` during a drag. Keep the MapLibre
-  // pane as a sibling of that pane, fixed to the viewport, so the canvas is
-  // not translated once by Leaflet and once again by MapLibre's camera.
   const mapContainer=leafletMap.getContainer();
-  if(pane.parentElement!==mapContainer)mapContainer.appendChild(pane);
+  const mapPane=leafletMap.getPane('mapPane') ?? mapContainer;
+  // Stay inside Leaflet's stacking context so the basemap appears above the
+  // tile pane but below overlays, markers, and popups. Cancel
+  // the parent mapPane transform below because MapLibre owns its camera.
+  if(pane.parentElement!==mapPane)mapPane.appendChild(pane);
+  pane.style.transformOrigin='0 0';
   // Leaflet panes are absolutely positioned and have no intrinsic dimensions.
   // Give this custom pane the full map size so MapLibre can measure its canvas.
   let lastWidth=-1,lastHeight=-1;
@@ -38,7 +40,16 @@ export async function mountOpenFreeMap(leafletMap:L.Map):Promise<OpenFreeMapBase
     pane.style.height=`${size.y}px`;
     return true;
   };
+  const syncPaneTransform=()=>{
+    const computed=getComputedStyle(mapPane);
+    const transform=computed.transform==='none'?'matrix(1,0,0,1,0,0)':computed.transform;
+    const matrix=new DOMMatrix(transform);
+    const [originX,originY]=computed.transformOrigin.split(/\s+/).map(value=>Number.parseFloat(value)||0);
+    const aroundOrigin=new DOMMatrix().translate(originX,originY).multiply(matrix).translate(-originX,-originY);
+    pane.style.transform=aroundOrigin.inverse().toString();
+  };
   syncPaneSize();
+  syncPaneTransform();
   const container=document.createElement('div');
   container.className='ma-openfreemap-basemap';
   Object.assign(container.style,{position:'absolute',inset:'0',width:'100%',height:'100%'});
@@ -58,6 +69,7 @@ export async function mountOpenFreeMap(leafletMap:L.Map):Promise<OpenFreeMapBase
   const sync=()=>{
     if(destroyed)return;
     const resized=syncPaneSize();
+    syncPaneTransform();
     const next=leafletMap.getCenter();
     map.jumpTo({center:[next.lng,next.lat],zoom:leafletMap.getZoom()+MAPLIBRE_ZOOM_OFFSET});
     if(resized)map.resize();
@@ -73,6 +85,7 @@ export async function mountOpenFreeMap(leafletMap:L.Map):Promise<OpenFreeMapBase
       map.remove();
       leafletMap.attributionControl.removeAttribution(ATTRIBUTION);
       container.remove();
+      pane.remove();
     },
   };
   map.once('load',onLoad);

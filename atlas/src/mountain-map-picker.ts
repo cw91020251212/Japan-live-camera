@@ -11,7 +11,7 @@ let nextId=0;
 export function bindMountainPicker(host:HTMLElement,mountains:readonly JapaneseMountain[],onPick:(id:string)=>void):MountainPicker{
   const doc=host.ownerDocument,win=doc.defaultView;
   const toggle=doc.createElement('button');toggle.type='button';toggle.className='pa-picker-toggle mt-picker-toggle';
-  toggle.innerHTML='<svg viewBox="0 0 32 24" aria-hidden="true"><path d="M2 21 11 5l6 9 4-5 9 12H2Z"/><path d="m2 21 8-4 6 2 6-3 8 5"/></svg>';
+  toggle.innerHTML='<svg viewBox="0 0 36 24" aria-hidden="true"><path d="M2 21 9 8l5 8 3-5 6 10H2Z"/><path d="m2 21 7-4 5 2 5-3 4 5"/><path d="m26 9 4 4 4-4"/></svg>';
   toggle.setAttribute('aria-label','選百名山');toggle.title='選百名山';toggle.setAttribute('aria-haspopup','listbox');toggle.setAttribute('aria-expanded','false');
   const panel=doc.createElement('div');panel.className='pa-picker-panel mt-picker-panel';panel.id=`mt-picker-panel-${++nextId}`;panel.setAttribute('role','group');panel.setAttribute('aria-label','日本百名山選單');panel.hidden=true;
   const searchLabel=doc.createElement('label');searchLabel.className='mt-picker-search';

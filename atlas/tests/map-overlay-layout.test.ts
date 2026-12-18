@@ -100,7 +100,10 @@ describe('Atlas map inventory and shared overlay layout', () => {
     expect(mountainTs).toContain('zoomAnimation:false');
     expect(mountainTs).toContain('markerZoomAnimation:false');
     expect(read('mountain-map-picker.ts')).toContain('className=\'pa-picker-toggle mt-picker-toggle\'');
-    expect(openFreeMapTs).toContain("if(pane.parentElement!==mapContainer)mapContainer.appendChild(pane)");
+    expect(openFreeMapTs).toContain("leafletMap.getPane('mapPane') ?? mapContainer");
+    expect(openFreeMapTs).toContain('if(pane.parentElement!==mapPane)mapPane.appendChild(pane)');
+    expect(openFreeMapTs).toContain("pane.style.zIndex='250'");
+    expect(openFreeMapTs).toContain('aroundOrigin.inverse().toString()');
     expect(openFreeMapTs).toContain("leafletMap.on('move zoom resize',sync)");
   });
 

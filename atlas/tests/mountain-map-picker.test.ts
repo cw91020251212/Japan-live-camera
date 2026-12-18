@@ -1,5 +1,6 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { readFileSync } from 'node:fs';
 import { JAPAN_100_MOUNTAINS } from '../src/mountain-data';
 import { bindMountainPicker, type MountainPicker } from '../src/mountain-map-picker';
 
@@ -36,6 +37,8 @@ describe('日本百名山地圖選單', () => {
     const { host, toggle, panel, options, search } = setup();
     expect(toggle.textContent).toBe('');
     expect(toggle.getAttribute('aria-label')).toBe('選百名山');
+    expect(toggle.querySelector('svg')?.getAttribute('viewBox')).toBe('0 0 36 24');
+    expect(toggle.querySelector('svg')?.querySelectorAll('path')).toHaveLength(3);
     expect(host.querySelectorAll('.pa-picker-toggle')).toHaveLength(1);
     expect(options).toHaveLength(100);
     expect(host.querySelector('select')).toBeNull();
@@ -107,5 +110,14 @@ describe('日本百名山地圖選單', () => {
     picker.destroy();
     expect(document.querySelector('.pa-picker-toggle')).toBeNull();
     expect(document.querySelector('[data-mount-id]')).toBeNull();
+  });
+
+  it('使選峰按鈕與底圖按鈕同為44px，並把選峰目錄寬度限制為240px', () => {
+    const { toggle } = setup();
+    const css = readFileSync('src/mountain-map.css', 'utf8');
+    expect(toggle.classList.contains('mt-picker-toggle')).toBe(true);
+    expect(css).toContain('width:44px;min-width:44px;height:44px;min-height:44px');
+    expect(css).toContain('width:min(240px,calc(100vw - 28px),var(--pa-picker-width,240px))');
+    expect(css).toContain('max-width:min(240px,calc(100vw - 28px),var(--pa-picker-width,240px))');
   });
 });

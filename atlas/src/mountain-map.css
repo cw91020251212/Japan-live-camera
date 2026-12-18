@@ -140,3 +140,8 @@ body.mt-mountain-fullscreen{overflow:hidden!important;}
 .mt-mountain-photo figcaption{display:grid;gap:4px;margin-top:8px;color:#596962;font-size:.86rem;line-height:1.55;}
 .mt-mountain-photo .mt-photo-caption{color:#294d3e;font-weight:700;font-size:.95rem;}
 .mt-mountain-photo a{color:#315c48;text-decoration:underline;text-underline-offset:2px;overflow-wrap:anywhere;}
+
+/* Compact, matched map controls: mountain+chevron beside the basemap icon. */
+.mt-picker .pa-picker-toggle{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;width:44px;min-width:44px;height:44px;min-height:44px;padding:0;}
+.mt-picker .pa-picker-toggle svg{display:block;flex:none;width:32px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+.mt-picker .pa-picker-panel{box-sizing:border-box;width:min(240px,calc(100vw - 28px),var(--pa-picker-width,240px));min-width:0;max-width:min(240px,calc(100vw - 28px),var(--pa-picker-width,240px));}
