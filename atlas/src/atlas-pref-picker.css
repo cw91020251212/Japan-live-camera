@@ -45,8 +45,11 @@
   padding: 7px;
   border-radius: 7px;
 }
-.pa-picker .mt-picker-toggle svg { display: block; width: 100%; height: 100%; fill: #d7a34a; stroke: #284b3a; stroke-width: 1.6; stroke-linejoin: round; }
-.pa-picker .mt-picker-toggle::after { position: absolute; right: 4px; bottom: 4px; width: 6px; height: 6px; border-width: 0 1.5px 1.5px 0; background: #fffef9; }
+.pa-picker .mt-picker-toggle::after { content: none; }
+.pa-picker .mt-picker-mountain { display: grid; place-items: center; width: 27px; height: 27px; flex: 0 0 27px; }
+.pa-picker .mt-picker-mountain svg { display: block; width: 100%; height: 100%; fill: #d7a34a; stroke: #284b3a; stroke-width: 1.6; stroke-linejoin: round; }
+.pa-picker .mt-picker-chevron { display: block; width: 8px; height: 8px; flex: 0 0 8px; margin: 0 1px 3px 0; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); }
+.pa-picker .mt-picker-toggle[aria-expanded='true'] .mt-picker-chevron { margin-bottom: -2px; transform: rotate(225deg); }
 .pa-picker .pa-picker-panel {
   position: absolute;
   top: calc(100% + 6px);

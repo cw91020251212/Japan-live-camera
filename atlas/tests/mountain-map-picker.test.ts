@@ -37,9 +37,10 @@ describe('日本百名山地圖選單', () => {
     const { host, toggle, panel, options, search } = setup();
     expect(toggle.textContent).toBe('');
     expect(toggle.getAttribute('aria-label')).toBe('選百名山');
-    expect(toggle.querySelector('svg')?.getAttribute('viewBox')).toBe('0 0 24 24');
-    expect(toggle.querySelector('svg')?.querySelectorAll('path')).toHaveLength(2);
-    expect(toggle.querySelector('svg')?.querySelector('path:last-child')?.getAttribute('d')).toContain('3-3 7 5');
+    expect(toggle.querySelector('.mt-picker-mountain svg')?.getAttribute('viewBox')).toBe('0 0 24 24');
+    expect(toggle.querySelector('.mt-picker-mountain svg')?.querySelectorAll('path')).toHaveLength(2);
+    expect(toggle.querySelector('.mt-picker-chevron')).not.toBeNull();
+    expect(toggle.querySelector('.mt-picker-mountain')?.nextElementSibling?.className).toBe('mt-picker-chevron');
     expect(toggle.querySelector('svg')?.innerHTML).not.toContain('m26 9');
     expect(host.querySelectorAll('.pa-picker-toggle')).toHaveLength(1);
     expect(options).toHaveLength(100);
