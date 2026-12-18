@@ -134,7 +134,7 @@ export function mountCameraBasemap(map:L.Map,selectedCode:string|undefined,large
     const font=largeNames?24:16;
     const size=map.getSize(),zoom=map.getZoom();
     let origin:DOMRect|null=null;
-    const fitting:Array<{item:(typeof labels)[number];rect:Rect}>=[];
+    const fitting:Array<{item:(typeof labels)[number];center:L.Point;rect:Rect}>=[];
     let minX=Infinity,minY=Infinity,maxX=-Infinity,maxY=-Infinity;
     for(const item of labels){
       const center=map.latLngToContainerPoint(item.latLng);
@@ -142,7 +142,7 @@ export function mountCameraBasemap(map:L.Map,selectedCode:string|undefined,large
       const width=item.nameLength*font+HALO*2,height=font*1.25+HALO*2;
       if(!cameraLabelFits(item.properties.clearM,zoom,center,size,width,height))continue;
       const rect={left:center.x-width/2,top:center.y-height/2,right:center.x+width/2,bottom:center.y+height/2};
-      fitting.push({item,rect});
+      fitting.push({item,center,rect});
       if(rect.left<minX)minX=rect.left;
       if(rect.top<minY)minY=rect.top;
       if(rect.right>maxX)maxX=rect.right;
@@ -180,9 +180,11 @@ export function mountCameraBasemap(map:L.Map,selectedCode:string|undefined,large
       }
     }
     const shown=new Set<(typeof labels)[number]>();
-    for(const {item,rect} of fitting){
+    const shownCenters=new Map<(typeof labels)[number],L.Point>();
+    for(const {item,center,rect} of fitting){
       if(cells(rect).some(key=>occupied.get(key)?.some(other=>intersects(rect,other))))continue;
       shown.add(item);
+      shownCenters.set(item,center);
       // Padding is both the geometric halo budget and the neighbouring-name gap.
       add(rect);
     }
@@ -194,7 +196,9 @@ export function mountCameraBasemap(map:L.Map,selectedCode:string|undefined,large
         if(!element.hidden)element.hidden=true;
         continue;
       }
-      const point=map.latLngToLayerPoint(item.latLng);
+      // Reuse the already projected container point; this only changes Leaflet's
+      // coordinate space and avoids a second lat/lng projection per visible label.
+      const point=map.containerPointToLayerPoint(shownCenters.get(item)!);
       const left=`${point.x}px`,top=`${point.y}px`;
       if(element.style.left!==left)element.style.left=left;
       if(element.style.top!==top)element.style.top=top;
