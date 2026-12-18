@@ -74,16 +74,20 @@ export function youtubeEmbedUrl(value: string | null): string | null {
   return id && /^[A-Za-z0-9_-]{11}$/.test(id) ? `https://www.youtube-nocookie.com/embed/${id}?autoplay=0&rel=0` : null;
 }
 
-function mediaFor(camera: Camera): { kind: "image" | "video"; url: string } | null {
+type CameraMedia = { kind: "image" | "video"; url: string };
+const mediaCache = new WeakMap<Camera, CameraMedia | null>();
+function mediaFor(camera: Camera): CameraMedia | null {
+  if (mediaCache.has(camera)) return mediaCache.get(camera) ?? null;
+  let result: CameraMedia | null = null;
   if (camera.kind === "image") {
     const url = safeExternalUrl(camera.mediaUrl, true);
-    return url ? { kind: "image", url } : null;
-  }
-  if (camera.kind === "video") {
+    result = url ? { kind: "image", url } : null;
+  } else if (camera.kind === "video") {
     const url = youtubeEmbedUrl(camera.embedUrl) ?? youtubeEmbedUrl(camera.pageUrl);
-    return url ? { kind: "video", url } : null;
+    result = url ? { kind: "video", url } : null;
   }
-  return null;
+  mediaCache.set(camera, result);
+  return result;
 }
 
 function normalized(value: string): string {
