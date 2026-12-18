@@ -371,6 +371,7 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
   let activePlaceLabels: HTMLElement[] = [];
   let drawerReturn: HTMLElement = listToggle;
   const markers = new Map<string, L.Marker>();
+  const markerCache = new Map<string, { ids: string[]; marker: L.Marker }>();
   let resultLimit = 80;
   let groupMembers: Camera[] = [];
   let groupReturn: { opener: HTMLElement; center: L.LatLng; zoom: number; x: number; y: number } | null = null;
@@ -1316,30 +1317,38 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
         const number = locationNumbers.get(key) ?? '000';
         const label = `#${number} · ${camera.place || camera.name}`;
         const suffix = members.length > 1 ? ` · ${members.length} 個同座標鏡頭` : '';
-        const marker = L.marker([camera.latitude, camera.longitude], {
-          icon: markerIcon(camera, number), title: `${label}${suffix}`, alt: `固定地點編號 ${number}：${camera.place || camera.name}${suffix}`, keyboard: true, riseOnHover: true,
-        });
-        (marker as L.Marker & { cameraId: string; locationNumber: string }).cameraId = camera.id;
-        (marker as L.Marker & { cameraId: string; locationNumber: string }).locationNumber = number;
-        marker.bindTooltip(`${label}${suffix}`, { direction: "top", offset: [0, -9] });
-        let popupBuilt = false;
-        marker.bindPopup("",{autoPan:true,autoPanPaddingTopLeft:[8,56],autoPanPaddingBottomRight:[56,8],closeButton:true});
-        marker.on("popupopen", () => {
-          if (popupBuilt) return;
-          popupBuilt = true;
-          marker.setPopupContent(markerSummary(camera,number,members,()=>members.length>1?openGroup(members,marker.getElement()??mapElement):selectCamera(camera,true,true,true)));
-        });
-        marker.on("click", () => {
-          marker.closeTooltip();
-          map?.setView([camera.latitude,camera.longitude],Math.max(map.getZoom(),14),{animate:false});
-          if(members.length>1)openGroup(members,marker.getElement()??mapElement);
-          else selectCamera(camera,true,true,false);
-        });
-        marker.on("add", () => {
-          const active = Boolean(selected && members.some(member => member.id === selected?.id));
-          marker.getElement()?.classList.toggle("ma-marker-selected", active);
-          marker.getElement()?.setAttribute("aria-label", `${active ? "已選取：" : "選取固定地點："}${label}${suffix}`);
-        });
+        const ids = members.map(member => member.id);
+        const cached = markerCache.get(key);
+        const reusable = cached && cached.ids.length === ids.length && cached.ids.every((id, index) => id === ids[index]);
+        let marker: L.Marker;
+        if (reusable) marker = cached.marker;
+        else {
+          marker = L.marker([camera.latitude, camera.longitude], {
+            icon: markerIcon(camera, number), title: `${label}${suffix}`, alt: `固定地點編號 ${number}：${camera.place || camera.name}${suffix}`, keyboard: true, riseOnHover: true,
+          });
+          (marker as L.Marker & { cameraId: string; locationNumber: string }).cameraId = camera.id;
+          (marker as L.Marker & { cameraId: string; locationNumber: string }).locationNumber = number;
+          marker.bindTooltip(`${label}${suffix}`, { direction: "top", offset: [0, -9] });
+          let popupBuilt = false;
+          marker.bindPopup("",{autoPan:true,autoPanPaddingTopLeft:[8,56],autoPanPaddingBottomRight:[56,8],closeButton:true});
+          marker.on("popupopen", () => {
+            if (popupBuilt) return;
+            popupBuilt = true;
+            marker.setPopupContent(markerSummary(camera,number,members,()=>members.length>1?openGroup(members,marker.getElement()??mapElement):selectCamera(camera,true,true,true)));
+          });
+          marker.on("click", () => {
+            marker.closeTooltip();
+            map?.setView([camera.latitude,camera.longitude],Math.max(map.getZoom(),14),{animate:false});
+            if(members.length>1)openGroup(members,marker.getElement()??mapElement);
+            else selectCamera(camera,true,true,false);
+          });
+          marker.on("add", () => {
+            const active = Boolean(selected && members.some(member => member.id === selected?.id));
+            marker.getElement()?.classList.toggle("ma-marker-selected", active);
+            marker.getElement()?.setAttribute("aria-label", `${active ? "已選取：" : "選取固定地點："}${label}${suffix}`);
+          });
+          markerCache.set(key, { ids, marker });
+        }
         for (const member of members) markers.set(member.id, marker);
         markerLayer.addLayer(marker);
       }
@@ -1522,6 +1531,7 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
     basemap?.destroy(); basemap = null;
     map?.remove();
     markers.clear();
+    markerCache.clear();
     mounted.delete(root);
   }
   mounted.set(root, cleanup);
