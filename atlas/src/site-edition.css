@@ -96,6 +96,7 @@ body:has(.home-main, .place-main) {
   min-width: 0;
 }
 .edition-foot .edition-name {
+  display: inline-block;
   color: #fff9ec;
   font: 750 1.12rem/1.4 var(--serif);
   letter-spacing: .08em;
