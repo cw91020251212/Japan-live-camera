@@ -27,7 +27,8 @@ describe('website colophon', () => {
     expect(document.querySelectorAll('.edition-byline')).toHaveLength(1);
     const editionStyles = readFileSync('src/site-edition.css', 'utf8');
     expect(editionStyles).toContain('.edition-foot .edition-version');
-    expect(editionStyles).toContain('display: inline;');
+    expect(editionStyles).toContain('display: inline-block;');
+    expect(editionStyles).toContain('vertical-align: baseline;');
     expect(editionStyles).toContain('font-size: .68em;');
     (footer?.querySelector<HTMLButtonElement>('.sources-trigger'))!.click();
     expect(document.querySelector<HTMLDialogElement>('.guide')?.open).toBe(true);
