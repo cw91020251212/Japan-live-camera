@@ -50,5 +50,5 @@ export function regionCounts(cameras: Camera[], doors: OfficialDoor[]): { id: Re
 }
 
 export function shouldHide(status: number): boolean {
-  return status < 200 || status >= 400;
+  return status < 200 || status === 404 || status === 410 || status === 451 || status >= 500;
 }

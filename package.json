@@ -6,7 +6,8 @@
     "dev": "vite",
     "build": "vite build && npm --prefix atlas ci --no-audit --no-fund && npm --prefix atlas run build:pages -- --base /Japan-live-camera/atlas/ --outDir ../dist/atlas",
     "test": "vitest run",
-    "catalog": "tsx scripts/build-catalog.ts"
+    "catalog": "tsx scripts/build-catalog.ts",
+    "refresh:livecam-japan": "tsx scripts/refresh-livecam-japan.ts"
   },
   "dependencies": {
     "maplibre-gl": "^4.7.1"

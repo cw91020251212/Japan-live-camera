@@ -739,6 +739,13 @@ describe("catalog", () => {
     expect(next.cameras.map((camera) => camera.pageUrl)).toEqual([existing.pageUrl, extra.pageUrl]);
   });
 
+  it("deduplicates curated YouTube records by video ID", () => {
+    const catalog = buildCatalog(csv, doors);
+    const existing = { ...catalog.cameras[0], pageUrl: "https://www.youtube.com/watch?v=Y1tPPc61i2Q", embedUrl: "https://www.youtube.com/embed/Y1tPPc61i2Q" };
+    const duplicate = { ...existing, id: "curated:duplicate", pageUrl: "https://www.youtube.com/live/Y1tPPc61i2Q" };
+    expect(withCuratedCameras({ ...catalog, cameras: [existing] }, [duplicate]).cameras).toHaveLength(1);
+  });
+
   it("replaces a stale feed camera when a curated record has the same stable ID", () => {
     const catalog = buildCatalog(csv, doors);
     const stale = { ...catalog.cameras[0], id: "stable-camera", pageUrl: "https://example.jp/old" };
@@ -1537,7 +1544,7 @@ describe("catalog", () => {
         oldLongitude: 138.841075,
         oldPlace: "四万ブルーの四万川",
         embedUrl: null,
-        hidden: true,
+        hidden: false,
       },
       {
         pageUrl: "https://www.youtube.com/watch?v=4zuNIkJFlvU",
@@ -1558,7 +1565,7 @@ describe("catalog", () => {
       place: "四万温泉柏屋旅館",
       latitude: 36.589843,
       longitude: 138.841075,
-      hidden: true,
+      hidden: false,
     };
     const ehimeRoads = [
       ["https://www.pref.ehime.jp/dkanri/details.html?3_2", "33.839157,132.765556:えひめの道ライブカメラ(水ヶ峠トンネル(今治市側))", "水ヶ峠トンネル(今治市側)"],
@@ -1819,7 +1826,7 @@ describe("catalog", () => {
       { pageUrl: "https://www.youtube.com/watch?v=-0wTh5KKSoE", id: "26.212365,127.680975:🔴【LIVE】那覇空港・瀬長島・沖縄ライブカメラ【海と飛行機の見えるステーキ専門店 ヨナーズガーデン】Okinawa Naha Airport Yonars Garden - YouTube", latitude: 26.212365, longitude: 127.680975, place: "瀬長島" },
       { pageUrl: "https://www.youtube.com/watch?v=0C2EK3VUdLw", id: "34.686394,135.519994:大阪空港ライブカメラ - YouTube", latitude: 34.686394, longitude: 135.519994, place: "大阪空港" },
       { pageUrl: "https://www.youtube.com/watch?v=MPVW-vMigkI", id: "34.686394,135.519994:大阪空港ライブカメラ裏 - YouTube", latitude: 34.686394, longitude: 135.519994, place: "大阪空港" },
-      { pageUrl: "https://www.kashiwaya.org/live/", id: "36.589843,138.841075:ライブカメラ | 群馬 四万温泉柏屋旅館【公式サイト】", latitude: 36.589843, longitude: 138.841075, place: "四万温泉柏屋旅館" },
+      { pageUrl: "https://www.kashiwaya.org/live/", id: "36.589843,138.841075:ライブカメラ | 群馬 四万温泉柏屋旅館【公式サイト】", latitude: 36.589843, longitude: 138.841075, place: "四万温泉柏屋旅館", hidden: false },
     ];
     for (const catalogUrl of [
       new URL("../public/catalog.json", import.meta.url),
@@ -2695,7 +2702,7 @@ describe("catalog", () => {
         latitude: 36.589843,
         longitude: 138.841075,
         place: "四万温泉柏屋旅館",
-        hidden: true,
+        hidden: false,
       },
       {
         pageUrl: "https://www.youtube.com/watch?v=0C2EK3VUdLw",
@@ -2839,7 +2846,7 @@ describe("catalog", () => {
         latitude: 36.719861,
         longitude: 139.698204,
         place: "東武日光駅",
-        hidden: true,
+        hidden: false,
       },
     ];
     for (const catalogUrl of [

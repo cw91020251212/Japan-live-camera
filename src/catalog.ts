@@ -3,6 +3,21 @@ import { shouldHide, type OfficialDoor } from "./select";
 
 export type Catalog = { cameras: Camera[]; doors: OfficialDoor[] };
 
+function youtubeId(url: string): string | null {
+  try {
+    const parsed = new URL(url);
+    const host = parsed.hostname.replace(/^www\./, "");
+    if (host === "youtube.com") {
+      if (parsed.pathname === "/watch") return parsed.searchParams.get("v");
+      if (parsed.pathname.startsWith("/embed/") || parsed.pathname.startsWith("/live/")) return parsed.pathname.split("/")[2] ?? null;
+    }
+    if (host === "youtu.be") return parsed.pathname.slice(1).split("/")[0] ?? null;
+  } catch {
+    return null;
+  }
+  return null;
+}
+
 export type CameraLocationOverride = {
   pageUrl: string;
   latitude: number;
@@ -78,10 +93,13 @@ export function withCuratedCameras(catalog: Catalog, curated: Camera[]): Catalog
     return replacement;
   });
   const seenPageUrls = new Set(cameras.map((camera) => camera.pageUrl));
+  const seenYoutubeIds = new Set(cameras.map((camera) => youtubeId(camera.pageUrl)).filter((id): id is string => Boolean(id)));
   const additions: Camera[] = [];
   for (const camera of curated) {
-    if (replacedIds.has(camera.id) || seenPageUrls.has(camera.pageUrl)) continue;
+    const videoId = youtubeId(camera.pageUrl);
+    if (replacedIds.has(camera.id) || seenPageUrls.has(camera.pageUrl) || (videoId !== null && seenYoutubeIds.has(videoId))) continue;
     seenPageUrls.add(camera.pageUrl);
+    if (videoId) seenYoutubeIds.add(videoId);
     additions.push(camera);
   }
   return { ...catalog, cameras: [...cameras, ...additions] };

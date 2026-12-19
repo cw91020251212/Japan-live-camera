@@ -49,6 +49,7 @@ describe("selection", () => {
   it("hides links that do not open", () => {
     expect(shouldHide(200)).toBe(false);
     expect(shouldHide(399)).toBe(false);
+    expect(shouldHide(429)).toBe(false);
     expect(shouldHide(404)).toBe(true);
     expect(shouldHide(0)).toBe(true);
   });

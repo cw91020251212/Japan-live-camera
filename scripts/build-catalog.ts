@@ -6,6 +6,7 @@ import type { OfficialDoor } from "../src/select";
 
 const doors = JSON.parse(readFileSync(new URL("../data/official-doors.json", import.meta.url), "utf8")) as OfficialDoor[];
 const curated = JSON.parse(readFileSync(new URL("../data/curated-cameras.json", import.meta.url), "utf8")) as Camera[];
+const liveCamJapan = JSON.parse(readFileSync(new URL("../data/livecam-japan-cameras.json", import.meta.url), "utf8")) as Camera[];
 const locationOverrides = JSON.parse(readFileSync(new URL("../data/camera-location-overrides.json", import.meta.url), "utf8")) as CameraLocationOverride[];
 const source = process.env.LIVE_CAMERA_CSV;
 const csv = source
@@ -40,7 +41,10 @@ async function checkLinks(urls: string[]): Promise<{ url: string; status: number
   return results;
 }
 
-const catalog = withCameraLocationOverrides(withCuratedCameras(buildCatalog(csv, doors), curated), locationOverrides);
+const catalog = withCameraLocationOverrides(
+  withCuratedCameras(buildCatalog(csv, doors), [...curated, ...liveCamJapan]),
+  locationOverrides,
+);
 const checked = await checkLinks([
   ...catalog.cameras.map((camera) => camera.pageUrl),
   ...catalog.doors.map((door) => door.pageUrl),
