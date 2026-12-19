@@ -7,6 +7,7 @@ const EXCLUDED_ANCESTORS = [
   '.map-cluster-preview', '.video-preview', '.yt-poster', '.featured-cover', '.featured-video', '.photo-lightbox',
 ].join(',');
 const EXCLUDED_IMAGE = '.logo,.site-logo,[class*="logo"],[class*="icon"]';
+const MAP_POPUP_PHOTO = '.ma-pin-thumbnail,.wh-popup-thumbnail,.cm-popup-thumbnail';
 const VIDEO_ALT = /youtube|影片\s*(?:封面|縮圖)|視頻\s*(?:封面|縮圖)|video\s*(?:cover|thumbnail)/i;
 const IMAGE_FILE = /\.(?:avif|bmp|gif|heic|heif|jpe?g|png|tiff?|webp)$/i;
 const zoomButtonSources = new WeakMap<HTMLButtonElement, HTMLImageElement>();
@@ -21,9 +22,10 @@ function nearestImage(target: EventTarget | null, doc: Document): HTMLImageEleme
 
 function isPhotoImage(image: HTMLImageElement, container: HTMLElement): boolean {
   if (!container.contains(image) || image.matches(EXCLUDED_IMAGE) || image.closest('summary')) return false;
+  const mapPopupPhoto = image.matches(MAP_POPUP_PHOTO) && Boolean(image.closest('.leaflet-popup'));
   // Covers embedded in a mascot story are readable story images as well as parts of play controls.
   const storyVideoCover = Boolean(image.closest('article.lg-item .lg-official-media-load .yt-poster-detail'));
-  if (image.parentElement?.closest(EXCLUDED_ANCESTORS) && !storyVideoCover) return false;
+  if (image.parentElement?.closest(EXCLUDED_ANCESTORS) && !storyVideoCover && !mapPopupPhoto) return false;
   if ((VIDEO_ALT.test(image.alt) || /video|youtube/i.test(image.className)) && !storyVideoCover) return false;
   const figure = image.closest('figure');
   const cameraCard = image.closest<HTMLElement>('article.card.image');
@@ -31,7 +33,7 @@ function isPhotoImage(image: HTMLImageElement, container: HTMLElement): boolean 
     ||image.classList.contains('portrait-photo')||image.dataset.photoLightbox==='true';
   // Most site photos carry a figure and attribution. Also cover standalone editorial
   // photos without making small thumbnails, controls, portraits-as-icons or maps clickable.
-  if (!figure && !(cameraCard && image.parentElement === cameraCard) && !declaredPhoto && !storyVideoCover) {
+  if (!figure && !(cameraCard && image.parentElement === cameraCard) && !declaredPhoto && !storyVideoCover && !mapPopupPhoto) {
     const width=Number(image.getAttribute('width'))||image.naturalWidth||image.width;
     const height=Number(image.getAttribute('height'))||image.naturalHeight||image.height;
     if (!(width>=200&&height>=120)) return false;

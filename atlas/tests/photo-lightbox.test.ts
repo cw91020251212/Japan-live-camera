@@ -92,6 +92,28 @@ describe('site-wide photo lightbox',()=>{
     }
   });
 
+  it('zooms explicitly marked photos in floating map details by mouse and keyboard, without enabling map tiles',async()=>{
+    root.innerHTML='<div class="leaflet-container"><div class="leaflet-popup"><div class="leaflet-popup-content"><img id="camera-photo" class="ma-pin-thumbnail" src="/photos/camera.webp" alt="鏡頭所在街景"><img id="map-tile" src="/photos/tile.webp" alt="地圖底圖" width="800" height="600"></div></div></div>';
+    await flushMutations();
+    const photo=root.querySelector<HTMLImageElement>('#camera-photo')!;
+    const tile=root.querySelector<HTMLImageElement>('#map-tile')!;
+    const dialog=document.querySelector<HTMLDialogElement>('.photo-lightbox')!;
+    expect(photo.getAttribute('role')).toBe('button');
+    const click=new MouseEvent('click',{bubbles:true,cancelable:true,button:0});
+    photo.dispatchEvent(click);
+    expect(click.defaultPrevented).toBe(true);
+    expect(dialog.hasAttribute('open')).toBe(true);
+    expect(dialog.querySelector<HTMLImageElement>('.photo-lightbox-image')?.alt).toBe('鏡頭所在街景');
+    dialog.querySelector<HTMLButtonElement>('.photo-lightbox-close')!.click();
+    photo.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true,cancelable:true}));
+    expect(dialog.hasAttribute('open')).toBe(true);
+    dialog.querySelector<HTMLButtonElement>('.photo-lightbox-close')!.click();
+    const tileClick=new MouseEvent('click',{bubbles:true,cancelable:true});
+    tile.dispatchEvent(tileClick);
+    expect(tileClick.defaultPrevented).toBe(false);
+    expect(dialog.hasAttribute('open')).toBe(false);
+  });
+
   it('leaves the Fuji album summary and all video posters as controls, even with a local photo',async()=>{
     root.innerHTML='<details><summary><span class="yt-poster"><img id="featured-photo" src="/photos/seasons/fuji-summer.webp" alt="山中湖夏季富士山倒影" width="640" height="360"></span>富士山專輯</summary></details><div class="yt-poster"><img id="video-poster" src="https://i.ytimg.com/vi/example/hqdefault.jpg" alt="影片封面（非即時）" width="320" height="180"></div>';
     await flushMutations();
