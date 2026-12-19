@@ -69,6 +69,15 @@ describe('Japan historical map slices and five-capitals/seven-circuits overlay',
     expect(root.querySelector<HTMLElement>('.hm-roads')?.hidden).toBe(true);
   });
 
+  it('removes the browser outline from focused SVG groups while keeping a visible shape-level keyboard focus',()=>{
+    const prefecture=root.querySelector<SVGGElement>('.hm-prefecture[data-code="28"]')!;
+    expect(prefecture.getAttribute('role')).toBe('button');
+    expect(prefecture.getAttribute('tabindex')).toBe('0');
+    const css=readFileSync('src/history-map.css','utf8');
+    expect(css).toContain('.hm-prefecture:focus{outline:none}');
+    expect(css).toContain('.hm-prefecture:focus-visible .hm-pref-shape{stroke:#a95919;stroke-width:2.5px;vector-effect:non-scaling-stroke;filter:brightness(.96)}');
+  });
+
   it('loads 68 Bakumatsu countries, 73 original 1868 features, and all 47 prefectures in each later slice',async()=>{
     await waitForLayers();
     const svg=root.querySelector<SVGSVGElement>('.hm-svg')!;

@@ -93,3 +93,7 @@
 .hm-pref-shape{fill:url(#hm-gradient-d3ded5)}
 .hm-old-boundary.is-focus{fill:url(#hm-gradient-d7653e)}
 .hm-road-key-item i{background:linear-gradient(to top right,color-mix(in srgb,var(--road-color) 78%,#000),color-mix(in srgb,var(--road-color) 82%,#fff))}
+
+/* SVG group focus can produce a huge browser outline; show keyboard focus on the actual prefecture shape instead. */
+.hm-prefecture:focus{outline:none}
+.hm-prefecture:focus-visible .hm-pref-shape{stroke:#a95919;stroke-width:2.5px;vector-effect:non-scaling-stroke;filter:brightness(.96)}
