@@ -101,6 +101,7 @@ body:has(.home-main, .place-main) {
   letter-spacing: .08em;
 }
 .edition-foot .edition-version {
+  display: inline;
   font-size: .68em;
   font-weight: 600;
   letter-spacing: .03em;
