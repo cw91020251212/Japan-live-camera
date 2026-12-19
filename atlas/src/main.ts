@@ -39,7 +39,7 @@ const placeLabel=route.kind==='place'?route.pref.zh:'';
 const indexHref=route.kind==='prefecture-map'?backToDirectory(route.pref,params):route.kind==='place'||(route.kind==='map'&&route.pref)?backToDirectory(route.pref!,params):'/';
 const byline='資料整理：<bdi lang="en" dir="ltr">Wong wai</bdi>';
 const siteFooter=`<footer class="site-foot edition-foot" aria-label="網站資訊"><div class="edition-foot-inner">
-  <div class="edition-signature"><strong class="edition-name">日本在望 V1.0</strong><p class="edition-byline">${byline}</p></div>
+  <div class="edition-signature"><strong class="edition-name">日本在望 <span class="edition-version">V1.0</span></strong><p class="edition-byline">${byline}</p></div>
   <div class="edition-sources"><small>本站整理公開鏡頭，不儲存直播影像。</small><button type="button" class="sources-trigger" aria-haspopup="dialog">資料與出處</button></div>
 </div></footer>`;
 const readingButton=`<button type="button" class="reading-trigger" aria-label="字體大小"><span class="reading-glyph" aria-hidden="true">Aa</span> ${compactHeader?'字體大小':'<span class="reading-full-label">字體大小</span><span class="reading-short-label" aria-hidden="true">字級</span>'}</button>`;

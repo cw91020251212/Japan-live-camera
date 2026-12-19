@@ -100,6 +100,12 @@ body:has(.home-main, .place-main) {
   font: 750 1.12rem/1.4 var(--serif);
   letter-spacing: .08em;
 }
+.edition-foot .edition-version {
+  font-size: .68em;
+  font-weight: 600;
+  letter-spacing: .03em;
+  white-space: nowrap;
+}
 .edition-foot .edition-byline {
   margin: 0;
   color: #b0bdc1;

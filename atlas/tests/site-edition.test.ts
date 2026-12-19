@@ -23,10 +23,11 @@ describe('website colophon', () => {
     const footer = document.querySelector('main + footer');
     expect(footer?.querySelector('.edition-byline')?.textContent).toBe('資料整理：Wong wai');
     expect(footer?.querySelector('.edition-name')?.textContent).toBe('日本在望 V1.0');
-    expect(footer?.querySelector('.edition-version')).toBeNull();
+    expect(footer?.querySelector('.edition-version')?.textContent).toBe('V1.0');
     expect(document.querySelectorAll('.edition-byline')).toHaveLength(1);
     const editionStyles = readFileSync('src/site-edition.css', 'utf8');
-    expect(editionStyles).not.toContain('.edition-foot .edition-version');
+    expect(editionStyles).toContain('.edition-foot .edition-version');
+    expect(editionStyles).toContain('font-size: .68em;');
     (footer?.querySelector<HTMLButtonElement>('.sources-trigger'))!.click();
     expect(document.querySelector<HTMLDialogElement>('.guide')?.open).toBe(true);
     expect(document.querySelector<HTMLDetailsElement>('.guide-sources')?.open).toBe(true);
