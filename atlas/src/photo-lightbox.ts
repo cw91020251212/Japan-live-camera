@@ -26,7 +26,7 @@ function isPhotoImage(image: HTMLImageElement, container: HTMLElement): boolean 
   // Covers embedded in a mascot story are readable story images as well as parts of play controls.
   const storyVideoCover = Boolean(image.closest('article.lg-item .lg-official-media-load .yt-poster-detail'));
   if (image.parentElement?.closest(EXCLUDED_ANCESTORS) && !storyVideoCover && !mapPopupPhoto) return false;
-  if ((VIDEO_ALT.test(image.alt) || /video|youtube/i.test(image.className)) && !storyVideoCover) return false;
+  if ((VIDEO_ALT.test(image.alt) || /video|youtube/i.test(image.className)) && !storyVideoCover && !mapPopupPhoto) return false;
   const figure = image.closest('figure');
   const cameraCard = image.closest<HTMLElement>('article.card.image');
   const declaredPhoto=image.classList.contains('photo')||image.classList.contains('photograph')

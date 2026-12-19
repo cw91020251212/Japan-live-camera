@@ -93,7 +93,7 @@ describe('site-wide photo lightbox',()=>{
   });
 
   it('zooms explicitly marked photos in floating map details by mouse and keyboard, without enabling map tiles',async()=>{
-    root.innerHTML='<div class="leaflet-container"><div class="leaflet-popup"><div class="leaflet-popup-content"><img id="camera-photo" class="ma-pin-thumbnail" src="/photos/camera.webp" alt="鏡頭所在街景"><img id="map-tile" src="/photos/tile.webp" alt="地圖底圖" width="800" height="600"></div></div></div>';
+    root.innerHTML='<div class="leaflet-container"><div class="leaflet-popup"><div class="leaflet-popup-content"><img id="camera-photo" class="ma-pin-thumbnail" src="/photos/camera.webp" alt="福井市 YouTube 鏡頭位置參考相片"><img id="map-tile" src="/photos/tile.webp" alt="地圖底圖" width="800" height="600"></div></div></div>';
     await flushMutations();
     const photo=root.querySelector<HTMLImageElement>('#camera-photo')!;
     const tile=root.querySelector<HTMLImageElement>('#map-tile')!;
@@ -103,7 +103,7 @@ describe('site-wide photo lightbox',()=>{
     photo.dispatchEvent(click);
     expect(click.defaultPrevented).toBe(true);
     expect(dialog.hasAttribute('open')).toBe(true);
-    expect(dialog.querySelector<HTMLImageElement>('.photo-lightbox-image')?.alt).toBe('鏡頭所在街景');
+    expect(dialog.querySelector<HTMLImageElement>('.photo-lightbox-image')?.alt).toBe('福井市 YouTube 鏡頭位置參考相片');
     dialog.querySelector<HTMLButtonElement>('.photo-lightbox-close')!.click();
     photo.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true,cancelable:true}));
     expect(dialog.hasAttribute('open')).toBe(true);
