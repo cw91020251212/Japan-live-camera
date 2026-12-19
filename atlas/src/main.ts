@@ -249,10 +249,30 @@ async function run(){
   }catch(error){console.error(error);root.innerHTML='<section class="error-block"><h1>暫時未能載入</h1><p>請確認網絡連線後再試。</p><button onclick="location.reload()">重新載入</button></section>';}
 }
 async function fetchCatalog():Promise<Catalog>{
-  const response=await fetch(`${import.meta.env.BASE_URL}catalog.json`);
-  if(!response.ok)throw Error('catalog');
-  const catalog=await response.json() as Catalog;
-  registerShareCameraIds(catalog.cameras.map(camera=>camera.id));
-  return catalog;
+  const cacheKey=`${import.meta.env.BASE_URL}catalog-cache-v1`;
+  const maxAge=10*60*1000;
+  let cached:{savedAt:number;catalog:Catalog}|null=null;
+  try{
+    const raw=sessionStorage.getItem(cacheKey);
+    if(raw)cached=JSON.parse(raw) as {savedAt:number;catalog:Catalog};
+  }catch{}
+  if(cached?.catalog&&Date.now()-cached.savedAt<maxAge){
+    registerShareCameraIds(cached.catalog.cameras.map(camera=>camera.id));
+    return cached.catalog;
+  }
+  try{
+    const response=await fetch(`${import.meta.env.BASE_URL}catalog.json`);
+    if(!response.ok)throw Error('catalog');
+    const catalog=await response.json() as Catalog;
+    try{sessionStorage.setItem(cacheKey,JSON.stringify({savedAt:Date.now(),catalog}));}catch{}
+    registerShareCameraIds(catalog.cameras.map(camera=>camera.id));
+    return catalog;
+  }catch(error){
+    if(cached?.catalog){
+      registerShareCameraIds(cached.catalog.cameras.map(camera=>camera.id));
+      return cached.catalog;
+    }
+    throw error;
+  }
 }
 void run();
