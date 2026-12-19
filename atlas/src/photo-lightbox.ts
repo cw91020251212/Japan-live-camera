@@ -23,10 +23,12 @@ function nearestImage(target: EventTarget | null, doc: Document): HTMLImageEleme
 function isPhotoImage(image: HTMLImageElement, container: HTMLElement): boolean {
   if (!container.contains(image) || image.matches(EXCLUDED_IMAGE) || image.closest('summary')) return false;
   const mapPopupPhoto = image.matches(MAP_POPUP_PHOTO) && Boolean(image.closest('.leaflet-popup'));
+  const detailPoster = Boolean(image.closest('.ma-map-poster-detail'));
+  const heritageDetailPhoto = Boolean(image.closest('.wh-detail-dialog, .wh-selection'));
   // Covers embedded in a mascot story are readable story images as well as parts of play controls.
   const storyVideoCover = Boolean(image.closest('article.lg-item .lg-official-media-load .yt-poster-detail'));
-  if (image.parentElement?.closest(EXCLUDED_ANCESTORS) && !storyVideoCover && !mapPopupPhoto) return false;
-  if ((VIDEO_ALT.test(image.alt) || /video|youtube/i.test(image.className)) && !storyVideoCover && !mapPopupPhoto) return false;
+  if (image.parentElement?.closest(EXCLUDED_ANCESTORS) && !storyVideoCover && !mapPopupPhoto && !detailPoster && !heritageDetailPhoto) return false;
+  if ((VIDEO_ALT.test(image.alt) || /video|youtube/i.test(image.className)) && !storyVideoCover && !mapPopupPhoto && !detailPoster && !heritageDetailPhoto) return false;
   const figure = image.closest('figure');
   const cameraCard = image.closest<HTMLElement>('article.card.image');
   const declaredPhoto=image.classList.contains('photo')||image.classList.contains('photograph')
@@ -209,6 +211,7 @@ export function bindPhotoLightbox(container: HTMLElement): () => void {
     if (typeof dialog.showModal === 'function') dialog.showModal(); else dialog.setAttribute('open', '');
     close.focus({ preventScroll: true });
   };
+  const isDetailImage = (source: HTMLImageElement): boolean => Boolean(source.closest('.ma-map-poster-detail, .wh-detail-dialog, .wh-selection'));
   zoomIn.addEventListener('click', () => setZoom(zoomScale * 1.5));
   zoomOut.addEventListener('click', () => setZoom(zoomScale / 1.5));
   zoomFit.addEventListener('click', resetZoom);
@@ -240,7 +243,15 @@ export function bindPhotoLightbox(container: HTMLElement): () => void {
     const zoom = target?.closest<HTMLButtonElement>('.photo-lightbox-thumbnail-zoom') ?? null;
     const source = (zoom && container.contains(zoom) ? zoomButtonSources.get(zoom) : undefined) ?? nearestImage(event.target, doc);
     if (!source || !isPhotoImage(source, container)) return;
+    if (isDetailImage(source) && (dialog.open || dialog.hasAttribute('open'))) return;
     event.preventDefault(); event.stopPropagation(); openViewer(source, zoom ?? undefined);
+  };
+  const onDoubleClick = (event: MouseEvent) => {
+    const source = nearestImage(event.target, doc);
+    if (!source || !isDetailImage(source) || !isPhotoImage(source, container)) return;
+    event.preventDefault(); event.stopPropagation();
+    if (!dialog.open && !dialog.hasAttribute('open')) openViewer(source);
+    setZoom(2, event.clientX, event.clientY);
   };
   const onKeydown = (event: KeyboardEvent) => {
     if (event.key !== 'Enter' && event.key !== ' ') return;
@@ -260,6 +271,7 @@ export function bindPhotoLightbox(container: HTMLElement): () => void {
   dialog.addEventListener('close', () => win.queueMicrotask(restoreFocus));
   dialog.addEventListener('click', event => { if (event.target === dialog) closeViewer(); });
   container.addEventListener('click', onClick, true);
+  container.addEventListener('dblclick', onDoubleClick, true);
   container.addEventListener('keydown', onKeydown, true);
   doc.addEventListener('keydown', onDocumentKeydown, true);
 
@@ -280,6 +292,7 @@ export function bindPhotoLightbox(container: HTMLElement): () => void {
   return () => {
     observer?.disconnect();
     container.removeEventListener('click', onClick, true);
+    container.removeEventListener('dblclick', onDoubleClick, true);
     container.removeEventListener('keydown', onKeydown, true);
     doc.removeEventListener('keydown', onDocumentKeydown, true);
     closeViewer(); dialog.remove();

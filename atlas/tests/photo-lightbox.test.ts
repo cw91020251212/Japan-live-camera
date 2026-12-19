@@ -157,6 +157,35 @@ describe('site-wide photo lightbox',()=>{
     expect(dialog.hasAttribute('open')).toBe(false);
   });
 
+  it('opens detailed camera posters and zooms them to 200% on double click',async()=>{
+    root.innerHTML='<figure class="ma-map-poster-detail"><span class="yt-poster"><img id="detail-poster" src="https://i.ytimg.com/vi/example/hqdefault.jpg" alt="官方影片封面（非即時）" width="480" height="360"></span><span class="ma-map-poster-label">非即時封面</span></figure>';
+    await flushMutations();
+    const poster=root.querySelector<HTMLImageElement>('#detail-poster')!;
+    const dialog=document.querySelector<HTMLDialogElement>('.photo-lightbox')!;
+    expect(poster.getAttribute('role')).toBe('button');
+    const doubleClick=new MouseEvent('dblclick',{bubbles:true,cancelable:true,button:0,clientX:240,clientY:180});
+    poster.dispatchEvent(doubleClick);
+    expect(doubleClick.defaultPrevented).toBe(true);
+    expect(dialog.hasAttribute('open')).toBe(true);
+    expect(dialog.querySelector('.photo-lightbox-zoom-status')?.textContent).toBe('200%');
+    dialog.querySelector<HTMLButtonElement>('.photo-lightbox-close')!.click();
+    expect(dialog.hasAttribute('open')).toBe(false);
+  });
+
+  it('opens photos inside the world-heritage detail dialog from a map frame',async()=>{
+    root.innerHTML='<div class="wh-map-frame"><div class="wh-detail-dialog"><div class="wh-detail-dialog-panel"><div class="wh-dialog-detail"><article class="wh-detail"><figure class="wh-photo"><img id="heritage-photo" src="/photos/heritage.webp" alt="世界遺產相片" width="1200" height="800"><figcaption>相片來源</figcaption></figure></article></div></div></div></div>';
+    await flushMutations();
+    const photo=root.querySelector<HTMLImageElement>('#heritage-photo')!;
+    const dialog=document.querySelector<HTMLDialogElement>('.photo-lightbox')!;
+    expect(photo.getAttribute('role')).toBe('button');
+    const doubleClick=new MouseEvent('dblclick',{bubbles:true,cancelable:true,button:0,clientX:400,clientY:300});
+    photo.dispatchEvent(doubleClick);
+    expect(doubleClick.defaultPrevented).toBe(true);
+    expect(dialog.hasAttribute('open')).toBe(true);
+    expect(dialog.querySelector<HTMLImageElement>('.photo-lightbox-image')?.alt).toBe('世界遺產相片');
+    expect(dialog.querySelector('.photo-lightbox-zoom-status')?.textContent).toBe('200%');
+  });
+
   it('leaves the Fuji album summary and all video posters as controls, even with a local photo',async()=>{
     root.innerHTML='<details><summary><span class="yt-poster"><img id="featured-photo" src="/photos/seasons/fuji-summer.webp" alt="山中湖夏季富士山倒影" width="640" height="360"></span>富士山專輯</summary></details><div class="yt-poster"><img id="video-poster" src="https://i.ytimg.com/vi/example/hqdefault.jpg" alt="影片封面（非即時）" width="320" height="180"></div>';
     await flushMutations();
