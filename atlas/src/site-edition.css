@@ -105,13 +105,6 @@ body:has(.home-main, .place-main) {
   color: #b0bdc1;
   font: 400 .7rem/1.6 system-ui, sans-serif;
 }
-.edition-foot .edition-version {
-  display: inline-block;
-  color: #fff9ec;
-  font: 700 .78rem/1.5 system-ui, sans-serif;
-  letter-spacing: .06em;
-  white-space: nowrap;
-}
 .edition-byline bdi, .edition-map-byline bdi { white-space: nowrap; }
 .edition-foot .edition-sources {
   display: flex;
