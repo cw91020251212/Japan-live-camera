@@ -129,6 +129,12 @@ export function bindPhotoLightbox(container: HTMLElement): () => void {
   const dialog = doc.createElement('dialog');
   dialog.className = 'photo-lightbox';
   dialog.setAttribute('aria-label', '照片全螢幕檢視');
+  const zoomControls = doc.createElement('div'); zoomControls.className = 'photo-lightbox-controls';
+  const zoomOut = doc.createElement('button'); zoomOut.type = 'button'; zoomOut.setAttribute('aria-label', '縮小照片'); zoomOut.textContent = '−';
+  const zoomStatus = doc.createElement('span'); zoomStatus.className = 'photo-lightbox-zoom-status'; zoomStatus.setAttribute('aria-live', 'polite');
+  const zoomIn = doc.createElement('button'); zoomIn.type = 'button'; zoomIn.setAttribute('aria-label', '放大照片'); zoomIn.textContent = '+';
+  const zoomFit = doc.createElement('button'); zoomFit.type = 'button'; zoomFit.className = 'photo-lightbox-fit'; zoomFit.textContent = '適合畫面';
+  zoomControls.append(zoomOut, zoomStatus, zoomIn, zoomFit);
   const close = doc.createElement('button'); close.type = 'button'; close.className = 'photo-lightbox-close';
   close.setAttribute('aria-label', '關閉照片'); close.innerHTML = '<span aria-hidden="true">×</span>';
   const figure = doc.createElement('figure'); figure.className = 'photo-lightbox-figure';
@@ -136,7 +142,32 @@ export function bindPhotoLightbox(container: HTMLElement): () => void {
   const image = doc.createElement('img'); image.className = 'photo-lightbox-image';
   image.alt = ''; image.decoding = 'async'; image.draggable = false;
   const caption = doc.createElement('figcaption'); caption.className = 'photo-lightbox-caption';
-  stage.append(image); figure.append(stage, caption); dialog.append(close, figure); doc.body.append(dialog);
+  stage.append(image); figure.append(stage, caption); dialog.append(close, zoomControls, figure); doc.body.append(dialog);
+  let zoomScale = 1, offsetX = 0, offsetY = 0;
+  let activePointer: number | null = null, dragX = 0, dragY = 0, didPan = false;
+  const renderZoom = () => {
+    image.style.transform = `translate3d(${offsetX}px, ${offsetY}px, 0) scale(${zoomScale})`;
+    image.dataset.zoomed = String(zoomScale > 1);
+    image.style.cursor = zoomScale > 1 ? (activePointer === null ? 'grab' : 'grabbing') : 'zoom-in';
+    zoomStatus.textContent = `${Math.round(zoomScale * 100)}%`;
+    const stageBox = stage.getBoundingClientRect(), imageBox = image.getBoundingClientRect();
+    const maxX = Math.max(0, (imageBox.width - stageBox.width) / 2), maxY = Math.max(0, (imageBox.height - stageBox.height) / 2);
+    offsetX = Math.max(-maxX, Math.min(maxX, offsetX)); offsetY = Math.max(-maxY, Math.min(maxY, offsetY));
+    image.style.transform = `translate3d(${offsetX}px, ${offsetY}px, 0) scale(${zoomScale})`;
+  };
+  const setZoom = (next: number, clientX?: number, clientY?: number) => {
+    const bounded = Math.max(1, Math.min(4, next));
+    if (clientX !== undefined && clientY !== undefined) {
+      const box = stage.getBoundingClientRect();
+      const x = clientX - (box.left + box.width / 2), y = clientY - (box.top + box.height / 2);
+      offsetX = x - ((x - offsetX) / zoomScale) * bounded;
+      offsetY = y - ((y - offsetY) / zoomScale) * bounded;
+    }
+    zoomScale = bounded;
+    if (zoomScale === 1) offsetX = offsetY = 0;
+    renderZoom();
+  };
+  const resetZoom = () => setZoom(1);
 
   const restoreFocus = () => {
     if (focusRestored) return;
@@ -146,6 +177,7 @@ export function bindPhotoLightbox(container: HTMLElement): () => void {
   };
   const closeViewer = () => {
     if (!dialog.open && !dialog.hasAttribute('open')) return;
+    resetZoom();
     if (typeof dialog.close === 'function') {
       dialog.close();
       win.queueMicrotask(restoreFocus);
@@ -155,22 +187,53 @@ export function bindPhotoLightbox(container: HTMLElement): () => void {
     }
   };
   const openViewer = (source: HTMLImageElement, trigger?: HTMLElement) => {
-    const src = source.currentSrc || source.src;
+    const sourceLink = source.closest<HTMLAnchorElement>('a[href]');
+    let linkedImage = '';
+    try {
+      const url = sourceLink && new URL(sourceLink.href, doc.baseURI);
+      if (url && IMAGE_FILE.test(url.pathname)) linkedImage = url.href;
+    } catch { /* Fall back to the image's original src. */ }
+    const src = linkedImage || source.src;
     if (!src) return;
     opener = trigger ?? (source.closest('a[href]') as HTMLElement | null)
       ?? (source.closest('.lg-official-media-load') as HTMLElement | null) ?? source;
     focusRestored = false;
+    resetZoom();
     image.src = src;
     image.alt = source.alt;
     caption.replaceChildren();
     const copied = copyCaption(source, doc);
-    if (copied) caption.append(copied);
-    const captionText = caption.textContent?.trim();
-    caption.hidden = !captionText && !source.alt.trim();
-    if (!captionText && source.alt.trim()) caption.textContent = source.alt;
+    const captionText = copied?.textContent?.trim() ?? '';
+    if (copied && captionText && captionText !== source.alt.trim()) caption.append(copied);
+    caption.hidden = caption.childNodes.length === 0;
     if (typeof dialog.showModal === 'function') dialog.showModal(); else dialog.setAttribute('open', '');
     close.focus({ preventScroll: true });
   };
+  zoomIn.addEventListener('click', () => setZoom(zoomScale * 1.5));
+  zoomOut.addEventListener('click', () => setZoom(zoomScale / 1.5));
+  zoomFit.addEventListener('click', resetZoom);
+  stage.addEventListener('wheel', event => {
+    event.preventDefault();
+    setZoom(zoomScale * (event.deltaY < 0 ? 1.15 : 1 / 1.15), event.clientX, event.clientY);
+  }, {passive:false});
+  stage.addEventListener('pointerdown', event => {
+    if (zoomScale <= 1) return;
+    activePointer = event.pointerId; dragX = event.clientX; dragY = event.clientY; didPan = false;
+    stage.setPointerCapture?.(event.pointerId); renderZoom(); event.preventDefault();
+  });
+  stage.addEventListener('pointermove', event => {
+    if (activePointer !== event.pointerId) return;
+    const dx = event.clientX - dragX, dy = event.clientY - dragY;
+    if (Math.abs(dx) + Math.abs(dy) > 2) didPan = true;
+    offsetX += dx; offsetY += dy; dragX = event.clientX; dragY = event.clientY; renderZoom();
+  });
+  const endPan = (event: PointerEvent) => {
+    if (activePointer !== event.pointerId) return;
+    activePointer = null; renderZoom();
+    if (stage.hasPointerCapture?.(event.pointerId)) stage.releasePointerCapture(event.pointerId);
+  };
+  stage.addEventListener('pointerup', endPan); stage.addEventListener('pointercancel', endPan);
+  image.addEventListener('click', () => { if (didPan) { didPan = false; return; } setZoom(zoomScale > 1 ? 1 : 2); });
   const onClick = (event: MouseEvent) => {
     if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     const target = event.target instanceof win.Element ? event.target : null;

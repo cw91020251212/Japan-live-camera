@@ -27,6 +27,48 @@ describe('site-wide photo lightbox',()=>{
     expect(dialog.querySelector('.photo-lightbox-close')?.getAttribute('aria-label')).toBe('關閉照片');
   });
 
+  it('zooms, pans, and resets the full-screen image while keeping the caption in its own row',async()=>{
+    root.innerHTML='<figure><img src="/photos/panorama.webp" alt="山景全景"><figcaption>攝影者署名與照片來源</figcaption></figure>';
+    await flushMutations();
+    root.querySelector<HTMLImageElement>('img')!.click();
+    const dialog=document.querySelector<HTMLDialogElement>('.photo-lightbox')!;
+    const image=dialog.querySelector<HTMLImageElement>('.photo-lightbox-image')!;
+    const stage=dialog.querySelector<HTMLElement>('.photo-lightbox-stage')!;
+    const rect=(width:number,height:number)=>({x:0,y:0,left:0,top:0,right:width,bottom:height,width,height,toJSON:()=>({})}) as DOMRect;
+    stage.getBoundingClientRect=()=>rect(800,600);
+    image.getBoundingClientRect=()=>{
+      const scale=Number(/scale\(([\d.]+)/.exec(image.style.transform)?.[1]??1);
+      return rect(600*scale,400*scale);
+    };
+    const zoomIn=dialog.querySelector<HTMLButtonElement>('[aria-label="放大照片"]')!;
+    zoomIn.click();
+    expect(dialog.querySelector('.photo-lightbox-zoom-status')?.textContent).toBe('150%');
+    const pointer=(type:string,x:number,y:number)=>{
+      const event=new Event(type,{bubbles:true,cancelable:true});
+      Object.defineProperties(event,{pointerId:{value:1},clientX:{value:x},clientY:{value:y}});
+      return event;
+    };
+    stage.dispatchEvent(pointer('pointerdown',400,300));
+    stage.dispatchEvent(pointer('pointermove',500,300));
+    stage.dispatchEvent(pointer('pointerup',500,300));
+    expect(image.style.transform).toContain('translate3d(50px, 0px, 0)');
+    const wheel=new WheelEvent('wheel',{bubbles:true,cancelable:true,deltaY:-100,clientX:400,clientY:300});
+    stage.dispatchEvent(wheel);
+    expect(wheel.defaultPrevented).toBe(true);
+    expect(dialog.querySelector('.photo-lightbox-zoom-status')?.textContent).toBe('173%');
+    dialog.querySelector<HTMLButtonElement>('.photo-lightbox-fit')!.click();
+    expect(dialog.querySelector('.photo-lightbox-zoom-status')?.textContent).toBe('100%');
+    expect(image.style.transform).toContain('scale(1)');
+    expect(dialog.querySelector('.photo-lightbox-caption')?.textContent).toContain('攝影者署名');
+  });
+
+  it('uses a linked full-size image instead of the inline thumbnail when available',async()=>{
+    root.innerHTML='<figure><a href="/photos/full.webp"><img src="/photos/thumb.webp" alt="高畫質相片"></a></figure>';
+    await flushMutations();
+    root.querySelector<HTMLImageElement>('img')!.click();
+    expect(document.querySelector<HTMLImageElement>('.photo-lightbox-image')?.src).toBe(new URL('/photos/full.webp',location.href).href);
+  });
+
   it('opens externally linked photographs while retaining the source link and modified-click behavior',async()=>{
     root.innerHTML='<figure><a href="https://commons.wikimedia.org/wiki/File:Example.jpg" aria-label="到來源頁"><img src="/photos/example.jpg" alt="城堡肖像"></a><figcaption>城堡肖像照片</figcaption></figure>';
     await flushMutations();
@@ -104,6 +146,7 @@ describe('site-wide photo lightbox',()=>{
     expect(click.defaultPrevented).toBe(true);
     expect(dialog.hasAttribute('open')).toBe(true);
     expect(dialog.querySelector<HTMLImageElement>('.photo-lightbox-image')?.alt).toBe('福井市 YouTube 鏡頭位置參考相片');
+    expect(dialog.querySelector<HTMLElement>('.photo-lightbox-caption')?.hidden).toBe(true);
     dialog.querySelector<HTMLButtonElement>('.photo-lightbox-close')!.click();
     photo.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true,cancelable:true}));
     expect(dialog.hasAttribute('open')).toBe(true);
