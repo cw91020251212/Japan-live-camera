@@ -14,5 +14,7 @@
 .photo-lightbox-caption p{margin:.3rem 0}
 html body .photo-lightbox .photo-lightbox-caption a{color:#f2cd86;text-decoration:underline;text-underline-offset:.16em}
 .photo-lightbox-source{margin-top:.4rem;font-weight:700}
+.photo-lightbox-thumbnail-zoom{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;margin:.35rem 0;padding:.35rem .7rem;border:1px solid #64766c;border-radius:.3rem;background:#fffefa;color:#294435;font:inherit;text-decoration:underline;text-underline-offset:.15em;cursor:zoom-in;touch-action:manipulation}
+.photo-lightbox-thumbnail-zoom:focus-visible{outline:3px solid #145c80;outline-offset:3px}
 @media(max-width:600px){.photo-lightbox-figure{padding-left:max(8px,env(safe-area-inset-left,0px));padding-right:max(8px,env(safe-area-inset-right,0px));padding-bottom:max(8px,env(safe-area-inset-bottom,0px))}.photo-lightbox-caption{font-size:.94rem;line-height:1.55;padding:9px 8px;max-height:24dvh}}
 @media(prefers-reduced-motion:reduce){.photo-lightbox,.photo-lightbox *{scroll-behavior:auto!important}}

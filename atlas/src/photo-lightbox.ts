@@ -9,6 +9,7 @@ const EXCLUDED_ANCESTORS = [
 const EXCLUDED_IMAGE = '.logo,.site-logo,[class*="logo"],[class*="icon"]';
 const VIDEO_ALT = /youtube|影片\s*(?:封面|縮圖)|視頻\s*(?:封面|縮圖)|video\s*(?:cover|thumbnail)/i;
 const IMAGE_FILE = /\.(?:avif|bmp|gif|heic|heif|jpe?g|png|tiff?|webp)$/i;
+const zoomButtonSources = new WeakMap<HTMLButtonElement, HTMLImageElement>();
 
 function nearestImage(target: EventTarget | null, doc: Document): HTMLImageElement | null {
   const win = doc.defaultView;
@@ -20,15 +21,17 @@ function nearestImage(target: EventTarget | null, doc: Document): HTMLImageEleme
 
 function isPhotoImage(image: HTMLImageElement, container: HTMLElement): boolean {
   if (!container.contains(image) || image.matches(EXCLUDED_IMAGE) || image.closest('summary')) return false;
-  if (image.parentElement?.closest(EXCLUDED_ANCESTORS)) return false;
-  if (VIDEO_ALT.test(image.alt) || /video|youtube/i.test(image.className)) return false;
+  // Covers embedded in a mascot story are readable story images as well as parts of play controls.
+  const storyVideoCover = Boolean(image.closest('article.lg-item .lg-official-media-load .yt-poster-detail'));
+  if (image.parentElement?.closest(EXCLUDED_ANCESTORS) && !storyVideoCover) return false;
+  if ((VIDEO_ALT.test(image.alt) || /video|youtube/i.test(image.className)) && !storyVideoCover) return false;
   const figure = image.closest('figure');
   const cameraCard = image.closest<HTMLElement>('article.card.image');
   const declaredPhoto=image.classList.contains('photo')||image.classList.contains('photograph')
     ||image.classList.contains('portrait-photo')||image.dataset.photoLightbox==='true';
   // Most site photos carry a figure and attribution. Also cover standalone editorial
   // photos without making small thumbnails, controls, portraits-as-icons or maps clickable.
-  if (!figure && !(cameraCard && image.parentElement === cameraCard) && !declaredPhoto) {
+  if (!figure && !(cameraCard && image.parentElement === cameraCard) && !declaredPhoto && !storyVideoCover) {
     const width=Number(image.getAttribute('width'))||image.naturalWidth||image.width;
     const height=Number(image.getAttribute('height'))||image.naturalHeight||image.height;
     if (!(width>=200&&height>=120)) return false;
@@ -56,6 +59,18 @@ function prepareImage(image: HTMLImageElement, container: HTMLElement): void {
   if (!isPhotoImage(image, container) || image.dataset.photoLightboxReady === 'true') return;
   image.dataset.photoLightboxReady = 'true';
   image.classList.add('photo-lightbox-trigger');
+  const storyVideoCover = image.closest('article.lg-item .lg-official-media-load .yt-poster-detail');
+  if (storyVideoCover) {
+    const playControl = image.closest<HTMLButtonElement>('.lg-official-media-load');
+    if (playControl && !playControl.nextElementSibling?.matches('.photo-lightbox-thumbnail-zoom')) {
+      const zoom = container.ownerDocument.createElement('button');
+      zoom.type = 'button'; zoom.className = 'photo-lightbox-thumbnail-zoom';
+      zoom.textContent = '放大封面'; zoom.setAttribute('aria-label', readablePhotoLabel(image));
+      playControl.after(zoom); zoomButtonSources.set(zoom, image);
+    }
+    // The image remains inside the play button; the adjacent button gives keyboard users zoom access.
+    return;
+  }
   // Photo source anchors now open the viewer, with the source URL retained in the caption.
   const sourceLink = image.closest<HTMLAnchorElement>('a[href]');
   if (sourceLink) {
@@ -137,10 +152,11 @@ export function bindPhotoLightbox(container: HTMLElement): () => void {
       restoreFocus();
     }
   };
-  const openViewer = (source: HTMLImageElement) => {
+  const openViewer = (source: HTMLImageElement, trigger?: HTMLElement) => {
     const src = source.currentSrc || source.src;
     if (!src) return;
-    opener = (source.closest('a[href]') as HTMLElement | null) ?? source;
+    opener = trigger ?? (source.closest('a[href]') as HTMLElement | null)
+      ?? (source.closest('.lg-official-media-load') as HTMLElement | null) ?? source;
     focusRestored = false;
     image.src = src;
     image.alt = source.alt;
@@ -155,15 +171,19 @@ export function bindPhotoLightbox(container: HTMLElement): () => void {
   };
   const onClick = (event: MouseEvent) => {
     if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    const source = nearestImage(event.target, doc);
+    const target = event.target instanceof win.Element ? event.target : null;
+    const zoom = target?.closest<HTMLButtonElement>('.photo-lightbox-thumbnail-zoom') ?? null;
+    const source = (zoom && container.contains(zoom) ? zoomButtonSources.get(zoom) : undefined) ?? nearestImage(event.target, doc);
     if (!source || !isPhotoImage(source, container)) return;
-    event.preventDefault(); event.stopPropagation(); openViewer(source);
+    event.preventDefault(); event.stopPropagation(); openViewer(source, zoom ?? undefined);
   };
   const onKeydown = (event: KeyboardEvent) => {
     if (event.key !== 'Enter' && event.key !== ' ') return;
-    const source = nearestImage(event.target, doc);
+    const target = event.target instanceof win.Element ? event.target : null;
+    const zoom = target?.closest<HTMLButtonElement>('.photo-lightbox-thumbnail-zoom') ?? null;
+    const source = (zoom && container.contains(zoom) ? zoomButtonSources.get(zoom) : undefined) ?? nearestImage(event.target, doc);
     if (!source || !isPhotoImage(source, container)) return;
-    event.preventDefault(); event.stopPropagation(); openViewer(source);
+    event.preventDefault(); event.stopPropagation(); openViewer(source, zoom ?? undefined);
   };
   const onDocumentKeydown = (event: KeyboardEvent) => {
     if (event.key === 'Escape' && (dialog.open || dialog.hasAttribute('open'))) {

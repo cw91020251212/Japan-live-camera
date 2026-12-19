@@ -15,4 +15,9 @@ describe('photo lightbox presentation',()=>{
     expect(css).toContain('.photo-lightbox-caption');
     expect(css).toContain('safe-area-inset-top');
   });
+  it('gives the story-cover zoom control a touch-sized target and visible keyboard focus',()=>{
+    expect(css).toContain('.photo-lightbox-thumbnail-zoom');
+    expect(css).toContain('min-width:44px;min-height:44px');
+    expect(css).toContain('.photo-lightbox-thumbnail-zoom:focus-visible');
+  });
 });

@@ -105,6 +105,36 @@ describe('site-wide photo lightbox',()=>{
     expect(poster.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true}))).toBe(true);
   });
 
+  it('zooms official story video covers by image tap or keyboard button without breaking playback',async()=>{
+    root.innerHTML='<article class="lg-item"><button class="lg-official-media-load" type="button"><span class="yt-poster-detail"><img id="story-cover" src="/photos/story-cover.jpg" alt="官方影片封面" width="640" height="360"></span><span class="play-label">播放影片</span></button></article>';
+    await flushMutations();
+    const play=root.querySelector<HTMLButtonElement>('.lg-official-media-load')!;
+    const cover=root.querySelector<HTMLImageElement>('#story-cover')!;
+    const zoom=root.querySelector<HTMLButtonElement>('.photo-lightbox-thumbnail-zoom')!;
+    let plays=0;play.addEventListener('click',()=>plays++);
+
+    const tap=new MouseEvent('click',{bubbles:true,cancelable:true});cover.dispatchEvent(tap);
+    const dialog=document.querySelector<HTMLDialogElement>('.photo-lightbox')!;
+    expect(tap.defaultPrevented).toBe(true);
+    expect(dialog.hasAttribute('open')).toBe(true);
+    expect(dialog.querySelector<HTMLImageElement>('.photo-lightbox-image')?.src).toBe(cover.src);
+    expect(plays).toBe(0);
+    dialog.querySelector<HTMLButtonElement>('.photo-lightbox-close')!.click();
+    expect(document.activeElement).toBe(play);
+
+    zoom.focus();
+    zoom.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true,cancelable:true}));
+    expect(dialog.hasAttribute('open')).toBe(true);
+    expect(plays).toBe(0);
+    dialog.querySelector<HTMLButtonElement>('.photo-lightbox-close')!.click();
+    expect(document.activeElement).toBe(zoom);
+
+    const playbackClick=new MouseEvent('click',{bubbles:true,cancelable:true});
+    play.querySelector<HTMLElement>('.play-label')!.dispatchEvent(playbackClick);
+    expect(playbackClick.defaultPrevented).toBe(false);
+    expect(plays).toBe(1);
+  });
+
   it('leaves logos, maps, video previews, controls, and ordinary page links alone',()=>{
     root.innerHTML='<header class="site-header"><figure><img id="logo" src="/photos/logo.png" alt="標誌"></figure></header><a class="brand" href="/"><img id="brand-mark" src="/photos/brand.png" alt=""></a><img id="inline-icon" class="location-icon" width="800" height="600" src="/photos/icon.webp" alt="圖示"><div class="leaflet-container"><figure><img id="map" src="/photos/tile.jpg" alt="地圖"></figure></div><a class="video-preview" href="#youtube"><img id="video" src="/photos/video.jpg" alt="影片縮圖"></a><figure><a href="#places"><img id="navigation" src="/photos/shizuoka.jpg" alt="靜岡"></a></figure><button><figure><img id="control" src="/photos/control.png" alt="按鈕圖示"></figure></button>';
     for(const id of ['logo','brand-mark','inline-icon','map','video','navigation','control']){
