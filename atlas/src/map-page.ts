@@ -1,7 +1,6 @@
 import { homeContentSearchHref } from "./travel-anchor";
 import L from "leaflet";
 import { officialWatchUrl, prefersOfficialYoutube, youtubeChoice } from "./youtube-preference";
-import { createYoutubePoster, youtubePosterUrl } from "./youtube-poster";
 import { sourceMode, setSourceMode, lastFilters, setFilters, rememberMap, getLargeMapLabels, saveLargeMapLabels } from "./memory";
 // @ts-ignore Stylesheets are resolved by the project's browser bundler.
 import "leaflet/dist/leaflet.css";
@@ -126,22 +125,41 @@ function button(text: string, className = "ma-button"): HTMLButtonElement {
   return element;
 }
 function mapPoster(camera: Camera, context: "list" | "detail"): HTMLElement | null {
-  const poster = createYoutubePoster(camera, context);
-  if (!poster) return null;
+  if (camera.hidden || camera.kind !== "video") return null;
   const wrap = el("span", `ma-map-poster ma-map-poster-${context}`);
-  wrap.append(poster, el("span", "ma-map-poster-label", "YouTube 影片封面 · 非即時畫面"));
+  const placeholder = el("span", `yt-poster yt-poster-${context}`);
+  wrap.append(placeholder, el("span", "ma-map-poster-label", "YouTube 影片封面 · 非即時畫面"));
+  // The publisher-poster inventory and its rendering code are only needed after
+  // someone opens a camera card or search list, not while the map first mounts.
+  void import("./youtube-poster").then(({ createYoutubePoster }) => {
+    if (!wrap.isConnected) return;
+    const poster = createYoutubePoster(camera, context);
+    if (!poster) {
+      wrap.remove();
+      wrap.dispatchEvent(new Event("youtube-poster-unavailable"));
+      return;
+    }
+    poster.addEventListener("youtube-poster-unavailable", () => {
+      wrap.dispatchEvent(new Event("youtube-poster-unavailable"));
+    }, { once: true });
+    wrap.replaceChild(poster, placeholder);
+  }).catch(() => {
+    wrap.remove();
+    wrap.dispatchEvent(new Event("youtube-poster-unavailable"));
+  });
   return wrap;
 }
-function cameraPopupThumbnail(camera: Camera): { src: string; alt: string } | null {
+function cameraPopupThumbnail(camera: Camera): { src: string; alt: string; needsYoutubePoster?: boolean } | null {
   const scene = cameraScenePhotoFor(camera);
   if (scene) return {
     src: `${import.meta.env.BASE_URL}photos/camera-scenes/${scene.file}`,
     alt: `${camera.name}：${scene.caption}（參考相片，非即時畫面）`,
   };
-  const posterUrl = youtubePosterUrl(camera, "list");
-  if (posterUrl) return { src: posterUrl, alt: `${camera.name}：YouTube 影片封面（非即時畫面）` };
   const media = mediaFor(camera);
-  return media?.kind === "image" ? { src: media.url, alt: `${camera.name}：來源圖片（非即時畫面）` } : null;
+  if (media?.kind === "image") return { src: media.url, alt: `${camera.name}：來源圖片（非即時畫面）` };
+  return camera.kind === "video"
+    ? { src: "", alt: `${camera.name}：YouTube 影片封面（非即時畫面）`, needsYoutubePoster: true }
+    : null;
 }
 function externalLink(label: string, value: string | null): HTMLElement {
   const href = safeExternalUrl(value);
@@ -843,8 +861,12 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
     const heading=el('div','ma-pin-heading'),copy=el('div','ma-pin-heading-copy');
     if(thumbnail){
       heading.classList.add('has-thumbnail');
-      const image=el('img','ma-pin-thumbnail');image.src=thumbnail.src;image.alt=thumbnail.alt;image.width=56;image.height=42;image.loading='lazy';image.decoding='async';image.referrerPolicy='no-referrer';
+      const image=el('img','ma-pin-thumbnail');if(thumbnail.src)image.src=thumbnail.src;image.alt=thumbnail.alt;image.width=56;image.height=42;image.loading='lazy';image.decoding='async';image.referrerPolicy='no-referrer';
       image.addEventListener('error',()=>{image.remove();heading.classList.remove('has-thumbnail');},{once:true});heading.append(image);
+      if(thumbnail.needsYoutubePoster)void import('./youtube-poster').then(({youtubePosterUrl})=>{
+        if(!image.isConnected)return;
+        const src=youtubePosterUrl(camera,'list');if(src)image.src=src;else{image.remove();heading.classList.remove('has-thumbnail');}
+      }).catch(()=>{image.remove();heading.classList.remove('has-thumbnail');});
     }
     copy.append(el('h3','ma-pin-place',camera.place||camera.name));
     if(camera.name!==camera.place)copy.append(el('p','ma-pin-camera-name',camera.name));
@@ -1031,7 +1053,7 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
         label.textContent = "非即時封面";
         label.append(el("span", "ma-priority-sr-only", "YouTube 影片封面 · 非即時畫面"));
       }
-      poster?.querySelector('.yt-poster')?.addEventListener('youtube-poster-unavailable', () => {
+      poster?.addEventListener('youtube-poster-unavailable', () => {
         if (alive && selected?.id === camera.id && showScene()) poster.hidden = true;
       }, { once: true });
       return poster;
@@ -1224,7 +1246,7 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
         item.setAttribute("aria-pressed", String(selected?.id === camera.id));
         item.setAttribute("aria-label", label);
         item.title = `${camera.name} · ${camera.provider.trim() || "來源機構未標示"}`;
-        const poster = mapPoster(camera, "list");
+        let poster: HTMLElement | null = null;
         const showScene = () => {
           const scene = createCameraScenePhoto(camera);
           if (!scene) return;
@@ -1234,10 +1256,11 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
           poster?.remove();
           item.setAttribute("aria-label", label);
         };
+        poster = mapPoster(camera, "list");
         if (poster) {
           item.append(poster);
           item.setAttribute("aria-label", `${item.getAttribute("aria-label")}；YouTube 影片封面，非即時畫面`);
-          poster.querySelector('.yt-poster')?.addEventListener('youtube-poster-unavailable', showScene, { once: true });
+          poster.addEventListener('youtube-poster-unavailable', showScene, { once: true });
         } else showScene();
         const text = el("span", "ma-result-text");
         text.append(el("span", "ma-result-place", `#${number} · ${camera.place || camera.name}`));

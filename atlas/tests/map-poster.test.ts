@@ -58,12 +58,14 @@ describe("map YouTube poster integration", () => {
     expect(window.open).not.toHaveBeenCalled();
   });
 
-  it("puts each genuine YouTube poster inside the existing selection button, never on other cameras", () => {
+  it("puts each genuine YouTube poster inside the existing selection button, never on other cameras", async () => {
     const create = vi.spyOn(posters, "createYoutubePoster");
     mountMap(root, catalog, "kanto", null);
     click(".ma-list-toggle");
     const rows = root.querySelectorAll<HTMLButtonElement>(".ma-result-button");
     expect(rows).toHaveLength(5);
+    await vi.waitFor(() => expect(rows[0].querySelector(".ma-map-poster-list img")).not.toBeNull());
+    await vi.waitFor(() => expect(rows[1].querySelector(".ma-map-poster-list img")).not.toBeNull());
     for (const index of [0, 1]) {
       expect(rows[index].querySelector(".ma-map-poster-list img")).not.toBeNull();
       expect(rows[index].textContent).toContain("YouTube 影片封面 · 非即時畫面");
@@ -71,6 +73,7 @@ describe("map YouTube poster integration", () => {
     }
     expect(rows[0].querySelector<HTMLImageElement>("img")!.src).toBe("https://i.ytimg.com/vi/Abcdefgh_-1/mqdefault.jpg");
     expect(rows[1].querySelector<HTMLImageElement>("img")!.src).toBe("https://i.ytimg.com/vi/123456789_0/mqdefault.jpg");
+    await vi.waitFor(() => expect(rows[4].querySelector(".ma-map-poster")).toBeNull());
     for (const index of [2, 3, 4]) expect(rows[index].querySelector(".ma-map-poster, img")).toBeNull();
     expect(create).toHaveBeenCalledWith(video, "list");
     expect(create).toHaveBeenCalledWith(second, "list");
@@ -79,13 +82,14 @@ describe("map YouTube poster integration", () => {
     expect(root.querySelector(".ma-search-results")!.children).toHaveLength(0);
   });
 
-  it("shows a poster on an explicit load button and only creates the existing inline player after clicking", () => {
+  it("shows a poster on an explicit load button and only creates the existing inline player after clicking", async () => {
     const create = vi.spyOn(posters, "createYoutubePoster");
     mountMap(root, catalog, "kanto", video.id);
     const load = root.querySelector<HTMLButtonElement>("button.ma-load-media")!;
     expect(load.type).toBe("button");
     expect(load.textContent).toContain("開啟播放器");
     expect(load.textContent).toContain("載入 YouTube 畫面");
+    await vi.waitFor(() => expect(load.querySelector(".ma-map-poster-detail img")).not.toBeNull());
     expect(load.querySelector(".ma-map-poster-detail img")).not.toBeNull();
     expect(load.querySelector<HTMLImageElement>("img")!.src).toBe("https://i.ytimg.com/vi/Abcdefgh_-1/hqdefault.jpg");
     expect(load.textContent).toContain("YouTube 影片封面 · 非即時畫面");
@@ -102,9 +106,10 @@ describe("map YouTube poster integration", () => {
     expect(root.querySelector("iframe")).toBeNull();
   });
 
-  it("keeps the explicit player action usable when the shared poster falls back", () => {
+  it("keeps the explicit player action usable when the shared poster falls back", async () => {
     mountMap(root, catalog, "kanto", video.id);
     const load = root.querySelector<HTMLButtonElement>("button.ma-load-media")!;
+    await vi.waitFor(() => expect(load.querySelector("img")).not.toBeNull());
     const image = load.querySelector<HTMLImageElement>("img")!;
     image.dispatchEvent(new Event("error"));
     image.dispatchEvent(new Event("error"));
@@ -116,13 +121,14 @@ describe("map YouTube poster integration", () => {
     expect(root.querySelector<HTMLIFrameElement>("iframe")!.src).toContain("/embed/Abcdefgh_-1?autoplay=0");
   });
 
-  it("uses the current video's normal official watch anchor for the remembered mode, without nested controls or autoplay", () => {
+  it("uses the current video's normal official watch anchor for the remembered mode, without nested controls or autoplay", async () => {
     rememberOfficialYoutube(true);
     mountMap(root, catalog, "kanto", second.id);
     const watch = root.querySelector<HTMLAnchorElement>("a.ma-yt-direct")!;
     expect(watch.href).toBe("https://www.youtube.com/watch?v=123456789_0");
     expect(watch.target).toBe("_blank");
     expect(watch.rel).toContain("noopener");
+    await vi.waitFor(() => expect(watch.querySelector(".ma-map-poster-detail img")).not.toBeNull());
     expect(watch.querySelector(".ma-map-poster-detail img")).not.toBeNull();
     expect(watch.querySelector<HTMLImageElement>("img")!.src).toBe("https://i.ytimg.com/vi/123456789_0/hqdefault.jpg");
     expect(watch.textContent).toContain("YouTube 影片封面 · 非即時畫面");
@@ -133,13 +139,15 @@ describe("map YouTube poster integration", () => {
     expect(root.querySelector(".ma-card-links a")).not.toBeNull();
     click(".ma-yt-reset");
     expect(root.querySelector("a.ma-yt-direct")).toBeNull();
+    await vi.waitFor(() => expect(root.querySelector(".ma-load-media .ma-map-poster-detail img")).not.toBeNull());
     expect(root.querySelector(".ma-load-media .ma-map-poster-detail img")).not.toBeNull();
     expect(root.querySelector("iframe")).toBeNull();
   });
 
-  it("does not attach a made-up poster or change opt-in media for images, links, or invalid video URLs", () => {
+  it("does not attach a made-up poster or change opt-in media for images, links, or invalid video URLs", async () => {
     for (const camera of [photo, link, invalid]) {
       mountMap(root, catalog, "kanto", camera.id);
+      await vi.waitFor(() => expect(root.querySelector(".ma-map-poster")).toBeNull());
       expect(root.querySelector(".ma-map-poster")).toBeNull();
       expect(root.querySelector(".ma-source-image")).toBeNull();
       expect(root.querySelector("iframe")).toBeNull();
