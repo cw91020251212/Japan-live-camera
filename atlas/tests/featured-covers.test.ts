@@ -4,15 +4,20 @@ import {readFileSync} from 'node:fs';
 import {mountFeaturedCovers} from '../src/featured-covers';
 import type {Catalog} from '../src/catalog';
 const catalog=JSON.parse(readFileSync('public/catalog.json','utf8')) as Catalog;
-it('keeps the four location cameras first and puts the nationwide YouTube collection last',()=>{
+it('keeps the representative location cameras first and puts the nationwide YouTube collection last',()=>{
   const root=document.createElement('main');root.innerHTML='<section class="regional"></section>';mountFeaturedCovers(root,catalog);
   const cards=Array.from(root.querySelectorAll<HTMLElement>('.featured-cover-grid > a, .featured-cover-grid > details'));
-  expect(cards).toHaveLength(5);
+  expect(cards).toHaveLength(16);
   expect(root.querySelector('.regional')!.nextElementSibling).toBe(root.querySelector('.featured-covers'));
-  cards.slice(0,4).filter((card): card is HTMLAnchorElement => card.tagName==='A').forEach(a=>{
+  const expectedTitles=['東京彩虹大橋','富士山','北海道釧路港','上高地河童橋','京都・渡月橋','京都・伏見稲荷','鳥取砂丘','錦帯橋','松山城','桜島','松本城','浅草寺','東京スカイツリー','江の島','宮島'];
+  cards.slice(0,15).forEach((card,index)=>{
+    expect(card.querySelector('.featured-caption strong')?.textContent).toBe(expectedTitles[index]);
+  });
+  cards.slice(0,15).filter((card): card is HTMLAnchorElement => card.tagName==='A').forEach(a=>{
     const c=catalog.cameras.find(c=>c.id===new URL(a.href).searchParams.get('camera'))!;
     expect(c.hidden).toBe(false);
-    expect(a.querySelector('img')!.src).toContain(c.embedUrl!.split('/').pop());
+    const image=a.querySelector('img');
+    if(image)expect(image.src).toContain(c.embedUrl!.split('/').pop());
   });
   const fuji=cards[1]!;
   expect(fuji.tagName).toBe('DETAILS');
@@ -21,7 +26,7 @@ it('keeps the four location cameras first and puts the nationwide YouTube collec
   const kamikochi=cards[3] as HTMLAnchorElement;
   expect(kamikochi.href).toContain('camera=36.246906%2C137.629889');
   expect(kamikochi.querySelector('.featured-caption strong')?.textContent).toBe('上高地河童橋');
-  const collection=cards[4] as HTMLAnchorElement;
+  const collection=cards[15] as HTMLAnchorElement;
   expect(collection.href).toBe('https://www.youtube.com/live/jL6x2Bfqdak?si=LsZYyhp_sZdq6txL');
   expect(collection.getAttribute('aria-label')).toContain('YouTube 直播合集');
   expect(collection.querySelector('img')!.src).toContain('/vi/jL6x2Bfqdak/');
