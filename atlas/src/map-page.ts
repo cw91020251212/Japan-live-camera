@@ -14,7 +14,7 @@ import { backToPlace } from "./directory-context";
 import type { Catalog } from "./catalog";
 import type { Camera, Category } from "./classify";
 import type { OfficialDoor } from "./select";
-import { JAPAN_BOUNDS, REGIONS, regionBounds, type RegionId, type Prefecture } from "./regions";
+import { JAPAN_BOUNDS, PREFECTURES, REGIONS, regionBounds, type RegionId, type Prefecture } from "./regions";
 import { watchCameraDetail } from "./camera-detail";
 import { mountCameraBasemap } from "./camera-basemap";
 import { bindAtlasFullscreen } from "./atlas-fullscreen";
@@ -1476,7 +1476,19 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
       }
     });
     fitArea();
-    basemap = mountCameraBasemap(map, pref?.code, largeLabels, {streetTiles:true});
+    basemap = mountCameraBasemap(map, pref?.code, largeLabels, {
+      streetTiles:true,
+      onPrefectureClick: pref ? undefined : code => {
+        const next = PREFECTURES.find(item => item.code === code);
+        if (!next || next.regionId !== region) return;
+        const firstCamera = catalog.cameras.find(camera => !camera.hidden
+          && camera.prefectureJa === next.ja && camera.regionId === next.regionId
+          && isMappableCamera(camera));
+        const url = new URL(mapRouteHref(region, next), window.location.origin);
+        if (firstCamera) url.searchParams.set("camera", firstCamera.id);
+        window.location.assign(url.href);
+      },
+    });
     stopMapFullscreen=bindAtlasFullscreen(mapStage,mapFullscreen,()=>map?.invalidateSize({pan:false}),()=>{});
     stopCameraDetail = watchCameraDetail(map, pref?.code, basemap.setContextGeometry);
     scheduleBoundaryLoad();

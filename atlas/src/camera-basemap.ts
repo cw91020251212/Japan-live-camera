@@ -14,7 +14,10 @@ export type CameraBasemap = {
   refreshLabels():void;
   destroy():void;
 };
-export type CameraBasemapOptions = {streetTiles?:boolean};
+export type CameraBasemapOptions = {
+  streetTiles?:boolean;
+  onPrefectureClick?: (code:string)=>void;
+};
 type LandProperties = {code:string; anchor:[number,number]; clearM:number; color:number};
 type Rect = {left:number; top:number; right:number; bottom:number};
 const geographyPane = 'cameraGeography';
@@ -75,7 +78,7 @@ export function mountCameraBasemap(map:L.Map,selectedCode:string|undefined,large
     const pane = existing ?? map.createPane(name);
     if(!existing)ownPanes.push(pane);
     pane.style.zIndex=String(z);
-    pane.style.pointerEvents='none';
+    pane.style.pointerEvents=name===geographyPane && options.onPrefectureClick ? 'auto' : 'none';
     if(name===geographyPane)pane.setAttribute('aria-hidden','true');
   }
   const renderer = L.svg({pane:geographyPane,padding:.5});
@@ -85,18 +88,24 @@ export function mountCameraBasemap(map:L.Map,selectedCode:string|undefined,large
   const styleFor = (feature: Feature<Geometry,LandProperties>|undefined): L.PathOptions => {
     const properties = feature?.properties as LandProperties;
     const selected = properties.code===selectedCode;
-    return {className:`ma-camera-land${selected?' is-selected':''}`,interactive:false,
+    return {className:`ma-camera-land${selected?' is-selected':''}${options.onPrefectureClick?' is-interactive':''}`,interactive:Boolean(options.onPrefectureClick),
       color:selected?'#006d72':'#000000', weight:selected?2.75:0.4,opacity:1,
       fillColor:selected?gradientFill(properties.color):selectedCode?'#fcfcf8':gradientFill(properties.color),
       fillOpacity:mapStyle==='prefectures'?1:0,lineCap:'round',lineJoin:'round'};
   };
   const geography = L.geoJSON(collection,{
-    pane:geographyPane,renderer,interactive:false,bubblingMouseEvents:false,smoothFactor:0.5,
+    pane:geographyPane,renderer,interactive:Boolean(options.onPrefectureClick),bubblingMouseEvents:false,smoothFactor:0.5,
     style:styleFor,
     onEachFeature:(feature,layer)=>{
       if(feature.properties.code===selectedCode)selectedShapes.push(layer as L.Path);
       const shape=layer as L.Polygon;
       contextShapes.set(feature.properties.code,{shape,original:shape.getLatLngs()});
+      if(options.onPrefectureClick){
+        shape.on('click',event=>{
+          L.DomEvent.stopPropagation(event);
+          options.onPrefectureClick?.(feature.properties.code);
+        });
+      }
     },
   } as L.GeoJSONOptions<LandProperties> & L.PolylineOptions).addTo(map);
   const firstGeography=geography.getLayers().find(layer => (layer as L.Path).getElement?.()) as L.Path|undefined;

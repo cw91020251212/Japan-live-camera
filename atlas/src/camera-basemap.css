@@ -2,11 +2,13 @@
 .leaflet-container.ma-camera-basemap { background: #e2f0f5; }
 .ma-openfreemap-basemap{position:absolute;inset:0;overflow:hidden;background:#f2f3f0;pointer-events:none}
 .ma-openfreemap-basemap .maplibregl-canvas{position:absolute!important;inset:0;width:100%!important;height:100%!important}
-.ma-camera-basemap .leaflet-cameraGeography-pane,
 .ma-camera-basemap .leaflet-cameraGeographyNames-pane,
-.ma-camera-basemap .ma-camera-land,
 .ma-camera-basemap .ma-prefecture-labels,
 .ma-camera-basemap .ma-prefecture-label { pointer-events: none !important; }
+.ma-camera-basemap .ma-camera-land.is-interactive {
+  pointer-events: visiblePainted !important;
+  cursor: pointer;
+}
 .ma-prefecture-labels { position: absolute; left: 0; top: 0; }
 .ma-prefecture-label {
   position: absolute;
