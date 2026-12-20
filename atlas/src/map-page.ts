@@ -271,8 +271,9 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
   controls.append(topLine);
   const cue = el("p", "ma-map-cue");
   cue.id = "camera-map-cue";
+  const liveCamTotal = el("span", "ma-live-cam-total");
   cue.append(document.createRange().createContextualFragment(icon('video',20)),
-    el("span", "ma-live-cam-label", "LIVE CAM"));
+    el("span", "ma-live-cam-label", "LIVE CAM"), liveCamTotal);
   controls.append(cue);
   const mapAlert = el("div", "ma-map-alert");
   mapAlert.hidden = true;
@@ -410,6 +411,7 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
   const allCameras = clusterCameras(catalog.cameras).filter((camera) => isMappableCamera(camera)
     && (region === "all" || camera.regionId === region)
     && (!pref || (camera.prefectureJa === pref.ja && camera.regionId === pref.regionId)));
+  liveCamTotal.textContent = `(${allCameras.length})`;
   const resource = pref && !allCameras.length ? getPrefectureResource(pref.code) : undefined;
   // Regional/national doors have no prefecture identity; never relabel them.
   const allDoors: MapDoor[] = pref ? (resource && safeExternalUrl(resource.url) ? [{

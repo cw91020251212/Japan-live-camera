@@ -49,6 +49,7 @@ describe('camera map gesture contract',()=>{
     map.setView([35.7,139.7],8,{animate:false});
     root.querySelector<HTMLAnchorElement>('.leaflet-control-zoom-in')!.click();expect(map.getZoom()).toBe(9);
     expect(root.querySelector('.ma-map-count')?.textContent).toContain('1 個鏡頭');
+    expect(root.querySelector('.ma-live-cam-total')?.textContent).toBe('(1)');
     root.querySelector<HTMLElement>('.ma-camera-marker')!.click();
     expect(root.querySelector<HTMLElement>('.ma-camera-card')!.hidden).toBe(true);
     expect(root.querySelector('.ma-pin-summary')?.textContent).toContain('東京');

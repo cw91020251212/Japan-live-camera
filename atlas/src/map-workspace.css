@@ -6,6 +6,7 @@
 .ma-map-cue { display: flex; align-items: center; flex-wrap: wrap; gap: .2rem .35rem; padding: 0 0 .35rem; color: #485349; font-size: .75rem; line-height: 1.5; }
 .ma-map-cue svg { flex: 0 0 20px; }
 .ma-live-cam-label { color: #81331f; font-weight: 750; white-space: nowrap; }
+.ma-live-cam-total { color: #81331f; font-weight: 750; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .ma-area-title { color: #263a30; font: 600 1rem/1.4 var(--serif); }
 .ma-map-page .ma-find, .ma-map-page .ma-tools-opener {
   color: #263a30 !important; background: transparent; border: 0; font-size: .85rem; font-weight: 550; text-decoration: none; line-height: 1.4;
