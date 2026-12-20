@@ -169,6 +169,19 @@ describe('日本百名山清單選峰',()=>{
     expect(document.activeElement).toBe(photo);
     dispose();
   });
+  it('從山岳地圖浮動視窗直接點擊縮圖也能開啟相片燈箱',()=>{
+    const mountain={...fuji,id:'m001'};
+    mountJapaneseMountains(root,new URLSearchParams(),[mountain]);
+    const dispose=bindPhotoLightbox(root);
+    const marker=state.markers[0];marker.openPopup();
+    const photo=(marker.popupElement as HTMLElement).querySelector<HTMLImageElement>('.mt-popup-thumbnail')!;
+    photo.click();
+    const viewer=document.querySelector<HTMLDialogElement>('.photo-lightbox')!;
+    expect(viewer.hasAttribute('open')).toBe(true);
+    expect(viewer.querySelector<HTMLImageElement>('.photo-lightbox-image')?.src).toContain('photos/mountains/');
+    viewer.querySelector<HTMLButtonElement>('.photo-lightbox-close')!.click();
+    dispose();
+  });
 
   it('搜尋面板預設收合，搜尋送出後收合並保留目前選峰',()=>{
     const other=JAPAN_100_MOUNTAINS.find(mountain=>mountain.id!==fuji.id)!;

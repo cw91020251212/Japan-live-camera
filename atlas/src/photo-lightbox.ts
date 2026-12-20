@@ -7,7 +7,7 @@ const EXCLUDED_ANCESTORS = [
   '.map-cluster-preview', '.video-preview', '.yt-poster', '.featured-cover', '.featured-video', '.photo-lightbox',
 ].join(',');
 const EXCLUDED_IMAGE = '.logo,.site-logo,[class*="logo"],[class*="icon"]';
-const MAP_POPUP_PHOTO = '.ma-pin-thumbnail,.wh-popup-thumbnail,.cm-popup-thumbnail';
+const MAP_POPUP_PHOTO = '.ma-pin-thumbnail,.wh-popup-thumbnail,.cm-popup-thumbnail,.mt-popup-thumbnail';
 const VIDEO_ALT = /youtube|影片\s*(?:封面|縮圖)|視頻\s*(?:封面|縮圖)|video\s*(?:cover|thumbnail)/i;
 const IMAGE_FILE = /\.(?:avif|bmp|gif|heic|heif|jpe?g|png|tiff?|webp)$/i;
 const zoomButtonSources = new WeakMap<HTMLButtonElement, HTMLImageElement>();
@@ -22,7 +22,7 @@ function nearestImage(target: EventTarget | null, doc: Document): HTMLImageEleme
 
 function isPhotoImage(image: HTMLImageElement, container: HTMLElement): boolean {
   if (!container.contains(image) || image.matches(EXCLUDED_IMAGE) || image.closest('summary')) return false;
-  const mapPopupPhoto = image.matches(MAP_POPUP_PHOTO) && Boolean(image.closest('.leaflet-popup'));
+  const mapPopupPhoto = image.matches(MAP_POPUP_PHOTO) && Boolean(image.closest('.leaflet-popup, .mt-map-popup'));
   const detailPoster = Boolean(image.closest('.ma-map-poster-detail'));
   const heritageDetailPhoto = Boolean(image.closest('.wh-detail-dialog, .wh-selection'));
   // Covers embedded in a mascot story are readable story images as well as parts of play controls.
