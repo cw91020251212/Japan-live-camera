@@ -1,0 +1,37 @@
+/* Shared responsive layout for every Atlas map route. Keep this separate from
+   map-corners.css so the radius override remains radius-only and auditable. */
+@media (max-width: 760px) {
+  .ma-map-page { height:auto!important; min-height:0!important; grid-template-rows:auto auto auto!important; }
+  .ma-map-stage:not(.is-fullscreen) { margin-inline:19px!important; height:min(70dvh,680px)!important; min-height:420px!important; max-height:680px!important; }
+  #main.home-main:has(.wh-page) { width:100%!important; margin-inline:0!important; }
+  .wh-page,.mt-page,.hm-page { padding-inline:19px!important; }
+  .wh-page { width:100%!important; max-width:none!important; margin-inline:0!important; box-sizing:border-box!important; }
+  .wh-map-frame:not(.is-fullscreen),
+  .mt-map-frame:not(:fullscreen):not(.mt-map-expanded),
+  .hm-map-frame:not(.is-fullscreen) { margin-inline:0!important; }
+  .wh-map { height:min(70dvh,680px)!important; min-height:420px!important; max-height:680px!important; }
+  .mt-map { height:min(70dvh,680px)!important; min-height:420px!important; max-height:680px!important; }
+  .hm-map-frame:not(.is-fullscreen) { height:min(70dvh,680px)!important; min-height:420px!important; max-height:680px!important; }
+  .pa-atlas { width:calc(100% - 38px)!important; }
+  .pa-sheet:not(.is-fullscreen) { height:min(70dvh,680px)!important; min-height:420px!important; max-height:680px!important; width:100%!important; margin-inline:0!important; }
+  .castle-map { height:min(70dvh,680px)!important; min-height:420px!important; max-height:680px!important; }
+}
+
+/* All Atlas maps expose a generous, non-map side strip for page scrolling. */
+@media (max-width: 760px) {
+  .atlas-map-scroll-rail {
+    position: absolute;
+    z-index: 650;
+    top: 0;
+    bottom: 0;
+    display: block;
+    width: clamp(44px, 16vw, 72px);
+    touch-action: pan-y;
+    pointer-events: auto;
+  }
+  .atlas-map-scroll-rail-left { left: 0; }
+  .atlas-map-scroll-rail-right { right: 0; }
+  :is(.wh-map-frame,.hm-map-frame,.mt-map-frame,.castle-map-frame,.pa-sheet,.ma-map-stage).is-fullscreen .atlas-map-scroll-rail,
+  .mt-map-frame.mt-map-expanded .atlas-map-scroll-rail,
+  .pa-sheet.is-fullscreen .atlas-map-scroll-rail { display: none; }
+}

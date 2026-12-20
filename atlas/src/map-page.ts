@@ -23,6 +23,7 @@ import { bindLeafletUserLocationWithHook, isJapanCoordinate } from "./user-locat
 import { addLiveBoundary, fetchLiveBoundary, liveBoundaryBounds } from "./live-boundary";
 import { getPrefectureResource } from "./prefecture-resources";
 import { mapRouteHref, singleRegionPrefecture } from "./place-route";
+import "./map-layout.css";
 import "./map-corners.css";
 import "./journal-map.css";
 import { clusterCameras } from "./map-cluster";

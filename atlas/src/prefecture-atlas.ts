@@ -10,6 +10,7 @@ import {bindAtlasFullscreen} from './atlas-fullscreen';
 import {bindMapOverlayDismissal} from './map-overlay-dismissal';
 import {atlasPointFromGeo, bindUserLocation} from './user-location-core';
 import {escapeHtml as esc, icon} from './ui';
+import './map-layout.css';
 import './map-corners.css';
 
 // Scope is 'all', 'free', a two-digit prefecture code, or a region ID.
