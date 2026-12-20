@@ -28,4 +28,5 @@ export const displayName=(c:Camera)=>c.place||c.name;
 export const kindLabel=(c:Camera)=>({video:'影片',image:'相片',link:'原站觀看'}[c.kind]);
 const variants:Record<string,string>={'関':'關','东':'東','县':'縣','県':'縣','縄':'繩','绳':'繩','岛':'島','静':'靜','冈':'岡','広':'廣','广':'廣','徳':'德','长':'長','马':'馬','泽':'澤','観':'觀','观':'觀','国':'國','门':'門','児':'兒','儿':'兒','台':'臺','湾':'灣','峡':'峽','沢':'澤','桜':'櫻','龙':'龍','竜':'龍','駅':'站'};
 export const normalize=(s:string)=>Array.from(s.normalize('NFKC').toLowerCase()).map(x=>variants[x]||x).join('').trim();
-export function search(cameras:Camera[],s:string):Camera[]{const words=normalize(s).split(/\s+/).filter(Boolean);return cameras.filter(c=>!c.hidden&&words.every(w=>normalize([c.place,c.prefectureJa,c.prefectureZh,c.name,c.provider,REGIONS.find(r=>r.id===c.regionId)?.label||''].join(' ')).includes(w)));}
+const searchTextCache=new WeakMap<Camera,string>();
+export function search(cameras:Camera[],s:string):Camera[]{const words=normalize(s).split(/\s+/).filter(Boolean);return cameras.filter(c=>{if(c.hidden)return false;let text=searchTextCache.get(c);if(text===undefined){text=normalize([c.place,c.prefectureJa,c.prefectureZh,c.name,c.provider,REGIONS.find(r=>r.id===c.regionId)?.label||''].join(' '));searchTextCache.set(c,text);}return words.every(w=>text.includes(w));});}
