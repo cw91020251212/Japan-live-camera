@@ -62,6 +62,25 @@ describe('site-wide photo lightbox',()=>{
     expect(dialog.querySelector('.photo-lightbox-caption')?.textContent).toContain('攝影者署名');
   });
 
+  it('supports two-pointer pinch zoom without requiring mobile plus/minus controls',async()=>{
+    root.innerHTML='<figure><img src="/photos/pinch.webp" alt="手機測試相片"><figcaption>手機相片</figcaption></figure>';
+    await flushMutations();
+    root.querySelector<HTMLImageElement>('img')!.click();
+    const dialog=document.querySelector<HTMLDialogElement>('.photo-lightbox')!;
+    const stage=dialog.querySelector<HTMLElement>('.photo-lightbox-stage')!;
+    const pointer=(type:string,id:number,x:number,y:number)=>{
+      const event=new Event(type,{bubbles:true,cancelable:true});
+      Object.defineProperties(event,{pointerId:{value:id},clientX:{value:x},clientY:{value:y}});
+      return event;
+    };
+    stage.dispatchEvent(pointer('pointerdown',1,100,200));
+    stage.dispatchEvent(pointer('pointerdown',2,200,200));
+    stage.dispatchEvent(pointer('pointermove',2,300,200));
+    expect(dialog.querySelector('.photo-lightbox-zoom-status')?.textContent).toBe('200%');
+    stage.dispatchEvent(pointer('pointerup',2,300,200));
+    stage.dispatchEvent(pointer('pointerup',1,100,200));
+  });
+
   it('uses a linked full-size image instead of the inline thumbnail when available',async()=>{
     root.innerHTML='<figure><a href="/photos/full.webp"><img src="/photos/thumb.webp" alt="高畫質相片"></a></figure>';
     await flushMutations();

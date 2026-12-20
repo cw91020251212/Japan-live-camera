@@ -146,7 +146,13 @@ export function bindPhotoLightbox(container: HTMLElement): () => void {
   const caption = doc.createElement('figcaption'); caption.className = 'photo-lightbox-caption';
   stage.append(image); figure.append(stage, caption); dialog.append(close, zoomControls, figure); doc.body.append(dialog);
   let zoomScale = 1, offsetX = 0, offsetY = 0;
-  let activePointer: number | null = null, dragX = 0, dragY = 0, didPan = false;
+  let activePointer: number | null = null, dragX = 0, dragY = 0, didPan = false, didPinch = false;
+  const pointers = new Map<number,{x:number;y:number}>();
+  let pinchStartDistance = 0, pinchStartZoom = 1;
+  const pointerDistance = () => {
+    const [first,second]=Array.from(pointers.values());
+    return first&&second?Math.hypot(second.x-first.x,second.y-first.y):0;
+  };
   const renderZoom = () => {
     image.style.transform = `translate3d(${offsetX}px, ${offsetY}px, 0) scale(${zoomScale})`;
     image.dataset.zoomed = String(zoomScale > 1);
@@ -220,23 +226,36 @@ export function bindPhotoLightbox(container: HTMLElement): () => void {
     setZoom(zoomScale * (event.deltaY < 0 ? 1.15 : 1 / 1.15), event.clientX, event.clientY);
   }, {passive:false});
   stage.addEventListener('pointerdown', event => {
-    if (zoomScale <= 1) return;
-    activePointer = event.pointerId; dragX = event.clientX; dragY = event.clientY; didPan = false;
-    stage.setPointerCapture?.(event.pointerId); renderZoom(); event.preventDefault();
+    pointers.set(event.pointerId,{x:event.clientX,y:event.clientY});
+    if (pointers.size===2){
+      pinchStartDistance=pointerDistance();pinchStartZoom=zoomScale;didPinch=true;activePointer=null;
+      event.preventDefault();return;
+    }
+    if (zoomScale>1){
+      activePointer=event.pointerId;dragX=event.clientX;dragY=event.clientY;didPan=false;
+      stage.setPointerCapture?.(event.pointerId);renderZoom();event.preventDefault();
+    }
   });
   stage.addEventListener('pointermove', event => {
+    if (!pointers.has(event.pointerId)) return;
+    pointers.set(event.pointerId,{x:event.clientX,y:event.clientY});
+    if (pointers.size>=2&&pinchStartDistance>0){
+      setZoom(pinchStartZoom*(pointerDistance()/pinchStartDistance));event.preventDefault();return;
+    }
     if (activePointer !== event.pointerId) return;
     const dx = event.clientX - dragX, dy = event.clientY - dragY;
     if (Math.abs(dx) + Math.abs(dy) > 2) didPan = true;
     offsetX += dx; offsetY += dy; dragX = event.clientX; dragY = event.clientY; renderZoom();
   });
   const endPan = (event: PointerEvent) => {
+    pointers.delete(event.pointerId);
+    if (pointers.size<2) pinchStartDistance=0;
     if (activePointer !== event.pointerId) return;
-    activePointer = null; renderZoom();
+    activePointer=null;renderZoom();
     if (stage.hasPointerCapture?.(event.pointerId)) stage.releasePointerCapture(event.pointerId);
   };
   stage.addEventListener('pointerup', endPan); stage.addEventListener('pointercancel', endPan);
-  image.addEventListener('click', () => { if (didPan) { didPan = false; return; } setZoom(zoomScale > 1 ? 1 : 2); });
+  image.addEventListener('click', () => { if (didPinch||didPan) { didPinch=false;didPan=false;return; } setZoom(zoomScale > 1 ? 1 : 2); });
   const onClick = (event: MouseEvent) => {
     if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     const target = event.target instanceof win.Element ? event.target : null;

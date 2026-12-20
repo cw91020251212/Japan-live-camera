@@ -20,4 +20,9 @@ describe('photo lightbox presentation',()=>{
     expect(css).toContain('min-width:44px;min-height:44px');
     expect(css).toContain('.photo-lightbox-thumbnail-zoom:focus-visible');
   });
+  it('keeps desktop zoom controls but removes them from the mobile image area',()=>{
+    expect(css).toContain('.photo-lightbox-controls');
+    expect(css).toContain('@media(max-width:600px){.photo-lightbox-controls{display:none}');
+    expect(css).toContain('touch-action:none');
+  });
 });
