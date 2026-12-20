@@ -193,7 +193,7 @@ describe('名城互動地圖與人物',()=>{
     expect(Array.from(root.querySelectorAll<HTMLElement>('.castle-card')).filter(item=>item!==card).every(item=>!item.classList.contains('is-castle-detail-active'))).toBe(true);
     expect(root.querySelector('.castle-page-note')).not.toBeNull();
     const css=readFileSync('src/castle-map.css','utf8');
-    expect(css).toContain('.castle-page.is-castle-detail > :not(.castle-grid) { display: none; }');
+    expect(css).toContain('.castle-page.is-castle-detail > :not(.castle-grid):not(.castle-portrait-dialog):not(.castle-image-dialog) { display: none; }');
     expect(css).toContain('.castle-page.is-castle-detail .castle-card:not(.is-castle-detail-active) { display: none; }');
     expect(css).toContain('overflow-y: auto;\n  overscroll-behavior: contain;');
 
@@ -297,6 +297,17 @@ describe('名城互動地圖與人物',()=>{
     root.querySelector<HTMLButtonElement>('.castle-image-close')!.click();
     expect(viewer.hidden).toBe(true);
     expect(document.activeElement).toBe(thumbnail.closest('.castle-person-open'));
+  });
+  it('從地圖浮動視窗進入完整資料後人物肖像仍可放大',()=>{
+    mountJapaneseCastles(root);
+    const castle=CASTLES.find(item=>item.id==='himeji')!,marker=markerLayer().getLayers()[0] as L.Marker;
+    marker.fire('click');
+    root.querySelector<HTMLButtonElement>('.castle-map-open-card')!.click();
+    const thumbnail=root.querySelector<HTMLImageElement>('#castle-himeji .castle-person-open img')!;
+    const viewer=root.querySelector<HTMLElement>('.castle-image-dialog')!;
+    thumbnail.click();
+    expect(viewer.hidden).toBe(false);
+    expect(root.querySelector<HTMLImageElement>('.castle-image-view')?.src).toContain('Terumasa_Ikeda');
   });
   it('所有人物有來源或缺圖說明，所有城堡有補充史料',()=>{
     for(const castle of CASTLES){

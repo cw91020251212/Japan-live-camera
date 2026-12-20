@@ -419,7 +419,7 @@
   padding: 0;
   background: #fff;
 }
-.castle-page.is-castle-detail > :not(.castle-grid) { display: none; }
+.castle-page.is-castle-detail > :not(.castle-grid):not(.castle-portrait-dialog):not(.castle-image-dialog) { display: none; }
 .castle-page.is-castle-detail .castle-grid {
   display: block;
   width: 100%;
