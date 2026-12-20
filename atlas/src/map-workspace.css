@@ -25,8 +25,13 @@
 .ma-tools-heading { padding-bottom: .25rem; }
 .ma-tools-heading strong { font-size: 1rem; color:#284033; font-weight: 650; }
 .ma-map-page .ma-tools-done { font-size: .85rem; padding: .15rem .4rem; min-width: 48px; border: 0; border-radius: .25rem; color: #843323; background: transparent; }
-.ma-map-page .ma-tools-content .ma-region-label { flex-direction: row; align-items: center; justify-content: space-between; font-size: .85rem; padding: 0 .5rem; }
-.ma-map-page .ma-tools-content .ma-region-select { flex: 1; width: auto; font-size:.9rem; }
+.ma-map-page .ma-tools-content .ma-region-label { flex-direction: row; align-items: center; justify-content: space-between; font-size: .85rem; padding: 0; border: 0; border-radius: 0; }
+.ma-map-page .ma-tools-content .ma-region-select { flex: 1; width: auto; min-width: 0; font-size:.9rem; }
+.ma-map-page .ma-tools-content .ma-region-select:focus-visible { outline: 2px solid #a95919; outline-offset: 1px; border-radius: .2rem; }
+@media (max-width: 760px) {
+  .ma-map-page .ma-tools-content .ma-region-label { flex-direction: column; align-items: stretch; justify-content: center; gap: .2rem; }
+  .ma-map-page .ma-tools-content .ma-region-select { flex: none; width: 100%; max-width: 100%; }
+}
 .ma-tools-label { display: block; font-size: .8rem; font-weight: 650; margin: .5rem 0 .15rem; }
 .ma-tools-content .ma-map-filters { padding: 0; }
 .ma-map-page .ma-tools-content :is(.ma-filter,.ma-button,.ma-text-button,summary,.ma-external) { font-size: .85rem; }

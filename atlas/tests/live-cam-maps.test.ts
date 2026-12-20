@@ -119,6 +119,10 @@ describe('camera map gesture contract',()=>{
     expect(main).toContain('aria-label="LIVE CAM 全國鏡頭地圖"');
     expect(css).toContain('.home-main .hero-inner .home-start .home-map-entry');expect(css).toContain('flex-wrap: wrap');
     expect(workspace).toContain('min-height: 240px');expect(workspace).toContain('width: 32px; min-width: 32px; max-width: 32px');
+    expect(workspace).toContain('border: 0; border-radius: 0');
+    expect(workspace).toContain('@media (max-width: 760px)');
+    expect(workspace).toContain('flex-direction: column; align-items: stretch; justify-content: center');
+    expect(workspace).toContain('outline: 2px solid #a95919');
     expect(readFileSync('index.html','utf8')).not.toMatch(/user-scalable|maximum-scale/);
   });
   it('keeps the open map toolbox interactive instead of routing away from the map',()=>{
