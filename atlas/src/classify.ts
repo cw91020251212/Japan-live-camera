@@ -92,7 +92,7 @@ export function classifyRow(row: CatalogRow): Camera | null {
     return null;
   }
 
-  const name = row.stream_title.trim() || row.poi.trim();
+  const name = row.stream_title.trim().replace(/\s+https?:\/\/(?:www\.)?youtube\.com\/watch\?v=[\w-]+$/i, "").trim() || row.poi.trim();
   if (!name) return null;
   const place = row.poi.trim() || name;
   const embedUrl = youtubeEmbed(row.stream_url);

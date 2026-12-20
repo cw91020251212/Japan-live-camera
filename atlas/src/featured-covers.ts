@@ -5,7 +5,7 @@ import {mapHref} from './ui';
 import {fujiThemeHref,fujiVideos,spotnowChineseHref} from './fuji-video-album';
 import './fuji-video-album.css';
 
-const featured=[['r74OyneNmg8','東京彩虹大橋'],['54NpKx_efis','富士山'],['PaV9QIXFcEQ','北海道釧路港']] as const;
+const featured=[['r74OyneNmg8','東京彩虹大橋'],['54NpKx_efis','富士山'],['PaV9QIXFcEQ','北海道釧路港'],['Iv2VUE_UhRQ','上高地河童橋']] as const;
 const nationwideCollection={
   videoId:'jL6x2Bfqdak',
   title:'日本多鏡頭 Live Camera 合集',

@@ -43,4 +43,15 @@ describe("catalog", () => {
     const next = applyLinkChecks(catalog, [{ url: hiddenDoor.pageUrl, status: 200 }]);
     expect(next.doors[0].hidden).toBe(false);
   });
+
+  it("keeps YouTube cameras visible when CI receives a transient block or rate limit", () => {
+    const youtube = buildCatalog([
+      "stream_title,stream_url,stream_status,stream_type,category,poi,provider,provider_url,address,latitude,longitude",
+      "上高地河童橋,https://www.youtube.com/watch?v=Iv2VUE_UhRQ,TRUE,video,観光,上高地河童橋,五千尺ホテル上高地,https://www.youtube.com/@gosenjaku-hotel,長野県松本市上高地4468,36.246906,137.629889",
+    ].join("\n"), []);
+    for (const status of [0, 403, 429]) {
+      expect(applyLinkChecks(youtube, [{ url: youtube.cameras[0].pageUrl, status }]).cameras[0].hidden).toBe(false);
+    }
+    expect(applyLinkChecks(youtube, [{ url: youtube.cameras[0].pageUrl, status: 404 }]).cameras[0].hidden).toBe(true);
+  });
 });

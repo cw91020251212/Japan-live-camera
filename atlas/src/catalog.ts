@@ -63,6 +63,16 @@ export function applyLinkChecks(catalog: Catalog, results: { url: string; status
   const hiddenFor = (url: string, hidden: boolean) => {
     const code = status.get(url);
     if (code === undefined) return hidden;
+    try {
+      const host = new URL(url).hostname.replace(/^www\./, "");
+      if (host === "youtube.com" || host === "youtu.be") {
+        // YouTube commonly returns bot protection/rate-limit responses to CI;
+        // those do not prove that the public video has been removed.
+        if (code === 0 || code === 403 || code === 429) return hidden;
+      }
+    } catch {
+      // Let the normal status rule handle malformed URLs.
+    }
     return shouldHide(code);
   };
   return {
