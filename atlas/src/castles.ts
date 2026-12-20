@@ -22,7 +22,7 @@ const external = (url: string, label: string, extra = '') => `<a href="${esc(url
 const subjectsFor=(castle:CastleRecord,figureName:string):readonly CastleFigureSubject[]=>CASTLE_FIGURE_SUBJECTS[castle.id]?.[figureName]??[{name:figureName,identitySourceUrl:castle.sources[0]?.url,note:'尚未找到同時能核實人物身份與授權的肖像圖。'}];
 
 function subjectMarkup(castle:CastleRecord,figureIndex:number,subject:CastleFigureSubject,subjectIndex:number):string{
-  const image=subject.portrait?`<img src="${esc(subject.portrait.src)}" alt="" width="58" height="72" loading="lazy" decoding="async">`:'<span class="castle-person-no-photo" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="7.2" r="3.5"/><path d="M4.5 20c.4-4.2 3.1-6.4 7.5-6.4s7.1 2.2 7.5 6.4z"/></svg></span>';
+  const image=subject.portrait?`<img src="${esc(subject.portrait.src)}" data-image-src="${esc(subject.portrait.src)}" alt="${esc(subject.portrait.alt)}" width="58" height="72" loading="lazy" decoding="async">`:'<span class="castle-person-no-photo" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="7.2" r="3.5"/><path d="M4.5 20c.4-4.2 3.1-6.4 7.5-6.4s7.1 2.2 7.5 6.4z"/></svg></span>';
   const hint=subject.portrait?'點擊姓名查看肖像與來源':'點擊查看肖像核實情況';
   return `<li class="castle-person-subject"><button type="button" class="castle-person-open" data-castle-id="${esc(castle.id)}" data-figure-index="${figureIndex}" data-subject-index="${subjectIndex}" aria-label="${esc(subject.name)}：${hint}">${image}<span class="castle-person-label"><strong>${esc(subject.name)}</strong><span>${hint}</span></span></button></li>`;
 }
@@ -101,6 +101,7 @@ export function mountJapaneseCastles(root: HTMLElement): void {
   let imageReturnFocus:HTMLElement|null=null;
   const closePortrait=()=>{if(dialog.hidden)return;dialog.hidden=true;document.body.classList.remove('castle-portrait-open');returnFocus?.focus({preventScroll:true});returnFocus=null;};
   const onPortraitClick=(event:MouseEvent)=>{
+    if((event.target as Element).closest('img'))return;
     const button=(event.target as Element).closest<HTMLButtonElement>('.castle-person-open');if(!button||!root.contains(button))return;
     const castle=CASTLES.find(item=>item.id===button.dataset.castleId),figureIndex=Number(button.dataset.figureIndex),subjectIndex=Number(button.dataset.subjectIndex);
     const figure=castle?.figures[figureIndex],subjects=castle&&figure?(figure.subjects??subjectsFor(castle,figure.name)):undefined,subject=subjects?.[subjectIndex];
@@ -109,9 +110,9 @@ export function mountJapaneseCastles(root: HTMLElement): void {
   const closeImage=()=>{if(imageDialog.hidden)return;imageDialog.hidden=true;document.body.classList.remove('castle-image-open');imageView.removeAttribute('src');imageAlt.textContent='';imageReturnFocus?.focus({preventScroll:true});imageReturnFocus=null;};
   const onImageClick=(event:MouseEvent)=>{
     const image=(event.target as Element).closest<HTMLImageElement>('img');
-    if(!image||!root.contains(image)||image===imageView||image.closest('.castle-person-open'))return;
+    if(!image||!root.contains(image)||image===imageView)return;
     event.preventDefault();event.stopPropagation();
-    imageReturnFocus=image;imageView.src=image.currentSrc||image.src;imageView.alt=image.alt;imageAlt.textContent=image.alt;imageDialog.hidden=false;document.body.classList.add('castle-image-open');imageClose.focus({preventScroll:true});
+    imageReturnFocus=image.closest<HTMLElement>('button')||image;imageView.src=image.dataset.imageSrc||image.currentSrc||image.src;imageView.alt=image.alt;imageAlt.textContent=image.alt;imageDialog.hidden=false;document.body.classList.add('castle-image-open');imageClose.focus({preventScroll:true});
   };
   const onDialogKey=(event:KeyboardEvent)=>{
     if(dialog.hidden)return;

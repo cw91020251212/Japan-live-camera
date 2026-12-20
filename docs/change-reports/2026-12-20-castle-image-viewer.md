@@ -20,8 +20,13 @@
 
 - `atlas/src/castles.ts`
 - `atlas/src/castles.css`
+- `atlas/tests/castles-interactions.test.ts`
+
+## 后续修正
+
+首次部署后发现人物肖像缩图仍不能放大，原因是图片事件委托主动排除了 `.castle-person-open` 内的图片。现已移除该排除条件：点击人物缩图会直接使用原始肖像地址打开全屏查看器；点击姓名或按钮其他区域仍打开人物资料。关闭查看器时，焦点会返回外层人物按钮。
 
 ## 验证
 
-- `npm run build`：通过。
-- `npx vitest run tests/castles.test.ts`：4 项通过。
+- `npx vitest run tests/castles-interactions.test.ts tests/castles.test.ts`：23 项通过，其中包含新增的人物缩图实际点击放大测试。
+- `npm run build`（在 `atlas` 子项目）：通过。
