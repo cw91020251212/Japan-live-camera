@@ -80,6 +80,7 @@ export function mountJapaneseCastles(root: HTMLElement): void {
     <div class="castle-grid">${CASTLES.map((castle,index)=>castleCard(castle,String(index+1).padStart(2,'0'))).join('')}</div>
     <p class="castle-page-note">位置標記指向城郭代表點，並非整個城址邊界。現況依官方資料整理至 2026 年 12 月。城堡與人物肖像均附來源；肖像圖說標明作品類型、作者與授權。</p>
     <div class="castle-portrait-dialog" hidden role="dialog" aria-modal="true" aria-label="人物肖像資料"><div class="castle-portrait-panel"><button type="button" class="castle-portrait-close" aria-label="關閉肖像資料">關閉</button><div class="castle-portrait-content"></div></div></div>
+    <div class="castle-image-dialog" hidden role="dialog" aria-modal="true" aria-label="放大圖片"><div class="castle-image-panel"><button type="button" class="castle-image-close" aria-label="關閉放大圖片">關閉</button><div class="castle-image-content"><img class="castle-image-view" alt=""><p class="castle-image-alt"></p></div></div></div>
   </section>`;
   for (const castle of CASTLES) {
     const location = getPlaceLocationFromData(`castle:${castle.id}`, castle.name, CASTLE_LOCATIONS);
@@ -95,13 +96,22 @@ export function mountJapaneseCastles(root: HTMLElement): void {
   root.addEventListener('click',onMapReturn);
   const status = root.querySelector<HTMLElement>('.castle-count')!;
   const dialog=root.querySelector<HTMLElement>('.castle-portrait-dialog')!,dialogContent=root.querySelector<HTMLElement>('.castle-portrait-content')!,dialogClose=root.querySelector<HTMLButtonElement>('.castle-portrait-close')!;
+  const imageDialog=root.querySelector<HTMLElement>('.castle-image-dialog')!,imageView=root.querySelector<HTMLImageElement>('.castle-image-view')!,imageAlt=root.querySelector<HTMLElement>('.castle-image-alt')!,imageClose=root.querySelector<HTMLButtonElement>('.castle-image-close')!;
   let returnFocus:HTMLElement|null=null;
+  let imageReturnFocus:HTMLElement|null=null;
   const closePortrait=()=>{if(dialog.hidden)return;dialog.hidden=true;document.body.classList.remove('castle-portrait-open');returnFocus?.focus({preventScroll:true});returnFocus=null;};
   const onPortraitClick=(event:MouseEvent)=>{
     const button=(event.target as Element).closest<HTMLButtonElement>('.castle-person-open');if(!button||!root.contains(button))return;
     const castle=CASTLES.find(item=>item.id===button.dataset.castleId),figureIndex=Number(button.dataset.figureIndex),subjectIndex=Number(button.dataset.subjectIndex);
     const figure=castle?.figures[figureIndex],subjects=castle&&figure?(figure.subjects??subjectsFor(castle,figure.name)):undefined,subject=subjects?.[subjectIndex];
     if(!subject)return;returnFocus=button;renderPortraitContent(dialogContent,subject);dialog.hidden=false;document.body.classList.add('castle-portrait-open');dialog.querySelector<HTMLElement>('#castle-portrait-title')?.focus({preventScroll:true});
+  };
+  const closeImage=()=>{if(imageDialog.hidden)return;imageDialog.hidden=true;document.body.classList.remove('castle-image-open');imageView.removeAttribute('src');imageAlt.textContent='';imageReturnFocus?.focus({preventScroll:true});imageReturnFocus=null;};
+  const onImageClick=(event:MouseEvent)=>{
+    const image=(event.target as Element).closest<HTMLImageElement>('img');
+    if(!image||!root.contains(image)||image===imageView||image.closest('.castle-person-open'))return;
+    event.preventDefault();event.stopPropagation();
+    imageReturnFocus=image;imageView.src=image.currentSrc||image.src;imageView.alt=image.alt;imageAlt.textContent=image.alt;imageDialog.hidden=false;document.body.classList.add('castle-image-open');imageClose.focus({preventScroll:true});
   };
   const onDialogKey=(event:KeyboardEvent)=>{
     if(dialog.hidden)return;
@@ -113,7 +123,8 @@ export function mountJapaneseCastles(root: HTMLElement): void {
       else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus();}
     }
   };
-  root.addEventListener('click',onPortraitClick);dialogClose.addEventListener('click',closePortrait);dialog.addEventListener('click',event=>{if(event.target===dialog)closePortrait();});document.addEventListener('keydown',onDialogKey);
+  const onImageDialogKey=(event:KeyboardEvent)=>{if(!imageDialog.hidden&&event.key==='Escape'){event.preventDefault();closeImage();}};
+  root.addEventListener('click',onPortraitClick);root.addEventListener('click',onImageClick);dialogClose.addEventListener('click',closePortrait);dialog.addEventListener('click',event=>{if(event.target===dialog)closePortrait();});imageClose.addEventListener('click',closeImage);imageDialog.addEventListener('click',event=>{if(event.target===imageDialog)closeImage();});document.addEventListener('keydown',onDialogKey);document.addEventListener('keydown',onImageDialogKey);
   root.querySelectorAll<HTMLButtonElement>('[data-castle-filter]').forEach(button => {
     button.addEventListener('click', () => {
       const filter = button.dataset.castleFilter ?? 'all';
@@ -134,5 +145,5 @@ export function mountJapaneseCastles(root: HTMLElement): void {
     const card=root.querySelector<HTMLElement>(`#castle-${castle.id}`),heading=card?.querySelector<HTMLElement>('h2');
     if(card&&heading){cards.forEach(candidate=>candidate.classList.toggle('is-castle-detail-active',candidate===card));root.querySelector('.castle-page')?.classList.add('is-castle-detail');document.body.classList.add('castle-detail-open');card.scrollTop=0;heading.focus({preventScroll:true});}
   },(castle,returnToMap)=>mapLocators.set(castle.id,returnToMap));
-  mounted.set(root,()=>{unmountMap();root.removeEventListener('click',onPortraitClick);root.removeEventListener('click',onMapReturn);dialogClose.removeEventListener('click',closePortrait);document.removeEventListener('keydown',onDialogKey);document.body.classList.remove('castle-portrait-open','castle-detail-open');mounted.delete(root);});
+  mounted.set(root,()=>{unmountMap();root.removeEventListener('click',onPortraitClick);root.removeEventListener('click',onImageClick);root.removeEventListener('click',onMapReturn);dialogClose.removeEventListener('click',closePortrait);imageClose.removeEventListener('click',closeImage);document.removeEventListener('keydown',onDialogKey);document.removeEventListener('keydown',onImageDialogKey);document.body.classList.remove('castle-portrait-open','castle-image-open','castle-detail-open');mounted.delete(root);});
 }
