@@ -93,7 +93,7 @@ try {
     assert.equal((await fetch(origin + base + file)).status, 200, file); resources++;
   }
   assert.equal((await fetch(origin + base + 'unknown-route?camera=demo')).status, 404);
-  assert.equal((await fetch(origin + base + 'places/20/')).status, 404, 'temporarily hidden Nagano detail page');
+  assert.equal((await fetch(origin + base + 'places/20/')).status, 200, 'Nagano detail page');
   assert.match(await readFile(resolve(root,'404.html'),'utf8'), /name="robots" content="noindex"/);
   console.log(`PASS: ${routes} route URLs; ${resources} asset/link requests; catalog, fonts, local media, boundaries and 404 fallback.`);
   console.log(`Verified built front-end URL: ${origin}${base}?camera=demo#regions`);

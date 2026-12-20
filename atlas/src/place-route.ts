@@ -1,9 +1,6 @@
 import {prefectureByCode, PREFECTURES, REGIONS, type Prefecture, type RegionId} from './regions';
 import {appPathname} from './pages-path';
 
-/** Temporarily hidden pending permission-record confirmation. */
-export const TEMPORARILY_HIDDEN_PLACE_CODES = new Set(['20']);
-
 export type AtlasRoute =
   | {kind: 'home'}
   | {kind: 'history'}
@@ -55,7 +52,7 @@ export function resolveAtlasRoute(pathname: string, query: URLSearchParams): Atl
   if (parts.length !== 2) return {kind:'missing'};
   if (parts[0] === 'places') {
     const pref = prefectureByCode(parts[1]);
-    return pref && !TEMPORARILY_HIDDEN_PLACE_CODES.has(pref.code) ? {kind:'place',pref} : {kind:'missing'};
+    return pref ? {kind:'place',pref} : {kind:'missing'};
   }
   if (parts[0] === 'map') {
     const region = parts[1] === 'all' ? 'all' : REGIONS.find(r => r.id === parts[1])?.id;

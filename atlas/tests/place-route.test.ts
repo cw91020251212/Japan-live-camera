@@ -6,11 +6,11 @@ import {lastMap,rememberMap,rememberedCameraKey,setMemoryEnabled} from '../src/m
 
 const route=(url:string)=>{const x=new URL(url,'https://atlas.example');return resolveAtlasRoute(x.pathname,x.searchParams);};
 
-describe('47 prefectures with one temporarily hidden detail page',()=>{
-  it('keeps each prefecture map available and hides only the Nagano detail page',()=>{
+describe('47 prefecture detail pages',()=>{
+  it('keeps every prefecture detail page and map available',()=>{
     expect(PREFECTURES.map(p=>p.code)).toEqual(Array.from({length:47},(_,i)=>String(i+1).padStart(2,'0')));
     for(const p of PREFECTURES){
-      expect(route(`/places/${p.code}?area=kanto#places`)).toEqual(p.code==='20'?{kind:'missing'}:{kind:'place',pref:p});
+      expect(route(`/places/${p.code}?area=kanto#places`)).toEqual({kind:'place',pref:p});
       expect(route(`/map/${p.regionId}?pref=${p.code}&camera=example`)).toEqual({kind:'map',region:p.regionId,pref:p});
       expect(route(`/prefecture-map?pref=${p.code}&area=kanto&find=東京`)).toEqual({kind:'prefecture-map',pref:p});
     }

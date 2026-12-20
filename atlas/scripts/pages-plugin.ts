@@ -3,7 +3,6 @@ import { resolve } from 'node:path';
 import ts from 'typescript';
 import type { Plugin } from 'vite';
 import { PREFECTURES, REGIONS } from '../src/regions';
-import { TEMPORARILY_HIDDEN_PLACE_CODES } from '../src/place-route';
 import { buildSocialPage, socialRoot } from './social-preview';
 
 export function normalizePagesBase(value: string): string {
@@ -13,7 +12,7 @@ export function normalizePagesBase(value: string): string {
   return value;
 }
 
-export const pagesRoutes = () => ['prefecture-map', 'history', 'heritage', 'castles', 'mascots', 'phrasebook', 'mountains', ...REGIONS.map(r => `map/${r.id}`), 'map/all', ...PREFECTURES.filter(p => !TEMPORARILY_HIDDEN_PLACE_CODES.has(p.code)).map(p => `places/${p.code}`)];
+export const pagesRoutes = () => ['prefecture-map', 'history', 'heritage', 'castles', 'mascots', 'phrasebook', 'mountains', ...REGIONS.map(r => `map/${r.id}`), 'map/all', ...PREFECTURES.map(p => `places/${p.code}`)];
 
 /** Rewrite URL-bearing literals, not source files or browser globals. The known
  * local roots avoid changing external providers' pathname checks (e.g. /watch).
