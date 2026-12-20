@@ -309,6 +309,29 @@ describe('名城互動地圖與人物',()=>{
     expect(viewer.hidden).toBe(false);
     expect(root.querySelector<HTMLImageElement>('.castle-image-view')?.src).toContain('Terumasa_Ikeda');
   });
+  it('全部名城浮動視窗照片及詳情內人物肖像都可放大',()=>{
+    mountJapaneseCastles(root);
+    const viewer=root.querySelector<HTMLElement>('.castle-image-dialog')!,view=root.querySelector<HTMLImageElement>('.castle-image-view')!;
+    for(const castle of CASTLES){
+      const marker=markerLayer().getLayers().find((layer:L.Layer)=>(layer as L.Marker).options.title?.includes(castle.name)) as L.Marker;
+      marker.fire('click');
+      const popup=root.querySelector<HTMLElement>('.castle-map-popup')!,popupImage=popup.querySelector<HTMLImageElement>('.cm-popup-thumbnail')!;
+      popupImage.click();
+      expect(viewer.hidden,castle.name).toBe(false);
+      expect(view.src,castle.name).toContain(castle.photo.src.split('/').pop()!);
+      root.querySelector<HTMLButtonElement>('.castle-image-close')!.click();
+      popup.querySelector<HTMLButtonElement>('.castle-map-open-card')!.click();
+      const card=root.querySelector<HTMLElement>(`#castle-${castle.id}`)!;
+      const portraits=Array.from(card.querySelectorAll<HTMLImageElement>('.castle-person-open img'));
+      for(const portrait of portraits){
+        portrait.click();
+        expect(viewer.hidden,`${castle.name}: ${portrait.alt}`).toBe(false);
+        expect(view.src,`${castle.name}: ${portrait.alt}`).toBe(portrait.dataset.imageSrc);
+        root.querySelector<HTMLButtonElement>('.castle-image-close')!.click();
+      }
+      card.querySelector<HTMLButtonElement>('[data-castle-return]')!.click();
+    }
+  });
   it('所有人物有來源或缺圖說明，所有城堡有補充史料',()=>{
     for(const castle of CASTLES){
       expect(CASTLE_HISTORY_SUPPLEMENTS[castle.id]?.length,castle.name).toBeGreaterThan(0);

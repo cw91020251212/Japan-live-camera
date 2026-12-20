@@ -29,7 +29,9 @@
 
 随后按完整路径“地图标记 → 地图浮动视窗 → 查看完整沿革与人物资料 → 人物肖像”复现时，发现详情模式的 CSS 会隐藏所有非地图网格的直接子元素，连人物资料和图片放大对话框也被隐藏。现已将 `.castle-portrait-dialog` 与 `.castle-image-dialog` 从该隐藏规则中排除。
 
+为避免只验证姬路城造成遗漏，新增全量回归测试：逐一点击 16 座名城的地图标记，放大每个浮动视窗内的城堡照片；再进入每座城的完整资料，逐一点击其中所有有肖像的缩图，确认统一图片查看器开启且使用对应原图地址。没有肖像的角色仍显示缺图说明，不会伪造图片。
+
 ## 验证
 
-- `npx vitest run tests/castles-interactions.test.ts tests/castles.test.ts`：24 项通过，其中包含地图浮动视窗完整路径的人物缩图实际点击放大测试。
+- `npx vitest run tests/castles-interactions.test.ts tests/castles.test.ts`：25 项通过，其中包含 16 座名城浮动视窗照片及详情内全部人物肖像的逐一放大测试。
 - `npm run build`（在 `atlas` 子项目）：通过。
