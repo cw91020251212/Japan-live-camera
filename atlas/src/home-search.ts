@@ -31,12 +31,14 @@ export function mountHomeSearch(root: HTMLElement, catalog: Catalog,
   let travelHits: HomeTravelHit[] = [];
   let travelState: 'idle' | 'loading' | 'ready' | 'error' = 'idle';
   let travelModule: Promise<TravelSearch> | undefined;
+  let inputTimer: ReturnType<typeof setTimeout> | undefined;
   let cameraGroup: HTMLElement;
   let travelGroup: HTMLElement;
   let status: HTMLElement;
 
   document.addEventListener('focusin', () => { focusRevision++; });
   const closeResults = (focus = false) => {
+    if (inputTimer !== undefined) { clearTimeout(inputTimer); inputTimer = undefined; }
     revision++;
     pendingSubmitFocus = undefined;
     results.hidden = true;
@@ -64,7 +66,7 @@ export function mountHomeSearch(root: HTMLElement, catalog: Catalog,
       '<div class="no-result">找不到相符鏡頭。可改用縣名或較短的地名，例如「東京」。</div>'}`;
     cameraGroup.querySelectorAll<HTMLElement>('.match-row').forEach((row, index) => {
       const camera = visible[index];
-      const poster = createYoutubePoster(camera, 'list');
+      const poster = createYoutubePoster(camera, 'list', true);
       const showScene = () => {
         const scene = createCameraScenePhoto(camera);
         if (!scene) return;
@@ -187,9 +189,14 @@ export function mountHomeSearch(root: HTMLElement, catalog: Catalog,
     updateStatus();
     if (query) requestTravel();
   }
-  input.addEventListener('input', () => { cameraShown = 8; openResults(); });
+  input.addEventListener('input', () => {
+    cameraShown = 8;
+    if (inputTimer !== undefined) clearTimeout(inputTimer);
+    inputTimer = setTimeout(() => { inputTimer = undefined; openResults(); }, 120);
+  });
   root.querySelector('.spot-search')!.addEventListener('submit', event => {
     event.preventDefault();
+    if (inputTimer !== undefined) { clearTimeout(inputTimer); inputTimer = undefined; }
     openResults(true);
     const target = firstResult();
     target?.focus();
