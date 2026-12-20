@@ -16,14 +16,14 @@ export function youtubePosterUrl(camera: Camera, size: PosterSize): string | nul
 }
 
 /** Static cover only, never a player; use inside the caller's link or button. */
-export function createYoutubePoster(camera: Camera, size: PosterSize):HTMLElement|null {
+export function createYoutubePoster(camera: Camera, size: PosterSize, deferUntilVisible = false):HTMLElement|null {
   const publisher = publisherPosterVideoId(camera);
   const id = publisher ?? posterVideoId(camera);
   if (!id) return null;
   const isPublisher = Boolean(publisher && camera.kind === 'video');
   const candidates = size === 'detail' || isPublisher ? ['hqdefault', 'mqdefault'] : ['mqdefault', 'hqdefault'];
   const frame = createPoster(id, size, isPublisher ? `${camera.name}：官方影片封面（非即時）` : '', candidates,
-    '暫無封面', '未有合適實景相');
+    '暫無封面', '未有合適實景相', deferUntilVisible);
   if (publisher) frame.setAttribute('aria-label', '官方影片封面（非即時）');
   if (!isPublisher) {
     const image = frame.querySelector('img');

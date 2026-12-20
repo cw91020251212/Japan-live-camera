@@ -6,7 +6,7 @@ import './youtube-poster.css';
 export type PosterSize = 'list' | 'detail';
 const VIDEO_ID = /^[A-Za-z0-9_-]{11}$/;
 
-export function createPoster(id: string, size: PosterSize, alt: string, candidates: string[], missingLabel = '暫無封面', unavailableLabel = missingLabel): HTMLElement {
+export function createPoster(id: string, size: PosterSize, alt: string, candidates: string[], missingLabel = '暫無封面', unavailableLabel = missingLabel, deferUntilVisible = false): HTMLElement {
   const frame = document.createElement('span');
   frame.className = `yt-poster yt-poster-${size}`;
   const img = document.createElement('img');
@@ -31,6 +31,7 @@ export function createPoster(id: string, size: PosterSize, alt: string, candidat
   }
 
   let index = 0;
+  let started = false;
   const next = () => {
     if (index < candidates.length) {
       img.src = `https://i.ytimg.com/vi/${id}/${candidates[index++]}.jpg`;
@@ -46,7 +47,16 @@ export function createPoster(id: string, size: PosterSize, alt: string, candidat
     if (img.naturalWidth > 0 && img.naturalWidth <= 120) next();
   });
   frame.append(img, fallback);
-  next();
+  const start = () => {
+    if (started) return;
+    started = true;
+    observer?.disconnect();
+    next();
+  };
+  const observer = deferUntilVisible && typeof IntersectionObserver === 'function'
+    ? new IntersectionObserver(entries => { if (entries.some(entry => entry.isIntersecting)) start(); }, { rootMargin: '240px' })
+    : undefined;
+  if (observer) observer.observe(frame); else start();
   return frame;
 }
 

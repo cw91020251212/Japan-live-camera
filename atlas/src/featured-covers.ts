@@ -24,7 +24,7 @@ export function mountFeaturedCovers(root:HTMLElement,catalog:Catalog){
   const grid=document.createElement('div');grid.className='featured-cover-grid';
   const cameras=new Map(catalog.cameras.filter(c=>!c.hidden&&c.kind==='video').map(c=>[posterVideoId(c),c]));
   for(const [id,title] of featured){
-    const c=cameras.get(id);if(!c)continue;const poster=createYoutubePoster(c,'list');if(!poster)continue;
+    const c=cameras.get(id);if(!c)continue;const poster=createYoutubePoster(c,'list',true);if(!poster)continue;
     const a=document.createElement('a');a.href=mapHref(c);a.setAttribute('aria-describedby','cover-note');a.setAttribute('aria-label',`${title}・LIVE CAM 鏡頭地圖，選取鏡頭`);
     const caption=document.createElement('span');caption.className='featured-caption';
     const label=document.createElement('strong');label.textContent=title;
@@ -69,11 +69,21 @@ function buildFujiAlbum(details:HTMLDetailsElement){
   const list=document.createElement('div');list.className='fuji-video-list';
   for(const video of fujiVideos){
     const a=document.createElement('a');a.href=spotnowChineseHref(video.href);a.target='_blank';a.rel='noopener noreferrer';a.setAttribute('aria-label',`${video.region}・${video.title}（開啟繁體中文 spotnow）`);
-    const thumbnail=document.createElement('img');thumbnail.src=video.thumbnail;thumbnail.alt=`${video.title}影片縮圖`;thumbnail.loading='lazy';
+    const thumbnail=document.createElement('img');thumbnail.dataset.src=video.thumbnail;thumbnail.alt=`${video.title}影片縮圖`;thumbnail.loading='lazy';
     const region=document.createElement('span');region.className='fuji-video-region';region.textContent=video.region;
     const label=document.createElement('strong');label.textContent=video.title;
     const source=document.createElement('span');source.className='fuji-video-source';source.textContent='spotnow 直播 ↗';
     a.append(thumbnail,region,label,source);list.append(a);
   }
-  fuji.append(list);details.append(fuji);return details;
+  fuji.append(list);details.append(fuji);
+  const loadThumbnails=()=>{
+    list.querySelectorAll<HTMLImageElement>('img[data-src]').forEach(image=>{
+      image.src=image.dataset.src!;delete image.dataset.src;
+    });
+    details.removeEventListener('toggle',onToggle);
+  };
+  const onToggle=()=>{if(details.open)loadThumbnails();};
+  details.addEventListener('toggle',onToggle);
+  details.querySelector<HTMLButtonElement>('.fuji-video-close')?.addEventListener('click',loadThumbnails,{once:true});
+  return details;
 }
