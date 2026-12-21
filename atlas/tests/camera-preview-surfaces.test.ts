@@ -100,12 +100,13 @@ describe('truthful reviewed photos on every existing preview entry', () => {
     expect(root.querySelector('.match-row > a')!.getAttribute('href')).toContain('camera=local-link');
     expect(window.open).not.toHaveBeenCalled();
   });
-  it('shows a verified publisher-only cover in search and map results without making it a player', () => {
+  it('shows a verified publisher-only cover in search and map results without making it a player', async () => {
     const station = { ...link, id: '36.719861,139.698204:頭部日光駅前ライブカメラ', pageUrl: 'http://www.bussanshokai.com/camera/index.shtml' };
     home({ cameras: [station], doors: [] });
     expect(root.querySelector<HTMLImageElement>('.match-row .yt-poster img')?.src).toContain('/vPV8VzYxDMM/');
     mountMap(root, { cameras: [station], doors: [] }, 'kanto', null);
     root.querySelector<HTMLButtonElement>('.ma-list-toggle')!.click();
+    await vi.waitFor(() => expect(root.querySelector<HTMLImageElement>('.ma-camera-result-row .yt-poster img')).not.toBeNull());
     expect(root.querySelector<HTMLImageElement>('.ma-camera-result-row .yt-poster img')?.src).toContain('/vPV8VzYxDMM/');
     expect(root.querySelector('iframe,video')).toBeNull();
   });
@@ -130,14 +131,20 @@ describe('truthful reviewed photos on every existing preview entry', () => {
     expect(navigation.querySelector('.yt-poster')?.textContent).toContain('暫無封面');
     expect(window.open).not.toHaveBeenCalled();
   });
-  it('map drawer adds the same figures outside selection buttons and falls back for dead YouTube rows', () => {
+  it('map drawer adds the same figures outside selection buttons and falls back for dead YouTube rows', async () => {
     history.replaceState({}, '', '/map/kanto');
     mountMap(root, { cameras, doors: [] }, 'kanto', null);
     expect(root.querySelector('.ma-camera-scene-photo')).toBeNull();
     root.querySelector<HTMLButtonElement>('.ma-list-toggle')!.click();
     const rows = root.querySelectorAll('.ma-camera-result-row');
-    for (const index of [0, 1, 3]) assertLocal(rows[index]);
-    failPoster(rows[2].querySelector('.yt-poster')!); assertLocal(rows[2]);
+    await vi.waitFor(() => expect(rows[2].querySelector('.yt-poster')).not.toBeNull());
+    for (const index of [0, 1, 3]) {
+      await vi.waitFor(() => expect(rows[index].querySelector('.ma-camera-scene-photo')).not.toBeNull());
+      assertLocal(rows[index]);
+    }
+    failPoster(rows[2].querySelector('.yt-poster')!);
+    await vi.waitFor(() => expect(rows[2].querySelector('.ma-camera-scene-photo')).not.toBeNull());
+    assertLocal(rows[2]);
     expect(rows[2].querySelector('.ma-map-poster')).toBeNull();
     rows[0].querySelector<HTMLButtonElement>('.ma-result-button')!.click();
     assertLocal(root.querySelector('.ma-media-area')!);
@@ -195,9 +202,11 @@ describe('audited bad YouTube previews never request or present gray/black cover
     history.replaceState({}, '', '/map/kanto');
     mountMap(root, { cameras: [camera], doors: [] }, 'kanto', camera.id);
     expect(root.querySelector('.yt-poster img')).toBeNull();
-    await Promise.resolve(); assertLocal(root.querySelector('.ma-media-area')!);
+    await vi.waitFor(() => expect(root.querySelector('.ma-media-area .ma-camera-scene-photo')).not.toBeNull());
+    assertLocal(root.querySelector('.ma-media-area')!);
     root.querySelector<HTMLButtonElement>('.ma-list-toggle')!.click();
-    await Promise.resolve(); assertLocal(root.querySelector('.ma-camera-result-row')!);
+    await vi.waitFor(() => expect(root.querySelector('.ma-camera-result-row .ma-camera-scene-photo')).not.toBeNull());
+    assertLocal(root.querySelector('.ma-camera-result-row')!);
     root.querySelector<HTMLButtonElement>('.ma-result-button')!.click();
     await Promise.resolve();
     root.querySelector<HTMLButtonElement>('.ma-load-media')!.click();
@@ -275,16 +284,18 @@ describe('two vetted exact-camera static publisher substitutions', () => {
     expect(JSON.stringify(camera)).toBe(before);
     expect(fetch).not.toHaveBeenCalled();
   });
-  it.each(vetted)('retains original $old playback and navigation through home and map list/detail', ({ old, next, id }) => {
+  it.each(vetted)('retains original $old playback and navigation through home and map list/detail', async ({ old, next, id }) => {
     const camera = catalog.cameras.find(camera => camera.id === id)!;
     home({ cameras: [camera], doors: [] });
     expect(root.querySelector<HTMLImageElement>('.match-row .yt-poster img')!.src).toContain(`/${next}/`);
     expect(new URL(root.querySelector<HTMLAnchorElement>('.match-row > a')!.href).searchParams.get('camera')).toBe(id);
     history.replaceState({}, '', `/map/${camera.regionId}`);
     mountMap(root, { cameras: [camera], doors: [] }, camera.regionId, id);
+    await vi.waitFor(() => expect(root.querySelector<HTMLImageElement>('.ma-media-area .yt-poster img')).not.toBeNull());
     expect(root.querySelector<HTMLImageElement>('.ma-media-area .yt-poster img')!.src).toContain(`/${next}/`);
     expect(root.querySelector<HTMLAnchorElement>('.ma-alternate-watch')!.href).toBe(camera.pageUrl);
     root.querySelector<HTMLButtonElement>('.ma-list-toggle')!.click();
+    await vi.waitFor(() => expect(root.querySelector<HTMLImageElement>('.ma-camera-result-row .yt-poster img')).not.toBeNull());
     expect(root.querySelector<HTMLImageElement>('.ma-camera-result-row .yt-poster img')!.src).toContain(`/${next}/`);
     root.querySelector<HTMLButtonElement>('.ma-result-button')!.click();
     expect(root.querySelector('iframe,video')).toBeNull();

@@ -96,7 +96,7 @@ describe('optional verified first-party publisher covers', () => {
     expect(preview.querySelector('img')!.src).toBe('https://i.ytimg.com/vi/Abcdefgh_-1/mqdefault.jpg');
     expect(fetch).not.toHaveBeenCalled();
   });
-  it('renders only an optional static cover for a verified link-only camera, retaining the actual original watch URL', () => {
+  it('renders only an optional static cover for a verified link-only camera, retaining the actual original watch URL', async () => {
     const camera = { ...link, id: 'publisher-only' };
     openGroup([camera, link]);
     const item = row(camera.id);
@@ -107,6 +107,7 @@ describe('optional verified first-party publisher covers', () => {
     expect(row(link.id).querySelector('img')!.getAttribute('src')).toMatch(/^\/photos\/camera-scenes\//);
     expect(root.querySelector('iframe,video')).toBeNull();
     mountMap(root, { cameras: [camera], doors: [] }, 'kanto', camera.id);
+    await vi.waitFor(() => expect(root.querySelector<HTMLImageElement>('.ma-map-poster-detail img')).not.toBeNull());
     expect(root.querySelector<HTMLImageElement>('.ma-map-poster-detail img')!.src).toBe('https://i.ytimg.com/vi/123456789_0/hqdefault.jpg');
     expect(root.querySelector<HTMLAnchorElement>('.ma-primary-watch')!.href).toBe(link.pageUrl);
     expect(root.querySelector('.ma-load-media, iframe, video')).toBeNull();
@@ -242,10 +243,11 @@ describe('individual camera local fallback', () => {
     expect(root.querySelector('.ma-playback-help a')).not.toBeNull();
     expect(root.querySelector('.ma-camera-scene-photo button')).toBeNull();
   });
-  it.each([false, true])('restores local scene after detail YouTube poster errors, without nesting credit links in controls (official=%s)', preferOfficial => {
+  it.each([false, true])('restores local scene after detail YouTube poster errors, without nesting credit links in controls (official=%s)', async preferOfficial => {
     rememberOfficialYoutube(preferOfficial);
     mountMap(root, { cameras: [video], doors: [] }, 'kanto', video.id);
     expect(root.querySelector('.ma-camera-scene-photo')).toBeNull();
+    await vi.waitFor(() => expect(root.querySelector<HTMLImageElement>('.ma-map-poster-detail img')).not.toBeNull());
     const img = root.querySelector('.ma-map-poster-detail img')!;
     fail(img, 2);
     expect(root.querySelector('.ma-media-area')!.firstElementChild!.classList.contains('ma-camera-scene-photo')).toBe(true);

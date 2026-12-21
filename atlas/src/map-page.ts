@@ -27,6 +27,7 @@ import "./journal-map.css";
 import { clusterCameras } from "./map-cluster";
 import { createClusterYoutubePreview } from "./map-cluster-preview";
 import { cameraScenePhotoFor, createCameraScenePhoto } from "./camera-scene-photos";
+import { publisherPosterVideoId } from "./camera-publisher-posters";
 import { appPathname } from "./pages-path";
 import { verifiedLocationFor, highlightVerifiedLocation, type VerifiedLocation } from "./camera-verified-locations";
 import { visibleMountainLabels as visiblePlaceLabels,type MountainLabelCandidate as PlaceLabelCandidate,type LabelRect } from "./mountain-map-labels";
@@ -124,14 +125,13 @@ function button(text: string, className = "ma-button"): HTMLButtonElement {
   return element;
 }
 function mapPoster(camera: Camera, context: "list" | "detail"): HTMLElement | null {
-  if (camera.hidden || camera.kind !== "video") return null;
+  if (camera.hidden || (camera.kind !== "video" && !publisherPosterVideoId(camera))) return null;
   const wrap = el("span", `ma-map-poster ma-map-poster-${context}`);
   const placeholder = el("span", `yt-poster yt-poster-${context}`);
   wrap.append(placeholder, el("span", "ma-map-poster-label", "YouTube 影片封面 · 非即時畫面"));
   // The publisher-poster inventory and its rendering code are only needed after
   // someone opens a camera card or search list, not while the map first mounts.
   void import("./youtube-poster").then(({ createYoutubePoster }) => {
-    if (!wrap.isConnected) return;
     const poster = createYoutubePoster(camera, context);
     if (!poster) {
       wrap.remove();
