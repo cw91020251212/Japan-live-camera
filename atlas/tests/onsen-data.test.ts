@@ -15,7 +15,7 @@ import {CONFIRMED_FREE_BATHS,ONSEN_AREAS,ONSEN_LOCATIONS,ONSEN_PHOTOS,findOnsenA
 
 	  it('shows a matching licensed outdoor photo or an explicit photo slot for every onsen area',()=>{
 	    const visuals=ONSEN_AREAS.map(onsenVisualForArea);
-	    expect(ONSEN_PHOTOS).toHaveLength(42);
+	    expect(ONSEN_PHOTOS).toHaveLength(74);
 	    const photoKeys=ONSEN_PHOTOS.map(photo=>`${photo.prefecture_code}:${photo.name_ja}`);
 	    expect(new Set(photoKeys).size).toBe(ONSEN_PHOTOS.length);
 	    expect(ONSEN_PHOTOS.every(photo=>findOnsenArea(photo.prefecture_code,photo.name_ja))).toBe(true);
