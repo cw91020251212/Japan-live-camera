@@ -372,7 +372,7 @@ export function mountOnsenMap(root:HTMLElement,params:URLSearchParams):void{
     for(const location of filteredBathLocations()){
       const number=bathLocationNumberByKey.get(bathLocationKey(location))||'--';
       const marker=L.marker([location.lat,location.lon],{keyboard:true,title:`#${number} · ${location.name}`,alt:`#${number} · ${location.name}足湯位置`,icon:L.divIcon({className:'on-bath-map-marker',html:`<span class="on-bath-map-marker-number" aria-hidden="true">${esc(number)}</span>`,iconSize:[34,34],iconAnchor:[17,17]})});
-      marker.bindPopup(`<div class="mt-map-popup"><strong>#${esc(number)} · ${esc(location.name)}</strong><span>${esc(location.address)}${location.position_note?` · ${esc(location.position_note)}`:''}</span></div>`);
+      marker.bindPopup(`<div class="mt-map-popup"><strong>#${esc(number)} · ${esc(location.name)}</strong><span>${esc(location.address)}${location.position_note?` · ${esc(location.position_note)}`:''}</span></div>`,{autoPanPaddingTopLeft:[8,64],autoPanPaddingBottomRight:[56,8]});
       bathMarkerLayer.addLayer(marker);
     }
     bathMarkerLayer.addTo(map);refreshPlaceLabels();
@@ -397,6 +397,11 @@ export function mountOnsenMap(root:HTMLElement,params:URLSearchParams):void{
     const button=target.closest<HTMLButtonElement>('[data-onsen-key]');if(!button)return;
     const area=areaByKey.get(button.dataset.onsenKey||'');if(area)openDetail(area,button);
   };
+  const onPopupCloseClick=(event:MouseEvent)=>{
+    const target=event.target;if(!(target instanceof Element)||!target.closest('.leaflet-popup-close-button'))return;
+    event.preventDefault();event.stopPropagation();map.closePopup();
+  };
+  mapFrame.addEventListener('click',onPopupCloseClick,true);
   mapFrame.addEventListener('click',onPopupDetailClick,true);
   renderAreaDetail(detail,selected);render();
   const visible=filteredAreas().map(area=>locationByArea.get(areaKey(area))).filter((item):item is NonNullable<typeof item>=>Boolean(item));
@@ -407,5 +412,5 @@ export function mountOnsenMap(root:HTMLElement,params:URLSearchParams):void{
   let initialResize=true;
   const resize=typeof ResizeObserver!=='undefined'?new ResizeObserver(()=>{if(initialResize){initialResize=false;return;}map.invalidateSize({pan:false});refreshPlaceLabels();}):undefined;
   resize?.observe(mapNode);
-  mounted.set(root,()=>{document.removeEventListener('click',onSearchOutsideClick);searchOptions.removeEventListener('click',onSearchOptionsClick);searchRow.removeEventListener('keydown',onSearchOptionsKeyDown);resize?.disconnect();if(labelFrame)cancelAnimationFrame(labelFrame);map.off('zoomend moveend resize',refreshPlaceLabels);mapFrame.removeEventListener('click',onPopupDetailClick,true);document.removeEventListener('keydown',onDialogKey);document.body.classList.remove('mt-mountain-detail-open');unbindFullscreen();unbindUserLocation();prefecturePicker.destroy();basemap.destroy();map.remove();});
+  mounted.set(root,()=>{document.removeEventListener('click',onSearchOutsideClick);searchOptions.removeEventListener('click',onSearchOptionsClick);searchRow.removeEventListener('keydown',onSearchOptionsKeyDown);resize?.disconnect();if(labelFrame)cancelAnimationFrame(labelFrame);map.off('zoomend moveend resize',refreshPlaceLabels);mapFrame.removeEventListener('click',onPopupCloseClick,true);mapFrame.removeEventListener('click',onPopupDetailClick,true);document.removeEventListener('keydown',onDialogKey);document.body.classList.remove('mt-mountain-detail-open');unbindFullscreen();unbindUserLocation();prefecturePicker.destroy();basemap.destroy();map.remove();});
 }

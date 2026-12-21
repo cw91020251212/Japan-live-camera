@@ -53,50 +53,62 @@ class OnsenCloseControlsBrowserTest(unittest.TestCase):
         detail_close.click()
         page.wait_for_function("document.querySelector('.on-detail-dialog').hidden")
 
-    def test_mobile_popup_close_remains_tappable_over_scroll_rail(self):
+    def test_all_footbath_popup_close_buttons(self):
+        for mobile in (True, False):
+            page = self.new_page(mobile=mobile)
+            self.activate(page.locator('.on-tab[data-tab="baths"]'), mobile=mobile)
+            page.locator('.on-map').scroll_into_view_if_needed()
+            page.wait_for_timeout(500)
+            markers = page.locator('.on-bath-map-marker')
+            self.assertEqual(markers.count(), 17)
+            for index in range(markers.count()):
+                with self.subTest(mobile=mobile, marker=index + 1):
+                    # Open via DOM since nearby pins can overlap; close with a real tap/click.
+                    markers.nth(index).evaluate('(element) => element.click()')
+                    close = page.locator('.leaflet-popup-close-button')
+                    close.wait_for(state='visible')
+                    page.wait_for_timeout(700)  # Leaflet finishes panning into view.
+                    self.activate(close, mobile=mobile)
+                    close.wait_for(state='detached', timeout=3000)
+
+    def test_narrow_phone_footbath_popup_close(self):
         page = self.new_page(mobile=True)
-        markers = page.locator(".mt-marker")
-        close_over_rail = False
+        page.set_viewport_size({'width': 320, 'height': 844})
+        page.locator('.on-tab[data-tab="baths"]').tap()
+        page.locator('.on-map').scroll_into_view_if_needed()
+        page.wait_for_timeout(500)
+        page.locator('.on-bath-map-marker').first.evaluate('(element) => element.click()')
+        close = page.locator('.leaflet-popup-close-button')
+        close.wait_for(state='visible')
+        page.wait_for_timeout(700)
+        title_is_covered = close.evaluate('''button => {
+            const buttonBox = button.getBoundingClientRect();
+            const text = button.closest('.leaflet-popup').querySelector('strong').firstChild;
+            const range = document.createRange();
+            for (let i = 0; i < text.length; i++) {
+                range.setStart(text, i); range.setEnd(text, i + 1);
+                const box = range.getBoundingClientRect();
+                if (box.right > buttonBox.left && box.left < buttonBox.right &&
+                    box.bottom > buttonBox.top && box.top < buttonBox.bottom) return true;
+            }
+            return false;
+        }''')
+        self.assertFalse(title_is_covered, 'The close button covers the popup title')
+        close.tap(timeout=2500)
+        close.wait_for(state='detached', timeout=3000)
 
-        for index in range(markers.count()):
-            marker = markers.nth(index)
-            can_tap_marker = marker.evaluate(
-                """element => {
-                    const box = element.getBoundingClientRect();
-                    const hit = document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2);
-                    return hit === element || element.contains(hit);
-                }"""
-            )
-            if not can_tap_marker:
-                continue
-
-            marker.tap(timeout=3000)
-            popup_close = page.locator(".leaflet-popup-close-button")
-            popup_close.wait_for(state="visible", timeout=3000)
-            close_over_rail = popup_close.evaluate(
-                """button => {
-                    const box = button.getBoundingClientRect();
-                    const x = box.x + box.width / 2, y = box.y + box.height / 2;
-                    const rail = [...document.querySelectorAll('.ma-map-scroll-rail')]
-                        .find(element => {
-                            const r = element.getBoundingClientRect();
-                            return getComputedStyle(element).display !== 'none' &&
-                                x >= r.left && x <= r.right && y >= r.top && y <= r.bottom;
-                        });
-                    const hit = document.elementFromPoint(x, y);
-                    return Boolean(rail) && (hit === rail || rail.contains(hit));
-                }"""
-            )
-            if close_over_rail:
-                # The test is aimed at the concrete phone layout where the overlay rail
-                # covers Leaflet's close target, rather than assuming one marker's position.
-                break
-            popup_close.tap(timeout=3000)
-            popup_close.wait_for(state="detached", timeout=3000)
-
-        self.assertTrue(close_over_rail, "No tappable marker produced a popup close control under a touch rail")
+    def test_mobile_onsen_popup_close_is_handled(self):
+        page = self.new_page(mobile=True)
+        page.locator('.mt-marker').first.evaluate('(element) => element.click()')
+        popup_close = page.locator('.leaflet-popup-close-button')
+        popup_close.wait_for(state='visible')
+        page.evaluate("""window.__closeClickBubbled = false;
+            document.addEventListener('click', event => {
+                if (event.target.closest?.('.leaflet-popup-close-button')) window.__closeClickBubbled = true;
+            });""")
         popup_close.tap(timeout=3000)
-        popup_close.wait_for(state="detached", timeout=3000)
+        popup_close.wait_for(state='detached', timeout=3000)
+        self.assertFalse(page.evaluate('window.__closeClickBubbled'), 'Popup close click escaped the map handler')
 
     def test_mobile_fullscreen_detail_close_button(self):
         page = self.new_page(mobile=True)

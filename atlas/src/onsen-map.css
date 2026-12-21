@@ -54,3 +54,8 @@ body.mt-mountain-detail-open .on-map-column{z-index:14000}
 
 .on-workspace-baths{grid-template-columns:minmax(0,1fr)}.on-side[hidden]{display:none}.on-bath-location-number{display:inline-block;margin-right:.4em;color:#9a513c;font:700 .85em/1 ui-monospace,SFMono-Regular,monospace}.on-bath-map-marker{display:grid;place-items:center;border:2px solid #fff;border-radius:50%;background:#a44a32;color:white;box-shadow:0 1px 4px #0006;font:700 11px/1 ui-monospace,SFMono-Regular,monospace}
 .on-controls[hidden]{display:none}
+@media(max-width:760px){
+  .on-map-frame.ma-map-page .leaflet-popup-content{width:min(290px,calc(100vw - 132px))!important}
+  .on-map-frame .mt-map-popup{min-width:0;overflow-wrap:anywhere}
+  .on-map-frame .mt-map-popup strong{min-height:44px;padding-right:44px;box-sizing:border-box}
+}
