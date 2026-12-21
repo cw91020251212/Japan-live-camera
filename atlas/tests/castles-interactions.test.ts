@@ -32,7 +32,7 @@ describe('名城互動地圖與人物',()=>{
     expect(root.querySelector('.castle-heading,.castle-eyebrow,.castle-lead,.castle-back')).toBeNull();
     expect(root.textContent).not.toContain('返回日本在望');
     expect(document.getElementById(root.querySelector('.castle-page')!.getAttribute('aria-labelledby')!)).toBeTruthy();
-    expect(map().getZoom()).toBeGreaterThanOrEqual(5);
+    expect(map().getZoom()).toBeGreaterThanOrEqual(4);
     expect(markerLayer().getLayers().every((layer:L.Layer)=>map().getBounds().contains((layer as L.Marker).getLatLng()))).toBe(true);
     expect(tileLayer).not.toHaveBeenCalled();
     const boundaries=Array.from(root.querySelectorAll<SVGPathElement>('.castle-map .ma-camera-land'));

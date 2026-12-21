@@ -1,4 +1,5 @@
 import './style.css';
+import './map-layout.css';
 import './reading.css';
 import './home-header.css';
 import './map-header.css';

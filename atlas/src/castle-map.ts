@@ -8,6 +8,7 @@ import {type CastleRecord} from './castle-data';
 import CASTLE_LOCATIONS from 'virtual:place-locations/castle';
 import {getPlaceLocationFromData, locationCoordinates, googleMapsPlaceUrl} from './place-locations-ui';
 import {escapeHtml as esc} from './ui';
+import {fitJapanOverview} from './japan-map-standards';
 import './castle-map.css';
 import './shared-basemap-control.css';
 
@@ -43,7 +44,7 @@ export function mountCastleMap(host:HTMLElement,castles:readonly CastleRecord[],
       </div>
       <button type="button" class="castle-map-expand" data-icon-only aria-label="全螢幕" aria-controls="castle-interactive-map" aria-pressed="false"><svg class="castle-expand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 9 3 3m0 5V3h5M15 9l6-6m-5 0h5v5M9 15l-6 6m0-5v5h5M15 15l6 6m-5 0h5v-5"/></svg><svg class="castle-collapse-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 3 6 6m-5 0h5V4M21 3l-6 6m0-5v5h5M3 21l6-6m-5 0v5h5M21 21l-6-6m0 5v-5h5"/></svg></button>
     </div>
-    <p class="castle-map-credit">底圖界線依國土交通省 <a href="https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N03-2019.html" target="_blank" rel="noopener noreferrer">國土數值資訊・行政區域資料（2019）</a> 簡化製作。</p><p class="castle-map-status" role="status" aria-live="polite" aria-atomic="true"></p>
+    <p class="castle-map-credit atlas-map-note">底圖界線依國土交通省 <a href="https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N03-2019.html" target="_blank" rel="noopener noreferrer">國土數值資訊・行政區域資料（2019）</a> 簡化製作。</p><p class="castle-map-status" role="status" aria-live="polite" aria-atomic="true"></p>
   </section>`;
   const get=<T extends Element>(selector:string)=>host.querySelector<T>(selector)!;
   const unbindMapOverlayDismissal=bindMapOverlayDismissal(host);
@@ -52,7 +53,7 @@ export function mountCastleMap(host:HTMLElement,castles:readonly CastleRecord[],
   const pickerSlot=get<HTMLElement>('.castle-picker-slot');
   const toggle=get<HTMLButtonElement>('.castle-picker-toggle'),panel=get<HTMLElement>('.castle-picker-panel'),options=get<HTMLElement>('.castle-picker-options'),status=get<HTMLElement>('.castle-map-status');
   const basemapSelect=get<HTMLSelectElement>('.castle-basemap-control select');
-  const map=L.map(mapEl,{scrollWheelZoom:true,minZoom:3,maxZoom:18,zoomControl:false,keyboard:true}).setView([36,138],3);
+  const map=L.map(mapEl,{scrollWheelZoom:true,minZoom:3,maxZoom:18,zoomControl:false,keyboard:true,zoomSnap:0.25,zoomDelta:1}).setView([36,138],3);
   L.control.zoom({position:'topleft'}).addTo(map);
   map.attributionControl.setPrefix(false);
   const basemap=mountCameraBasemap(map,undefined,false);
@@ -211,8 +212,7 @@ export function mountCastleMap(host:HTMLElement,castles:readonly CastleRecord[],
     registerReturnToMap?.(castle,()=>showOnMap(castle,true));
     markers.set(castle.id,marker);markerLayer.addLayer(marker);
   }
-  const castleBounds=L.latLngBounds(Array.from(markers.values(),marker=>marker.getLatLng()));
-  const fitJapan=()=>map.fitBounds(castleBounds,{padding:[24,24],maxZoom:6,animate:false});
+  const fitJapan=()=>fitJapanOverview(map);
   toggle.addEventListener('click',event=>{event.stopPropagation();const open=panel.hidden;panel.hidden=!open;toggle.setAttribute('aria-expanded',String(open));});
   panel.addEventListener('click',event=>{
     event.stopPropagation();const button=(event.target as Element).closest<HTMLButtonElement>('[data-castle-id]');if(!button)return;

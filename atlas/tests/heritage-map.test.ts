@@ -433,7 +433,7 @@ describe('nationwide heritage interaction',()=>{
     expect(toggle.querySelectorAll('svg')).toHaveLength(2);
     expect(toggle.getAttribute('aria-controls')).toBe(mapElement?.id);
     expect(state.map.invalidateSize).toHaveBeenCalledWith({pan:true});
-    expect(state.mapOptions).toMatchObject({scrollWheelZoom:true,minZoom:4,maxZoom:18});
+    expect(state.mapOptions).toMatchObject({scrollWheelZoom:true,minZoom:3,maxZoom:18});
     expect(state.map.scrollWheelZoom.disable).not.toHaveBeenCalled();
     expect(root.querySelector('.wh-filter-panel')?.hasAttribute('inert')).toBe(true);
     toggle.click();

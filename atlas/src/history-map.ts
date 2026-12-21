@@ -231,7 +231,7 @@ export function mountHistory(root: HTMLElement): void {
       </div>
       <aside class="hm-reading" aria-label="古道分區、國名歸屬及資料來源">
         <section class="hm-roads" aria-labelledby="hm-roads-title" hidden><h2 id="hm-roads-title">古代五畿七道・國名歸屬</h2><p class="hm-road-note">以《延喜式》成熟期令制國（約10世紀初）分類；彩色標示套用於幕末復原舊國幾何，非古代實測疆界。</p><div class="hm-road-list">${ROAD_GROUPS.map(group=>`<div class="hm-road-item"><i style="--road-color:${group.color}" aria-hidden="true"></i><strong>${esc(group.label)}<small>${esc(group.subtitle)}</small></strong><span>${esc(group.members)}</span><a href="${group.source}" target="_blank" rel="noopener noreferrer" aria-label="${esc(group.label)}名單來源：${esc(group.sourceTitle)}">來源</a></div>`).join('')}</div><p class="hm-road-note">東海道名單採771年武藏由東山道改隸後配置；西海道為九國與壹岐、對馬二島。</p></section>
-        <details class="hm-sources"><summary>歷史切片來源、署名與授權</summary>
+        <details class="hm-sources atlas-map-sources"><summary>歷史切片來源、署名與授權</summary>
           <p>幕末六十八國與1868年73區：五畿七道獨立視圖以 <code>kuni68</code> 對照各道；底圖由History Omakase依本田健一氏「幕末期近世村領域」及農林水產省2015年農業集落界復原。幕末圖合併成68國並疊加舊國內界線；1868切片使用來源原始73區圖層，採 <code>kuni</code> 名稱。幾何不含北海道；資料及衍生圖層依 CC BY-SA 4.0 授權。<a href="https://www.historyomakase.com/en/sources/" target="_blank" rel="noopener noreferrer">資料來源與授權</a>。</p>
           <p>1886年切片省略：NIHU候選資料標示 CC BY-NC，無法確認符合公開網站使用條件，因此不納入。</p>
           <p>1920-01-01、1950-10-01及2000-10-01：國土交通省MLIT N03 v2.2，CODH加工TopoJSON各含47縣（北海道至沖繩）；CODH metadata標示 CC BY-SA 4.0。署名：CODH歷史行政區域資料集β版（<a href="https://doi.org/10.20676/00000447" target="_blank" rel="noopener noreferrer">doi:10.20676/00000447</a>），以及國土交通省「国土数値情報 行政区域データ N03-v2_2」。<a href="https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N03-v2_2.html" target="_blank" rel="noopener noreferrer">MLIT資料頁</a>。</p>

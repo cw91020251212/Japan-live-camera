@@ -297,7 +297,7 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
   mapAlert.hidden = true;
   mapAlert.setAttribute("role", "status");
 
-  const source = el("details", "ma-map-source");
+  const source = el("details", "ma-map-source atlas-map-sources");
   source.append(el("summary", "", "圖資與位置說明"));
   const sourceBody = el("div", "ma-source-body");
   sourceBody.append(
@@ -1458,7 +1458,7 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
     map = L.map(mapElement, {
       zoomControl: false, attributionControl: true, minZoom: 3, maxZoom: 18,
       touchZoom: true, doubleClickZoom: true, scrollWheelZoom: true,
-      zoomSnap: 0, zoomDelta: 1,
+      zoomSnap: 0.25, zoomDelta: 1,
       dragging: true, keyboard: true, boxZoom: true,
     });
     map.attributionControl.setPrefix(false);

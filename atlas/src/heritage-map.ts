@@ -9,6 +9,7 @@ import {bindLeafletUserLocationWithHook,isJapanCoordinate} from './user-location
 import {visibleMountainLabels as visiblePlaceLabels,type MountainLabelCandidate as PlaceLabelCandidate,type LabelRect} from './mountain-map-labels';
 import {mountSharedBasemapControl} from './shared-basemap-control';
 import {bindMapOverlayDismissal} from './map-overlay-dismissal';
+import {fitJapanOverview} from './japan-map-standards';
 import './heritage.css';
 import './heritage-fullscreen.css';
 
@@ -50,8 +51,8 @@ export function mountHeritage(root:HTMLElement,params:URLSearchParams,data:Herit
     <p class="wh-note" id="wh-map-help"><span class="wh-legend-cultural">● 文化遺產</span> <span class="wh-legend-natural">● 自然遺產</span></p></div>
     <div class="wh-reading"><section class="wh-selection" aria-label="選取遺產詳情" hidden></section>
     <section class="wh-directory" aria-labelledby="wh-list-title"><h2 id="wh-list-title">遺產文字目錄</h2><ul class="wh-list"></ul></section></div></div>
-    <p class="wh-note wh-data-note">資料：UNESCO 世界遺產名錄${data.asOf?` · 更新至 ${esc(data.asOf)}`:''}。列入年份為首次列入名錄的年份；擴展另列。</p>
-    <details class="wh-sources"><summary>地圖資料出處與授權</summary>
+    <p class="wh-note wh-data-note atlas-map-note">資料：UNESCO 世界遺產名錄${data.asOf?` · 更新至 ${esc(data.asOf)}`:''}。列入年份為首次列入名錄的年份；擴展另列。</p>
+    <details class="wh-sources atlas-map-sources"><summary>地圖資料出處與授權</summary>
     <p>遺產名稱、列入年份、標準與構成地點資料來自 <a href="https://data.unesco.org/explore/assets/whc001/export/" target="_blank" rel="noopener noreferrer">UNESCO World Heritage Centre 官方資料集</a>（<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>）。地圖標示實際構成地點的代表座標；廣域自然遺產標為範圍代表點，不冒稱入口。地方細節來源列於各地點資料中。</p>
     <p>底圖可選 OpenStreetMap 道路圖或舊站同一套 OpenFreeMap Positron 道路／地名圖；授權及署名見地圖右下角；照片出處另見各遺產圖說。</p>
     </details></section>`;
@@ -62,7 +63,7 @@ export function mountHeritage(root:HTMLElement,params:URLSearchParams,data:Herit
   const userLocationButton=get<HTMLButtonElement>('.wh-user-location');
   const markerReadout=get<HTMLElement>('.wh-marker-readout'),markerReadoutLabel=get<HTMLElement>('.wh-marker-readout-label'),googleMapLink=get<HTMLAnchorElement>('.wh-google-map');
   const dialog=get<HTMLElement>('.wh-detail-dialog'),dialogDetail=get<HTMLElement>('.wh-dialog-detail'),dialogClose=get<HTMLButtonElement>('.wh-dialog-close');
-  const map=L.map(get<HTMLElement>('.wh-map'),{scrollWheelZoom:true,minZoom:4,maxZoom:18});
+  const map=L.map(get<HTMLElement>('.wh-map'),{scrollWheelZoom:true,minZoom:3,maxZoom:18,zoomSnap:0.25,zoomDelta:1});
   const basemap=mountSharedBasemapControl(map,get<HTMLElement>('.wh-basemap-host'),{compact:true});
   const markerLayer=L.layerGroup().addTo(map);
   const markers=new Map<string,L.Marker>();
@@ -71,7 +72,7 @@ export function mountHeritage(root:HTMLElement,params:URLSearchParams,data:Herit
   let labelFrame=0;
   let activePlaceLabels:HTMLElement[]=[];
   for(const site of data.sites)for(const place of site.places)markerNumbers.set(key(site,place),String(++sequence).padStart(2,'0'));
-  const national=()=>map.fitBounds([[24,122],[46,149]],{padding:[14,14],animate:false});
+  const national=()=>fitJapanOverview(map);
   function updateUrl(){
     const url=new URL(location.href);
     const selectedCounty=selectedPlace&&(selectedPrefCode&&heritagePlaceHasPrefecture(selectedPlace,selectedPrefCode)?selectedPrefCode:selectedPlace.code);
@@ -299,7 +300,7 @@ export function mountHeritage(root:HTMLElement,params:URLSearchParams,data:Herit
   mapElement.addEventListener('click',onPopupCloseButton,true);
   map.on('click',recenterSelectedPlace);
   map.on('zoomend moveend',refreshPlaceLabels);
-  render();if(selected&&selectedPlace)choose(selected,selectedPlace,false);
+  render(pref!==''||kind!=='all');if(selected&&selectedPlace)choose(selected,selectedPlace,false);else if(!pref&&kind==='all')national();
   const frame=get<HTMLElement>('.wh-map-frame');
   const unbindMapOverlayDismissal=bindMapOverlayDismissal(root);
   const unbindUserLocation=bindLeafletUserLocationWithHook(userLocationButton,map,position=>{

@@ -19,7 +19,7 @@ describe('camera map gesture contract',()=>{
     const pref=scope==='county'?PREFECTURES.find(p=>p.code==='13'):scope==='empty county'?PREFECTURES.find(p=>p.code==='02'):undefined;
     mountMap(root,catalog,scope==='national'?'all':scope==='empty county'?'tohoku':'kanto',null,pref);
     const map=spy.mock.results[0].value as L.Map;
-    expect(map.options).toMatchObject({touchZoom:true,doubleClickZoom:true,scrollWheelZoom:true,dragging:true,keyboard:true,zoomSnap:0,zoomDelta:1,minZoom:3,maxZoom:18});
+    expect(map.options).toMatchObject({touchZoom:true,doubleClickZoom:true,scrollWheelZoom:true,dragging:true,keyboard:true,zoomSnap:0.25,zoomDelta:1,minZoom:3,maxZoom:18});
     for(const handler of [map.touchZoom,map.doubleClickZoom,map.scrollWheelZoom,map.dragging,map.keyboard])expect(handler.enabled()).toBe(true);
     map.setView([35.7,139.7],8,{animate:false});
     root.querySelector<HTMLAnchorElement>('.leaflet-control-zoom-in')!.click();

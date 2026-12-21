@@ -9,6 +9,7 @@ import MOUNTAIN_LOCATIONS from 'virtual:place-locations/mountain';
 import {appendPlaceLocation, getPlaceLocationFromData} from './place-locations-ui';
 import {mountSharedBasemapControl} from './shared-basemap-control';
 import {bindMapOverlayDismissal} from './map-overlay-dismissal';
+import {fitJapanOverview} from './japan-map-standards';
 import {bindLeafletUserLocationWithHook,isJapanCoordinate} from './user-location';
 import mountainPhotos from './mountain-photos.json';
 import './mountain-map.css';
@@ -49,7 +50,7 @@ export function mountJapaneseMountains(root:HTMLElement,params:URLSearchParams,d
       <button type="submit" class="mt-search-submit">搜尋</button><button type="button" class="mt-reset">重設日本全圖</button></form></details>
     <p class="mt-status" role="status" aria-live="polite" aria-atomic="true"></p>
     <div class="mt-workspace"><div class="mt-map-column"><div class="mt-map-frame"><div class="atlas-map-scroll-rail atlas-map-scroll-rail-left" aria-hidden="true"></div><div class="atlas-map-scroll-rail atlas-map-scroll-rail-right" aria-hidden="true"></div><div class="mt-basemap-host"></div><svg class="mt-shared-defs" aria-hidden="true" width="0" height="0" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden;pointer-events:none"><defs><linearGradient id="mt-pin-gradient" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#893626"/><stop offset="100%" stop-color="#c66f5c"/></linearGradient><linearGradient id="mt-pin-active-gradient" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#1c3d31"/><stop offset="100%" stop-color="#4f7163"/></linearGradient></defs></svg><button type="button" class="atlas-user-location mt-user-location" aria-label="定位我目前位置" title="定位我目前位置"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button><button type="button" class="mt-fullscreen" aria-label="展開地圖" title="展開地圖" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M3 16v5h5M21 16v5h-5"/></svg></button><div class="mt-picker-slot"><div class="mt-picker"></div></div><div class="mt-map" role="region" aria-label="日本百名山地形互動地圖" aria-describedby="mt-map-help" tabindex="0"></div></div>
-      <p class="mt-note" id="mt-map-help">地圖標示各山位置；放大可查看個別山名。</p></div>
+      <p class="mt-note atlas-map-note" id="mt-map-help">地圖標示各山位置；放大可查看個別山名。</p></div>
     <div class="mt-side"><section class="mt-detail" aria-label="所選山峰資訊"><p class="mt-placeholder">從地圖或下方目錄選一座山，查看標高、所在地、登山指南及影片。</p></section>
       <section class="mt-directory" aria-labelledby="mt-list-title"><div class="mt-list-heading"><h2 id="mt-list-title">山峰目錄</h2><span class="mt-list-count"></span></div><ul class="mt-list"></ul></section></div></div>
     <div class="mt-detail-dialog" hidden role="dialog" aria-modal="true" aria-label="山峰詳細資料"><div class="mt-detail-dialog-panel"><button type="button" class="mt-dialog-close" aria-label="關閉山峰詳細資料">關閉</button><section class="mt-dialog-detail mt-detail" aria-label="山峰詳細資料"></section></div></div>
@@ -59,7 +60,7 @@ export function mountJapaneseMountains(root:HTMLElement,params:URLSearchParams,d
         <article class="mt-climber"><h3>あどちゃんねる</h3><p>分享日本百名山行程與山岳旅行影片。</p><p><a class="mt-story-video" data-preview-id="wlvH7Y_-ETU" href="https://www.youtube.com/watch?v=wlvH7Y_-ETU" target="_blank" rel="noopener noreferrer">富士山登山影片</a><a class="mt-story-video" data-preview-id="QiIlCIpYHcw" href="https://www.youtube.com/playlist?list=PLZ96RvWv81zvc5DROKMkHHcVCQmmAjYa5" target="_blank" rel="noopener noreferrer">百名山播放清單（首片封面）</a><a class="mt-story-video" data-preview-id="WhUFqOpC1mE" href="https://www.youtube.com/watch?v=WhUFqOpC1mE" target="_blank" rel="noopener noreferrer">日本縱走影片</a><a href="https://www.instagram.com/ad.nyan/" target="_blank" rel="noopener noreferrer">Instagram 自介</a></p></article>
         <article class="mt-climber"><h3>ちょまるの登山ちゃんねる</h3><p>分享甲武信岳登山紀錄與山岳旅行影片。</p><p><a class="mt-story-video" data-preview-id="FR5Bdz647NA" href="https://www.youtube.com/watch?v=FR5Bdz647NA" target="_blank" rel="noopener noreferrer">甲武信岳登山影片</a><a href="https://www.youtube.com/@chomayama" target="_blank" rel="noopener noreferrer">YouTube 頻道</a></p></article>
       </div></section>
-    <details class="mt-sources"><summary>名單、地圖與登山資料來源</summary>
+    <details class="mt-sources atlas-map-sources"><summary>名單、地圖與登山資料來源</summary>
       <p>百名山名單來源：<a href="${YAMAP_LIST}" target="_blank" rel="noopener noreferrer">YAMAP「日本百名山一覧」</a>。</p>
       <p>山頂標高、座標與都道府縣以 <a href="${GSI_PAGE}" target="_blank" rel="noopener noreferrer">日本國土地理院 2026年3月31日版山岳資料</a>核對（<a href="${GSI_TERMS}" target="_blank" rel="noopener noreferrer">資料使用條款</a>）。</p>
       <p>逐山按鈕連到<a href="${GUIDE_INDEX}" target="_blank" rel="noopener noreferrer">百名山登山指南索引</a>及該山搜尋結果，查看登山口、不同路線、交通、山屋與適用時的纜車資訊。路線管制、天候、山屋營業和交通時刻會隨季節改變，出發前請再查當地營運單位或主管機關公告。</p>
@@ -97,7 +98,7 @@ export function mountJapaneseMountains(root:HTMLElement,params:URLSearchParams,d
   // zoom animation transforms the whole map pane while MapLibre also updates
   // its own camera; disabling the animation keeps one transform source so the
   // canvas and the Leaflet markers remain locked together after every zoom.
-  const map=L.map(get<HTMLElement>('.mt-map'),{scrollWheelZoom:true,minZoom:4,maxZoom:17,zoomControl:true,zoomSnap:0.25,zoomDelta:0.25,zoomAnimation:false,markerZoomAnimation:false});
+  const map=L.map(get<HTMLElement>('.mt-map'),{scrollWheelZoom:true,minZoom:3,maxZoom:17,zoomControl:true,zoomSnap:0.25,zoomDelta:0.25,zoomAnimation:false,markerZoomAnimation:false});
   map.attributionControl.setPrefix(false);
   const gsiAttribution='<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener noreferrer">出典：國土地理院・地理院圖磚</a>';
   map.createPane('mt-base-pane');map.getPane('mt-base-pane')!.style.zIndex='190';
@@ -105,9 +106,9 @@ export function mountJapaneseMountains(root:HTMLElement,params:URLSearchParams,d
   map.createPane('mt-shade-pane');map.getPane('mt-shade-pane')!.style.zIndex='205';
   map.createPane('mt-contour-pane');map.getPane('mt-contour-pane')!.style.zIndex='210';
   const originalLayers=[
-    L.tileLayer('https://cyberjapandata.gsi.go.jp/xyz/std/{z}/{x}/{y}.png',{pane:'mt-base-pane',minZoom:4,maxZoom:4,maxNativeZoom:4,updateWhenZooming:false,keepBuffer:1,attribution:gsiAttribution}),
-    L.tileLayer('https://cyberjapandata.gsi.go.jp/xyz/relief/{z}/{x}/{y}.png',{pane:'mt-relief-pane',minZoom:4,minNativeZoom:5,maxZoom:17,maxNativeZoom:15,updateWhenZooming:false,keepBuffer:1,attribution:gsiAttribution}),
-    L.tileLayer('https://cyberjapandata.gsi.go.jp/xyz/hillshademap/{z}/{x}/{y}.png',{pane:'mt-shade-pane',minZoom:4,maxZoom:17,maxNativeZoom:16,opacity:0.38,updateWhenZooming:false,keepBuffer:1,attribution:gsiAttribution}),
+    L.tileLayer('https://cyberjapandata.gsi.go.jp/xyz/std/{z}/{x}/{y}.png',{pane:'mt-base-pane',minZoom:3,minNativeZoom:4,maxZoom:4,maxNativeZoom:4,updateWhenZooming:false,keepBuffer:1,attribution:gsiAttribution}),
+    L.tileLayer('https://cyberjapandata.gsi.go.jp/xyz/relief/{z}/{x}/{y}.png',{pane:'mt-relief-pane',minZoom:3,minNativeZoom:5,maxZoom:17,maxNativeZoom:15,updateWhenZooming:false,keepBuffer:1,attribution:gsiAttribution}),
+    L.tileLayer('https://cyberjapandata.gsi.go.jp/xyz/hillshademap/{z}/{x}/{y}.png',{pane:'mt-shade-pane',minZoom:3,minNativeZoom:4,maxZoom:17,maxNativeZoom:16,opacity:0.38,updateWhenZooming:false,keepBuffer:1,attribution:gsiAttribution}),
     L.tileLayer('https://cyberjapandata.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png',{pane:'mt-contour-pane',minZoom:9,maxZoom:17,maxNativeZoom:18,opacity:0.24,updateWhenZooming:false,keepBuffer:1,attribution:gsiAttribution}),
   ];
   const basemap=mountSharedBasemapControl(map,get<HTMLElement>('.mt-basemap-host'),{originalLayers,originalLabel:'國土地理院地形圖',compact:true});
@@ -117,8 +118,7 @@ export function mountJapaneseMountains(root:HTMLElement,params:URLSearchParams,d
   // Keep every summit as its own marker at every zoom; IDs do not change with scale.
   const markerLayer=L.layerGroup().addTo(map);
   const markers=new Map<string,L.Marker>();
-  const allBounds=L.latLngBounds(data.map(m=>L.latLng(m.latitude,m.longitude)));
-  const fitJapan=()=>map.fitBounds(allBounds,{padding:[18,18],maxZoom:5,animate:false});
+  const fitJapan=()=>fitJapanOverview(map);
   let labelFrame=0;
   let activeLabels:HTMLElement[]=[];
   const refreshMountainLabels=()=>{

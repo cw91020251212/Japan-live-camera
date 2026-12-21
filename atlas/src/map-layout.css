@@ -9,13 +9,22 @@
   .wh-map-frame:not(.is-fullscreen),
   .mt-map-frame:not(:fullscreen):not(.mt-map-expanded),
   .hm-map-frame:not(.is-fullscreen) { margin-inline:0!important; }
-  .wh-map { height:min(70dvh,680px)!important; min-height:420px!important; max-height:680px!important; }
-  .mt-map { height:min(70dvh,680px)!important; min-height:420px!important; max-height:680px!important; }
-  .hm-map-frame:not(.is-fullscreen) { height:min(70dvh,680px)!important; min-height:420px!important; max-height:680px!important; }
+  .wh-map-frame:not(.is-fullscreen) .wh-map { height:min(70dvh,680px)!important; min-height:420px!important; max-height:680px!important; }
+  .mt-map-frame:not(:fullscreen):not(.mt-map-expanded) .mt-map { height:min(70dvh,680px)!important; min-height:420px!important; max-height:680px!important; }
+  .hm-map-frame:not(.is-fullscreen) { height:auto!important; min-height:0!important; max-height:none!important; }
+  .hm-map-frame:not(.is-fullscreen) .hm-map-surface { height:min(70dvh,680px)!important; min-height:420px!important; max-height:680px!important; flex:0 0 auto!important; }
   .pa-atlas { width:calc(100% - 38px)!important; }
   .pa-sheet:not(.is-fullscreen) { height:min(70dvh,680px)!important; min-height:420px!important; max-height:680px!important; width:100%!important; margin-inline:0!important; }
-  .castle-map { height:min(70dvh,680px)!important; min-height:420px!important; max-height:680px!important; }
+  .castle-map-frame:not(.is-fullscreen) .castle-map { height:min(70dvh,680px)!important; min-height:420px!important; max-height:680px!important; }
 }
+
+/* Keep short notes and source disclosures consistent across map pages. */
+#main .atlas-map-note { margin:10px 0 0; color:#4c6058; font-size:.92rem; line-height:1.65; }
+#main .atlas-map-sources { margin:14px 0 0; padding:8px 0 0; border-top:1px solid #cad5cd; color:#4c6058; font-size:.92rem; line-height:1.8; }
+#main .atlas-map-sources summary { min-height:44px; padding:10px 0; color:#4c6058; font-weight:700; cursor:pointer; }
+#main .atlas-map-sources summary:focus-visible { outline:3px solid #a95919; outline-offset:3px; }
+#main .atlas-map-sources p { margin:9px 0; }
+#main .atlas-map-sources a { color:#315c48; text-decoration:underline; text-underline-offset:3px; overflow-wrap:anywhere; }
 
 /* All Atlas maps expose a generous, non-map side strip for page scrolling. */
 @media (max-width: 760px) {

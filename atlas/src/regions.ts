@@ -102,7 +102,7 @@ export function prefectureZh(prefectureJa: string): string | null {
   return BY_JA.get(prefectureJa)?.zh ?? null;
 }
 
-export const JAPAN_BOUNDS: [number, number, number, number] = [122.9, 24.0, 146.0, 45.6];
+export const JAPAN_BOUNDS: [number, number, number, number] = [122, 24, 149, 46];
 
 const REGION_ANCHORS: Record<RegionId, [number, number]> = {
   hokkaido: [142.8, 43.5],
