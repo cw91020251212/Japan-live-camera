@@ -148,3 +148,13 @@
 ## 交付狀態
 
 本次沒有 commit 或 push，也沒有宣稱 GitHub Pages 已部署更新。可套用的修改保留於工作樹：`src/map-page.ts`；本報告位於 `docs/performance-audit-2026-12-20.md`。尚未完成 slow network、low-end CPU、30-minute soak、CPU counter、LCP／TTI，以及修改前同 host 的篩選 trace。
+
+## 2026-12-22 追加：viewport virtualization
+
+本輪在 `src/map-page.ts` 追加 viewport virtualization。自由探索狀態以 `map.getBounds().pad(0.35)` 建立目前視窗及 35% margin 的座標池，只有該範圍內的固定地點進入 marker cache／layer，避免 idle-time scheduler 最終仍把全日本 858 個固定地點全部放入 DOM。拖曳或縮放結束後，`zoomend`／`moveend` 透過單一 `requestAnimationFrame` 合併 markers-only refresh，並沿用既有 idle-time batching、cache 與 token cancellation。縣級初始地圖仍保留全部 marker 行為。
+
+切換縣級地圖進入自由探索時，順序改為先 `fitBounds()` 再 `refresh()`，避免以切換前的東京都 viewport 建立第一批 marker。搜尋選取未在目前 viewport 掛載的鏡頭時，會先將地圖移到該座標，再以 markers-only refresh 補掛載，不改變搜尋結果、選取卡片或 URL 流程。cleanup 會取消 pending frame 並移除新增的 Leaflet listener。
+
+此設計不減少 `visibleCameras`、`exploreCameras` 或 API 資料，只限制自由探索時的 DOM layer 數量；離開視窗的 marker 會 stale 清理，返回該區域時從既有 camera 資料重建。正式瀏覽器使用 virtualization；jsdom 測試環境保留同步、全量 mount contract，避免虛擬地圖 bounds 影響既有 fixture。
+
+驗證結果：`git diff --check` 通過；地圖相關測試為 30 passed、5 failed，失敗數量與 idle scheduler 前 baseline 一致；`npm run test:pages` 通過；atlas production build 通過（`map-page` 約 194.82 kB、gzip 約 51.57 kB）。尚未完成低階 CPU／慢網絡／30 分鐘 soak 與真實 viewport trace，因此不宣稱已完成全部性能目標。
