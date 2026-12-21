@@ -38,6 +38,11 @@ describe('onsen map uses the original Atlas map', () => {
     expect(css).toContain('.on-controls input::placeholder{color:#858d86;opacity:1}');
   });
 
+  it('hides the live result count visually without removing it from assistive technology', () => {
+    const css = readFileSync('src/onsen-map.css', 'utf8');
+    expect(css).toContain('.on-status-sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}');
+  });
+
   it('matches the other Atlas maps on phones and exposes a touch-sized height handle', () => {
     const source = readFileSync('src/onsen-map.ts', 'utf8');
     const css = readFileSync('src/onsen-map.css', 'utf8');

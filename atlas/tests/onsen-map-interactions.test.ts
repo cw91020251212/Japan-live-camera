@@ -67,6 +67,15 @@ describe('onsen map interactions', () => {
     root.querySelector<HTMLFormElement>('.on-controls')!.dispatchEvent(event);
     expect(event.defaultPrevented).toBe(true);
   });
+  it('keeps the search field accessible while removing the visible label and reset control', () => {
+    mountOnsenMap(root, new URLSearchParams());
+    const controls = root.querySelector<HTMLFormElement>('.on-controls')!;
+    expect(controls.querySelectorAll('input')).toHaveLength(1);
+    expect(controls.querySelector('label, button')).toBeNull();
+    expect(controls.querySelector<HTMLInputElement>('.on-search')?.getAttribute('aria-label')).toBe('搜尋溫泉區');
+    expect(controls.querySelector('.on-reset')).toBeNull();
+    expect(root.querySelector('.on-status')?.classList.contains('on-status-sr-only')).toBe(true);
+  });
   it('moves to a prefecture even when its onsen have no verified coordinates', () => {
     mountOnsenMap(root, new URLSearchParams());
     const fit = vi.spyOn(L.Map.prototype, 'fitBounds');
