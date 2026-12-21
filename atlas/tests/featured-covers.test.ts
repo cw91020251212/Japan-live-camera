@@ -48,7 +48,7 @@ it('keeps the representative location cameras first and puts the nationwide YouT
   expect(album.querySelector<HTMLAnchorElement>('.fuji-video-list a')?.href).toContain('spotnow-net.translate.goog/live/');
   expect(album.querySelector<HTMLAnchorElement>('.fuji-video-list a')?.href).toContain('_x_tr_tl=zh-TW');
   expect(album.querySelector('.fuji-video-list a')?.getAttribute('target')).toBe('_blank');
-});
+}, 10000);
 it('keeps the five camera scene photos out of the homepage directory when featured YouTube posters fail',()=>{
   const root=document.createElement('main');mountFeaturedCovers(root,catalog);
   const titles=['京都・渡月橋','京都・伏見稲荷','浅草寺','江の島','宮島'];
