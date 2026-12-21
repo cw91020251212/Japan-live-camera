@@ -38,6 +38,15 @@ describe('onsen map uses the original Atlas map', () => {
     expect(css).toContain('.on-controls input::placeholder{color:#858d86;opacity:1}');
   });
 
+  it('keeps the phone search field compact without an outer panel', () => {
+    const css = readFileSync('src/onsen-map.css', 'utf8');
+    expect(css).toContain('.on-controls{justify-content:center;gap:0;padding:0;border:0;border-radius:0;background:transparent}');
+    expect(css).toContain('.on-controls .on-search{flex:0 1 280px;width:min(100%,280px);height:40px;min-height:40px;padding:5px 10px;font-size:.9rem;line-height:1.2;box-sizing:border-box}');
+    expect(css).toContain('.on-search-row{position:relative;display:flex;align-items:center;');
+    expect(css).toContain('.on-search-options{position:absolute;');
+    expect(css).toContain('max-height:min(45dvh,360px);overflow:auto;overscroll-behavior:contain');
+  });
+
   it('hides the live result count visually without removing it from assistive technology', () => {
     const css = readFileSync('src/onsen-map.css', 'utf8');
     expect(css).toContain('.on-status-sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}');
@@ -51,12 +60,12 @@ describe('onsen map uses the original Atlas map', () => {
     expect(css).toContain('.ma-map-stage.is-fullscreen .ma-user-location{top:max(10px,env(safe-area-inset-top,0px));right:calc(max(10px,env(safe-area-inset-right,0px)) + 48px)}');
   });
 
-  it('matches the other Atlas maps on phones and exposes a touch-sized height handle', () => {
+  it('matches the other Atlas maps on phones without a height handle', () => {
     const source = readFileSync('src/onsen-map.ts', 'utf8');
     const css = readFileSync('src/onsen-map.css', 'utf8');
     expect(css).toMatch(/\.on-map-frame\.pa-sheet\.ma-map-stage\.ma-map-page\s*\{[^}]*height:\s*min\(70dvh,\s*680px\)[^}]*min-height:\s*420px[^}]*max-height:\s*680px/s);
-    expect(css).toMatch(/\.on-map-resize-handle\s*\{[^}]*touch-action:\s*none/s);
-    expect(source).toContain('class="on-map-resize-handle"');
+    expect(css).not.toContain('on-map-resize-handle');
+    expect(source).not.toContain('on-map-resize-handle');
   });
 
   it('matches shared mobile gutters and keeps side rails and map credits usable', () => {
@@ -65,7 +74,7 @@ describe('onsen map uses the original Atlas map', () => {
     expect(source).toContain("['left','right']");
     expect(source).toContain('ma-map-scroll-rail-${side}');
     expect(css).toContain('.on-page{width:calc(100% - 38px)}');
-    expect(css).toContain('width:clamp(44px,16vw,72px)');
-    expect(css).toContain('.on-map-frame .leaflet-bottom.leaflet-right{bottom:48px}');
+    expect(css).toContain('width:clamp(36px,12vw,48px)');
+    expect(css).not.toContain('.on-map-frame .leaflet-bottom.leaflet-right{bottom:48px}');
   });
 });

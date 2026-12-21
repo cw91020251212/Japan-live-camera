@@ -1,6 +1,5 @@
 import type {Catalog} from './catalog';
 import {createYoutubePoster,createStaticYoutubeThumbnail,posterVideoId} from './youtube-poster';
-import {createCameraScenePhoto} from './camera-scene-photos';
 import {mapHref} from './ui';
 import {fujiThemeHref,fujiVideos,spotnowChineseHref} from './fuji-video-album';
 import './fuji-video-album.css';
@@ -38,12 +37,6 @@ export function mountFeaturedCovers(root:HTMLElement,catalog:Catalog){
     }else{
       a.append(poster,caption);grid.append(a);
     }
-    poster.addEventListener('youtube-poster-unavailable',()=>{
-      const scene=createCameraScenePhoto(c);if(!scene)return;
-      const item=document.createElement('div');item.className='featured-local-cover';
-      // Keep source/license links outside the camera's navigation link.
-      a.replaceWith(item);poster.remove();item.append(scene,a);
-    },{once:true});
   }
   const collectionPoster=createStaticYoutubeThumbnail(nationwideCollection.videoId,nationwideCollection.title,'list');
   if(collectionPoster){

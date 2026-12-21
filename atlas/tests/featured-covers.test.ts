@@ -49,6 +49,17 @@ it('keeps the representative location cameras first and puts the nationwide YouT
   expect(album.querySelector<HTMLAnchorElement>('.fuji-video-list a')?.href).toContain('_x_tr_tl=zh-TW');
   expect(album.querySelector('.fuji-video-list a')?.getAttribute('target')).toBe('_blank');
 });
+it('keeps the five camera scene photos out of the homepage directory when featured YouTube posters fail',()=>{
+  const root=document.createElement('main');mountFeaturedCovers(root,catalog);
+  const titles=['京都・渡月橋','京都・伏見稲荷','浅草寺','江の島','宮島'];
+  for(const title of titles){
+    const card=Array.from(root.querySelectorAll<HTMLAnchorElement>('.featured-cover-grid > a')).find(item=>item.querySelector('.featured-caption strong')?.textContent===title);
+    const poster=card?.querySelector<HTMLElement>('.yt-poster');
+    expect(poster, title).toBeTruthy();
+    poster!.dispatchEvent(new Event('youtube-poster-unavailable'));
+  }
+  expect(root.querySelectorAll('.featured-covers .ma-camera-scene-photo')).toHaveLength(0);
+});
 it('keeps the nationwide collection visible when featured location cameras are absent',()=>{
   const root=document.createElement('main');root.innerHTML='<section class="regional"></section>';mountFeaturedCovers(root,{cameras:[],doors:[]});
   const links=Array.from(root.querySelectorAll<HTMLAnchorElement>('.featured-cover-grid > a'));

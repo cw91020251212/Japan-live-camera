@@ -1,4 +1,5 @@
 // @vitest-environment jsdom
+import { readFileSync } from 'node:fs';
 import L from 'leaflet';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { mountOnsenMap } from '../src/onsen-map';
@@ -32,19 +33,10 @@ describe('onsen map interactions', () => {
     expect(root.querySelector('.on-tab[data-tab="baths"]')?.textContent).toContain('免費足湯');
     expect(root.querySelector('.on-baths-panel h2')?.textContent).toBe('免費足湯');
   });
-  it('moves the bottom edge with the drag direction', () => {
+  it('does not add a map-height drag handle', () => {
     mountOnsenMap(root, new URLSearchParams());
-    const frame = root.querySelector<HTMLElement>('.on-map-frame')!;
-    const handle = root.querySelector<HTMLButtonElement>('.on-map-resize-handle')!;
-    expect(handle.getAttribute('role')).toBe('slider');
-    handle.dispatchEvent(new MouseEvent('pointerdown', { bubbles: true, cancelable: true, clientY: 400 }));
-    window.dispatchEvent(new MouseEvent('pointermove', { bubbles: true, clientY: 300 }));
-    expect(frame.style.height).toBe('420px');
-    expect(handle.getAttribute('aria-valuenow')).toBe('420');
-    window.dispatchEvent(new MouseEvent('pointermove', { bubbles: true, clientY: 500 }));
-    expect(frame.style.height).toBe('600px');
-    expect(handle.getAttribute('aria-valuenow')).toBe('600');
-    window.dispatchEvent(new MouseEvent('pointerup', { bubbles: true, clientY: 500 }));
+    expect(root.querySelector('.on-map-resize-handle')).toBeNull();
+    expect(root.querySelector<HTMLElement>('.on-map-frame')!.style.height).toBe('');
   });
   it('marks the selected directory item as pressed', () => {
     mountOnsenMap(root, new URLSearchParams());
@@ -71,10 +63,33 @@ describe('onsen map interactions', () => {
     mountOnsenMap(root, new URLSearchParams());
     const controls = root.querySelector<HTMLFormElement>('.on-controls')!;
     expect(controls.querySelectorAll('input')).toHaveLength(1);
-    expect(controls.querySelector('label, button')).toBeNull();
+    expect(controls.querySelector('label')).toBeNull();
+    expect(controls.querySelector<HTMLButtonElement>('.on-search-toggle')?.getAttribute('aria-label')).toBe('顯示所有溫泉區');
     expect(controls.querySelector<HTMLInputElement>('.on-search')?.getAttribute('aria-label')).toBe('搜尋溫泉區');
     expect(controls.querySelector('.on-reset')).toBeNull();
     expect(root.querySelector('.on-status')?.classList.contains('on-status-sr-only')).toBe(true);
+  });
+  it('shows all hot springs from the arrow and filters when one is chosen', () => {
+    mountOnsenMap(root, new URLSearchParams());
+    const toggle = root.querySelector<HTMLButtonElement>('.on-search-toggle')!;
+    const options = root.querySelector<HTMLElement>('.on-search-options')!;
+    const search = root.querySelector<HTMLInputElement>('.on-search')!;
+    expect(toggle.getAttribute('aria-label')).toBe('顯示所有溫泉區');
+    expect(options.hidden).toBe(true);
+    search.value = '草津';
+    search.dispatchEvent(new Event('input', { bubbles: true }));
+    expect(root.querySelector('.on-list-count')?.textContent).not.toBe('79 / 79個');
+    search.value = '';
+    search.dispatchEvent(new Event('input', { bubbles: true }));
+    toggle.click();
+    expect(toggle.getAttribute('aria-expanded')).toBe('true');
+    expect(options.hidden).toBe(false);
+    expect(options.querySelectorAll('.on-search-option')).toHaveLength(79);
+    const choice = options.querySelector<HTMLButtonElement>('.on-search-option')!;
+    choice.click();
+    expect(search.value).not.toBe('');
+    expect(options.hidden).toBe(true);
+    expect(root.querySelector('.on-status')?.textContent).toContain('1 個溫泉區');
   });
   it('moves to a prefecture even when its onsen have no verified coordinates', () => {
     mountOnsenMap(root, new URLSearchParams());
@@ -85,13 +100,15 @@ describe('onsen map interactions', () => {
     expect(root.querySelector('.on-status')?.textContent).toContain('2 個溫泉區');
     expect(root.querySelector('.pa-picker-toggle img')).toBeTruthy();
   });
-  it('supports keyboard adjustment of the map height', () => {
+  it('keeps map attribution linked in a short strip without a resize grip', () => {
     mountOnsenMap(root, new URLSearchParams());
-    const frame = root.querySelector<HTMLElement>('.on-map-frame')!;
-    const handle = root.querySelector<HTMLButtonElement>('.on-map-resize-handle')!;
-    handle.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowUp', bubbles: true, cancelable: true }));
-    expect(frame.style.height).toBe('540px');
-    handle.dispatchEvent(new KeyboardEvent('keydown', { key: 'End', bubbles: true, cancelable: true }));
-    expect(handle.getAttribute('aria-valuenow')).toBe('680');
+    const attribution = root.querySelector<HTMLElement>('.leaflet-control-attribution')!;
+    expect(attribution.textContent).toContain('OpenStreetMap');
+    expect(attribution.querySelector('a[href="https://www.openstreetmap.org/copyright"]')).toBeTruthy();
+    const css = readFileSync('src/onsen-map.css', 'utf8');
+    expect(css).toMatch(/\.ma-map-page \.on-map \.leaflet-control-attribution\{[^}]*font-size:9px/s);
+    expect(css).toMatch(/\.ma-map-page \.on-map \.leaflet-control-attribution a\{[^}]*min-height:0!important/s);
+    expect(css).not.toContain('on-map-resize-handle');
+    expect(css).not.toContain('bottom:48px');
   });
 });

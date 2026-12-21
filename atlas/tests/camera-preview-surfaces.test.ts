@@ -120,14 +120,14 @@ describe('truthful reviewed photos on every existing preview entry', () => {
     mountHomeSearch(root, { cameras: [link], doors: [] }, async () => ({ searchTravel: () => [] }));
     assertLocal(root.querySelector('.match-row')!);
   });
-  it('featured gallery replaces dead YouTube cover with local credits without nesting links or breaking camera navigation', () => {
+  it('featured gallery keeps camera navigation without inserting a local photo card when a cover fails', () => {
     mountFeaturedCovers(root, { cameras: [video], doors: [] });
     const navigation = root.querySelector<HTMLAnchorElement>('.featured-cover-grid > a')!;
     const href = navigation.href;
     failPoster(navigation.querySelector('.yt-poster')!);
-    const item = root.querySelector('.featured-local-cover')!; assertLocal(item);
+    expect(root.querySelector('.featured-local-cover, .featured-covers .ma-camera-scene-photo')).toBeNull();
     expect(navigation.href).toBe(href);
-    expect(item.querySelectorAll(':scope > a')).toHaveLength(1);
+    expect(navigation.querySelector('.yt-poster')?.textContent).toContain('暫無封面');
     expect(window.open).not.toHaveBeenCalled();
   });
   it('map drawer adds the same figures outside selection buttons and falls back for dead YouTube rows', () => {
@@ -204,14 +204,14 @@ describe('audited bad YouTube previews never request or present gray/black cover
     expect(root.querySelector<HTMLIFrameElement>('iframe')!.src).toContain(id);
     expect(root.querySelector<HTMLIFrameElement>('iframe')!.src).toContain('autoplay=0');
   });
-  it('uses immediate local fallback in the existing gallery even if a featured video becomes audited unavailable', async () => {
-    // The gallery consumes the shared unavailable event; a known bad poster emits it without any image request.
+  it('does not insert a photo when a featured camera poster emits the unavailable event', () => {
     mountFeaturedCovers(root, { cameras: [video], doors: [] });
-    const galleryPoster = root.querySelector('.yt-poster')!;
-    const badPoster = createYoutubePoster({ ...video, embedUrl: 'https://www.youtube.com/embed/Y1tPPc61i2Q' }, 'list')!;
-    badPoster.addEventListener('youtube-poster-unavailable', () => galleryPoster.dispatchEvent(new Event('youtube-poster-unavailable')));
-    await Promise.resolve(); assertLocal(root.querySelector('.featured-local-cover')!);
-    expect(root.querySelector('.featured-local-cover .yt-poster img')).toBeNull();
+    const navigation = root.querySelector<HTMLAnchorElement>('.featured-cover-grid > a')!;
+    expect(navigation).toBeTruthy();
+    const poster = navigation.querySelector('.yt-poster')!;
+    poster.dispatchEvent(new Event('youtube-poster-unavailable'));
+    expect(navigation.isConnected).toBe(true);
+    expect(root.querySelector('.featured-local-cover, .featured-covers .ma-camera-scene-photo')).toBeNull();
   });
   it('does not create a fake photo where no approved local binding exists', async () => {
     home({ cameras: [{ ...video, id: 'unbound', embedUrl: 'https://www.youtube.com/embed/Y1tPPc61i2Q' }], doors: [] });

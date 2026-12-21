@@ -152,26 +152,48 @@ export function mountOnsenMap(root:HTMLElement,params:URLSearchParams):void{
   let selected=ONSEN_AREAS.find(area=>areaKey(area)===params.get('area'))||null;
   root.innerHTML=`<section class="on-page" aria-labelledby="on-title">
     <header class="on-heading"><div><p class="on-eyebrow">JAPAN · ONSEN ATLAS</p><h1 id="on-title">日本溫泉地圖</h1></div><div class="on-count"><strong>79</strong><span>個溫泉區</span></div></header>
-    <form class="on-controls"><input class="on-search" type="search" aria-label="搜尋溫泉區" maxlength="80" placeholder="輸入溫泉名、地區或關鍵字" autocomplete="off"></form>
+    <form class="on-controls"><div class="on-search-row"><input class="on-search" type="search" aria-label="搜尋溫泉區" maxlength="80" placeholder="輸入溫泉名、地區或關鍵字" autocomplete="off"><button type="button" class="on-search-toggle" aria-label="顯示所有溫泉區" aria-controls="on-search-options" aria-expanded="false" title="顯示所有溫泉區"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="on-search-options" id="on-search-options" role="group" aria-label="所有溫泉區" hidden></div></div></form>
     <nav class="on-tabs" aria-label="溫泉資料分類"><button type="button" class="on-tab" data-tab="areas" aria-pressed="true">溫泉區地圖</button><button type="button" class="on-tab" data-tab="baths" aria-pressed="false">免費足湯（${bathCount}）</button></nav>
-    <section class="on-areas-panel"><p class="on-status on-status-sr-only" role="status" aria-live="polite"></p><div class="on-workspace"><section class="on-map-column" aria-label="溫泉位置地圖"><div class="on-map-frame pa-sheet ma-map-stage ma-map-page"><div class="on-map mt-map ma-map-canvas" role="region" aria-label="日本溫泉互動地圖" tabindex="0"></div><svg class="mt-shared-defs" aria-hidden="true" width="0" height="0" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden;pointer-events:none"><defs><linearGradient id="mt-pin-gradient" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#893626"/><stop offset="100%" stop-color="#c66f5c"/></linearGradient><linearGradient id="mt-pin-active-gradient" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#1c3d31"/><stop offset="100%" stop-color="#4f7163"/></linearGradient></defs></svg><div class="on-pref-picker-slot"></div><label class="ma-map-basemap-control" title="選擇地圖底圖"><select class="ma-map-basemap-select" aria-label="選擇地圖底圖"><option value="streets">道路地圖</option><option value="minimal">OpenFreeMap Positron（道路／地名）</option><option value="prefectures">都道府縣色塊</option></select></label><button type="button" class="atlas-user-location ma-user-location" aria-label="定位我目前位置" title="定位我目前位置"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button><button type="button" class="ma-map-fullscreen" data-icon-only="true" aria-label="全螢幕" aria-pressed="false" title="全螢幕"><svg class="ma-expand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 9 3 3m0 5V3h5M15 9l6-6m-5 0h5v5M9 15l-6 6m0-5v5h5M15 15l6 6m-5 0v-5h5"/></svg><svg class="ma-collapse" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 3 6 6m-5 0h5V4M21 3l-6 6m0-5v5h5M3 21l6-6m-5 0v5h5M21 21l-6-6m0 5v-5h5"/></svg></button><button type="button" class="on-map-resize-handle" role="slider" aria-label="調整地圖高度" aria-orientation="vertical" aria-valuemin="420" aria-valuemax="680" aria-valuenow="420" title="上下拖曳調整地圖高度"><span aria-hidden="true"></span></button></div><p class="on-map-note">標記為溫泉區參考位置。</p></section><div class="on-side"><section class="on-detail" aria-label="所選溫泉資料"><p class="on-placeholder">選擇溫泉區，查看詳細資料。</p></section><section class="on-directory" aria-labelledby="on-directory-title"><div class="on-list-heading"><h2 id="on-directory-title">全日本溫泉區名錄</h2><span class="on-list-count"></span></div><div class="on-area-list"></div></section></div></div></section>
+    <section class="on-areas-panel"><p class="on-status on-status-sr-only" role="status" aria-live="polite"></p><div class="on-workspace"><section class="on-map-column" aria-label="溫泉位置地圖"><div class="on-map-frame pa-sheet ma-map-stage ma-map-page"><div class="on-map mt-map ma-map-canvas" role="region" aria-label="日本溫泉互動地圖" tabindex="0"></div><svg class="mt-shared-defs" aria-hidden="true" width="0" height="0" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden;pointer-events:none"><defs><linearGradient id="mt-pin-gradient" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#893626"/><stop offset="100%" stop-color="#c66f5c"/></linearGradient><linearGradient id="mt-pin-active-gradient" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#1c3d31"/><stop offset="100%" stop-color="#4f7163"/></linearGradient></defs></svg><div class="on-pref-picker-slot"></div><label class="ma-map-basemap-control" title="選擇地圖底圖"><select class="ma-map-basemap-select" aria-label="選擇地圖底圖"><option value="streets">道路地圖</option><option value="minimal">OpenFreeMap Positron（道路／地名）</option><option value="prefectures">都道府縣色塊</option></select></label><button type="button" class="atlas-user-location ma-user-location" aria-label="定位我目前位置" title="定位我目前位置"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button><button type="button" class="ma-map-fullscreen" data-icon-only="true" aria-label="全螢幕" aria-pressed="false" title="全螢幕"><svg class="ma-expand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 9 3 3m0 5V3h5M15 9l6-6m-5 0h5v5M9 15l-6 6m0-5v5h5M15 15l6 6m-5 0v-5h5"/></svg><svg class="ma-collapse" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 3 6 6m-5 0h5V4M21 3l-6 6m0-5v5h5M3 21l6-6m-5 0v5h5M21 21l-6-6m0 5v-5h5"/></svg></button></div><p class="on-map-note">標記為溫泉區參考位置。</p></section><div class="on-side"><section class="on-detail" aria-label="所選溫泉資料"><p class="on-placeholder">選擇溫泉區，查看詳細資料。</p></section><section class="on-directory" aria-labelledby="on-directory-title"><div class="on-list-heading"><h2 id="on-directory-title">全日本溫泉區名錄</h2><span class="on-list-count"></span></div><div class="on-area-list"></div></section></div></div></section>
     <section class="on-baths-panel" hidden><div class="on-list-heading"><div><p class="on-eyebrow">FREE FOOTBATHS</p><h2>免費足湯</h2></div><span class="on-bath-count"></span></div><div class="on-bath-list"></div></section>
     <div class="mt-detail-dialog on-detail-dialog" hidden role="dialog" aria-modal="true" aria-label="溫泉詳細資料"><div class="mt-detail-dialog-panel"><button type="button" class="mt-dialog-close" aria-label="關閉溫泉詳細資料">關閉</button><section class="mt-dialog-detail" aria-label="溫泉詳細資料內容"></section></div></div>
   </section>`;
 
   const get=<T extends Element>(selector:string)=>root.querySelector<T>(selector)!;
   const mapNode=get<HTMLElement>('.on-map'),mapFrame=get<HTMLElement>('.on-map-frame');
+  mapNode.style.zIndex='auto';
   for(const side of ['left','right']){const rail=document.createElement('div');rail.className=`ma-map-scroll-rail ma-map-scroll-rail-${side}`;rail.setAttribute('aria-hidden','true');mapFrame.append(rail);}
-  const search=get<HTMLInputElement>('.on-search');
+  const search=get<HTMLInputElement>('.on-search'),searchRow=get<HTMLElement>('.on-search-row'),searchToggle=get<HTMLButtonElement>('.on-search-toggle'),searchOptions=get<HTMLElement>('.on-search-options');
   const status=get<HTMLElement>('.on-status'),list=get<HTMLElement>('.on-area-list'),listCount=get<HTMLElement>('.on-list-count');
   const detail=get<HTMLElement>('.on-detail'),areasPanel=get<HTMLElement>('.on-areas-panel'),bathsPanel=get<HTMLElement>('.on-baths-panel');
   const detailDialog=get<HTMLElement>('.on-detail-dialog'),dialogDetail=get<HTMLElement>('.mt-dialog-detail'),dialogClose=get<HTMLButtonElement>('.mt-dialog-close');
   const bathsList=get<HTMLElement>('.on-bath-list'),bathStatus=get<HTMLElement>('.on-bath-count');
   mapFrame.append(detailDialog);
   const areaTab=get<HTMLButtonElement>('.on-tab[data-tab="areas"]'),bathTab=get<HTMLButtonElement>('.on-tab[data-tab="baths"]');
-  const pickerHost=get<HTMLElement>('.on-pref-picker-slot'),resizeHandle=get<HTMLButtonElement>('.on-map-resize-handle'),fullscreenButton=get<HTMLButtonElement>('.ma-map-fullscreen'),locationButton=get<HTMLButtonElement>('.ma-user-location');
+  const pickerHost=get<HTMLElement>('.on-pref-picker-slot'),fullscreenButton=get<HTMLButtonElement>('.ma-map-fullscreen'),locationButton=get<HTMLButtonElement>('.ma-user-location');
   const mapBasemapSelect=get<HTMLSelectElement>('.ma-map-basemap-select');
   search.value=query;
+  const setSearchOptionsOpen=(open:boolean)=>{
+    searchOptions.hidden=!open;searchToggle.setAttribute('aria-expanded',String(open));
+    if(!open){searchOptions.replaceChildren();return;}
+    const fragment=document.createDocumentFragment();
+    for(const area of ONSEN_AREAS){const option=document.createElement('button');option.type='button';option.className='on-search-option';option.dataset.area=areaKey(area);option.textContent=`${area.name_zh_hant} · ${area.prefecture_zh_hant}`;fragment.append(option);}
+    searchOptions.append(fragment);
+  };
+  const onSearchOptionsClick=(event:MouseEvent)=>{
+    const target=event.target;if(!(target instanceof Element))return;
+    const option=target.closest<HTMLButtonElement>('.on-search-option');if(!option)return;
+    const area=areaByKey.get(option.dataset.area||'');if(!area)return;
+    query=area.name_zh_hant;search.value=query;setSearchOptionsOpen(false);render();fitFiltered();search.focus();
+  };
+  const onSearchOptionsKeyDown=(event:KeyboardEvent)=>{
+    if(event.key==='Escape'&&!searchOptions.hidden){event.preventDefault();setSearchOptionsOpen(false);searchToggle.focus();}
+  };
+  const onSearchOutsideClick=(event:MouseEvent)=>{if(event.target instanceof Node&&!searchRow.contains(event.target))setSearchOptionsOpen(false);};
+  searchOptions.addEventListener('click',onSearchOptionsClick);
+  searchRow.addEventListener('keydown',onSearchOptionsKeyDown);
+  searchToggle.addEventListener('click',()=>setSearchOptionsOpen(searchOptions.hidden));
+  document.addEventListener('click',onSearchOutsideClick);
   const map=L.map(mapNode,{zoomControl:false,minZoom:3,maxZoom:18,zoomSnap:0.25,zoomDelta:0.25,scrollWheelZoom:true,touchZoom:true,doubleClickZoom:true,dragging:true,keyboard:true});
   map.setView([36,138],5,{animate:false});
   map.attributionControl.setPrefix(false);
@@ -223,23 +245,6 @@ export function mountOnsenMap(root:HTMLElement,params:URLSearchParams):void{
   const unbindUserLocation=bindLeafletUserLocationWithHook(locationButton,map,position=>{if(!isJapanCoordinate(position))basemap.setMapStyle('streets');});
   const unbindFullscreen=bindAtlasFullscreen(mapFrame,fullscreenButton,()=>{map.invalidateSize({pan:false});refreshPlaceLabels();},()=>prefecturePicker.close());
   map.on('zoomend moveend resize',refreshPlaceLabels);
-  const minMapHeight=420,maxMapHeight=680;
-  const currentMapHeight=()=>mapFrame.getBoundingClientRect().height||mapFrame.clientHeight||mapNode.clientHeight||minMapHeight;
-  const setMapHeight=(height:number)=>{const value=Math.max(minMapHeight,Math.min(maxMapHeight,Math.round(height)));mapFrame.style.height=`${value}px`;resizeHandle.setAttribute('aria-valuenow',String(value));};
-  resizeHandle.setAttribute('aria-valuenow',String(Math.max(minMapHeight,Math.min(maxMapHeight,Math.round(currentMapHeight())))));
-  let stopMapResize=()=>{};
-  const onResizePointerDown=(event:PointerEvent)=>{
-    if(mapFrame.classList.contains('is-fullscreen')||(event.pointerType==='mouse'&&event.button!==0))return;
-    event.preventDefault();stopMapResize();
-    const pointerId=event.pointerId,startY=event.clientY,startHeight=currentMapHeight();
-    const onMove=(move:PointerEvent)=>{if(move.pointerId===pointerId)setMapHeight(startHeight+move.clientY-startY);};
-    const onEnd=(end:PointerEvent)=>{if(end.pointerId===pointerId)stopMapResize();};
-    stopMapResize=()=>{window.removeEventListener('pointermove',onMove);window.removeEventListener('pointerup',onEnd);window.removeEventListener('pointercancel',onEnd);stopMapResize=()=>{};};
-    window.addEventListener('pointermove',onMove);window.addEventListener('pointerup',onEnd);window.addEventListener('pointercancel',onEnd);
-  };
-  const onResizeKeyDown=(event:KeyboardEvent)=>{const height=currentMapHeight(),step=event.shiftKey?80:40;let next:number;switch(event.key){case'ArrowUp':next=height+step;break;case'ArrowDown':next=height-step;break;case'Home':next=minMapHeight;break;case'End':next=maxMapHeight;break;default:return;}event.preventDefault();setMapHeight(next);};
-  resizeHandle.addEventListener('pointerdown',onResizePointerDown);resizeHandle.addEventListener('keydown',onResizeKeyDown);
-
   const updateUrl=()=>{
     const url=new URL(location.href);
     const values:Record<string,string>={pref:prefectureCode,q:query,tab:tab==='areas'?'':'baths',area:selected?areaKey(selected):''};
@@ -314,7 +319,7 @@ export function mountOnsenMap(root:HTMLElement,params:URLSearchParams):void{
     updateUrl();
   };
   get<HTMLFormElement>('.on-controls').addEventListener('submit',event=>event.preventDefault());
-  search.addEventListener('input',()=>{query=search.value.trim().slice(0,80);render();fitFiltered();});
+  search.addEventListener('input',()=>{query=search.value.trim().slice(0,80);setSearchOptionsOpen(false);render();fitFiltered();});
   areaTab.addEventListener('click',()=>setTab('areas'));bathTab.addEventListener('click',()=>setTab('baths'));
   const onPopupDetailClick=(event:MouseEvent)=>{
     const target=event.target;if(!(target instanceof Element))return;
@@ -331,5 +336,5 @@ export function mountOnsenMap(root:HTMLElement,params:URLSearchParams):void{
   let initialResize=true;
   const resize=typeof ResizeObserver!=='undefined'?new ResizeObserver(()=>{if(initialResize){initialResize=false;return;}map.invalidateSize({pan:false});refreshPlaceLabels();}):undefined;
   resize?.observe(mapNode);
-  mounted.set(root,()=>{stopMapResize();resizeHandle.removeEventListener('pointerdown',onResizePointerDown);resizeHandle.removeEventListener('keydown',onResizeKeyDown);resize?.disconnect();if(labelFrame)cancelAnimationFrame(labelFrame);map.off('zoomend moveend resize',refreshPlaceLabels);mapFrame.removeEventListener('click',onPopupDetailClick,true);document.removeEventListener('keydown',onDialogKey);document.body.classList.remove('mt-mountain-detail-open');unbindFullscreen();unbindUserLocation();prefecturePicker.destroy();basemap.destroy();map.remove();});
+  mounted.set(root,()=>{document.removeEventListener('click',onSearchOutsideClick);searchOptions.removeEventListener('click',onSearchOptionsClick);searchRow.removeEventListener('keydown',onSearchOptionsKeyDown);resize?.disconnect();if(labelFrame)cancelAnimationFrame(labelFrame);map.off('zoomend moveend resize',refreshPlaceLabels);mapFrame.removeEventListener('click',onPopupDetailClick,true);document.removeEventListener('keydown',onDialogKey);document.body.classList.remove('mt-mountain-detail-open');unbindFullscreen();unbindUserLocation();prefecturePicker.destroy();basemap.destroy();map.remove();});
 }
