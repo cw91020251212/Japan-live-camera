@@ -31,6 +31,8 @@ const prefectureForBath=(bath:ConfirmedFreeBath)=>PREFECTURES.find(pref=>pref.zh
 const bathCount=CONFIRMED_FREE_BATHS.length;
 type BathLocation={id:string;name:string;address:string;lat:number|null;lon:number|null;google_query?:string;position_note?:string;source_url:string};
 const bathLocations=bathLocationSource as BathLocation[];
+const bathLocationKey=(location:Pick<BathLocation,'id'|'name'>)=>`${location.id}:${location.name}`;
+const bathLocationNumberByKey=new Map(bathLocations.map((location,index)=>[bathLocationKey(location),String(index+1).padStart(3,'0')]));
 
 function addExternalLink(parent:HTMLElement,label:string,url:string):void{
   const href=safeExternalHref(url);
@@ -154,7 +156,7 @@ function buildBathCard(bath:ConfirmedFreeBath):HTMLElement{
     const locationSection=document.createElement('div');locationSection.className='on-bath-location';
     for(const location of locations){
       const section=document.createElement('section');section.className='on-bath-location-item';
-      const name=document.createElement('h4');name.textContent=location.name;section.append(name);
+      const name=document.createElement('h4');const number=document.createElement('span');number.className='on-bath-location-number';number.textContent=bathLocationNumberByKey.get(bathLocationKey(location))||'--';name.append(number,document.createTextNode(location.name));section.append(name);
       if(location.address){const address=document.createElement('p');address.textContent=`地址：${location.address}`;section.append(address);}
       if(location.position_note){const note=document.createElement('p');note.textContent=location.position_note;section.append(note);}
       const query=location.google_query||(location.lat!==null&&location.lon!==null?`${location.lat},${location.lon}`:`${location.name} ${location.address}`);
@@ -186,7 +188,7 @@ export function mountOnsenMap(root:HTMLElement,params:URLSearchParams):void{
   let tab:'baths'|'areas'=params.get('tab')==='baths'?'baths':'areas';
   let selected=ONSEN_AREAS.find(area=>areaKey(area)===params.get('area'))||null;
   root.innerHTML=`<section class="on-page" aria-labelledby="on-title">
-    <header class="on-heading"><div><p class="on-eyebrow">JAPAN · ONSEN ATLAS</p><h1 id="on-title">日本溫泉地圖</h1></div><div class="on-count"><strong>79</strong><span>個溫泉區</span></div></header>
+    <header class="on-heading"><div><p class="on-eyebrow">JAPAN · ONSEN ATLAS</p><h1 id="on-title">日本溫泉地圖</h1></div><div class="on-count"><strong>79</strong><img class="on-count-icon" src="${import.meta.env.BASE_URL}icons/onsen-picker-icon.png" alt="溫泉區"></div></header>
     <form class="on-controls"><div class="on-search-row"><input class="on-search" type="search" aria-label="搜尋溫泉區" maxlength="80" placeholder="輸入溫泉名、地區或關鍵字" autocomplete="off"><button type="button" class="on-search-toggle" aria-label="顯示所有溫泉區" aria-controls="on-search-options" aria-expanded="false" title="顯示所有溫泉區"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="on-search-options" id="on-search-options" role="group" aria-label="所有溫泉區" hidden></div></div></form>
     <nav class="on-tabs" aria-label="溫泉資料分類"><button type="button" class="on-tab" data-tab="areas" aria-pressed="true">溫泉區地圖</button><button type="button" class="on-tab" data-tab="baths" aria-pressed="false">免費足湯（${bathCount}）</button></nav>
     <section class="on-areas-panel"><p class="on-status on-status-sr-only" role="status" aria-live="polite"></p><div class="on-workspace"><section class="on-map-column" aria-label="溫泉位置地圖"><div class="on-map-frame pa-sheet ma-map-stage ma-map-page"><div class="on-map mt-map ma-map-canvas" role="region" aria-label="日本溫泉互動地圖" tabindex="0"></div><svg class="mt-shared-defs" aria-hidden="true" width="0" height="0" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden;pointer-events:none"><defs><linearGradient id="mt-pin-gradient" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#893626"/><stop offset="100%" stop-color="#c66f5c"/></linearGradient><linearGradient id="mt-pin-active-gradient" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#1c3d31"/><stop offset="100%" stop-color="#4f7163"/></linearGradient></defs></svg><div class="on-pref-picker-slot"></div><label class="ma-map-basemap-control" title="選擇地圖底圖"><select class="ma-map-basemap-select" aria-label="選擇地圖底圖"><option value="streets">道路地圖</option><option value="minimal">OpenFreeMap Positron（道路／地名）</option><option value="prefectures">都道府縣色塊</option></select></label><button type="button" class="atlas-user-location ma-user-location" aria-label="定位我目前位置" title="定位我目前位置"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button><button type="button" class="ma-map-fullscreen" data-icon-only="true" aria-label="全螢幕" aria-pressed="false" title="全螢幕"><svg class="ma-expand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 9 3 3m0 5V3h5M15 9l6-6m-5 0h5v5M9 15l-6 6m0-5v5h5M15 15l6 6m-5 0v-5h5"/></svg><svg class="ma-collapse" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 3 6 6m-5 0h5V4M21 3l-6 6m0-5v5h5M3 21l6-6m-5 0v5h5M21 21l-6-6m0 5v-5h5"/></svg></button></div><p class="on-map-note">標記為溫泉區參考位置。</p></section><div class="on-side"><section class="on-detail" aria-label="所選溫泉資料" hidden></section><section class="on-directory" aria-labelledby="on-directory-title"><div class="on-list-heading"><h2 id="on-directory-title">全日本溫泉區名錄</h2><span class="on-list-count"></span></div><div class="on-area-list"></div></section></div></div></section>
@@ -196,9 +198,11 @@ export function mountOnsenMap(root:HTMLElement,params:URLSearchParams):void{
 
   const get=<T extends Element>(selector:string)=>root.querySelector<T>(selector)!;
   const mapNode=get<HTMLElement>('.on-map'),mapFrame=get<HTMLElement>('.on-map-frame');
+  const workspace=get<HTMLElement>('.on-workspace'),side=get<HTMLElement>('.on-side'),mapNote=get<HTMLElement>('.on-map-note'),mapColumn=get<HTMLElement>('.on-map-column');
   mapNode.style.zIndex='auto';
   for(const side of ['left','right']){const rail=document.createElement('div');rail.className=`ma-map-scroll-rail ma-map-scroll-rail-${side}`;rail.setAttribute('aria-hidden','true');mapFrame.append(rail);}
   const search=get<HTMLInputElement>('.on-search'),searchRow=get<HTMLElement>('.on-search-row'),searchToggle=get<HTMLButtonElement>('.on-search-toggle'),searchOptions=get<HTMLElement>('.on-search-options');
+  const controls=get<HTMLFormElement>('.on-controls');
   const status=get<HTMLElement>('.on-status'),list=get<HTMLElement>('.on-area-list'),listCount=get<HTMLElement>('.on-list-count');
   const detail=get<HTMLElement>('.on-detail'),areasPanel=get<HTMLElement>('.on-areas-panel'),bathsPanel=get<HTMLElement>('.on-baths-panel');
   const detailDialog=get<HTMLElement>('.on-detail-dialog'),dialogDetail=get<HTMLElement>('.mt-dialog-detail'),dialogClose=get<HTMLButtonElement>('.mt-dialog-close');
@@ -234,6 +238,7 @@ export function mountOnsenMap(root:HTMLElement,params:URLSearchParams):void{
   map.attributionControl.setPrefix(false);
   L.control.zoom({position:'topleft',zoomInTitle:'放大地圖',zoomOutTitle:'縮小地圖'}).addTo(map);
   const markerLayer=L.layerGroup().addTo(map);
+  const bathMarkerLayer=L.layerGroup();
   const markers=new Map<string,L.Marker>();
   let labelFrame=0;
   let activeLabels:HTMLElement[]=[];
@@ -264,7 +269,19 @@ export function mountOnsenMap(root:HTMLElement,params:URLSearchParams):void{
     });
   };
   const filteredAreas=()=>filterOnsenAreas(prefectureCode,query);
+  const filteredBathLocations=()=>bathLocations.filter((location):location is BathLocation&{lat:number;lon:number}=>{
+    if(location.lat===null||location.lon===null)return false;
+    if(!prefectureCode)return true;
+    const bath=CONFIRMED_FREE_BATHS.find(item=>item.id===location.id);
+    return Boolean(bath&&prefectureForBath(bath)?.code===prefectureCode);
+  });
+  const fitBathLocations=()=>{
+    const points=filteredBathLocations();
+    if(points.length===1)map.setView([points[0].lat,points[0].lon],12,{animate:false});
+    else if(points.length>1)map.fitBounds(L.latLngBounds(points.map(point=>L.latLng(point.lat,point.lon))),{padding:[24,24],maxZoom:6,animate:false});
+  };
   const fitFiltered=()=>{
+    if(tab==='baths'){fitBathLocations();return;}
     const points=filteredAreas().map(area=>locationByArea.get(areaKey(area))).filter((item):item is NonNullable<typeof item>=>Boolean(item));
     if(points.length===1)map.setView([points[0].lat,points[0].lon],8,{animate:false});
     else if(points.length>1)map.fitBounds(L.latLngBounds(points.map(point=>L.latLng(point.lat,point.lon))),{padding:[24,24],maxZoom:6,animate:false});
@@ -272,7 +289,7 @@ export function mountOnsenMap(root:HTMLElement,params:URLSearchParams):void{
   };
   const selectPrefecture=(code:string)=>{prefectureCode=code;render();fitFiltered();};
   const pickerIcon=document.createElement('img');pickerIcon.className='on-pref-picker-icon';pickerIcon.src=`${import.meta.env.BASE_URL}icons/onsen-picker-icon.png`;pickerIcon.alt='';pickerIcon.setAttribute('aria-hidden','true');
-  const prefecturePicker=bindPrefecturePicker(pickerHost,selectPrefecture,pickerIcon);
+  const prefecturePicker=bindPrefecturePicker(pickerHost,selectPrefecture,pickerIcon,true);
   const pickerToggle=pickerHost.querySelector<HTMLButtonElement>('.pa-picker-toggle')!;pickerToggle.title='選都道府縣';
   prefecturePicker.setCurrent(prefectureCode||null);
   const basemap=mountCameraBasemap(map,undefined,true,{streetTiles:true,onPrefectureClick:code=>{prefecturePicker.setCurrent(code);selectPrefecture(code);}});
@@ -287,9 +304,17 @@ export function mountOnsenMap(root:HTMLElement,params:URLSearchParams):void{
     history.replaceState(history.state,'',url);
   };
   const setTab=(next:'baths'|'areas')=>{
-    tab=next;areasPanel.hidden=tab!=='areas';bathsPanel.hidden=tab!=='baths';
+    tab=next;areasPanel.hidden=false;bathsPanel.hidden=tab!=='baths';side.hidden=tab==='baths';workspace.classList.toggle('on-workspace-baths',tab==='baths');
+    controls.hidden=tab==='baths';if(controls.hidden)setSearchOptionsOpen(false);
+    mapColumn.setAttribute('aria-label',tab==='baths'?'足湯位置地圖':'溫泉位置地圖');
     areaTab.setAttribute('aria-pressed',String(tab==='areas'));bathTab.setAttribute('aria-pressed',String(tab==='baths'));
-    if(tab==='areas')requestAnimationFrame(()=>{map.invalidateSize({pan:false});refreshPlaceLabels();});
+    if(tab==='areas'){
+      renderMarkers(filteredAreas());mapNode.setAttribute('aria-label','日本溫泉互動地圖');mapNote.textContent='標記為溫泉區參考位置。';status.textContent=`顯示 ${filteredAreas().length} 個溫泉區`;
+      requestAnimationFrame(()=>{map.invalidateSize({pan:false});if(selected){const location=locationByArea.get(areaKey(selected));if(location)map.setView([location.lat,location.lon],Math.max(map.getZoom(),8),{animate:false});}else fitFiltered();refreshPlaceLabels();});
+    }else{
+      renderBathMarkers();mapNode.setAttribute('aria-label','日本免費足湯位置地圖');mapNote.textContent='標記編號對照下方足湯清單；位置為地圖標點。';status.textContent=`足湯地圖有 ${filteredBathLocations().length} 個可定位標記`;
+      requestAnimationFrame(()=>{map.invalidateSize({pan:false});fitBathLocations();});
+    }
     updateUrl();
   };
   const renderBaths=()=>{
@@ -330,6 +355,7 @@ export function mountOnsenMap(root:HTMLElement,params:URLSearchParams):void{
   };
   document.addEventListener('keydown',onDialogKey);
   const renderMarkers=(areas:OnsenArea[])=>{
+    bathMarkerLayer.remove();if(!map.hasLayer(markerLayer))markerLayer.addTo(map);
     markerLayer.clearLayers();markers.clear();
     for(const area of areas){
       const key=areaKey(area),location=locationByArea.get(key);if(!location)continue;
@@ -341,6 +367,16 @@ export function mountOnsenMap(root:HTMLElement,params:URLSearchParams):void{
     }
     paintSelection();refreshPlaceLabels();
   };
+  const renderBathMarkers=()=>{
+    markerLayer.remove();markerLayer.clearLayers();markers.clear();bathMarkerLayer.clearLayers();
+    for(const location of filteredBathLocations()){
+      const number=bathLocationNumberByKey.get(bathLocationKey(location))||'--';
+      const marker=L.marker([location.lat,location.lon],{keyboard:true,title:`#${number} · ${location.name}`,alt:`#${number} · ${location.name}足湯位置`,icon:L.divIcon({className:'on-bath-map-marker',html:`<span class="on-bath-map-marker-number" aria-hidden="true">${esc(number)}</span>`,iconSize:[34,34],iconAnchor:[17,17]})});
+      marker.bindPopup(`<div class="mt-map-popup"><strong>#${esc(number)} · ${esc(location.name)}</strong><span>${esc(location.address)}${location.position_note?` · ${esc(location.position_note)}`:''}</span></div>`);
+      bathMarkerLayer.addLayer(marker);
+    }
+    bathMarkerLayer.addTo(map);refreshPlaceLabels();
+  };
   const renderDirectory=(areas:OnsenArea[])=>{
     list.replaceChildren();const fragment=document.createDocumentFragment();
     for(const area of areas)fragment.append(buildAreaCard(area,selected,(choice,trigger)=>openDetail(choice,trigger,true)));
@@ -348,12 +384,12 @@ export function mountOnsenMap(root:HTMLElement,params:URLSearchParams):void{
   };
   const render=()=>{
     const areas=filteredAreas();
-    renderDirectory(areas);renderMarkers(areas);renderBaths();
-    status.textContent=`顯示 ${areas.length} 個溫泉區`;
+    renderDirectory(areas);if(tab==='areas')renderMarkers(areas);else renderBathMarkers();renderBaths();
+    status.textContent=tab==='baths'?`足湯地圖有 ${filteredBathLocations().length} 個可定位標記`:`顯示 ${areas.length} 個溫泉區`;
     if(!areas.length){const empty=document.createElement('p');empty.className='on-empty';empty.textContent='沒有符合條件的溫泉區，請改用其他名稱或都道府縣。';list.append(empty);}
     updateUrl();
   };
-  get<HTMLFormElement>('.on-controls').addEventListener('submit',event=>event.preventDefault());
+  controls.addEventListener('submit',event=>event.preventDefault());
   search.addEventListener('input',()=>{query=search.value.trim().slice(0,80);setSearchOptionsOpen(false);render();fitFiltered();});
   areaTab.addEventListener('click',()=>setTab('areas'));bathTab.addEventListener('click',()=>setTab('baths'));
   const onPopupDetailClick=(event:MouseEvent)=>{

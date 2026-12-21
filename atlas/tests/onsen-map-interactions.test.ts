@@ -37,6 +37,14 @@ describe('onsen map interactions', () => {
     search.dispatchEvent(new Event('input', { bubbles: true }));
     expect(root.querySelector('.on-area-card-number')?.textContent).toBe('079');
   });
+  it('shows an onsen icon instead of a Chinese label below the total', () => {
+    mountOnsenMap(root, new URLSearchParams());
+    const count = root.querySelector<HTMLElement>('.on-count')!;
+    expect(count.querySelector('strong')?.textContent).toBe('79');
+    expect(count.querySelector<HTMLImageElement>('img')?.getAttribute('src')).toContain('icons/onsen-picker-icon.png');
+    expect(count.querySelector<HTMLImageElement>('img')?.alt).toBe('溫泉區');
+    expect(count.querySelector('span')).toBeNull();
+  });
   it('uses the supplied hot-spring icon and the shorter section labels', () => {
     mountOnsenMap(root, new URLSearchParams());
     const toggle = root.querySelector<HTMLButtonElement>('.pa-picker-toggle')!;
@@ -46,6 +54,62 @@ describe('onsen map interactions', () => {
     expect(root.querySelector('.on-tab[data-tab="areas"]')?.textContent).toBe('溫泉區地圖');
     expect(root.querySelector('.on-tab[data-tab="baths"]')?.textContent).toContain('免費足湯');
     expect(root.querySelector('.on-baths-panel h2')?.textContent).toBe('免費足湯');
+  });
+  it('shows only numbered footbath markers on the map while the footbath tab is active', () => {
+    mountOnsenMap(root, new URLSearchParams());
+    const areas = root.querySelector<HTMLElement>('.on-areas-panel')!;
+    const side = root.querySelector<HTMLElement>('.on-side')!;
+    const baths = root.querySelector<HTMLElement>('.on-baths-panel')!;
+    root.querySelector<HTMLButtonElement>('.on-tab[data-tab="baths"]')!.click();
+    expect(areas.hidden).toBe(false);
+    expect(side.hidden).toBe(true);
+    expect(baths.hidden).toBe(false);
+    expect(root.querySelectorAll('.mt-marker')).toHaveLength(0);
+    expect(root.querySelectorAll('.on-bath-map-marker')).toHaveLength(17);
+    const listNumbers = Array.from(root.querySelectorAll<HTMLElement>('.on-bath-location-number'), item => item.textContent);
+    expect(listNumbers).toHaveLength(17);
+    expect(new Set(listNumbers).size).toBe(17);
+    expect(listNumbers[0]).toBe('001');
+    expect(listNumbers.at(-1)).toBe('017');
+    expect(Array.from(root.querySelectorAll<HTMLElement>('.on-bath-map-marker-number'), item => item.textContent)).toEqual(listNumbers);
+    root.querySelector<HTMLButtonElement>('.on-tab[data-tab="areas"]')!.click();
+    expect(side.hidden).toBe(false);
+    expect(root.querySelectorAll('.on-bath-map-marker')).toHaveLength(0);
+    expect(root.querySelectorAll('.mt-marker')).toHaveLength(60);
+  });
+  it('shows footbath-specific controls and status when filtering and restores the onsen search', () => {
+    mountOnsenMap(root, new URLSearchParams());
+    const controls = root.querySelector<HTMLFormElement>('.on-controls')!;
+    const mapColumn = root.querySelector<HTMLElement>('.on-map-column')!;
+    const status = root.querySelector<HTMLElement>('.on-status')!;
+    const toggle = root.querySelector<HTMLButtonElement>('.pa-picker-toggle')!;
+    const hokkaido = root.querySelector<HTMLButtonElement>('.pa-picker-option[data-pref-code="01"]')!;
+    root.querySelector<HTMLButtonElement>('.on-tab[data-tab="baths"]')!.click();
+    expect(controls.hidden).toBe(true);
+    expect(mapColumn.getAttribute('aria-label')).toBe('足湯位置地圖');
+    expect(status.textContent).toBe('足湯地圖有 17 個可定位標記');
+    toggle.click(); hokkaido.click();
+    expect(status.textContent).toBe('足湯地圖有 2 個可定位標記');
+    expect(root.querySelectorAll('.on-bath-map-marker')).toHaveLength(2);
+    toggle.click(); hokkaido.click();
+    expect(new URL(location.href).searchParams.has('pref')).toBe(false);
+    expect(status.textContent).toBe('足湯地圖有 17 個可定位標記');
+    root.querySelector<HTMLButtonElement>('.on-tab[data-tab="areas"]')!.click();
+    expect(controls.hidden).toBe(false);
+    expect(mapColumn.getAttribute('aria-label')).toBe('溫泉位置地圖');
+  });
+  it('clears Hokkaido when the selected prefecture is clicked again', () => {
+    mountOnsenMap(root, new URLSearchParams());
+    const toggle = root.querySelector<HTMLButtonElement>('.pa-picker-toggle')!;
+    const hokkaido = root.querySelector<HTMLButtonElement>('.pa-picker-option[data-pref-code="01"]')!;
+    toggle.click(); hokkaido.click();
+    expect(hokkaido.getAttribute('aria-selected')).toBe('true');
+    expect(new URL(location.href).searchParams.get('pref')).toBe('01');
+    expect(root.querySelectorAll('.on-area-card').length).toBeLessThan(79);
+    toggle.click(); hokkaido.click();
+    expect(hokkaido.getAttribute('aria-selected')).toBe('false');
+    expect(new URL(location.href).searchParams.has('pref')).toBe(false);
+    expect(root.querySelectorAll('.on-area-card')).toHaveLength(79);
   });
   it('does not add a map-height drag handle', () => {
     mountOnsenMap(root, new URLSearchParams());
@@ -69,7 +133,7 @@ describe('onsen map interactions', () => {
     expect(card.querySelector<HTMLAnchorElement>('.on-bath-map-link')?.href).toContain('google.com/maps/dir');
     expect(card.querySelector<HTMLAnchorElement>('.on-bath-location-source')?.href).toMatch(/^https:\/\//);
   });
-  it('uses the verified Google place name instead of an unverified coordinate for Futami', () => {
+  it('uses the verified Google place name for Futami directions', () => {
     mountOnsenMap(root, new URLSearchParams());
     root.querySelector<HTMLButtonElement>('.on-tab[data-tab="baths"]')!.click();
     const card = root.querySelector<HTMLElement>('.on-bath-card')!;
@@ -86,7 +150,8 @@ describe('onsen map interactions', () => {
   it('stores map coordinates only when their source has been verified', () => {
     const locations = JSON.parse(readFileSync('src/onsen-bath-locations.json', 'utf8')) as Array<{lat:number|null;lon:number|null}>;
     expect(locations).toHaveLength(17);
-    expect(locations.filter(location => typeof location.lat === 'number' && typeof location.lon === 'number')).toHaveLength(16);
+    expect(locations.filter(location => typeof location.lat === 'number' && typeof location.lon === 'number')).toHaveLength(17);
+    expect(locations[0]).toMatchObject({id:'jozankei-futami-ashiyu',lat:42.964927,lon:141.1599354});
   });
   it('targets a verified Yuda footbath coordinate and labels plaza-only positioning', () => {
     mountOnsenMap(root, new URLSearchParams());

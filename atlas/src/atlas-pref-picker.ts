@@ -11,7 +11,7 @@ let nextId = 0;
 const mounted = new WeakMap<HTMLElement, PrefecturePicker>();
 
 /** An in-map listbox: choosing a prefecture only invokes the caller's camera action. */
-export function bindPrefecturePicker(host: HTMLElement, onPick: (code: string) => void, toggleContent?: Node): PrefecturePicker {
+export function bindPrefecturePicker(host: HTMLElement, onPick: (code: string) => void, toggleContent?: Node, clearOnRepeat = false): PrefecturePicker {
   mounted.get(host)?.destroy();
   const doc = host.ownerDocument;
   const win = doc.defaultView;
@@ -97,10 +97,9 @@ export function bindPrefecturePicker(host: HTMLElement, onPick: (code: string) =
 
   function choose(button: HTMLButtonElement): void {
     if (destroyed || panel.hidden) return;
-    const code = button.dataset.prefCode!;
-    api.setCurrent(code);
+    const code = clearOnRepeat && current === button.dataset.prefCode ? '' : button.dataset.prefCode!;
+    api.setCurrent(code || null);
     close(true);
-    // Deliberately invoke even if this is already current: the caller may fit again.
     onPick(code);
   }
 
