@@ -1,5 +1,16 @@
 [
   {
+    "prefecture_code": "01",
+    "name_ja": "登別温泉",
+    "src": "photos/onsen-01-登別温泉.webp",
+    "alt": "登別溫泉戶外實景：登別温泉街",
+    "caption": "登別溫泉：登別温泉街",
+    "author": "User:欅",
+    "source_url": "https://commons.wikimedia.org/wiki/File%3ANoboribetsu_hot_spring_resort01.JPG",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  {
     "prefecture_code": "02",
     "name_ja": "酸ヶ湯温泉",
     "src": "photos/onsen-sukayu.webp",
@@ -22,6 +33,17 @@
     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
   },
   {
+    "prefecture_code": "04",
+    "name_ja": "鳴子温泉郷",
+    "src": "photos/onsen-04-鳴子温泉郷.webp",
+    "alt": "鳴子溫泉鄉戶外實景：鳴子温泉郷",
+    "caption": "鳴子溫泉鄉：鳴子温泉郷",
+    "author": "suzune konoo",
+    "source_url": "https://commons.wikimedia.org/wiki/File%3A%E9%B3%B4%E5%AD%90%E6%B8%A9%E6%B3%89%E9%83%B7_-_panoramio.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  {
     "prefecture_code": "05",
     "name_ja": "乳頭温泉郷",
     "src": "photos/onsen-nyuto.webp",
@@ -33,15 +55,15 @@
     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
   },
   {
-    "prefecture_code": "16",
-    "name_ja": "宇奈月温泉",
-    "src": "photos/onsen-unazuki.webp",
-    "alt": "宇奈月溫泉 Feel 宇奈月酒店外觀",
-    "caption": "宇奈月溫泉 Feel 宇奈月酒店外觀。",
-    "author": "妖精書士",
-    "source_url": "https://commons.wikimedia.org/wiki/File:Feel_Unazuki.jpg",
-    "license": "CC0 1.0",
-    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    "prefecture_code": "05",
+    "name_ja": "玉川温泉",
+    "src": "photos/onsen-05-玉川温泉.webp",
+    "alt": "玉川溫泉戶外實景：玉川温泉 ガス噴出孔",
+    "caption": "玉川溫泉：玉川温泉 ガス噴出孔",
+    "author": "Hige-hige-Japan",
+    "source_url": "https://commons.wikimedia.org/wiki/File%3A%E7%8E%89%E5%B7%9D%E6%B8%A9%E6%B3%89_%E3%82%AC%E3%82%B9%E5%99%B4%E5%87%BA%E5%AD%94.JPG",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
   },
   {
     "prefecture_code": "06",
@@ -55,6 +77,28 @@
     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
   },
   {
+    "prefecture_code": "06",
+    "name_ja": "蔵王温泉",
+    "src": "photos/onsen-06-蔵王温泉.webp",
+    "alt": "蔵王溫泉戶外實景：蔵王温泉宿からスキー場へ続く道",
+    "caption": "蔵王溫泉：蔵王温泉宿からスキー場へ続く道",
+    "author": "Mamusi Taka",
+    "source_url": "https://commons.wikimedia.org/wiki/File%3A%E8%94%B5%E7%8E%8B%E6%B8%A9%E6%B3%89%E5%AE%BF%E3%81%8B%E3%82%89%E3%82%B9%E3%82%AD%E3%83%BC%E5%A0%B4%E3%81%B8%E7%B6%9A%E3%81%8F%E9%81%93_-_panoramio.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  {
+    "prefecture_code": "08",
+    "name_ja": "袋田温泉",
+    "src": "photos/onsen-08-袋田温泉.webp",
+    "alt": "袋田溫泉戶外實景：渓流露天風呂",
+    "caption": "袋田溫泉：渓流露天風呂",
+    "author": "Ryokou_man",
+    "source_url": "https://commons.wikimedia.org/wiki/File%3A%E8%A2%8B%E7%94%B0%E6%B8%A9%E6%B3%89.jpg",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/share-your-work/cclicenses/"
+  },
+  {
     "prefecture_code": "10",
     "name_ja": "草津温泉",
     "src": "photos/extra-10-8d2fcaabe0fd.webp",
@@ -64,5 +108,357 @@
     "source_url": "https://commons.wikimedia.org/wiki/File:251130_Yubatake,_Kusatsu_09.jpg",
     "license": "CC0 1.0",
     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  {
+    "prefecture_code": "10",
+    "name_ja": "伊香保温泉",
+    "src": "photos/onsen-10-伊香保温泉.webp",
+    "alt": "伊香保溫泉戶外實景：伊香保温泉・千明仁泉亭からの眺望。",
+    "caption": "伊香保溫泉：伊香保温泉・千明仁泉亭からの眺望。",
+    "author": "Tomo",
+    "source_url": "https://commons.wikimedia.org/wiki/File%3AIkaho_Onsen_01.jpg",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0"
+  },
+  {
+    "prefecture_code": "14",
+    "name_ja": "湯河原温泉",
+    "src": "photos/onsen-14-湯河原温泉.webp",
+    "alt": "湯河原溫泉戶外實景：神奈川県湯河原町にある「湯河原温泉万葉公園足湯施設独歩の湯」。",
+    "caption": "湯河原溫泉：神奈川県湯河原町にある「湯河原温泉万葉公園足湯施設独歩の湯」。",
+	    "author": "日:Muramasa,Muramasa",
+	    "source_url": "https://commons.wikimedia.org/wiki/File%3ADopponoyu01.jpg",
+	    "license": "CC BY-SA 3.0",
+	    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+	  },
+  {
+    "prefecture_code": "15",
+    "name_ja": "月岡温泉",
+    "src": "photos/onsen-15-月岡温泉.webp",
+    "alt": "月岡溫泉戶外實景：月岡温泉 月あかりの庭（2020年5月）",
+    "caption": "月岡溫泉：月岡温泉 月あかりの庭（2020年5月）",
+    "author": "Drph17",
+    "source_url": "https://commons.wikimedia.org/wiki/File%3ATsukioka_Onsen_Tsukiakari_May2020.jpg",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0"
+  },
+  {
+    "prefecture_code": "16",
+    "name_ja": "宇奈月温泉",
+    "src": "photos/onsen-unazuki.webp",
+    "alt": "宇奈月溫泉 Feel 宇奈月酒店外觀",
+    "caption": "宇奈月溫泉 Feel 宇奈月酒店外觀。",
+    "author": "妖精書士",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Feel_Unazuki.jpg",
+    "license": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  {
+    "prefecture_code": "17",
+    "name_ja": "和倉温泉",
+    "src": "photos/onsen-17-和倉温泉.webp",
+    "alt": "和倉溫泉戶外實景：和倉温泉駅",
+    "caption": "和倉溫泉：和倉温泉駅",
+    "author": "くろふね",
+    "source_url": "https://commons.wikimedia.org/wiki/File%3A%E5%92%8C%E5%80%89%E6%B8%A9%E6%B3%89%E9%A7%85_-_panoramio.jpg",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0"
+  },
+  {
+    "prefecture_code": "17",
+    "name_ja": "山代温泉",
+    "src": "photos/onsen-17-山代温泉.webp",
+    "alt": "山代溫泉戶外實景：山代温泉",
+    "caption": "山代溫泉：山代温泉",
+    "author": "kajikawa",
+    "source_url": "https://commons.wikimedia.org/wiki/File%3A%E5%B1%B1%E4%BB%A3%E6%B8%A9%E6%B3%89_-_panoramio.jpg",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0"
+  },
+  {
+    "prefecture_code": "19",
+    "name_ja": "石和温泉",
+    "src": "photos/onsen-19-石和温泉.webp",
+    "alt": "石和溫泉戶外實景：石和温泉駅",
+    "caption": "石和溫泉：石和温泉駅",
+    "author": "kaidog",
+    "source_url": "https://commons.wikimedia.org/wiki/File%3AIsawaonsen_sta_20080428_01.jpg",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/share-your-work/cclicenses/"
+  },
+  {
+    "prefecture_code": "21",
+    "name_ja": "下呂温泉",
+    "src": "photos/onsen-21-下呂温泉.webp",
+    "alt": "下呂溫泉戶外實景：岐阜県下呂市の飛騨川河岸にある「下呂温泉噴泉池」。",
+    "caption": "下呂溫泉：岐阜県下呂市の飛騨川河岸にある「下呂温泉噴泉池」。",
+    "author": "Asturio Cantabrio",
+    "source_url": "https://commons.wikimedia.org/wiki/File%3AHida_River_in_Gero_city_ac.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    "prefecture_code": "26",
+    "name_ja": "夕日ヶ浦温泉",
+    "src": "photos/onsen-26-夕日ヶ浦温泉.webp",
+    "alt": "夕日浦溫泉戶外實景：京都府京丹後市網野町浜詰の夕日ヶ浦温泉にある旅館「本家千松」。",
+    "caption": "夕日浦溫泉：京都府京丹後市網野町浜詰の夕日ヶ浦温泉にある旅館「本家千松」。",
+    "author": "studio IRONY",
+    "source_url": "https://commons.wikimedia.org/wiki/File%3ASenmatsu%EF%BC%9A%E6%9C%AC%E5%AE%B6%E5%8D%83%E6%9D%BE_-_panoramio.jpg",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0"
+  },
+  {
+    "prefecture_code": "26",
+    "name_ja": "湯の花温泉",
+    "src": "photos/onsen-26-湯の花温泉.webp",
+    "alt": "湯之花溫泉戶外實景：湯の花温泉",
+    "caption": "湯之花溫泉：湯の花温泉",
+    "author": "Mti",
+    "source_url": "https://commons.wikimedia.org/wiki/File%3AYunohana_Onsen_01.JPG",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  {
+    "prefecture_code": "28",
+    "name_ja": "有馬温泉",
+    "src": "photos/onsen-28-有馬温泉.webp",
+    "alt": "有馬溫泉戶外實景：有馬温泉 メープル有馬, 有馬温泉, 兵庫県神戸市",
+    "caption": "有馬溫泉：有馬温泉 メープル有馬, 有馬温泉, 兵庫県神戸市",
+    "author": "金具",
+    "source_url": "https://commons.wikimedia.org/wiki/File%3A%E6%9C%89%E9%A6%AC%E6%B8%A9%E6%B3%89_%E3%83%A1%E3%83%BC%E3%83%97%E3%83%AB%E6%9C%89%E9%A6%AC.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  {
+    "prefecture_code": "29",
+    "name_ja": "洞川温泉",
+    "src": "photos/onsen-29-洞川温泉.webp",
+    "alt": "洞川溫泉戶外實景：2016-09-09 Dorogawa-Onsen, Tenkawa, Nara,洞川温泉",
+    "caption": "洞川溫泉：2016-09-09 Dorogawa-Onsen, Tenkawa, Nara,洞川温泉",
+    "author": "松岡明芳",
+    "source_url": "https://commons.wikimedia.org/wiki/File%3A2016-09-09_Dorogawa-Onsen%2C_Tenkawa%2C_Nara%2C%E6%B4%9E%E5%B7%9D%E6%B8%A9%E6%B3%89_DSCF0338.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    "prefecture_code": "29",
+    "name_ja": "十津川温泉",
+    "src": "photos/onsen-29-十津川温泉.webp",
+    "alt": "十津川溫泉戶外實景：十津川温泉街中心部。二津野湖対岸より撮影。",
+    "caption": "十津川溫泉：十津川温泉街中心部。二津野湖対岸より撮影。",
+    "author": "Soica2001 (talk)",
+    "source_url": "https://commons.wikimedia.org/wiki/File%3ATotsukawa_spa_town_2011.JPG",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/share-your-work/cclicenses/"
+  },
+  {
+    "prefecture_code": "30",
+    "name_ja": "白浜温泉",
+    "src": "photos/onsen-30-白浜温泉.webp",
+    "alt": "白濱溫泉戶外實景：南紀白浜温泉の崎の湯",
+    "caption": "白濱溫泉：南紀白浜温泉の崎の湯",
+    "author": "ロリ",
+    "source_url": "https://commons.wikimedia.org/wiki/File%3A%E5%B4%8E%E3%81%AE%E6%B9%AF.JPG",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  {
+    "prefecture_code": "30",
+    "name_ja": "湯の峰温泉",
+    "src": "photos/onsen-30-湯の峰温泉.webp",
+    "alt": "湯之峯溫泉戶外實景：Kumano Kodo pilgrimage route Yunomine Onsen World heritage 熊野古道 湯の峰温泉",
+    "caption": "湯之峯溫泉：Kumano Kodo pilgrimage route Yunomine Onsen World heritage 熊野古道 湯の峰温泉",
+    "author": "Nekosuki",
+    "source_url": "https://commons.wikimedia.org/wiki/File%3AKumano_Kodo_pilgrimage_route_Yunomine_Onsen_World_heritage_%E7%86%8A%E9%87%8E%E5%8F%A4%E9%81%93_%E6%B9%AF%E3%81%AE%E5%B3%B0%E6%B8%A9%E6%B3%8915.JPG",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    "prefecture_code": "31",
+    "name_ja": "三朝温泉",
+    "src": "photos/onsen-31-三朝温泉.webp",
+    "alt": "三朝溫泉戶外實景：鳥取県三朝町の三朝温泉、河原風呂と三徳川。三朝橋のたもとから上流方向を撮影しており、手前が足湯「河原の湯」、屋根のある部分が脱衣所でその奥が「河原風呂」の湯船。入湯は無料。右側が温泉街として旅館が密集しているエリアで、写真正面は旅館「依山楼 岩崎」、中央右奥にキュリー広場（川に背を向ける形で屋根付き舞台がある）、右奥に恋谷橋が見える。",
+    "caption": "三朝溫泉：鳥取県三朝町の三朝温泉、河原風呂と三徳川。三朝橋のたもとから上流方向を撮影しており、手前が足湯「河原の湯」、屋根のある部分が脱衣所でその奥が「河原風呂」の湯船。入湯は無料。右側が温泉街として旅館が密集しているエリアで、写真正面は旅館「依山楼 岩崎」、中央右奥にキュリー広場（川に背を向ける形で屋根付き舞台がある）、右奥に恋谷橋が見える。",
+    "author": "三塚",
+    "source_url": "https://commons.wikimedia.org/wiki/File%3AMisasa_onsen_kawaranoyu_202106.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    "prefecture_code": "31",
+    "name_ja": "皆生温泉",
+    "src": "photos/onsen-31-皆生温泉.webp",
+    "alt": "皆生溫泉戶外實景：Kaike-Onsen jinja in Yonago city, Tottori pref Japan",
+    "caption": "皆生溫泉：Kaike-Onsen jinja in Yonago city, Tottori pref Japan",
+    "author": "Tadashi Sugiyama",
+    "source_url": "https://commons.wikimedia.org/wiki/File%3A%E7%9A%86%E7%94%9F%E6%B8%A9%E6%B3%89%E7%A5%9E%E7%A4%BE_20150217.jpg",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0"
+  },
+  {
+    "prefecture_code": "32",
+    "name_ja": "玉造温泉",
+    "src": "photos/onsen-32-玉造温泉.webp",
+    "alt": "玉造溫泉戶外實景：玉造温泉全景",
+    "caption": "玉造溫泉：玉造温泉全景",
+    "author": "Mti",
+    "source_url": "https://commons.wikimedia.org/wiki/File%3ATamatsukuri_Onsen_Panoramic_view.JPG",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  {
+    "prefecture_code": "33",
+    "name_ja": "湯原温泉",
+    "src": "photos/onsen-33-湯原温泉.webp",
+    "alt": "湯原溫泉戶外實景：湯原温泉",
+    "caption": "湯原溫泉：湯原温泉",
+    "author": "嶋耕作",
+    "source_url": "https://commons.wikimedia.org/wiki/File%3A%E6%B9%AF%E5%8E%9F%E6%B8%A9%E6%B3%89_-_panoramio.jpg",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0"
+  },
+  {
+    "prefecture_code": "33",
+    "name_ja": "湯郷温泉",
+    "src": "photos/onsen-33-湯郷温泉.webp",
+    "alt": "湯鄉溫泉戶外實景：湯郷温泉",
+    "caption": "湯鄉溫泉：湯郷温泉",
+    "author": "Yobito KAYANUMA",
+    "source_url": "https://commons.wikimedia.org/wiki/File%3A%E6%B9%AF%E9%83%B7%E6%B8%A9%E6%B3%89_-_panoramio.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  {
+    "prefecture_code": "34",
+    "name_ja": "湯来温泉",
+    "src": "photos/onsen-34-湯来温泉.webp",
+    "alt": "湯來溫泉戶外實景：湯来温泉入口",
+    "caption": "湯來溫泉：湯来温泉入口",
+    "author": "noppo3",
+    "source_url": "https://commons.wikimedia.org/wiki/File%3A%E6%B9%AF%E6%9D%A5%E6%B8%A9%E6%B3%89%E5%85%A5%E5%8F%A3.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  {
+    "prefecture_code": "34",
+    "name_ja": "宮浜温泉",
+    "src": "photos/onsen-34-宮浜温泉.webp",
+    "alt": "宮濱溫泉戶外實景：宮浜温泉 海望の源泉地",
+    "caption": "宮濱溫泉：宮浜温泉 海望の源泉地",
+    "author": "noppo3",
+    "source_url": "https://commons.wikimedia.org/wiki/File%3A%E5%AE%AE%E6%B5%9C%E6%B8%A9%E6%B3%89_%E6%B5%B7%E6%9C%9B%E3%81%AE%E6%BA%90%E6%B3%89%E5%9C%B0_-_panoramio.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  {
+    "prefecture_code": "35",
+    "name_ja": "長門湯本温泉",
+    "src": "photos/onsen-35-長門湯本温泉.webp",
+    "alt": "長門湯本溫泉戶外實景：大谷山荘(長門湯本温泉）",
+    "caption": "長門湯本溫泉：大谷山荘(長門湯本温泉）",
+    "author": "Raita Futo",
+    "source_url": "https://commons.wikimedia.org/wiki/File%3AOtani_Sanso_ryokan.jpg",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0"
+  },
+  {
+    "prefecture_code": "38",
+    "name_ja": "道後温泉",
+    "src": "photos/onsen-38-道後温泉.webp",
+    "alt": "道後溫泉戶外實景：道後温泉本館",
+    "caption": "道後溫泉：道後温泉本館",
+    "author": "Ayasesaya",
+    "source_url": "https://commons.wikimedia.org/wiki/File%3A%E9%81%93%E5%BE%8C%E6%B8%A9%E6%B3%89%EF%BC%88%E6%9C%AC%E9%A4%A8%EF%BC%89.JPG",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  {
+    "prefecture_code": "40",
+    "name_ja": "原鶴温泉",
+    "src": "photos/onsen-40-原鶴温泉.webp",
+    "alt": "原鶴溫泉戶外實景：山の上の建物は原鶴温泉ビューホテル平成。福岡県朝倉市杷木志波。看板「杷木柿の里」が見える。大分自動車道から撮影。",
+    "caption": "原鶴溫泉：山の上の建物は原鶴温泉ビューホテル平成。福岡県朝倉市杷木志波。看板「杷木柿の里」が見える。大分自動車道から撮影。",
+    "author": "inunami",
+    "source_url": "https://commons.wikimedia.org/wiki/File%3AHaki_20210320110417_%2851334468647%29.jpg",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0"
+  },
+  {
+    "prefecture_code": "40",
+    "name_ja": "二日市温泉",
+    "src": "photos/onsen-40-二日市温泉.webp",
+    "alt": "二日市溫泉戶外實景：福岡県筑紫野市にある二日市温泉（ふつかいちおんせん）郵便局",
+    "caption": "二日市溫泉：福岡県筑紫野市にある二日市温泉（ふつかいちおんせん）郵便局",
+    "author": "hyolee2",
+    "source_url": "https://commons.wikimedia.org/wiki/File%3AChikushino_Futsukaichionsen_Post_office_2024.JPG",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    "prefecture_code": "41",
+    "name_ja": "嬉野温泉",
+    "src": "photos/onsen-41-嬉野温泉.webp",
+    "alt": "嬉野溫泉戶外實景：嬉野温泉足湯",
+    "caption": "嬉野溫泉：嬉野温泉足湯",
+    "author": "ハポニアラ",
+    "source_url": "https://commons.wikimedia.org/wiki/File%3A%E5%AC%89%E9%87%8E%E6%B8%A9%E6%B3%89%E8%B6%B3%E6%B9%AF.jpg",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0"
+  },
+  {
+    "prefecture_code": "41",
+    "name_ja": "武雄温泉",
+    "src": "photos/onsen-41-武雄温泉.webp",
+    "alt": "武雄溫泉戶外實景：武雄温泉",
+    "caption": "武雄溫泉：武雄温泉",
+    "author": "warabi hatogaya",
+    "source_url": "https://commons.wikimedia.org/wiki/File%3A%E6%AD%A6%E9%9B%84%E6%B8%A9%E6%B3%89_-_panoramio_%282%29.jpg",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0"
+  },
+  {
+    "prefecture_code": "42",
+    "name_ja": "雲仙温泉",
+    "src": "photos/onsen-42-雲仙温泉.webp",
+    "alt": "雲仙溫泉戶外實景：長崎県 雲仙温泉 邪見地獄",
+    "caption": "雲仙溫泉：長崎県 雲仙温泉 邪見地獄",
+    "author": "Tomo04h19",
+    "source_url": "https://commons.wikimedia.org/wiki/File%3ANAGASAKI_UNZEN_JIGOKU.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    "prefecture_code": "42",
+    "name_ja": "小浜温泉",
+    "src": "photos/onsen-42-小浜温泉.webp",
+    "alt": "小浜溫泉戶外實景：国道57号・251号のバス車内より望む橘湾と小浜温泉街",
+    "caption": "小浜溫泉：国道57号・251号のバス車内より望む橘湾と小浜温泉街",
+    "author": "そらみみ",
+    "source_url": "https://commons.wikimedia.org/wiki/File%3AObama_Hot_Spring_from_bus_of_Japan_National_Route_57_%26_251_2.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    "prefecture_code": "43",
+    "name_ja": "黒川温泉",
+    "src": "photos/onsen-43-黒川温泉.webp",
+    "alt": "黑川溫泉戶外實景：黒川温泉 ～photo by Autumn Snake 【おぉたむ すねィく探検隊】写真部門 担当 大原佳苗 http://blogs.yahoo.co.jp/autumn_snake_1995",
+    "caption": "黑川溫泉：黒川温泉 ～photo by Autumn Snake 【おぉたむ すねィく探検隊】写真部門 担当 大原佳苗 http://blogs.yahoo.co.jp/autumn_snake_1995",
+    "author": "No machine-readable author provided. おぉたむすねィく探検隊 assumed (based on copyright claims).",
+    "source_url": "https://commons.wikimedia.org/wiki/File%3A%E9%BB%92%E5%B7%9D%E6%B8%A9%E6%B3%891.JPG",
+    "license": "CC BY 2.5",
+    "license_url": "https://creativecommons.org/licenses/by/2.5"
+  },
+  {
+    "prefecture_code": "44",
+    "name_ja": "由布院温泉",
+    "src": "photos/onsen-44-由布院温泉.webp",
+    "alt": "由布院溫泉戶外實景：由布院温泉街にある宇奈岐日女神社の大鳥居",
+    "caption": "由布院溫泉：由布院温泉街にある宇奈岐日女神社の大鳥居",
+    "author": "そらみみ",
+    "source_url": "https://commons.wikimedia.org/wiki/File%3AGrand_torii_of_Unaguhime_Shrine_in_Yufuin_Onsen_Street.JPG",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
   }
 ]
