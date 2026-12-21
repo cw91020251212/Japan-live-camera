@@ -47,10 +47,10 @@ function addPhotoFigure(parent:HTMLElement,photo:OnsenPhoto,detail=false):void{
   const image=document.createElement('img');image.className='photo';image.src=src;image.alt=photo.alt;image.loading='lazy';image.decoding='async';image.width=960;image.height=640;
   zoom.append(image);figure.append(zoom);
   const dialog=document.createElement('dialog');dialog.className='on-photo-dialog';dialog.setAttribute('aria-label',`放大相片：${photo.alt}`);
-  const close=document.createElement('button');close.type='button';close.className='on-photo-dialog-close';close.textContent='關閉照片';close.addEventListener('click',()=>dialog.close());
-  const enlarged=document.createElement('img');enlarged.src=src;enlarged.alt=photo.alt;dialog.append(close,enlarged);
-  dialog.addEventListener('click',event=>{if(event.target===dialog)dialog.close();});
-  zoom.addEventListener('click',()=>dialog.showModal());figure.append(dialog);
+	  const close=document.createElement('button');close.type='button';close.className='on-photo-dialog-close';close.textContent='關閉照片';close.addEventListener('click',()=>dialog.close());
+	  const enlarged=document.createElement('img');enlarged.alt=photo.alt;enlarged.decoding='async';dialog.append(close,enlarged);
+	  dialog.addEventListener('click',event=>{if(event.target===dialog)dialog.close();});
+	  zoom.addEventListener('click',()=>{if(!enlarged.src)enlarged.src=src;dialog.showModal();});figure.append(dialog);
   const caption=document.createElement('figcaption');
   const description=document.createElement('span');description.className='on-photo-caption';description.textContent=photo.caption;caption.append(description);
   const credit=document.createElement('span');credit.className='on-photo-credit';credit.append(document.createTextNode(`作者：${photo.author}；來源：`));
