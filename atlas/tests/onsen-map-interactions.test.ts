@@ -44,6 +44,69 @@ describe('onsen map interactions', () => {
     button.click();
     expect(button.getAttribute('aria-pressed')).toBe('true');
   });
+  it('opens a verified footbath map and a directions link on the first tap', () => {
+    mountOnsenMap(root, new URLSearchParams());
+    root.querySelector<HTMLButtonElement>('.on-tab[data-tab="baths"]')!.click();
+    const card = root.querySelector<HTMLElement>('.on-bath-card')!;
+    expect(card.textContent).toContain('二見足湯');
+    expect(card.querySelector('iframe')).toBeNull();
+    card.querySelector<HTMLButtonElement>('.on-bath-show-map')!.click();
+    expect(card.querySelector('iframe')?.getAttribute('title')).toContain('二見');
+    expect(card.querySelector<HTMLAnchorElement>('.on-bath-map-link')?.href).toContain('google.com/maps/dir');
+    expect(card.querySelector<HTMLAnchorElement>('.on-bath-location-source')?.href).toMatch(/^https:\/\//);
+  });
+  it('lists the six individually verified Yuda baths and three Tamatsukuri baths', () => {
+    const locations = JSON.parse(readFileSync('src/onsen-bath-locations.json', 'utf8')) as Array<{id:string}>;
+    expect(locations.filter(location => location.id === 'yuda-onsen-public-ashiyu-six')).toHaveLength(6);
+    expect(locations.filter(location => location.id === 'tamatsukuri-onsen-public-ashiyu-three')).toHaveLength(3);
+  });
+  it('stores a verified map coordinate for every individually listed footbath', () => {
+    const locations = JSON.parse(readFileSync('src/onsen-bath-locations.json', 'utf8')) as Array<{lat:number|null;lon:number|null}>;
+    expect(locations).toHaveLength(17);
+    expect(locations.every(location => typeof location.lat === 'number' && typeof location.lon === 'number')).toBe(true);
+  });
+  it('targets a verified Yuda footbath coordinate and labels plaza-only positioning', () => {
+    mountOnsenMap(root, new URLSearchParams());
+    root.querySelector<HTMLButtonElement>('.on-tab[data-tab="baths"]')!.click();
+    const card = Array.from(root.querySelectorAll<HTMLElement>('.on-bath-card')).find(item => item.querySelector('h3')?.textContent?.includes('湯田温泉公共足湯'))!;
+    const office = Array.from(card.querySelectorAll<HTMLElement>('.on-bath-location-item')).find(item => item.querySelector('h4')?.textContent?.includes('観光案内所'))!;
+    office.querySelector<HTMLButtonElement>('.on-bath-show-map')!.click();
+    expect(new URL(office.querySelector('iframe')!.src).searchParams.get('q')).toBe('34.16431171,131.45675013');
+    expect(new URL(office.querySelector<HTMLAnchorElement>('.on-bath-map-link')!.href).searchParams.get('destination')).toBe('34.16431171,131.45675013');
+    const tamatsukuri = Array.from(root.querySelectorAll<HTMLElement>('.on-bath-card')).find(item => item.querySelector('h3')?.textContent?.includes('玉造温泉街足湯'))!;
+    const plaza = Array.from(tamatsukuri.querySelectorAll<HTMLElement>('.on-bath-location-item')).find(item => item.querySelector('h4')?.textContent?.includes('姫神広場'))!;
+    expect(plaza.textContent).toContain('非浴池精確座標');
+  });
+  it('uses the verified Magatama Bridge footbath pin for directions', () => {
+    mountOnsenMap(root, new URLSearchParams());
+    root.querySelector<HTMLButtonElement>('.on-tab[data-tab="baths"]')!.click();
+    const card = Array.from(root.querySelectorAll<HTMLElement>('.on-bath-card')).find(item => item.querySelector('h3')?.textContent?.includes('玉造温泉街足湯'))!;
+    const bath = Array.from(card.querySelectorAll<HTMLElement>('.on-bath-location-item')).find(item => item.querySelector('h4')?.textContent?.includes('勾玉橋'))!;
+    const link = new URL(bath.querySelector<HTMLAnchorElement>('.on-bath-map-link')!.href);
+    expect(link.pathname).toBe('/maps/dir/');
+    expect(link.searchParams.get('destination')).toBe('35.415736772,133.009783383');
+    expect(bath.textContent).toContain('標點位於勾玉橋南側');
+  });
+  it('shows the verified map location for the Noboribetsu natural river footbath', () => {
+    mountOnsenMap(root, new URLSearchParams());
+    root.querySelector<HTMLButtonElement>('.on-tab[data-tab="baths"]')!.click();
+    const card = root.querySelector<HTMLElement>('.on-bath-card:nth-child(2)')!;
+    expect(card.textContent).toContain('登別');
+    const location = card.querySelector<HTMLElement>('.on-bath-location-item')!;
+    expect(location.querySelector('h4')?.textContent).toContain('大湯沼川天然足湯');
+    expect(new URL(location.querySelector<HTMLAnchorElement>('.on-bath-map-link')!.href).searchParams.get('destination')).toBe('42.502195,141.142945');
+    expect(location.textContent).toContain('非池緣測量座標');
+  });
+  it('discloses when a map pin is for the venue rather than the footbath itself', () => {
+    mountOnsenMap(root, new URLSearchParams());
+    root.querySelector<HTMLButtonElement>('.on-tab[data-tab="baths"]')!.click();
+    const yuda = Array.from(root.querySelectorAll<HTMLElement>('.on-bath-card')).find(item => item.querySelector('h3')?.textContent?.includes('湯田温泉公共足湯'))!;
+    const konkon = Array.from(yuda.querySelectorAll<HTMLElement>('.on-bath-location-item')).find(item => item.querySelector('h4')?.textContent?.includes('こんこんパーク'))!;
+    expect(konkon.textContent).toContain('足湯本體未有獨立可核實標點');
+    expect(new URL(konkon.querySelector<HTMLAnchorElement>('.on-bath-map-link')!.href).searchParams.get('destination')).toBe('34.16716232451865,131.4570600539446');
+    const miyahama = Array.from(root.querySelectorAll<HTMLElement>('.on-bath-card')).find(item => item.querySelector('h3')?.textContent?.includes('宮浜'))!;
+    expect(miyahama.textContent).toContain('べにまんさくの湯整體設施標點');
+  });
   it('keeps area details concise while retaining ranking sources and videos', () => {
     mountOnsenMap(root, new URLSearchParams({ area: '10:草津温泉' }));
     const detail = root.querySelector<HTMLElement>('.on-detail')!;

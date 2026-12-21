@@ -16,6 +16,31 @@ beforeEach(() => {
 afterEach(() => { root.remove(); document.body.classList.remove('mt-mountain-detail-open'); vi.restoreAllMocks(); });
 
 describe('opening onsen details', () => {
+  it('hides the empty details panel until a directory item is selected', () => {
+    mountOnsenMap(root, new URLSearchParams());
+    const detail = root.querySelector<HTMLElement>('.on-detail')!;
+    expect(detail.hidden).toBe(true);
+    expect(detail.textContent).not.toContain('選擇溫泉區，查看詳細資料。');
+    root.querySelector<HTMLButtonElement>('.on-select-area')!.click();
+    expect(detail.hidden).toBe(false);
+    expect(detail.querySelector('.on-detail-title')?.textContent).toContain('登別溫泉');
+  });
+
+  it('shows the selected details when a map marker is clicked', () => {
+    mountOnsenMap(root, new URLSearchParams());
+    const detail = root.querySelector<HTMLElement>('.on-detail')!;
+    root.querySelector<HTMLElement>('.mt-marker[title*="草津"]')!.click();
+    expect(detail.hidden).toBe(false);
+    expect(detail.querySelector('.on-detail-title')?.textContent).toContain('草津溫泉');
+  });
+
+  it('shows details immediately when an area is selected in the URL', () => {
+    mountOnsenMap(root, new URLSearchParams({ area: '10:草津温泉' }));
+    const detail = root.querySelector<HTMLElement>('.on-detail')!;
+    expect(detail.hidden).toBe(false);
+    expect(detail.querySelector('.on-detail-title')?.textContent).toContain('草津溫泉');
+  });
+
   it('opens a visible, closable detail panel from a directory card', () => {
     mountOnsenMap(root, new URLSearchParams());
     const card = root.querySelector<HTMLElement>('.on-area-card')!;

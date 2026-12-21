@@ -1,6 +1,7 @@
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import {CONFIRMED_FREE_BATHS, ONSEN_AREAS, ONSEN_LOCATIONS, filterOnsenAreas, onsenVisualForArea, youtubeVideoId, type ConfirmedFreeBath, type OnsenArea, type OnsenPhoto} from './onsen-data';
+import bathLocationSource from './onsen-bath-locations.json';
 import {PREFECTURES} from './regions';
 import {escapeHtml as esc} from './ui';
 import {mountCameraBasemap} from './camera-basemap';
@@ -27,6 +28,8 @@ const safeExternalHref=(value:string)=>{
 };
 const prefectureForBath=(bath:ConfirmedFreeBath)=>PREFECTURES.find(pref=>pref.zh.replace(/[縣府]$/u,'')===bath.prefecture_zh_hant.replace(/[縣府]$/u,''));
 const bathCount=CONFIRMED_FREE_BATHS.length;
+type BathLocation={id:string;name:string;address:string;lat:number|null;lon:number|null;position_note?:string;source_url:string};
+const bathLocations=bathLocationSource as BathLocation[];
 
 function addExternalLink(parent:HTMLElement,label:string,url:string):void{
   const href=safeExternalHref(url);
@@ -110,7 +113,8 @@ function addAreaSources(parent:HTMLElement,area:OnsenArea):void{
 
 function renderAreaDetail(target:HTMLElement,area:OnsenArea|null):void{
   target.replaceChildren();
-  if(!area){const placeholder=document.createElement('p');placeholder.className='on-placeholder';placeholder.textContent='選擇溫泉區，查看詳細資料。';target.append(placeholder);return;}
+  target.hidden=!area;
+  if(!area)return;
   const prefecture=PREFECTURES.find(item=>item.code===area.prefecture_code);
   const kicker=document.createElement('p');kicker.className='on-detail-kicker';kicker.textContent=`${area.region_zh_hant} · ${area.prefecture_zh_hant}`;target.append(kicker);
   const title=document.createElement('h2');title.className='on-detail-title';title.textContent=`${area.name_zh_hant} · ${area.name_ja}`;target.append(title);
@@ -141,6 +145,33 @@ function buildBathCard(bath:ConfirmedFreeBath):HTMLElement{
   const tag=document.createElement('span');tag.className='on-free-tag';tag.textContent='已核實免費';card.append(tag);
   const hours=document.createElement('p');hours.className='on-bath-hours';hours.textContent=`開放時間：${bath.hours_zh_hant}`;card.append(hours);
   const note=document.createElement('p');note.textContent=bath.notes_zh_hant;card.append(note);
+  const locations=bathLocations.filter(location=>location.id===bath.id);
+  if(locations.length){
+    const locationSection=document.createElement('div');locationSection.className='on-bath-location';
+    for(const location of locations){
+      const section=document.createElement('section');section.className='on-bath-location-item';
+      const name=document.createElement('h4');name.textContent=location.name;section.append(name);
+      if(location.address){const address=document.createElement('p');address.textContent=`地址：${location.address}`;section.append(address);}
+      if(location.position_note){const note=document.createElement('p');note.textContent=location.position_note;section.append(note);}
+      const query=location.lat!==null&&location.lon!==null?`${location.lat},${location.lon}`:`${location.name} ${location.address}`;
+      const mapContainer=document.createElement('div');mapContainer.className='on-bath-map-container';mapContainer.hidden=true;
+      const mapButton=document.createElement('button');mapButton.type='button';mapButton.className='on-bath-show-map';mapButton.textContent='查看地圖位置';mapButton.setAttribute('aria-expanded','false');
+      mapButton.addEventListener('click',()=>{
+        mapContainer.hidden=!mapContainer.hidden;mapButton.setAttribute('aria-expanded',String(!mapContainer.hidden));
+        mapButton.textContent=mapContainer.hidden?'查看地圖位置':'收起地圖';
+        if(!mapContainer.hidden&&!mapContainer.querySelector('iframe')){
+          const embed=new URL('https://maps.google.com/maps');embed.searchParams.set('q',query);embed.searchParams.set('z','16');embed.searchParams.set('output','embed');
+          const frame=document.createElement('iframe');frame.className='on-bath-map';frame.title=`${location.name} 地圖`;frame.loading='lazy';frame.referrerPolicy='strict-origin-when-cross-origin';frame.src=embed.href;mapContainer.append(frame);
+        }
+      });
+      section.append(mapButton,mapContainer);
+      const mapUrl=new URL('https://www.google.com/maps/dir/');mapUrl.searchParams.set('api','1');mapUrl.searchParams.set('destination',query);
+      const mapLink=document.createElement('a');mapLink.className='on-bath-map-link';mapLink.href=mapUrl.href;mapLink.target='_blank';mapLink.rel='noopener noreferrer';mapLink.textContent='使用 Google 地圖前往';section.append(mapLink);
+      const source=document.createElement('p');addExternalLink(source,'位置來源',location.source_url);source.querySelector('a')?.classList.add('on-bath-location-source');section.append(source);
+      locationSection.append(section);
+    }
+    card.append(locationSection);
+  }else{const missing=document.createElement('p');missing.className='on-bath-location-missing';missing.textContent='暫未核實足湯位置，無法顯示地圖。';card.append(missing);}
   const source=document.createElement('p');source.className='on-source-link';source.append(document.createTextNode(`核實來源：${bath.source_name}（${bath.verified_on}）· `));addExternalLink(source,'官方／觀光資料',bath.source_url);card.append(source);return card;
 }
 
@@ -154,7 +185,7 @@ export function mountOnsenMap(root:HTMLElement,params:URLSearchParams):void{
     <header class="on-heading"><div><p class="on-eyebrow">JAPAN · ONSEN ATLAS</p><h1 id="on-title">日本溫泉地圖</h1></div><div class="on-count"><strong>79</strong><span>個溫泉區</span></div></header>
     <form class="on-controls"><div class="on-search-row"><input class="on-search" type="search" aria-label="搜尋溫泉區" maxlength="80" placeholder="輸入溫泉名、地區或關鍵字" autocomplete="off"><button type="button" class="on-search-toggle" aria-label="顯示所有溫泉區" aria-controls="on-search-options" aria-expanded="false" title="顯示所有溫泉區"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="on-search-options" id="on-search-options" role="group" aria-label="所有溫泉區" hidden></div></div></form>
     <nav class="on-tabs" aria-label="溫泉資料分類"><button type="button" class="on-tab" data-tab="areas" aria-pressed="true">溫泉區地圖</button><button type="button" class="on-tab" data-tab="baths" aria-pressed="false">免費足湯（${bathCount}）</button></nav>
-    <section class="on-areas-panel"><p class="on-status on-status-sr-only" role="status" aria-live="polite"></p><div class="on-workspace"><section class="on-map-column" aria-label="溫泉位置地圖"><div class="on-map-frame pa-sheet ma-map-stage ma-map-page"><div class="on-map mt-map ma-map-canvas" role="region" aria-label="日本溫泉互動地圖" tabindex="0"></div><svg class="mt-shared-defs" aria-hidden="true" width="0" height="0" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden;pointer-events:none"><defs><linearGradient id="mt-pin-gradient" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#893626"/><stop offset="100%" stop-color="#c66f5c"/></linearGradient><linearGradient id="mt-pin-active-gradient" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#1c3d31"/><stop offset="100%" stop-color="#4f7163"/></linearGradient></defs></svg><div class="on-pref-picker-slot"></div><label class="ma-map-basemap-control" title="選擇地圖底圖"><select class="ma-map-basemap-select" aria-label="選擇地圖底圖"><option value="streets">道路地圖</option><option value="minimal">OpenFreeMap Positron（道路／地名）</option><option value="prefectures">都道府縣色塊</option></select></label><button type="button" class="atlas-user-location ma-user-location" aria-label="定位我目前位置" title="定位我目前位置"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button><button type="button" class="ma-map-fullscreen" data-icon-only="true" aria-label="全螢幕" aria-pressed="false" title="全螢幕"><svg class="ma-expand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 9 3 3m0 5V3h5M15 9l6-6m-5 0h5v5M9 15l-6 6m0-5v5h5M15 15l6 6m-5 0v-5h5"/></svg><svg class="ma-collapse" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 3 6 6m-5 0h5V4M21 3l-6 6m0-5v5h5M3 21l6-6m-5 0v5h5M21 21l-6-6m0 5v-5h5"/></svg></button></div><p class="on-map-note">標記為溫泉區參考位置。</p></section><div class="on-side"><section class="on-detail" aria-label="所選溫泉資料"><p class="on-placeholder">選擇溫泉區，查看詳細資料。</p></section><section class="on-directory" aria-labelledby="on-directory-title"><div class="on-list-heading"><h2 id="on-directory-title">全日本溫泉區名錄</h2><span class="on-list-count"></span></div><div class="on-area-list"></div></section></div></div></section>
+    <section class="on-areas-panel"><p class="on-status on-status-sr-only" role="status" aria-live="polite"></p><div class="on-workspace"><section class="on-map-column" aria-label="溫泉位置地圖"><div class="on-map-frame pa-sheet ma-map-stage ma-map-page"><div class="on-map mt-map ma-map-canvas" role="region" aria-label="日本溫泉互動地圖" tabindex="0"></div><svg class="mt-shared-defs" aria-hidden="true" width="0" height="0" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden;pointer-events:none"><defs><linearGradient id="mt-pin-gradient" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#893626"/><stop offset="100%" stop-color="#c66f5c"/></linearGradient><linearGradient id="mt-pin-active-gradient" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#1c3d31"/><stop offset="100%" stop-color="#4f7163"/></linearGradient></defs></svg><div class="on-pref-picker-slot"></div><label class="ma-map-basemap-control" title="選擇地圖底圖"><select class="ma-map-basemap-select" aria-label="選擇地圖底圖"><option value="streets">道路地圖</option><option value="minimal">OpenFreeMap Positron（道路／地名）</option><option value="prefectures">都道府縣色塊</option></select></label><button type="button" class="atlas-user-location ma-user-location" aria-label="定位我目前位置" title="定位我目前位置"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button><button type="button" class="ma-map-fullscreen" data-icon-only="true" aria-label="全螢幕" aria-pressed="false" title="全螢幕"><svg class="ma-expand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 9 3 3m0 5V3h5M15 9l6-6m-5 0h5v5M9 15l-6 6m0-5v5h5M15 15l6 6m-5 0v-5h5"/></svg><svg class="ma-collapse" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 3 6 6m-5 0h5V4M21 3l-6 6m0-5v5h5M3 21l6-6m-5 0v5h5M21 21l-6-6m0 5v-5h5"/></svg></button></div><p class="on-map-note">標記為溫泉區參考位置。</p></section><div class="on-side"><section class="on-detail" aria-label="所選溫泉資料" hidden></section><section class="on-directory" aria-labelledby="on-directory-title"><div class="on-list-heading"><h2 id="on-directory-title">全日本溫泉區名錄</h2><span class="on-list-count"></span></div><div class="on-area-list"></div></section></div></div></section>
     <section class="on-baths-panel" hidden><div class="on-list-heading"><div><p class="on-eyebrow">FREE FOOTBATHS</p><h2>免費足湯</h2></div><span class="on-bath-count"></span></div><div class="on-bath-list"></div></section>
     <div class="mt-detail-dialog on-detail-dialog" hidden role="dialog" aria-modal="true" aria-label="溫泉詳細資料"><div class="mt-detail-dialog-panel"><button type="button" class="mt-dialog-close" aria-label="關閉溫泉詳細資料">關閉</button><section class="mt-dialog-detail" aria-label="溫泉詳細資料內容"></section></div></div>
   </section>`;
