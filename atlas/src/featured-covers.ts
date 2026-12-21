@@ -15,8 +15,11 @@ const nationwideCollection={
   title:'日本多鏡頭 Live Camera 合集',
   href:'https://www.youtube.com/live/jL6x2Bfqdak?si=LsZYyhp_sZdq6txL',
 } as const;
+const mountedFeatured=new WeakMap<HTMLElement,HTMLElement>();
 
 export function mountFeaturedCovers(root:HTMLElement,catalog:Catalog){
+  mountedFeatured.get(root)?.remove();
+  mountedFeatured.delete(root);
   const section=document.createElement('section');section.className='featured-covers';section.setAttribute('aria-labelledby','cover-heading');
   const h=document.createElement('h2');h.id='cover-heading';h.textContent='幾個街頭片刻';
   const help=document.createElement('p');help.id='cover-note';help.textContent='精選鏡頭 · 影片封面非即時';
@@ -47,7 +50,7 @@ export function mountFeaturedCovers(root:HTMLElement,catalog:Catalog){
     const arrow=document.createElement('span');arrow.setAttribute('aria-hidden','true');arrow.textContent='→';
     caption.append(label,arrow);a.append(collectionPoster,caption);grid.append(a);
   }
-  if(!grid.childElementCount)return;section.append(h,help,grid);root.append(section);
+  if(!grid.childElementCount)return;section.append(h,help,grid);root.append(section);mountedFeatured.set(root,section);
 }
 
 function buildFujiAlbum(details:HTMLDetailsElement){

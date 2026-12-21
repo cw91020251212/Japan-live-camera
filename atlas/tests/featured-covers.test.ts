@@ -60,6 +60,11 @@ it('keeps the five camera scene photos out of the homepage directory when featur
   }
   expect(root.querySelectorAll('.featured-covers .ma-camera-scene-photo')).toHaveLength(0);
 });
+it('replaces an earlier featured section when the same root is hydrated again',()=>{
+  const root=document.createElement('main');mountFeaturedCovers(root,catalog);mountFeaturedCovers(root,catalog);
+  expect(root.querySelectorAll('.featured-covers')).toHaveLength(1);
+  expect(root.querySelectorAll('.featured-cover-grid > a, .featured-cover-grid > details')).toHaveLength(16);
+});
 it('keeps the nationwide collection visible when featured location cameras are absent',()=>{
   const root=document.createElement('main');root.innerHTML='<section class="regional"></section>';mountFeaturedCovers(root,{cameras:[],doors:[]});
   const links=Array.from(root.querySelectorAll<HTMLAnchorElement>('.featured-cover-grid > a'));
