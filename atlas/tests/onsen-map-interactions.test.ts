@@ -84,7 +84,8 @@ describe('onsen map interactions', () => {
     expect(new URL(office.querySelector<HTMLAnchorElement>('.on-bath-map-link')!.href).searchParams.get('destination')).toBe('34.16431171,131.45675013');
     const tamatsukuri = Array.from(root.querySelectorAll<HTMLElement>('.on-bath-card')).find(item => item.querySelector('h3')?.textContent?.includes('玉造温泉街足湯'))!;
     const plaza = Array.from(tamatsukuri.querySelectorAll<HTMLElement>('.on-bath-location-item')).find(item => item.querySelector('h4')?.textContent?.includes('姫神広場'))!;
-    expect(plaza.textContent).toContain('非浴池精確座標');
+    expect(new URL(plaza.querySelector<HTMLAnchorElement>('.on-bath-map-link')!.href).searchParams.get('destination')).toBe('姫神広場 足湯 玉造温泉');
+    expect(plaza.textContent).toContain('Google 地圖具名足湯');
   });
   it('uses the verified Magatama Bridge footbath pin for directions', () => {
     mountOnsenMap(root, new URLSearchParams());
@@ -114,7 +115,8 @@ describe('onsen map interactions', () => {
     expect(konkon.textContent).toContain('足湯本體未有獨立可核實標點');
     expect(new URL(konkon.querySelector<HTMLAnchorElement>('.on-bath-map-link')!.href).searchParams.get('destination')).toBe('34.16716232451865,131.4570600539446');
     const miyahama = Array.from(root.querySelectorAll<HTMLElement>('.on-bath-card')).find(item => item.querySelector('h3')?.textContent?.includes('宮浜'))!;
-    expect(miyahama.textContent).toContain('べにまんさくの湯整體設施標點');
+    expect(miyahama.textContent).toContain('Google 地圖具名足湯');
+    expect(new URL(miyahama.querySelector<HTMLAnchorElement>('.on-bath-map-link')!.href).searchParams.get('destination')).toBe('宮浜べにまんさくの湯 入口足湯');
   });
   it('keeps area details concise while retaining ranking sources and videos', () => {
     mountOnsenMap(root, new URLSearchParams({ area: '10:草津温泉' }));
