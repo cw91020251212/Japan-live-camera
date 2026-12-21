@@ -31,6 +31,7 @@ export type OnsenPhoto = {
   source_url: string;
   license: string;
   license_url: string;
+  modification_note?: string;
   historical?: boolean;
 };
 export type ConfirmedFreeBath = (typeof bathSource)[number];

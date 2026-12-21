@@ -49,6 +49,7 @@ function addPhotoFigure(parent:HTMLElement,photo:OnsenPhoto,detail=false):void{
   const description=document.createElement('span');description.className='on-photo-caption';description.textContent=photo.caption;caption.append(description);
   const credit=document.createElement('span');credit.className='on-photo-credit';credit.append(document.createTextNode(`作者：${photo.author}；來源：`));
   addExternalLink(credit,'原始照片頁',photo.source_url);credit.append(document.createTextNode('；授權：'));addExternalLink(credit,photo.license,photo.license_url);
+  if(photo.modification_note)credit.append(document.createTextNode(`；圖片處理：${photo.modification_note}`));
   caption.append(credit);figure.append(caption);parent.append(figure);
 }
 
