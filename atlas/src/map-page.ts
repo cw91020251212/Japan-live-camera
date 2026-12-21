@@ -15,7 +15,6 @@ import type { Catalog } from "./catalog";
 import type { Camera, Category } from "./classify";
 import type { OfficialDoor } from "./select";
 import { JAPAN_BOUNDS, PREFECTURES, REGIONS, regionBounds, type RegionId, type Prefecture } from "./regions";
-import { watchCameraDetail } from "./camera-detail";
 import { mountCameraBasemap } from "./camera-basemap";
 import { bindAtlasFullscreen } from "./atlas-fullscreen";
 import { bindLeafletUserLocationWithHook, isJapanCoordinate } from "./user-location";
@@ -387,6 +386,8 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
   let stopMapFullscreen=()=>{};
   let stopUserLocation=()=>{};
   let stopCameraDetail: (() => void) | undefined;
+  let detailLoadFrame = 0;
+  let detailLoadScheduled = false;
   let selected: Camera | null = null;
   let query = new URLSearchParams(window.location.search).get("q") ?? "";
   input.value = query;
@@ -398,6 +399,8 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
   let resizeFrame = 0;
   let revealFrame = 0;
   let markerLabelFrame = 0;
+  let markerMountFrame = 0;
+  let markerMountToken = 0;
   let activePlaceLabels: HTMLElement[] = [];
   let drawerReturn: HTMLElement = listToggle;
   const markers = new Map<string, L.Marker>();
@@ -426,9 +429,11 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
   const locationNumbers = new Map(Array.from(globalLocations.entries())
     .sort(([, a], [, b]) => a.latitude - b.latitude || a.longitude - b.longitude)
     .map(([key], index) => [key, String(index + 1).padStart(3, '0')]));
-  const allCameras = clusterCameras(catalog.cameras).filter((camera) => isMappableCamera(camera)
-    && (region === "all" || camera.regionId === region)
-    && (!pref || (camera.prefectureJa === pref.ja && camera.regionId === pref.regionId)));
+  const exploreCameras = clusterCameras(catalog.cameras).filter(isMappableCamera);
+  const regionCameras = exploreCameras.filter((camera) => region === "all" || camera.regionId === region);
+  const allCameras = regionCameras.filter((camera) => !pref
+    || (camera.prefectureJa === pref.ja && camera.regionId === pref.regionId));
+  let freeExplore = region === "all";
   liveCamTotal.textContent = `(${allCameras.length})`;
   const resource = pref && !allCameras.length ? getPrefectureResource(pref.code) : undefined;
   // Regional/national doors have no prefecture identity; never relabel them.
@@ -440,7 +445,7 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
   // Keep it separate: these sources are not county cameras or county websites.
   const regionalSources = pref && singleRegionPrefecture(region)?.code === pref.code
     ? catalog.doors.filter(door => !door.hidden && door.regionId === region && safeExternalUrl(door.pageUrl)) : [];
-  const cameraSearchText = new Map(allCameras.map(camera => [camera.id,
+  const cameraSearchText = new Map(exploreCameras.map(camera => [camera.id,
     normalized([camera.place, camera.prefectureJa, camera.prefectureZh, camera.name, camera.provider].join(" "))]));
   const doorSearchText = new Map(allDoors.map(door => {
     const regionName = REGIONS.find(item => item.id === door.regionId)?.label ?? "全國";
@@ -533,6 +538,30 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
   function scheduleSize(): void {
     cancelAnimationFrame(resizeFrame);
     resizeFrame = requestAnimationFrame(sizePage);
+  }
+  function loadCameraDetailAtCloseZoom(): void {
+    if (detailLoadScheduled || !map || !basemap || map.getZoom() < 10) return;
+    detailLoadScheduled = true;
+    detailLoadFrame = requestAnimationFrame(() => {
+      detailLoadFrame = 0;
+      void import("./camera-detail").then(({ watchCameraDetail }) => {
+        if (!alive || !map || !basemap) return;
+        stopCameraDetail = watchCameraDetail(map, pref?.code, basemap.setContextGeometry);
+      }).catch(() => { /* Simplified geometry remains a valid fallback. */ });
+    });
+  }
+  function enableFreeExplore(code?: string): void {
+    if (!pref || freeExplore || (code && code === pref.code)) return;
+    if (selected) clearSelection();
+    freeExplore = true;
+    liveCamTotal.textContent = `(${exploreCameras.length})`;
+    title.textContent = "日本地圖";
+    boundaryNote.textContent = "自由探索";
+    boundaryNote.dataset.state = "visible";
+    refresh();
+    if (code && map) map.fitBounds(liveBoundaryBounds(code), {
+      paddingTopLeft: [18, 18], paddingBottomRight: [18, 26], animate: false,
+    });
   }
   function showSmallSheet(panel: HTMLElement):boolean {
     if (!window.matchMedia?.("(max-width: 760px)").matches || typeof sheet.showModal !== "function")return false;
@@ -774,7 +803,7 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
       url.pathname = `${import.meta.env.BASE_URL}map/${region}`;
     }
     url.hash = "";
-    if (pref) url.searchParams.set("pref", pref.code);
+    if (pref && (!id || allCameras.some((camera) => camera.id === id))) url.searchParams.set("pref", pref.code);
     else url.searchParams.delete("pref");
     if (id) url.searchParams.set("camera", id);
     else url.searchParams.delete("camera");
@@ -1334,7 +1363,7 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
   function refresh(): void {
     if (!alive) return;
     closeGroup(false);
-    visibleCameras = allCameras.filter((camera) => (category === "all" || camera.category === category) && (!imagesOnly || mediaFor(camera) !== null));
+    visibleCameras = (freeExplore ? exploreCameras : allCameras).filter((camera) => (category === "all" || camera.category === category) && (!imagesOnly || mediaFor(camera) !== null));
     visibleDoors = pref ? allDoors : allDoors.filter((door) => category === "all" || door.category === "all" || door.category === category);
     for (const [key, item] of categoryButtons) item.setAttribute("aria-pressed", String(category === key));
     imageFilter.setAttribute("aria-pressed", String(imagesOnly));
@@ -1342,9 +1371,10 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
     optionsSummary.textContent = filtered ? '地圖工具（已篩選）' : '地圖工具（選擇底圖）';
     optionsSummary.title = `篩選：${categories[category]}${imagesOnly?'・只看有畫面':''}`;
     count.textContent = `${visibleCameras.length} 個鏡頭 / ${visibleDoors.length} 個入口`;
-    if(pref)scopeCount.textContent=filtered?`顯示 ${visibleCameras.length}／${allCameras.length} 個鏡頭`:`${allCameras.length} 個鏡頭`;
+    if(pref)scopeCount.textContent=freeExplore
+      ? `自由探索：${visibleCameras.length}／${exploreCameras.length} 個鏡頭`
+      : filtered?`顯示 ${visibleCameras.length}／${allCameras.length} 個鏡頭`:`${allCameras.length} 個鏡頭`;
     if (selected && !visibleCameras.some((item) => item.id === selected?.id)) clearSelection();
-    markerLayer?.clearLayers();
     markers.clear();
     if (markerLayer) {
       const locations = new Map<string, Camera[]>();
@@ -1354,18 +1384,35 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
         members.push(camera);
         locations.set(key, members);
       }
-      for (const [key, members] of locations) {
+      const token = ++markerMountToken;
+      cancelAnimationFrame(markerMountFrame);
+      const nextKeys = new Set(locations.keys());
+      // Keep unchanged markers mounted. Removing only stale locations avoids
+      // rebuilding hundreds of Leaflet DOM nodes on every filter toggle.
+      for (const [key, cached] of markerCache) {
+        if (nextKeys.has(key)) continue;
+        if (markerLayer.hasLayer(cached.marker)) markerLayer.removeLayer(cached.marker);
+        markerCache.delete(key);
+      }
+      const entries = [...locations.entries()];
+      let cursor = 0;
+      const mountBatch = () => {
+        if (!alive || token !== markerMountToken || !markerLayer) return;
+        const end = Math.min(cursor + (freeExplore ? 4 : entries.length), entries.length);
+        for (; cursor < end; cursor++) {
+          const [key, members] = entries[cursor];
         const camera = members[0];
         const number = locationNumbers.get(key) ?? '000';
         const label = `#${number} · ${camera.place || camera.name}`;
         const suffix = members.length > 1 ? ` · ${members.length} 個同座標鏡頭` : '';
         const ids = members.map(member => member.id);
-        const cached = markerCache.get(key);
-        const reusable = cached && cached.ids.length === ids.length && cached.ids.every((id, index) => id === ids[index]);
-        let marker: L.Marker;
-        if (reusable) marker = cached.marker;
-        else {
-          marker = L.marker([camera.latitude, camera.longitude], {
+          const cached = markerCache.get(key);
+          const reusable = cached && cached.ids.length === ids.length && cached.ids.every((id, index) => id === ids[index]);
+          let marker: L.Marker;
+          if (reusable) marker = cached.marker;
+          else {
+            if (cached && markerLayer.hasLayer(cached.marker)) markerLayer.removeLayer(cached.marker);
+            marker = L.marker([camera.latitude, camera.longitude], {
             icon: markerIcon(camera, number), title: `${label}${suffix}`, alt: `固定地點編號 ${number}：${camera.place || camera.name}${suffix}`, keyboard: true, riseOnHover: true,
           });
           (marker as L.Marker & { cameraId: string; locationNumber: string }).cameraId = camera.id;
@@ -1392,8 +1439,12 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
           markerCache.set(key, { ids, marker });
         }
         for (const member of members) markers.set(member.id, marker);
-        markerLayer.addLayer(marker);
+        if (!markerLayer.hasLayer(marker)) markerLayer.addLayer(marker);
       }
+        if (cursor < entries.length) markerMountFrame = requestAnimationFrame(mountBatch);
+        else markerMountFrame = 0;
+      };
+      mountBatch();
     }
     basemap?.refreshLabels();
     refreshPlaceLabels();
@@ -1464,6 +1515,7 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
     map.attributionControl.setPrefix(false);
     map.on("click",recenterSelectedCamera);
     map.on("zoomend moveend resize",refreshPlaceLabels);
+    map.on("zoomend moveend", loadCameraDetailAtCloseZoom);
     L.control.zoom({ position: "topleft", zoomInTitle: "放大地圖", zoomOutTitle: "縮小地圖" }).addTo(map);
     map.attributionControl.addAttribution('<a href="https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N03-2019.html" target="_blank" rel="noopener noreferrer" aria-label="簡圖圖資：日本國土交通省行政區域資料，加工製作">圖資：國土交通省</a>');
     markerLayer = L.layerGroup().addTo(map);
@@ -1478,7 +1530,7 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
     fitArea();
     basemap = mountCameraBasemap(map, pref?.code, largeLabels, {
       streetTiles:true,
-      onPrefectureClick: pref ? undefined : code => {
+      onPrefectureClick: pref ? enableFreeExplore : code => {
         const next = PREFECTURES.find(item => item.code === code);
         if (!next || next.regionId !== region) return;
         const firstCamera = catalog.cameras.find(camera => !camera.hidden
@@ -1490,7 +1542,11 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
       },
     });
     stopMapFullscreen=bindAtlasFullscreen(mapStage,mapFullscreen,()=>map?.invalidateSize({pan:false}),()=>{});
-    stopCameraDetail = watchCameraDetail(map, pref?.code, basemap.setContextGeometry);
+    // Detailed boundary observation only matters after a close-up zoom. Keep
+    // the bundled simplified geometry available immediately, and only parse
+    // the detail index after the first zoom >= 10. The alive/map checks make
+    // route replacement safe while the dynamic import is in flight.
+    loadCameraDetailAtCloseZoom();
     scheduleBoundaryLoad();
   } catch (error) {
     // Map runtime failure must not prevent catalog browsing.
@@ -1562,6 +1618,9 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
     if (!alive) return;
     alive = false;
     if(markerLabelFrame&&typeof cancelAnimationFrame==='function')cancelAnimationFrame(markerLabelFrame);
+    if(markerMountFrame)cancelAnimationFrame(markerMountFrame);
+    markerMountToken++;
+    if(detailLoadFrame)cancelAnimationFrame(detailLoadFrame);
     if (boundaryLoadTimer !== null) { clearTimeout(boundaryLoadTimer); boundaryLoadTimer = null; }
     boundaryRequest?.abort();
     clearTimeout(searchTimer);
@@ -1576,6 +1635,7 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
     window.removeEventListener("atlas-reading-change", scheduleSize);
     window.removeEventListener("resize", scheduleSize);
     window.visualViewport?.removeEventListener("resize", scheduleSize);
+    map?.off("zoomend moveend", loadCameraDetailAtCloseZoom);
     mapElement.removeEventListener('click',onPopupCloseButton,true);
     closeGroup(false);
     stopMedia();

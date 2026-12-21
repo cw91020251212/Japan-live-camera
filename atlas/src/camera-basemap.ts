@@ -110,6 +110,11 @@ export function mountCameraBasemap(map:L.Map,selectedCode:string|undefined,large
   } as L.GeoJSONOptions<LandProperties> & L.PolylineOptions).addTo(map);
   const firstGeography=geography.getLayers().find(layer => (layer as L.Path).getElement?.()) as L.Path|undefined;
   const geographyRoot=(firstGeography?.getElement?.() as SVGPathElement|undefined)?.ownerSVGElement;
+  if(geographyRoot) geographyRoot.style.pointerEvents='auto';
+  for(const layer of geography.getLayers()){
+    const path=(layer as L.Path).getElement?.() as SVGPathElement|undefined;
+    if(path) path.style.pointerEvents='all';
+  }
   if(geographyRoot&&!geographyRoot.querySelector('defs[data-camera-pref-gradients]')) geographyRoot.insertAdjacentHTML('afterbegin',`<defs data-camera-pref-gradients="true">${gradientDefinitions()}</defs>`);
   function markPath(code:string,resolution:'bundled'|'detail'):void {
     const path=contextShapes.get(code)?.shape.getElement();
