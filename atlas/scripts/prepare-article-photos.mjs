@@ -113,6 +113,10 @@ export async function prepareArticlePhotos({ root = resolve(dirname(fileURLToPat
         } catch (error) {
           if (!(error instanceof Unavailable)) throw error;
           if (attempt === 1 && source === sources.at(-1)) throw error;
+          // Retry transient origin failures without hammering the source. A
+          // content or hash failure remains fatal above and never reaches this
+          // path; the delay only covers network/HTTP availability failures.
+          await new Promise(resolve => setTimeout(resolve, 200 * (attempt + 1)));
         }
       }
       if (bytes) break;

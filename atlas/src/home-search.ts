@@ -16,9 +16,11 @@ export interface HomeTravelHit {
 }
 type TravelSearch = { searchTravel(query: string): HomeTravelHit[] };
 type TravelLoader = () => Promise<TravelSearch>;
+const mountedSearch = new WeakMap<HTMLElement, () => void>();
 
 export function mountHomeSearch(root: HTMLElement, catalog: Catalog,
   loadTravel: TravelLoader = () => import('./travel-search')) {
+  mountedSearch.get(root)?.();
   const input = root.querySelector<HTMLInputElement>('#spot')!;
   const results = root.querySelector<HTMLElement>('.result-box')!;
   let cameraShown = 8;
@@ -36,7 +38,8 @@ export function mountHomeSearch(root: HTMLElement, catalog: Catalog,
   let travelGroup: HTMLElement;
   let status: HTMLElement;
 
-  document.addEventListener('focusin', () => { focusRevision++; });
+  const onFocusIn = () => { focusRevision++; };
+  document.addEventListener('focusin', onFocusIn);
   const closeResults = (focus = false) => {
     if (inputTimer !== undefined) { clearTimeout(inputTimer); inputTimer = undefined; }
     revision++;
@@ -141,11 +144,10 @@ export function mountHomeSearch(root: HTMLElement, catalog: Catalog,
     travelState = 'loading';
     drawTravel();
     // Retry a failed import, but share an in-flight/successful import across
-    // queries. No import occurs during mount, clear, or blank submission.
-    travelModule ??= Promise.resolve().then(loadTravel).catch(error => {
-      travelModule = undefined;
-      throw error;
-    });
+    // queries. No import occurs during mount, clear, or blank submission. Keep
+    // the rejection on this handled branch: an expired query must not create
+    // an unhandled rejection merely because its result is no longer visible.
+    travelModule ??= Promise.resolve().then(loadTravel);
     const current = () => ticket === revision && !results.hidden &&
       input.value.trim() === requestedQuery && root.querySelector('.result-box') === results;
     travelModule.then(module => {
@@ -159,7 +161,11 @@ export function mountHomeSearch(root: HTMLElement, catalog: Catalog,
         document.activeElement === submitted.close && cameraMatches.length === 0 && travelHits.length > 0) {
         travelGroup.querySelector<HTMLElement>('a')?.focus();
       }
-    }).catch(() => {
+    }, () => {
+      // A failed module may be retried by the visible button. Do not leave a
+      // rejected shared promise behind, and do not surface an old failure
+      // after the user cleared or replaced the query.
+      travelModule = undefined;
       if (!current()) return;
       pendingSubmitFocus = undefined;
       travelHits = [];
@@ -192,7 +198,10 @@ export function mountHomeSearch(root: HTMLElement, catalog: Catalog,
   input.addEventListener('input', () => {
     cameraShown = 8;
     if (inputTimer !== undefined) clearTimeout(inputTimer);
-    inputTimer = setTimeout(() => { inputTimer = undefined; openResults(); }, 120);
+    inputTimer = undefined;
+    // Camera matching is local and bounded; paint it immediately so keyboard
+    // users can open a result without waiting for the lazy travel import.
+    openResults();
   });
   root.querySelector('.spot-search')!.addEventListener('submit', event => {
     event.preventDefault();
@@ -220,16 +229,27 @@ export function mountHomeSearch(root: HTMLElement, catalog: Catalog,
     if (next < 0) input.focus();
     else stops[Math.min(next, stops.length - 1)]?.focus();
   });
-  document.addEventListener('keydown', event => {
+  const onDocumentKeydown = (event: KeyboardEvent) => {
     if (event.key === 'Escape' && !results.hidden) closeResults(true);
-  });
-  document.addEventListener('pointerdown', event => {
+  };
+  const onDocumentPointerdown = (event: Event) => {
     if (!results.hidden && !(event.target instanceof Element && event.target.closest('.hero-wrap'))) closeResults();
-  });
+  };
+  document.addEventListener('keydown', onDocumentKeydown);
+  document.addEventListener('pointerdown', onDocumentPointerdown);
   const sharedQuery = new URLSearchParams(window.location.search).get('q')?.trim().slice(0, 64);
   if (sharedQuery) {
     input.value = sharedQuery;
     openResults();
     if (window.location.hash === '#home-search-results') results.scrollIntoView?.({ block: 'start' });
   }
+  const cleanup = () => {
+    if (inputTimer !== undefined) { clearTimeout(inputTimer); inputTimer = undefined; }
+    revision++;
+    document.removeEventListener('focusin', onFocusIn);
+    document.removeEventListener('keydown', onDocumentKeydown);
+    document.removeEventListener('pointerdown', onDocumentPointerdown);
+    if (mountedSearch.get(root) === cleanup) mountedSearch.delete(root);
+  };
+  mountedSearch.set(root, cleanup);
 }
