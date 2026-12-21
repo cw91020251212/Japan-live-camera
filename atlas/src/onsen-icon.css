@@ -1,0 +1,18 @@
+.site-header nav a > .onsen-feature-icon {
+  display: block;
+  flex: 0 0 20px;
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+}
+
+.home-main .home-feature-links a > .onsen-feature-icon {
+  flex-basis: 22px;
+  width: 22px;
+  height: 22px;
+  margin-inline-end: .55rem;
+}
+
+@media (max-width: 365px) {
+  .header-inner nav a > .onsen-feature-icon { display: none; }
+}

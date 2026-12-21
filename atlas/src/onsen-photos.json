@@ -1,0 +1,68 @@
+[
+  {
+    "prefecture_code": "02",
+    "name_ja": "酸ヶ湯温泉",
+    "src": "photos/onsen-sukayu.webp",
+    "alt": "酸湯溫泉旅館建築與後方八甲田大岳",
+    "caption": "酸湯溫泉與八甲田大岳。",
+    "author": "らんで",
+    "source_url": "https://commons.wikimedia.org/wiki/File:八甲田大岳と酸ヶ湯温泉.JPG",
+    "license": "公有領域",
+    "license_url": "https://commons.wikimedia.org/wiki/File:八甲田大岳と酸ヶ湯温泉.JPG#Licensing"
+  },
+  {
+    "prefecture_code": "02",
+    "name_ja": "浅虫温泉",
+    "src": "photos/onsen-asamushi.webp",
+    "alt": "淺蟲溫泉飲泉所外觀",
+    "caption": "淺蟲溫泉飲泉所外觀。",
+    "author": "ぺ有家音",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Asamushionsen_insenzyo.JPG",
+    "license": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  {
+    "prefecture_code": "05",
+    "name_ja": "乳頭温泉郷",
+    "src": "photos/onsen-nyuto.webp",
+    "alt": "乳頭溫泉鄉鶴之湯附近的木造旅館與溪流",
+    "caption": "乳頭溫泉鄉傳統木造旅館與溪流。",
+    "author": "lumoplank",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Nyuto_Onsen_-_NyutoOnsen7044.jpg",
+    "license": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  {
+    "prefecture_code": "16",
+    "name_ja": "宇奈月温泉",
+    "src": "photos/onsen-unazuki.webp",
+    "alt": "宇奈月溫泉 Feel 宇奈月酒店外觀",
+    "caption": "宇奈月溫泉 Feel 宇奈月酒店外觀。",
+    "author": "妖精書士",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Feel_Unazuki.jpg",
+    "license": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  {
+    "prefecture_code": "06",
+    "name_ja": "銀山温泉",
+    "src": "photos/extra-06-f56c5a7e9914.webp",
+    "alt": "遊客沿銀山溫泉街河畔步道散步，對岸排列多層木造旅館",
+    "caption": "銀山溫泉街河畔步道與木造旅館。",
+    "author": "lumoplank",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Ginzan_Onsen_-_GinzanOnsen7426.jpg",
+    "license": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  {
+    "prefecture_code": "10",
+    "name_ja": "草津温泉",
+    "src": "photos/extra-10-8d2fcaabe0fd.webp",
+    "alt": "草津湯畑的木製引水槽、冒煙泉池與周邊溫泉街建築",
+    "caption": "草津溫泉湯畑的木製引水槽與泉池，2025年11月攝。",
+    "author": "Aspere",
+    "source_url": "https://commons.wikimedia.org/wiki/File:251130_Yubatake,_Kusatsu_09.jpg",
+    "license": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  }
+]

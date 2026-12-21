@@ -41,8 +41,12 @@ describe('homepage reading and keyboard access', () => {
       ['日本歷史疆界地圖', `${import.meta.env.BASE_URL}history/`],
       ['日本吉祥物目錄', `${import.meta.env.BASE_URL}mascots/`],
       ['日本百名山', `${import.meta.env.BASE_URL}mountains/`],
+      ['日本溫泉地圖', `${import.meta.env.BASE_URL}onsen/`],
       ['日本名城', `${import.meta.env.BASE_URL}castles/`],
     ]);
+    const onsenEntry = featureSection.querySelector<HTMLAnchorElement>('a[href$="onsen/"]');
+    expect(onsenEntry?.querySelector('img.onsen-feature-icon')?.getAttribute('src')).toBe(`${import.meta.env.BASE_URL}icons/onsen-nav-icon.jpg`);
+    expect(onsenEntry?.querySelector('img')?.getAttribute('alt')).toBe('');
     expect(root.querySelectorAll('a[href^="/places/01"]')).toHaveLength(1);
     expect(root.querySelector('.hero-inner .home-map-entry')?.getAttribute('href')).toBe('/map/all');
     expect(root.querySelector('.directory-map')).toBeNull();

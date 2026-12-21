@@ -16,6 +16,7 @@ describe('portable GitHub Pages release', () => {
     for (const base of ['repo', '/repo', '//host/', '/a/../', '/./', 'https://host/']) expect(() => normalizePagesBase(base)).toThrow();
   });
   it('resolves every existing route under root and nested bases without query/hash mutation', () => {
+    expect(pagesRoutes()).toContain('onsen');
     for (const base of ['/', '/repo/', '/Japan-live-camera/atlas/']) {
       expect(appPathname(base, base)).toBe('/');
       for (const route of pagesRoutes()) {

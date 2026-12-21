@@ -63,6 +63,7 @@ export function mountHomeShell(root:HTMLElement): HomeShellHandle {
     <a href="${import.meta.env.BASE_URL}history/">${icon('layers',22)}<span>日本歷史疆界地圖</span></a>
     <a href="${import.meta.env.BASE_URL}mascots/">${icon('bear',22)}<span>日本吉祥物目錄</span></a>
     <a href="${import.meta.env.BASE_URL}mountains/">${icon('mountain',22)}<span>日本百名山</span></a>
+    <a href="${import.meta.env.BASE_URL}onsen/"><img class="onsen-feature-icon" src="${import.meta.env.BASE_URL}icons/onsen-nav-icon.jpg" alt="" aria-hidden="true" width="22" height="22"><span>日本溫泉地圖</span></a>
     <a href="${import.meta.env.BASE_URL}castles/">${icon('castle',22)}<span>日本名城</span></a>
    </nav>
   </section>`);

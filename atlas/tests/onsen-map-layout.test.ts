@@ -1,0 +1,40 @@
+import { readFileSync } from 'node:fs';
+import { describe, expect, it } from 'vitest';
+
+describe('onsen map uses the original Atlas map', () => {
+  it('reuses the original prefecture basemap, picker, fullscreen, and map control components', () => {
+    const source = readFileSync('src/onsen-map.ts', 'utf8');
+    expect(source).toContain("from './camera-basemap'");
+    expect(source).toContain("from './atlas-pref-picker'");
+    expect(source).toContain("from './atlas-fullscreen'");
+    expect(source).not.toContain('mountSharedBasemapControl');
+    expect(source).not.toContain('<select class="on-prefecture">');
+  });
+
+  it('uses the original teardrop pin and zoom-triggered place-label behavior', () => {
+    const source = readFileSync('src/onsen-map.ts', 'utf8');
+    const css = readFileSync('src/onsen-map.css', 'utf8');
+    expect(source).toContain("from './mountain-map-labels'");
+    expect(source).toContain("import './mountain-map.css'");
+    expect(source).toContain('mt-pin-wrap');
+    expect(source).toContain('mt-pin-path');
+    expect(source).toContain('mt-marker-number');
+    expect(source).toContain('mt-mountain-label');
+    expect(source).toMatch(/getZoom\(\)\s*>=\s*8/);
+    expect(source).toContain('visiblePlaceLabels');
+    expect(source).toMatch(/zoomend moveend resize/);
+    expect(css).not.toContain('.on-map-marker');
+  });
+
+  it('uses original Atlas map CSS instead of styling a replacement basemap control', () => {
+    const source = readFileSync('src/onsen-map.ts', 'utf8');
+    const css = readFileSync('src/onsen-map.css', 'utf8');
+    expect(source).toContain("import './map-page.css'");
+    expect(css).not.toContain('.ma-map-basemap-control');
+  });
+
+  it('uses a light gray placeholder for the onsen search field', () => {
+    const css = readFileSync('src/onsen-map.css', 'utf8');
+    expect(css).toContain('.on-controls input::placeholder{color:#858d86;opacity:1}');
+  });
+});

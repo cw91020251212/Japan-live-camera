@@ -16,12 +16,14 @@ describe('47 prefecture detail pages',()=>{
     }
     expect(route('/phrasebook/?source=menu')).toEqual({kind:'phrasebook'});
     expect(route('/history/')).toEqual({kind:'history'});
+    expect(route('/onsen/')).toEqual({kind:'onsen'});
+    expect(route('/onsen?pref=47&tab=baths')).toEqual({kind:'onsen'});
     expect(prefectureByCode('13')?.zh).toBe('東京都');
     expect(prefectureByCode('20')?.zh).toBe('長野縣');
     expect(prefectureByCode('47')?.zh).toBe('沖繩縣');
   });
   it('rejects bad links rather than silently showing unrelated cameras',()=>{
-    for(const path of ['/places','/places/0','/places/13/extra','/places/48','/map/kanto?pref=47','/map/all?pref=13','/map/kanto?pref=','/map/absent','/phrasebook/extra','/random'])expect(route(path)).toEqual({kind:'missing'});
+    for(const path of ['/places','/places/0','/places/13/extra','/places/48','/map/kanto?pref=47','/map/all?pref=13','/map/kanto?pref=','/map/absent','/phrasebook/extra','/onsen/extra','/random'])expect(route(path)).toEqual({kind:'missing'});
     expect(route('/map/all?q=東京')).toEqual({kind:'map',region:'all'});
     expect(route('/map/kyushu')).toEqual({kind:'map',region:'kyushu'});
     expect(route('/?area=north#regions')).toEqual({kind:'home'});

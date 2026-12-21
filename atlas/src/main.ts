@@ -8,6 +8,7 @@ import './share-site.css';
 import './site-edition.css';
 import './interface-corners.css';
 import './map-corners.css';
+import './onsen-icon.css';
 import {bindPhotoLightbox} from './photo-lightbox';
 import './map-zoom-controls.css';
 import './journal-shell.css';
@@ -30,11 +31,12 @@ const route=resolveAtlasRoute(location.pathname,params);
 const historyPage=route.kind==='history';
 const atlasPage=route.kind==='prefecture-map';
 const mapPage=route.kind==='map'||atlasPage||historyPage;
+const onsenPage=route.kind==='onsen';
 const mountainPage=route.kind==='mountains';
 const castlePage=route.kind==='castles';
 const placePage=route.kind==='place';
-const compactHeader=mapPage||placePage||mountainPage||castlePage;
-const mapLabel=historyPage?'日本歷史疆界':mountainPage?'日本百名山':castlePage?'日本名城':route.kind==='prefecture-map'?(route.pref?.zh??'都道府縣地圖'):route.kind==='map'?(route.pref?.zh??(REGIONS.find(r=>r.id===route.region)?.label||'全國地圖')):'';
+const compactHeader=mapPage||placePage||mountainPage||castlePage||onsenPage;
+const mapLabel=historyPage?'日本歷史疆界':onsenPage?'日本溫泉地圖':mountainPage?'日本百名山':castlePage?'日本名城':route.kind==='prefecture-map'?(route.pref?.zh??'都道府縣地圖'):route.kind==='map'?(route.pref?.zh??(REGIONS.find(r=>r.id===route.region)?.label||'全國地圖')):'';
 const placeLabel=route.kind==='place'?route.pref.zh:'';
 const indexHref=route.kind==='prefecture-map'?backToDirectory(route.pref,params):route.kind==='place'||(route.kind==='map'&&route.pref)?backToDirectory(route.pref!,params):'/';
 const byline='資料整理：<bdi lang="en" dir="ltr">Wong wai</bdi>';
@@ -58,8 +60,8 @@ app.innerHTML=`<header class="site-header ${compactHeader?'map-site-header':'hom
   <button type="button" class="${compactHeader?'map-menu-trigger':'home-menu-trigger'}" aria-expanded="false" aria-controls="${compactHeader?'map-navigation':'home-navigation'}">選單</button>
   <div class="nav-row" id="${compactHeader?'map-navigation':'home-navigation'}"><nav aria-label="主要導覽"><a href="/" class="${route.kind==='home'?'active':''}" ${route.kind==='home'?'aria-current="page"':''}>${icon('compass',20)} <span>地方探索</span></a><a href="/map/all" aria-label="LIVE CAM 全國鏡頭地圖" class="${route.kind==='map'?'active':''}" ${route.kind==='map'&&route.region==='all'?'aria-current="page"':''}>${icon('video',24)} <span><span lang="en">LIVE CAM</span> 鏡頭地圖</span></a><a href="/heritage/" class="${route.kind==='heritage'?'active':''}" ${route.kind==='heritage'?'aria-current="page"':''}>${icon('globe',20)} <span>世界遺產地圖</span></a><a href="${import.meta.env.BASE_URL}history/" class="${historyPage?'active':''}" ${historyPage?'aria-current="page"':''}>${icon('layers',20)} <span>日本歷史疆界</span></a><a href="${import.meta.env.BASE_URL}mountains/" class="${mountainPage?'active':''}" ${mountainPage?'aria-current="page"':''}>${icon('mountain',20)} <span>日本百名山</span></a><a href="${import.meta.env.BASE_URL}mascots/" class="${route.kind==='mascots'?'active':''}" ${route.kind==='mascots'?'aria-current="page"':''}>${icon('bear',20)} <span>吉祥物目錄</span></a><a href="${import.meta.env.BASE_URL}phrasebook/" class="${route.kind==='phrasebook'?'active':''}" ${route.kind==='phrasebook'?'aria-current="page"':''}>${icon('book',20)} <span>旅日一句通</span></a>${shareHomeButtonMarkup}<button type="button" class="trip-trigger" aria-haspopup="dialog">${icon('checklist',20)} <span>行前資料</span></button><button type="button" class="mobile-guide-trigger">${icon('book',20)} <span>指南</span></button><details class="holiday-folder"><summary>${icon('calendar',20)}<span>日本公眾假期</span></summary><a href="https://www8.cao.go.jp/chosei/shukujitsu/gaiyou.html" target="_blank" rel="noopener noreferrer">日本內閣府：國民祝日（按年更新）</a></details></nav>
   ${compactHeader?readingButton:''}
-  <button type="button" class="guide-trigger" aria-label="使用指南" aria-haspopup="dialog">${icon('book',20)} <span>指南</span></button></div>
-</div></header>${route.kind==='home'?'':`<nav class="site-history-back" aria-label="頁面返回"><button type="button" class="site-history-back-button">← 返回上一頁</button></nav>`}<main id="main" class="${mapPage||mountainPage?'map-main':castlePage?'castle-main':placePage?'place-main':'home-main'}${route.kind==='phrasebook'?' phrasebook-main':''}" tabindex="-1"></main>
+<button type="button" class="guide-trigger" aria-label="使用指南" aria-haspopup="dialog">${icon('book',20)} <span>指南</span></button></div>
+</div></header>${route.kind==='home'?'':`<nav class="site-history-back" aria-label="頁面返回"><button type="button" class="site-history-back-button">← 返回上一頁</button></nav>`}<main id="main" class="${mapPage||mountainPage||onsenPage?'map-main':castlePage?'castle-main':placePage?'place-main':'home-main'}${route.kind==='phrasebook'?' phrasebook-main':''}" tabindex="-1"></main>
 ${mapPage||mountainPage?'':siteFooter}
 <dialog class="guide" aria-labelledby="guide-title"><div class="guide-wrap"><div class="guide-top"><h2 id="guide-title">使用指南</h2><button type="button" class="print-trigger">儲存 PDF</button><button type="button" class="guide-close" aria-label="關閉使用指南">關閉</button></div>
 <ol class="guide-steps"><li>想找地方，在首頁「選都道府縣」點縣名，或按「從地圖選」。</li><li>想看鏡頭，可開全國 LIVE CAM 地圖，或在地方介紹按 LIVE CAM 只看當地。</li><li>無法播放時，到原站觀看。</li></ol>
@@ -77,6 +79,9 @@ const castlesLink=document.createElement('a');castlesLink.href=`${import.meta.en
 if(castlePage){castlesLink.className='active';castlesLink.setAttribute('aria-current','page');}
 const mascotsLink=Array.from(primaryNav.querySelectorAll('a')).find(link=>link.textContent?.includes('吉祥物目錄'));
 primaryNav.insertBefore(castlesLink,mascotsLink??null);
+const onsenLink=document.createElement('a');onsenLink.href=`${import.meta.env.BASE_URL}onsen/`;onsenLink.innerHTML=`<img class="onsen-feature-icon" src="${import.meta.env.BASE_URL}icons/onsen-nav-icon.jpg" alt="" aria-hidden="true" width="20" height="20"> <span>日本溫泉地圖</span>`;
+if(onsenPage){onsenLink.className='active';onsenLink.setAttribute('aria-current','page');}
+primaryNav.insertBefore(onsenLink,castlesLink);
 
 const menu=document.querySelector<HTMLButtonElement>('.home-menu-trigger,.map-menu-trigger')!;
 const header=document.querySelector<HTMLElement>('.site-header')!;
@@ -182,6 +187,12 @@ async function run(){
       document.title='日本百名山互動地圖｜日本在望';
       const {mountJapaneseMountains}=await import('./mountain-map');
       mountJapaneseMountains(root,params);
+      return;
+    }
+    if(route.kind==='onsen'){
+      document.title='日本溫泉地圖｜日本在望';
+      const {mountOnsenMap}=await import('./onsen-map');
+      mountOnsenMap(root,params);
       return;
     }
     if(route.kind==='castles'){

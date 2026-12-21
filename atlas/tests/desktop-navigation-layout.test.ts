@@ -19,6 +19,11 @@ describe('responsive desktop primary navigation',()=>{
     expect(main).toContain("href=\"${import.meta.env.BASE_URL}mountains/\"");
     expect(main).toContain('shareHomeButtonMarkup');
   });
+  it('uses the supplied hot-spring image for the primary navigation entry',()=>{
+    expect(main).toContain('class="onsen-feature-icon"');
+    expect(main).toContain('icons/onsen-nav-icon.jpg');
+    expect(readFileSync('public/icons/onsen-nav-icon.jpg').subarray(0,3).toString('hex')).toBe('ffd8ff');
+  });
   it('preserves the existing mobile collapse breakpoints and font sizes',()=>{
     expect(home).toContain('@media (max-width: 760px)');
     expect(map).toContain('@media (max-width: 768px)');

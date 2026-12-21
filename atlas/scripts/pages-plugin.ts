@@ -12,7 +12,7 @@ export function normalizePagesBase(value: string): string {
   return value;
 }
 
-export const pagesRoutes = () => ['prefecture-map', 'history', 'heritage', 'castles', 'mascots', 'phrasebook', 'mountains', ...REGIONS.map(r => `map/${r.id}`), 'map/all', ...PREFECTURES.map(p => `places/${p.code}`)];
+export const pagesRoutes = () => ['prefecture-map', 'history', 'heritage', 'castles', 'mascots', 'phrasebook', 'mountains', 'onsen', ...REGIONS.map(r => `map/${r.id}`), 'map/all', ...PREFECTURES.map(p => `places/${p.code}`)];
 
 /** Rewrite URL-bearing literals, not source files or browser globals. The known
  * local roots avoid changing external providers' pathname checks (e.g. /watch).
@@ -93,6 +93,7 @@ function routeModuleTargets(route: string, srcRoot: string): string[] {
   const src = (name: string) => `${srcRoot}/${name}`;
   if (route === '') return [src('home.ts')];
   if (route.startsWith('map/')) return [src('map-page.ts')];
+  if (route === 'onsen') return [src('onsen-map.ts')];
   if (route === 'mountains') return [src('mountain-map.ts')];
   if (route === 'heritage') return [src('heritage-map.ts'), src('heritage-data.ts'), src('heritage-details.ts')];
   if (route === 'castles') return [src('castles.ts')];

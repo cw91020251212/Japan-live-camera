@@ -9,6 +9,7 @@ export type AtlasRoute =
   | {kind: 'mascots'}
   | {kind: 'phrasebook'}
   | {kind: 'mountains'}
+  | {kind: 'onsen'}
   | {kind: 'place'; pref: Prefecture}
   | {kind: 'map'; region: RegionId | 'all'; pref?: Prefecture}
   | {kind: 'prefecture-map'; pref?: Prefecture}
@@ -44,6 +45,7 @@ export function resolveAtlasRoute(pathname: string, query: URLSearchParams): Atl
   if (parts.length === 1 && parts[0] === 'mascots') return {kind:'mascots'};
   if (parts.length === 1 && parts[0] === 'phrasebook') return {kind:'phrasebook'};
   if (parts.length === 1 && parts[0] === 'mountains') return {kind:'mountains'};
+  if (parts.length === 1 && parts[0] === 'onsen') return {kind:'onsen'};
   if (parts.length === 1 && parts[0] === 'prefecture-map') {
     if (!query.has('pref')) return {kind:'prefecture-map'};
     const pref = prefectureByCode(query.get('pref'));
