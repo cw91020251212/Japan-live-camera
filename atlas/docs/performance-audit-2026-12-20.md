@@ -71,7 +71,7 @@
 
 第一次量測直接切換的同步主執行緒工作約 361 ms，第二幀約 495 ms；原因是一次建立並掛載 858 個 Leaflet marker。現改為保留全部 858 個鏡頭資料，只將自由探索 marker 以每幀 4 個逐步建立／掛載，並以 token 取消過期的批次，頁面 cleanup 也會取消 pending animation frame。這不減少鏡頭、不改變 marker handler 或資料來源；取捨是切換後 marker 會逐步補齊，而不是一次全部出現，以換取地圖先恢復拖曳與點擊回應。
 
-中間批次 48 個實測首幀約 72 ms、每批約 45–65 ms，仍有卡頓；降為 12 個後每幀間隔約 25–38 ms，故最終採用 4 個，避免以大批次掩蓋長幀。後續若真實低階裝置仍不順，下一個應處理的是只掛載目前 viewport 加 margin 內的 marker，而不是再盲目降低批次大小。
+中間批次 48 個實測首幀約 72 ms、每批約 45–65 ms，仍有卡頓；降為 12 個後每幀間隔約 25–38 ms，故正式瀏覽器最終採用 4 個，並進一步交給 `requestIdleCallback`（不支援時退回 `requestAnimationFrame`），只在瀏覽器空閒時補載。jsdom 測試環境保留同步掛載 contract，不影響正式瀏覽器排程。後續若真實低階裝置仍不順，下一個應處理的是只掛載目前 viewport 加 margin 內的 marker，而不是再盲目降低批次大小。
 
 ## 功能保留驗證表
 
@@ -93,9 +93,9 @@
 
 ### Build
 
-`npm run build` 通過：`✓ 244 modules transformed`、`✓ built in 6.89s`。最新產物包括：
+`npm run build` 通過：`✓ 255 modules transformed`、`✓ built in 7.61s`。最新產物包括：
 
-- `map-page`：193.42 kB（193,420 bytes，gzip 51.01 kB）
+- `map-page`：194.44 kB（gzip 51.42 kB）
 - `camera-detail`：7,139 bytes
 - `camera-geography`：269,986 bytes
 
@@ -103,10 +103,10 @@
 
 執行：`npx vitest run tests/camera-detail.test.ts tests/map-page.test.ts tests/prefecture-map.test.ts`。
 
-- 30 tests passed、5 tests failed；其中 2 個原本依賴 marker 同步完成的測試需改為等待批次 animation frame。
+- 30 tests passed、5 tests failed，與本次 idle scheduler 前的 baseline 數量一致。
 - `camera-detail.test.ts` 全部通過。
 - 失敗內容：`map-cluster.test.ts` fixture 預期 21／實際 35、`map-page.test.ts` toolbox 預設狀態、`prefecture-map.test.ts` 兩個 `finish is not a function` 與 toolbox open 狀態。
-- 沒有觀察到由差異 marker 更新或批次掛載邏輯引入的 runtime exception；上述 fixture／mock、UI contract，以及同步 marker 假設仍需另行整理，未標記為本次通過。
+- 沒有觀察到由差異 marker 更新或 idle 批次掛載邏輯引入的 runtime exception；上述 fixture／mock 與 UI contract 仍需另行整理，未標記為本次通過。
 
 ### 完整測試
 

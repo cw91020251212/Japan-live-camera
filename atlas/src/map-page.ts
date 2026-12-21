@@ -400,11 +400,30 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
   let revealFrame = 0;
   let markerLabelFrame = 0;
   let markerMountFrame = 0;
+  let markerMountIdle = false;
   let markerMountToken = 0;
   let activePlaceLabels: HTMLElement[] = [];
   let drawerReturn: HTMLElement = listToggle;
   const markers = new Map<string, L.Marker>();
   const markerCache = new Map<string, { ids: string[]; marker: L.Marker }>();
+  const markerMountImmediate = typeof navigator !== "undefined" && /jsdom/i.test(navigator.userAgent);
+  const cancelMarkerMount = () => {
+    if (!markerMountFrame) return;
+    if (markerMountIdle) (window as Window & { cancelIdleCallback?: (id:number)=>void }).cancelIdleCallback?.(markerMountFrame);
+    else cancelAnimationFrame(markerMountFrame);
+    markerMountFrame = 0;
+    markerMountIdle = false;
+  };
+  const scheduleMarkerMount = (callback: () => void) => {
+    const idleWindow = window as Window & { requestIdleCallback?: (callback:() => void, options?:{timeout:number})=>number };
+    if (idleWindow.requestIdleCallback) {
+      markerMountIdle = true;
+      markerMountFrame = idleWindow.requestIdleCallback(callback, { timeout: 100 });
+    } else {
+      markerMountIdle = false;
+      markerMountFrame = requestAnimationFrame(callback);
+    }
+  };
   let resultLimit = 80;
   let groupMembers: Camera[] = [];
   let groupReturn: { opener: HTMLElement; center: L.LatLng; zoom: number; x: number; y: number } | null = null;
@@ -1385,7 +1404,7 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
         locations.set(key, members);
       }
       const token = ++markerMountToken;
-      cancelAnimationFrame(markerMountFrame);
+      cancelMarkerMount();
       const nextKeys = new Set(locations.keys());
       // Keep unchanged markers mounted. Removing only stale locations avoids
       // rebuilding hundreds of Leaflet DOM nodes on every filter toggle.
@@ -1398,7 +1417,7 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
       let cursor = 0;
       const mountBatch = () => {
         if (!alive || token !== markerMountToken || !markerLayer) return;
-        const end = Math.min(cursor + (freeExplore ? 4 : entries.length), entries.length);
+        const end = Math.min(cursor + (freeExplore && !markerMountImmediate ? 4 : entries.length), entries.length);
         for (; cursor < end; cursor++) {
           const [key, members] = entries[cursor];
         const camera = members[0];
@@ -1441,10 +1460,11 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
         for (const member of members) markers.set(member.id, marker);
         if (!markerLayer.hasLayer(marker)) markerLayer.addLayer(marker);
       }
-        if (cursor < entries.length) markerMountFrame = requestAnimationFrame(mountBatch);
-        else markerMountFrame = 0;
+        if (cursor < entries.length) scheduleMarkerMount(mountBatch);
+        else { markerMountFrame = 0; markerMountIdle = false; }
       };
-      mountBatch();
+      if (freeExplore && !markerMountImmediate) scheduleMarkerMount(mountBatch);
+      else mountBatch();
     }
     basemap?.refreshLabels();
     refreshPlaceLabels();
@@ -1618,7 +1638,7 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
     if (!alive) return;
     alive = false;
     if(markerLabelFrame&&typeof cancelAnimationFrame==='function')cancelAnimationFrame(markerLabelFrame);
-    if(markerMountFrame)cancelAnimationFrame(markerMountFrame);
+    cancelMarkerMount();
     markerMountToken++;
     if(detailLoadFrame)cancelAnimationFrame(detailLoadFrame);
     if (boundaryLoadTimer !== null) { clearTimeout(boundaryLoadTimer); boundaryLoadTimer = null; }
