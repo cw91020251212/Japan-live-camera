@@ -23,6 +23,20 @@ describe('onsen map interactions', () => {
     expect(root.querySelector('.pa-picker-toggle')).toBeTruthy();
     expect(root.querySelectorAll('.mt-marker')).toHaveLength(60);
   });
+  it('numbers every onsen directory item in its stable 001–079 order', () => {
+    mountOnsenMap(root, new URLSearchParams());
+    const numbers = Array.from(root.querySelectorAll<HTMLElement>('.on-area-card-number'), item => item.textContent);
+    expect(numbers).toHaveLength(79);
+    expect(new Set(numbers).size).toBe(79);
+    expect(numbers[0]).toBe('001');
+    expect(numbers.at(-1)).toBe('079');
+    const lastCard = root.querySelectorAll<HTMLElement>('.on-area-card').item(78);
+    const lastName = lastCard.querySelector('h3')!.textContent!.replace(/^079\s*/, '');
+    const search = root.querySelector<HTMLInputElement>('.on-search')!;
+    search.value = lastName;
+    search.dispatchEvent(new Event('input', { bubbles: true }));
+    expect(root.querySelector('.on-area-card-number')?.textContent).toBe('079');
+  });
   it('uses the supplied hot-spring icon and the shorter section labels', () => {
     mountOnsenMap(root, new URLSearchParams());
     const toggle = root.querySelector<HTMLButtonElement>('.pa-picker-toggle')!;
@@ -117,6 +131,13 @@ describe('onsen map interactions', () => {
     const miyahama = Array.from(root.querySelectorAll<HTMLElement>('.on-bath-card')).find(item => item.querySelector('h3')?.textContent?.includes('宮浜'))!;
     expect(miyahama.textContent).toContain('Google 地圖具名足湯');
     expect(new URL(miyahama.querySelector<HTMLAnchorElement>('.on-bath-map-link')!.href).searchParams.get('destination')).toBe('宮浜べにまんさくの湯 入口足湯');
+  });
+  it('separates the Chinese and smaller Japanese names in onsen details', () => {
+    mountOnsenMap(root, new URLSearchParams({ area: '10:草津温泉' }));
+    const title = root.querySelector<HTMLElement>('.on-detail-title')!;
+    expect(title.querySelector('.on-detail-title-zh')?.textContent).toBeTruthy();
+    expect(title.querySelector<HTMLElement>('.on-detail-title-ja')?.lang).toBe('ja');
+    expect(readFileSync('src/onsen-map.css', 'utf8')).toMatch(/\.on-detail-title-ja\{[^}]*font-size:\.72em/);
   });
   it('keeps area details concise while retaining ranking sources and videos', () => {
     mountOnsenMap(root, new URLSearchParams({ area: '10:草津温泉' }));

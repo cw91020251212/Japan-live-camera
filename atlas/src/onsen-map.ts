@@ -22,6 +22,7 @@ const locationKey=(code:string,name:string)=>`${code}:${name}`;
 const areaKey=(area:OnsenArea)=>locationKey(area.prefecture_code,area.name_ja);
 const locationByArea=new Map(ONSEN_LOCATIONS.map(location=>[locationKey(location.prefecture_code,location.name_ja),location]));
 const locationNumberByArea=new Map(Array.from(locationByArea.entries()).sort(([,a],[,b])=>a.lat-b.lat||a.lon-b.lon).map(([key],index)=>[key,String(index+1).padStart(3,'0')]));
+const directoryNumberByArea=new Map(ONSEN_AREAS.map((area,index)=>[areaKey(area),String(index+1).padStart(3,'0')]));
 const areaByKey=new Map(ONSEN_AREAS.map(area=>[areaKey(area),area]));
 const safeExternalHref=(value:string)=>{
   try{const url=new URL(value);return url.protocol==='https:'?url.href:'';}catch{return '';}
@@ -77,7 +78,7 @@ function buildAreaCard(area:OnsenArea,selected:OnsenArea|null,onSelect:(area:Ons
   else addPendingPhoto(card,area);
   const body=document.createElement('div');body.className='on-area-card-body';
   const place=document.createElement('p');place.className='on-area-card-place';place.textContent=`${area.prefecture_zh_hant} · ${area.region_zh_hant}`;body.append(place);
-  const title=document.createElement('h3');title.textContent=area.name_zh_hant;body.append(title);
+  const title=document.createElement('h3');const number=document.createElement('span');number.className='on-area-card-number';number.textContent=directoryNumberByArea.get(areaKey(area))||'--';title.append(number,document.createTextNode(` ${area.name_zh_hant}`));body.append(title);
   const japanese=document.createElement('p');japanese.className='on-area-card-japanese';japanese.lang='ja';japanese.textContent=area.name_ja;body.append(japanese);
   const location=document.createElement('p');location.className='on-area-card-location';location.textContent=locationByArea.has(areaKey(area))?'':'暫無地圖位置';body.append(location);
   const button=document.createElement('button');button.type='button';button.className='on-select-area';button.dataset.area=areaKey(area);button.textContent='查看溫泉資料';button.setAttribute('aria-pressed',String(selected===area));button.addEventListener('click',()=>onSelect(area,button));body.append(button);
@@ -117,7 +118,10 @@ function renderAreaDetail(target:HTMLElement,area:OnsenArea|null):void{
   if(!area)return;
   const prefecture=PREFECTURES.find(item=>item.code===area.prefecture_code);
   const kicker=document.createElement('p');kicker.className='on-detail-kicker';kicker.textContent=`${area.region_zh_hant} · ${area.prefecture_zh_hant}`;target.append(kicker);
-  const title=document.createElement('h2');title.className='on-detail-title';title.textContent=`${area.name_zh_hant} · ${area.name_ja}`;target.append(title);
+  const title=document.createElement('h2');title.className='on-detail-title';
+  const chineseTitle=document.createElement('span');chineseTitle.className='on-detail-title-zh';chineseTitle.textContent=area.name_zh_hant;
+  const japaneseTitle=document.createElement('span');japaneseTitle.className='on-detail-title-ja';japaneseTitle.lang='ja';japaneseTitle.textContent=` · ${area.name_ja}`;
+  title.append(chineseTitle,japaneseTitle);target.append(title);
   const summary=document.createElement('p');summary.className='on-detail-summary';summary.textContent=area.summary_zh_hant;target.append(summary);
   const visual=onsenVisualForArea(area);
   if(visual?.kind==='photo')addPhotoFigure(target,visual.photo,true);
