@@ -37,4 +37,22 @@ describe('onsen map uses the original Atlas map', () => {
     const css = readFileSync('src/onsen-map.css', 'utf8');
     expect(css).toContain('.on-controls input::placeholder{color:#858d86;opacity:1}');
   });
+
+  it('matches the other Atlas maps on phones and exposes a touch-sized height handle', () => {
+    const source = readFileSync('src/onsen-map.ts', 'utf8');
+    const css = readFileSync('src/onsen-map.css', 'utf8');
+    expect(css).toMatch(/\.on-map-frame\.pa-sheet\.ma-map-stage\.ma-map-page\s*\{[^}]*height:\s*min\(70dvh,\s*680px\)[^}]*min-height:\s*420px[^}]*max-height:\s*680px/s);
+    expect(css).toMatch(/\.on-map-resize-handle\s*\{[^}]*touch-action:\s*none/s);
+    expect(source).toContain('class="on-map-resize-handle"');
+  });
+
+  it('matches shared mobile gutters and keeps side rails and map credits usable', () => {
+    const source = readFileSync('src/onsen-map.ts', 'utf8');
+    const css = readFileSync('src/onsen-map.css', 'utf8');
+    expect(source).toContain("['left','right']");
+    expect(source).toContain('ma-map-scroll-rail-${side}');
+    expect(css).toContain('.on-page{width:calc(100% - 38px)}');
+    expect(css).toContain('width:clamp(44px,16vw,72px)');
+    expect(css).toContain('.on-map-frame .leaflet-bottom.leaflet-right{bottom:48px}');
+  });
 });

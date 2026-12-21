@@ -22,6 +22,30 @@ describe('onsen map interactions', () => {
     expect(root.querySelector('.pa-picker-toggle')).toBeTruthy();
     expect(root.querySelectorAll('.mt-marker')).toHaveLength(60);
   });
+  it('uses the supplied hot-spring icon and the shorter section labels', () => {
+    mountOnsenMap(root, new URLSearchParams());
+    const toggle = root.querySelector<HTMLButtonElement>('.pa-picker-toggle')!;
+    expect(toggle.textContent).toBe('');
+    expect(toggle.getAttribute('aria-label')).toBe('選都道府縣');
+    expect(toggle.querySelector('img')?.getAttribute('src')).toContain('icons/onsen-picker-icon.png');
+    expect(root.querySelector('.on-tab[data-tab="areas"]')?.textContent).toBe('溫泉區地圖');
+    expect(root.querySelector('.on-tab[data-tab="baths"]')?.textContent).toContain('免費足湯');
+    expect(root.querySelector('.on-baths-panel h2')?.textContent).toBe('免費足湯');
+  });
+  it('moves the bottom edge with the drag direction', () => {
+    mountOnsenMap(root, new URLSearchParams());
+    const frame = root.querySelector<HTMLElement>('.on-map-frame')!;
+    const handle = root.querySelector<HTMLButtonElement>('.on-map-resize-handle')!;
+    expect(handle.getAttribute('role')).toBe('slider');
+    handle.dispatchEvent(new MouseEvent('pointerdown', { bubbles: true, cancelable: true, clientY: 400 }));
+    window.dispatchEvent(new MouseEvent('pointermove', { bubbles: true, clientY: 300 }));
+    expect(frame.style.height).toBe('420px');
+    expect(handle.getAttribute('aria-valuenow')).toBe('420');
+    window.dispatchEvent(new MouseEvent('pointermove', { bubbles: true, clientY: 500 }));
+    expect(frame.style.height).toBe('600px');
+    expect(handle.getAttribute('aria-valuenow')).toBe('600');
+    window.dispatchEvent(new MouseEvent('pointerup', { bubbles: true, clientY: 500 }));
+  });
   it('marks the selected directory item as pressed', () => {
     mountOnsenMap(root, new URLSearchParams());
     const button = root.querySelector<HTMLButtonElement>('.on-select-area')!;
@@ -50,5 +74,15 @@ describe('onsen map interactions', () => {
     root.querySelector<HTMLButtonElement>('[data-pref-code="11"]')!.click();
     expect(fit).toHaveBeenCalled();
     expect(root.querySelector('.on-status')?.textContent).toContain('2 個溫泉區');
+    expect(root.querySelector('.pa-picker-toggle img')).toBeTruthy();
+  });
+  it('supports keyboard adjustment of the map height', () => {
+    mountOnsenMap(root, new URLSearchParams());
+    const frame = root.querySelector<HTMLElement>('.on-map-frame')!;
+    const handle = root.querySelector<HTMLButtonElement>('.on-map-resize-handle')!;
+    handle.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowUp', bubbles: true, cancelable: true }));
+    expect(frame.style.height).toBe('540px');
+    handle.dispatchEvent(new KeyboardEvent('keydown', { key: 'End', bubbles: true, cancelable: true }));
+    expect(handle.getAttribute('aria-valuenow')).toBe('680');
   });
 });

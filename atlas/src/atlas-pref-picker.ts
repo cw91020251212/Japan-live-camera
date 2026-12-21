@@ -11,7 +11,7 @@ let nextId = 0;
 const mounted = new WeakMap<HTMLElement, PrefecturePicker>();
 
 /** An in-map listbox: choosing a prefecture only invokes the caller's camera action. */
-export function bindPrefecturePicker(host: HTMLElement, onPick: (code: string) => void): PrefecturePicker {
+export function bindPrefecturePicker(host: HTMLElement, onPick: (code: string) => void, toggleContent?: Node): PrefecturePicker {
   mounted.get(host)?.destroy();
   const doc = host.ownerDocument;
   const win = doc.defaultView;
@@ -189,8 +189,10 @@ export function bindPrefecturePicker(host: HTMLElement, onPick: (code: string) =
       current = code !== null && byCode.has(code) ? code : null;
       byCode.get(current ?? '')?.setAttribute('aria-selected', 'true');
       const pref = PREFECTURES.find(pref => pref.code === current);
-      toggle.textContent = pref?.zh ?? '選都道府縣';
-      toggle.setAttribute('aria-label', pref ? `選都道府縣，目前選擇${pref.zh}` : '選都道府縣');
+      const label = pref?.zh ?? '選都道府縣';
+      if (toggleContent) toggle.replaceChildren(toggleContent.cloneNode(true));
+      else toggle.textContent = label;
+      toggle.setAttribute('aria-label', pref ? `選都道府縣，目前選擇${pref.zh}` : label);
     },
     close() { close(panel.contains(doc.activeElement)); },
     destroy() {
