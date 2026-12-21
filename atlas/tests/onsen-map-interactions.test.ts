@@ -55,15 +55,24 @@ describe('onsen map interactions', () => {
     expect(card.querySelector<HTMLAnchorElement>('.on-bath-map-link')?.href).toContain('google.com/maps/dir');
     expect(card.querySelector<HTMLAnchorElement>('.on-bath-location-source')?.href).toMatch(/^https:\/\//);
   });
+  it('uses the verified Google place name instead of an unverified coordinate for Futami', () => {
+    mountOnsenMap(root, new URLSearchParams());
+    root.querySelector<HTMLButtonElement>('.on-tab[data-tab="baths"]')!.click();
+    const card = root.querySelector<HTMLElement>('.on-bath-card')!;
+    card.querySelector<HTMLButtonElement>('.on-bath-show-map')!.click();
+    expect(new URL(card.querySelector('iframe')!.src).searchParams.get('q')).toBe('二見の足湯 定山渓');
+    expect(new URL(card.querySelector<HTMLAnchorElement>('.on-bath-map-link')!.href).searchParams.get('destination')).toBe('二見の足湯 定山渓');
+    expect(card.textContent).toContain('Google 地圖具名地點');
+  });
   it('lists the six individually verified Yuda baths and three Tamatsukuri baths', () => {
     const locations = JSON.parse(readFileSync('src/onsen-bath-locations.json', 'utf8')) as Array<{id:string}>;
     expect(locations.filter(location => location.id === 'yuda-onsen-public-ashiyu-six')).toHaveLength(6);
     expect(locations.filter(location => location.id === 'tamatsukuri-onsen-public-ashiyu-three')).toHaveLength(3);
   });
-  it('stores a verified map coordinate for every individually listed footbath', () => {
+  it('stores map coordinates only when their source has been verified', () => {
     const locations = JSON.parse(readFileSync('src/onsen-bath-locations.json', 'utf8')) as Array<{lat:number|null;lon:number|null}>;
     expect(locations).toHaveLength(17);
-    expect(locations.every(location => typeof location.lat === 'number' && typeof location.lon === 'number')).toBe(true);
+    expect(locations.filter(location => typeof location.lat === 'number' && typeof location.lon === 'number')).toHaveLength(16);
   });
   it('targets a verified Yuda footbath coordinate and labels plaza-only positioning', () => {
     mountOnsenMap(root, new URLSearchParams());

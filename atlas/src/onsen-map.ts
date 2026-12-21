@@ -28,7 +28,7 @@ const safeExternalHref=(value:string)=>{
 };
 const prefectureForBath=(bath:ConfirmedFreeBath)=>PREFECTURES.find(pref=>pref.zh.replace(/[縣府]$/u,'')===bath.prefecture_zh_hant.replace(/[縣府]$/u,''));
 const bathCount=CONFIRMED_FREE_BATHS.length;
-type BathLocation={id:string;name:string;address:string;lat:number|null;lon:number|null;position_note?:string;source_url:string};
+type BathLocation={id:string;name:string;address:string;lat:number|null;lon:number|null;google_query?:string;position_note?:string;source_url:string};
 const bathLocations=bathLocationSource as BathLocation[];
 
 function addExternalLink(parent:HTMLElement,label:string,url:string):void{
@@ -153,7 +153,7 @@ function buildBathCard(bath:ConfirmedFreeBath):HTMLElement{
       const name=document.createElement('h4');name.textContent=location.name;section.append(name);
       if(location.address){const address=document.createElement('p');address.textContent=`地址：${location.address}`;section.append(address);}
       if(location.position_note){const note=document.createElement('p');note.textContent=location.position_note;section.append(note);}
-      const query=location.lat!==null&&location.lon!==null?`${location.lat},${location.lon}`:`${location.name} ${location.address}`;
+      const query=location.google_query||(location.lat!==null&&location.lon!==null?`${location.lat},${location.lon}`:`${location.name} ${location.address}`);
       const mapContainer=document.createElement('div');mapContainer.className='on-bath-map-container';mapContainer.hidden=true;
       const mapButton=document.createElement('button');mapButton.type='button';mapButton.className='on-bath-show-map';mapButton.textContent='查看地圖位置';mapButton.setAttribute('aria-expanded','false');
       mapButton.addEventListener('click',()=>{
