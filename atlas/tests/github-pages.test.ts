@@ -130,6 +130,11 @@ describe('portable GitHub Pages release', () => {
       expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([size,size]);
     }
   });
+  it('deploys the latest default-branch commit instead of an older workflow_run head', () => {
+    const workflow = readFileSync('../.github/workflows/deploy-pages.yml', 'utf8');
+    expect(workflow).toContain('ref: ${{ github.sha }}');
+    expect(workflow).not.toContain('github.event.workflow_run.head_sha');
+  });
   it('keeps workflow manual-only and builds a Pages artifact with gated deployment', () => {
     const workflow = readFileSync('.github/workflows/github-pages.yml','utf8');
     expect(workflow).toContain('workflow_dispatch:');
