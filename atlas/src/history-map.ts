@@ -230,7 +230,7 @@ export function mountHistory(root: HTMLElement): void {
 	        </svg>
 	        </div>
 	          <div class="hm-road-key" role="group" aria-label="五畿七道地圖圖例" hidden>${ROAD_GROUPS.map(group=>`<span class="hm-road-key-item"><i style="--road-color:${group.color}" aria-hidden="true"></i>${esc(group.label)}</span>`).join('')}</div>
-	          <div class="hm-zoom-controls" role="group" aria-label="地圖縮放"><button type="button" class="hm-zoom-in" aria-label="放大地圖" title="放大">+</button><button type="button" class="hm-zoom-out" aria-label="縮小地圖" title="縮小">−</button></div>
+	          <div class="hm-zoom-controls" role="group" aria-label="地圖控制"><button type="button" class="hm-zoom-in" aria-label="放大地圖" title="放大">+</button><button type="button" class="hm-zoom-out" aria-label="縮小地圖" title="縮小">−</button><button type="button" class="hm-refresh" aria-label="更新歷史地圖" title="更新這張地圖">↻</button></div>
           <button type="button" class="wh-fullscreen" data-icon-only aria-label="全螢幕" aria-controls="hm-interactive-map" aria-pressed="false"><svg class="wh-expand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 9 3 3m0 5V3h5M15 9l6-6m-5 0h5v5M9 15l-6 6m0-5v5h5M15 15l6 6m-5 0v-5h5"/></svg><svg class="wh-collapse" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 3 6 6m-5 0h5V4M21 3l-6 6m0-5v5h5M3 21l6-6m-5 0h5v5M21 21l-6-6m0 5v-5h5"/></svg></button>
           <section class="hm-timeline" aria-label="地圖年份切片"><div class="hm-year-buttons" role="group" aria-label="已核實年份切片">${SLICES.map((s,i)=>`<button type="button" data-year="${s.key}" aria-label="${esc(s.label)}" aria-pressed="${i===0}"><strong>${esc(s.short)}</strong><span>${esc(s.sub)}</span></button>`).join('')}<button type="button" data-map-view="roads" aria-label="五畿七道地圖" aria-pressed="false"><strong>五畿<br>七道</strong></button></div><label class="hm-range-label" for="hm-year-range"><span>選擇年份切片</span><output class="hm-year-output" for="hm-year-range">${esc(SLICES[0].label)}</output></label><input class="hm-year-range" id="hm-year-range" type="range" min="0" max="${SLICES.length-1}" step="1" value="0" aria-label="選擇地圖年份切片"></section>
         </div>
@@ -266,7 +266,7 @@ export function mountHistory(root: HTMLElement): void {
 	    button.append(document.createTextNode(group.label));
 	    item.replaceWith(button);
 	  }
-  const svg=get<SVGSVGElement>('#hm-interactive-map'),world=get<SVGGElement>('.hm-world');
+	  const svg=get<SVGSVGElement>('#hm-interactive-map'),world=get<SVGGElement>('.hm-world'),refreshButton=get<HTMLButtonElement>('.hm-refresh');
   svg.querySelector('defs')?.insertAdjacentHTML('afterbegin',historyGradientDefinitions());
   const frame=get<HTMLElement>('.hm-map-frame'),fullscreen=get<HTMLButtonElement>('.wh-fullscreen'),userLocationButton=get<HTMLButtonElement>('.hm-user-location'),eraSlices=get<SVGGElement>('.hm-slices');
   const unbindMapOverlayDismissal=bindMapOverlayDismissal(root);
@@ -415,23 +415,11 @@ export function mountHistory(root: HTMLElement): void {
 	  boundaryToggle.addEventListener('change',updateSlice);labelToggle.addEventListener('change',updateSlice);domainToggle.addEventListener('change',()=>{updateSlice();if(domainToggle.checked&&!domainReady&&!domainLoading)void loadDomains();});
 	  root.querySelectorAll<HTMLButtonElement>('[data-road-filter]').forEach(button=>button.addEventListener('click',()=>{if(view!=='roads')return;selectedRoad=selectedRoad===button.dataset.roadFilter?null:button.dataset.roadFilter??null;updateSlice();if(selectedRoad)focusRoad(selectedRoad);}));
 	  get<HTMLButtonElement>('.hm-zoom-in').addEventListener('click',()=>{stopAutoCentering();viewport.zoomBy(1.35);});get<HTMLButtonElement>('.hm-zoom-out').addEventListener('click',()=>{stopAutoCentering();viewport.zoomBy(1/1.35);});
+	  refreshButton.addEventListener('click',()=>{try{window.sessionStorage.setItem('hm-pending-year',SLICES[selected].key);}catch{}window.location.reload();});
   root.querySelectorAll<SVGGElement>('.hm-prefecture').forEach(group=>{group.addEventListener('click',()=>{const pref=PREFECTURES.find(item=>item.code===group.dataset.code);if(pref)status.textContent=`都道府縣：${pref.zh}。`;});group.addEventListener('keydown',event=>{if((event as KeyboardEvent).key==='Enter'||(event as KeyboardEvent).key===' '){event.preventDefault();group.dispatchEvent(new MouseEvent('click',{bubbles:true}));}});});
   for(const group of [...Array.from(staticGroups.values()),oldGroup,currentGroup])group.addEventListener('click',event=>{const target=event.target as SVGElement,name=target.dataset.name;if(name)status.textContent=`${SLICES[selected].label}・${name}`;});
   async function loadCurrent(generation:number):Promise<void>{
     try{
-      const features:Array<AreaFeature>=[];
-      let nextPrefecture=0;
-      const fetchPrefectureWorker=async():Promise<void>=>{
-        while(!controller.signal.aborted){
-          const index=nextPrefecture++;
-          const pref=PREFECTURES[index];
-          if(!pref)return;
-          const feature=await fetchJson<AreaFeature>(`${BASE}prefecture-boundaries/${pref.code}.json`,controller.signal);
-          if(feature.type!=='Feature'||feature.properties?.code!==pref.code||!feature.geometry)throw new Error(`Invalid prefecture boundary ${pref.code}`);
-          features[index]=feature;
-        }
-      };
-      await Promise.all(Array.from({length:Math.min(CURRENT_FETCH_CONCURRENCY,PREFECTURES.length)},()=>fetchPrefectureWorker()));
       const [borders,coastline]=await Promise.all([
         fetchJson<LineCollection>(`${BASE}prefecture-boundaries/internal-borders.geojson`,controller.signal),
         fetchJson<LineCollection>(`${BASE}prefecture-boundaries/coastline-2019.geojson`,controller.signal),
@@ -448,8 +436,11 @@ export function mountHistory(root: HTMLElement): void {
       const mainlandClipFrag=document.createDocumentFragment(),okinawaClipFrag=document.createDocumentFragment();
       const pathByCode=new Map<string,string>();
       const mainlandParts:string[]=[];
-      for(const feature of features){
-        const code=text(feature.properties?.code),inset=code==='47',d=pathForGeometry(feature.geometry,inset);
+      // PREF_GEOMETRY is the checked 47-prefecture geometry already used by
+      // the neutral atlas pieces. Reusing it avoids parsing and projecting 47
+      // separate GeoJSON files every time the 2019 layer is opened.
+      for(const pref of PREFECTURES){
+        const code=pref.code,inset=code==='47',d=PREF_GEOMETRY[code].d;
         pathByCode.set(code,d);
         if(!inset)mainlandParts.push(d);
         const clipShape=svgElement<SVGPathElement>('path',{d,'clip-rule':'evenodd'});
@@ -466,13 +457,13 @@ export function mountHistory(root: HTMLElement): void {
       currentRenderStage='shapes';updateSlice();
       const renderedLabels:Array<{label:SVGTextElement;inset:boolean}>=[];
       const batchSize=(globalThis as {process?:{env?:{NODE_ENV?:string}}}).process?.env?.NODE_ENV==='test'?47:10;
-      for(let start=0;start<features.length;start+=batchSize){
+      for(let start=0;start<PREFECTURES.length;start+=batchSize){
         if(!active())return;
         const curShapeFrag=document.createDocumentFragment(),okiShapeFrag=document.createDocumentFragment();
-        for(const feature of features.slice(start,start+batchSize)){
-          const code=text(feature.properties?.code),inset=code==='47',d=pathByCode.get(code)!,fill=gradientFill(code==='01'?'#82b58e':PREFECTURE_PALETTE[PREF_GEOMETRY[code].color]);
+        for(const pref of PREFECTURES.slice(start,start+batchSize)){
+          const code=pref.code,inset=code==='47',d=pathByCode.get(code)!,fill=gradientFill(code==='01'?'#82b58e':PREFECTURE_PALETTE[PREF_GEOMETRY[code].color]);
           const path=svgElement<SVGPathElement>('path',{class:'hm-current-boundary','data-code':code,d,fill,'fill-opacity':'1',stroke:'none','vector-effect':'non-scaling-stroke'});
-          path.dataset.name=modernName(feature.properties??{});
+          path.dataset.name=pref.zh;
           path.append(svgElement<SVGTitleElement>('title'));path.querySelector('title')!.textContent=`${path.dataset.name}・MLIT N03 2019`;
           (inset?okiShapeFrag:curShapeFrag).append(path);
           const wrapper=document.createElementNS(svgNS,'g');wrapper.innerHTML=prefectureLabelMarkup(code);
