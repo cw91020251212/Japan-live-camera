@@ -382,8 +382,14 @@ export function mountHistory(root: HTMLElement): void {
 	    currentLabels.length=0;currentReady=false;currentShapesReady=false;currentRenderStage='idle';
 	  }
 	  function select(index:number):void {
-	    const previousKey=SLICES[selected].key;
-	    view='history';selectedRoad=null;selected=Math.max(0,Math.min(SLICES.length-1,Math.round(index)));renderGeneration++;
+    const previousKey=SLICES[selected].key;
+	    const nextIndex=Math.max(0,Math.min(SLICES.length-1,Math.round(index))),nextKey=SLICES[nextIndex].key;
+    if(previousKey==='2019'&&nextKey!=='2019'){
+      try{window.sessionStorage.setItem('hm-pending-year',nextKey);}catch{}
+      window.location.reload();
+      return;
+    }
+	    view='history';selectedRoad=null;selected=nextIndex;renderGeneration++;
 	    const key=SLICES[selected].key;
 	    const generation=renderGeneration,leavingCurrent=previousKey==='2019'&&key!=='2019';
 	    if(key!=='2019')releaseCurrentVisuals();
@@ -596,5 +602,9 @@ export function mountHistory(root: HTMLElement): void {
   // five-circuits view. Other eras remain fully available, but are fetched and
   // converted to SVG only when the user selects them. This prevents 47 boundary
   // requests plus three multi-megabyte GeoJSON parses from competing with startup.
-  layout(true);select(0);void loadOld();
+  layout(true);
+  let pendingYear:string|null=null;
+  try{pendingYear=window.sessionStorage.getItem('hm-pending-year');window.sessionStorage.removeItem('hm-pending-year');}catch{}
+  const pendingIndex=pendingYear?SLICES.findIndex(slice=>slice.key===pendingYear):-1;
+  select(pendingIndex>=0?pendingIndex:0);void loadOld();
 }
