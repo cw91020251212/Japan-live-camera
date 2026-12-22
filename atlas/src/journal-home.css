@@ -50,9 +50,9 @@
 .home-main .hero-inner .home-start .home-map-entry-label { border: 0; gap: .35rem; }
 .home-main .home-camera-search {
   padding: clamp(.9rem, 2vw, 1.3rem);
-  border: 1px solid #dfdfd7;
+  border: 0;
   border-radius: var(--atlas-radius-panel);
-  background: #fffdf8;
+  background: transparent;
 }
 .home-main .hero .spot-search { background: #fff; border-color: #adb5a9; }
 .home-main .hero .spot-search button { background: linear-gradient(to top right, #70291e 0%, #b9513b 100%); }
@@ -90,7 +90,7 @@
   .home-main .hero h1 { font-size: 1.5rem; }
   .home-main .hero-inner .home-start { margin: .6rem 0 1rem; }
   .home-main .hero-inner .home-start .home-map-entry { font-size: .95rem; }
-  .home-main .home-camera-search { padding: .8rem; }
+  .home-main .home-camera-search { padding: 0; }
 }
 @media (max-width: 380px) {
   .home-main .hero-inner .home-start .home-map-entry-label { flex-wrap: wrap; }
