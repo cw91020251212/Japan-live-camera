@@ -102,8 +102,9 @@ function validCollection(value: unknown): value is AreaCollection {
 function validManifest(value: unknown): value is HistoryManifest {
   const manifest=value as HistoryManifest|null;
   return !!manifest && typeof manifest.version==='string' && manifest.version.length>0 &&
-    typeof manifest.updatedAt==='string' && typeof manifest.scope==='string' &&
-    Number.isInteger(manifest.files) && Number.isInteger(manifest.bytes);
+    typeof manifest.updatedAt==='string' && Number.isFinite(Date.parse(manifest.updatedAt)) &&
+    typeof manifest.scope==='string' && manifest.scope.length>0 &&
+    Number.isInteger(manifest.files) && manifest.files>0 && Number.isInteger(manifest.bytes) && manifest.bytes>0;
 }
 function validLineCollection(value: unknown): value is LineCollection {
   const data = value as LineCollection | null;
@@ -290,21 +291,28 @@ export function mountHistory(root: HTMLElement): void {
   for(const slice of SLICES.filter(item=>['1868','1920','1950','2000'].includes(item.key))){staticGroups.set(slice.key,get<SVGGElement>(`.hm-static-${slice.key}`));staticShapes.set(slice.key,staticGroups.get(slice.key)!.querySelector<SVGGElement>('.hm-static-shapes')!);staticNames.set(slice.key,staticGroups.get(slice.key)!.querySelector<SVGGElement>('.hm-static-names')!);}
 	  const oldLabels:SVGTextElement[]=[],domainLabels:SVGTextElement[]=[],currentLabels:SVGTextElement[]=[],staticLabels=new Map<string,SVGTextElement[]>(SLICES.map(s=>[s.key,[]]));
   const controller=new AbortController();
-  let dataVersion='unversioned',dataUpdatedAt='',dataRefreshing=false,refreshToken='';
+  let dataVersion='unversioned',dataUpdatedAt='',dataRefreshing=false,refreshToken='',refreshSignal:AbortSignal|null=null;
+  const dataSignal=()=>refreshSignal??controller.signal;
   const dataStatus=get<HTMLElement>('.hm-data-status');
-  const dataUrl=(path:string):string=>`${BASE}${path}?v=${encodeURIComponent(dataVersion)}${refreshToken?`&refresh=${refreshToken}`:''}`;
+  // Match the route's exact preload URL on first paint; the versioned URL is
+  // used after the manifest arrives and for explicit refreshes.
+  const dataUrl=(path:string):string=>dataVersion==='unversioned'?`${BASE}${path}`:`${BASE}${path}?v=${encodeURIComponent(dataVersion)}${refreshToken?`&refresh=${refreshToken}`:''}`;
   function setDataStatus(message:string):void{dataStatus.textContent=message;}
-  async function loadManifest(force=false):Promise<HistoryManifest>{
+  async function loadManifest(force=false,signal:AbortSignal=controller.signal):Promise<HistoryManifest>{
     const url=`${BASE}history-data/manifest.json${force?`?refresh=${Date.now()}`:''}`;
-    const manifest=await fetchJson<HistoryManifest>(url,controller.signal);
+    const manifest=await fetchJson<HistoryManifest>(url,signal);
     if(!validManifest(manifest))throw new Error('Invalid history data manifest');
+    return manifest;
+  }
+  function setManifest(manifest:HistoryManifest):void{
+    const currentDate=Date.parse(dataUpdatedAt),nextDate=Date.parse(manifest.updatedAt);
+    if(Number.isFinite(currentDate)&&Number.isFinite(nextDate)&&nextDate<currentDate)return;
     dataVersion=manifest.version;dataUpdatedAt=manifest.updatedAt;
     setDataStatus(`資料版本：${manifest.version.replace(/^sha256-/,'').slice(0,12)}…｜資料更新：${manifest.updatedAt}`);
-    return manifest;
   }
 	  let view:'history'|'roads'='history';
 	  let selected=0,currentReady=false,currentShapesReady=false,currentFailed=false,domainLoading=false,domainReady=false,oldReady=false,oldFailed=false,width=0,height=0,minK=0,layoutFrame=0;
-	  let renderGeneration=0,currentRenderStage:'idle'|'shapes'|'details'|'labels'|'ready'='idle';
+	  let dataGeneration=0,currentRenderStage:'idle'|'shapes'|'details'|'labels'|'ready'='idle';
 	  let selectedRoad:string|null=null;
 	  let paintFrame=0,pendingView:AtlasView|null=null;
   let focusPending=false,autoFocusTimer=0;
@@ -339,7 +347,7 @@ export function mountHistory(root: HTMLElement): void {
   function updateLabels(k=viewport.getView().k):void {
     const key=SLICES[selected].key,zoom=k/Math.max(minK,.001),candidates:SVGTextElement[]=[];
 	    if(labelToggle.checked){if((view==='roads'||key==='bakumatsu')&&oldReady)candidates.push(...oldLabels);if(view==='history'&&key==='2019'&&currentReady)candidates.push(...currentLabels);if(view==='history')candidates.push(...(staticLabels.get(key)||[]));if(view==='history'&&key==='1868'&&domainReady&&domainToggle.checked&&zoom>=2.2)candidates.push(...domainLabels);}
-	    if(view==='roads'&&selectedRoad!==null){for(let i=candidates.length-1;i>=0;i--){const label=candidates[i];if(label.classList.contains('hm-old-label')&&ROAD_BY_KUNI.get(label.dataset.name||'')?.key!==selectedRoad)candidates.splice(i,1);}}
+	    if(view==='roads'&&selectedRoad!==null){for(let i=candidates.length-1;i>=0;i--){const label=candidates[i];if(label.classList.contains('hm-old-label')&&ROAD_BY_KUNI.get(label.dataset.name||'')?.key!==selectedRoad)candidates.splice(i,1);}for(const label of oldLabels)if(ROAD_BY_KUNI.get(label.dataset.name||'')?.key!==selectedRoad)label.style.display='none';}
     const metaOf=(label:SVGTextElement)=>{
       let meta=labelMeta.get(label);
       if(!meta){
@@ -401,26 +409,10 @@ export function mountHistory(root: HTMLElement): void {
 	    currentLabels.length=0;currentReady=false;currentShapesReady=false;currentRenderStage='idle';
 	  }
 	  function select(index:number):void {
-    const previousKey=SLICES[selected].key;
-	    const nextIndex=Math.max(0,Math.min(SLICES.length-1,Math.round(index))),nextKey=SLICES[nextIndex].key;
-    view='history';selectedRoad=null;selected=nextIndex;renderGeneration++;
+	    const nextIndex=Math.max(0,Math.min(SLICES.length-1,Math.round(index)));
+	    view='history';selectedRoad=null;selected=nextIndex;
 	    const key=SLICES[selected].key;
-	    const generation=renderGeneration,leavingCurrent=previousKey==='2019'&&key!=='2019';
-	    if(key!=='2019')releaseCurrentVisuals();
 	    updateSlice();
-	    if(leavingCurrent){
-	      // Commit the cleared 2019 DOM before starting another large map load.
-	      // This prevents cleanup and the next year's parse/SVG work sharing one
-	      // long main-thread turn.
-	      const continueSelection=()=>{
-	        if(generation!==renderGeneration||SLICES[selected].key!==key)return;
-	        if(staticGroups.has(key))void ensureStaticSlice(key);
-	        updateSlice();
-	      };
-	      if(typeof window.requestAnimationFrame==='function')window.requestAnimationFrame(()=>window.requestAnimationFrame(continueSelection));
-	      else window.setTimeout(continueSelection,0);
-	      return;
-	    }
 	    if(key==='2019')void ensureCurrent();
 	    else if(staticGroups.has(key))void ensureStaticSlice(key);
 	  }
@@ -435,14 +427,14 @@ export function mountHistory(root: HTMLElement): void {
   async function loadCurrent(generation:number):Promise<void>{
     try{
       const [borders,coastline]=await Promise.all([
-        fetchJson<LineCollection>(dataUrl('prefecture-boundaries/internal-borders.geojson'),controller.signal),
-        fetchJson<LineCollection>(dataUrl('prefecture-boundaries/coastline-2019.geojson'),controller.signal),
+        fetchJson<LineCollection>(dataUrl('prefecture-boundaries/internal-borders.geojson'),dataSignal()),
+        fetchJson<LineCollection>(dataUrl('prefecture-boundaries/coastline-2019.geojson'),dataSignal()),
       ]);
       if(!validLineCollection(borders))throw new Error('Invalid 2019 prefecture internal border GeoJSON');
       if(!validLineCollection(coastline))throw new Error('Invalid shared 2019 coastline GeoJSON');
       const coastlineByLayout=new Map(coastline.features.map(feature=>[text(feature.properties?.layout),feature.geometry]));
       if(!coastlineByLayout.has('mainland')||!coastlineByLayout.has('okinawa'))throw new Error('Shared coastline must contain mainland and Okinawa layouts');
-      const active=()=>!controller.signal.aborted&&generation===renderGeneration;
+	      const active=()=>!controller.signal.aborted&&generation===dataGeneration;
       if(!active())return;
 
       const mainlandClip=svg.querySelector<SVGClipPathElement>('#hm-mainland-clip')!;
@@ -485,7 +477,7 @@ export function mountHistory(root: HTMLElement): void {
           if(label)renderedLabels.push({label,inset});
         }
         currentShapes.append(curShapeFrag);currentOkinawaShapes.append(okiShapeFrag);
-        if(!(await nextRenderFrame(controller.signal)))return;
+        if(!(await nextRenderFrame(dataSignal())))return;
       }
       currentRenderStage='details';updateSlice();
       const network=svgElement<SVGPathElement>('path',{class:'hm-boundary-network hm-current-boundaries',d:borders.features.map(feature=>pathForLineGeometry(feature.geometry)).join(''),fill:'none','vector-effect':'non-scaling-stroke','aria-hidden':'true'});
@@ -495,36 +487,36 @@ export function mountHistory(root: HTMLElement): void {
       const okinawaCoast=svgElement<SVGPathElement>('path',{class:'hm-coastline hm-coastline-okinawa',d:pathForLineGeometry(coastlineByLayout.get('okinawa')!,true),fill:'none','vector-effect':'non-scaling-stroke','aria-hidden':'true'});
       coastPath.parentNode?.insertBefore(okinawaCoast,coastPath.nextSibling);
       currentShapesReady=true;currentReady=true;updateSlice();
-      if(!(await nextRenderFrame(controller.signal))||!active())return;
+      if(!(await nextRenderFrame(dataSignal()))||!active())return;
 
       currentRenderStage='labels';updateSlice();
       const curNameFrag=document.createDocumentFragment(),okiNameFrag=document.createDocumentFragment();
       for(let start=0;start<renderedLabels.length;start+=batchSize){
         if(!active())return;
         for(const item of renderedLabels.slice(start,start+batchSize)){(item.inset?okiNameFrag:curNameFrag).append(item.label);currentLabels.push(item.label);}
-        if(!(await nextRenderFrame(controller.signal)))return;
+        if(!(await nextRenderFrame(dataSignal())))return;
       }
       currentNames.append(curNameFrag);currentOkinawaNames.append(okiNameFrag);
       currentRenderStage='ready';updateSlice();
     }catch(error){
-      if(controller.signal.aborted||generation!==renderGeneration)return;
+      if(controller.signal.aborted||generation!==dataGeneration)return;
       currentFailed=true;
       console.error('Historical map modern boundary data failed',error);
       updateSlice();
     }
   }
 
-  async function loadOld(generation=renderGeneration):Promise<void>{
+	  async function loadOld(generation=dataGeneration):Promise<void>{
     try{
       const[data,borders]=await Promise.all([
-        fetchJson<AreaCollection>(dataUrl('history-data/provinces-1868-dissolved.geojson'),controller.signal),
-        fetchJson<LineCollection>(dataUrl('history-data/provinces-1868-internal-borders.geojson'),controller.signal),
+        fetchJson<AreaCollection>(dataUrl('history-data/provinces-1868-dissolved.geojson'),dataSignal()),
+        fetchJson<LineCollection>(dataUrl('history-data/provinces-1868-internal-borders.geojson'),dataSignal()),
       ]);
       if(!validCollection(data))throw new Error('Invalid Bakumatsu old-country GeoJSON');
       const unclassified=data.features.map(feature=>text(feature.properties?.kuni68)||text(feature.properties?.kuni)).filter(name=>!ROAD_BY_KUNI.has(name));
       if(unclassified.length)throw new Error(`Unclassified Bakumatsu countries: ${unclassified.join(', ')}`);
       if(!validLineCollection(borders))throw new Error('Invalid Bakumatsu internal-border GeoJSON');
-      if(controller.signal.aborted||generation!==renderGeneration)return;
+      if(controller.signal.aborted||generation!==dataGeneration)return;
       const shapeFrag=document.createDocumentFragment(),nameFrag=document.createDocumentFragment();
       data.features.forEach((feature,index)=>{
         const name=text(feature.properties?.kuni68)||text(feature.properties?.kuni),group=ROAD_BY_KUNI.get(name);
@@ -545,15 +537,16 @@ export function mountHistory(root: HTMLElement): void {
       const network=svgElement<SVGPathElement>('path',{class:'hm-boundary-network hm-old-boundaries',d:borders.features.map(feature=>pathForLineGeometry(feature.geometry)).join(''),fill:'none','vector-effect':'non-scaling-stroke','aria-hidden':'true'});
       oldBorders.append(network);oldReady=true;updateSlice();
       if(focusPending&&selectedRoad)focusRoad(selectedRoad);
-    }catch(error){
-      if(!controller.signal.aborted){oldFailed=true;focusPending=false;console.error('Historical map Bakumatsu data failed',error);updateSlice();}
+	  }catch(error){
+	    if(!controller.signal.aborted&&generation===dataGeneration){oldFailed=true;focusPending=false;console.error('Historical map Bakumatsu data failed',error);updateSlice();}
     }
   }
-  async function loadDomains():Promise<void>{domainLoading=true;try{const data=await fetchJson<AreaCollection>(dataUrl('history-data/domains-1868.geojson'),controller.signal);if(!validCollection(data))throw new Error('Invalid 1868 domains GeoJSON');if(controller.signal.aborted)return;data.features.forEach((feature,index)=>{const wrapper=document.createElementNS(svgNS,'g');wrapper.innerHTML=featureMarkup(feature,index,'domain');const boundary=wrapper.querySelector<SVGPathElement>('.hm-domain-boundary');if(boundary){boundary.dataset.name=text(feature.properties?.name);domainShapes.append(boundary);}const label=wrapper.querySelector<SVGTextElement>('.hm-domain-label');if(label){label.dataset.slice='domain';domainNames.append(label);domainLabels.push(label);}});domainReady=true;updateSlice();}catch(error){if(!controller.signal.aborted){domainToggle.checked=false;console.error('Historical map domains data failed',error);updateSlice();}}finally{domainLoading=false;}}
+	  async function loadDomains(generation=dataGeneration):Promise<void>{domainLoading=true;try{const data=await fetchJson<AreaCollection>(dataUrl('history-data/domains-1868.geojson'),dataSignal());if(!validCollection(data))throw new Error('Invalid 1868 domains GeoJSON');if(controller.signal.aborted||generation!==dataGeneration)return;data.features.forEach((feature,index)=>{const wrapper=document.createElementNS(svgNS,'g');wrapper.innerHTML=featureMarkup(feature,index,'domain');const boundary=wrapper.querySelector<SVGPathElement>('.hm-domain-boundary');if(boundary){boundary.dataset.name=text(feature.properties?.name);domainShapes.append(boundary);}const label=wrapper.querySelector<SVGTextElement>('.hm-domain-label');if(label){label.dataset.slice='domain';domainNames.append(label);domainLabels.push(label);}});domainReady=true;updateSlice();}catch(error){if(!controller.signal.aborted&&generation===dataGeneration){domainToggle.checked=false;console.error('Historical map domains data failed',error);updateSlice();}}finally{if(generation===dataGeneration)domainLoading=false;}}
 	  let currentPromise:Promise<void>|null=null;
 	  const ensureCurrent=():Promise<void>=>{
 	    if(currentReady||currentFailed)return Promise.resolve();
-	    return (currentPromise??=loadCurrent(renderGeneration).finally(()=>{currentPromise=null;}));
+	    if(!currentPromise){const task=loadCurrent(dataGeneration);currentPromise=task;void task.finally(()=>{if(currentPromise===task)currentPromise=null;});}
+	    return currentPromise;
 	  };
   const staticSlicePromises=new Map<string,Promise<void>>();
   const ensureStaticSlice=(key:string):Promise<void>=>{
@@ -561,13 +554,14 @@ export function mountHistory(root: HTMLElement): void {
     if(existing)return existing;
     const slice=SLICES.find(item=>item.key===key);
     if(!slice)return Promise.resolve();
-    const task=(async()=>{
+	    const generation=dataGeneration;
+	    const task=(async()=>{
       try{
         const [data,borders]=await Promise.all([
-          fetchJson<AreaCollection>(dataUrl(`history-data/${slice.file}`),controller.signal),
-          fetchJson<LineCollection>(dataUrl(`history-data/internal-borders-${slice.key}.geojson`),controller.signal),
+          fetchJson<AreaCollection>(dataUrl(`history-data/${slice.file}`),dataSignal()),
+          fetchJson<LineCollection>(dataUrl(`history-data/internal-borders-${slice.key}.geojson`),dataSignal()),
         ]);
-        if(controller.signal.aborted)return;
+        if(controller.signal.aborted||generation!==dataGeneration)return;
         const expected=slice.key==='1868'?73:47;
         if(!validCollection(data)||data.features.length!==expected)throw new Error(`Invalid ${slice.key} history collection`);
         if(!validLineCollection(borders))throw new Error(`Invalid ${slice.key} internal-border GeoJSON`);
@@ -592,7 +586,7 @@ export function mountHistory(root: HTMLElement): void {
         group.insertBefore(borderGroup,names);
         updateSlice();
       }catch(error){
-        if(!controller.signal.aborted){
+        if(!controller.signal.aborted&&generation===dataGeneration){
           console.error('Historical map source slice failed',error);
           status.textContent=`${SLICES[selected].label}資料載入失敗，請重新整理。`;
         }
@@ -603,21 +597,69 @@ export function mountHistory(root: HTMLElement): void {
   };
   async function refreshData():Promise<void>{
     if(dataRefreshing)return;
-    dataRefreshing=true;refreshButton.disabled=true;status.textContent='正在核對歷史疆界資料版本…';
-    const previousSelected=selected;
+    dataRefreshing=true;refreshButton.disabled=true;refreshButton.setAttribute('aria-busy','true');status.textContent='正在核對歷史疆界資料版本…';
+    const previousSelected=selected,previousView=view,previousRoad=selectedRoad,previousVersion=dataVersion,previousUpdatedAt=dataUpdatedAt,previousRefreshToken=refreshToken,domainWasChecked=domainToggle.checked;
+    let rollback: (()=>void)|null=null;
+    const refreshController=new AbortController(),timeout=window.setTimeout(()=>refreshController.abort(),20000);
+    const abortRefresh=()=>refreshController.abort();
+    controller.signal.addEventListener('abort',abortRefresh,{once:true});
+    refreshSignal=refreshController.signal;
     try{
-      await loadManifest(true);
-      refreshToken=String(Date.now());renderGeneration++;
+      const manifest=await loadManifest(true,refreshController.signal);
+      const key=SLICES[previousSelected].key;
+      const selectedReady=key==='2019'?currentReady:staticGroups.has(key)?!!staticGroups.get(key)?.querySelector('.hm-slice-boundary'):true;
+      const alreadyReady=oldReady&&!oldFailed&&selectedReady&&(!domainWasChecked||domainReady);
+      if(manifest.version===previousVersion&&manifest.updatedAt===previousUpdatedAt&&alreadyReady){
+        status.textContent='資料已核對，歷史疆界資料未變更。';
+        return;
+      }
+      const oldDate=Date.parse(previousUpdatedAt),newDate=Date.parse(manifest.updatedAt);
+      if(Number.isFinite(oldDate)&&Number.isFinite(newDate)&&newDate<oldDate)throw new Error('Refusing to apply an older history manifest');
+      const savedChildren=new Map<Element,Node[]>(),saveChildren=(element:Element)=>savedChildren.set(element,Array.from(element.childNodes));
+      for(const element of [oldShapes,oldBorders,oldNames,domainShapes,domainNames,currentShapes,currentOkinawaShapes,currentBorders,currentNames,currentOkinawaNames,...staticGroups.values(),...staticShapes.values(),...staticNames.values()])saveChildren(element);
+      const mainClip=svg.querySelector<SVGClipPathElement>('#hm-mainland-clip')!,okinawaClip=svg.querySelector<SVGClipPathElement>('#hm-okinawa-inset-clip')!,landUnderlay=svg.querySelector<SVGPathElement>('.hm-land-underlay')!,coastPath=svg.querySelector<SVGPathElement>('.hm-coastline')!,okinawaCoast=svg.querySelector<SVGPathElement>('.hm-coastline-okinawa');
+      saveChildren(mainClip);saveChildren(okinawaClip);
+      const savedState={oldLabels:[...oldLabels],domainLabels:[...domainLabels],currentLabels:[...currentLabels],staticLabels:new Map([...staticLabels].map(([key,labels])=>[key,[...labels]])),roadBounds:new Map(roadBounds),oldReady,oldFailed,domainReady,domainLoading,currentReady,currentShapesReady,currentFailed,currentRenderStage,landD:landUnderlay.getAttribute('d'),coastD:coastPath.getAttribute('d'),okinawaCoast,okinawaCoastNext:okinawaCoast?.nextSibling??null,neutralD:Array.from(svg.querySelectorAll<SVGPathElement>('.hm-pref-shape')).map(path=>[path,path.getAttribute('d')] as const)};
+      rollback=()=>{
+        for(const[element,nodes]of savedChildren)element.replaceChildren(...nodes);
+        if(savedState.landD!==null)landUnderlay.setAttribute('d',savedState.landD);
+        if(savedState.coastD!==null)coastPath.setAttribute('d',savedState.coastD);
+        for(const[path,d]of savedState.neutralD)if(d!==null)path.setAttribute('d',d);
+        const replacement=svg.querySelector<SVGPathElement>('.hm-coastline-okinawa');if(replacement&&replacement!==okinawaCoast)replacement.remove();
+        if(okinawaCoast&&!okinawaCoast.isConnected)coastPath.parentNode?.insertBefore(okinawaCoast,savedState.okinawaCoastNext?.parentNode===coastPath.parentNode?savedState.okinawaCoastNext:coastPath.nextSibling);
+        oldLabels.splice(0,oldLabels.length,...savedState.oldLabels);domainLabels.splice(0,domainLabels.length,...savedState.domainLabels);currentLabels.splice(0,currentLabels.length,...savedState.currentLabels);
+        staticLabels.clear();for(const[key,labels]of savedState.staticLabels)staticLabels.set(key,labels);
+        roadBounds.clear();for(const[key,bounds]of savedState.roadBounds)roadBounds.set(key,bounds);
+        oldReady=savedState.oldReady;oldFailed=savedState.oldFailed;domainReady=savedState.domainReady;domainLoading=savedState.domainLoading;currentReady=savedState.currentReady;currentShapesReady=savedState.currentShapesReady;currentFailed=savedState.currentFailed;currentRenderStage=savedState.currentRenderStage;
+      };
+      setManifest(manifest);
+	      refreshToken=String(Date.now());dataGeneration++;currentPromise=null;
       oldShapes.replaceChildren();oldNames.replaceChildren();oldBorders.replaceChildren();oldLabels.length=0;roadBounds.clear();
-      for(const [key,group] of staticGroups){group.querySelector('.hm-static-shapes')?.replaceChildren();group.querySelector('.hm-static-names')?.replaceChildren();group.querySelector('.hm-static-borders')?.remove();staticLabels.set(key,[]);}
+      for(const [sliceKey,group] of staticGroups){group.querySelector('.hm-static-shapes')?.replaceChildren();group.querySelector('.hm-static-names')?.replaceChildren();group.querySelector('.hm-static-borders')?.remove();staticLabels.set(sliceKey,[]);}
       domainShapes.replaceChildren();domainNames.replaceChildren();domainLabels.length=0;domainReady=false;domainLoading=false;
-      releaseCurrentVisuals();oldReady=false;oldFailed=false;currentFailed=false;domainToggle.checked=false;staticSlicePromises.clear();
-      view='history';selectedRoad=null;select(previousSelected);void loadOld(renderGeneration);
-      status.textContent='資料已更新，正在繪製目前歷史切片…';
+      releaseCurrentVisuals();oldReady=false;oldFailed=false;currentFailed=false;staticSlicePromises.clear();
+      select(previousSelected);view=previousView;selectedRoad=previousRoad;updateSlice();
+	      const generation=dataGeneration,jobs:Promise<void>[]=[loadOld(generation)];
+      if(key==='2019')jobs.push(ensureCurrent());
+      else if(staticGroups.has(key))jobs.push(ensureStaticSlice(key));
+      if(domainWasChecked)jobs.push(loadDomains());
+      status.textContent='資料版本已核對，正在更新目前圖層…';
+      await Promise.all(jobs);
+      if(refreshController.signal.aborted)throw new Error('refresh timeout');
+      const layerReady=key==='2019'?currentReady&&!currentFailed:staticGroups.has(key)?!!staticGroups.get(key)?.querySelector('.hm-slice-boundary'):true;
+      if(!oldReady||oldFailed||!layerReady||(domainWasChecked&&!domainReady))throw new Error('one or more map layers failed to load');
+      setDataStatus(`資料版本：${manifest.version.replace(/^sha256-/,'').slice(0,12)}…｜資料更新：${manifest.updatedAt}`);
+      status.textContent='歷史疆界資料與目前圖層已更新。';
     }catch(error){
+      if(controller.signal.aborted)return;
+      dataVersion=previousVersion;dataUpdatedAt=previousUpdatedAt;refreshToken=previousRefreshToken;
+      rollback?.();select(previousSelected);view=previousView;selectedRoad=previousRoad;domainToggle.checked=domainWasChecked;updateSlice();
       console.error('Historical map refresh failed',error);
-      status.textContent='歷史疆界資料更新失敗，已保留目前畫面；請稍後再試。';
-    }finally{dataRefreshing=false;refreshButton.disabled=false;}
+      setDataStatus(`資料版本：${previousVersion.replace(/^sha256-/,'').slice(0,12)}…｜資料更新：${previousUpdatedAt||'未知'}`);
+      status.textContent=refreshController.signal.aborted?'更新逾時，請稍後再試。':!navigator.onLine?'目前離線，更新失敗；恢復連線後可重試。':'歷史疆界資料更新失敗，請稍後再試。';
+    }finally{
+      window.clearTimeout(timeout);controller.signal.removeEventListener('abort',abortRefresh);refreshSignal=null;dataRefreshing=false;refreshButton.disabled=false;refreshButton.removeAttribute('aria-busy');
+    }
   };
   const stopFullscreen=bindAtlasFullscreen(frame,fullscreen,()=>scheduleLayout(true),()=>{}),resize=typeof ResizeObserver!=='undefined'?new ResizeObserver(()=>scheduleLayout()):undefined,onWindowResize=()=>scheduleLayout();resize?.observe(svg);window.addEventListener('resize',onWindowResize);
   const cleanup=()=>{controller.abort();unbindMapOverlayDismissal();unbindUserLocation();stopFullscreen();resize?.disconnect();viewport.destroy();window.removeEventListener('resize',onWindowResize);if(layoutFrame)window.cancelAnimationFrame(layoutFrame);if(paintFrame)window.cancelAnimationFrame(paintFrame);};mounted.set(root,cleanup);
@@ -630,5 +672,5 @@ export function mountHistory(root: HTMLElement): void {
   try{pendingYear=window.sessionStorage.getItem('hm-pending-year');window.sessionStorage.removeItem('hm-pending-year');}catch{}
   const pendingIndex=pendingYear?SLICES.findIndex(slice=>slice.key===pendingYear):-1;
   select(pendingIndex>=0?pendingIndex:0);void loadOld();
-  void loadManifest().catch(error=>{console.error('Historical map manifest failed',error);dataVersion='legacy';setDataStatus('資料版本資訊暫時無法取得；地圖仍以目前資料載入。');});
+  void loadManifest().then(setManifest).catch(error=>{console.error('Historical map manifest failed',error);dataVersion='legacy';setDataStatus('資料版本資訊暫時無法取得；地圖仍以目前資料載入。');});
 }
