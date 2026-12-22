@@ -24,6 +24,13 @@ beforeEach(()=>{
 afterEach(()=>{root?.remove();document.body.innerHTML='';vi.unstubAllGlobals();vi.restoreAllMocks();});
 
 async function waitForLayers():Promise<void>{
+  // Historical slices are intentionally lazy: exercise each public selector
+  // before asserting that every source layer remains available.
+  for(const year of ['1868','1920','1950','2000','2019']){
+    root.querySelector<HTMLButtonElement>(`[data-year="${year}"]`)!.click();
+    await vi.waitFor(()=>expect(root.querySelector(`[data-year="${year}"]`)?.getAttribute('aria-pressed')).toBe('true'));
+  }
+  root.querySelector<HTMLButtonElement>('[data-year="bakumatsu"]')!.click();
   await vi.waitFor(()=>{
     expect(root.querySelectorAll('.hm-current-boundary')).toHaveLength(47);
     expect(root.querySelectorAll('.hm-old-boundary')).toHaveLength(68);

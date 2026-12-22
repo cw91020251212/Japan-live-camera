@@ -534,12 +534,11 @@ export function mountHistory(root: HTMLElement): void {
     staticSlicePromises.set(key,task);
     return task;
   };
-  async function loadRemainingSlicesInBackground():Promise<void>{
-    // Load the active Bakumatsu slice first so startup bandwidth stays clear, then warm remaining eras.
-    if(controller.signal.aborted)return;
-    await Promise.all([ensureCurrent(),...['1868','1920','1950','2000'].map(key=>ensureStaticSlice(key))]);
-  }
   const stopFullscreen=bindAtlasFullscreen(frame,fullscreen,()=>scheduleLayout(true),()=>{}),resize=typeof ResizeObserver!=='undefined'?new ResizeObserver(()=>scheduleLayout()):undefined,onWindowResize=()=>scheduleLayout();resize?.observe(svg);window.addEventListener('resize',onWindowResize);
   const cleanup=()=>{controller.abort();unbindMapOverlayDismissal();unbindUserLocation();stopFullscreen();resize?.disconnect();viewport.destroy();window.removeEventListener('resize',onWindowResize);if(layoutFrame)window.cancelAnimationFrame(layoutFrame);if(paintFrame)window.cancelAnimationFrame(paintFrame);};mounted.set(root,cleanup);
-  layout(true);select(0);void loadOld().then(()=>{if(!controller.signal.aborted)void loadRemainingSlicesInBackground();});
+  // The selected Bakumatsu slice is the only data needed for first paint and the
+  // five-circuits view. Other eras remain fully available, but are fetched and
+  // converted to SVG only when the user selects them. This prevents 47 boundary
+  // requests plus three multi-megabyte GeoJSON parses from competing with startup.
+  layout(true);select(0);void loadOld();
 }

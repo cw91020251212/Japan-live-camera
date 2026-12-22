@@ -147,8 +147,6 @@ function injectRouteHints(html: string, route: string, base: string, srcRoot: st
   }
   if (route === 'history') {
     for (const file of [
-      'prefecture-boundaries/internal-borders.geojson',
-      'prefecture-boundaries/coastline-2019.geojson',
       'history-data/provinces-1868-dissolved.geojson',
       'history-data/provinces-1868-internal-borders.geojson',
     ]) {
