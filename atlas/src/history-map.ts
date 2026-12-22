@@ -317,8 +317,9 @@ export function mountHistory(root: HTMLElement): void {
   for(const slice of SLICES.filter(item=>['1868','1920','1950','2000'].includes(item.key))){staticGroups.set(slice.key,get<SVGGElement>(`.hm-static-${slice.key}`));staticShapes.set(slice.key,staticGroups.get(slice.key)!.querySelector<SVGGElement>('.hm-static-shapes')!);staticNames.set(slice.key,staticGroups.get(slice.key)!.querySelector<SVGGElement>('.hm-static-names')!);}
 	  const oldLabels:SVGTextElement[]=[],domainLabels:SVGTextElement[]=[],currentLabels:SVGTextElement[]=[],staticLabels=new Map<string,SVGTextElement[]>(SLICES.map(s=>[s.key,[]]));
   const controller=new AbortController();
+  let renderController=new AbortController();
   let dataVersion='unversioned',dataUpdatedAt='',dataRefreshing=false,refreshToken='',refreshSignal:AbortSignal|null=null;
-  const dataSignal=()=>refreshSignal??controller.signal;
+  const dataSignal=()=>refreshSignal??renderController.signal;
   const dataStatus=get<HTMLElement>('.hm-data-status');
   // Match the route's exact preload URL on first paint; the versioned URL is
   // used after the manifest arrives and for explicit refreshes.
@@ -367,6 +368,7 @@ export function mountHistory(root: HTMLElement): void {
   svg.addEventListener('pointerdown',cancelAutoCentering,{signal:controller.signal});
   svg.addEventListener('wheel',cancelAutoCentering,{signal:controller.signal});
   svg.addEventListener('keydown',cancelAutoCentering,{signal:controller.signal});
+  controller.signal.addEventListener('abort',()=>renderController.abort(),{once:true});
   controller.signal.addEventListener('abort',stopAutoCentering,{once:true});
   function scheduleLayout(force=false):void {if(layoutFrame)window.cancelAnimationFrame(layoutFrame);layoutFrame=window.requestAnimationFrame(()=>{layoutFrame=0;layout(force);});}
   function layout(force=false):void {const rect=svg.getBoundingClientRect(),w=Math.round(rect.width)||375,h=Math.round(rect.height)||450;if(!force&&w===width&&h===height)return;const first=width===0,oldMin=minK,previous=viewport.getView();width=w;height=h;minK=Math.min((w-24)/MAP_FRAME.width,(h-24)/MAP_FRAME.height);const nextMin=Math.max(.12,minK);viewport.setFrame(w,h,nextMin,Math.max(20,nextMin*48));if(first)viewport.setView({k:nextMin,cx:MAP_FRAME.width/2,cy:MAP_FRAME.height/2});else viewport.setView({k:previous.k/Math.max(oldMin,.001)*nextMin,cx:previous.cx,cy:previous.cy});updateLabels();}
@@ -641,10 +643,8 @@ export function mountHistory(root: HTMLElement): void {
       const key=SLICES[previousSelected].key;
       const selectedReady=key==='2019'?currentReady:staticGroups.has(key)?!!staticGroups.get(key)?.querySelector('.hm-slice-boundary'):true;
       const alreadyReady=oldReady&&!oldFailed&&selectedReady&&(!domainWasChecked||domainReady);
-      if(manifest.version===previousVersion&&manifest.updatedAt===previousUpdatedAt&&alreadyReady){
-        status.textContent='資料已核對，歷史疆界資料未變更。';
-        return;
-      }
+      const sameManifest=manifest.version===previousVersion&&manifest.updatedAt===previousUpdatedAt;
+      status.textContent=sameManifest&&alreadyReady?'資料已核對，正在重新整理目前圖層…':'資料版本已變更，正在重新整理目前圖層…';
       const oldDate=Date.parse(previousUpdatedAt),newDate=Date.parse(manifest.updatedAt);
       if(Number.isFinite(oldDate)&&Number.isFinite(newDate)&&newDate<oldDate)throw new Error('Refusing to apply an older history manifest');
       const savedChildren=new Map<Element,Node[]>(),saveChildren=(element:Element)=>savedChildren.set(element,Array.from(element.childNodes));
@@ -664,6 +664,11 @@ export function mountHistory(root: HTMLElement): void {
         roadBounds.clear();for(const[key,bounds]of savedState.roadBounds)roadBounds.set(key,bounds);
         oldReady=savedState.oldReady;oldFailed=savedState.oldFailed;domainReady=savedState.domainReady;domainLoading=savedState.domainLoading;currentReady=savedState.currentReady;currentShapesReady=savedState.currentShapesReady;currentFailed=savedState.currentFailed;currentRenderStage=savedState.currentRenderStage;
       };
+      // A manual refresh is also a recovery action. Abort any in-flight render
+      // even when the manifest is unchanged, then rebuild the selected view
+      // from fresh versioned requests instead of leaving stale SVG state alive.
+      renderController.abort();
+      renderController=new AbortController();
       setManifest(manifest);
 	      refreshToken=String(Date.now());dataGeneration++;currentPromise=null;
       oldShapes.replaceChildren();oldNames.replaceChildren();oldBorders.replaceChildren();oldLabels.length=0;roadBounds.clear();
@@ -675,7 +680,7 @@ export function mountHistory(root: HTMLElement): void {
       if(key==='2019')jobs.push(ensureCurrent());
       else if(staticGroups.has(key))jobs.push(ensureStaticSlice(key));
       if(domainWasChecked)jobs.push(loadDomains());
-      status.textContent='資料版本已核對，正在更新目前圖層…';
+      status.textContent=sameManifest?'資料已核對，正在重新整理目前圖層…':'資料版本已核對，正在更新目前圖層…';
       await Promise.all(jobs);
       if(refreshController.signal.aborted)throw new Error('refresh timeout');
       const layerReady=key==='2019'?currentReady&&!currentFailed:staticGroups.has(key)?!!staticGroups.get(key)?.querySelector('.hm-slice-boundary'):true;
@@ -694,7 +699,7 @@ export function mountHistory(root: HTMLElement): void {
     }
   };
   const stopFullscreen=bindAtlasFullscreen(frame,fullscreen,()=>scheduleLayout(true),()=>{}),resize=typeof ResizeObserver!=='undefined'?new ResizeObserver(()=>scheduleLayout()):undefined,onWindowResize=()=>scheduleLayout();resize?.observe(svg);window.addEventListener('resize',onWindowResize);
-  const cleanup=()=>{controller.abort();unbindMapOverlayDismissal();unbindUserLocation();stopFullscreen();resize?.disconnect();viewport.destroy();window.removeEventListener('resize',onWindowResize);if(layoutFrame)window.cancelAnimationFrame(layoutFrame);if(paintFrame)window.cancelAnimationFrame(paintFrame);};mounted.set(root,cleanup);
+      const cleanup=()=>{controller.abort();renderController.abort();unbindMapOverlayDismissal();unbindUserLocation();stopFullscreen();resize?.disconnect();viewport.destroy();window.removeEventListener('resize',onWindowResize);if(layoutFrame)window.cancelAnimationFrame(layoutFrame);if(paintFrame)window.cancelAnimationFrame(paintFrame);};mounted.set(root,cleanup);
   // The selected Bakumatsu slice is the only data needed for first paint and the
   // five-circuits view. Other eras remain fully available, but are fetched and
   // converted to SVG only when the user selects them. This prevents 47 boundary

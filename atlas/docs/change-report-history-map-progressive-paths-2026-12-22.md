@@ -86,3 +86,30 @@ git checkout 3b87994 -- atlas/src/history-map.ts
 ```
 
 不應刪除既有歷史資料檔案。
+
+## 第二輪修補：頁面內更新與長時間狀態恢復
+
+### 實際根因
+
+正式頁面按下內建「更新」後，manifest 版本與目前版本相同且圖層 ready 時，`refreshData()` 在 `atlas/src/history-map.ts` 直接顯示「資料已核對，歷史疆界資料未變更。」並返回。這條 early return 不會清理現有 SVG、取消尚未完成的渲染，也不會重建目前選取年份；因此瀏覽器整頁刷新能恢復，而頁面內更新無法恢復。
+
+### 第二輪修改
+
+- 新增獨立的 `renderController`。手動更新開始時先 abort 舊的渲染工作，再建立新的 controller；舊 promise 即使稍後完成，也不能再向新圖層追加節點。
+- 移除 same-manifest 的直接 return。版本相同時仍保留資料版本語意，但重新以 versioned URL 載入目前選取圖層並重建 SVG；版本不同時沿用原有更新與 rollback 流程。
+- unmount 同時取消 mount、refresh 與 render 工作，維持快速操作、返回頁面及重複掛載的取消保護。
+- 沒有刪除任何 GeoJSON、相機資料、地圖操作、搜尋／篩選、標籤或 API 格式。
+
+### 第二輪驗證
+
+- `npx vitest run tests/history-map.test.ts tests/github-pages.test.ts`：35/35 通過。
+- `npm run build`：通過。
+- `git diff --check`：通過。
+- 測試新增／更新驗證：same-manifest refresh 會發出版本化幾何請求並完成圖層更新；重複點擊只接受一次 refresh；更新中失敗、空資料、offline、逾時、unmount abort 與 rollback 均通過。
+- 負向測試刻意輸出的 offline、AbortError 與空資料錯誤屬預期情境，沒有測試失敗。
+
+### 影響、風險與回滾
+
+這是手動更新按鈕的行為修正：同版本更新會重新請求目前圖層，因此按鈕每次使用會有對應的網路與重建成本；一般初次載入、年份切換與資料格式不變。風險主要是更新期間網路失敗，已由保存的 DOM／狀態 rollback 保留原圖層。可用 `git revert <第二輪 commit>` 回滾，或將 `atlas/src/history-map.ts` 還原至第二輪 commit 的上一版；不應刪除歷史資料檔案。
+
+第二輪仍未宣稱真實低階手機、Slow 3G 或數小時壓力測試已完成；正式 Pages 部署後需再次以瀏覽器檢查按鈕、Console、Network、SVG 節點數與長任務。

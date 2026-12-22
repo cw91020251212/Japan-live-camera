@@ -354,10 +354,10 @@ describe('Japan historical map slices and five-capitals/seven-circuits overlay',
     expect(startupUrls.some(url=>url.includes('v=unversioned'))).toBe(false);
     fetch.mockClear();
     root.querySelector<HTMLButtonElement>('.hm-refresh')!.click();
-    await vi.waitFor(()=>expect(root.querySelector('.hm-timeline-status')?.textContent).toContain('未變更'));
+    await vi.waitFor(()=>expect(root.querySelector('.hm-timeline-status')?.textContent).toContain('已更新'));
     const refreshUrls=fetch.mock.calls.map(([input])=>String(input));
-    expect(refreshUrls).toHaveLength(1);
-    expect(refreshUrls[0]).toMatch(/history-data\/manifest\.json\?refresh=/);
+    expect(refreshUrls.some(url=>url.match(/history-data\/manifest\.json\?refresh=/))).toBe(true);
+    expect(refreshUrls.some(url=>url.includes('history-data/provinces-1868-dissolved.geojson?v='))).toBe(true);
     expect(root.querySelectorAll('.hm-old-boundary')).toHaveLength(68);
   });
 
@@ -378,7 +378,8 @@ describe('Japan historical map slices and five-capitals/seven-circuits overlay',
     expect(fetch.mock.calls.filter(([input])=>String(input).includes('manifest.json?refresh='))).toHaveLength(1);
     completeManifest!();
     await vi.waitFor(()=>expect(button.disabled).toBe(false));
-    expect(root.querySelector('.hm-timeline-status')?.textContent).toContain('未變更');
+    expect(root.querySelector('.hm-timeline-status')?.textContent).toContain('已更新');
+    expect(fetch.mock.calls.some(([input])=>String(input).includes('provinces-1868-dissolved.geojson?v='))).toBe(true);
   });
 
   it('applies a newer manifest only after reloading its active layer',async()=>{
