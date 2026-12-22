@@ -1,7 +1,9 @@
 /* Keep map canvases spacious on phones while preserving desktop zoom buttons. */
 @media (max-width: 760px) {
   .leaflet-container .leaflet-control-zoom,
-  .pa-atlas .pa-sheet .pa-toolbar .pa-actions .pa-zoom {
+  .pa-atlas .pa-sheet .pa-actions .pa-zoom,
+  .hm-page .hm-zoom-controls .hm-zoom-in,
+  .hm-page .hm-zoom-controls .hm-zoom-out {
     display: none !important;
   }
 }
