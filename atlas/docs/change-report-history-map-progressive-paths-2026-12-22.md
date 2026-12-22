@@ -113,3 +113,15 @@ git checkout 3b87994 -- atlas/src/history-map.ts
 這是手動更新按鈕的行為修正：同版本更新會重新請求目前圖層，因此按鈕每次使用會有對應的網路與重建成本；一般初次載入、年份切換與資料格式不變。風險主要是更新期間網路失敗，已由保存的 DOM／狀態 rollback 保留原圖層。可用 `git revert <第二輪 commit>` 回滾，或將 `atlas/src/history-map.ts` 還原至第二輪 commit 的上一版；不應刪除歷史資料檔案。
 
 第二輪仍未宣稱真實低階手機、Slow 3G 或數小時壓力測試已完成；正式 Pages 部署後需再次以瀏覽器檢查按鈕、Console、Network、SVG 節點數與長任務。
+
+## 第三輪修正：將「更新」定義為清潔狀態重啟
+
+使用者確認「更新」的目的不是只核對 manifest 或重建 SVG，而是清除先前暫存，讓後續功能以乾淨 runtime 啟動。第二輪仍停留在同一個 JavaScript runtime，因此語意不符合需求；本輪修正此點。
+
+成功更新流程現在會清除本應用的 `catalog-cache-v1` sessionStorage 項目，刪除瀏覽器可控制的 Cache Storage entries，取消目前 map controller，再以 `hm-clean-reload=<timestamp>` 一次性 query 呼叫 `location.replace()`。重新載入後 mount 會移除該 query，避免網址永久變更。沒有刪除 localStorage 的使用者偏好，也沒有刪除任何地圖或相機資料。
+
+清潔重啟之前仍會先完成 manifest／目前圖層驗證與 rollback 保護；網路失敗、空資料、逾時與離線狀況不會觸發清潔重啟，原圖層會保留並顯示錯誤提示。正式瀏覽器會真正離開舊頁面，因而釋放舊 DOM、JS heap、promise、render controller 與模組 runtime；jsdom 測試環境不能執行真正 navigation，只輸出預期的 navigation not implemented 訊息。
+
+第三輪驗證：`npm run build` 通過；`npx vitest run tests/history-map.test.ts tests/github-pages.test.ts` 為 35/35 通過；`git diff --check` 通過。成功 refresh 測試已改為檢查「已清除暫存，正在以清潔狀態重新開啟歷史地圖…」，失敗與 rollback 測試仍全部通過。
+
+回滾方式：`git revert <第三輪 commit>` 可撤回本輪 clean restart；不應刪除歷史資料檔案或使用者資料。

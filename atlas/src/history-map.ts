@@ -244,8 +244,32 @@ function nextRenderFrame(signal: AbortSignal): Promise<boolean> {
   });
 }
 
+async function clearApplicationCaches():Promise<void>{
+  try{sessionStorage.removeItem(`${BASE}catalog-cache-v1`);}catch{}
+  try{
+    if('caches' in window){
+      const names=await window.caches.keys();
+      await Promise.all(names.map(name=>window.caches.delete(name)));
+    }
+  }catch{}
+}
+
+async function cleanReloadPage():Promise<void>{
+  await clearApplicationCaches();
+  const next=new URL(window.location.href);
+  next.searchParams.set('hm-clean-reload',String(Date.now()));
+  window.location.replace(next.href);
+}
+
 export function mountHistory(root: HTMLElement): void {
   mounted.get(root)?.();
+  try{
+    const url=new URL(window.location.href);
+    if(url.searchParams.has('hm-clean-reload')){
+      url.searchParams.delete('hm-clean-reload');
+      window.history.replaceState(window.history.state,'',url.href);
+    }
+  }catch{}
   root.innerHTML = `<section class="hm-page" aria-labelledby="hm-title">
     <header class="hm-heading"><div><p class="hm-kicker">古道分區・舊國歸屬・歷史切片</p><h1 id="hm-title">日本歷史疆界與五畿七道</h1></div></header>
 	    <div class="hm-workspace">
@@ -686,7 +710,9 @@ export function mountHistory(root: HTMLElement): void {
       const layerReady=key==='2019'?currentReady&&!currentFailed:staticGroups.has(key)?!!staticGroups.get(key)?.querySelector('.hm-slice-boundary'):true;
       if(!oldReady||oldFailed||!layerReady||(domainWasChecked&&!domainReady))throw new Error('one or more map layers failed to load');
       setDataStatus(`資料版本：${manifest.version.replace(/^sha256-/,'').slice(0,12)}…｜資料更新：${manifest.updatedAt}`);
-      status.textContent='歷史疆界資料與目前圖層已更新。';
+      status.textContent='已清除暫存，正在以清潔狀態重新開啟歷史地圖…';
+      controller.abort();
+      await cleanReloadPage();
     }catch(error){
       if(controller.signal.aborted)return;
       dataVersion=previousVersion;dataUpdatedAt=previousUpdatedAt;refreshToken=previousRefreshToken;

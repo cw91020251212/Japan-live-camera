@@ -354,7 +354,7 @@ describe('Japan historical map slices and five-capitals/seven-circuits overlay',
     expect(startupUrls.some(url=>url.includes('v=unversioned'))).toBe(false);
     fetch.mockClear();
     root.querySelector<HTMLButtonElement>('.hm-refresh')!.click();
-    await vi.waitFor(()=>expect(root.querySelector('.hm-timeline-status')?.textContent).toContain('已更新'));
+    await vi.waitFor(()=>expect(root.querySelector('.hm-timeline-status')?.textContent).toContain('已清除暫存'));
     const refreshUrls=fetch.mock.calls.map(([input])=>String(input));
     expect(refreshUrls.some(url=>url.match(/history-data\/manifest\.json\?refresh=/))).toBe(true);
     expect(refreshUrls.some(url=>url.includes('history-data/provinces-1868-dissolved.geojson?v='))).toBe(true);
@@ -378,7 +378,7 @@ describe('Japan historical map slices and five-capitals/seven-circuits overlay',
     expect(fetch.mock.calls.filter(([input])=>String(input).includes('manifest.json?refresh='))).toHaveLength(1);
     completeManifest!();
     await vi.waitFor(()=>expect(button.disabled).toBe(false));
-    expect(root.querySelector('.hm-timeline-status')?.textContent).toContain('已更新');
+    expect(root.querySelector('.hm-timeline-status')?.textContent).toContain('已清除暫存');
     expect(fetch.mock.calls.some(([input])=>String(input).includes('provinces-1868-dissolved.geojson?v='))).toBe(true);
   });
 
@@ -389,7 +389,7 @@ describe('Japan historical map slices and five-capitals/seven-circuits overlay',
     const version=`sha256-${'a'.repeat(64)}`,manifest={...(readJson('history-data/manifest.json') as Record<string,unknown>),version,updatedAt:'2026-12-22T12:00:00Z'};
     fetch.mockImplementation((input)=>String(input).includes('history-data/manifest.json?refresh=')?Promise.resolve({ok:true,json:async()=>manifest} as unknown as Response):original(input));
     root.querySelector<HTMLButtonElement>('.hm-refresh')!.click();
-    await vi.waitFor(()=>expect(root.querySelector('.hm-timeline-status')?.textContent).toContain('資料與目前圖層已更新'));
+    await vi.waitFor(()=>expect(root.querySelector('.hm-timeline-status')?.textContent).toContain('已清除暫存'));
     expect(root.querySelector('.hm-data-status')?.textContent).toContain(version.slice(7,19));
     expect(root.querySelectorAll('.hm-old-boundary')).toHaveLength(68);
     expect(fetch.mock.calls.some(([input])=>String(input).includes(`provinces-1868-dissolved.geojson?v=${version}`))).toBe(true);
