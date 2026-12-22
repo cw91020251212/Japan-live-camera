@@ -158,6 +158,32 @@ function pathForLineGeometry(geometry: LineGeometry, inset = false): string {
   const lines=geometry.type==='LineString'?[geometry.coordinates]:geometry.coordinates;
   return lines.map(line=>`M${line.map(position=>{const [x,y]=mapPoint(position,inset);return `${x.toFixed(2)},${y.toFixed(2)}`;}).join('L')}`).join('');
 }
+async function pathForLineCollectionProgressive(collection: LineCollection, signal: AbortSignal, inset = false): Promise<string | null> {
+  const chunks: string[] = [];
+  let pointsSinceYield = 0;
+  for (const feature of collection.features) {
+    const lines = feature.geometry.type === 'LineString' ? [feature.geometry.coordinates] : feature.geometry.coordinates;
+    for (const line of lines) {
+      if (!line.length) continue;
+      for (let start = 0; start < line.length; start += 4096) {
+        if (signal.aborted) return null;
+        const end = Math.min(line.length, start + 4096);
+        const points = line.slice(Math.max(0, start - (start ? 1 : 0)), end);
+        const path = points.map((position, index) => {
+          const [x, y] = mapPoint(position, inset);
+          return `${index === 0 ? 'M' : 'L'}${x.toFixed(2)},${y.toFixed(2)}`;
+        }).join('');
+        if (path) chunks.push(path);
+        pointsSinceYield += points.length;
+        if (pointsSinceYield >= 8192) {
+          pointsSinceYield = 0;
+          if (!(await nextRenderFrame(signal))) return null;
+        }
+      }
+    }
+  }
+  return chunks.join('');
+}
 function centerOf(geometry: AreaGeometry, inset = false): XY {
   const polygons = geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.coordinates;
   let bestArea = 0, best: XY = [340,350];
@@ -480,11 +506,17 @@ export function mountHistory(root: HTMLElement): void {
         if(!(await nextRenderFrame(dataSignal())))return;
       }
       currentRenderStage='details';updateSlice();
-      const network=svgElement<SVGPathElement>('path',{class:'hm-boundary-network hm-current-boundaries',d:borders.features.map(feature=>pathForLineGeometry(feature.geometry)).join(''),fill:'none','vector-effect':'non-scaling-stroke','aria-hidden':'true'});
+      const borderD=await pathForLineCollectionProgressive(borders,dataSignal());
+      if (borderD===null||!active()) return;
+      const network=svgElement<SVGPathElement>('path',{class:'hm-boundary-network hm-current-boundaries',d:borderD,fill:'none','vector-effect':'non-scaling-stroke','aria-hidden':'true'});
       currentBorders.append(network);
       const coastPath=svg.querySelector<SVGPathElement>('.hm-coastline')!;
-      coastPath.setAttribute('d',pathForLineGeometry(coastlineByLayout.get('mainland')!));
-      const okinawaCoast=svgElement<SVGPathElement>('path',{class:'hm-coastline hm-coastline-okinawa',d:pathForLineGeometry(coastlineByLayout.get('okinawa')!,true),fill:'none','vector-effect':'non-scaling-stroke','aria-hidden':'true'});
+      const mainlandCoast=await pathForLineCollectionProgressive({type:'FeatureCollection',features:[{type:'Feature',properties:{},geometry:coastlineByLayout.get('mainland')!}]},dataSignal());
+      if (mainlandCoast===null||!active()) return;
+      coastPath.setAttribute('d',mainlandCoast);
+      const okinawaCoastD=await pathForLineCollectionProgressive({type:'FeatureCollection',features:[{type:'Feature',properties:{},geometry:coastlineByLayout.get('okinawa')!}]},dataSignal(),true);
+      if (okinawaCoastD===null||!active()) return;
+      const okinawaCoast=svgElement<SVGPathElement>('path',{class:'hm-coastline hm-coastline-okinawa',d:okinawaCoastD,fill:'none','vector-effect':'non-scaling-stroke','aria-hidden':'true'});
       coastPath.parentNode?.insertBefore(okinawaCoast,coastPath.nextSibling);
       currentShapesReady=true;currentReady=true;updateSlice();
       if(!(await nextRenderFrame(dataSignal()))||!active())return;
