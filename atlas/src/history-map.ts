@@ -382,13 +382,28 @@ export function mountHistory(root: HTMLElement): void {
 	    currentLabels.length=0;currentReady=false;currentShapesReady=false;currentRenderStage='idle';
 	  }
 	  function select(index:number):void {
+	    const previousKey=SLICES[selected].key;
 	    view='history';selectedRoad=null;selected=Math.max(0,Math.min(SLICES.length-1,Math.round(index)));renderGeneration++;
 	    const key=SLICES[selected].key;
+	    const generation=renderGeneration,leavingCurrent=previousKey==='2019'&&key!=='2019';
 	    if(key!=='2019')releaseCurrentVisuals();
-		    if(key==='2019')void ensureCurrent();
-		    else if(staticGroups.has(key))void ensureStaticSlice(key);
-		    updateSlice();
-		  }
+	    updateSlice();
+	    if(leavingCurrent){
+	      // Commit the cleared 2019 DOM before starting another large map load.
+	      // This prevents cleanup and the next year's parse/SVG work sharing one
+	      // long main-thread turn.
+	      const continueSelection=()=>{
+	        if(generation!==renderGeneration||SLICES[selected].key!==key)return;
+	        if(staticGroups.has(key))void ensureStaticSlice(key);
+	        updateSlice();
+	      };
+	      if(typeof window.requestAnimationFrame==='function')window.requestAnimationFrame(()=>window.requestAnimationFrame(continueSelection));
+	      else window.setTimeout(continueSelection,0);
+	      return;
+	    }
+	    if(key==='2019')void ensureCurrent();
+	    else if(staticGroups.has(key))void ensureStaticSlice(key);
+	  }
 	  range.addEventListener('input',()=>{if(view==='roads'){range.value=String(selected);return;}select(Number(range.value));});root.querySelectorAll<HTMLButtonElement>('[data-year]').forEach(button=>button.addEventListener('click',()=>select(SLICES.findIndex(s=>s.key===button.dataset.year))));
 	  root.querySelector<HTMLButtonElement>('[data-map-view="roads"]')!.addEventListener('click',()=>{view='roads';updateSlice();});
 	  boundaryToggle.addEventListener('change',updateSlice);labelToggle.addEventListener('change',updateSlice);domainToggle.addEventListener('change',()=>{updateSlice();if(domainToggle.checked&&!domainReady&&!domainLoading)void loadDomains();});
