@@ -286,7 +286,6 @@ export function mountHistory(root: HTMLElement): void {
 	  let view:'history'|'roads'='history';
 	  let selected=0,currentReady=false,currentShapesReady=false,currentFailed=false,domainLoading=false,domainReady=false,oldReady=false,oldFailed=false,width=0,height=0,minK=0,layoutFrame=0;
 	  let renderGeneration=0,currentRenderStage:'idle'|'shapes'|'details'|'labels'|'ready'='idle';
-	  let currentReleaseTimer=0;
 	  let selectedRoad:string|null=null;
 	  let paintFrame=0,pendingView:AtlasView|null=null;
   let focusPending=false,autoFocusTimer=0;
@@ -382,15 +381,10 @@ export function mountHistory(root: HTMLElement): void {
 	    svg.querySelector<SVGPathElement>('.hm-coastline-okinawa')?.remove();
 	    currentLabels.length=0;currentReady=false;currentShapesReady=false;currentRenderStage='idle';
 	  }
-	  function scheduleCurrentRelease():void {
-	    if(currentReleaseTimer)window.clearTimeout(currentReleaseTimer);
-	    currentReleaseTimer=window.setTimeout(()=>{currentReleaseTimer=0;if(SLICES[selected].key!=='2019')releaseCurrentVisuals();},300);
-	  }
 	  function select(index:number):void {
 	    view='history';selectedRoad=null;selected=Math.max(0,Math.min(SLICES.length-1,Math.round(index)));renderGeneration++;
 	    const key=SLICES[selected].key;
-	    if(key==='2019'){if(currentReleaseTimer)window.clearTimeout(currentReleaseTimer);currentReleaseTimer=0;}
-	    else if(currentReady||currentShapesReady)scheduleCurrentRelease();
+	    if(key!=='2019')releaseCurrentVisuals();
 		    if(key==='2019')void ensureCurrent();
 		    else if(staticGroups.has(key))void ensureStaticSlice(key);
 		    updateSlice();
@@ -425,9 +419,7 @@ export function mountHistory(root: HTMLElement): void {
       if(!validLineCollection(coastline))throw new Error('Invalid shared 2019 coastline GeoJSON');
       const coastlineByLayout=new Map(coastline.features.map(feature=>[text(feature.properties?.layout),feature.geometry]));
       if(!coastlineByLayout.has('mainland')||!coastlineByLayout.has('okinawa'))throw new Error('Shared coastline must contain mainland and Okinawa layouts');
-      // A 2019 request may finish while another year is selected; its layer is
-      // hidden by updateSlice, so completing it does not mutate the visible map.
-      const active=()=>!controller.signal.aborted;
+      const active=()=>!controller.signal.aborted&&generation===renderGeneration;
       if(!active())return;
 
       const mainlandClip=svg.querySelector<SVGClipPathElement>('#hm-mainland-clip')!;
@@ -489,7 +481,7 @@ export function mountHistory(root: HTMLElement): void {
       currentNames.append(curNameFrag);currentOkinawaNames.append(okiNameFrag);
       currentRenderStage='ready';updateSlice();
     }catch(error){
-      if(controller.signal.aborted)return;
+      if(controller.signal.aborted||generation!==renderGeneration)return;
       currentFailed=true;
       console.error('Historical map modern boundary data failed',error);
       updateSlice();
@@ -584,7 +576,7 @@ export function mountHistory(root: HTMLElement): void {
     return task;
   };
   const stopFullscreen=bindAtlasFullscreen(frame,fullscreen,()=>scheduleLayout(true),()=>{}),resize=typeof ResizeObserver!=='undefined'?new ResizeObserver(()=>scheduleLayout()):undefined,onWindowResize=()=>scheduleLayout();resize?.observe(svg);window.addEventListener('resize',onWindowResize);
-	  const cleanup=()=>{controller.abort();if(currentReleaseTimer)window.clearTimeout(currentReleaseTimer);unbindMapOverlayDismissal();unbindUserLocation();stopFullscreen();resize?.disconnect();viewport.destroy();window.removeEventListener('resize',onWindowResize);if(layoutFrame)window.cancelAnimationFrame(layoutFrame);if(paintFrame)window.cancelAnimationFrame(paintFrame);};mounted.set(root,cleanup);
+  const cleanup=()=>{controller.abort();unbindMapOverlayDismissal();unbindUserLocation();stopFullscreen();resize?.disconnect();viewport.destroy();window.removeEventListener('resize',onWindowResize);if(layoutFrame)window.cancelAnimationFrame(layoutFrame);if(paintFrame)window.cancelAnimationFrame(paintFrame);};mounted.set(root,cleanup);
   // The selected Bakumatsu slice is the only data needed for first paint and the
   // five-circuits view. Other eras remain fully available, but are fetched and
   // converted to SVG only when the user selects them. This prevents 47 boundary
