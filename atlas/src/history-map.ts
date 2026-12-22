@@ -335,7 +335,10 @@ export function mountHistory(root: HTMLElement): void {
       return meta;
     };
     const boxes=candidates.map(label=>{const m=metaOf(label),x=m.x*k,y=m.y*k;return{code:m.key,left:x-m.w/2,top:y-PREFECTURE_LABEL_FONT*.72,right:x+m.w/2,bottom:y+PREFECTURE_LABEL_FONT*.72};});
-    const visible=visibleMapLabels(boxes,null),all=[...oldLabels,...domainLabels,...currentLabels,...Array.from(staticLabels.values()).flat()];
+    // Only the selected view participates in collision layout.  Keeping all
+    // previously loaded labels in this pass made every later year pay the
+    // 2019 label cost even though its layer was hidden.
+    const visible=visibleMapLabels(boxes,null),all=candidates;
     const scaleChanged=k!==lastLabelK||all.length!==lastLabelCount;
     const fontSize=scaleChanged?`${PREFECTURE_LABEL_FONT/k}px`:'',strokeWidth=scaleChanged?`${1.7/k}px`:'';
     for(const label of all){
