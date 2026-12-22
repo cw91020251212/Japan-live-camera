@@ -38,6 +38,9 @@ const PALETTES:Record<string,string[]>={
 // This is the exact palette and 47-piece geometry used by the existing prefecture atlas.
 const PREFECTURE_PALETTE = ['#a6cdb2','#f1b5a2','#e5ce88','#a8c8e4'];
 const HISTORY_PALETTE = ['#d97842','#527ea7','#6b965c','#ab6e9b','#d0a633','#3d8c83','#bf5960','#7667b2','#8b7b55','#4f8795'];
+// Keep the 2019 on-demand burst below the browser connection / parse peak.
+// The data remains complete; only the number of simultaneous fetches changes.
+const CURRENT_FETCH_CONCURRENCY = 6;
 const GROUPS: Record<string,string> = {
   alliance:'同盟分組', aizu:'會津', bakufu:'幕府', choshu:'長州', hizen:'肥前',
   other:'其他', satsuma:'薩摩', shonai:'庄內', tosa:'土佐',
@@ -378,12 +381,20 @@ export function mountHistory(root: HTMLElement): void {
   for(const group of [...Array.from(staticGroups.values()),oldGroup,currentGroup])group.addEventListener('click',event=>{const target=event.target as SVGElement,name=target.dataset.name;if(name)status.textContent=`${SLICES[selected].label}・${name}`;});
   async function loadCurrent():Promise<void>{
     try{
-      const [features,borders,coastline]=await Promise.all([
-        Promise.all(PREFECTURES.map(async pref=>{
+      const features:Array<AreaFeature>=[];
+      let nextPrefecture=0;
+      const fetchPrefectureWorker=async():Promise<void>=>{
+        while(!controller.signal.aborted){
+          const index=nextPrefecture++;
+          const pref=PREFECTURES[index];
+          if(!pref)return;
           const feature=await fetchJson<AreaFeature>(`${BASE}prefecture-boundaries/${pref.code}.json`,controller.signal);
           if(feature.type!=='Feature'||feature.properties?.code!==pref.code||!feature.geometry)throw new Error(`Invalid prefecture boundary ${pref.code}`);
-          return feature;
-        })),
+          features[index]=feature;
+        }
+      };
+      await Promise.all(Array.from({length:Math.min(CURRENT_FETCH_CONCURRENCY,PREFECTURES.length)},()=>fetchPrefectureWorker()));
+      const [borders,coastline]=await Promise.all([
         fetchJson<LineCollection>(`${BASE}prefecture-boundaries/internal-borders.geojson`,controller.signal),
         fetchJson<LineCollection>(`${BASE}prefecture-boundaries/coastline-2019.geojson`,controller.signal),
       ]);
