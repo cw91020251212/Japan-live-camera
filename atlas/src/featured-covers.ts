@@ -5,7 +5,7 @@ import {fujiThemeHref,fujiVideos,spotnowChineseHref} from './fuji-video-album';
 import './fuji-video-album.css';
 
 const featured=[
-  ['r74OyneNmg8','東京彩虹大橋'],['54NpKx_efis','富士山'],['tHwWcSdBjjY','錦帯橋'],
+  ['r74OyneNmg8','東京彩虹大橋'],['54NpKx_efis','富士山'],
   ['ZsoV_eLAngM','松山城'],['w1x2kIMp5OQ','松本城'],
 ] as const;
 const nationwideCollection={

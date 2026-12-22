@@ -7,13 +7,13 @@ const catalog=JSON.parse(readFileSync('public/catalog.json','utf8')) as Catalog;
 it('keeps only the intended representative location cameras and puts the collection last',()=>{
   const root=document.createElement('main');root.innerHTML='<section class="regional"></section>';mountFeaturedCovers(root,catalog);
   const cards=Array.from(root.querySelectorAll<HTMLElement>('.featured-cover-grid > a, .featured-cover-grid > details'));
-  expect(cards).toHaveLength(6);
+  expect(cards).toHaveLength(5);
   expect(root.querySelector('.regional')!.nextElementSibling).toBe(root.querySelector('.featured-covers'));
-  const expectedTitles=['東京彩虹大橋','富士山','錦帯橋','松山城','松本城'];
-  cards.slice(0,5).forEach((card,index)=>{
+  const expectedTitles=['東京彩虹大橋','富士山','松山城','松本城'];
+  cards.slice(0,4).forEach((card,index)=>{
     expect(card.querySelector('.featured-caption strong')?.textContent).toBe(expectedTitles[index]);
   });
-  cards.slice(0,5).filter((card): card is HTMLAnchorElement => card.tagName==='A').forEach(a=>{
+  cards.slice(0,4).filter((card): card is HTMLAnchorElement => card.tagName==='A').forEach(a=>{
     const c=catalog.cameras.find(c=>c.id===new URL(a.href).searchParams.get('camera'))!;
     expect(c.hidden).toBe(false);
     const image=a.querySelector('img');
@@ -23,7 +23,7 @@ it('keeps only the intended representative location cameras and puts the collect
   expect(fuji.tagName).toBe('DETAILS');
   expect(fuji.querySelector('summary img')?.getAttribute('src')).toContain('/photos/seasons/fuji-summer.webp');
   expect(fuji.querySelector('summary .featured-caption strong')?.textContent).toBe('富士山');
-  const collection=cards[5] as HTMLAnchorElement;
+  const collection=cards[4] as HTMLAnchorElement;
   expect(collection.href).toBe('https://www.youtube.com/live/jL6x2Bfqdak?si=LsZYyhp_sZdq6txL');
   expect(collection.getAttribute('aria-label')).toContain('YouTube 直播合集');
   expect(collection.querySelector('img')!.src).toContain('/vi/jL6x2Bfqdak/');
@@ -46,12 +46,12 @@ it('keeps only the intended representative location cameras and puts the collect
   expect(album.querySelector<HTMLAnchorElement>('.fuji-video-list a')?.href).toContain('_x_tr_tl=zh-TW');
   expect(album.querySelector('.fuji-video-list a')?.getAttribute('target')).toBe('_blank');
 });
-it('keeps the ten user-excluded cameras out of the homepage while retaining their catalog data',()=>{
+it('keeps the eleven user-excluded cameras out of the homepage while retaining their catalog data',()=>{
   const root=document.createElement('main');mountFeaturedCovers(root,catalog);
   const excluded=[
     ['PaV9QIXFcEQ','北海道釧路港'],['Iv2VUE_UhRQ','上高地河童橋'],['jqtsC5BYlIk','京都・渡月橋'],
     ['pgqwfZj9HPY','京都・伏見稲荷'],['u7Zib_9HbUU','鳥取砂丘'],['ofPnqExzc_I','桜島'],
-    ['nOk4cd0kkp8','浅草寺'],['D-nhuiwO47s','東京スカイツリー'],['oX4lNWun6xU','江の島'],['kZVcsYcLm_A','宮島'],
+    ['nOk4cd0kkp8','浅草寺'],['D-nhuiwO47s','東京スカイツリー'],['oX4lNWun6xU','江の島'],['kZVcsYcLm_A','宮島'],['tHwWcSdBjjY','錦帯橋'],
   ];
   const displayed=Array.from(root.querySelectorAll('.featured-cover-grid .featured-caption strong'),node=>node.textContent);
   for(const [id,title] of excluded){
