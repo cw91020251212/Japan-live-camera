@@ -32,3 +32,9 @@
 - `npx vitest run tests/atlas-fullscreen.test.ts` 通過。
 - `npm run build` 通過。
 - 專案完整測試仍有與本次改動無關的既有測試／資料環境失敗，未將那些失敗歸因於本次修正。
+
+## 追加修正：sheet 外部浮動視窗
+
+- 進一步發現部分 Leaflet 浮動視窗會渲染在全屏 sheet 外，原本只掛在 sheet 的捕獲事件無法攔截其詳細資料按鈕。
+- 將詳細資料捕獲事件提升到 document 層級，確保先退出全屏，再由原地圖流程開啟詳細頁。
+- 新增 sheet 外部彈窗回歸測試。

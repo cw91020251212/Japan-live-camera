@@ -121,6 +121,16 @@ describe('atlas fullscreen CSS fallback', () => {
     expect(document.querySelector('header')!.hasAttribute('inert')).toBe(false);
     expect(document.body.style.overflow).toBe('');
   });
+  it('leaves fullscreen when a popup detail button is rendered outside the sheet', () => {
+    const popup = document.createElement('div');
+    const detail = document.createElement('button'); detail.className = 'mt-popup-detail'; detail.textContent = '詳細資料';
+    popup.append(detail); document.body.append(popup);
+    toggle.click(); expect(sheet.classList.contains('is-fullscreen')).toBe(true);
+    detail.click();
+    expect(sheet.classList.contains('is-fullscreen')).toBe(false);
+    expect(popup.hasAttribute('inert')).toBe(false);
+    expect(document.body.style.overflow).toBe('');
+  });
   it('observes new chrome and restores only the attributes/classes it changed', async () => {
     sheet.classList.add('custom'); toggle.click();
     const chrome = document.createElement('aside'); document.body.append(chrome);

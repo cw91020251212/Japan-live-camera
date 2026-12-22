@@ -196,7 +196,7 @@ export function bindAtlasFullscreen(
     if (disposed) return;
     disposed = true;
     leave();
-    sheet.removeEventListener('click', detailAction, true);
+    doc.removeEventListener('click', detailAction, true);
     toggle.removeEventListener('click', click);
     win.removeEventListener('pagehide', pageHide);
     win.removeEventListener('popstate', leave);
@@ -208,7 +208,9 @@ export function bindAtlasFullscreen(
     else if (active) isolate();
   });
   observer.observe(doc.body, { childList: true, subtree: true });
-  sheet.addEventListener('click', detailAction, true);
+  // Leaflet may render popup content outside the fullscreen sheet. Capture at
+  // document level so those detail actions can also release the old overlay.
+  doc.addEventListener('click', detailAction, true);
   toggle.addEventListener('click', click);
   win.addEventListener('pagehide', pageHide);
   win.addEventListener('popstate', leave);
