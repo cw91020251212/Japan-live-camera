@@ -286,6 +286,7 @@ export function mountHistory(root: HTMLElement): void {
 	  let view:'history'|'roads'='history';
 	  let selected=0,currentReady=false,currentShapesReady=false,currentFailed=false,domainLoading=false,domainReady=false,oldReady=false,oldFailed=false,width=0,height=0,minK=0,layoutFrame=0;
 	  let renderGeneration=0,currentRenderStage:'idle'|'shapes'|'details'|'labels'|'ready'='idle';
+	  let currentReleaseTimer=0;
 	  let selectedRoad:string|null=null;
 	  let paintFrame=0,pendingView:AtlasView|null=null;
   let focusPending=false,autoFocusTimer=0;
@@ -349,7 +350,7 @@ export function mountHistory(root: HTMLElement): void {
     lastLabelK=k;lastLabelCount=all.length;
   }
 	  function statusText(key:string):string {if(key==='bakumatsu')return oldFailed?'幕末六十八國資料載入失敗。':'幕末六十八國復原圖：不含北海道。';if(key==='1868')return `1868年73區切片：不含北海道。${domainToggle.checked?'藩領分組僅為局部示意，非完整藩界。':''}`;const slice=SLICES.find(s=>s.key===key)!;if(key==='1950')return '1950-10-01：47區資料；沖繩及奄美當時由美國軍政管理。';if(key==='2019'){if(currentFailed)return '2019年縣界資料載入失敗。';if(currentRenderStage==='shapes')return '正在繪製都道府縣界線…';if(currentRenderStage==='details')return '正在加入內部邊界與海岸線…';if(currentRenderStage==='labels')return '正在整理地名標籤…';return currentReady?'2019-01-01：47都道府縣，含北海道。':'正在載入2019年都道府縣資料…';}return `${slice.date}：47都道府縣，含北海道。`;}
-  function updateSlice():void {
+	  function updateSlice():void {
     const slice=SLICES[selected],key=slice.key,roads=view==='roads';
     range.value=String(selected);range.disabled=roads;output.value=roads?'五畿七道':slice.label;output.textContent=roads?'五畿七道':slice.label;
 	    root.querySelectorAll<HTMLButtonElement>('[data-year]').forEach(button=>button.setAttribute('aria-pressed',String(!roads&&button.dataset.year===key)));
@@ -375,9 +376,21 @@ export function mountHistory(root: HTMLElement): void {
 	    status.textContent=roads?(oldFailed?'五畿七道資料載入失敗。':selectedRoadGroup?`只顯示${selectedRoadGroup.label}（${selectedRoadGroup.subtitle}）；再按該道顯示全部。不含北海道。`:'五畿七道：同道同色，深色國界；點選道名只看該道，再按一次顯示全部。不含北海道。'):statusText(key);
 	    updateLabels();
 	  }
-		  function select(index:number):void {
-		    view='history';selectedRoad=null;selected=Math.max(0,Math.min(SLICES.length-1,Math.round(index)));renderGeneration++;
-		    const key=SLICES[selected].key;
+	  function releaseCurrentVisuals():void {
+	    currentShapes.replaceChildren();currentOkinawaShapes.replaceChildren();
+	    currentBorders.replaceChildren();currentNames.replaceChildren();currentOkinawaNames.replaceChildren();
+	    svg.querySelector<SVGPathElement>('.hm-coastline-okinawa')?.remove();
+	    currentLabels.length=0;currentReady=false;currentShapesReady=false;currentRenderStage='idle';
+	  }
+	  function scheduleCurrentRelease():void {
+	    if(currentReleaseTimer)window.clearTimeout(currentReleaseTimer);
+	    currentReleaseTimer=window.setTimeout(()=>{currentReleaseTimer=0;if(SLICES[selected].key!=='2019')releaseCurrentVisuals();},300);
+	  }
+	  function select(index:number):void {
+	    view='history';selectedRoad=null;selected=Math.max(0,Math.min(SLICES.length-1,Math.round(index)));renderGeneration++;
+	    const key=SLICES[selected].key;
+	    if(key==='2019'){if(currentReleaseTimer)window.clearTimeout(currentReleaseTimer);currentReleaseTimer=0;}
+	    else if(currentReady||currentShapesReady)scheduleCurrentRelease();
 		    if(key==='2019')void ensureCurrent();
 		    else if(staticGroups.has(key))void ensureStaticSlice(key);
 		    updateSlice();
@@ -571,7 +584,7 @@ export function mountHistory(root: HTMLElement): void {
     return task;
   };
   const stopFullscreen=bindAtlasFullscreen(frame,fullscreen,()=>scheduleLayout(true),()=>{}),resize=typeof ResizeObserver!=='undefined'?new ResizeObserver(()=>scheduleLayout()):undefined,onWindowResize=()=>scheduleLayout();resize?.observe(svg);window.addEventListener('resize',onWindowResize);
-  const cleanup=()=>{controller.abort();unbindMapOverlayDismissal();unbindUserLocation();stopFullscreen();resize?.disconnect();viewport.destroy();window.removeEventListener('resize',onWindowResize);if(layoutFrame)window.cancelAnimationFrame(layoutFrame);if(paintFrame)window.cancelAnimationFrame(paintFrame);};mounted.set(root,cleanup);
+	  const cleanup=()=>{controller.abort();if(currentReleaseTimer)window.clearTimeout(currentReleaseTimer);unbindMapOverlayDismissal();unbindUserLocation();stopFullscreen();resize?.disconnect();viewport.destroy();window.removeEventListener('resize',onWindowResize);if(layoutFrame)window.cancelAnimationFrame(layoutFrame);if(paintFrame)window.cancelAnimationFrame(paintFrame);};mounted.set(root,cleanup);
   // The selected Bakumatsu slice is the only data needed for first paint and the
   // five-circuits view. Other eras remain fully available, but are fetched and
   // converted to SVG only when the user selects them. This prevents 47 boundary
