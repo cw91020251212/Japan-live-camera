@@ -102,7 +102,7 @@ describe('camera map gesture contract',()=>{
     expect(map.getCenter().lng).toBeCloseTo(139.7,4);
     expect(root.querySelector('.leaflet-popup')).toBeNull();
     expect(root.querySelector<HTMLImageElement>('.ma-camera-marker')?.classList.contains('ma-marker-selected')).toBe(true);
-    expect(readFileSync('src/map-page.css','utf8')).toContain('width:44px;height:44px');
+    expect(readFileSync('src/map-page.css','utf8')).toContain('width:34px;height:34px');
   });
   it('does not present a dead canvas as an interactive map after runtime initialization failure',()=>{
     vi.spyOn(L,'map').mockImplementation(()=>{throw Error('simulated Leaflet runtime failure');});

@@ -14,6 +14,7 @@ import {bindPhotoLightbox} from './photo-lightbox';
 import './map-zoom-controls.css';
 import './journal-shell.css';
 import './site-back.css';
+import './map-control-standard.css';
 import {bindSiteShare,homepageShareUrl,registerShareCameraIds,registerShareHeritageSites,shareButtonMarkup,shareHomeButtonMarkup} from './share-site';
 import {getGalleryPreferences} from './memory';
 import {bindMemoryControls} from './memory-controls';

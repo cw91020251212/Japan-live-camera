@@ -1,0 +1,48 @@
+/* Shared compact controls for the interactive map routes. */
+:where(.atlas-map-refresh,.atlas-user-location,.wh-fullscreen,.ma-map-fullscreen,.mt-fullscreen,.castle-map-expand,.pa-fullscreen,.hm-zoom-controls button,.pa-zoom button,.mt-map-frame .pa-picker-toggle,.on-map-frame .pa-picker-toggle,.leaflet-container .leaflet-control-zoom a){box-sizing:border-box!important;width:34px!important;min-width:34px!important;max-width:34px!important;height:34px!important;min-height:34px!important;max-height:34px!important;padding:0!important}
+.atlas-map-refresh:not(.hm-refresh){position:absolute;z-index:710;top:10px;left:10px;display:grid;place-items:center;border:1px solid #87988d;border-radius:7px;background:#fffef4ef;color:#294d3e;box-shadow:0 1px 4px #1c2d2638;cursor:pointer;touch-action:manipulation}
+.atlas-map-refresh:hover{background:#e8efe6;color:#183e2f}
+.atlas-map-refresh:disabled{opacity:.65;cursor:wait}
+.atlas-map-refresh svg{display:block;width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.atlas-map-refresh.hm-refresh{display:grid;place-items:center;border:1px solid #87988d;border-radius:7px;background:#fffef4ef;color:#294d3e;box-shadow:0 1px 4px #1c2d2638;cursor:pointer}
+.atlas-map-refresh.hm-refresh svg{display:block;width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.atlas-map-refresh:focus-visible,.atlas-map-refresh.hm-refresh:focus-visible{outline:3px solid #a95919;outline-offset:3px}
+
+/* Keep the three primary controls aligned on the top edge. */
+.wh-map-frame .wh-basemap-host,.ma-map-stage .ma-map-basemap-control{left:52px!important;width:34px!important;min-width:34px!important;height:34px!important}
+.wh-map-frame .wh-basemap-host .atlas-basemap-control--icon,.ma-map-stage .ma-map-basemap-select{width:34px!important;min-width:34px!important;height:34px!important;min-height:34px!important;background-size:19px!important}
+.castle-map-frame .castle-picker-slot{left:52px!important}
+.castle-map-frame .castle-picker-toggle{width:34px!important;min-width:34px!important;height:34px!important;min-height:34px!important;padding:5px!important}
+.castle-map-frame .castle-basemap-host{left:94px!important;width:34px!important;height:34px!important}
+.castle-map-frame .atlas-basemap-control--icon,.mt-map-frame .atlas-basemap-control--icon{width:34px!important;min-width:34px!important;height:34px!important}
+.castle-map-frame .atlas-basemap-icon-select,.mt-map-frame .atlas-basemap-icon-select{min-height:34px!important;background-size:19px!important}
+.mt-map-frame .mt-picker-slot{left:52px!important}
+.mt-map-frame .mt-basemap-host{left:94px!important;width:34px!important;height:34px!important}
+.on-map-frame .ma-map-basemap-control{left:52px!important}
+.on-map-frame .on-pref-picker-slot{left:94px!important}
+.on-map-frame .on-pref-picker-slot .pa-picker-toggle{width:34px!important;min-width:34px!important;height:34px!important;min-height:34px!important}
+.on-map-frame .ma-map-basemap-select{min-height:34px!important;background-size:19px!important}
+
+/* Move default Leaflet zoom widgets below the refresh button. */
+.wh-map-frame .leaflet-top.leaflet-left .leaflet-control-zoom,.mt-map-frame .leaflet-top.leaflet-left .leaflet-control-zoom{margin-top:52px!important}
+.hm-map-frame .hm-zoom-controls{top:52px}
+
+/* The prefecture-atlas toolbar places refresh after its zoom column. */
+.pa-sheet .pa-toolbar>.pa-picker{margin-left:94px!important}
+.pa-sheet .pa-toolbar .atlas-map-refresh{top:0;left:42px}
+.pa-sheet.is-fullscreen .pa-toolbar .atlas-map-refresh{top:0}
+
+/* Preserve safe-area spacing when a map is expanded. */
+.wh-map-frame.is-fullscreen .wh-basemap-host{left:calc(max(10px,env(safe-area-inset-left,0px)) + 42px)!important}
+.ma-map-stage.is-fullscreen .ma-map-basemap-control{left:calc(max(10px,env(safe-area-inset-left,0px)) + 42px)!important}
+.castle-map-frame.is-fullscreen .castle-picker-slot{left:calc(max(10px,env(safe-area-inset-left,0px)) + 42px)!important}
+.castle-map-frame.is-fullscreen .castle-basemap-host{left:calc(max(10px,env(safe-area-inset-left,0px)) + 84px)!important}
+.mt-map-frame:fullscreen .mt-picker-slot,.mt-map-frame.mt-map-expanded .mt-picker-slot{left:calc(max(10px,env(safe-area-inset-left,0px)) + 42px)!important}
+.mt-map-frame:fullscreen .mt-basemap-host,.mt-map-frame.mt-map-expanded .mt-basemap-host{left:calc(max(10px,env(safe-area-inset-left,0px)) + 84px)!important}
+.on-map-frame.is-fullscreen .ma-map-basemap-control{left:calc(max(10px,env(safe-area-inset-left,0px)) + 42px)!important}
+.on-map-frame.is-fullscreen .on-pref-picker-slot{left:calc(max(10px,env(safe-area-inset-left,0px)) + 84px)!important}
+:is(.wh-map-frame,.hm-map-frame,.mt-map-frame,.castle-map-frame,.ma-map-stage,.on-map-frame).is-fullscreen .atlas-map-refresh{top:max(10px,env(safe-area-inset-top,0px))}
+.mt-map-frame:fullscreen .atlas-map-refresh,.mt-map-frame.mt-map-expanded .atlas-map-refresh{top:max(10px,env(safe-area-inset-top,0px));left:max(10px,env(safe-area-inset-left,0px))}
+.hm-map-frame .atlas-map-refresh.hm-refresh{position:absolute;z-index:1000;top:10px;left:10px}
+
+.hm-map-frame.is-fullscreen .hm-zoom-controls{top:calc(max(10px,env(safe-area-inset-top,0px)) + 42px)!important}

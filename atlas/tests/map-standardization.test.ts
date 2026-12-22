@@ -84,4 +84,18 @@ describe('Atlas map visual standards', () => {
     }
     expect(layout).toContain('#main .atlas-map-sources');
   });
+
+  it('provides a refresh control on every full-page map route', () => {
+    for (const file of ['heritage-map.ts', 'prefecture-atlas.ts', 'mountain-map.ts', 'onsen-map.ts', 'castle-map.ts']) {
+      expect(source(file), `${file} must render the shared refresh control`).toContain('atlasMapRefreshMarkup()');
+    }
+    expect(source('map-page.ts')).toContain('createAtlasMapRefreshButton()');
+    expect(source('history-map.ts')).toContain('class="hm-refresh atlas-map-refresh"');
+  });
+
+  it('loads the shared 34 by 34 map-control standard', () => {
+    expect(source('main.ts')).toContain("import './map-control-standard.css';");
+    expect(source('map-control-standard.css')).toContain('width:34px!important');
+    expect(source('map-control-standard.css')).toContain('height:34px!important');
+  });
 });

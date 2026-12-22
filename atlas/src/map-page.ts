@@ -17,6 +17,7 @@ import type { OfficialDoor } from "./select";
 import { JAPAN_BOUNDS, PREFECTURES, REGIONS, regionBounds, type RegionId, type Prefecture } from "./regions";
 import { mountCameraBasemap } from "./camera-basemap";
 import { bindAtlasFullscreen } from "./atlas-fullscreen";
+import {bindAtlasMapRefresh,createAtlasMapRefreshButton} from "./atlas-map-refresh";
 import { bindLeafletUserLocationWithHook, isJapanCoordinate } from "./user-location";
 import { addLiveBoundary, fetchLiveBoundary, liveBoundaryBounds } from "./live-boundary";
 import { getPrefectureResource } from "./prefecture-resources";
@@ -370,13 +371,15 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
   mapBasemapLabel.append(mapBasemapSelect);
   const mapFullscreen=button('', 'ma-map-fullscreen');mapFullscreen.dataset.iconOnly='true';mapFullscreen.setAttribute('aria-label','全螢幕');mapFullscreen.setAttribute('aria-pressed','false');mapFullscreen.title='全螢幕';
   mapFullscreen.innerHTML='<svg class="ma-expand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 9 3 3m0 5V3h5M15 9l6-6m-5 0h5v5M9 15l-6 6m0-5v5h5M15 15l6 6m-5 0h5v-5"/></svg><svg class="ma-collapse" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 3 6 6m-5 0h5V4M21 3l-6 6m0-5v5h5M3 21l6-6m-5 0v5h5M21 21l-6-6m0 5v-5h5"/></svg>';
+  const mapRefresh=createAtlasMapRefreshButton();
   const mapScrollRailLeft=el('div','ma-map-scroll-rail ma-map-scroll-rail-left atlas-map-scroll-rail');
   const mapScrollRailRight=el('div','ma-map-scroll-rail ma-map-scroll-rail-right atlas-map-scroll-rail');
   mapScrollRailLeft.setAttribute('aria-hidden','true');mapScrollRailRight.setAttribute('aria-hidden','true');
-  mapStage.append(mapElement, userLocationButton, mapScrollRailLeft, mapScrollRailRight, mapBasemapLabel, mapFullscreen, mapAlert);
+  mapStage.append(mapElement, userLocationButton, mapScrollRailLeft, mapScrollRailRight, mapBasemapLabel, mapRefresh, mapFullscreen, mapAlert);
   page.append(controls, mapStage, dock);
   root.replaceChildren(page);
   const unbindMapOverlayDismissal=bindMapOverlayDismissal(root);
+  const unbindMapRefresh=bindAtlasMapRefresh(mapRefresh);
 
   let alive = true;
   let map: L.Map | null = null;
@@ -1670,6 +1673,7 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
     resizeObserver?.disconnect();
     removalObserver.disconnect();
     unbindMapOverlayDismissal();
+    unbindMapRefresh();
     document.removeEventListener("pointerdown", outsideTools);
     document.removeEventListener("focusin", outsideTools);
     window.removeEventListener("atlas-memory-change", memoryChanged);

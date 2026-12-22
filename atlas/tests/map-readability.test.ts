@@ -109,7 +109,7 @@ describe("readable map controls", () => {
     mountMap(root,catalog,"kanto",null);
     const tools=root.querySelector<HTMLDetailsElement>(".ma-toolbox")!;
     const opener=tools.querySelector("summary")!;
-    expect(tools.open).toBe(true);
+    expect(tools.open).toBe(false);
     expect(root.querySelectorAll(".ma-find")).toHaveLength(1);
     for(const sel of [".ma-region-select", ".ma-label-toggle", ".ma-map-filters", ".ma-fit", ".ma-map-source"])
       expect(tools.contains(root.querySelector(sel))).toBe(true);

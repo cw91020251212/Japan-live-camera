@@ -10,22 +10,22 @@
 .on-map-frame .on-map{position:absolute;inset:0;z-index:0;width:100%;height:100%;min-height:0;max-height:none;border:0;border-radius:0;background:#e8ece8}
 .on-controls input::placeholder{color:#858d86;opacity:1}
 body.mt-mountain-detail-open .on-map-column{z-index:14000}
-.on-map-frame .on-pref-picker-slot{position:absolute;z-index:700;top:10px;left:58px;max-width:calc(100% - 128px)}
-.on-map-frame .on-pref-picker-slot .pa-picker-toggle{max-width:100%;min-height:40px}
+.on-map-frame .on-pref-picker-slot{position:absolute;z-index:700;top:10px;left:94px;max-width:calc(100% - 160px)}
+.on-map-frame .on-pref-picker-slot .pa-picker-toggle{max-width:100%;min-height:34px}
 .on-map-frame .on-pref-picker-slot .pa-picker-panel{max-width:min(320px,calc(100vw - 80px),var(--pa-picker-width,320px))}
 .on-map-frame.ma-map-stage .leaflet-top.leaflet-left{top:54px;left:0}
 @media(max-width:760px){
   .on-map-frame.pa-sheet.ma-map-stage.ma-map-page{height:min(70dvh,680px);min-height:420px;max-height:680px}
   .on-map-frame .on-pref-picker-slot{max-width:calc(100% - 128px)}
 }
-.on-map-frame .on-pref-picker-slot .pa-picker-toggle{width:40px;height:40px;min-height:40px;padding:3px;gap:0}
+.on-map-frame .on-pref-picker-slot .pa-picker-toggle{width:34px;height:34px;min-height:34px;padding:3px;gap:0}
 .on-pref-picker-icon{display:block;width:24px;height:24px;object-fit:contain}
-.on-map-frame.ma-map-page :is(.ma-map-basemap-control,.on-pref-picker-slot .pa-picker-toggle,.ma-user-location,.ma-map-fullscreen){width:40px;height:40px;min-height:40px}
-.on-map-frame.ma-map-page .ma-map-basemap-select{min-height:40px;background-size:20px}
+.on-map-frame.ma-map-page :is(.ma-map-basemap-control,.on-pref-picker-slot .pa-picker-toggle,.ma-user-location,.ma-map-fullscreen){width:34px;height:34px;min-height:34px}
+.on-map-frame.ma-map-page .ma-map-basemap-select{min-height:34px;background-size:19px}
 .on-map-frame.ma-map-page .ma-user-location svg,.on-map-frame.ma-map-page .ma-map-fullscreen svg{width:20px;height:20px}
 .on-map-frame.ma-map-page .ma-user-location{top:10px;right:58px}
-.ma-map-stage.is-fullscreen .on-pref-picker-slot{top:max(10px,env(safe-area-inset-top,0px));left:calc(max(10px,env(safe-area-inset-left,0px)) + 48px)}
-.ma-map-stage.is-fullscreen .ma-user-location{top:max(10px,env(safe-area-inset-top,0px));right:calc(max(10px,env(safe-area-inset-right,0px)) + 48px)}
+.ma-map-stage.is-fullscreen .on-pref-picker-slot{top:max(10px,env(safe-area-inset-top,0px));left:calc(max(10px,env(safe-area-inset-left,0px)) + 84px)}
+.ma-map-stage.is-fullscreen .ma-user-location{top:max(10px,env(safe-area-inset-top,0px));right:calc(max(10px,env(safe-area-inset-right,0px)) + 42px)}
 .on-search-row{position:relative;display:flex;align-items:center;flex:1 1 auto;gap:6px;width:100%;max-width:360px;min-width:0}
 .on-search-row .on-search{flex:1 1 auto;min-width:0}
 .on-controls .on-search-toggle{display:grid;place-items:center;flex:none;width:40px;height:40px;min-height:40px;padding:0;border:1px solid #c6c8bd;border-radius:6px;background:#fffefa;color:#28332c}

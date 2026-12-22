@@ -115,12 +115,13 @@ describe('日本百名山地圖選單', () => {
     expect(document.querySelector('[data-mount-id]')).toBeNull();
   });
 
-  it('使選峰按鈕與底圖按鈕同為44px，並把選峰目錄寬度限制為240px', () => {
+  it('使選峰按鈕與底圖按鈕同為34px，並把選峰目錄寬度限制為240px', () => {
     const { toggle } = setup();
-    const css = readFileSync('src/mountain-map.css', 'utf8');
+    const css = readFileSync('src/map-control-standard.css', 'utf8');
+    const pickerCss = readFileSync('src/mountain-map.css', 'utf8');
     expect(toggle.classList.contains('mt-picker-toggle')).toBe(true);
-    expect(css).toContain('width:44px;min-width:44px;height:44px;min-height:44px');
-    expect(css).toContain('width:min(240px,calc(100vw - 28px),var(--pa-picker-width,240px))');
-    expect(css).toContain('max-width:min(240px,calc(100vw - 28px),var(--pa-picker-width,240px))');
+    expect(css).toContain('width:34px!important;min-width:34px!important;max-width:34px!important;height:34px!important;min-height:34px!important;max-height:34px!important');
+    expect(pickerCss).toContain('width:min(240px,calc(100vw - 28px),var(--pa-picker-width,240px))');
+    expect(pickerCss).toContain('max-width:min(240px,calc(100vw - 28px),var(--pa-picker-width,240px))');
   });
 });
