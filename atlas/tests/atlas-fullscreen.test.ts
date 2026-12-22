@@ -113,6 +113,14 @@ describe('atlas fullscreen CSS fallback', () => {
     toggle.removeEventListener('keydown', consume);
     escape(); expect(sheet.classList.contains('is-fullscreen')).toBe(false);
   });
+  it('leaves fullscreen before a map popup opens an external detail view', () => {
+    const detail = document.createElement('button'); detail.className = 'mt-popup-detail'; detail.textContent = '詳細資料'; sheet.append(detail);
+    toggle.click(); expect(sheet.classList.contains('is-fullscreen')).toBe(true);
+    detail.click();
+    expect(sheet.classList.contains('is-fullscreen')).toBe(false);
+    expect(document.querySelector('header')!.hasAttribute('inert')).toBe(false);
+    expect(document.body.style.overflow).toBe('');
+  });
   it('observes new chrome and restores only the attributes/classes it changed', async () => {
     sheet.classList.add('custom'); toggle.click();
     const chrome = document.createElement('aside'); document.body.append(chrome);
