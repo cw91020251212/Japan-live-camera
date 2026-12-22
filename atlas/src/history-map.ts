@@ -20,6 +20,7 @@ type LineFeature = Feature<LineGeometry, Record<string, unknown>>;
 type LineCollection = FeatureCollection<LineGeometry, Record<string, unknown>>;
 type XY = [number, number];
 type MapBounds = {minX:number;minY:number;maxX:number;maxY:number};
+type HistoryManifest = {version:string;updatedAt:string;scope:string;files:number;bytes:number;features:Record<string,number>};
 
 const BASE = import.meta.env.BASE_URL;
 const SLICES=[
@@ -97,6 +98,12 @@ function fetchJson<T>(url: string, signal: AbortSignal): Promise<T> {
 function validCollection(value: unknown): value is AreaCollection {
   const data = value as AreaCollection | null;
   return !!data && data.type === 'FeatureCollection' && Array.isArray(data.features) && data.features.length > 0;
+}
+function validManifest(value: unknown): value is HistoryManifest {
+  const manifest=value as HistoryManifest|null;
+  return !!manifest && typeof manifest.version==='string' && manifest.version.length>0 &&
+    typeof manifest.updatedAt==='string' && typeof manifest.scope==='string' &&
+    Number.isInteger(manifest.files) && Number.isInteger(manifest.bytes);
 }
 function validLineCollection(value: unknown): value is LineCollection {
   const data = value as LineCollection | null;
@@ -234,7 +241,7 @@ export function mountHistory(root: HTMLElement): void {
           <button type="button" class="wh-fullscreen" data-icon-only aria-label="全螢幕" aria-controls="hm-interactive-map" aria-pressed="false"><svg class="wh-expand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 9 3 3m0 5V3h5M15 9l6-6m-5 0h5v5M9 15l-6 6m0-5v5h5M15 15l6 6m-5 0v-5h5"/></svg><svg class="wh-collapse" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 3 6 6m-5 0h5V4M21 3l-6 6m0-5v5h5M3 21l6-6m-5 0h5v5M21 21l-6-6m0 5v-5h5"/></svg></button>
           <section class="hm-timeline" aria-label="地圖年份切片"><div class="hm-year-buttons" role="group" aria-label="已核實年份切片">${SLICES.map((s,i)=>`<button type="button" data-year="${s.key}" aria-label="${esc(s.label)}" aria-pressed="${i===0}"><strong>${esc(s.short)}</strong><span>${esc(s.sub)}</span></button>`).join('')}<button type="button" data-map-view="roads" aria-label="五畿七道地圖" aria-pressed="false"><strong>五畿<br>七道</strong></button></div><label class="hm-range-label" for="hm-year-range"><span>選擇年份切片</span><output class="hm-year-output" for="hm-year-range">${esc(SLICES[0].label)}</output></label><input class="hm-year-range" id="hm-year-range" type="range" min="0" max="${SLICES.length-1}" step="1" value="0" aria-label="選擇地圖年份切片"></section>
         </div>
-        <p class="hm-timeline-status" role="status" aria-live="polite"></p>
+        <p class="hm-timeline-status" role="status" aria-live="polite"></p><p class="hm-data-status" role="status" aria-live="polite"></p>
         <div class="hm-layer-controls" role="group" aria-label="地圖圖層切換"><label><input type="checkbox" data-boundary-layer checked> 區域填色與疆界</label><label><input type="checkbox" data-label-layer checked> 地名標籤</label><label><input type="checkbox" data-domain-layer> 1868 藩領分組示意</label></div>
         <div class="hm-legend" aria-label="地圖色彩圖例"><span class="hm-history-legend"><i class="hm-year-swatch"></i>舊國按各國分色，保留國界與名稱</span><span class="hm-roads-legend" hidden><i class="hm-year-swatch"></i>同一道各國同色，深色線為國界</span></div>
       </div>
@@ -282,7 +289,19 @@ export function mountHistory(root: HTMLElement): void {
   const staticGroups=new Map<string,SVGGElement>(),staticShapes=new Map<string,SVGGElement>(),staticNames=new Map<string,SVGGElement>();
   for(const slice of SLICES.filter(item=>['1868','1920','1950','2000'].includes(item.key))){staticGroups.set(slice.key,get<SVGGElement>(`.hm-static-${slice.key}`));staticShapes.set(slice.key,staticGroups.get(slice.key)!.querySelector<SVGGElement>('.hm-static-shapes')!);staticNames.set(slice.key,staticGroups.get(slice.key)!.querySelector<SVGGElement>('.hm-static-names')!);}
 	  const oldLabels:SVGTextElement[]=[],domainLabels:SVGTextElement[]=[],currentLabels:SVGTextElement[]=[],staticLabels=new Map<string,SVGTextElement[]>(SLICES.map(s=>[s.key,[]]));
-	  const controller=new AbortController();
+  const controller=new AbortController();
+  let dataVersion='unversioned',dataUpdatedAt='',dataRefreshing=false,refreshToken='';
+  const dataStatus=get<HTMLElement>('.hm-data-status');
+  const dataUrl=(path:string):string=>`${BASE}${path}?v=${encodeURIComponent(dataVersion)}${refreshToken?`&refresh=${refreshToken}`:''}`;
+  function setDataStatus(message:string):void{dataStatus.textContent=message;}
+  async function loadManifest(force=false):Promise<HistoryManifest>{
+    const url=`${BASE}history-data/manifest.json${force?`?refresh=${Date.now()}`:''}`;
+    const manifest=await fetchJson<HistoryManifest>(url,controller.signal);
+    if(!validManifest(manifest))throw new Error('Invalid history data manifest');
+    dataVersion=manifest.version;dataUpdatedAt=manifest.updatedAt;
+    setDataStatus(`資料版本：${manifest.version.replace(/^sha256-/,'').slice(0,12)}…｜資料更新：${manifest.updatedAt}`);
+    return manifest;
+  }
 	  let view:'history'|'roads'='history';
 	  let selected=0,currentReady=false,currentShapesReady=false,currentFailed=false,domainLoading=false,domainReady=false,oldReady=false,oldFailed=false,width=0,height=0,minK=0,layoutFrame=0;
 	  let renderGeneration=0,currentRenderStage:'idle'|'shapes'|'details'|'labels'|'ready'='idle';
@@ -384,12 +403,7 @@ export function mountHistory(root: HTMLElement): void {
 	  function select(index:number):void {
     const previousKey=SLICES[selected].key;
 	    const nextIndex=Math.max(0,Math.min(SLICES.length-1,Math.round(index))),nextKey=SLICES[nextIndex].key;
-    if(previousKey==='2019'&&nextKey!=='2019'){
-      try{window.sessionStorage.setItem('hm-pending-year',nextKey);}catch{}
-      window.location.reload();
-      return;
-    }
-	    view='history';selectedRoad=null;selected=nextIndex;renderGeneration++;
+    view='history';selectedRoad=null;selected=nextIndex;renderGeneration++;
 	    const key=SLICES[selected].key;
 	    const generation=renderGeneration,leavingCurrent=previousKey==='2019'&&key!=='2019';
 	    if(key!=='2019')releaseCurrentVisuals();
@@ -415,14 +429,14 @@ export function mountHistory(root: HTMLElement): void {
 	  boundaryToggle.addEventListener('change',updateSlice);labelToggle.addEventListener('change',updateSlice);domainToggle.addEventListener('change',()=>{updateSlice();if(domainToggle.checked&&!domainReady&&!domainLoading)void loadDomains();});
 	  root.querySelectorAll<HTMLButtonElement>('[data-road-filter]').forEach(button=>button.addEventListener('click',()=>{if(view!=='roads')return;selectedRoad=selectedRoad===button.dataset.roadFilter?null:button.dataset.roadFilter??null;updateSlice();if(selectedRoad)focusRoad(selectedRoad);}));
 	  get<HTMLButtonElement>('.hm-zoom-in').addEventListener('click',()=>{stopAutoCentering();viewport.zoomBy(1.35);});get<HTMLButtonElement>('.hm-zoom-out').addEventListener('click',()=>{stopAutoCentering();viewport.zoomBy(1/1.35);});
-	  refreshButton.addEventListener('click',()=>{try{window.sessionStorage.removeItem('hm-pending-year');}catch{}window.location.reload();});
+  refreshButton.addEventListener('click',()=>{void refreshData();});
   root.querySelectorAll<SVGGElement>('.hm-prefecture').forEach(group=>{group.addEventListener('click',()=>{const pref=PREFECTURES.find(item=>item.code===group.dataset.code);if(pref)status.textContent=`都道府縣：${pref.zh}。`;});group.addEventListener('keydown',event=>{if((event as KeyboardEvent).key==='Enter'||(event as KeyboardEvent).key===' '){event.preventDefault();group.dispatchEvent(new MouseEvent('click',{bubbles:true}));}});});
   for(const group of [...Array.from(staticGroups.values()),oldGroup,currentGroup])group.addEventListener('click',event=>{const target=event.target as SVGElement,name=target.dataset.name;if(name)status.textContent=`${SLICES[selected].label}・${name}`;});
   async function loadCurrent(generation:number):Promise<void>{
     try{
       const [borders,coastline]=await Promise.all([
-        fetchJson<LineCollection>(`${BASE}prefecture-boundaries/internal-borders.geojson`,controller.signal),
-        fetchJson<LineCollection>(`${BASE}prefecture-boundaries/coastline-2019.geojson`,controller.signal),
+        fetchJson<LineCollection>(dataUrl('prefecture-boundaries/internal-borders.geojson'),controller.signal),
+        fetchJson<LineCollection>(dataUrl('prefecture-boundaries/coastline-2019.geojson'),controller.signal),
       ]);
       if(!validLineCollection(borders))throw new Error('Invalid 2019 prefecture internal border GeoJSON');
       if(!validLineCollection(coastline))throw new Error('Invalid shared 2019 coastline GeoJSON');
@@ -500,17 +514,17 @@ export function mountHistory(root: HTMLElement): void {
     }
   }
 
-  async function loadOld():Promise<void>{
+  async function loadOld(generation=renderGeneration):Promise<void>{
     try{
       const[data,borders]=await Promise.all([
-        fetchJson<AreaCollection>(`${BASE}history-data/provinces-1868-dissolved.geojson`,controller.signal),
-        fetchJson<LineCollection>(`${BASE}history-data/provinces-1868-internal-borders.geojson`,controller.signal),
+        fetchJson<AreaCollection>(dataUrl('history-data/provinces-1868-dissolved.geojson'),controller.signal),
+        fetchJson<LineCollection>(dataUrl('history-data/provinces-1868-internal-borders.geojson'),controller.signal),
       ]);
       if(!validCollection(data))throw new Error('Invalid Bakumatsu old-country GeoJSON');
       const unclassified=data.features.map(feature=>text(feature.properties?.kuni68)||text(feature.properties?.kuni)).filter(name=>!ROAD_BY_KUNI.has(name));
       if(unclassified.length)throw new Error(`Unclassified Bakumatsu countries: ${unclassified.join(', ')}`);
       if(!validLineCollection(borders))throw new Error('Invalid Bakumatsu internal-border GeoJSON');
-      if(controller.signal.aborted)return;
+      if(controller.signal.aborted||generation!==renderGeneration)return;
       const shapeFrag=document.createDocumentFragment(),nameFrag=document.createDocumentFragment();
       data.features.forEach((feature,index)=>{
         const name=text(feature.properties?.kuni68)||text(feature.properties?.kuni),group=ROAD_BY_KUNI.get(name);
@@ -535,7 +549,7 @@ export function mountHistory(root: HTMLElement): void {
       if(!controller.signal.aborted){oldFailed=true;focusPending=false;console.error('Historical map Bakumatsu data failed',error);updateSlice();}
     }
   }
-  async function loadDomains():Promise<void>{domainLoading=true;try{const data=await fetchJson<AreaCollection>(`${BASE}history-data/domains-1868.geojson`,controller.signal);if(!validCollection(data))throw new Error('Invalid 1868 domains GeoJSON');if(controller.signal.aborted)return;data.features.forEach((feature,index)=>{const wrapper=document.createElementNS(svgNS,'g');wrapper.innerHTML=featureMarkup(feature,index,'domain');const boundary=wrapper.querySelector<SVGPathElement>('.hm-domain-boundary');if(boundary){boundary.dataset.name=text(feature.properties?.name);domainShapes.append(boundary);}const label=wrapper.querySelector<SVGTextElement>('.hm-domain-label');if(label){label.dataset.slice='domain';domainNames.append(label);domainLabels.push(label);}});domainReady=true;updateSlice();}catch(error){if(!controller.signal.aborted){domainToggle.checked=false;console.error('Historical map domains data failed',error);updateSlice();}}finally{domainLoading=false;}}
+  async function loadDomains():Promise<void>{domainLoading=true;try{const data=await fetchJson<AreaCollection>(dataUrl('history-data/domains-1868.geojson'),controller.signal);if(!validCollection(data))throw new Error('Invalid 1868 domains GeoJSON');if(controller.signal.aborted)return;data.features.forEach((feature,index)=>{const wrapper=document.createElementNS(svgNS,'g');wrapper.innerHTML=featureMarkup(feature,index,'domain');const boundary=wrapper.querySelector<SVGPathElement>('.hm-domain-boundary');if(boundary){boundary.dataset.name=text(feature.properties?.name);domainShapes.append(boundary);}const label=wrapper.querySelector<SVGTextElement>('.hm-domain-label');if(label){label.dataset.slice='domain';domainNames.append(label);domainLabels.push(label);}});domainReady=true;updateSlice();}catch(error){if(!controller.signal.aborted){domainToggle.checked=false;console.error('Historical map domains data failed',error);updateSlice();}}finally{domainLoading=false;}}
 	  let currentPromise:Promise<void>|null=null;
 	  const ensureCurrent=():Promise<void>=>{
 	    if(currentReady||currentFailed)return Promise.resolve();
@@ -550,8 +564,8 @@ export function mountHistory(root: HTMLElement): void {
     const task=(async()=>{
       try{
         const [data,borders]=await Promise.all([
-          fetchJson<AreaCollection>(`${BASE}history-data/${slice.file}`,controller.signal),
-          fetchJson<LineCollection>(`${BASE}history-data/internal-borders-${slice.key}.geojson`,controller.signal),
+          fetchJson<AreaCollection>(dataUrl(`history-data/${slice.file}`),controller.signal),
+          fetchJson<LineCollection>(dataUrl(`history-data/internal-borders-${slice.key}.geojson`),controller.signal),
         ]);
         if(controller.signal.aborted)return;
         const expected=slice.key==='1868'?73:47;
@@ -587,6 +601,24 @@ export function mountHistory(root: HTMLElement): void {
     staticSlicePromises.set(key,task);
     return task;
   };
+  async function refreshData():Promise<void>{
+    if(dataRefreshing)return;
+    dataRefreshing=true;refreshButton.disabled=true;status.textContent='正在核對歷史疆界資料版本…';
+    const previousSelected=selected;
+    try{
+      await loadManifest(true);
+      refreshToken=String(Date.now());renderGeneration++;
+      oldShapes.replaceChildren();oldNames.replaceChildren();oldBorders.replaceChildren();oldLabels.length=0;roadBounds.clear();
+      for(const [key,group] of staticGroups){group.querySelector('.hm-static-shapes')?.replaceChildren();group.querySelector('.hm-static-names')?.replaceChildren();group.querySelector('.hm-static-borders')?.remove();staticLabels.set(key,[]);}
+      domainShapes.replaceChildren();domainNames.replaceChildren();domainLabels.length=0;domainReady=false;domainLoading=false;
+      releaseCurrentVisuals();oldReady=false;oldFailed=false;currentFailed=false;domainToggle.checked=false;staticSlicePromises.clear();
+      view='history';selectedRoad=null;select(previousSelected);void loadOld(renderGeneration);
+      status.textContent='資料已更新，正在繪製目前歷史切片…';
+    }catch(error){
+      console.error('Historical map refresh failed',error);
+      status.textContent='歷史疆界資料更新失敗，已保留目前畫面；請稍後再試。';
+    }finally{dataRefreshing=false;refreshButton.disabled=false;}
+  };
   const stopFullscreen=bindAtlasFullscreen(frame,fullscreen,()=>scheduleLayout(true),()=>{}),resize=typeof ResizeObserver!=='undefined'?new ResizeObserver(()=>scheduleLayout()):undefined,onWindowResize=()=>scheduleLayout();resize?.observe(svg);window.addEventListener('resize',onWindowResize);
   const cleanup=()=>{controller.abort();unbindMapOverlayDismissal();unbindUserLocation();stopFullscreen();resize?.disconnect();viewport.destroy();window.removeEventListener('resize',onWindowResize);if(layoutFrame)window.cancelAnimationFrame(layoutFrame);if(paintFrame)window.cancelAnimationFrame(paintFrame);};mounted.set(root,cleanup);
   // The selected Bakumatsu slice is the only data needed for first paint and the
@@ -598,4 +630,5 @@ export function mountHistory(root: HTMLElement): void {
   try{pendingYear=window.sessionStorage.getItem('hm-pending-year');window.sessionStorage.removeItem('hm-pending-year');}catch{}
   const pendingIndex=pendingYear?SLICES.findIndex(slice=>slice.key===pendingYear):-1;
   select(pendingIndex>=0?pendingIndex:0);void loadOld();
+  void loadManifest().catch(error=>{console.error('Historical map manifest failed',error);dataVersion='legacy';setDataStatus('資料版本資訊暫時無法取得；地圖仍以目前資料載入。');});
 }
