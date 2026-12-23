@@ -30,4 +30,15 @@ describe('mascot directory original deployment integration',()=>{
     const home=readFileSync('src/home.ts','utf8');
     expect(home).toMatch(/home-feature-links[\s\S]*日本世界遺產地圖[\s\S]*日本吉祥物目錄[\s\S]*日本百名山/);
   });
+  it('keeps preview data out of the initial Mascot static import graph',()=>{
+    const directory=readFileSync('src/mascot-directory.ts','utf8');
+    expect(directory).toContain("import('./mascot-previews')");
+    expect(directory).not.toMatch(/import\s*\{\s*appendMascotPreview\s*\}\s*from/);
+    const preview=readFileSync('src/mascot-previews.ts','utf8');
+    expect(preview).toContain("from './mascot-preview-source'");
+    const split=readFileSync('scripts/data-split-plugin.ts','utf8');
+    expect(split).toContain('virtual:mascot-preview-compiled');
+    const pages=readFileSync('scripts/pages-plugin.ts','utf8');
+    expect(pages).toContain('for (const dep of meta.imports) visit(dep)');
+  });
 });

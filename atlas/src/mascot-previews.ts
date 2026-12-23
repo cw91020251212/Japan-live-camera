@@ -1,5 +1,5 @@
 import {createArticlePhoto} from './article-photo-render';
-import {appendMascotPreviewStaticEmbed,findMascotGuideArticlePhoto,getMascotLinkPreviews,type MascotSourcePreview} from './mascot-boot-source';
+import {appendMascotPreviewStaticEmbed,findMascotGuideArticlePhoto,getMascotLinkPreviews,type MascotSourcePreview} from './mascot-preview-source';
 import {travelAnchor} from './travel-anchor';
 import type {MascotEntry} from './mascot-directory';
 
