@@ -37,6 +37,15 @@ describe('onsen map interactions', () => {
     search.dispatchEvent(new Event('input', { bubbles: true }));
     expect(root.querySelector('.on-area-card-number')?.textContent).toBe('079');
   });
+  it('shows an explicit empty state when no onsen matches the search', () => {
+    mountOnsenMap(root, new URLSearchParams());
+    const search = root.querySelector<HTMLInputElement>('.on-search')!;
+    search.value = 'no-such-onsen-query';
+    search.dispatchEvent(new Event('input', {bubbles:true}));
+    expect(root.querySelectorAll('.on-area-card')).toHaveLength(0);
+    expect(root.querySelector('.on-empty')?.textContent).toContain('沒有符合條件');
+    expect(root.querySelector('.on-list-count')?.textContent).toBe('0 / 79個');
+  });
   it('shows an onsen icon instead of a Chinese label below the total', () => {
     mountOnsenMap(root, new URLSearchParams());
     const count = root.querySelector<HTMLElement>('.on-count')!;
@@ -197,19 +206,20 @@ describe('onsen map interactions', () => {
     expect(miyahama.textContent).toContain('Google 地圖具名足湯');
     expect(new URL(miyahama.querySelector<HTMLAnchorElement>('.on-bath-map-link')!.href).searchParams.get('destination')).toBe('宮浜べにまんさくの湯 入口足湯');
   });
-  it('separates the Chinese and smaller Japanese names in onsen details', () => {
+  it('separates the Chinese and smaller Japanese names in onsen details', async () => {
     mountOnsenMap(root, new URLSearchParams({ area: '10:草津温泉' }));
+    await vi.waitFor(() => expect(root.querySelector('.on-detail-title')).toBeTruthy());
     const title = root.querySelector<HTMLElement>('.on-detail-title')!;
     expect(title.querySelector('.on-detail-title-zh')?.textContent).toBeTruthy();
     expect(title.querySelector<HTMLElement>('.on-detail-title-ja')?.lang).toBe('ja');
     expect(readFileSync('src/onsen-map.css', 'utf8')).toMatch(/\.on-detail-title-ja\{[^}]*font-size:\.72em/);
   });
-  it('keeps area details concise while retaining ranking sources and videos', () => {
+  it('keeps area details concise while retaining ranking sources and videos', async () => {
     mountOnsenMap(root, new URLSearchParams({ area: '10:草津温泉' }));
     const detail = root.querySelector<HTMLElement>('.on-detail')!;
     expect(detail.querySelector('.on-characteristics')).toBeNull();
     expect(detail.querySelector('.on-ranking-context')).toBeNull();
-    expect(detail.textContent).toContain('排行榜與評分');
+    await vi.waitFor(() => expect(detail.textContent).toContain('排行榜與評分'));
     expect(detail.querySelector('.on-ranking-card a')).toBeTruthy();
     expect(detail.querySelector('.on-area-videos a')).toBeTruthy();
   });
