@@ -3,7 +3,7 @@
 日期：2026-12-23（Asia/Taipei）  
 專案：`cw91020251212/Japan-live-camera`  
 公開入口：<https://cw91020251212.github.io/Japan-live-camera/atlas/>  
-基線：`f81de37`；修正分支：`audit/fix-2026-12`
+基線：`e6f4229`；修正分支：`audit/fix-2026-12`
 
 ## 1. 執行界線與附件核對
 
@@ -65,11 +65,11 @@
 ## 5. Git／部署驗收欄位
 
 - 目標分支：`audit/fix-2026-12`（本輪未 force push）。
-- 主分支：已由遠端 `dbb2590` 非 force 快轉至 `3021655`；整合前保留 `audit/pre-main-merge-9c2e737`。
-- 本輪提交：`9c2e737`（第一輪功能／報告）、`ff67ceb`（整合遠端 main）、`2ecb88d`（契約測試修正與報告）、`722cc04`／`04ceb18`（部署證據文件）、`6dab9ae`（第二輪底圖恢復性修正）、`3021655`（Phase 1 request-generation slice）。
+- 主分支：目前由遠端 `e6f4229` 非 force 更新；整合前保留 `audit/pre-main-merge-9c2e737`。
+- 本輪提交：`9c2e737`、`ff67ceb`、`2ecb88d`、`722cc04`／`04ceb18`、`6dab9ae`、`3021655`、`06f977a`、`3410fa2`、`e6f4229`。
 - push 結果：`audit/fix-2026-12` 與 `main` 均成功，沒有 force push；第一次 main push 的非快轉拒絕已保留於終端證據，後續以 merge commit 安全整合。
-- Pages deployment：Phase 1 workflow `51304125895` 成功；build、root test、atlas map core（195 tests）、production build、Pages URL tests 及 deploy 全部成功。`content-tests` 以非阻塞失敗保留 23 個內容契約失敗（16 files failed、127 passed files、1969 passed tests、1 skipped）。
-- 線上驗證：<https://cw91020251212.github.io/Japan-live-camera/atlas/> 回 `HTTP 200`，總下載 3792 bytes、curl time 0.365829s，`last-modified: Wed, 23 Dec 2026 10:02:07 GMT`，標題為「日本在望｜日本街景地圖」，HTML 使用 Phase 1 `main-BvCaA0_T.js` 資產。workflow：<https://github.com/cw91020251212/Japan-live-camera/actions/runs/51304125895>。
+- Pages deployment：Phase 3 workflow `51307650193` 成功；build、root test、atlas map core、production build、Pages URL tests 及 deploy 全部成功。`content-tests` 仍以非阻塞失敗保留，沒有刪除或修改測試。
+- 線上驗證：<https://cw91020251212.github.io/Japan-live-camera/atlas/> 回 `HTTP 200`，總下載 3792 bytes，`last-modified: Wed, 23 Dec 2026 10:20:12 GMT`，標題為「日本在望｜日本街景地圖」，HTML 使用 Phase 3 `main-B6VTwFsl.js` 資產。workflow：<https://github.com/cw91020251212/Japan-live-camera/actions/runs/51307650193>。
 
 ## 6. 剩餘風險與回滾
 

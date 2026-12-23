@@ -3,7 +3,7 @@
 日期：2026-12-23（Asia/Taipei）  
 研究對象：`cw91020251212/Japan-live-camera`  
 公開網站：<https://cw91020251212.github.io/Japan-live-camera/atlas/>  
-目前部署基線：`3021655` 的網站程式，Pages workflow `51304125895`
+目前部署基線：`e6f4229` 的網站程式，Pages workflow `51307650193`
 
 ## 結論先行
 
