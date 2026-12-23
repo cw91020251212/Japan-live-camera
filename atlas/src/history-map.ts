@@ -240,7 +240,12 @@ function svgElement<T extends SVGElement>(tag: string, attrs: Record<string,stri
 function nextRenderFrame(signal: AbortSignal): Promise<boolean> {
   return new Promise(resolve=>{
     const finish=()=>resolve(!signal.aborted);
-    window.setTimeout(finish,0);
+    // Yield at a paint boundary instead of racing the browser's layout work
+    // with a zero-delay timer. This keeps progressive SVG insertion aligned
+    // with the same frame used by viewport painting, while retaining a timer
+    // fallback for non-visual test environments.
+    if(typeof window.requestAnimationFrame==='function')window.requestAnimationFrame(finish);
+    else window.setTimeout(finish,0);
   });
 }
 

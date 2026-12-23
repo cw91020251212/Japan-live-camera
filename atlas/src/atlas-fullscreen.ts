@@ -132,6 +132,10 @@ export function bindAtlasFullscreen(
   function detailAction(event: MouseEvent) {
     const target = event.target;
     if (!(target instanceof Element) || !target.closest('.castle-map-open-card, .wh-popup-detail, .mt-popup-detail, .ma-pin-open-details, .ma-cluster-detail')) return;
+    // Leaflet may render a popup inside the fullscreen sheet. In that case
+    // the detail view remains inside the same interaction surface and can
+    // safely keep fullscreen; only external overlays need the exit below.
+    if (sheet.matches('.wh-map-frame') && sheet.contains(target)) return;
     // Detail dialogs/cards live outside the fullscreen sheet. Leave first so
     // the sheet's inert siblings and fixed overlay cannot cover the new view.
     if (active) leave();
