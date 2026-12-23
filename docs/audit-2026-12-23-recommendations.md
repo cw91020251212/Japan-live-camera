@@ -87,3 +87,9 @@
 ## 8. Phase 1 第一個架構切片（2026-12-23）
 
 新增 `atlas/src/request-generation.ts`，提供 typed request token、AbortSignal、最新 generation 判斷、cancel 和 dispose。共用底圖的都道府縣 dynamic import 已接入這個 helper，快速切換模式或卸載頁面後，舊結果不會再掛回 DOM。新增 3 個 helper tests，atlas core 由 192 增至 195 tests。
+
+## 9. Phase 2 第一個 heritage lifecycle slice（2026-12-23）
+
+新增 `atlas/src/mount-lifecycle.ts`，把 cleanup registration、disposed 狀態及只執行一次的 reverse-order dispose 形成 typed boundary。`atlas/src/heritage-map.ts` 只集中既有 cleanup，不改既有事件、資料、畫面、URL、底圖 provider 或直播來源。新增 `atlas/tests/mount-lifecycle.test.ts`，覆蓋 cleanup 一次性、dispose 後註冊立即清理及 async result 不更新 DOM 的 guard contract。
+
+驗證結果：`npm run test:core -- --run tests/mount-lifecycle.test.ts tests/heritage-map.test.ts` 實際執行整個 core 範圍，13 files／198 tests 通過；`npm run build` 通過；`git diff --check` 通過。此切片尚未宣稱完成整個 Phase 2，mountain、castle、onsen、camera、prefecture atlas 及 history map 仍待逐步搬遷。

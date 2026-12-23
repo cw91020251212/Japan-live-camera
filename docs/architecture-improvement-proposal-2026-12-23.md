@@ -179,6 +179,12 @@ apply(data);
 
 這個切片仍不是完整 Phase 1。下一個切片應把同一套 lifecycle boundary 接到兩幅有較多事件與非同步流程的專題地圖，先選 heritage 和 mountain，並加入卸載後 DOM 不更新的直接測試。
 
+## Phase 2 第一個 heritage lifecycle slice（2026-12-23）
+
+新增 `atlas/src/mount-lifecycle.ts`，提供 typed `disposed` 狀態、cleanup registration 及只執行一次的 reverse-order `dispose()`。`heritage-map.ts` 保留原有事件、observer、底圖及 Leaflet cleanup 行為，只將既有卸載流程集中交由 lifecycle registry 執行；沒有改變畫面、資料、URL、Leaflet／MapLibre 或直播來源。
+
+新增 `atlas/tests/mount-lifecycle.test.ts`，覆蓋 cleanup 只執行一次、卸載後註冊立即清理，以及 async callback 在 disposed 後不套用結果。受影響的 atlas core 測試為 13 files／198 tests 通過，production build 通過，`git diff --check` 通過。下一個 Phase 2 slice 再處理 mountain map，並逐步加入更直接的卸載後 DOM 不更新測試。
+
 ## 參考資料
 
 - 目前專案原始碼與公開部署：<https://github.com/cw91020251212/Japan-live-camera>、<https://cw91020251212.github.io/Japan-live-camera/atlas/>

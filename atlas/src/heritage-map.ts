@@ -11,6 +11,7 @@ import {visibleMountainLabels as visiblePlaceLabels,type MountainLabelCandidate 
 import {mountSharedBasemapControl} from './shared-basemap-control';
 import {bindMapOverlayDismissal} from './map-overlay-dismissal';
 import {fitJapanOverview} from './japan-map-standards';
+import {createMountLifecycle} from './mount-lifecycle';
 import './heritage.css';
 import './heritage-fullscreen.css';
 
@@ -27,6 +28,7 @@ function heritagePopup(site:HeritageSite,place:HeritagePlace,number:string):stri
 }
 export function mountHeritage(root:HTMLElement,params:URLSearchParams,data:HeritageData=HERITAGE_DATA):void {
   mounted.get(root)?.();
+  const lifecycle=createMountLifecycle();
   let kind=params.get('kind')==='natural'?'natural':params.get('kind')==='cultural'?'cultural':'all';
   let pref=PREFECTURES.some(p=>p.code===params.get('county'))?params.get('county')!:'';
   const arrivalPref=params.get('pref');
@@ -310,5 +312,7 @@ export function mountHeritage(root:HTMLElement,params:URLSearchParams,data:Herit
   });
   const stopFullscreen=bindAtlasFullscreen(frame,get<HTMLButtonElement>('.wh-fullscreen'),()=>map.invalidateSize({pan:true}),()=>map.closePopup());
   const resize=typeof ResizeObserver!=='undefined'?new ResizeObserver(()=>map.invalidateSize({pan:false})):undefined;
-  resize?.observe(get('.wh-map'));mounted.set(root,()=>{if(labelFrame&&typeof cancelAnimationFrame==='function')cancelAnimationFrame(labelFrame);document.body.classList.remove('wh-detail-open');document.removeEventListener('keydown',dialogKeydown);window.removeEventListener('popstate',onHeritageHistory);root.removeEventListener('click',openPopupDetail,true);mapElement.removeEventListener('click',onPopupCloseButton,true);unbindMapOverlayDismissal();unbindMapRefresh();unbindUserLocation();stopFullscreen();resize?.disconnect();basemap.destroy();map.remove();});
+  resize?.observe(get('.wh-map'));
+  lifecycle.add(()=>{if(labelFrame&&typeof cancelAnimationFrame==='function')cancelAnimationFrame(labelFrame);document.body.classList.remove('wh-detail-open');document.removeEventListener('keydown',dialogKeydown);window.removeEventListener('popstate',onHeritageHistory);root.removeEventListener('click',openPopupDetail,true);mapElement.removeEventListener('click',onPopupCloseButton,true);unbindMapOverlayDismissal();unbindMapRefresh();unbindUserLocation();stopFullscreen();resize?.disconnect();basemap.destroy();map.remove();});
+  mounted.set(root,()=>lifecycle.dispose());
 }
