@@ -16,7 +16,7 @@ import './journal-shell.css';
 import './site-back.css';
 import './map-control-standard.css';
 import {bindSiteShare,homepageShareUrl,registerShareCameraIds,registerShareHeritageSites,shareButtonMarkup,shareHomeButtonMarkup} from './share-site';
-import {getGalleryPreferences} from './memory';
+import {clearMapResume,getGalleryPreferences} from './memory';
 import {bindMemoryControls} from './memory-controls';
 import {bindReadingSize} from './reading-size';
 import type {Catalog} from './catalog';
@@ -26,6 +26,22 @@ import {backToDirectory,directoryContext} from './directory-context';
 import {icon} from './ui';
 
 const app=document.getElementById('app')!;
+// Map position, selection and filters are session-only. Do not resurrect a
+// confusing view after an abnormal close or a later fresh visit.
+clearMapResume();
+const startupUrl=new URL(location.href);
+const transientByPath:Record<string,string[]>={
+  '/map/':['camera','q'],
+  '/heritage/':['site','pref','county','place','kind','order'],
+  '/mountains/':['mount','area','q','sort'],
+  '/onsen/':['pref','q','tab','area'],
+  '/prefecture-map/':[]
+};
+const transientKeys=Object.entries(transientByPath).find(([prefix])=>startupUrl.pathname.includes(prefix))?.[1]??[];
+transientKeys.forEach(key=>startupUrl.searchParams.delete(key));
+const state=history.state&&typeof history.state==='object'?{...history.state}:{};
+for(const key of ['atlasCamera','heritageDialog','heritageMap','mountainDialog','mountainMap'])delete state[key];
+history.replaceState(state,'',startupUrl.href);
 const canonicalUrl=canonicalAtlasUrl(new URL(location.href));
 if(canonicalUrl.href!==location.href)history.replaceState(history.state,'',canonicalUrl);
 const params=new URLSearchParams(canonicalUrl.search);

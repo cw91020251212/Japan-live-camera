@@ -39,6 +39,7 @@ function read():State {try {
 }catch{return {};}}
 function change(fn:(s:State)=>void):boolean {if(!memoryEnabled())return false;try{const state=read();fn(state);window.localStorage.setItem(DATA,JSON.stringify(state));return true;}catch{return false;}}
 export function clearMemory():boolean {try{const store=window.localStorage;store.removeItem(DATA);store.removeItem(YT);return true;}catch{return false;}}
+export function clearMapResume():boolean {try{return change(state=>{delete state.last;delete state.filters;});}catch{return false;}}
 export function setMemoryEnabled(on:boolean):boolean {try{if(on)window.localStorage.removeItem(PAUSE);else {window.localStorage.setItem(PAUSE,'yes');return clearMemory();}return true;}catch{return false;}}
 function scopedPref(region:string,code:unknown):{prefCode?:string} {
   if(typeof code!=='string')return {};
