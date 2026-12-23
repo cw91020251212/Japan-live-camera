@@ -3,6 +3,7 @@ import {mountOpenFreeMap, type OpenFreeMapBasemap} from './openfreemap-basemap';
 import {PREFECTURES} from './regions';
 import './shared-basemap-control.css';
 import {mountMapLoadStatus, type MapLoadStatusController} from './map-load-status';
+import {createRequestGeneration} from './request-generation';
 
 type LandData = typeof import('./camera-land.json');
 let cachedLand: LandData | null = null;
@@ -78,6 +79,7 @@ export function mountSharedBasemapControl(
   let streetLayer: L.TileLayer | null = null;
   let prefectureLayer: L.GeoJSON | null = null;
   let loadingPrefectures = false;
+  const prefectureRequest = createRequestGeneration();
   const prefectureNameHost = document.createElement('div');
   prefectureNameHost.className = 'atlas-prefecture-names';
   const prefectureNamesPane = typeof map.getPane === 'function' && typeof map.createPane === 'function'
@@ -158,10 +160,13 @@ export function mountSharedBasemapControl(
     if (cachedLand) { mountPrefectureLayer(cachedLand); return; }
     if (loadingPrefectures) return;
     loadingPrefectures = true;
+    const request = prefectureRequest.next();
     void loadLand().then(land => {
       loadingPrefectures = false;
+      if (!prefectureRequest.isCurrent(request.generation)) return;
       mountPrefectureLayer(land);
     }).catch(() => {
+      if (!prefectureRequest.isCurrent(request.generation)) return;
       // Do not permanently cache a rejected dynamic import: a later mode
       // switch must be able to recover after a transient network failure.
       landPromise = null;
@@ -198,6 +203,7 @@ export function mountSharedBasemapControl(
     destroy() {
       if (destroyed) return;
       destroyed = true;
+      prefectureRequest.dispose();
       select.removeEventListener('change', onChange);
       closeOpenFreeMap();
       status?.destroy();
