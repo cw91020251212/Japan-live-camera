@@ -90,7 +90,15 @@ export function mountJapaneseMountains(root:HTMLElement,params:URLSearchParams,d
     const button=target.closest<HTMLButtonElement>('.mt-popup-detail');
     if(!button||!mapFrame.contains(button))return;
     const mountain=data.find(item=>item.id===button.dataset.mountainId);
-    if(mountain)openDetailDialog(mountain,button);
+    if(mountain){
+      // The popup is opened while the map is expanded. Leave that mode first;
+      // otherwise the expanded map remains above the detail dialog on mobile.
+      if(mapFrame.classList.contains('mt-map-expanded'))setFallbackFullscreen(false);
+      if(document.fullscreenElement===mapFrame&&document.exitFullscreen){
+        void document.exitFullscreen().catch(()=>undefined);
+      }
+      openDetailDialog(mountain,button);
+    }
   };
   mapFrame.addEventListener('click',onPopupDetailClick,true);
   let picker:MountainPicker|undefined;
