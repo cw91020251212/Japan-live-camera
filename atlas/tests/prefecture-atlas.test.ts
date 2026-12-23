@@ -85,6 +85,9 @@ describe('continuously zoomable prefecture geography',()=>{
     const css=readFileSync('src/prefecture-atlas.css','utf8');
     expect(css).toContain('.pa-internal-boundaries,.pa-coastline {fill:none;stroke:#000;');
     expect(css).toContain('.pa-svg .pa-shape-link.is-chosen .pa-shape { stroke:#315c43;stroke-width:2px; }');
+    expect(css).toContain('.pa-toolbar {flex-wrap:wrap;row-gap:6px;}');
+    expect(css).toContain('.pa-actions {position:relative;flex:1 0 100%;justify-content:flex-end;padding-left:40px;}');
+    expect(css).toContain('.pa-sheet .pa-toolbar .atlas-map-refresh {position:static;}');
     expect(PREF_COASTLINE.match(/M/g)?.length).toBe(PREF_COASTLINE.match(/Z/g)?.length);
     expect(visible().length).toBeLessThan(47);
     const underlay=root.querySelector<SVGPathElement>('.pa-land-underlay')!;
@@ -105,6 +108,7 @@ describe('continuously zoomable prefecture geography',()=>{
       expect(t.closest('.pa-label-link')?.getAttribute('tabindex')).toBe('-1');
       expect(Number(t.getAttribute('x'))).toBe(l.x);expect(Number(t.getAttribute('y'))).toBe(l.y);
       expect(Number(t.getAttribute('font-size'))).toBe(PREFECTURE_LABEL_FONT);
+      expect(t.getAttribute('vector-effect')).toBe('non-scaling-stroke');
       expect(t.getAttribute('transform')).toBeNull();expect(t.querySelector('tspan')).toBeNull();
     }
     expect(root.querySelector('.pa-leader,line,polyline,img,iframe,video,canvas,.leaflet-container')).toBeNull();
