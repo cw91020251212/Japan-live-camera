@@ -1,0 +1,19 @@
+{
+  "version": "sha256-028916455f7cb25d22aa32b3b7c8cc60dedaeca08ba3434fff946db06e52e037",
+  "updatedAt": "2026-12-20T16:17:21Z",
+  "scope": "日本歷史疆界切片與其共享內部邊界資料",
+  "files": 11,
+  "bytes": 15364750,
+  "features": {
+    "bakumatsu": 68,
+    "1868": 73,
+    "1920": 47,
+    "1950": 47,
+    "2000": 47
+  },
+  "sources": [
+    "History Omakase / 本田健一氏・農林水產省農業集落界復原",
+    "CODH 歷史行政區域資料集與 MLIT N03 v2.2",
+    "MLIT N03-2019 共享底圖與海岸線"
+  ]
+}

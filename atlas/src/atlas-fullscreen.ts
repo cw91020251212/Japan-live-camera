@@ -129,6 +129,17 @@ export function bindAtlasFullscreen(
       }
     }
   }
+  function detailAction(event: MouseEvent) {
+    const target = event.target;
+    if (!(target instanceof Element) || !target.closest('.castle-map-open-card, .wh-popup-detail, .mt-popup-detail, .ma-pin-open-details, .ma-cluster-detail')) return;
+    // Leaflet may render a popup inside the fullscreen sheet. In that case
+    // the detail view remains inside the same interaction surface and can
+    // safely keep fullscreen; only external overlays need the exit below.
+    if (sheet.matches('.wh-map-frame') && sheet.contains(target)) return;
+    // Detail dialogs/cards live outside the fullscreen sheet. Leave first so
+    // the sheet's inert siblings and fixed overlay cannot cover the new view.
+    if (active) leave();
+  }
   function enter() {
     if (disposed || !sheet.isConnected) return;
     const current = ++sequence;
@@ -189,6 +200,7 @@ export function bindAtlasFullscreen(
     if (disposed) return;
     disposed = true;
     leave();
+    doc.removeEventListener('click', detailAction, true);
     toggle.removeEventListener('click', click);
     win.removeEventListener('pagehide', pageHide);
     win.removeEventListener('popstate', leave);
@@ -200,6 +212,9 @@ export function bindAtlasFullscreen(
     else if (active) isolate();
   });
   observer.observe(doc.body, { childList: true, subtree: true });
+  // Leaflet may render popup content outside the fullscreen sheet. Capture at
+  // document level so those detail actions can also release the old overlay.
+  doc.addEventListener('click', detailAction, true);
   toggle.addEventListener('click', click);
   win.addEventListener('pagehide', pageHide);
   win.addEventListener('popstate', leave);

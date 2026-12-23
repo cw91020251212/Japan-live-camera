@@ -74,7 +74,7 @@ describe('日本百名山清單選峰',()=>{
       url:'https://cyberjapandata.gsi.go.jp/xyz/std/{z}/{x}/{y}.png',
       options:{pane:'mt-base-pane',minZoom:3,minNativeZoom:4,maxZoom:4,maxNativeZoom:4},
     });
-    expect(state.tileLayers.find(layer=>layer.url.includes('/relief/'))?.options).toMatchObject({pane:'mt-relief-pane',minZoom:3,minNativeZoom:5,maxZoom:17,maxNativeZoom:15});
+    expect(state.tileLayers.find(layer=>layer.url.includes('/relief/'))?.options).toMatchObject({pane:'mt-relief-pane',minZoom:5,minNativeZoom:5,maxZoom:17,maxNativeZoom:15});
     expect(state.map.fitBounds).toHaveBeenCalledWith(expect.anything(),expect.objectContaining({maxZoom:5,animate:false}));
   });
 
@@ -230,6 +230,40 @@ describe('日本百名山清單選峰',()=>{
     expect(area.value).toBe('全部區域');
     expect(sort.value).toBe('name');
     expect(root.querySelector('.mt-detail-title')?.textContent).toBe('富士山');
+  });
+  it('地圖更新按鈕會執行百名山 map reset 而非重新整理頁面',async()=>{
+    mountJapaneseMountains(root,new URLSearchParams(),[fuji]);
+    root.querySelector<HTMLButtonElement>('.mt-list-item')!.click();
+    state.markers[0].openPopup();
+    const search=root.querySelector<HTMLInputElement>('.mt-search')!;
+    search.value='富士';search.dispatchEvent(new Event('input',{bubbles:true}));
+    const refresh=root.querySelector<HTMLButtonElement>('.atlas-map-refresh')!;
+    state.map.closePopup.mockClear();state.map.fitBounds.mockClear();
+    refresh.click();
+    refresh.click();
+    await Promise.resolve();await Promise.resolve();
+    expect(state.map.closePopup).toHaveBeenCalledOnce();
+    expect(search.value).toBe('');
+    expect(root.querySelector<HTMLSelectElement>('.mt-area')?.value).toBe('全部區域');
+    expect(root.querySelector<HTMLSelectElement>('.mt-sort')?.value).toBe('name');
+    expect(root.querySelector('.mt-list-item[aria-pressed="true"]')).toBeNull();
+    expect(state.markerLayer.layers).toHaveLength(1);
+    expect(state.map.fitBounds).toHaveBeenCalled();
+    expect(refresh.disabled).toBe(false);
+  });
+  it('fullscreen 退出失敗時不拋錯，且仍完成 reset 與按鈕解鎖',async()=>{
+    mountJapaneseMountains(root,new URLSearchParams(),[fuji]);
+    const frame=root.querySelector<HTMLElement>('.mt-map-frame')!;
+    const refresh=root.querySelector<HTMLButtonElement>('.atlas-map-refresh')!;
+    Object.defineProperty(document,'fullscreenElement',{configurable:true,get:()=>frame});
+    Object.defineProperty(document,'exitFullscreen',{configurable:true,value:vi.fn(()=>Promise.reject(new Error('denied')))});
+    refresh.click();
+    await new Promise<void>(resolve=>setTimeout(resolve,0));
+    expect(refresh.disabled).toBe(false);
+    expect(root.querySelector('.mt-list-item[aria-pressed="true"]')).toBeNull();
+    expect(root.querySelector('.mt-status')?.textContent).toContain('拒絕退出全螢幕');
+    Object.defineProperty(document,'fullscreenElement',{configurable:true,value:null});
+    Object.defineProperty(document,'exitFullscreen',{configurable:true,value:undefined});
   });
 
   it('主要山峰目錄按固定編號而非資料或山名順序排列',()=>{

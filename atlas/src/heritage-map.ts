@@ -5,6 +5,7 @@ import {createHeritageDetails} from './heritage-details';
 import {PREFECTURES} from './regions';
 import {escapeHtml as esc, icon} from './ui';
 import {bindAtlasFullscreen} from './atlas-fullscreen';
+import {atlasMapRefreshMarkup,bindAtlasMapRefresh} from './atlas-map-refresh';
 import {bindLeafletUserLocationWithHook,isJapanCoordinate} from './user-location';
 import {visibleMountainLabels as visiblePlaceLabels,type MountainLabelCandidate as PlaceLabelCandidate,type LabelRect} from './mountain-map-labels';
 import {mountSharedBasemapControl} from './shared-basemap-control';
@@ -43,7 +44,7 @@ export function mountHeritage(root:HTMLElement,params:URLSearchParams,data:Herit
     <label>都道府縣<select class="wh-pref"><option value="">全日本</option>${PREFECTURES.map(p=>`<option value="${p.code}">${esc(p.zh)}</option>`).join('')}</select></label>
     <label>排列<select class="wh-order"><option value="early">按列入年份（由早到近）</option><option value="late">按列入年份（由近到早）</option></select></label><button type="button" class="wh-reset">日本全圖</button></div></details>
     <p class="wh-status" role="status" aria-live="polite" aria-atomic="true"></p>
-    <div class="wh-workspace"><div class="wh-map-column"><div class="wh-map-frame"><div class="wh-map-scroll-rail wh-map-scroll-rail-left atlas-map-scroll-rail" aria-hidden="true"></div><div class="wh-map-scroll-rail wh-map-scroll-rail-right atlas-map-scroll-rail" aria-hidden="true"></div><div class="wh-basemap-host"></div><button type="button" class="atlas-user-location wh-user-location" aria-label="定位我目前位置" title="定位我目前位置"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button><div class="wh-map" id="wh-interactive-map" role="region" aria-label="日本世界遺產互動地圖" aria-describedby="wh-map-help"></div>
+    <div class="wh-workspace"><div class="wh-map-column"><div class="wh-map-frame"><div class="wh-map-scroll-rail wh-map-scroll-rail-left atlas-map-scroll-rail" aria-hidden="true"></div><div class="wh-map-scroll-rail wh-map-scroll-rail-right atlas-map-scroll-rail" aria-hidden="true"></div><div class="wh-basemap-host"></div>${atlasMapRefreshMarkup()}<button type="button" class="atlas-user-location wh-user-location" aria-label="定位我目前位置" title="定位我目前位置"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button><div class="wh-map" id="wh-interactive-map" role="region" aria-label="日本世界遺產互動地圖" aria-describedby="wh-map-help"></div>
     <button type="button" class="wh-fullscreen" data-icon-only aria-label="全螢幕" aria-controls="wh-interactive-map" aria-pressed="false"><svg class="wh-expand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 9 3 3m0 5V3h5M15 9l6-6m-5 0h5v5M9 15l-6 6m0-5v5h5M15 15l6 6m-5 0h5v-5"/></svg><svg class="wh-collapse" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 3 6 6m-5 0h5V4M21 3l-6 6m0-5v5h5M3 21l6-6m-5 0h5v5M21 21l-6-6m0 5v-5h5"/></svg></button>
     <p class="wh-marker-readout" role="status" aria-live="polite" aria-atomic="true" hidden><span class="wh-marker-readout-label"></span><a class="wh-google-map" target="_blank" rel="noopener noreferrer">Google 地圖定位 ↗</a></p>
     <div class="wh-detail-dialog" hidden role="dialog" aria-modal="true" aria-label="世界遺產詳細資料"><div class="wh-detail-dialog-panel"><button type="button" class="wh-dialog-close" aria-label="關閉世界遺產詳細資料">關閉</button><section class="wh-dialog-detail" aria-label="世界遺產詳細資料"></section></div></div>
@@ -61,6 +62,7 @@ export function mountHeritage(root:HTMLElement,params:URLSearchParams,data:Herit
   kindSelect.value=kind;prefSelect.value=pref;sort.value=order;
   const list=get<HTMLUListElement>('.wh-list'),detail=get<HTMLElement>('.wh-selection'),status=get<HTMLElement>('.wh-status');
   const userLocationButton=get<HTMLButtonElement>('.wh-user-location');
+  const unbindMapRefresh=bindAtlasMapRefresh(get<HTMLButtonElement>('.atlas-map-refresh'));
   const markerReadout=get<HTMLElement>('.wh-marker-readout'),markerReadoutLabel=get<HTMLElement>('.wh-marker-readout-label'),googleMapLink=get<HTMLAnchorElement>('.wh-google-map');
   const dialog=get<HTMLElement>('.wh-detail-dialog'),dialogDetail=get<HTMLElement>('.wh-dialog-detail'),dialogClose=get<HTMLButtonElement>('.wh-dialog-close');
   const map=L.map(get<HTMLElement>('.wh-map'),{scrollWheelZoom:true,minZoom:3,maxZoom:18,zoomSnap:0.25,zoomDelta:1});
@@ -308,5 +310,5 @@ export function mountHeritage(root:HTMLElement,params:URLSearchParams,data:Herit
   });
   const stopFullscreen=bindAtlasFullscreen(frame,get<HTMLButtonElement>('.wh-fullscreen'),()=>map.invalidateSize({pan:true}),()=>map.closePopup());
   const resize=typeof ResizeObserver!=='undefined'?new ResizeObserver(()=>map.invalidateSize({pan:false})):undefined;
-  resize?.observe(get('.wh-map'));mounted.set(root,()=>{if(labelFrame&&typeof cancelAnimationFrame==='function')cancelAnimationFrame(labelFrame);document.body.classList.remove('wh-detail-open');document.removeEventListener('keydown',dialogKeydown);window.removeEventListener('popstate',onHeritageHistory);root.removeEventListener('click',openPopupDetail,true);mapElement.removeEventListener('click',onPopupCloseButton,true);unbindMapOverlayDismissal();unbindUserLocation();stopFullscreen();resize?.disconnect();basemap.destroy();map.remove();});
+  resize?.observe(get('.wh-map'));mounted.set(root,()=>{if(labelFrame&&typeof cancelAnimationFrame==='function')cancelAnimationFrame(labelFrame);document.body.classList.remove('wh-detail-open');document.removeEventListener('keydown',dialogKeydown);window.removeEventListener('popstate',onHeritageHistory);root.removeEventListener('click',openPopupDetail,true);mapElement.removeEventListener('click',onPopupCloseButton,true);unbindMapOverlayDismissal();unbindMapRefresh();unbindUserLocation();stopFullscreen();resize?.disconnect();basemap.destroy();map.remove();});
 }

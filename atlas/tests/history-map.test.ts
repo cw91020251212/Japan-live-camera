@@ -10,11 +10,13 @@ function featureCount(path:string):number{return(readJson(path) as{features:unkn
 let root:HTMLElement;
 
 beforeEach(()=>{
-  document.body.innerHTML='<main id="history-test"></main>';
-  root=document.querySelector<HTMLElement>('#history-test')!;
+  document.body.innerHTML='';
+  if(!root){root=document.createElement('main');root.id='history-test';}
+  document.body.append(root);
   vi.stubGlobal('fetch',vi.fn(async(input:RequestInfo|URL)=>{
-    const url=String(input);
-    const asset=url.match(/(?:prefecture-boundaries\/(?:\d{2}\.json|internal-borders\.geojson|coastline-2019\.geojson)|history-data\/[^/]+\.geojson)$/)?.[0];
+    const url=String(input),pathname=new URL(url,location.origin).pathname.replace(/^\/atlas\//,'').replace(/^\//,'');
+    if(pathname==='history-data/manifest.json')return{ok:true,json:async()=>readJson(pathname)} as unknown as Response;
+    const asset=pathname.match(/(?:prefecture-boundaries\/(?:\d{2}\.json|internal-borders\.geojson|coastline-2019\.geojson)|history-data\/[^/]+\.geojson)$/)?.[0];
     if(!asset)throw new Error(`Unexpected map asset: ${url}`);
     return{ok:true,json:async()=>readJson(asset)} as unknown as Response;
   }));
@@ -24,6 +26,19 @@ beforeEach(()=>{
 afterEach(()=>{root?.remove();document.body.innerHTML='';vi.unstubAllGlobals();vi.restoreAllMocks();});
 
 async function waitForLayers():Promise<void>{
+  // Historical slices are intentionally lazy: exercise each public selector
+  // before asserting that every source layer remains available.
+  for(const year of ['1868','1920','1950','2000','2019']){
+    root.querySelector<HTMLButtonElement>(`[data-year="${year}"]`)!.click();
+    await vi.waitFor(()=>expect(root.querySelector(`[data-year="${year}"]`)?.getAttribute('aria-pressed')).toBe('true'));
+    if(year==='2019')await vi.waitFor(()=>{
+      expect(root.querySelector('.hm-timeline-status')?.textContent).toContain('2019-01-01');
+      expect(root.querySelectorAll('.hm-current-boundary')).toHaveLength(47);
+      expect(root.querySelectorAll('.hm-current-boundaries')).toHaveLength(1);
+      expect(root.querySelectorAll('.hm-current-label')).toHaveLength(47);
+    },{timeout:5000});
+  }
+  root.querySelector<HTMLButtonElement>('[data-year="bakumatsu"]')!.click();
   await vi.waitFor(()=>{
     expect(root.querySelectorAll('.hm-current-boundary')).toHaveLength(47);
     expect(root.querySelectorAll('.hm-old-boundary')).toHaveLength(68);
@@ -301,9 +316,9 @@ describe('Japan historical map slices and five-capitals/seven-circuits overlay',
   it('keeps country and road labels horizontal, collision-aware, and the same screen size while zooming',async()=>{
     await waitForLayers();
     const svg=root.querySelector<SVGSVGElement>('.hm-svg')!,world=root.querySelector<SVGGElement>('.hm-world')!;
-    const assertCounterScaled=()=>{
+    const assertCounterScaled=(selector:string)=>{
       const scale=Number(world.getAttribute('transform')!.match(/^matrix\(([^ ]+)/)![1]);
-      for(const label of Array.from(root.querySelectorAll<SVGTextElement>('.hm-overlay-label'))){
+      for(const label of Array.from(root.querySelectorAll<SVGTextElement>(selector))){
         expect(parseFloat(label.style.fontSize)*scale).toBeCloseTo(15,4);
         expect(label.getAttribute('transform')).toBeNull();
         expect(label.querySelector('tspan')).toBeNull();
@@ -314,7 +329,7 @@ describe('Japan historical map slices and five-capitals/seven-circuits overlay',
       svg.dispatchEvent(new WheelEvent('wheel',{deltaY:-500,clientX:100,clientY:100,bubbles:true,cancelable:true}));
       svg.dispatchEvent(new WheelEvent('wheel',{deltaY:-500,clientX:100,clientY:100,bubbles:true,cancelable:true}));
       await new Promise<void>(resolve=>window.requestAnimationFrame(()=>resolve()));
-      assertCounterScaled();
+      assertCounterScaled(year==='2019'?'.hm-current-label':'.hm-old-label');
     }
   });
 
@@ -327,6 +342,175 @@ describe('Japan historical map slices and five-capitals/seven-circuits overlay',
     await vi.waitFor(()=>expect(root.querySelectorAll('.hm-domain-boundary')).toHaveLength(featureCount('history-data/domains-1868.geojson')));
     expect(root.querySelector<SVGGElement>('.hm-domain-layer')?.style.display).toBe('');
     expect(root.querySelector('.hm-domain-shapes')?.getAttribute('clip-path')).toBe('url(#hm-mainland-clip)');
+  });
+
+  it('reuses the history data preload URL and verifies unchanged data without refetching geometry',async()=>{
+    const fetch=vi.mocked(globalThis.fetch);
+    await vi.waitFor(()=>expect(root.querySelector('.hm-data-status')?.textContent).toContain('資料版本：'));
+    await vi.waitFor(()=>expect(root.querySelectorAll('.hm-old-boundary')).toHaveLength(68));
+    const startupUrls=fetch.mock.calls.map(([input])=>String(input));
+    expect(startupUrls.filter(url=>url.endsWith('/history-data/provinces-1868-dissolved.geojson'))).toHaveLength(1);
+    expect(startupUrls.filter(url=>url.endsWith('/history-data/provinces-1868-internal-borders.geojson'))).toHaveLength(1);
+    expect(startupUrls.some(url=>url.includes('v=unversioned'))).toBe(false);
+    fetch.mockClear();
+    root.querySelector<HTMLButtonElement>('.hm-refresh')!.click();
+    await vi.waitFor(()=>expect(root.querySelector('.hm-timeline-status')?.textContent).toContain('已清除暫存'));
+    const refreshUrls=fetch.mock.calls.map(([input])=>String(input));
+    expect(refreshUrls.some(url=>url.match(/history-data\/manifest\.json\?refresh=/))).toBe(true);
+    expect(refreshUrls.some(url=>url.includes('history-data/provinces-1868-dissolved.geojson?v='))).toBe(true);
+    expect(root.querySelectorAll('.hm-old-boundary')).toHaveLength(68);
+  });
+
+  it('locks repeated refresh clicks until manifest verification finishes',async()=>{
+    const fetch=vi.mocked(globalThis.fetch),original=fetch.getMockImplementation()!;
+    let completeManifest:(()=>void)|undefined;
+    await vi.waitFor(()=>expect(root.querySelector('.hm-data-status')?.textContent).toContain('資料版本：'));
+    await vi.waitFor(()=>expect(root.querySelectorAll('.hm-old-boundary')).toHaveLength(68));
+    fetch.mockImplementation((input)=>{
+      const url=String(input);
+      if(url.includes('history-data/manifest.json?refresh='))return new Promise(resolve=>{completeManifest=()=>resolve({ok:true,json:async()=>readJson('history-data/manifest.json')} as unknown as Response);});
+      return original(input);
+    });
+    const button=root.querySelector<HTMLButtonElement>('.hm-refresh')!;
+    button.click();button.click();
+    expect(button.disabled).toBe(true);
+    await vi.waitFor(()=>expect(completeManifest).toBeTypeOf('function'));
+    expect(fetch.mock.calls.filter(([input])=>String(input).includes('manifest.json?refresh='))).toHaveLength(1);
+    completeManifest!();
+    await vi.waitFor(()=>expect(button.disabled).toBe(false));
+    expect(root.querySelector('.hm-timeline-status')?.textContent).toContain('已清除暫存');
+    expect(fetch.mock.calls.some(([input])=>String(input).includes('provinces-1868-dissolved.geojson?v='))).toBe(true);
+  });
+
+  it('applies a newer manifest only after reloading its active layer',async()=>{
+    const fetch=vi.mocked(globalThis.fetch),original=fetch.getMockImplementation()!;
+    await vi.waitFor(()=>expect(root.querySelector('.hm-data-status')?.textContent).toContain('資料版本：'));
+    await vi.waitFor(()=>expect(root.querySelectorAll('.hm-old-boundary')).toHaveLength(68));
+    const version=`sha256-${'a'.repeat(64)}`,manifest={...(readJson('history-data/manifest.json') as Record<string,unknown>),version,updatedAt:'2026-12-22T12:00:00Z'};
+    fetch.mockImplementation((input)=>String(input).includes('history-data/manifest.json?refresh=')?Promise.resolve({ok:true,json:async()=>manifest} as unknown as Response):original(input));
+    root.querySelector<HTMLButtonElement>('.hm-refresh')!.click();
+    await vi.waitFor(()=>expect(root.querySelector('.hm-timeline-status')?.textContent).toContain('已清除暫存'));
+    expect(root.querySelector('.hm-data-status')?.textContent).toContain(version.slice(7,19));
+    expect(root.querySelectorAll('.hm-old-boundary')).toHaveLength(68);
+    expect(fetch.mock.calls.some(([input])=>String(input).includes(`provinces-1868-dissolved.geojson?v=${version}`))).toBe(true);
+  });
+
+  it('rejects older manifests without changing the current map version',async()=>{
+    const fetch=vi.mocked(globalThis.fetch),original=fetch.getMockImplementation()!;
+    await vi.waitFor(()=>expect(root.querySelector('.hm-data-status')?.textContent).toContain('資料版本：'));
+    await vi.waitFor(()=>expect(root.querySelectorAll('.hm-old-boundary')).toHaveLength(68));
+    fetch.mockClear();
+    const manifest={...(readJson('history-data/manifest.json') as Record<string,unknown>),version:`sha256-${'f'.repeat(64)}`,updatedAt:'2026-12-20T10:00:00Z'};
+    fetch.mockImplementation((input)=>String(input).includes('history-data/manifest.json?refresh=')?Promise.resolve({ok:true,json:async()=>manifest} as unknown as Response):original(input));
+    root.querySelector<HTMLButtonElement>('.hm-refresh')!.click();
+    await vi.waitFor(()=>expect(root.querySelector('.hm-timeline-status')?.textContent).toContain('更新失敗'));
+    expect(root.querySelector('.hm-data-status')?.textContent).toContain('028916455f7c');
+    expect(root.querySelectorAll('.hm-old-boundary')).toHaveLength(68);
+    expect(fetch.mock.calls.filter(([input])=>String(input).includes('.geojson'))).toHaveLength(0);
+  });
+
+  it('restores the previous geometry and version after an updated data request fails',async()=>{
+    const fetch=vi.mocked(globalThis.fetch),original=fetch.getMockImplementation()!;
+    await vi.waitFor(()=>expect(root.querySelector('.hm-data-status')?.textContent).toContain('資料版本：'));
+    await vi.waitFor(()=>expect(root.querySelectorAll('.hm-old-boundary')).toHaveLength(68));
+    root.querySelector<HTMLButtonElement>('[data-year="1920"]')!.click();
+    await vi.waitFor(()=>expect(root.querySelectorAll('.hm-static-1920 .hm-slice-boundary')).toHaveLength(47));
+    const version=`sha256-${'b'.repeat(64)}`,manifest={...(readJson('history-data/manifest.json') as Record<string,unknown>),version,updatedAt:'2026-12-22T12:01:00Z'};
+    fetch.mockImplementation((input)=>{
+      const url=String(input);
+      if(url.includes('history-data/manifest.json?refresh='))return Promise.resolve({ok:true,json:async()=>manifest} as unknown as Response);
+      if(url.includes(`prefectures-1920.geojson?v=${version}`))return Promise.reject(new Error('simulated data request failure'));
+      return original(input);
+    });
+    root.querySelector<HTMLButtonElement>('.hm-refresh')!.click();
+    await vi.waitFor(()=>expect(root.querySelector('.hm-timeline-status')?.textContent).toContain('更新失敗'));
+    expect(root.querySelectorAll('.hm-static-1920 .hm-slice-boundary')).toHaveLength(47);
+    expect(root.querySelector('.hm-data-status')?.textContent).toContain('028916455f7c');
+    expect(root.querySelector('[data-year="1920"]')?.getAttribute('aria-pressed')).toBe('true');
+    expect(root.querySelector<HTMLButtonElement>('.hm-refresh')?.disabled).toBe(false);
+  });
+
+  it('rolls back the active layer when a refreshed GeoJSON collection is empty',async()=>{
+    const fetch=vi.mocked(globalThis.fetch),original=fetch.getMockImplementation()!;
+    await vi.waitFor(()=>expect(root.querySelector('.hm-data-status')?.textContent).toContain('資料版本：'));
+    root.querySelector<HTMLButtonElement>('[data-year="1920"]')!.click();
+    await vi.waitFor(()=>expect(root.querySelectorAll('.hm-static-1920 .hm-slice-boundary')).toHaveLength(47));
+    const version=`sha256-${'c'.repeat(64)}`,manifest={...(readJson('history-data/manifest.json') as Record<string,unknown>),version,updatedAt:'2026-12-22T12:02:00Z'};
+    fetch.mockImplementation((input,init)=>{
+      const url=String(input);
+      if(url.includes('history-data/manifest.json?refresh='))return Promise.resolve({ok:true,json:async()=>manifest} as unknown as Response);
+      if(url.includes(`prefectures-1920.geojson?v=${version}`))return Promise.resolve({ok:true,json:async()=>({type:'FeatureCollection',features:[]})} as unknown as Response);
+      return original(input,init);
+    });
+    root.querySelector<HTMLButtonElement>('.hm-refresh')!.click();
+    await vi.waitFor(()=>expect(root.querySelector('.hm-timeline-status')?.textContent).toContain('更新失敗'));
+    expect(root.querySelectorAll('.hm-static-1920 .hm-slice-boundary')).toHaveLength(47);
+    expect(root.querySelector('.hm-data-status')?.textContent).toContain('028916455f7c');
+  });
+
+  it('reports an offline refresh without dropping the current map',async()=>{
+    const fetch=vi.mocked(globalThis.fetch),original=fetch.getMockImplementation()!;
+    await vi.waitFor(()=>expect(root.querySelectorAll('.hm-old-boundary')).toHaveLength(68));
+    Object.defineProperty(navigator,'onLine',{configurable:true,value:false});
+    fetch.mockImplementation((input,init)=>String(input).includes('history-data/manifest.json?refresh=')?Promise.reject(new Error('offline')):original(input,init));
+    root.querySelector<HTMLButtonElement>('.hm-refresh')!.click();
+    await vi.waitFor(()=>expect(root.querySelector('.hm-timeline-status')?.textContent).toContain('目前離線'));
+    expect(root.querySelectorAll('.hm-old-boundary')).toHaveLength(68);
+    expect(root.querySelector<HTMLButtonElement>('.hm-refresh')?.disabled).toBe(false);
+  });
+
+  it('times out a stalled refresh request and preserves the current map',async()=>{
+    const fetch=vi.mocked(globalThis.fetch),original=fetch.getMockImplementation()!;
+    await vi.waitFor(()=>expect(root.querySelectorAll('.hm-old-boundary')).toHaveLength(68));
+    fetch.mockImplementation((input,init)=>{
+      if(!String(input).includes('history-data/manifest.json?refresh='))return original(input,init);
+      return new Promise((_resolve,reject)=>init?.signal?.addEventListener('abort',()=>reject(new DOMException('aborted','AbortError')),{once:true}));
+    });
+    vi.useFakeTimers();
+    try{
+      root.querySelector<HTMLButtonElement>('.hm-refresh')!.click();
+      await vi.advanceTimersByTimeAsync(20000);
+      await Promise.resolve();await Promise.resolve();await Promise.resolve();
+      expect(root.querySelector('.hm-timeline-status')?.textContent).toContain('更新逾時');
+      expect(root.querySelectorAll('.hm-old-boundary')).toHaveLength(68);
+      expect(root.querySelector<HTMLButtonElement>('.hm-refresh')?.disabled).toBe(false);
+    }finally{vi.useRealTimers();}
+  });
+
+  it('aborts an in-flight refresh when the history route is remounted',async()=>{
+    const fetch=vi.mocked(globalThis.fetch),original=fetch.getMockImplementation()!;
+    await vi.waitFor(()=>expect(root.querySelectorAll('.hm-old-boundary')).toHaveLength(68));
+    let requestSignal:AbortSignal|undefined;
+    fetch.mockImplementation((input,init)=>{
+      if(!String(input).includes('history-data/manifest.json?refresh='))return original(input,init);
+      requestSignal=init?.signal??undefined;
+      return new Promise((_resolve,reject)=>requestSignal?.addEventListener('abort',()=>reject(new DOMException('aborted','AbortError')),{once:true}));
+    });
+    root.querySelector<HTMLButtonElement>('.hm-refresh')!.click();
+    await vi.waitFor(()=>expect(requestSignal).toBeDefined());
+    mountHistory(root);
+    expect(requestSignal?.aborted).toBe(true);
+    await vi.waitFor(()=>expect(root.querySelector<HTMLButtonElement>('.hm-refresh')?.disabled).toBe(false));
+  });
+
+  it('does not let a delayed startup manifest downgrade a completed refresh',async()=>{
+    const fetch=vi.mocked(globalThis.fetch),original=fetch.getMockImplementation()!;
+    let finishInitial:(()=>void)|undefined;
+    const oldManifest=readJson('history-data/manifest.json') as Record<string,unknown>;
+    const newVersion=`sha256-${'d'.repeat(64)}`,newManifest={...oldManifest,version:newVersion,updatedAt:'2026-12-22T12:03:00Z'};
+    fetch.mockImplementation((input,init)=>{
+      const url=String(input);
+      if(url.includes('history-data/manifest.json?refresh='))return Promise.resolve({ok:true,json:async()=>newManifest} as unknown as Response);
+      if(url.includes('history-data/manifest.json'))return new Promise(resolve=>{finishInitial=()=>resolve({ok:true,json:async()=>oldManifest} as unknown as Response);});
+      return original(input,init);
+    });
+    root.innerHTML='';mountHistory(root);
+    await vi.waitFor(()=>expect(root.querySelectorAll('.hm-old-boundary')).toHaveLength(68));
+    root.querySelector<HTMLButtonElement>('.hm-refresh')!.click();
+    await vi.waitFor(()=>expect(root.querySelector('.hm-data-status')?.textContent).toContain(newVersion.slice(7,19)));
+    finishInitial!();
+    await Promise.resolve();await Promise.resolve();
+    expect(root.querySelector('.hm-data-status')?.textContent).toContain(newVersion.slice(7,19));
   });
 
   it('shows a direct load-failure state without blocking the page',async()=>{

@@ -54,10 +54,10 @@ describe('onsen map uses the original Atlas map', () => {
 
   it('aligns compact map controls at one size and tracks safe areas in fullscreen', () => {
     const css = readFileSync('src/onsen-map.css', 'utf8');
-    expect(css).toContain('.on-map-frame.ma-map-page :is(.ma-map-basemap-control,.on-pref-picker-slot .pa-picker-toggle,.ma-user-location,.ma-map-fullscreen){width:40px;height:40px;min-height:40px}');
-    expect(css).toContain('.on-map-frame .on-pref-picker-slot{position:absolute;z-index:700;top:10px;left:58px;');
-    expect(css).toContain('.ma-map-stage.is-fullscreen .on-pref-picker-slot{top:max(10px,env(safe-area-inset-top,0px));left:calc(max(10px,env(safe-area-inset-left,0px)) + 48px)}');
-    expect(css).toContain('.ma-map-stage.is-fullscreen .ma-user-location{top:max(10px,env(safe-area-inset-top,0px));right:calc(max(10px,env(safe-area-inset-right,0px)) + 48px)}');
+    expect(css).toContain('.on-map-frame.ma-map-page :is(.ma-map-basemap-control,.on-pref-picker-slot .pa-picker-toggle,.ma-user-location,.ma-map-fullscreen){width:34px;height:34px;min-height:34px}');
+    expect(css).toContain('.on-map-frame .on-pref-picker-slot{position:absolute;z-index:700;top:10px;left:94px;');
+    expect(css).toContain('.ma-map-stage.is-fullscreen .on-pref-picker-slot{top:max(10px,env(safe-area-inset-top,0px));left:calc(max(10px,env(safe-area-inset-left,0px)) + 84px)}');
+    expect(css).toContain('.ma-map-stage.is-fullscreen .ma-user-location{top:max(10px,env(safe-area-inset-top,0px));right:calc(max(10px,env(safe-area-inset-right,0px)) + 42px)}');
   });
 
   it('matches the other Atlas maps on phones without a height handle', () => {

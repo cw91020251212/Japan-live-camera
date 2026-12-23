@@ -6,7 +6,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const HOSTS = new Set(['travel-navi.visit-hokkaido.jp', 'kanko-miyazaki.jp', 'www.kanko-miyazaki.jp', 'town.aya.miyazaki.jp', 'www.town.aya.miyazaki.jp', 'photo53.com', 'www.photo53.com']);
 const DEPLOYED = 'https://cw91020251212.github.io/Japan-live-camera/atlas/photos/';
 const MAX_BYTES = 20 * 1024 * 1024;
-const TIMEOUT_MS = 15000;
+const TIMEOUT_MS = 30000;
 class Unavailable extends Error {}
 
 export function validateSource(source, deployed = false) {

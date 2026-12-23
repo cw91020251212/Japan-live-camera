@@ -32,8 +32,9 @@
 .home-main .chapter-navigation { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem; margin-top: .85rem; }
 .home-main .directory-status { font-size: .8rem; color: var(--home-muted); margin: 0; }
 .home-main .chapter-navigation > div { display: flex; gap: .45rem; }
-.home-main .chapter-navigation button { display: inline-flex; align-items: center; gap: .3rem; min-height: 44px; min-width: 44px; padding: .35rem .6rem; font-size: .85rem; font-weight: 500; border: 1px solid #879380; background: transparent; color: #294435; border-radius: .3rem; }
-.home-main .chapter-navigation button:disabled { opacity: .45; cursor: default; }
+.home-main .chapter-navigation button { display: inline-flex; align-items: center; gap: .3rem; min-height: 44px; min-width: 44px; padding: .35rem .6rem; font-size: .85rem; font-weight: 500; border: 1px solid #879380; background: #f8f9f3; color: #294435; border-radius: .3rem; }
+.home-main .chapter-navigation button:hover:not(:disabled) { background: #ffffff; }
+.home-main .chapter-navigation button:disabled { background: #f1f2ec; opacity: .7; cursor: default; }
 .home-main .prefecture-directory :is(a,button,input,select,summary):focus-visible { outline: 3px solid #145c80; outline-offset: 3px; }
 /* Keep the entrance visible where the older mobile layer hides home-start. */
 .home-main .hero-inner .home-start { display: flex; align-items: center; gap: .7rem; margin: 1rem 0; }

@@ -56,8 +56,8 @@ describe('heritage fullscreen icon control', () => {
     const icon = matching('.wh-fullscreen svg');
 
     expect(button).toBeDefined();
-    expect(button?.getPropertyValue('width')).toBe('32px');
-    expect(button?.getPropertyValue('height')).toBe('32px');
+    expect(button?.getPropertyValue('width')).toBe('34px');
+    expect(button?.getPropertyValue('height')).toBe('34px');
     expect(button?.getPropertyValue('padding')).toBe('0');
     expect(button?.getPropertyValue('border-radius')).toBe('4px');
     expect(button?.getPropertyValue('font-size')).toBe('0');

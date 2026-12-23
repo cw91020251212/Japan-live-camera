@@ -14,6 +14,7 @@ const castleTs = read('castle-map.ts');
 const castleCss = read('castle-map.css');
 const prefectureCss = read('prefecture-atlas.css');
 const mountainCss = read('mountain-map.css');
+const controlCss = read('map-control-standard.css');
 const openFreeMapTs = read('openfreemap-basemap.ts');
 const heritageCss = read('heritage-fullscreen.css');
 const historyCss = read('history-map.css');
@@ -61,8 +62,8 @@ describe('Atlas map inventory and shared overlay layout', () => {
     expect(castleTs).toContain('<svg viewBox="0 0 24 24"');
     expect(castleTs).toContain('M6.5 6.1h11l-1.4 2H7.9zM8.2 8.1h7.6v3.2H8.2z');
     expect(castleTs).toContain('M1.5 15.4h21l-2.5 2.2H4zM4.2 17.2h15.6v3H4.2z');
-    expect(castleCss).toMatch(/\.castle-picker-slot\{left:10px;max-width:calc\(100% - 120px\)/);
-    expect(castleCss).toMatch(/\.castle-basemap-host\{position:absolute[^}]*left:60px/);
+    expect(castleCss).toMatch(/\.castle-picker-slot\{left:52px;max-width:calc\(100% - 162px\)/);
+    expect(castleCss).toMatch(/\.castle-basemap-host\{position:absolute[^}]*left:94px/);
     expect(castleCss).toMatch(/\.castle-picker-panel\s*\{[^}]*top:\s*calc\(100% \+ 6px\);[^}]*left:\s*0/s);
     expect(castleTs).not.toMatch(/castle-picker[^`]*<input|<input[^`]*castle-picker/is);
     expect(castleCss).toContain('touch-action: pan-y');
@@ -70,11 +71,11 @@ describe('Atlas map inventory and shared overlay layout', () => {
 
   it('aligns the prefecture map, mountain chooser, and their dropdowns to the same top-left pattern', () => {
     expect(prefectureCss).toMatch(/\.pa-toolbar\s*\{[^}]*top:\s*10px;[^}]*left:\s*10px/s);
-    expect(prefectureCss).toMatch(/\.pa-toolbar>\.pa-picker\s*\{[^}]*margin-left:\s*42px/s);
+    expect(prefectureCss).toMatch(/\.pa-toolbar>\.pa-picker\s*\{[^}]*margin-left:\s*94px/s);
     expect(prefectureCss).toMatch(/\.pa-actions \.pa-zoom\s*\{[^}]*top:\s*0;left:\s*0;[^}]*flex-direction:\s*column-reverse/s);
-    expect(mountainCss).toMatch(/\.mt-picker-slot\s*\{[^}]*top:\s*10px;[^}]*left:\s*10px/s);
-    expect(mountainCss).toMatch(/\.mt-picker-slot\s*\{[^}]*left:\s*10px/s);
-    expect(mountainCss).toMatch(/\.mt-basemap-host\s*\{[^}]*top:\s*10px;[^}]*left:\s*60px/s);
+    expect(controlCss).toContain('.mt-map-frame :is(.atlas-map-refresh,.mt-picker-slot,.mt-basemap-host){top:10px!important}');
+    expect(controlCss).toContain('.mt-map-frame:is(:fullscreen,.mt-map-expanded) :is(.atlas-map-refresh,.mt-picker-slot,.mt-basemap-host)');
+    expect(mountainCss).not.toMatch(/\.mt-map-frame(?:[^}]*)\.(?:atlas-map-refresh|mt-picker-slot|mt-basemap-host)[^{]*\{[^}]*\b(?:top|left):/s);
     expect(mountainCss).toMatch(/\.mt-picker-slot\s*\{[^}]*z-index:\s*700/s);
     expect(mountainCss).toMatch(/\.mt-basemap-host\s*\{[^}]*z-index:\s*700/s);
     expect(pickerCss).toMatch(/top:\s*calc\(100% \+ 6px\);/);
@@ -144,7 +145,7 @@ describe('Atlas map inventory and shared overlay layout', () => {
     expect(zoomCss).toMatch(/@media\s*\(max-width:\s*760px\)\s*\{[^}]*\.leaflet-container \.leaflet-control-zoom,[^}]*\.pa-atlas[^}]*\.pa-zoom,[^}]*\.hm-page[^}]*\.hm-zoom-controls[^}]*display:\s*none !important/s);
     expect(zoomCss).not.toMatch(/\.leaflet-container \.leaflet-control-zoom\s*\{[^}]*display:\s*none/s);
     expect(zoomCss).not.toMatch(/@media\s*\(min-width/);
-    expect(castleCss).toContain('.castle-map-frame.is-fullscreen .castle-picker-slot { left: max(10px, env(safe-area-inset-left, 0px)); }');
+    expect(castleCss).toContain('.castle-map-frame.is-fullscreen .castle-picker-slot { left: calc(max(10px, env(safe-area-inset-left, 0px)) + 42px); }');
     expect(heritageCss).toContain('.wh-map');
     expect(historyCss).toContain('.hm-zoom-controls');
     expect(mapPageTs).toContain('toolbox.open = false');

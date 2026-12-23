@@ -2,6 +2,7 @@ import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import {mountCameraBasemap} from './camera-basemap';
 import {bindAtlasFullscreen} from './atlas-fullscreen';
+import {atlasMapRefreshMarkup,bindAtlasMapRefresh} from './atlas-map-refresh';
 import {bindMapOverlayDismissal} from './map-overlay-dismissal';
 import {bindLeafletUserLocationWithHook,isJapanCoordinate} from './user-location';
 import {type CastleRecord} from './castle-data';
@@ -36,7 +37,7 @@ export function mountCastleMap(host:HTMLElement,castles:readonly CastleRecord[],
   mounted.get(host)?.();
   host.innerHTML=`<section class="castle-map-section" aria-labelledby="castle-map-title">
     <div class="castle-map-heading"><div><p class="castle-map-eyebrow">CASTLES OF JAPAN</p><h2 id="castle-map-title">日本名城互動地圖</h2></div></div>
-    <div class="castle-map-frame"><div class="castle-basemap-host"><div class="atlas-basemap-control atlas-basemap-control--icon castle-basemap-control"><label><select class="atlas-basemap-icon-select" aria-label="選擇名城地圖底圖"><option value="prefectures">都道府縣色塊</option><option value="streets">道路地圖</option><option value="minimal">OpenFreeMap Positron（道路／地名）</option></select></label></div></div><button type="button" class="atlas-user-location castle-user-location" aria-label="定位我目前位置" title="定位我目前位置"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button><div class="castle-map" id="castle-interactive-map" role="region" aria-label="日本名城互動地圖" tabindex="0"></div>
+    <div class="castle-map-frame"><div class="castle-basemap-host"><div class="atlas-basemap-control atlas-basemap-control--icon castle-basemap-control"><label><select class="atlas-basemap-icon-select" aria-label="選擇名城地圖底圖"><option value="prefectures">都道府縣色塊</option><option value="streets">道路地圖</option><option value="minimal">OpenFreeMap Positron（道路／地名）</option></select></label></div></div>${atlasMapRefreshMarkup()}<button type="button" class="atlas-user-location castle-user-location" aria-label="定位我目前位置" title="定位我目前位置"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button><div class="castle-map" id="castle-interactive-map" role="region" aria-label="日本名城互動地圖" tabindex="0"></div>
       <div class="castle-map-scroll-rail castle-map-scroll-rail-left atlas-map-scroll-rail" aria-hidden="true"></div><div class="castle-map-scroll-rail castle-map-scroll-rail-right atlas-map-scroll-rail" aria-hidden="true"></div>
       <div class="castle-picker-slot"><button type="button" class="castle-picker-toggle" aria-label="選擇城名" title="選擇城名" aria-haspopup="listbox" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#111" stroke="none" d="M9 2c-1.4 1.8-2.8 1.1-3.1-.8C5.4 3.5 6.9 5.4 9 5.4h6c2.1 0 3.6-1.9 3.1-4.2-.3 1.9-1.7 2.6-3.1.8zM6.5 6.1h11l-1.4 2H7.9zM8.2 8.1h7.6v3.2H8.2zM5.2 11.2h13.6l-1.7 2.2H6.9zM7 13.1h10v3.4H7zM1.5 15.4h21l-2.5 2.2H4zM4.2 17.2h15.6v3H4.2zM4.8 19.6h14.4L23.5 23H.5z"/><path fill="#fffef4" stroke="none" d="M8.9 8.7h1.1v1.2H8.9zm2.5 0h1.1v1.2h-1.1zm2.5 0H15v1.2h-1.1zM11 11.1h2l-1 1.1zM8 13.8h1.2v1.2H8zm2.4 0h1.2v1.2h-1.2zm4.4 0H16v1.2h-1.2zM5.8 17.9H7v1.2H5.8zm3 0H10v1.2H8.8zm4.4 0h1.2v1.2h-1.2zm3 0h1.2v1.2h-1.2z"/></svg></button>
         <div class="castle-picker-panel" hidden><div class="castle-picker-options" role="listbox" aria-label="日本名城列表"></div>
@@ -49,7 +50,8 @@ export function mountCastleMap(host:HTMLElement,castles:readonly CastleRecord[],
   const get=<T extends Element>(selector:string)=>host.querySelector<T>(selector)!;
   const unbindMapOverlayDismissal=bindMapOverlayDismissal(host);
   const mapEl=get<HTMLElement>('.castle-map');
-  const userLocationButton=get<HTMLButtonElement>('.castle-user-location');
+  const userLocationButton=get<HTMLButtonElement>('.castle-user-location'),refreshButton=get<HTMLButtonElement>('.atlas-map-refresh');
+  const unbindMapRefresh=bindAtlasMapRefresh(refreshButton);
   const pickerSlot=get<HTMLElement>('.castle-picker-slot');
   const toggle=get<HTMLButtonElement>('.castle-picker-toggle'),panel=get<HTMLElement>('.castle-picker-panel'),options=get<HTMLElement>('.castle-picker-options'),status=get<HTMLElement>('.castle-map-status');
   const basemapSelect=get<HTMLSelectElement>('.castle-basemap-control select');
@@ -235,5 +237,5 @@ export function mountCastleMap(host:HTMLElement,castles:readonly CastleRecord[],
       pendingReturnCastle=undefined;if(returnRestoreTimer){window.clearTimeout(returnRestoreTimer);returnRestoreTimer=0;}
     }else map.invalidateSize({pan:false});
   }):undefined;resize?.observe(mapEl);
-  const cleanup=()=>{if(markerLabelFrame.id)cancelAnimationFrame(markerLabelFrame.id);if(returnRestoreTimer)window.clearTimeout(returnRestoreTimer);resize?.disconnect();unbindMapOverlayDismissal();unbindUserLocation();unbindFullscreen();host.removeEventListener('click',onPopupDetailClick,true);host.removeEventListener('click',onPopupCloseButton,true);document.removeEventListener('pointerdown',outside,true);basemapSelect.removeEventListener('change',onBasemapChange);basemap.destroy();map.remove();mounted.delete(host);};mounted.set(host,cleanup);return cleanup;
+  const cleanup=()=>{if(markerLabelFrame.id)cancelAnimationFrame(markerLabelFrame.id);if(returnRestoreTimer)window.clearTimeout(returnRestoreTimer);resize?.disconnect();unbindMapOverlayDismissal();unbindUserLocation();unbindFullscreen();unbindMapRefresh();host.removeEventListener('click',onPopupDetailClick,true);host.removeEventListener('click',onPopupCloseButton,true);document.removeEventListener('pointerdown',outside,true);basemapSelect.removeEventListener('change',onBasemapChange);basemap.destroy();map.remove();mounted.delete(host);};mounted.set(host,cleanup);return cleanup;
 }
