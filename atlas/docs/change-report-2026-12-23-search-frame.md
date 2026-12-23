@@ -49,3 +49,10 @@
 
 - 公開黑盒測試再次確認百名山 popup 並不在 `mapFrame` 內，導致原有 click handler 完全收不到詳細資料按鈕。
 - 將百名山 popup 詳細資料事件改為 document capture，並在 detail handler 執行前收起 `mt-map-expanded`。
+
+## 追加修正：全屏控制列對齊及更新 reset
+
+- 百名山全屏控制列統一 refresh、山名選擇、底圖三個按鈕的 top/left/safe-area 座標，避免手機全屏時 refresh 垂直錯位。
+- 更新按鈕不再只依賴頁面 reload：百名山會關閉 popup／詳細對話框、清除已選山峰與搜尋／篩選狀態，重新渲染全部百名山並 fit 回日本全圖。
+- 共用更新控制器在 reset callback 完成後恢復按鈕可用狀態。
+- 回歸測試：`atlas-map-refresh.test.ts`、`atlas-fullscreen.test.ts` 通過；正式 build 通過。

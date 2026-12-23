@@ -67,6 +67,13 @@
 .mt-map-frame:fullscreen,.mt-map-frame.mt-map-expanded{position:fixed!important;inset:0!important;z-index:12000!important;width:100vw!important;height:100dvh!important;max-width:none!important;margin:0!important;border:0!important;border-radius:0!important;background:#dcece9;}
 .mt-map-frame:fullscreen .mt-map,.mt-map-frame.mt-map-expanded .mt-map{width:100%!important;height:100dvh!important;min-height:0!important;max-height:none!important;border:0!important;border-radius:0!important;}
 .mt-map-frame:fullscreen .mt-fullscreen,.mt-map-frame.mt-map-expanded .mt-fullscreen{top:max(10px,env(safe-area-inset-top));right:max(10px,env(safe-area-inset-right));}
+.mt-map-frame .atlas-map-refresh,.mt-map-frame .mt-picker-slot,.mt-map-frame .mt-basemap-host{top:10px!important;}
+.mt-map-frame .atlas-map-refresh{left:10px!important;}
+.mt-map-frame .mt-picker-slot{left:52px!important;}
+.mt-map-frame .mt-basemap-host{left:94px!important;}
+.mt-map-frame:fullscreen .atlas-map-refresh,.mt-map-frame.mt-map-expanded .atlas-map-refresh{top:max(10px,env(safe-area-inset-top,0px))!important;left:max(10px,env(safe-area-inset-left,0px))!important;}
+.mt-map-frame:fullscreen .mt-picker-slot,.mt-map-frame.mt-map-expanded .mt-picker-slot{top:max(10px,env(safe-area-inset-top,0px))!important;left:calc(max(10px,env(safe-area-inset-left,0px)) + 42px)!important;}
+.mt-map-frame:fullscreen .mt-basemap-host,.mt-map-frame.mt-map-expanded .mt-basemap-host{top:max(10px,env(safe-area-inset-top,0px))!important;left:calc(max(10px,env(safe-area-inset-left,0px)) + 84px)!important;}
 body.mt-mountain-fullscreen{overflow:hidden!important;}
 @media(max-width:760px){
   .mt-page{display:flex;flex-direction:column;gap:0;padding:8px 10px 16px;}

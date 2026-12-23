@@ -82,7 +82,7 @@ export function mountJapaneseMountains(root:HTMLElement,params:URLSearchParams,d
   const settings=get<HTMLDetailsElement>('.mt-settings'),settingsToggle=get<HTMLElement>('.mt-settings>summary'),settingsForm=get<HTMLFormElement>('.mt-controls');
   const status=get<HTMLElement>('.mt-status'),detail=get<HTMLElement>('.mt-detail'),dialog=get<HTMLElement>('.mt-detail-dialog'),dialogDetail=get<HTMLElement>('.mt-dialog-detail'),dialogClose=get<HTMLButtonElement>('.mt-dialog-close'),list=get<HTMLUListElement>('.mt-list'),listCount=get<HTMLElement>('.mt-list-count');
   const mapFrame=get<HTMLElement>('.mt-map-frame'),userLocationButton=get<HTMLButtonElement>('.mt-user-location'),fullscreenButton=get<HTMLButtonElement>('.mt-fullscreen');
-  const unbindMapRefresh=bindAtlasMapRefresh(get<HTMLButtonElement>('.atlas-map-refresh'));
+  let unbindMapRefresh=()=>{};
   const unbindMapOverlayDismissal=bindMapOverlayDismissal(root);
   const onPopupDetailClick=(event:MouseEvent)=>{
     const target=event.target;
@@ -366,6 +366,12 @@ export function mountJapaneseMountains(root:HTMLElement,params:URLSearchParams,d
   if(selected)map.setView([selected.latitude,selected.longitude],9,{animate:false});
   else fitJapan();
   render();
+  unbindMapRefresh=bindAtlasMapRefresh(get<HTMLButtonElement>('.atlas-map-refresh'),()=>{
+    if(!dialog.hidden)dismissDialog();
+    map.closePopup();
+    selected=undefined;query='';search.value='';area='全部區域';areaSelect.value=area;order='name';sort.value=order;
+    render();fitJapan();closeSettings();
+  });
   if(selected){renderDetail(selected);paintSelection();markers.get(selected.id)?.openPopup();refreshMountainLabels();}
   let observedInitialResize=false;
   const resize=typeof ResizeObserver!=='undefined'?new ResizeObserver(()=>{

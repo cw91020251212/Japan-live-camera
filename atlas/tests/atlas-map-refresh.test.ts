@@ -13,15 +13,15 @@ describe('shared map refresh control', () => {
     expect(button.querySelector('svg')).not.toBeNull();
   });
 
-  it('reloads once on activation and removes its handler during cleanup', () => {
-    const button=createAtlasMapRefreshButton(),reload=vi.fn();
-    const unbind=bindAtlasMapRefresh(button,reload);
+  it('runs reset once on activation, restores availability and removes its handler during cleanup', () => {
+    const button=createAtlasMapRefreshButton(),reset=vi.fn();
+    const unbind=bindAtlasMapRefresh(button,reset);
     button.click();
-    expect(reload).toHaveBeenCalledOnce();
-    expect(button.disabled).toBe(true);
+    expect(reset).toHaveBeenCalledOnce();
+    expect(button.disabled).toBe(false);
     unbind();
     button.disabled=false;
     button.click();
-    expect(reload).toHaveBeenCalledOnce();
+    expect(reset).toHaveBeenCalledOnce();
   });
 });
