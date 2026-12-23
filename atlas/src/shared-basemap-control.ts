@@ -125,12 +125,18 @@ export function mountSharedBasemapControl(
   const removeLayer = (layer: L.Layer) => { if (hasLayer(layer)) map.removeLayer(layer); };
   const removeOriginal = () => { for (const layer of originalLayers) removeLayer(layer); };
   const addOriginal = () => { for (const layer of originalLayers) if (!hasLayer(layer)) layer.addTo(map); };
-  const removeStreet = () => { if (streetLayer) removeLayer(streetLayer); };
+  const removeStreet = () => {
+    status?.setStatus('ready');
+    if (streetLayer) removeLayer(streetLayer);
+  };
   const addStreet = () => {
     streetLayer ??= L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom: 19, updateWhenZooming: false, keepBuffer: 1, attribution: streetAttribution});
     streetLayer.addTo(map);
     streetLayer.bringToBack?.();
     status ??= mountMapLoadStatus(host, () => streetLayer?.redraw());
+    // A layer can be removed and re-added without being reconstructed. Make the
+    // status surface represent this new active load instead of a prior error.
+    status.setStatus('loading', '地圖載入中…');
     status.track(streetLayer);
   };
   const removePrefectures = () => { if (prefectureLayer) removeLayer(prefectureLayer); };
@@ -155,7 +161,12 @@ export function mountSharedBasemapControl(
     void loadLand().then(land => {
       loadingPrefectures = false;
       mountPrefectureLayer(land);
-    }).catch(() => { loadingPrefectures = false; });
+    }).catch(() => {
+      // Do not permanently cache a rejected dynamic import: a later mode
+      // switch must be able to recover after a transient network failure.
+      landPromise = null;
+      loadingPrefectures = false;
+    });
   };
   const closeOpenFreeMap = () => { openFreeMap?.destroy(); openFreeMap = null; };
   const ensureOpenFreeMap = () => {

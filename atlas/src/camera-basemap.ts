@@ -244,8 +244,10 @@ export function mountCameraBasemap(map:L.Map,selectedCode:string|undefined,large
           maxZoom:19,updateWhenZooming:false,keepBuffer:1,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
         });
         streetLayer.addTo(map).bringToBack();
+        tileStatus?.setStatus('loading', '地圖載入中…');
         trackStreetTiles();
       }else{
+        tileStatus?.setStatus('ready');
         if(streetLayer && map.hasLayer(streetLayer))map.removeLayer(streetLayer);
         if(mapStyle==='minimal'&&!openFreeMap&&!openingOpenFreeMap){
           openingOpenFreeMap=true;

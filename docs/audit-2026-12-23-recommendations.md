@@ -74,3 +74,12 @@
 ## 6. 剩餘風險與回滾
 
 主要剩餘風險是完整內容測試既有失敗、大型 chunk 警告、外部 OSM／OpenFreeMap／YouTube／官方鏡頭服務可用性，以及未能完成 Safari／真機／真斷網驗證。新增檔案及五個實作／設定檔的變更均可由單一 commit 回滾；未改資料格式、URL、直播來源、Leaflet／MapLibre 版本或部署平台。
+
+## 7. 第二輪低風險強化（2026-12-23）
+
+基於完整內容測試及共用底圖程式碼複查，確認兩個可重現的共通問題並修正：
+
+1. `shared-basemap-control.ts` 在道路底圖曾發生 tile error 後切換到其他模式，狀態提示可能保留舊的 partial-error；重新啟用道路底圖時現在會明確回到 loading 狀態，離開道路底圖時由 caller 將提示轉為 ready 並按既有計時隱藏。主鏡頭 `camera-basemap.ts` 同步處理模式切換。
+2. 共用都道府縣幾何的 dynamic import 若遇到暫時性網路失敗，原本會快取 rejected promise，後續切換模式無法重新載入；現在 catch 會清除 `landPromise`，允許下一次使用者切換重新嘗試，不會自動無限重試。
+
+第二輪變更檔案：`atlas/src/shared-basemap-control.ts`、`atlas/src/camera-basemap.ts`、`atlas/tests/map-load-status.test.ts`。新增「inactive layer error 可由模式切換清除」測試；root tests 為 45/45，atlas core 由 191 增至 192 tests 並全部通過，production build 及 `git diff --check` 通過。未改公開 URL、地圖 provider、資料格式、直播來源或既有流程。大型 chunk warning 仍為既有風險；完整內容測試中的其餘失敗仍保留為 non-blocking 契約／資料測試問題，未用測試修改掩蓋。

@@ -54,4 +54,18 @@ describe('map load status', () => {
     expect(host.textContent).toContain('正在重新載入地圖');
     controller.destroy();
   });
+
+  it('allows an inactive layer error to be dismissed when the mode changes', () => {
+    vi.useFakeTimers();
+    const host = document.createElement('div');
+    const layer = new FakeLayer();
+    const controller = mountMapLoadStatus(host);
+    controller.track(layer as never);
+    layer.emit('tileerror');
+    expect(host.querySelector('[data-state="partial-error"]')).not.toBeNull();
+    controller.setStatus('ready');
+    vi.advanceTimersByTime(1200);
+    expect((host.querySelector('.atlas-map-load-status') as HTMLElement).hidden).toBe(true);
+    controller.destroy();
+  });
 });
