@@ -25,6 +25,9 @@ describe('responsive desktop primary navigation',()=>{
     expect(main).toContain('icons/onsen-nav-icon.jpg');
     expect(readFileSync('public/icons/onsen-nav-icon.jpg').subarray(0,3).toString('hex')).toBe('ffd8ff');
     expect(onsenIcon).not.toContain('.onsen-feature-icon { display: none; }');
+    expect(onsenIcon).toContain('.site-header nav a[href$="/heritage/"] > svg { color: #7b6a42; }');
+    expect(onsenIcon).toContain('.site-header nav a[href$="/mountains/"] > svg { color: #4f8066; }');
+    expect(onsenIcon).toContain('.site-header nav a[href$="/castles/"] > svg { color: #8b5c3d; }');
   });
   it('preserves the existing mobile collapse breakpoints and font sizes',()=>{
     expect(home).toContain('@media (max-width: 760px)');

@@ -12,3 +12,12 @@
   height: 22px;
   margin-inline-end: .55rem;
 }
+
+/* Small category accents keep the primary menu scannable without colouring the labels. */
+.site-header nav a[href="/map/all"] > svg { color: #2f765b; }
+.site-header nav a[href$="/heritage/"] > svg { color: #7b6a42; }
+.site-header nav a[href$="/history/"] > svg { color: #76685d; }
+.site-header nav a[href$="/mountains/"] > svg { color: #4f8066; }
+.site-header nav a[href$="/castles/"] > svg { color: #8b5c3d; }
+.site-header nav a[href$="/mascots/"] > svg { color: #b27645; }
+.site-header nav a[href$="/phrasebook/"] > svg { color: #557b91; }
