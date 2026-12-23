@@ -93,3 +93,9 @@
 新增 `atlas/src/mount-lifecycle.ts`，把 cleanup registration、disposed 狀態及只執行一次的 reverse-order dispose 形成 typed boundary。`atlas/src/heritage-map.ts` 只集中既有 cleanup，不改既有事件、資料、畫面、URL、底圖 provider 或直播來源。新增 `atlas/tests/mount-lifecycle.test.ts`，覆蓋 cleanup 一次性、dispose 後註冊立即清理及 async result 不更新 DOM 的 guard contract。
 
 驗證結果：`npm run test:core -- --run tests/mount-lifecycle.test.ts tests/heritage-map.test.ts` 實際執行整個 core 範圍，13 files／198 tests 通過；`npm run build` 通過；`git diff --check` 通過。此切片尚未宣稱完成整個 Phase 2，mountain、castle、onsen、camera、prefecture atlas 及 history map 仍待逐步搬遷。
+
+## 10. Phase 3 第一個 bundle observability slice（2026-12-23）
+
+新增 `atlas/scripts/check-bundle-budget.ts`，並加入 `npm run analyze:bundle`。此工具為 warning-only，不修改 production runtime，也不改公開 URL、資料格式、Leaflet／MapLibre、直播來源或部署方式。實際分析 127 個 JS／CSS assets，3 個超過 500 KiB 警告門檻：`mascot-directory` 1143.0 KiB、`maplibre-gl` 784.6 KiB、`onsen-map` 539.6 KiB。這建立了 Phase 3 後續拆 chunk 的可比較基線；沒有把既有大型 chunk 警告包裝成已修復。
+
+驗證：`npm run analyze:bundle` 通過並輸出報告；`npm run build` 通過；Phase 2 core regression 13 files／198 tests 通過。下一個 Phase 3 slice 才會在確認 caller 與 route 初始化邊界後，逐一處理實際 code-splitting。

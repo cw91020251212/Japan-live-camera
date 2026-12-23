@@ -185,6 +185,10 @@ apply(data);
 
 新增 `atlas/tests/mount-lifecycle.test.ts`，覆蓋 cleanup 只執行一次、卸載後註冊立即清理，以及 async callback 在 disposed 後不套用結果。受影響的 atlas core 測試為 13 files／198 tests 通過，production build 通過，`git diff --check` 通過。下一個 Phase 2 slice 再處理 mountain map，並逐步加入更直接的卸載後 DOM 不更新測試。
 
+## Phase 3 第一個 bundle observability slice（2026-12-23）
+
+新增 `atlas/scripts/check-bundle-budget.ts` 及 `npm run analyze:bundle`。它只分析 production `dist/assets` 並輸出 warning，不阻擋既有部署、不改 runtime、不改 route、資料或使用流程。現有基線為 127 個 JS／CSS assets，其中 3 個超過 500 KiB warning threshold：mascot directory 1143.0 KiB、MapLibre 784.6 KiB、onsen map 539.6 KiB。這些是後續 code-splitting 的量測目標，不會被誤當成已完成優化。
+
 ## 參考資料
 
 - 目前專案原始碼與公開部署：<https://github.com/cw91020251212/Japan-live-camera>、<https://cw91020251212.github.io/Japan-live-camera/atlas/>
