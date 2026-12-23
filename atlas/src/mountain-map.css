@@ -55,8 +55,8 @@
 .mt-popup-thumbnail{display:block;width:56px;height:42px;object-fit:cover;border-radius:4px;background:#e9eee6;}
 .mt-map-popup-copy{display:grid;gap:2px;min-width:0;}
 .mt-map.leaflet-container a.leaflet-popup-close-button{z-index:4;display:grid;place-items:center;width:44px;height:44px;padding:0;border:1px solid #91a296;border-radius:8px;background:#fffef9;color:#294d3e;font-size:24px;line-height:44px;box-shadow:0 1px 4px #1c2d2638;}
-.mt-basemap-host{position:absolute;z-index:700;top:10px;left:94px;width:34px;height:34px;}
-.mt-picker-slot{position:absolute;z-index:700;top:10px;left:52px;max-width:calc(100% - 162px);}
+.mt-basemap-host{position:absolute;z-index:700;width:34px;height:34px;}
+.mt-picker-slot{position:absolute;z-index:700;max-width:calc(100% - 162px);}
 .mt-picker .pa-picker-toggle{max-width:min(230px,calc(100vw - 100px));overflow:hidden;text-overflow:ellipsis;}
 .mt-picker-search{position:sticky;top:-4px;z-index:2;display:block;margin:-4px -4px 4px;padding:4px;background:#fffef9;}
 .mt-picker-search input{display:block;box-sizing:border-box;width:100%;min-height:38px;padding:7px 10px;border:1px solid #96a99e;border-radius:5px;background:#fff;color:#284b3a;font:500 .95rem/1.3 system-ui,sans-serif;}
@@ -66,14 +66,6 @@
 .mt-picker :is(.pa-picker-toggle,.pa-picker-option,.mt-picker-search input):focus-visible{outline:3px solid #145c80;outline-offset:-3px;}
 .mt-map-frame:fullscreen,.mt-map-frame.mt-map-expanded{position:fixed!important;inset:0!important;z-index:12000!important;width:100vw!important;height:100dvh!important;max-width:none!important;margin:0!important;border:0!important;border-radius:0!important;background:#dcece9;}
 .mt-map-frame:fullscreen .mt-map,.mt-map-frame.mt-map-expanded .mt-map{width:100%!important;height:100dvh!important;min-height:0!important;max-height:none!important;border:0!important;border-radius:0!important;}
-.mt-map-frame:fullscreen .mt-fullscreen,.mt-map-frame.mt-map-expanded .mt-fullscreen{top:max(10px,env(safe-area-inset-top));right:max(10px,env(safe-area-inset-right));}
-.mt-map-frame .atlas-map-refresh,.mt-map-frame .mt-picker-slot,.mt-map-frame .mt-basemap-host{top:10px!important;}
-.mt-map-frame .atlas-map-refresh{left:10px!important;}
-.mt-map-frame .mt-picker-slot{left:52px!important;}
-.mt-map-frame .mt-basemap-host{left:94px!important;}
-.mt-map-frame:fullscreen .atlas-map-refresh,.mt-map-frame.mt-map-expanded .atlas-map-refresh{top:max(10px,env(safe-area-inset-top,0px))!important;left:max(10px,env(safe-area-inset-left,0px))!important;}
-.mt-map-frame:fullscreen .mt-picker-slot,.mt-map-frame.mt-map-expanded .mt-picker-slot{top:max(10px,env(safe-area-inset-top,0px))!important;left:calc(max(10px,env(safe-area-inset-left,0px)) + 42px)!important;}
-.mt-map-frame:fullscreen .mt-basemap-host,.mt-map-frame.mt-map-expanded .mt-basemap-host{top:max(10px,env(safe-area-inset-top,0px))!important;left:calc(max(10px,env(safe-area-inset-left,0px)) + 84px)!important;}
 body.mt-mountain-fullscreen{overflow:hidden!important;}
 @media(max-width:760px){
   .mt-page{display:flex;flex-direction:column;gap:0;padding:8px 10px 16px;}
@@ -92,7 +84,7 @@ body.mt-mountain-fullscreen{overflow:hidden!important;}
   .mt-note{font-size:.9rem;}
   .mt-controls .mt-search-label{flex-basis:100%;min-width:100%;}
 }
-@media(max-width:760px){.mt-basemap-host{top:10px;left:94px}.mt-picker-slot{left:52px;max-width:calc(100% - 162px);}}
+@media(max-width:760px){.mt-picker-slot{max-width:calc(100% - 162px);}}
 @media(max-width:375px){
   .mt-page{padding-left:8px;padding-right:8px;}
   .mt-map{height:calc(100svh - 110px);height:calc(100dvh - 110px);}

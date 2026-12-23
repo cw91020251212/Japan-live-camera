@@ -83,6 +83,7 @@ export function mountJapaneseMountains(root:HTMLElement,params:URLSearchParams,d
   const status=get<HTMLElement>('.mt-status'),detail=get<HTMLElement>('.mt-detail'),dialog=get<HTMLElement>('.mt-detail-dialog'),dialogDetail=get<HTMLElement>('.mt-dialog-detail'),dialogClose=get<HTMLButtonElement>('.mt-dialog-close'),list=get<HTMLUListElement>('.mt-list'),listCount=get<HTMLElement>('.mt-list-count');
   const mapFrame=get<HTMLElement>('.mt-map-frame'),userLocationButton=get<HTMLButtonElement>('.mt-user-location'),fullscreenButton=get<HTMLButtonElement>('.mt-fullscreen');
   let unbindMapRefresh=()=>{};
+  let resetInProgress=false;
   const unbindMapOverlayDismissal=bindMapOverlayDismissal(root);
   const onPopupDetailClick=(event:MouseEvent)=>{
     const target=event.target;
@@ -186,6 +187,25 @@ export function mountJapaneseMountains(root:HTMLElement,params:URLSearchParams,d
   const setFallbackFullscreen=(expanded:boolean)=>{
     mapFrame.classList.toggle('mt-map-expanded',expanded);document.body.classList.toggle('mt-mountain-fullscreen',expanded);syncFullscreen();
   };
+  async function resetMountainMap():Promise<void>{
+    if(resetInProgress)return;
+    resetInProgress=true;
+    let fullscreenExitFailed=false;
+    try{
+      map.closePopup();
+      if(!dialog.hidden){clearDialogHistory();closeDetailDialog(false);}
+      selected=undefined;query='';search.value='';area='全部區域';areaSelect.value=area;order='name';sort.value=order;
+      picker?.setCurrent(null);
+      basemap.setMode('original');
+      render();fitJapan();closeSettings();
+      setFallbackFullscreen(false);
+      if(document.fullscreenElement===mapFrame&&document.exitFullscreen){
+        try{await document.exitFullscreen();}catch{fullscreenExitFailed=true;}
+      }
+      syncFullscreen();
+      if(fullscreenExitFailed)status.textContent='地圖已重設，但瀏覽器拒絕退出全螢幕；請按右上角按鈕退出。';
+    }finally{resetInProgress=false;}
+  }
   const onFullscreenChange=()=>syncFullscreen();
   const onFullscreenKey=(event:KeyboardEvent)=>{if(event.key==='Escape'&&mapFrame.classList.contains('mt-map-expanded'))setFallbackFullscreen(false);};
   fullscreenButton.addEventListener('click',async()=>{
@@ -247,12 +267,12 @@ export function mountJapaneseMountains(root:HTMLElement,params:URLSearchParams,d
     });
   }
   let dialogSnapshot:{center:L.LatLng;zoom:number;x:number;y:number;returnFocus:HTMLElement|null;mountainId:string}|undefined;
-  function closeDetailDialog(){
+  function closeDetailDialog(restoreView=true){
     if(dialog.hidden)return;
     dialog.hidden=true;
     document.body.classList.remove('mt-mountain-detail-open');
     const snapshot=dialogSnapshot;dialogSnapshot=undefined;
-    if(snapshot){
+    if(snapshot&&restoreView){
       window.requestAnimationFrame(()=>window.requestAnimationFrame(()=>{
         if(!map.getContainer().isConnected)return;
         map.closePopup();
@@ -366,12 +386,7 @@ export function mountJapaneseMountains(root:HTMLElement,params:URLSearchParams,d
   if(selected)map.setView([selected.latitude,selected.longitude],9,{animate:false});
   else fitJapan();
   render();
-  unbindMapRefresh=bindAtlasMapRefresh(get<HTMLButtonElement>('.atlas-map-refresh'),()=>{
-    if(!dialog.hidden)dismissDialog();
-    map.closePopup();
-    selected=undefined;query='';search.value='';area='全部區域';areaSelect.value=area;order='name';sort.value=order;
-    render();fitJapan();closeSettings();
-  });
+  unbindMapRefresh=bindAtlasMapRefresh(get<HTMLButtonElement>('.atlas-map-refresh'),resetMountainMap);
   if(selected){renderDetail(selected);paintSelection();markers.get(selected.id)?.openPopup();refreshMountainLabels();}
   let observedInitialResize=false;
   const resize=typeof ResizeObserver!=='undefined'?new ResizeObserver(()=>{

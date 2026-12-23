@@ -16,8 +16,11 @@
 .castle-map-frame .castle-basemap-host{left:94px!important;width:34px!important;height:34px!important}
 .castle-map-frame .atlas-basemap-control--icon,.mt-map-frame .atlas-basemap-control--icon{width:34px!important;min-width:34px!important;height:34px!important}
 .castle-map-frame .atlas-basemap-icon-select,.mt-map-frame .atlas-basemap-icon-select{min-height:34px!important;background-size:19px!important}
+.mt-map-frame .mt-picker-slot,.mt-map-frame .mt-basemap-host{width:34px!important;height:34px!important}
+.mt-map-frame :is(.atlas-map-refresh,.mt-picker-slot,.mt-basemap-host){top:10px!important}
+.mt-map-frame .atlas-map-refresh{left:10px!important}
 .mt-map-frame .mt-picker-slot{left:52px!important}
-.mt-map-frame .mt-basemap-host{left:94px!important;width:34px!important;height:34px!important}
+.mt-map-frame .mt-basemap-host{left:94px!important}
 .on-map-frame .ma-map-basemap-control{left:52px!important}
 .on-map-frame .on-pref-picker-slot{left:94px!important}
 .on-map-frame .on-pref-picker-slot .pa-picker-toggle{width:34px!important;min-width:34px!important;height:34px!important;min-height:34px!important}
@@ -37,12 +40,14 @@
 .ma-map-stage.is-fullscreen .ma-map-basemap-control{left:calc(max(10px,env(safe-area-inset-left,0px)) + 42px)!important}
 .castle-map-frame.is-fullscreen .castle-picker-slot{left:calc(max(10px,env(safe-area-inset-left,0px)) + 42px)!important}
 .castle-map-frame.is-fullscreen .castle-basemap-host{left:calc(max(10px,env(safe-area-inset-left,0px)) + 84px)!important}
-.mt-map-frame:fullscreen .mt-picker-slot,.mt-map-frame.mt-map-expanded .mt-picker-slot{left:calc(max(10px,env(safe-area-inset-left,0px)) + 42px)!important}
-.mt-map-frame:fullscreen .mt-basemap-host,.mt-map-frame.mt-map-expanded .mt-basemap-host{left:calc(max(10px,env(safe-area-inset-left,0px)) + 84px)!important}
+.mt-map-frame:is(:fullscreen,.mt-map-expanded) :is(.atlas-map-refresh,.mt-picker-slot,.mt-basemap-host){top:max(10px,env(safe-area-inset-top,0px))!important}
+.mt-map-frame:is(:fullscreen,.mt-map-expanded) .atlas-map-refresh{left:max(10px,env(safe-area-inset-left,0px))!important}
+.mt-map-frame:is(:fullscreen,.mt-map-expanded) .mt-picker-slot{left:calc(max(10px,env(safe-area-inset-left,0px)) + 42px)!important}
+.mt-map-frame:is(:fullscreen,.mt-map-expanded) .mt-basemap-host{left:calc(max(10px,env(safe-area-inset-left,0px)) + 84px)!important}
+.mt-map-frame:is(:fullscreen,.mt-map-expanded) .mt-fullscreen{top:max(10px,env(safe-area-inset-top,0px));right:max(10px,env(safe-area-inset-right,0px))}
 .on-map-frame.is-fullscreen .ma-map-basemap-control{left:calc(max(10px,env(safe-area-inset-left,0px)) + 42px)!important}
 .on-map-frame.is-fullscreen .on-pref-picker-slot{left:calc(max(10px,env(safe-area-inset-left,0px)) + 84px)!important}
-:is(.wh-map-frame,.hm-map-frame,.mt-map-frame,.castle-map-frame,.ma-map-stage,.on-map-frame).is-fullscreen .atlas-map-refresh{top:max(10px,env(safe-area-inset-top,0px))}
-.mt-map-frame:fullscreen .atlas-map-refresh,.mt-map-frame.mt-map-expanded .atlas-map-refresh{top:max(10px,env(safe-area-inset-top,0px));left:max(10px,env(safe-area-inset-left,0px))}
+:is(.wh-map-frame,.hm-map-frame,.castle-map-frame,.ma-map-stage,.on-map-frame).is-fullscreen .atlas-map-refresh{top:max(10px,env(safe-area-inset-top,0px))}
 .hm-map-frame .atlas-map-refresh.hm-refresh{position:absolute;z-index:1000;top:10px;left:10px}
 
 .hm-map-frame.is-fullscreen .hm-zoom-controls{top:calc(max(10px,env(safe-area-inset-top,0px)) + 42px)!important}

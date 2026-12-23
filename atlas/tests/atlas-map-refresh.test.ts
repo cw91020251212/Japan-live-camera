@@ -24,4 +24,15 @@ describe('shared map refresh control', () => {
     button.click();
     expect(reset).toHaveBeenCalledOnce();
   });
+  it('does not start a second reset while an async reset is pending', async() => {
+    let resolve!: () => void;
+    const pending = new Promise<void>(yes => { resolve = yes; });
+    const button=createAtlasMapRefreshButton(),reset=vi.fn(() => pending);
+    bindAtlasMapRefresh(button,reset);
+    button.click();button.click();
+    expect(reset).toHaveBeenCalledOnce();
+    expect(button.disabled).toBe(true);
+    resolve();await pending;await Promise.resolve();
+    expect(button.disabled).toBe(false);
+  });
 });

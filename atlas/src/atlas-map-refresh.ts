@@ -10,10 +10,17 @@ export function createAtlasMapRefreshButton():HTMLButtonElement{
   return button;
 }
 
-export function bindAtlasMapRefresh(button:HTMLButtonElement,reset:()=>void=()=>window.location.reload()):()=>void{
+export function bindAtlasMapRefresh(button:HTMLButtonElement,reset:()=>void|Promise<void>=()=>window.location.reload()):()=>void{
+  let resetting=false;
   const onClick=()=>{
+    if(resetting)return;
+    resetting=true;
     button.disabled=true;
-    try{reset();}finally{button.disabled=false;}
+    try{
+      const result=reset();
+      if(result&&typeof result.then==='function')void result.catch(()=>undefined).finally(()=>{resetting=false;button.disabled=false;});
+      else{resetting=false;button.disabled=false;}
+    }catch(error){resetting=false;button.disabled=false;throw error;}
   };
   button.addEventListener('click',onClick);
   return()=>button.removeEventListener('click',onClick);
