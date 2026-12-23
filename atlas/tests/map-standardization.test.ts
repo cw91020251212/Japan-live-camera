@@ -98,4 +98,12 @@ describe('Atlas map visual standards', () => {
     expect(source('map-control-standard.css')).toContain('width:34px!important');
     expect(source('map-control-standard.css')).toContain('height:34px!important');
   });
+
+  it('keeps the prefecture toolbar controls in one responsive layout flow', () => {
+    const controls = source('map-control-standard.css');
+    expect(controls).toContain('.pa-sheet .pa-toolbar>.pa-picker{margin-left:94px}');
+    expect(controls).toContain('.pa-sheet .pa-toolbar .atlas-map-refresh{position:static}');
+    expect(controls).not.toContain('.pa-sheet .pa-toolbar .atlas-map-refresh{top:0;left:42px}');
+    expect(controls).not.toContain('.pa-sheet .pa-toolbar>.pa-picker{margin-left:94px!important}');
+  });
 });

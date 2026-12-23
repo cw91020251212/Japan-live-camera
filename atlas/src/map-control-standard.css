@@ -30,10 +30,9 @@
 .wh-map-frame .leaflet-top.leaflet-left .leaflet-control-zoom,.mt-map-frame .leaflet-top.leaflet-left .leaflet-control-zoom{margin-top:52px!important}
 .hm-map-frame .hm-zoom-controls{top:52px}
 
-/* The prefecture-atlas toolbar places refresh after its zoom column. */
-.pa-sheet .pa-toolbar>.pa-picker{margin-left:94px!important}
-.pa-sheet .pa-toolbar .atlas-map-refresh{top:0;left:42px}
-.pa-sheet.is-fullscreen .pa-toolbar .atlas-map-refresh{top:0}
+/* The prefecture-atlas toolbar owns its responsive flow; do not pull controls out of it. */
+.pa-sheet .pa-toolbar>.pa-picker{margin-left:94px}
+.pa-sheet .pa-toolbar .atlas-map-refresh{position:static}
 
 /* Preserve safe-area spacing when a map is expanded. */
 .wh-map-frame.is-fullscreen .wh-basemap-host{left:calc(max(10px,env(safe-area-inset-left,0px)) + 42px)!important}
