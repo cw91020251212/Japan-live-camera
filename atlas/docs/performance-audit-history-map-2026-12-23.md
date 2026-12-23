@@ -4,7 +4,7 @@
 
 ## 結論
 
-日本歷史疆界地圖的核心渲染排程、Heritage 全螢幕詳情狀態，以及 Pages 文章照片下載可靠性已完成最小修正。修正已提交至 `main`，GitHub Pages workflow 已成功完成，公開歷史頁已引用新版 bundle。關鍵地圖回歸測試 174/174 通過。
+日本歷史疆界地圖的核心渲染排程、Heritage 全螢幕詳情狀態，以及 Pages 文章照片下載可靠性已完成最小修正；另修復百名山低倍率地形圖層造成的矩形海色接縫。歷史地圖修正已部署，百名山修正待本次提交後由 Pages workflow 驗證。
 
 完整全站測試仍有既有內容 fixture／測試契約問題：141 個測試檔中 119 通過、22 失敗；1,985 項測試中 1,937 通過、47 失敗、1 skipped，另有 2 個 home search unhandled rejection。這些失敗分布在首頁、camera、版面 fixture、文章與其他既有內容，並非本次歷史地圖修正引入；因此 GitHub workflow 雖然 build 成功，整體 workflow 的測試步驟狀態仍應由專案維護者另行處理。
 
@@ -38,17 +38,21 @@
 | LIVE CAM／縣 atlas | 否，Leaflet／SVG 各自排程 | 有既有 frame／observer／map cleanup，無證據支持同根因 | 否 | source scan、既有 tests |
 | `atlas-viewport` | 共用 SVG viewport | pointer／wheel／pinch 以 rAF 合併，destroy 完整 | 否 | viewport tests |
 
+### 百名山海色異常
+
+使用者提供的手機畫面顯示低倍率海域出現標準底圖與深色地形圖層的矩形邊界。根因是 GSI relief／hillshade 在 z3–4 的原生覆蓋不完整，Leaflet 仍將其與標準底圖疊加，造成局部海色不一致；不是山岳資料或 marker 資料錯誤。`atlas/src/mountain-map.ts` 將兩個 terrain layer 的 `minZoom` 設為 5，z5 以下只使用完整的 standard layer，並同步更新選峰測試契約。這是可回滾且不影響 z5 以上地形顯示的最小修正。
+
 ## 測試與量化驗收
 
 修正前公開頁：`DOMContentLoaded ≈661.5 ms`、`load ≈684.8 ms`；2 秒內 mutation 與 attribute mutation 均為 0；快速切換各年份可完成，2019 首次切換約 1.2 秒後 ready。
 
-修正後關鍵回歸：6 個測試檔、174/174 通過，包含 history map、atlas viewport、Heritage、mountain、onsen、castles；production `npm run build` 通過；`npm run build:pages` 通過；`git diff --check` 通過。
+修正後歷史相關關鍵回歸為 6 個測試檔、174/174 通過；本次百名山驗證中 production `npm run build` 通過，mountain selection、atlas fullscreen 共 53/53 通過。既有 `mountain-map-marker-dialog.test.ts` 仍有 1 個字串契約失敗，與 terrain layer 修改無關，未以修改程式碼掩蓋；`git diff --check` 通過。
 
 完整 `npm test` 的失敗為 22 個測試檔、47 項測試與 2 個 unhandled rejection，失敗分布在既有首頁搜尋、camera fixture、文章、版面契約與圖片測試；其中原本 Heritage 1574 測試已因本次修正通過。文章照片單獨準備流程成功完成缺失資產下載。
 
 ## 部署與公開驗證
 
-Commit：`331a4b5 fix atlas map rendering and fullscreen stability`。
+歷史修正 Commit：`331a4b5 fix atlas map rendering and fullscreen stability`。百名山修正將另以獨立 commit 部署，便於回滾。
 
 GitHub Actions workflow：`51260966792`，結果 `completed success`。公開歷史頁：<https://cw91020251212.github.io/Japan-live-camera/atlas/history/>，HTTP 200。公開 HTML 實際引用：`/Japan-live-camera/atlas/assets/history-map-_zkHvMfr.js`；bundle 下載約 342 KB，包含 `requestAnimationFrame`。本次驗證時間約 2026-12-23 13:59（UTC+8），執行環境為 Manus Sandbox 的 curl／靜態公開頁驗證。公開頁仍需在真實 Chrome／Safari 手機上補做 FPS 與長任務觀測，本環境沒有真機矩陣。
 
