@@ -4,6 +4,7 @@ import land from './camera-land.json';
 import {PREFECTURES} from './regions';
 import './camera-basemap.css';
 import {mountOpenFreeMap,type OpenFreeMapBasemap} from './openfreemap-basemap';
+import {mountMapLoadStatus, type MapLoadStatusController} from './map-load-status';
 
 export type CameraBasemap = {
   setLargeNames(v:boolean):void;
@@ -70,6 +71,13 @@ export function mountCameraBasemap(map:L.Map,selectedCode:string|undefined,large
   let streetLayer: L.TileLayer | null = mapStyle==='streets' ? L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{
     maxZoom:19,updateWhenZooming:false,keepBuffer:1,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
   }).addTo(map) : null;
+  let tileStatus: MapLoadStatusController | null = null;
+  const trackStreetTiles = () => {
+    if (!streetLayer) return;
+    tileStatus ??= mountMapLoadStatus(container, () => streetLayer?.redraw());
+    tileStatus.track(streetLayer);
+  };
+  trackStreetTiles();
   let openFreeMap:OpenFreeMapBasemap|null=null;
   let openingOpenFreeMap=false;
   const ownPanes:HTMLElement[] = [];
@@ -236,6 +244,7 @@ export function mountCameraBasemap(map:L.Map,selectedCode:string|undefined,large
           maxZoom:19,updateWhenZooming:false,keepBuffer:1,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
         });
         streetLayer.addTo(map).bringToBack();
+        trackStreetTiles();
       }else{
         if(streetLayer && map.hasLayer(streetLayer))map.removeLayer(streetLayer);
         if(mapStyle==='minimal'&&!openFreeMap&&!openingOpenFreeMap){
@@ -286,6 +295,8 @@ export function mountCameraBasemap(map:L.Map,selectedCode:string|undefined,large
       map.removeLayer(geography);
       if(streetLayer && map.hasLayer(streetLayer))map.removeLayer(streetLayer);
       openFreeMap?.destroy();
+      tileStatus?.destroy();
+      tileStatus = null;
       if(renderer && map.hasLayer(renderer))map.removeLayer(renderer);
       // Leaflet caches pane nodes; keep those empty reusable nodes registered.
       for(const pane of ownPanes)pane.replaceChildren();

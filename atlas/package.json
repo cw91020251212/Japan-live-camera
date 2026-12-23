@@ -11,6 +11,9 @@
     "test:pages": "vitest run tests/github-pages.test.ts",
     "verify:pages": "tsx scripts/verify-pages.ts",
     "test": "vitest run",
+    "test:core": "vitest run tests/map-load-status.test.ts tests/map-standardization.test.ts tests/map-zoom-controls.test.ts tests/atlas-viewport.test.ts tests/live-cam-maps.test.ts tests/heritage-map.test.ts tests/mountain-map-selection.test.ts tests/mountain-map-picker.test.ts tests/onsen-map-interactions.test.ts tests/onsen-map-layout.test.ts tests/castles-interactions.test.ts",
+    "test:integration": "vitest run tests/deep-link.test.ts tests/canonical-camera-routes.test.ts tests/prefecture-map.test.ts tests/prefecture-atlas.test.ts tests/heritage-pages.test.ts tests/mountains-pages.test.ts tests/castles.test.ts tests/place-route.test.ts",
+    "test:content": "vitest run",
     "catalog": "tsx scripts/build-catalog.ts"
   },
   "dependencies": {

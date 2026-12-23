@@ -25,6 +25,9 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm test
+      - run: npm --prefix atlas ci --no-audit --no-fund
+      - name: Run atlas map core tests
+        run: npm --prefix atlas run test:core
       - run: npm run build
         env:
           # Article originals remain the primary source. If one is temporarily
@@ -36,6 +39,22 @@ jobs:
           path: dist
       - name: Check atlas URLs before deployment
         run: npm --prefix atlas run test:pages
+  content-tests:
+    needs: build
+    continue-on-error: true
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm --prefix atlas ci --no-audit --no-fund
+      - name: Run complete content tests (non-blocking)
+        run: npm --prefix atlas run test:content
   deploy:
     needs: build
     runs-on: ubuntu-latest

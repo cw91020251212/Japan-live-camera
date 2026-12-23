@@ -58,6 +58,7 @@
 .ma-map-page .leaflet-bar a { background: var(--ma-paper); color: var(--ma-ink); width: max(48px, 2.4rem); height: max(48px, 2.4rem); line-height: max(48px, 2.4rem); font-size: 1.6rem; border-bottom-color: var(--ma-line); }
 .ma-map-page .leaflet-bar a.leaflet-disabled { color: #626b60; background: #e6e9e0; }
 .ma-map-page .leaflet-bottom.leaflet-right { max-width: 100%; }
+.ma-map-canvas > .atlas-map-load-status{position:absolute;z-index:800;top:.5rem;left:76px;right:76px;width:max-content;max-width:calc(100% - 152px);margin:0}.ma-map-canvas > .atlas-map-load-status button{min-height:36px}
 .ma-map-page .leaflet-control-attribution { background: var(--ma-paper); padding: 0 .4rem; font-size: .9rem; color: var(--ma-muted); line-height: 1.35; white-space: nowrap; }
 .ma-map-page .leaflet-control-attribution a { color: var(--ma-accent); display: inline-flex; align-items: center; min-height: 48px; }
 .ma-camera-marker { background: transparent; border: 0; display: grid; place-items: center; }

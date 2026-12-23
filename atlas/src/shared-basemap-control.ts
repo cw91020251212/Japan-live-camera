@@ -2,6 +2,7 @@ import L from 'leaflet';
 import {mountOpenFreeMap, type OpenFreeMapBasemap} from './openfreemap-basemap';
 import {PREFECTURES} from './regions';
 import './shared-basemap-control.css';
+import {mountMapLoadStatus, type MapLoadStatusController} from './map-load-status';
 
 type LandData = typeof import('./camera-land.json');
 let cachedLand: LandData | null = null;
@@ -69,6 +70,7 @@ export function mountSharedBasemapControl(
   label.append(select);
   control.append(label);
   host.append(control);
+  let status: MapLoadStatusController | null = null;
   L.DomEvent?.disableClickPropagation?.(control);
   L.DomEvent?.disableScrollPropagation?.(control);
 
@@ -128,6 +130,8 @@ export function mountSharedBasemapControl(
     streetLayer ??= L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom: 19, updateWhenZooming: false, keepBuffer: 1, attribution: streetAttribution});
     streetLayer.addTo(map);
     streetLayer.bringToBack?.();
+    status ??= mountMapLoadStatus(host, () => streetLayer?.redraw());
+    status.track(streetLayer);
   };
   const removePrefectures = () => { if (prefectureLayer) removeLayer(prefectureLayer); };
   const mountPrefectureLayer = (land: LandData) => {
@@ -185,6 +189,8 @@ export function mountSharedBasemapControl(
       destroyed = true;
       select.removeEventListener('change', onChange);
       closeOpenFreeMap();
+      status?.destroy();
+      status = null;
       removeStreet();
       removePrefectures();
       removeOriginal();
