@@ -65,11 +65,11 @@
 ## 5. Git／部署驗收欄位
 
 - 目標分支：`audit/fix-2026-12`（本輪未 force push）。
-- 主分支：已由遠端 `dbb2590` 非 force 快轉至 `2ecb88d`，其後以文件提交 `722cc04` 更新報告；整合前保留 `audit/pre-main-merge-9c2e737`。
-- 本輪提交：`9c2e737`（功能／報告）、`ff67ceb`（整合遠端 main）、`2ecb88d`（契約測試修正與報告）、`722cc04`（最終部署證據文件）。網站部署產物對應 `2ecb88d`；`722cc04` 為 documentation-only，未觸發重建 workflow。
+- 主分支：已由遠端 `dbb2590` 非 force 快轉至 `6dab9ae`；整合前保留 `audit/pre-main-merge-9c2e737`。
+- 本輪提交：`9c2e737`（第一輪功能／報告）、`ff67ceb`（整合遠端 main）、`2ecb88d`（契約測試修正與報告）、`722cc04`／`04ceb18`（部署證據文件）、`6dab9ae`（第二輪底圖恢復性修正）。
 - push 結果：`audit/fix-2026-12` 與 `main` 均成功，沒有 force push；第一次 main push 的非快轉拒絕已保留於終端證據，後續以 merge commit 安全整合。
-- Pages deployment：`51288061934` 成功；build、root test、atlas map core（191 tests）、production build、Pages URL tests（12 tests）及 deploy 全部成功。`content-tests` 以非阻塞失敗保留 23 個內容契約失敗。
-- 線上驗證：<https://cw91020251212.github.io/Japan-live-camera/atlas/> 回 `HTTP 200`，總下載 3792 bytes、curl time 0.361823s，`last-modified: Wed, 23 Dec 2026 08:36:59 GMT`，標題為「日本在望｜日本街景地圖」，HTML 使用新 `main-DT5RIpMD.js` 資產。workflow：<https://github.com/cw91020251212/Japan-live-camera/actions/runs/51288061934>。
+- Pages deployment：第二輪 workflow `51300694689` 成功；build、root test、atlas map core（192 tests）、production build、Pages URL tests 及 deploy 全部成功。`content-tests` 以非阻塞失敗保留 23 個內容契約失敗（16 files failed、126 passed files、1966 passed tests、1 skipped）。
+- 線上驗證：<https://cw91020251212.github.io/Japan-live-camera/atlas/> 回 `HTTP 200`，總下載 3792 bytes、curl time 0.283068s，`last-modified: Wed, 23 Dec 2026 09:43:49 GMT`，標題為「日本在望｜日本街景地圖」，HTML 使用第二輪 `main-BYFiSULd.js` 資產。workflow：<https://github.com/cw91020251212/Japan-live-camera/actions/runs/51300694689>。
 
 ## 6. 剩餘風險與回滾
 
