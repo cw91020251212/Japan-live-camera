@@ -88,7 +88,7 @@ export function mountJapaneseMountains(root:HTMLElement,params:URLSearchParams,d
     const target=event.target;
     if(!(target instanceof Element))return;
     const button=target.closest<HTMLButtonElement>('.mt-popup-detail');
-    if(!button||!mapFrame.contains(button))return;
+    if(!button)return;
     const mountain=data.find(item=>item.id===button.dataset.mountainId);
     if(mountain){
       // The popup is opened while the map is expanded. Leave that mode first;
@@ -100,7 +100,9 @@ export function mountJapaneseMountains(root:HTMLElement,params:URLSearchParams,d
       openDetailDialog(mountain,button);
     }
   };
-  mapFrame.addEventListener('click',onPopupDetailClick,true);
+  // Leaflet renders popup panes outside mapFrame, so capture detail actions
+  // at document level before the popup handler opens the external dialog.
+  document.addEventListener('click',onPopupDetailClick,true);
   let picker:MountainPicker|undefined;
   search.value=query;areaSelect.value=area;sort.value=order;
   const closeSettings=()=>{settings.open=false;settingsToggle.focus({preventScroll:true});};
@@ -370,5 +372,5 @@ export function mountJapaneseMountains(root:HTMLElement,params:URLSearchParams,d
     if(!observedInitialResize){observedInitialResize=true;return;}
     map.invalidateSize({pan:false});
   }):undefined;
-  resize?.observe(get('.mt-map'));mounted.set(root,()=>{unbindMapOverlayDismissal();unbindUserLocation();if(labelFrame)cancelAnimationFrame(labelFrame);resize?.disconnect();unbindMapRefresh();picker?.destroy();mapFrame.removeEventListener('click',onPopupDetailClick,true);mapFrame.removeEventListener('click',onPopupCloseButton,true);document.body.classList.remove('mt-mountain-detail-open');document.removeEventListener('fullscreenchange',onFullscreenChange);document.removeEventListener('keydown',onFullscreenKey);document.removeEventListener('keydown',onDialogKey);window.removeEventListener('popstate',onMountainHistory);if(mapFrame.classList.contains('mt-map-expanded'))setFallbackFullscreen(false);basemap.destroy();map.remove();});
+  resize?.observe(get('.mt-map'));mounted.set(root,()=>{unbindMapOverlayDismissal();unbindUserLocation();if(labelFrame)cancelAnimationFrame(labelFrame);resize?.disconnect();unbindMapRefresh();picker?.destroy();document.removeEventListener('click',onPopupDetailClick,true);mapFrame.removeEventListener('click',onPopupCloseButton,true);document.body.classList.remove('mt-mountain-detail-open');document.removeEventListener('fullscreenchange',onFullscreenChange);document.removeEventListener('keydown',onFullscreenKey);document.removeEventListener('keydown',onDialogKey);window.removeEventListener('popstate',onMountainHistory);if(mapFrame.classList.contains('mt-map-expanded'))setFallbackFullscreen(false);basemap.destroy();map.remove();});
 }

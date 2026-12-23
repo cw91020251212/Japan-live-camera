@@ -44,3 +44,8 @@
 - 實際瀏覽器測試發現百名山使用自己的 `mt-map-expanded` 全屏流程，未經共用 `atlas-fullscreen` 控制器。
 - 修正百名山彈窗的「查看完整山峰資料」流程：開啟詳細對話框前先同步收起地圖全屏；若使用原生 Fullscreen API，也一併退出原生全屏。
 - 測試順序：百名山 → 展開地圖 → 開啟山峰彈窗 → 查看完整山峰資料。
+
+## 百名山第二次修正：Leaflet popup 位於 mapFrame 外
+
+- 公開黑盒測試再次確認百名山 popup 並不在 `mapFrame` 內，導致原有 click handler 完全收不到詳細資料按鈕。
+- 將百名山 popup 詳細資料事件改為 document capture，並在 detail handler 執行前收起 `mt-map-expanded`。
