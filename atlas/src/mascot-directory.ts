@@ -3,6 +3,7 @@ import {PREFECTURES} from './regions';
 import {travelAnchor,travelPassageHref} from './travel-anchor';
 import {escapeHtml as esc} from './ui';
 import {loadMascotDirectoryBoot} from './mascot-boot-source';
+import {appendMascotPreview} from './mascot-previews';
 import './mascot-directory.css';
 
 export type MascotScope = 'prefecture'|'municipality'|'regional'|'organization';
@@ -78,7 +79,7 @@ export function filterMascots(entries:readonly MascotEntry[],query:string,pref='
   return entries.filter(e=>(!pref||e.code===pref)&&(!scope||e.scope===scope)&&(!key||e.searchText.includes(key))).map((e,index)=>({e,index,rank:rank(e)})).sort((a,b)=>a.rank-b.rank||a.index-b.index).map(row=>row.e);
 }
 const cleanups=new WeakMap<HTMLElement,()=>void>();
-export function mountMascotDirectory(root:HTMLElement,params:URLSearchParams,entries:readonly MascotEntry[]=MASCOT_ENTRIES,asOf=MASCOT_DATA.asOf,loadPreview:()=>Promise<typeof import('./mascot-previews')>=()=>import('./mascot-previews')):()=>void {
+export function mountMascotDirectory(root:HTMLElement,params:URLSearchParams,entries:readonly MascotEntry[]=MASCOT_ENTRIES,asOf=MASCOT_DATA.asOf):()=>void {
   cleanups.get(root)?.();
   let query=params.get('q')??'',pref=PREFECTURES.some(p=>p.code===params.get('pref'))?params.get('pref')!:'',scope=Object.hasOwn(scopes,params.get('scope')??'')?params.get('scope')!:'',page=Math.max(1,Number(params.get('page'))||1);
   root.innerHTML=`<section class="mascot-directory" aria-labelledby="mascot-title"><div class="mascot-heading"><div><p class="mascot-kicker">角色 → 出身地方</p><h1 id="mascot-title">日本吉祥物目錄</h1><p>想知一個吉祥物係邊個、來自邊度？搜尋名字，再睇所屬縣市同角色介紹。</p></div><a href="${import.meta.env.BASE_URL}#regions">← 選都道府縣</a></div>
@@ -100,24 +101,7 @@ export function mountMascotDirectory(root:HTMLElement,params:URLSearchParams,ent
       const location=entry.locality===county.zh||entry.locality===county.ja?county.zh:`${county.zh} · ${entry.locality}`;
       return `<li class="mascot-card" data-qa="mascot-card" data-mascot-id="${esc(entry.id)}"><article aria-label="${esc(entry.name+' · '+location)}"><p class="mascot-location">${esc(location)} <span class="mascot-scope-label">${scopes[entry.scope]}</span></p><h3 lang="ja">${esc(entry.name)}</h3>${alias?`<p class="mascot-kana">別名／成員：${esc(alias)}</p>`:''}${entry.kana?`<p class="mascot-kana" lang="ja">${esc(entry.kana)}</p>`:''}${entry.summary?`<p class="mascot-summary">${esc(entry.summary)}</p>`:''}${reusableMascotPhoto(photo)?`<figure class="mascot-photo"><a href="${esc(photo.sourceUrl)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(entry.name+'：到原作查看圖片')}"><img src="${esc(import.meta.env.BASE_URL+photo.url.slice(1))}" alt="${esc(photo.alt)}" width="${photo.width}" height="${photo.height}" loading="lazy" decoding="async"></a><figcaption>${esc(photo.caption)}<br>${esc(photo.creditLine||photo.author)} · <a href="${esc(photo.sourceUrl)}" target="_blank" rel="noopener noreferrer">原作</a> · <a href="${esc(photo.licenseUrl)}" target="_blank" rel="noopener noreferrer">${esc(photo.license)}</a></figcaption></figure>`:''}<div class="mascot-card-links">${article?`<a class="mascot-article-link" href="${esc(article)}" aria-label="${esc(entry.name+' · '+location+'：睇原文及圖片')}">睇原文及圖片</a>`:''}<a class="mascot-source-link" href="${esc(entry.sourceUrl)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(entry.name+' · '+location+'：'+(entry.sourceLabel??'角色來源介紹'))}">${article?'角色來源':'睇角色原頁'} ↗</a></div>${entry.sourceLabel?`<p class="mascot-source-label">${esc(entry.sourceLabel)}</p>`:''}</article></li>`;
     }).join('')||'<li class="mascot-empty">沒有相符的已收錄角色。試試日文名字，或清除地方篩選。</li>';
-    root.querySelectorAll<HTMLElement>('.mascot-card > article').forEach((card,index)=>{
-      const entry=visible[index];if(entry.photo)return;
-      const links=card.querySelector<HTMLElement>('.mascot-card-links');if(!links)return;
-      const trigger=document.createElement('button');trigger.type='button';trigger.className='mascot-preview-trigger';trigger.dataset.qa='mascot-preview-trigger';trigger.textContent='載入預覽';
-      trigger.addEventListener('click',async()=>{
-        if(trigger.disabled)return;
-        trigger.disabled=true;trigger.textContent='載入中…';
-        try{
-          const {appendMascotPreview}=await loadPreview();
-          if(!card.isConnected)return;
-          appendMascotPreview(card,entry,entries);trigger.remove();
-        }catch{
-          if(!trigger.isConnected)return;
-          trigger.disabled=false;trigger.textContent='重試載入預覽';trigger.setAttribute('aria-label',`${entry.name}：預覽載入失敗，可重試`);
-        }
-      });
-      links.prepend(trigger);
-    });
+    root.querySelectorAll<HTMLElement>('.mascot-card > article').forEach((card,index)=>appendMascotPreview(card,visible[index],entries));
     get<HTMLButtonElement>('[data-mascot-prev]').disabled=page===1;get<HTMLButtonElement>('[data-mascot-next]').disabled=page===pages;
     get('.mascot-page-status').textContent=`第 ${page} / ${pages} 頁 · 每頁最多 ${MASCOT_PAGE_SIZE} 筆`;
     // A page chooser is bounded even for large imports; only result cards are paginated.

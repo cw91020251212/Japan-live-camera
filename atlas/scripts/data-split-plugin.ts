@@ -619,11 +619,8 @@ export function dataSplitPlugin(): Plugin {
         if (id === './prefecture-slot-fallback' && normalizedImporter.endsWith('/src/prefecture-slot.ts')) {
           return '\0virtual:prefecture-slot-fallback-stub';
         }
-        if (id === './mascot-boot-source' && normalizedImporter.endsWith('/src/mascot-directory.ts')) {
+        if (id === './mascot-boot-source' && (normalizedImporter.endsWith('/src/mascot-directory.ts') || normalizedImporter.endsWith('/src/mascot-previews.ts'))) {
           return '\0virtual:mascot-boot-compiled';
-        }
-        if (id === './mascot-preview-source' && normalizedImporter.endsWith('/src/mascot-previews.ts')) {
-          return '\0virtual:mascot-preview-compiled';
         }
         if (id === './home-hydrate' && normalizedImporter.endsWith('/src/home.ts')) {
           return '\0virtual:home-hydrate-stub';
@@ -681,27 +678,22 @@ export function dataSplitPlugin(): Plugin {
       }
       if (id === '\0virtual:mascot-boot-compiled') {
         const { mascotBoot } = getPrepared();
+        const renderModule = resolve(root, 'src/mascot-static-embed-render.ts').replaceAll('\\', '/');
+        const anchorModule = resolve(root, 'src/travel-anchor.ts').replaceAll('\\', '/');
         return `
+          import { renderMascotStaticEmbed } from ${JSON.stringify(renderModule)};
+          import { travelAnchor } from ${JSON.stringify(anchorModule)};
           const compactEntries = ${JSON.stringify(mascotBoot.entries)};
           const entries = compactEntries.map(({ extraTerms, ...rest }) => {
             const terms = [...rest.nameTerms, ...extraTerms];
             return { ...rest, terms, searchText: terms.join('|') };
           });
           const data = { asOf: ${JSON.stringify(mascotBoot.asOf)}, items: [] };
-          export function loadMascotDirectoryBoot() { return { data, entries }; }
-        `;
-      }
-      if (id === '\0virtual:mascot-preview-compiled') {
-        const { mascotBoot } = getPrepared();
-        const renderModule = resolve(root, 'src/mascot-static-embed-render.ts').replaceAll('\\', '/');
-        const anchorModule = resolve(root, 'src/travel-anchor.ts').replaceAll('\\', '/');
-        return `
-          import { renderMascotStaticEmbed } from ${JSON.stringify(renderModule)};
-          import { travelAnchor } from ${JSON.stringify(anchorModule)};
           const articlePhotos = ${JSON.stringify(mascotBoot.articlePhotos)};
           const staticEmbeds = ${JSON.stringify(mascotBoot.staticEmbeds)};
           const compactPreviews = ${JSON.stringify(mascotBoot.linkPreviews)};
           let previewMap;
+          export function loadMascotDirectoryBoot() { return { data, entries }; }
           export function getMascotLinkPreviews() {
             if (!previewMap) {
               previewMap = Object.create(null);
