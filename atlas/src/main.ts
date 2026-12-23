@@ -24,21 +24,13 @@ import {REGIONS} from './regions';
 import {canonicalAtlasUrl,resolveAtlasRoute} from './place-route';
 import {backToDirectory,directoryContext} from './directory-context';
 import {icon} from './ui';
+import {clearTransientStartupParams} from './startup-url';
 
 const app=document.getElementById('app')!;
 // Map position, selection and filters are session-only. Do not resurrect a
 // confusing view after an abnormal close or a later fresh visit.
 clearMapResume();
-const startupUrl=new URL(location.href);
-const transientByPath:Record<string,string[]>={
-  '/map/':['camera','q'],
-  '/heritage/':['site','pref','county','place','kind','order'],
-  '/mountains/':['mount','area','q','sort'],
-  '/onsen/':['pref','q','tab','area'],
-  '/prefecture-map/':[]
-};
-const transientKeys=Object.entries(transientByPath).find(([prefix])=>startupUrl.pathname.includes(prefix))?.[1]??[];
-transientKeys.forEach(key=>startupUrl.searchParams.delete(key));
+const startupUrl=clearTransientStartupParams(new URL(location.href));
 const state=history.state&&typeof history.state==='object'?{...history.state}:{};
 for(const key of ['atlasCamera','heritageDialog','heritageMap','mountainDialog','mountainMap'])delete state[key];
 history.replaceState(state,'',startupUrl.href);
