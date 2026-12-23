@@ -1,7 +1,7 @@
 import {readdir, stat} from 'node:fs/promises';
 import {join, resolve} from 'node:path';
 
-const root = resolve(process.argv[2] ?? 'dist/assets');
+const root = resolve(process.argv[2] ?? '../dist/atlas/assets');
 const warningBytes = 500 * 1024;
 const files = (await readdir(root, {withFileTypes: true}))
   .filter(entry => entry.isFile() && /\.(?:js|css)$/.test(entry.name));
