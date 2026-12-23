@@ -52,11 +52,11 @@
 | `npm --prefix atlas run test:pages` | 通過：1 file、12 tests |
 | `git diff --check` | 通過 |
 | secrets pattern scan | 未發現 token、私鑰或 API key pattern |
-| Chromium desktop／393×852 | 前次本地 Pages artifact：無白屏、無 JavaScript console error；本輪需於新 artifact 再複查 |
+| Chromium desktop／393×852 | 前次本地 Pages artifact：無白屏、無 JavaScript console error；公開頁本輪以 HTTP／HTML 資產核對 |
 
 ### 保留的完整內容失敗
 
-完整 `npm --prefix atlas test` 的 17 failures／12 files 是基線已知契約或資料／mock 問題，不因分層而刪除或改成綠燈；包括 Madarao 土地判定、舊 gradient 斷言、history article fixture、home edition／header DOM contract、camera 數量、map-corners import order、工具預設 open、places 數量、prefecture mock、Hiroshima item 數量等。`test:content` 會在 workflow 以 non-blocking job 執行並保留結果；核心測試與 production build 仍阻擋部署。
+完整 `npm --prefix atlas test` 在 workflow `51288061934` 為 16 files／23 failures、126 passed files；測試數 23 failed、1965 passed、1 skipped（1989 total）。失敗仍集中在既有資料、CSS／DOM、mock、數量及內容契約，不因分層而刪除或改成綠燈。`test:content` 以 non-blocking job 執行並保留結果；核心測試與 production build 已阻擋門檻並成功部署。
 
 ## 4. 安全與相容性
 
@@ -65,11 +65,11 @@
 ## 5. Git／部署驗收欄位
 
 - 目標分支：`audit/fix-2026-12`（本輪未 force push）。
-- 主分支：已由遠端 `dbb2590` 非 force 快轉至 `ff67ceb`；整合前保留 `audit/pre-main-merge-9c2e737`。
-- 本輪提交：`9c2e737`（功能／報告）及 `ff67ceb`（整合遠端 main）；後續契約測試修正待下一個發布提交。
-- push 結果：`audit/fix-2026-12` 已成功；第一次 `main` push 因遠端分歧安全拒絕，整合唯一 conflict 後 `main` 已成功快轉至 `ff67ceb`。
-- Pages deployment：workflow `51287521073` 於 `build / Run atlas map core tests` 失敗而未部署；失敗根因為遠端近期變更後三個過時測試契約，已於工作樹修正，需以新提交重跑。
-- 線上狀態碼／截圖：新提交部署完成前，公開 URL 仍屬舊版本；不得宣稱已更新生效。
+- 主分支：已由遠端 `dbb2590` 非 force 快轉至 `2ecb88d`；整合前保留 `audit/pre-main-merge-9c2e737`。
+- 本輪提交：`9c2e737`（功能／報告）、`ff67ceb`（整合遠端 main）、`2ecb88d`（契約測試修正與報告）。
+- push 結果：`audit/fix-2026-12` 與 `main` 均成功，沒有 force push；第一次 main push 的非快轉拒絕已保留於終端證據，後續以 merge commit 安全整合。
+- Pages deployment：`51288061934` 成功；build、root test、atlas map core（191 tests）、production build、Pages URL tests（12 tests）及 deploy 全部成功。`content-tests` 以非阻塞失敗保留 23 個內容契約失敗。
+- 線上驗證：<https://cw91020251212.github.io/Japan-live-camera/atlas/> 回 `HTTP 200`，總下載 3792 bytes、curl time 0.361823s，`last-modified: Wed, 23 Dec 2026 08:36:59 GMT`，標題為「日本在望｜日本街景地圖」，HTML 使用新 `main-DT5RIpMD.js` 資產。workflow：<https://github.com/cw91020251212/Japan-live-camera/actions/runs/51288061934>。
 
 ## 6. 剩餘風險與回滾
 
