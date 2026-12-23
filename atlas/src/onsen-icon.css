@@ -12,7 +12,3 @@
   height: 22px;
   margin-inline-end: .55rem;
 }
-
-@media (max-width: 365px) {
-  .header-inner nav a > .onsen-feature-icon { display: none; }
-}

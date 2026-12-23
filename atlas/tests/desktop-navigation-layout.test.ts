@@ -6,6 +6,7 @@ const map=readFileSync('src/map-header.css','utf8');
 const main=readFileSync('src/main.ts','utf8');
 const back=readFileSync('src/site-back.css','utf8');
 const prefecture=readFileSync('src/prefecture-page.css','utf8');
+const onsenIcon=readFileSync('src/onsen-icon.css','utf8');
 
 describe('responsive desktop primary navigation',()=>{
   it('keeps the direct mountain and heritage destinations in a legible two-row layout',()=>{
@@ -23,6 +24,7 @@ describe('responsive desktop primary navigation',()=>{
     expect(main).toContain('class="onsen-feature-icon"');
     expect(main).toContain('icons/onsen-nav-icon.jpg');
     expect(readFileSync('public/icons/onsen-nav-icon.jpg').subarray(0,3).toString('hex')).toBe('ffd8ff');
+    expect(onsenIcon).not.toContain('.onsen-feature-icon { display: none; }');
   });
   it('preserves the existing mobile collapse breakpoints and font sizes',()=>{
     expect(home).toContain('@media (max-width: 760px)');
