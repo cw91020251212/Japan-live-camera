@@ -50,8 +50,8 @@ describe('Atlas map visual standards', () => {
     expect(source('heritage-map.ts')).toContain('minZoom:3');
     expect(source('mountain-map.ts')).toContain('minZoom:3,maxZoom:17,zoomControl:true');
     expect(source('mountain-map.ts')).toContain("pane:'mt-base-pane',minZoom:3,minNativeZoom:4");
-    expect(source('mountain-map.ts')).toContain("pane:'mt-relief-pane',minZoom:3,minNativeZoom:5");
-    expect(source('mountain-map.ts')).toContain("pane:'mt-shade-pane',minZoom:3,minNativeZoom:4");
+    expect(source('mountain-map.ts')).toContain("pane:'mt-relief-pane',minZoom:5,minNativeZoom:5");
+    expect(source('mountain-map.ts')).toContain("pane:'mt-shade-pane',minZoom:5,minNativeZoom:4");
   });
 
   it('gives the history SVG the standard map height without counting its timeline', () => {

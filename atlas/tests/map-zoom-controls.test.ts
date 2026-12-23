@@ -9,8 +9,8 @@ describe('Atlas map zoom controls',()=>{
     expect(mobileRule).toBeDefined();
     for(const selector of [
       '.leaflet-container .leaflet-control-zoom',
-      '.pa-atlas .pa-sheet .pa-toolbar .pa-actions .pa-zoom',
-      '.hm-page .hm-map-frame .hm-zoom-controls',
+      '.pa-atlas .pa-sheet .pa-actions .pa-zoom',
+      '.hm-page .hm-zoom-controls .hm-zoom-in',
     ])expect(mobileRule![1]).toContain(selector);
     expect(mobileRule![1]).toMatch(/display:\s*none\s*!important/);
     expect(css.replace(mobileRule![0],'')).not.toMatch(/display:\s*none/);

@@ -12,13 +12,13 @@
 | 附件條目 | 實際修改／判定 | 證據 | 狀態 |
 |---|---|---|---|
 | 低風險優先、每次小主題並測試 | 新增分層 scripts、共用圖磚狀態工具及測試 | `atlas/package.json`、`atlas/src/map-load-status.ts` | 已修改 |
-| 不犧牲地圖容器、標記、縮放、拖曳、返回、重載 | 僅新增狀態提示與手動重試；不改原操作 | `atlas/src/map-page.css`；核心測試 187/187 | 已修改 |
+| 不犧牲地圖容器、標記、縮放、拖曳、返回、重載 | 僅新增狀態提示與手動重試；不改原操作 | `atlas/src/map-page.css`；核心測試 191/191 | 已修改 |
 | A 級：測試契約、錯誤訊息、載入狀態、文件、無障礙文字、快取標記 | 新增 `role=status`、`aria-live`、測試與報告 | `map-load-status.ts`、`map-load-status.test.ts` | 已修改 |
 | B 級：圖層條件、圖片、cleanup、手機樣式、bundle split | 本次只做已核對的圖磚狀態與 cleanup；未改資料／bundle 架構 | `camera-basemap.ts`、`shared-basemap-control.ts` | 部分修改 |
 | C 級：路由、資料格式、共用元件、部署流程、外部 API | 未改路由／資料／API；workflow 只增加測試門檻與非阻塞報告 | `.github/workflows/deploy-pages.yml` | 已核對／低風險修改 |
 | D 級：更換 Leaflet／MapLibre、重寫架構、歷史資料、公開 URL | 未授權，未修改 | Git diff | 不適用 |
 | 第一優先：地圖核心／頁面整合／完整內容三層測試 | 新增 `test:core`、`test:integration`、`test:content`；Pages 阻擋 core、root test、build | `atlas/package.json`、workflow | 已修改 |
-| 核心全通過、每個失敗有原因、Pages 可分辨失敗類型 | 核心 11 files／187 tests 通過；完整內容仍保留明確失敗，不靜默掩蓋 | 測試記錄及下節 | 部分修改 |
+| 核心全通過、每個失敗有原因、Pages 可分辨失敗類型 | 核心 11 files／191 tests 通過；完整內容仍保留明確失敗，不靜默掩蓋 | 測試記錄及下節 | 已修改 |
 | 第二優先：loading／partial error／ready／手動 retry／限頻、不無限重試 | 共用工具顯示三種狀態；錯誤 800ms 合併；只由按鈕重試；ready 1.2 秒後隱藏 | `map-load-status.ts`、測試 3/3 | 已修改 |
 | 第三優先：低倍率概覽、延後細節、手機首屏 | 既有 lazy/detail/bundled geometry 保留；本次未冒險改各圖層倍率 | 全站掃描矩陣 | 部分完成／需真機補驗 |
 | 第四優先：生命週期 cleanup 登記 | 新工具提供 `destroy`、解除 layer listener；既有各地圖 cleanup 保留 | `map-load-status.ts`、各 map cleanup | 已修改／逐步採用 |
@@ -30,7 +30,7 @@
 
 | 地圖／頁面 | 掃描內容 | 修復／現況 | 複查 |
 |---|---|---|---|
-| `map-page.ts`／`camera-basemap.ts` | Leaflet 底圖、低倍率幾何、lazy detail、cleanup、手機控制 | 新增圖磚 loading／partial error／retry；原有 cleanup 保留 | core、map-page 專項及 build；既有 1 個過時 toolbox 斷言仍失敗 |
+| `map-page.ts`／`camera-basemap.ts` | Leaflet 底圖、低倍率幾何、lazy detail、cleanup、手機控制 | 新增圖磚 loading／partial error／retry；原有 cleanup 保留 | core 191/191；獨立 map-page 仍有 1 個舊 toolbox 斷言 |
 | `prefecture-atlas.ts`／`prefecture-map.ts` | 縣界、標籤、底圖及路由 | 未改資料與 URL；既有 cleanup／fallback 保留 | prefecture 相關測試列入 integration；存在既有 mock／契約失敗 |
 | `history-map.ts` | SVG 資料 loading、年份、動畫 frame、resize、AbortController | 保留既有資料錯誤提示與 AbortController；未冒險套 Leaflet helper | history 專項可執行；完整內容失敗清單保留 |
 | `heritage-map.ts` | Leaflet、標記、resize、cleanup、底圖 | 使用共用底圖狀態能力；核心互動 37 tests 通過 | 通過 |
@@ -46,10 +46,10 @@
 | 命令 | 結果 |
 |---|---|
 | `npm test` | 前次基線記錄：7 files、45 tests 通過；本輪未改根測試邏輯 |
-| `npm --prefix atlas run test:core` | 通過：11 files、187 tests |
+| `npm --prefix atlas run test:core` | 通過：11 files、191 tests（整合遠端 main 後重跑） |
 | `npm --prefix atlas run build` | 通過；仍有既有大型 chunk 警告（onsen 552 KB、MapLibre 803 KB、mascot 1.17 MB） |
 | `ARTICLE_PHOTO_DEPLOYED_FALLBACK=1 npm run build` | 前次已通過；本輪 workflow 仍保留該 fallback 及 hash 驗證 |
-| `npm --prefix atlas run test:pages` | 待最終 Pages artifact build 後執行 |
+| `npm --prefix atlas run test:pages` | 通過：1 file、12 tests |
 | `git diff --check` | 通過 |
 | secrets pattern scan | 未發現 token、私鑰或 API key pattern |
 | Chromium desktop／393×852 | 前次本地 Pages artifact：無白屏、無 JavaScript console error；本輪需於新 artifact 再複查 |
@@ -65,11 +65,11 @@
 ## 5. Git／部署驗收欄位
 
 - 目標分支：`audit/fix-2026-12`（本輪未 force push）。
-- 主分支：`main` 基線為 `f81de37`；依先前「不 push main」授權，本報告在未有新的明確分支變更前不把 audit branch 直接推入 main。
-- 本輪 commit：`[請填入：完成驗證後的 commit hash]`。
-- push 結果：`[請填入：origin audit/fix-2026-12 push 結果]`。
-- Pages deployment：目前 workflow 只由 `main` push／workflow_dispatch／Refresh workflow 觸發；audit branch push 不會自動更新公開 URL。若要達成「公開 URL 已驗證更新生效」，需要明確授權 `[請填入：允許 push main 或指定部署分支]`。
-- 線上狀態碼／截圖：`[請填入：部署後 URL HTTP 狀態碼及新 artifact 截圖]`。
+- 主分支：已由遠端 `dbb2590` 非 force 快轉至 `ff67ceb`；整合前保留 `audit/pre-main-merge-9c2e737`。
+- 本輪提交：`9c2e737`（功能／報告）及 `ff67ceb`（整合遠端 main）；後續契約測試修正待下一個發布提交。
+- push 結果：`audit/fix-2026-12` 已成功；第一次 `main` push 因遠端分歧安全拒絕，整合唯一 conflict 後 `main` 已成功快轉至 `ff67ceb`。
+- Pages deployment：workflow `51287521073` 於 `build / Run atlas map core tests` 失敗而未部署；失敗根因為遠端近期變更後三個過時測試契約，已於工作樹修正，需以新提交重跑。
+- 線上狀態碼／截圖：新提交部署完成前，公開 URL 仍屬舊版本；不得宣稱已更新生效。
 
 ## 6. 剩餘風險與回滾
 
