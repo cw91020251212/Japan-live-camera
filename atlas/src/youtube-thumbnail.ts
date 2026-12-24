@@ -61,10 +61,10 @@ export function createPoster(id: string, size: PosterSize, alt: string, candidat
 }
 
 /** Static cover only; callers decide whether clicking it opens YouTube or loads a player. */
-export function createStaticYoutubeThumbnail(id: string, title: string, size: PosterSize = 'detail'): HTMLElement | null {
+export function createStaticYoutubeThumbnail(id: string, title: string, size: PosterSize = 'detail', deferUntilVisible = false): HTMLElement | null {
   if (!VIDEO_ID.test(id)) return null;
   const candidates = size === 'detail' ? ['hqdefault', 'mqdefault'] : ['mqdefault', 'hqdefault'];
-  return createPoster(id, size, `${title}：YouTube 影片封面（非即時）`, candidates, '未有影片封面');
+  return createPoster(id, size, `${title}：YouTube 影片封面（非即時）`, candidates, '未有影片封面', '未有影片封面', deferUntilVisible);
 }
 
 export function posterVideoId(camera: Pick<Camera,'hidden'|'kind'|'embedUrl'|'pageUrl'>):string|null {

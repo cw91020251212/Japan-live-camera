@@ -1189,14 +1189,19 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
           const image = el("img", "ma-source-image");
           image.alt = `${camera.place}：${camera.name}，來源 ${provider}`;
           image.referrerPolicy = "no-referrer";
+          image.loading = "eager";
+          image.decoding = "async";
+          let refreshInFlight = true;
           image.addEventListener("load", () => {
             if (!disposed) {
+              refreshInFlight = false;
               if (scene) scene.hidden = true;
               status.textContent = `圖片載入於 ${new Date().toLocaleTimeString("zh-TW")}；不是拍攝時間，最新狀態以原站為準。`;
             }
           });
           image.addEventListener("error", () => {
             if (!disposed) {
+              refreshInFlight = false;
               status.textContent = "來源圖片載入失敗；可在原站觀看。";
               image.hidden = true; showScene();
             }
@@ -1207,7 +1212,8 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
           const canRefresh = seconds !== null && Number.isFinite(seconds) && seconds >= 10;
           let reloadFrame = 0;
           const reloadImage = () => {
-            if (disposed || selected?.id !== camera.id || document.visibilityState === "hidden" || !drawer.hidden || card.hidden) return;
+            if (disposed || refreshInFlight || selected?.id !== camera.id || document.visibilityState === "hidden" || !drawer.hidden || card.hidden) return;
+            refreshInFlight = true;
             image.hidden = false;
             status.textContent = "正在重新載入圖片…";
             // Preserve the original URL, including signatures and query parameters.
@@ -1229,6 +1235,7 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
             if (disposed) return;
             if (document.visibilityState === "hidden" || !drawer.hidden || card.hidden) {
               cancelAnimationFrame(reloadFrame);
+              refreshInFlight = false;
               image.removeAttribute("src");
               status.textContent = "背景或清單開啟時暫停圖片連線。";
             } else if (!image.hasAttribute("src")) reloadImage();
@@ -1237,6 +1244,7 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
           document.addEventListener("visibilitychange", visibility);
           mediaCleanup = () => {
             disposed = true;
+            refreshInFlight = false;
             if (timer !== null) clearInterval(timer);
             cancelAnimationFrame(reloadFrame);
             document.removeEventListener("visibilitychange", visibility);
