@@ -144,3 +144,32 @@ body.mt-mountain-fullscreen{overflow:hidden!important;}
 .mt-picker .pa-picker-toggle{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;width:34px;min-width:34px;height:34px;min-height:34px;padding:0;}
 .mt-picker .pa-picker-toggle svg{display:block;flex:none;width:32px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
 .mt-picker .pa-picker-panel{box-sizing:border-box;width:min(240px,calc(100vw - 28px),var(--pa-picker-width,240px));min-width:0;max-width:min(240px,calc(100vw - 28px),var(--pa-picker-width,240px));}
+
+
+/* Researched mountain profiles and licensed-photo gallery. */
+.mt-photo-gallery{margin:17px 0 0;padding:13px 0 0;border-top:1px solid #d7d8ce}
+.mt-photo-gallery>h3,.mt-research>h3{font:750 1.08rem/1.5 var(--serif,serif);margin:0 0 9px;color:#294d3e}
+.mt-photo-gallery-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.mt-photo-gallery .mt-mountain-photo{min-width:0;margin:0;padding:8px;border:1px solid #d7d8ce;border-radius:8px;background:#fffdf8}
+.mt-photo-gallery .mt-mountain-photo img{height:190px;max-height:190px;object-fit:contain}
+.mt-photo-gallery .mt-mountain-photo figcaption{font-size:.78rem;line-height:1.45}
+.mt-photo-gallery .mt-photo-caption{font-size:.88rem}
+.mt-research{margin:18px 0 0;padding-top:14px;border-top:1px solid #d7d8ce;color:#3d5149}
+.mt-research>h3{font-size:1.2rem;margin-bottom:7px}
+.mt-mountain-description{margin:0;color:#334b41;font-size:1rem;line-height:1.8}
+.mt-research-section{margin-top:15px}
+.mt-research-section h4{margin:0 0 6px;color:#294d3e;font:750 1rem/1.5 var(--serif,serif)}
+.mt-research-section ul{margin:0;padding-left:1.2rem}
+.mt-research-section li{padding-left:2px;line-height:1.65}
+.mt-research-section li+li{margin-top:9px}
+.mt-research-section p{margin:4px 0;line-height:1.65}
+.mt-research-source{color:#596962;font-size:.84rem;overflow-wrap:anywhere}
+.mt-research a{color:#315c48;text-decoration:underline;text-underline-offset:2px}
+.mt-visitor-stats{padding:10px 12px;border:1px solid #d7d5c6;border-radius:8px;background:#f0f5ef}
+.mt-visitor-stats strong{color:#a44a32}
+.mt-research-sources{margin:14px 0 0;padding-top:6px;border-top:1px solid #d7d8ce;font-size:.88rem;line-height:1.55}
+.mt-research-sources summary{min-height:44px;padding:10px 0;color:#294d3e;font-weight:750;cursor:pointer}
+.mt-research-sources ul{margin:0;padding-left:1.2rem}
+.mt-research-sources li+li{margin-top:5px}
+.mt-mountain-disclaimer{margin:14px 0 2px;padding:10px 12px;border-left:3px solid #a89470;background:#f2f0e7;color:#59665e;font-size:.82rem;line-height:1.6}
+@media(max-width:500px){.mt-photo-gallery-grid{grid-template-columns:1fr}.mt-photo-gallery .mt-mountain-photo img{height:auto;max-height:380px;min-height:120px}}

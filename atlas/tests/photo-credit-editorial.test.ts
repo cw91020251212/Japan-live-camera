@@ -5,6 +5,7 @@ import { createExtraPhoto, normalizeExtraPhotos, type ExtraPhoto } from '../src/
 import type { ArticlePhoto } from '../src/article-photos';
 import { PREFECTURES } from '../src/regions';
 import mountainPhotos from '../src/mountain-photos.json';
+import mountainEnrichment from '../src/mountain-enrichment.json';
 import { JAPAN_100_MOUNTAINS } from '../src/mountain-data';
 
 const articlePhotos = JSON.parse(readFileSync('data/article-photos.json', 'utf8')) as ArticlePhoto[];
@@ -72,16 +73,21 @@ function expectExactDirectory(list: Element): void {
 }
 
 function expectMountainDirectory(list: Element): void {
-  const photos = mountainPhotos as Record<string, { caption: string; author: string; originalTitle?: string; sourceUrl: string; license: string; licenseUrl?: string; modification?: string }>;
-  const expected = JAPAN_100_MOUNTAINS.filter(mountain => photos[mountain.id]);
+  type CreditPhoto = { caption: string; author: string; originalTitle?: string; sourceUrl: string; license: string; licenseUrl?: string; modification?: string };
+  const photos = mountainPhotos as Record<string, CreditPhoto>;
+  const extras = mountainEnrichment as Record<string, { photos: CreditPhoto[] }>;
+  const expected = JAPAN_100_MOUNTAINS.flatMap(mountain => [
+    ...(photos[mountain.id] ? [{ mountain, label: mountain.name, photo: photos[mountain.id] }] : []),
+    ...(extras[mountain.id]?.photos || []).map((photo, index) => ({ mountain, label: `${mountain.name}（補充相片 ${index + 1}）`, photo })),
+  ]);
   const rows = Array.from(list.children);
   expect(rows).toHaveLength(expected.length);
-  for (const [index, mountain] of expected.entries()) {
+  for (const [index, record] of expected.entries()) {
     const row = rows[index];
-    const photo = photos[mountain.id];
+    const photo = record.photo;
     const links = Array.from(row.querySelectorAll('a'));
     expect(row.tagName).toBe('LI');
-    expect(row.querySelector('strong')?.textContent).toBe(mountain.name);
+    expect(row.querySelector('strong')?.textContent).toBe(record.label);
     expect(row.textContent).toContain(` — ${photo.caption}`);
     expect(links.filter(link => link.getAttribute('href') === photo.sourceUrl && link.textContent === photo.author)).toHaveLength(1);
     if (photo.originalTitle) expect(links.filter(link => link.getAttribute('href') === photo.sourceUrl && link.textContent === photo.originalTitle)).toHaveLength(1);

@@ -5,6 +5,7 @@ import './interface-corners.css';
 import './photo-credits-corners.css';
 import { bindReadingSize } from './reading-size';
 import mountainPhotos from './mountain-photos.json';
+import mountainEnrichment from './mountain-enrichment.json';
 import { JAPAN_100_MOUNTAINS } from './mountain-data';
 
 const control = document.querySelector<HTMLButtonElement>('.reading-trigger');
@@ -28,18 +29,20 @@ mountainDisclosure?.addEventListener('toggle', () => {
   if (!list) return;
   const items = document.createDocumentFragment();
   const photos = mountainPhotos as Record<string, MountainCreditPhoto>;
+  const extras = mountainEnrichment as Record<string, { photos: MountainCreditPhoto[] }>;
   for (const mountain of JAPAN_100_MOUNTAINS) {
-    const photo = photos[mountain.id];
-    if (!photo) continue;
-    const row = document.createElement('li');
-    const name = document.createElement('strong');
-    name.textContent = mountain.name;
-    row.append(name, ` — ${photo.caption} · 攝影：`, makeLink(photo.author, photo.sourceUrl), ' · 原作：', makeLink(photo.originalTitle || '來源頁作品', photo.sourceUrl), ' · 授權：');
-    if (photo.licenseUrl) row.append(makeLink(photo.license, photo.licenseUrl));
-    else row.append(photo.license);
-    if (photo.license.startsWith('CC BY-SA')) row.append(` · 本站轉檔版本依 ${photo.license} 分享。`);
-    if (photo.modification) row.append(` · 修改：${photo.modification}`);
-    items.append(row);
+    const mountainPhotoList = [...(photos[mountain.id] ? [photos[mountain.id]] : []), ...(extras[mountain.id]?.photos || [])];
+    mountainPhotoList.forEach((photo, index) => {
+      const row = document.createElement('li');
+      const name = document.createElement('strong');
+      name.textContent = index === 0 ? mountain.name : `${mountain.name}（補充相片 ${index}）`;
+      row.append(name, ` — ${photo.caption} · 攝影：`, makeLink(photo.author, photo.sourceUrl), ' · 原作：', makeLink(photo.originalTitle || '來源頁作品', photo.sourceUrl), ' · 授權：');
+      if (photo.licenseUrl) row.append(makeLink(photo.license, photo.licenseUrl));
+      else row.append(photo.license);
+      if (photo.license.startsWith('CC BY-SA')) row.append(` · 本站轉檔版本依 ${photo.license} 分享。`);
+      if (photo.modification) row.append(` · 修改：${photo.modification}`);
+      items.append(row);
+    });
   }
   list.replaceChildren(items);
   mountainCreditsRendered = true;

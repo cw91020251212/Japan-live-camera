@@ -142,15 +142,16 @@ describe('日本百名山清單選峰',()=>{
     expect(figure.querySelector('a[href="https://creativecommons.org/licenses/by/2.5/"]')).toBeNull();
   });
 
-  it('無照片時不輸出空相片區塊，且公共領域授權無網址時照原文呈現',()=>{
-    const noPhoto={...fuji,id:'m099'};
-    mountJapaneseMountains(root,new URLSearchParams('mount=m099'),[noPhoto]);
+  it('沒有主圖或補充圖時不輸出空相片區塊，且公共領域授權無網址時照原文呈現',()=>{
+    const noPhoto={...fuji,id:'m000'};
+    mountJapaneseMountains(root,new URLSearchParams('mount=m000'),[noPhoto]);
     expect(root.querySelector('.mt-detail .mt-mountain-photo')).toBeNull();
     root.replaceChildren();
     const publicDomain={...fuji,id:'m049'};
     mountJapaneseMountains(root,new URLSearchParams('mount=m049'),[publicDomain]);
-    expect(root.querySelector('.mt-detail .mt-mountain-photo figcaption')?.textContent).toContain('Public domain');
-    expect(root.querySelector('.mt-detail .mt-mountain-photo .mt-photo-modification')).toBeNull();
+    const mainPhoto=root.querySelector<HTMLElement>('.mt-detail .mt-mountain-photo')!;
+    expect(mainPhoto.querySelector('figcaption')?.textContent).toContain('Public domain');
+    expect(mainPhoto.querySelector('.mt-photo-modification')).toBeNull();
   });
 
   it('在山岳詳情彈窗內開啟相片燈箱後，Escape 只關燈箱並保留詳情與焦點',()=>{
