@@ -73,7 +73,7 @@ try {
     }
   };
   await walk('');
-  for (const file of files.filter(f => /\.(html|css)$/.test(f) && !f.includes('/index.html') && f !== '404.html')) {
+  for (const file of files.filter(f => /\.(html|css)$/.test(f) && f !== '404.html')) {
     const text = await readFile(resolve(root,file),'utf8');
     const refs = [...text.matchAll(/(?:\b(?:src|href)=["']|url\(\s*["']?)([^\s"'<>\)]+)/g)].map(m => m[1]);
     for (const ref of refs) {
