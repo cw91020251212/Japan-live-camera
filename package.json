@@ -10,7 +10,7 @@
     "refresh:livecam-japan": "tsx scripts/refresh-livecam-japan.ts"
   },
   "dependencies": {
-    "maplibre-gl": "^4.7.1"
+    "maplibre-gl": "^5.24.2"
   },
   "devDependencies": {
     "@types/node": "^26.6.6",
