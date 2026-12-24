@@ -48,9 +48,11 @@ function addExternalLink(parent:HTMLElement,label:string,url:string):void{
 
 function addPhotoFigure(parent:HTMLElement,photo:OnsenPhoto,detail=false):void{
   const figure=document.createElement('figure');figure.className=detail?'on-photo on-photo-detail':'on-photo on-photo-card';
-  const src=`${import.meta.env.BASE_URL}${photo.src.replace(/^\/+/, '')}`;
+  const path=photo.src.replace(/^\/+/, '');
+  const src=`${import.meta.env.BASE_URL}${path}`;
+  const thumbnail=/^photos\/.*\.webp$/u.test(path)?`${import.meta.env.BASE_URL}${path.replace(/^photos\//u,'photos/onsen-thumbnails/').replace(/\.webp$/u,'-320.webp')}`:src;
   const zoom=document.createElement('button');zoom.type='button';zoom.className='on-photo-zoom';zoom.setAttribute('aria-label',`放大相片：${photo.alt}`);
-  const image=document.createElement('img');image.className='photo';image.src=src;image.alt=photo.alt;image.loading='lazy';image.decoding='async';image.width=960;image.height=640;
+  const image=document.createElement('img');image.className='photo';image.src=detail?src:thumbnail;image.alt=photo.alt;image.loading='lazy';image.decoding='async';image.width=960;image.height=640;
   zoom.append(image);figure.append(zoom);
   const dialog=document.createElement('dialog');dialog.className='on-photo-dialog';dialog.setAttribute('aria-label',`放大相片：${photo.alt}`);
 	  const close=document.createElement('button');close.type='button';close.className='on-photo-dialog-close';close.textContent='關閉照片';close.addEventListener('click',()=>dialog.close());

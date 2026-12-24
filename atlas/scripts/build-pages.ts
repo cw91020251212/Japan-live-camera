@@ -14,6 +14,8 @@ const mountainEnrichment = spawnSync(process.execPath, ['node_modules/tsx/dist/c
 if (mountainEnrichment.status !== 0) process.exit(mountainEnrichment.status ?? 1);
 const mountainPhotos = spawnSync(process.env.PYTHON || 'python3', ['scripts/mountain_photo_variants.py'], {stdio: 'inherit'});
 if (mountainPhotos.status !== 0) process.exit(mountainPhotos.status ?? 1);
+const onsenPhotos = spawnSync(process.env.PYTHON || 'python3', ['scripts/onsen_photo_variants.py'], {stdio: 'inherit'});
+if (onsenPhotos.status !== 0) process.exit(onsenPhotos.status ?? 1);
 const checked = spawnSync(process.execPath, ['node_modules/typescript/bin/tsc', '--noEmit'], {stdio: 'inherit'});
 if (checked.status !== 0) process.exit(checked.status ?? 1);
 const photos = spawnSync(process.execPath, ['scripts/prepare-article-photos.mjs'], {stdio: 'inherit'});

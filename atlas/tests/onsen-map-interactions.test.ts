@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import L from 'leaflet';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { mountOnsenMap } from '../src/onsen-map';
+import { ONSEN_PHOTOS } from '../src/onsen-photo-data';
 
 vi.hoisted(() => {
   Object.defineProperty(SVGSVGElement.prototype, 'createSVGRect', { configurable: true, value: () => ({}) });
@@ -222,6 +223,20 @@ describe('onsen map interactions', () => {
     await vi.waitFor(() => expect(detail.textContent).toContain('排行榜與評分'));
     expect(detail.querySelector('.on-ranking-card a')).toBeTruthy();
     expect(detail.querySelector('.on-area-videos a')).toBeTruthy();
+  });
+  it('loads small directory thumbnails but keeps the original photo for details and zoom', async () => {
+    const photo = ONSEN_PHOTOS.find(item => item.prefecture_code === '10' && item.name_ja === '草津温泉')!;
+    mountOnsenMap(root, new URLSearchParams({ area: `${photo.prefecture_code}:${photo.name_ja}` }));
+    const cardImage = root.querySelector<HTMLImageElement>('.on-photo-card img.photo');
+    expect(cardImage?.getAttribute('src')).toContain('photos/onsen-thumbnails/');
+    expect(cardImage?.getAttribute('src')).toMatch(/-320\.webp$/u);
+    await vi.waitFor(() => expect(root.querySelector('.on-photo-detail img.photo')).toBeTruthy());
+    const detailImage = root.querySelector<HTMLImageElement>('.on-photo-detail img.photo')!;
+    expect(detailImage.getAttribute('src')).toContain(photo.src);
+    const dialog = root.querySelector<HTMLDialogElement>('.on-photo-detail .on-photo-dialog')!;
+    Object.defineProperty(dialog, 'showModal', { configurable: true, value: vi.fn() });
+    root.querySelector<HTMLButtonElement>('.on-photo-detail .on-photo-zoom')!.click();
+    expect(dialog.querySelector<HTMLImageElement>('img')?.getAttribute('src')).toContain(photo.src);
   });
   it('keeps the page when a search form is submitted', () => {
     mountOnsenMap(root, new URLSearchParams());
