@@ -50,7 +50,6 @@ jobs:
         run: npm --prefix atlas run test:pages
   content-tests:
     needs: build
-    continue-on-error: true
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -62,10 +61,19 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm --prefix atlas ci --no-audit --no-fund
-      - name: Run complete content tests (non-blocking)
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install Pillow for article photo tests
+        run: "python -m pip install --disable-pip-version-check --only-binary=:all: pillow==12.3.0"
+      - name: Prepare integrity-checked article photos
+        run: node atlas/scripts/prepare-article-photos.mjs
+        env:
+          ARTICLE_PHOTO_DEPLOYED_FALLBACK: '1'
+      - name: Run complete content tests
         run: npm --prefix atlas run test:content
   deploy:
-    needs: build
+    needs: [build, content-tests]
     runs-on: ubuntu-latest
     permissions:
       contents: read
