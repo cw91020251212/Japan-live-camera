@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 import { describe, expect, it } from 'vitest';
 import ts from 'typescript';
+import { parse } from 'yaml';
 import { runInNewContext } from 'node:vm';
 import { readFileSync, readdirSync } from 'node:fs';
 import { appPathname } from '../src/pages-path';
@@ -142,6 +143,15 @@ describe('portable GitHub Pages release', () => {
     expect(verify).toBeGreaterThan(-1);
     expect(upload).toBeGreaterThan(verify);
     expect(workflow).toContain('--dir ../dist/atlas');
+  });
+  it('keeps root GitHub Actions workflows parseable and the performance workflow runnable', () => {
+    const folder = '../.github/workflows';
+    for (const file of readdirSync(folder).filter(name => /\.ya?ml$/.test(name))) {
+      expect(() => parse(readFileSync(`${folder}/${file}`, 'utf8')), file).not.toThrow();
+    }
+    const performance = parse(readFileSync(`${folder}/atlas-performance.yml`, 'utf8'));
+    expect(performance.on).toHaveProperty('workflow_dispatch');
+    expect(performance.jobs).toHaveProperty('lighthouse');
   });
   it('keeps workflow manual-only and builds a Pages artifact with gated deployment', () => {
     const workflow = readFileSync('.github/workflows/github-pages.yml','utf8');
