@@ -140,6 +140,70 @@ describe("mounted map view", () => {
     expect(root.querySelector(".ma-source-image")).toBeNull();
     expect(new URL(window.location.href).searchParams.has("camera")).toBe(false);
   });
+  it("keeps the last successful image visible until its signed-URL refresh loads", () => {
+    vi.useFakeTimers({ toFake: ["setInterval", "clearInterval", "setTimeout", "clearTimeout"] });
+    mountMap(root, catalog, "kanto", photo.id);
+    clickText("載入來源圖片");
+    const current = root.querySelector<HTMLImageElement>(".ma-source-image")!;
+    current.dispatchEvent(new Event("load"));
+
+    vi.advanceTimersByTime(60_000);
+    const candidate = root.querySelector<HTMLImageElement>(".ma-source-image-candidate");
+    expect(candidate?.getAttribute("src")).toBe(photo.mediaUrl);
+    expect(current.isConnected).toBe(true);
+    expect(current.hidden).toBe(false);
+    expect(current.getAttribute("src")).toBe(photo.mediaUrl);
+
+    candidate!.dispatchEvent(new Event("load"));
+    expect(root.querySelector(".ma-source-image")).not.toBe(current);
+  });
+  it("times out and backs off at most three refresh attempts while reporting the retained frame", () => {
+    vi.useFakeTimers({ toFake: ["setInterval", "clearInterval", "setTimeout", "clearTimeout"] });
+    mountMap(root, catalog, "kanto", photo.id);
+    clickText("載入來源圖片");
+    const current = root.querySelector<HTMLImageElement>(".ma-source-image")!;
+    current.dispatchEvent(new Event("load"));
+
+    vi.advanceTimersByTime(60_000);
+    expect(root.querySelector(".ma-source-image-candidate")).toBeTruthy();
+    vi.advanceTimersByTime(15_000);
+    vi.advanceTimersByTime(999);
+    expect(root.querySelector(".ma-source-image-candidate")).toBeNull();
+    vi.advanceTimersByTime(1);
+    expect(root.querySelector(".ma-source-image-candidate")).toBeTruthy();
+    vi.advanceTimersByTime(15_000 + 1_999);
+    expect(root.querySelector(".ma-source-image-candidate")).toBeNull();
+    vi.advanceTimersByTime(1);
+    expect(root.querySelector(".ma-source-image-candidate")).toBeTruthy();
+    vi.advanceTimersByTime(15_000);
+
+    expect(root.querySelector(".ma-source-image")).toBe(current);
+    expect(current.isConnected).toBe(true);
+    expect(current.hidden).toBe(false);
+    expect(current.getAttribute("src")).toBe(photo.mediaUrl);
+    const status = root.querySelector<HTMLElement>(".ma-media-area > .ma-media-status");
+    expect(status?.textContent).toContain("3 次");
+    expect(status?.textContent).toContain("仍顯示上一張圖片");
+  });
+  it("keeps the last image when hidden and starts only one refresh on return", () => {
+    vi.useFakeTimers({ toFake: ["setInterval", "clearInterval", "setTimeout", "clearTimeout"] });
+    mountMap(root, catalog, "kanto", photo.id);
+    clickText("載入來源圖片");
+    const current = root.querySelector<HTMLImageElement>(".ma-source-image")!;
+    current.dispatchEvent(new Event("load"));
+    vi.advanceTimersByTime(60_000);
+    const visibility = vi.spyOn(document, "visibilityState", "get");
+
+    visibility.mockReturnValue("hidden");
+    document.dispatchEvent(new Event("visibilitychange"));
+    expect(current.getAttribute("src")).toBe(photo.mediaUrl);
+    expect(root.querySelector(".ma-source-image-candidate")).toBeNull();
+
+    visibility.mockReturnValue("visible");
+    document.dispatchEvent(new Event("visibilitychange"));
+    expect(root.querySelectorAll(".ma-source-image-candidate")).toHaveLength(1);
+    expect(current.getAttribute("src")).toBe(photo.mediaUrl);
+  });
   it("keeps catalog text inert, never inserting source-provided HTML", () => {
     const malicious = { ...photo, name: '<img src=x onerror="alert(1)">', provider: "<script>alert(1)</script>", id: "malicious", pageUrl: "javascript:alert(1)" };
     mountMap(root, { cameras: [malicious], doors: [] }, "kanto", malicious.id);

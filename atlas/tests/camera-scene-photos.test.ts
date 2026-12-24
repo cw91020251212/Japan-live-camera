@@ -236,8 +236,6 @@ describe('individual camera local fallback', () => {
     root.querySelector<HTMLButtonElement>('.ma-load-media')!.click();
     const img = root.querySelector<HTMLImageElement>('.ma-source-image')!;
     expect(img.getAttribute('src')).toBe(image.mediaUrl);
-    img.dispatchEvent(new Event('load'));
-    expect(root.querySelector<HTMLElement>('.ma-camera-scene-photo')!.hidden).toBe(true);
     fail(img);
     expect(root.querySelector<HTMLElement>('.ma-camera-scene-photo')!.hidden).toBe(false);
     expect(root.querySelector('.ma-playback-help a')).not.toBeNull();

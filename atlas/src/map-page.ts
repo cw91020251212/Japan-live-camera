@@ -1191,17 +1191,44 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
           image.referrerPolicy = "no-referrer";
           image.loading = "eager";
           image.decoding = "async";
-          let refreshInFlight = true;
+          let displayedImage = image;
+          let hasSuccessfulFrame = false;
+          let refreshInFlight = false;
+          let paused = false;
+          let attemptCount = 0;
+          let failureCount = 0;
+          let lastSuccessfulAt: number | null = null;
+          let generation = 0;
+          let candidate: HTMLImageElement | null = null;
+          let attemptTimeout: number | null = null;
+          let retryTimer: number | null = null;
+          const active = () => document.visibilityState !== "hidden" && drawer.hidden && !card.hidden;
+          const lastSuccess = () => lastSuccessfulAt === null
+            ? "尚未成功載入圖片"
+            : `最後成功於 ${new Date(lastSuccessfulAt).toLocaleTimeString("zh-TW")}`;
+          const clearAttempt = () => {
+            if (attemptTimeout !== null) clearTimeout(attemptTimeout);
+            if (retryTimer !== null) clearTimeout(retryTimer);
+            attemptTimeout = null;
+            retryTimer = null;
+            if (candidate) {
+              const pending = candidate;
+              candidate = null;
+              pending.removeAttribute("src");
+              pending.remove();
+            }
+          };
           image.addEventListener("load", () => {
             if (!disposed) {
-              refreshInFlight = false;
+              hasSuccessfulFrame = true;
+              lastSuccessfulAt = Date.now();
               if (scene) scene.hidden = true;
               status.textContent = `圖片載入於 ${new Date().toLocaleTimeString("zh-TW")}；不是拍攝時間，最新狀態以原站為準。`;
             }
           });
           image.addEventListener("error", () => {
-            if (!disposed) {
-              refreshInFlight = false;
+            if (!disposed && !hasSuccessfulFrame) {
+              failureCount++;
               status.textContent = "來源圖片載入失敗；可在原站觀看。";
               image.hidden = true; showScene();
             }
@@ -1210,45 +1237,108 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
           mediaBox.append(image);
           const seconds = camera.refreshSeconds;
           const canRefresh = seconds !== null && Number.isFinite(seconds) && seconds >= 10;
-          let reloadFrame = 0;
-          const reloadImage = () => {
-            if (disposed || refreshInFlight || selected?.id !== camera.id || document.visibilityState === "hidden" || !drawer.hidden || card.hidden) return;
+          let refreshCycle = 0;
+          const failAttempt = (cycle: number, pending: HTMLImageElement) => {
+            if (disposed || cycle !== generation || candidate !== pending) return;
+            if (attemptTimeout !== null) clearTimeout(attemptTimeout);
+            attemptTimeout = null;
+            candidate = null;
+            pending.removeAttribute("src");
+            pending.remove();
+            failureCount++;
+            if (attemptCount < 3 && active()) {
+              status.textContent = `圖片更新失敗，${attemptCount} 秒後重試；仍顯示上一張圖片（${lastSuccess()}）；累計失敗 ${failureCount} 次。`;
+              retryTimer = window.setTimeout(() => {
+                retryTimer = null;
+                attemptCandidate(cycle);
+              }, attemptCount * 1000);
+            } else {
+              refreshInFlight = false;
+              status.textContent = `圖片更新失敗 ${attemptCount} 次；仍顯示上一張圖片（${lastSuccess()}）；累計失敗 ${failureCount} 次。`;
+            }
+          };
+          const attemptCandidate = (cycle: number) => {
+            if (disposed || cycle !== generation || !refreshInFlight) return;
+            if (!active()) {
+              paused = true;
+              generation++;
+              refreshInFlight = false;
+              clearAttempt();
+              return;
+            }
+            attemptCount++;
+            const pending = el("img", "ma-source-image-candidate");
+            pending.alt = image.alt;
+            pending.referrerPolicy = "no-referrer";
+            pending.loading = "eager";
+            pending.decoding = "async";
+            pending.hidden = true;
+            candidate = pending;
+            pending.addEventListener("load", () => {
+              if (disposed || cycle !== generation || candidate !== pending) return;
+              if (attemptTimeout !== null) clearTimeout(attemptTimeout);
+              attemptTimeout = null;
+              pending.hidden = false;
+              pending.classList.remove("ma-source-image-candidate");
+              pending.classList.add("ma-source-image");
+              mediaBox.replaceChild(pending, displayedImage);
+              displayedImage = pending;
+              candidate = null;
+              refreshInFlight = false;
+              hasSuccessfulFrame = true;
+              lastSuccessfulAt = Date.now();
+              if (scene) scene.hidden = true;
+              status.textContent = `圖片載入於 ${new Date(lastSuccessfulAt).toLocaleTimeString("zh-TW")}；不是拍攝時間，最新狀態以原站為準。累計失敗 ${failureCount} 次。`;
+            }, { once: true });
+            pending.addEventListener("error", () => failAttempt(cycle, pending), { once: true });
+            mediaBox.append(pending);
+            attemptTimeout = window.setTimeout(() => failAttempt(cycle, pending), 15_000);
+            // Keep the source's complete signed URL unchanged.
+            pending.src = media.url;
+            status.textContent = `正在重新載入圖片（第 ${attemptCount}/3 次）；保留現有畫面。`;
+          };
+          const startRefresh = () => {
+            if (disposed || refreshInFlight || selected?.id !== camera.id || !active()) return;
             refreshInFlight = true;
-            image.hidden = false;
-            status.textContent = "正在重新載入圖片…";
-            // Preserve the original URL, including signatures and query parameters.
-            // Reassign on the next frame; the source's browser-cache rules still apply.
-            image.removeAttribute("src");
-            cancelAnimationFrame(reloadFrame);
-            reloadFrame = requestAnimationFrame(() => {
-              if (!disposed && document.visibilityState !== "hidden" && drawer.hidden && !card.hidden) image.src = media.url;
-            });
+            attemptCount = 0;
+            refreshCycle = ++generation;
+            attemptCandidate(refreshCycle);
           };
           const reload = button("重新載入圖片", "ma-text-button");
-          reload.addEventListener("click", reloadImage);
+          reload.addEventListener("click", startRefresh);
           mediaBox.append(reload);
           if (canRefresh) mediaBox.append(el("p", "ma-media-status", `每 ${seconds} 秒重新載入，背景分頁暫停；來源快取可能保留舊圖。`));
-          const timer = canRefresh ? setInterval(() => {
-            if (document.visibilityState !== "hidden") reloadImage();
-          }, seconds! * 1000) : null;
+          const timer = canRefresh ? setInterval(startRefresh, seconds! * 1000) : null;
           imageVisibility = () => {
             if (disposed) return;
-            if (document.visibilityState === "hidden" || !drawer.hidden || card.hidden) {
-              cancelAnimationFrame(reloadFrame);
-              refreshInFlight = false;
-              image.removeAttribute("src");
-              status.textContent = "背景或清單開啟時暫停圖片連線。";
-            } else if (!image.hasAttribute("src")) reloadImage();
+            if (!active()) {
+              if (!paused) {
+                paused = true;
+                generation++;
+                refreshInFlight = false;
+                clearAttempt();
+                if (!hasSuccessfulFrame) displayedImage.removeAttribute("src");
+                status.textContent = `背景或清單開啟時暫停圖片連線；${lastSuccess()}，保留現有畫面。`;
+              }
+            } else if (paused) {
+              paused = false;
+              if (!hasSuccessfulFrame && !displayedImage.hasAttribute("src")) {
+                displayedImage.src = media.url;
+                status.textContent = "正在連線到來源…";
+              } else startRefresh();
+            }
           };
           const visibility = imageVisibility;
           document.addEventListener("visibilitychange", visibility);
           mediaCleanup = () => {
             disposed = true;
             refreshInFlight = false;
+            generation++;
             if (timer !== null) clearInterval(timer);
-            cancelAnimationFrame(reloadFrame);
+            clearAttempt();
             document.removeEventListener("visibilitychange", visibility);
-            image.removeAttribute("src");
+            displayedImage.removeAttribute("src");
+            if (displayedImage !== image) image.removeAttribute("src");
           };
         }
         const fallback = el("details", "ma-secondary-details ma-playback-help");

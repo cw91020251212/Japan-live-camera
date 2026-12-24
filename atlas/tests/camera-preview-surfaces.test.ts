@@ -151,7 +151,7 @@ describe('truthful reviewed photos on every existing preview entry', () => {
     expect(root.querySelector<HTMLAnchorElement>('.ma-primary-watch')!.href).toBe(link.pageUrl);
     expect(window.open).not.toHaveBeenCalled();
   });
-  it('detail deep links accept aerial while preserving the signed-image opt-in and successful image replacement', () => {
+  it('detail deep links accept aerial and retain the successful signed image after a later source error', () => {
     history.replaceState({}, '', '/map/kanto?camera=local-image');
     mountMap(root, { cameras: [image], doors: [] }, 'kanto', image.id);
     assertLocal(root.querySelector('.ma-media-area')!);
@@ -161,7 +161,9 @@ describe('truthful reviewed photos on every existing preview entry', () => {
     native.dispatchEvent(new Event('load'));
     expect(root.querySelector<HTMLElement>('.ma-camera-scene-photo')!.hidden).toBe(true);
     native.dispatchEvent(new Event('error'));
-    expect(root.querySelector<HTMLElement>('.ma-camera-scene-photo')!.hidden).toBe(false);
+    expect(root.querySelector<HTMLElement>('.ma-camera-scene-photo')!.hidden).toBe(true);
+    expect(native.isConnected).toBe(true);
+    expect(native.getAttribute('src')).toBe(image.mediaUrl);
   });
   it('local list/gallery CSS bounds thumbnails on phones and avoids inherited card styling on credit links', () => {
     const css = readFileSync('src/camera-scene-photos.css', 'utf8');
