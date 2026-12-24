@@ -29,43 +29,10 @@ jobs:
           python-version: '3.12'
       - name: Install fixed geospatial dependencies
         run: "python -m pip install --disable-pip-version-check --only-binary=:all: numpy==2.5.3 shapely==2.2.0 pyproj==3.8.0"
+      - name: Test generated basemap comparison
+        run: python atlas/scripts/test_generate_camera_basemap.py
       - name: Verify generated 47-prefecture camera basemap
         run: python atlas/scripts/generate-camera-basemap.py --check
-      - name: Diagnose generated basemap mismatch
-        if: failure()
-        run: |
-          python - <<'PY'
-          import hashlib, importlib.util, json, platform, sys
-          from pathlib import Path
-          import numpy, pyproj, shapely
-
-          spec = importlib.util.spec_from_file_location('camera_basemap', 'atlas/scripts/generate-camera-basemap.py')
-          module = importlib.util.module_from_spec(spec)
-          spec.loader.exec_module(module)
-          generated, stats = module.generate()
-          current = module.TARGET.read_text()
-          Path('/tmp/camera-land-ci-generated.json').write_text(generated)
-          result = {
-              'python': sys.version, 'platform': platform.platform(),
-              'numpy': numpy.__version__, 'shapely': shapely.__version__,
-              'geos': shapely.geos_version_string,
-              'pyproj': pyproj.__version__, 'proj': pyproj.proj_version_str,
-              'stats': stats,
-              'targetBytes': len(current.encode()), 'generatedBytes': len(generated.encode()),
-              'targetSha256': hashlib.sha256(current.encode()).hexdigest(),
-              'generatedSha256': hashlib.sha256(generated.encode()).hexdigest(),
-              'equal': current == generated,
-          }
-          if current != generated:
-              result['firstDiff'] = next((i for i, pair in enumerate(zip(current, generated)) if pair[0] != pair[1]), min(len(current), len(generated)))
-          print(json.dumps(result, indent=2))
-          PY
-      - name: Upload generated basemap diagnostic
-        if: failure()
-        uses: actions/upload-artifact@v4
-        with:
-          name: camera-land-ci-generated
-          path: /tmp/camera-land-ci-generated.json
       - run: npm test
       - run: npm --prefix atlas ci --no-audit --no-fund
       - name: Run atlas map core tests

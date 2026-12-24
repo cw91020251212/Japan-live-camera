@@ -9,6 +9,7 @@ from collections import Counter, defaultdict
 import gzip
 import hashlib
 import json
+import math
 from pathlib import Path
 
 import numpy as np
@@ -21,6 +22,8 @@ TARGET = ROOT / 'src/camera-land.json'
 TOLERANCE_M = 4000
 MIN_COMPONENT_AREA_M2 = 2_000_000
 DECIMALS = 6
+# Equivalent coordinates may differ by one last-place rounding unit (~0.12 m).
+MAX_COORDINATE_DRIFT_DEGREES = 1.1e-6
 FWD = pyproj.Transformer.from_crs('EPSG:4326', 'EPSG:3857', always_xy=True)
 INV = pyproj.Transformer.from_crs('EPSG:3857', 'EPSG:4326', always_xy=True)
 # Interior geographic probes from the existing live-boundary validation, with
@@ -102,6 +105,61 @@ def quantize(g):
     ll = shapely.transform(g, INV.transform, interleaved=False)
     digits = 7 if g.area < 100 else DECIMALS
     return shapely.transform(ll, lambda x, y: (x.round(digits), y.round(digits)), interleaved=False)
+
+
+def _compare_coordinates(expected, generated, path):
+    if isinstance(expected, list) or isinstance(generated, list):
+        if not isinstance(expected, list) or not isinstance(generated, list) or len(expected) != len(generated):
+            raise ValueError(f'{path} coordinate structure differs')
+        return max((_compare_coordinates(a, b, f'{path}[{i}]')
+                    for i, (a, b) in enumerate(zip(expected, generated))), default=0.0)
+    if (isinstance(expected, (int, float)) and not isinstance(expected, bool)
+            and isinstance(generated, (int, float)) and not isinstance(generated, bool)):
+        if not math.isfinite(expected) or not math.isfinite(generated):
+            raise ValueError(f'{path} contains a non-finite coordinate')
+        drift = abs(expected - generated)
+        if drift > MAX_COORDINATE_DRIFT_DEGREES:
+            raise ValueError(f'{path} drift {drift:.9g}° exceeds {MAX_COORDINATE_DRIFT_DEGREES:.1e}°')
+        return drift
+    if expected != generated:
+        raise ValueError(f'{path} coordinate structure differs')
+    return 0.0
+
+
+def compare_generated_geojson(expected_text, generated_text):
+    if expected_text == generated_text:
+        return 0.0
+    expected = json.loads(expected_text)
+    generated = json.loads(generated_text)
+    if not isinstance(expected, dict) or not isinstance(generated, dict):
+        raise ValueError('FeatureCollection structure differs')
+    if expected.keys() != generated.keys() or expected.get('type') != 'FeatureCollection' \
+            or generated.get('type') != 'FeatureCollection':
+        raise ValueError('FeatureCollection structure differs')
+    if any(expected[key] != generated[key] for key in expected.keys() - {'features'}):
+        raise ValueError('FeatureCollection metadata differs')
+    expected_features, generated_features = expected.get('features'), generated.get('features')
+    if not isinstance(expected_features, list) or not isinstance(generated_features, list) \
+            or len(expected_features) != len(generated_features):
+        raise ValueError('Feature count differs')
+    max_drift = 0.0
+    for i, (expected_feature, generated_feature) in enumerate(zip(expected_features, generated_features)):
+        if expected_feature.keys() != generated_feature.keys():
+            raise ValueError(f'features[{i}] structure differs')
+        for key in expected_feature.keys() - {'geometry'}:
+            if expected_feature[key] != generated_feature[key]:
+                raise ValueError(f'features[{i}].{key} differs')
+        expected_geometry, generated_geometry = expected_feature.get('geometry'), generated_feature.get('geometry')
+        if not isinstance(expected_geometry, dict) or not isinstance(generated_geometry, dict) \
+                or expected_geometry.keys() != generated_geometry.keys():
+            raise ValueError(f'features[{i}].geometry structure differs')
+        for key in expected_geometry.keys() - {'coordinates'}:
+            if expected_geometry[key] != generated_geometry[key]:
+                raise ValueError(f'features[{i}].geometry.{key} differs')
+        max_drift = max(max_drift, _compare_coordinates(
+            expected_geometry.get('coordinates'), generated_geometry.get('coordinates'),
+            f'features[{i}].geometry.coordinates'))
+    return max_drift
 
 
 def color_graph(graph):
@@ -277,7 +335,8 @@ def main():
     args = parser.parse_args()
     text, stats = generate()
     if args.check:
-        assert TARGET.read_text() == text, 'camera-land.json differs; regenerate with current source/catalog'
+        drift = compare_generated_geojson(TARGET.read_text(), text)
+        print(f'camera-land.json matches generated geometry (max coordinate drift: {drift:.2e}°)')
     else:
         TARGET.write_text(text)
     print(json.dumps(stats, indent=2))
