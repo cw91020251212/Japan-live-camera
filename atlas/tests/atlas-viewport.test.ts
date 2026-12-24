@@ -1,11 +1,13 @@
 // @vitest-environment jsdom
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { bindAtlasViewport } from '../src/atlas-viewport';
+import { afterEach, beforeEach, describe, expect, it, vi, type Mock } from 'vitest';
+import { bindAtlasViewport, type AtlasView } from '../src/atlas-viewport';
 
 let svg: SVGSVGElement;
 let anchor: SVGAElement;
 let controller: ReturnType<typeof bindAtlasViewport>;
-let change: ReturnType<typeof vi.fn>, commit: ReturnType<typeof vi.fn>;
+type ViewChange = (view: AtlasView, continuous?: boolean) => void;
+type ViewCommit = (view: AtlasView) => void;
+let change: Mock<ViewChange>, commit: Mock<ViewCommit>;
 let captures: Set<number>;
 function pointer(type: string, id: number, x: number, y: number, target: EventTarget = svg) {
   const event = new MouseEvent(type, { bubbles: true, cancelable: true, clientX: x, clientY: y, button: 0 });
@@ -39,7 +41,7 @@ beforeEach(() => {
       pointer('lostpointercapture', id, 0, 0);
     }), configurable: true },
   });
-  change = vi.fn(); commit = vi.fn();
+  change = vi.fn<ViewChange>(); commit = vi.fn<ViewCommit>();
   controller = bindAtlasViewport(svg, { onChange: change, onCommit: commit });
   controller.setFrame(680, 700, 1, 8);
 });

@@ -33,9 +33,10 @@ describe('map corner styling contract', () => {
 
   it('loads the shared override after each route and its styled component imports', () => {
     const live = source('map-page.ts');
-    for (const dependency of ['map-page.css', 'map-workspace.css', 'live-boundary.css', 'camera-priority.css', 'youtube-poster', 'camera-basemap']) {
+    for (const dependency of ['map-page.css', 'map-workspace.css', 'live-boundary.css', 'camera-priority.css', 'camera-basemap']) {
       expect(live.indexOf(dependency)).toBeLessThan(live.indexOf('map-corners.css'));
     }
+    expect(live).toMatch(/function mapPoster\([\s\S]*?void import\("\.\/youtube-poster"\)\.then/);
     const atlas = source('prefecture-atlas.ts');
     for (const dependency of ['prefecture-atlas.css', 'atlas-pref-picker', 'atlas-fullscreen']) {
       expect(atlas.indexOf(dependency)).toBeLessThan(atlas.indexOf('map-corners.css'));

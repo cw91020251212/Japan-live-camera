@@ -52,7 +52,20 @@ describe('prefecture reading edition content and semantics', () => {
         expect(Array.from(page.querySelectorAll('.lg-category-label'), el => el.textContent?.slice(0, 2)))
           .toEqual(['道央', '道南', '道北', '道東']);
       } else expect(page.querySelectorAll('.lg-highlight-list .lg-item')).toHaveLength(3);
-      expect(page.querySelectorAll('.lg-item')).toHaveLength(guide.items.length);
+      const mergedHiroshimaItem = pref.code === '34'
+        ? guide.items.find(item => item.title === '大久野島戰爭遺跡')
+        : undefined;
+      expect(page.querySelectorAll('.lg-item')).toHaveLength(guide.items.length - Number(Boolean(mergedHiroshimaItem)));
+      if (mergedHiroshimaItem) {
+        const mergedCoreCard = Array.from(page.querySelectorAll<HTMLElement>('.pf-hiroshima-history-item'))
+          .find(item => item.querySelector('.pf-hiroshima-history-link')?.textContent?.includes('大久野島'));
+        expect(mergedCoreCard).toBeDefined();
+        expect(mergedCoreCard?.querySelector('.pf-hiroshima-history-photo img')?.getAttribute('src')).toBe('/photos/extra-34-okunoshima.webp');
+        expect(mergedCoreCard?.querySelector('.pf-hiroshima-history-description')?.textContent).toContain('毒氣');
+        expect(Array.from(mergedCoreCard?.querySelectorAll<HTMLAnchorElement>('.pf-hiroshima-history-sources a') ?? [], link => link.href))
+          .toContain(mergedHiroshimaItem.url);
+        expect(page.querySelector('.lg-item[aria-label="大久野島戰爭遺跡"]')).toBeNull();
+      }
       expect(page.querySelector('#lg-facts-title')?.textContent).toBe('地方小檔案');
       expect(page.querySelector('.lg-facts dl dt')?.textContent).toBe('日文讀音');
       expect(page.querySelector('.lg-facts [lang="ja"]')?.textContent).toContain(guide.reading);
@@ -82,7 +95,7 @@ describe('prefecture reading edition content and semantics', () => {
       }
       const history = getHistoryArticles().filter(record => record.code === pref.code);
       const expectedArticles = [
-        ...articlePhotos.filter(photo => photo.code === pref.code),
+        ...articlePhotos.filter(photo => photo.code === pref.code && photo.title !== mergedHiroshimaItem?.title),
         ...history.flatMap(record => (record.photos ?? []).map(photo => photo.article)),
       ];
       const staticEmbeds = getMascotStaticEmbeds(pref.code).filter(embed => !expectedArticles.some(article => article.kind === 'guide' && article.title === embed.title));

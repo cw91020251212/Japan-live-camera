@@ -128,7 +128,7 @@ describe('truthful reviewed photos on every existing preview entry', () => {
     failPoster(navigation.querySelector('.yt-poster')!);
     expect(root.querySelector('.featured-local-cover, .featured-covers .ma-camera-scene-photo')).toBeNull();
     expect(navigation.href).toBe(href);
-    expect(navigation.querySelector('.yt-poster')?.textContent).toContain('暫無封面');
+    expect(navigation.querySelector('.yt-poster')?.textContent).toContain('未有影片封面');
     expect(window.open).not.toHaveBeenCalled();
   });
   it('map drawer adds the same figures outside selection buttons and falls back for dead YouTube rows', async () => {

@@ -56,9 +56,12 @@ describe('camera map fixed location pins', () => {
 
   it('uses one immutable numbered pin for the 14 cameras at the exact same source coordinate', () => {
     expect(members).toHaveLength(14);
+    const mappedGunmaLocations = new Set(actual.cameras
+      .filter(camera => !camera.hidden && camera.prefectureJa === gunma.ja && Number.isFinite(camera.latitude) && Number.isFinite(camera.longitude))
+      .map(camera => `${camera.latitude},${camera.longitude}`));
     mountMap(root, actual, 'kanto', null, gunma);
-    expect(root.querySelector('.ma-boundary-count')?.textContent).toBe('21 個鏡頭');
-    expect(markerLayer().getLayers()).toHaveLength(7);
+    expect(root.querySelector('.ma-boundary-count')?.textContent).toBe(`${actual.cameras.filter(camera => !camera.hidden && camera.prefectureJa === gunma.ja).length} 個鏡頭`);
+    expect(markerLayer().getLayers()).toHaveLength(mappedGunmaLocations.size);
     map().setView([video.latitude, video.longitude], 3, { animate: false });
     const marker = markerFor();
     const number = locationNumber(marker);

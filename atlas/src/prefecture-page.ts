@@ -273,6 +273,10 @@ export function mountPrefecture(root: HTMLElement, catalog: Catalog, pref: Prefe
     const list = element('div', isTokyo ? 'pf-tokyo-core-list' : 'pf-hiroshima-history-list');
     for (const item of items) {
       const entry = element('article', isTokyo ? 'pf-tokyo-core-item' : 'pf-hiroshima-history-item');
+      if (!isTokyo && item.name.startsWith('大久野島')) {
+        entry.setAttribute('aria-label', '大久野島戰爭遺跡');
+        markTravelTarget(entry, travelAnchor('guide', '大久野島戰爭遺跡'));
+      }
       entry.append(externalLink(item.name, item.url, isTokyo ? 'pf-tokyo-core-link pf-external' : 'pf-hiroshima-history-link pf-external'));
       const requestedPhotos = [item.photo, ...(item.photos ?? [])].filter((photo): photo is string => Boolean(photo));
       for (const requestedPhoto of requestedPhotos) {

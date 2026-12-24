@@ -7,6 +7,12 @@ stylesheet.textContent=readFileSync('src/heritage.css','utf8');
 beforeAll(()=>document.head.append(stylesheet));
 afterAll(()=>stylesheet.remove());
 
+function cssValue(property:string,value:string):string {
+  const style=document.createElement('span').style;
+  style.setProperty(property,value);
+  return style.getPropertyValue(property);
+}
+
 function controlRule():CSSStyleRule {
   const rule=Array.from(stylesheet.sheet!.cssRules).find(rule=>rule instanceof CSSStyleRule
     &&['.wh-controls select','.wh-controls button','.wh-controls input'].every(selector=>
@@ -29,6 +35,6 @@ describe('heritage filter control corners',()=>{
     const style=controlRule().style;
     expect(style.getPropertyValue('min-height')).toBe('44px');
     expect(style.getPropertyValue('padding')).toBe('9px 12px');
-    expect(style.getPropertyValue('border')).toBe('1px solid #83988c');
+    expect(style.getPropertyValue('border')).toBe(cssValue('border','1px solid #83988c'));
   });
 });

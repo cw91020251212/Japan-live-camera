@@ -3,6 +3,12 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { bindAtlasFullscreen } from '../src/atlas-fullscreen';
 
+function cssValue(property:string,value:string):string {
+  const style=document.createElement('span').style;
+  style.setProperty(property,value);
+  return style.getPropertyValue(property);
+}
+
 describe('heritage fullscreen icon control', () => {
   let cleanup: (() => void) | undefined;
 
@@ -58,9 +64,9 @@ describe('heritage fullscreen icon control', () => {
     expect(button).toBeDefined();
     expect(button?.getPropertyValue('width')).toBe('34px');
     expect(button?.getPropertyValue('height')).toBe('34px');
-    expect(button?.getPropertyValue('padding')).toBe('0');
+    expect(button?.getPropertyValue('padding')).toBe(cssValue('padding','0'));
     expect(button?.getPropertyValue('border-radius')).toBe('4px');
-    expect(button?.getPropertyValue('font-size')).toBe('0');
+    expect(button?.getPropertyValue('font-size')).toBe(cssValue('font-size','0'));
     expect(icon?.getPropertyValue('width')).toBe('18px');
     expect(icon?.getPropertyValue('height')).toBe('18px');
 

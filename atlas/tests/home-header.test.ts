@@ -2,7 +2,11 @@
 import {readFileSync} from 'node:fs';
 import {beforeEach, describe, expect, it, vi} from 'vitest';
 
-vi.mock('../src/home',()=>({mountHome:vi.fn()}));
+vi.mock('../src/home',()=>({
+  mountHome:vi.fn(),
+  mountHomeShell:vi.fn(()=>({resume:document.createElement('div'),consumeEarlySearch:()=>({submitted:false,typed:false})})),
+}));
+vi.mock('../src/home-hydrate',()=>({hydrateHome:vi.fn()}));
 vi.mock('../src/map-page',()=>({mountMap:vi.fn()}));
 vi.mock('../src/memory-controls',()=>({bindMemoryControls:vi.fn()}));
 vi.mock('../src/reading-size',()=>({bindReadingSize:(trigger:HTMLButtonElement)=>{
@@ -139,7 +143,7 @@ describe('compact map header',()=>{
     expect(mapButton().getAttribute('aria-controls')).toBe(mapPanel().id);
     expect(mapButton().getAttribute('aria-expanded')).toBe('false');
     expect(mapPanel().hidden).toBe(true);
-    expect(document.querySelectorAll('.site-header button')).toHaveLength(4);
+    expect(document.querySelectorAll('.site-header > .header-inner > button')).toHaveLength(2);
     expect(document.querySelectorAll('.site-header .share-trigger')).toHaveLength(1);
     expect(mapPanel().querySelector('a[href="/"]')?.textContent).toContain('地方探索');
     expect(mapPanel().querySelector('a[href="/map/all"]')).not.toBeNull();

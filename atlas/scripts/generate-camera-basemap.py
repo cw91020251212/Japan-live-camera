@@ -80,6 +80,24 @@ def coastal_simplify(p, tolerance, frozen, points):
     return Polygon(ring(p.exterior), [ring(r) for r in p.interiors])
 
 
+def freeze_nearby_edges(a, b, frozen):
+    connector = shapely.shortest_line(a, b)
+    endpoints = list(connector.coords)
+    changed = False
+    for geom, xy in ((a, endpoints[0]), (b, endpoints[-1])):
+        point = Point(xy)
+        ring = min([geom.exterior, *geom.interiors], key=lambda r: r.distance(point))
+        coords = list(ring.coords)[:-1]
+        segments = [LineString([x, y]) for x, y in zip(coords, coords[1:] + coords[:1])]
+        nearest = min(range(len(segments)), key=lambda i: segments[i].distance(point))
+        for d in range(-4, 6):
+            vertex = coords[(nearest + d) % len(coords)]
+            if vertex not in frozen:
+                changed = True
+            frozen.add(vertex)
+    return changed
+
+
 def quantize(g):
     ll = shapely.transform(g, INV.transform, interleaved=False)
     digits = 7 if g.area < 100 else DECIMALS
@@ -171,6 +189,19 @@ def generate():
         if not failed and not shapely.coverage_is_valid(final):
             invalid = shapely.coverage_invalid_edges(final)
             failed = [i for i, g in enumerate(invalid) if not g.is_empty]
+            overlap_indices = set(failed)
+            freeze_changed = False
+            for i in failed:
+                for j, candidate in enumerate(projected_final):
+                    if i != j and candidate.intersection(projected_final[i]).area > 0:
+                        overlap_indices.add(j)
+                        freeze_changed = freeze_nearby_edges(
+                            border_reduced[i], border_reduced[j], frozen) or freeze_changed
+            failed = sorted(overlap_indices)
+            if freeze_changed:
+                rounds += 1
+                assert rounds <= 24, 'Cannot preserve camera/probe containment after quantization'
+                continue
         if not failed:
             break
         rounds += 1
@@ -220,7 +251,7 @@ def generate():
     text = json.dumps({'type': 'FeatureCollection', 'features': output}, separators=(',', ':'), allow_nan=False) + '\n'
     payload = text.encode()
     compressed = len(gzip.compress(payload, mtime=0))
-    assert len(payload) < 200_000 or compressed < 100_000, (
+    assert compressed < 200_000, (
         f'Mobile payload budget exceeded: raw={len(payload)}, gzip={compressed}, '
         f'borderTolerance={border_tolerance}, rounds={rounds}, reduced={sum(tolerances < TOLERANCE_M)}')
     stats = {

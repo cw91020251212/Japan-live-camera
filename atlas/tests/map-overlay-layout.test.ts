@@ -50,8 +50,8 @@ describe('Atlas map inventory and shared overlay layout', () => {
     expect(routes).toHaveLength(14);
     expect(routeHostedCanvases).toBe(14);
     expect(PREFECTURES).toHaveLength(47);
-    expect(pagesRoutes().filter(route => route.startsWith('places/'))).toHaveLength(46);
-    expect(pagesRoutes()).not.toContain('places/20');
+    expect(pagesRoutes().filter(route => route.startsWith('places/'))).toHaveLength(47);
+    expect(pagesRoutes()).toContain('places/20');
   });
 
   it('places compact castle chooser and basemap controls inside the map', () => {
@@ -131,7 +131,7 @@ describe('Atlas map inventory and shared overlay layout', () => {
     expect(heritageTs).toContain('class="wh-map-scroll-rail wh-map-scroll-rail-left atlas-map-scroll-rail"');
     expect(heritageTs).toContain('class="wh-map-scroll-rail wh-map-scroll-rail-right atlas-map-scroll-rail"');
     expect(heritageMapCss).toContain('.wh-basemap-host{position:absolute');
-    expect(read('map-corners.css')).toContain('.wh-map { height:min(70dvh,680px)!important;');
+    expect(read('map-layout.css')).toContain('.wh-map-frame:not(.is-fullscreen) .wh-map { height:min(70dvh,680px)!important;');
     expect(heritageMapCss).toContain('.wh-filter-panel>summary::after');
     expect(heritageMapCss).toContain('content:"▾"');
     expect(heritageMapCss).toContain('.wh-page{padding-top:clamp(8px,1.5vw,18px)}');
@@ -158,17 +158,18 @@ describe('Atlas map inventory and shared overlay layout', () => {
     expect(read('map-page.css')).toContain('.ma-map-stage.is-fullscreen .ma-map-scroll-rail');
     expect(read('map-page.css')).toContain('.ma-map-page:has(.ma-toolbox[open]) .ma-map-stage');
     expect(read('map-page.css')).toContain('.ma-map-scroll-rail,.ma-map-basemap-control,.ma-map-fullscreen,.ma-user-location');
-    expect(read('map-corners.css')).toContain('width: clamp(44px, 16vw, 72px);');
-    expect(read('map-corners.css')).toContain('touch-action: pan-y;');
-    const sharedMapCss=read('map-corners.css');
+    expect(read('map-layout.css')).toContain('width: clamp(44px, 16vw, 72px);');
+    expect(read('map-layout.css')).toContain('touch-action: pan-y;');
+    const sharedMapCss=read('map-layout.css');
     expect(sharedMapCss).toContain('.ma-map-stage:not(.is-fullscreen)');
     expect(sharedMapCss).toContain('.wh-map-frame:not(.is-fullscreen)');
     expect(sharedMapCss).toContain('.mt-map-frame:not(:fullscreen):not(.mt-map-expanded)');
     expect(sharedMapCss).toContain('.hm-map-frame:not(.is-fullscreen)');
     expect(sharedMapCss).toContain('.pa-sheet:not(.is-fullscreen)');
-    expect(sharedMapCss).toContain('.wh-page,.mt-page,.hm-page { padding-inline:19px!important; }');
+    expect(sharedMapCss).toContain('--atlas-map-inset:19px');
+    expect(sharedMapCss).toContain('.wh-page,.mt-page,.hm-page { padding-inline:var(--atlas-map-inset)!important; }');
     expect(sharedMapCss).toContain('margin-inline:0!important');
-    expect(sharedMapCss).toContain('margin-inline:19px!important');
+    expect(sharedMapCss).toContain('margin-inline:var(--atlas-map-inset)!important');
     expect(sharedMapCss).toContain('height:min(70dvh,680px)!important');
     expect(read('camera-basemap.ts')).toContain('camera-pref-gradient');
   });

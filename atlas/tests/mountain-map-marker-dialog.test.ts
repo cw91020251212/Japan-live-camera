@@ -9,7 +9,8 @@ describe('mountain marker two-step details UX',()=>{
   it('keeps each marker independent and opens concise preview with an explicit full-details action',()=>{
     expect(source).toContain('mt-map-popup');
     expect(source).toContain('查看完整山峰資料');
-    expect(source).toContain("mapFrame.addEventListener('click',onPopupDetailClick,true)");
+    expect(source).toContain("document.addEventListener('click',onPopupDetailClick,true)");
+    expect(source).toContain("document.removeEventListener('click',onPopupDetailClick,true)");
     expect(source).toContain('L.layerGroup().addTo(map)');
     expect(source).toContain('mountainNumber(mountain.id)');
     expect(source).toContain('mt-marker-number');

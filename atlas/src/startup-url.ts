@@ -1,6 +1,5 @@
 export function clearTransientStartupParams(startupUrl:URL):URL{
   const transientByPath:Record<string,string[]>={
-    '/map/':['camera','q'],
     '/heritage/':['site','pref','county','place','kind','order'],
     '/mountains/':['mount','area','q','sort'],
     // An explicit Onsen area is a supported deep link; only transient filters reset.

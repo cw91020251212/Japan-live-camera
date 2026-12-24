@@ -101,7 +101,7 @@ describe('日本百名山清單選峰',()=>{
     expect(figure.querySelector('figcaption')?.textContent).toContain('A <B>');
     expect(figure.querySelector('figcaption')?.textContent).toContain('CC BY-SA 3.0');
     expect(figure.querySelector('figcaption')?.textContent).toContain('尺寸縮小、格式轉換');
-    expect(figure.querySelector('a[href="https://example.org/?a=1&b=2"]')).not.toBeNull();
+    expect(Array.from(figure.querySelectorAll('a'),link=>link.getAttribute('href'))).toContain('https://example.org/?a=1&b=2');
     expect(figure.querySelector('a[href="https://creativecommons.org/licenses/by-sa/3.0/"]')).not.toBeNull();
     expect(image.closest('button')).toBeNull();
     expect(figure.innerHTML).not.toContain('A <B>');

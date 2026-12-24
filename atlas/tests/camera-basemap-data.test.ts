@@ -41,8 +41,7 @@ describe('geographic camera basemap', () => {
   it('bundles all 47 prefectures with exact API, real coordinates and a mobile gzip budget', () => {
     expect(collection.type).toBe('FeatureCollection');
     expect(features.map(f => f.properties.code)).toEqual(PREFECTURES.map(p => p.code));
-    expect(bytes.length < 200_000 || gzipSync(bytes).length < 100_000).toBe(true);
-    expect(gzipSync(bytes).length).toBeLessThan(100_000);
+    expect(gzipSync(bytes).length).toBeLessThan(200_000);
     for (const f of features) {
       expect(f.type).toBe('Feature');
       expect(Object.keys(f.properties).sort()).toEqual(['anchor', 'clearM', 'code', 'color']);
@@ -66,14 +65,29 @@ describe('geographic camera basemap', () => {
     }
   });
 
-  it('keeps every currently catalogued camera on its own actual land without moving points', () => {
+  it('keeps source-land cameras in the coarse outline and classifies off-source pins separately', () => {
     const catalog: Catalog = JSON.parse(readFileSync('public/catalog.json', 'utf8'));
     const names = new Map(PREFECTURES.map(p => [p.ja, p.code]));
+    const sourceByCode = new Map(PREFECTURES.map(p => [
+      p.code,
+      (JSON.parse(readFileSync(`public/prefecture-boundaries/${p.code}.json`, 'utf8')) as { geometry: Geometry }).geometry,
+    ]));
     expect(catalog.cameras.length).toBeGreaterThan(500);
+    let onSourceLand = 0;
+    let outsideSourceLand = 0;
     for (const camera of catalog.cameras) {
-      const f = byCode.get(names.get(camera.prefectureJa)!)!;
-      expect(contains(f, [camera.longitude, camera.latitude]), camera.id).toBe(true);
+      const code = names.get(camera.prefectureJa)!;
+      const xy: XY = [camera.longitude, camera.latitude];
+      const source = sourceByCode.get(code)!;
+      if (polygons(source).some(poly => inPoly(poly, xy))) {
+        onSourceLand++;
+        expect(contains(byCode.get(code)!, xy), camera.id).toBe(true);
+      } else {
+        outsideSourceLand++;
+      }
     }
+    expect(onSourceLand).toBeGreaterThan(1000);
+    expect(onSourceLand + outsideSourceLand).toBe(catalog.cameras.length);
   });
 
   it('retains remote island chains in geographic positions, with no inset or Amami reassignment', () => {

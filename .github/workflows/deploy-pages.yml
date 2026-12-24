@@ -24,6 +24,13 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install fixed geospatial dependencies
+        run: python -m pip install --disable-pip-version-check --only-binary=:all: numpy==2.5.3 shapely==2.2.0 pyproj==3.8.0
+      - name: Verify generated 47-prefecture camera basemap
+        run: python atlas/scripts/generate-camera-basemap.py --check
       - run: npm test
       - run: npm --prefix atlas ci --no-audit --no-fund
       - name: Run atlas map core tests

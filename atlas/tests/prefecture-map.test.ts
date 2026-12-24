@@ -214,11 +214,14 @@ describe("prefecture-scoped map", () => {
     expect(pane.querySelector(".ma-county-boundary")).toBe(path);expect(root.querySelector(".ma-boundary-note")?.textContent).toBe("行政界線");
   });
   it("keeps a camera deep link at its own location if the polygon arrives later", async()=>{
-    let finish!:(value:Response)=>void;vi.stubGlobal("fetch",vi.fn(()=>new Promise<Response>(resolve=>finish=resolve)));
+    const finishers:Array<(value:Response)=>void>=[];
+    const fetchMock=vi.fn((_input:RequestInfo|URL)=>new Promise<Response>(resolve=>finishers.push(resolve)));vi.stubGlobal("fetch",fetchMock);
     const spy=vi.spyOn(L,"map");mountMap(root,catalog,"kanto","tokyo",tokyo);
     const map=spy.mock.results[0].value as L.Map,center=map.getCenter(),zoom=map.getZoom();expect(zoom).toBeGreaterThanOrEqual(14);
     const refit=vi.spyOn(map,"fitBounds"),recenter=vi.spyOn(map,"setView");
-    finish(success("13"));await vi.waitFor(()=>expect(root.querySelector(".ma-county-boundary")).toBeTruthy());
+    await vi.waitFor(()=>expect(fetchMock.mock.calls.some(([url])=>url==="/prefecture-boundaries/13.json")).toBe(true));
+    finishers.forEach(finish=>finish(success("13")));
+    await vi.waitFor(()=>expect(root.querySelector(".ma-county-boundary")).toBeTruthy());
     expect(map.getZoom()).toBe(zoom);expect(refit).not.toHaveBeenCalled();expect(recenter).not.toHaveBeenCalled();
     // invalidateSize may derive the same center from rounded world pixels.
     expect(map.project(map.getCenter(),zoom).distanceTo(map.project(center,zoom))).toBeLessThan(1);
@@ -234,8 +237,11 @@ describe("prefecture-scoped map", () => {
   });
   it("does not attach stale shapes after switching from one map to another or fetch polygons for a regional map",async()=>{
     let finish!:(value:Response)=>void;const req=vi.fn(()=>new Promise<Response>(resolve=>finish=resolve));vi.stubGlobal("fetch",req);
-    mountMap(root,catalog,"kanto",null,tokyo);mountMap(root,catalog,"kanto",null);finish(success("13"));
-    await new Promise(resolve=>setTimeout(resolve,10));expect(root.querySelector(".ma-county-boundary")).toBeNull();
+    mountMap(root,catalog,"kanto",null,tokyo);
+    await vi.waitFor(()=>expect(req).toHaveBeenCalledTimes(1));
+    mountMap(root,catalog,"kanto",null);
+    const response=success("13"),readJson=vi.spyOn(response,"json");finish(response);
+    await vi.waitFor(()=>expect(readJson).toHaveBeenCalledTimes(1));expect(root.querySelector(".ma-county-boundary")).toBeNull();
     expect(req).toHaveBeenCalledTimes(1);expect(root.querySelector(".ma-boundary-note")).toBeNull();
   });
 
@@ -282,6 +288,7 @@ describe("prefecture-scoped map", () => {
   });
 
   it("preserves the single-row, map-first layout for a 360×540 viewport", () => {
+    vi.spyOn(HTMLElement.prototype, "clientHeight", "get").mockReturnValue(540);
     const css = readFileSync("src/map-workspace.css", "utf8");
     expect(css).toContain("grid-template-rows: auto minmax(0, 1fr) auto");
     expect(css).toContain("height: var(--ma-available-height, 85dvh)");
@@ -289,6 +296,6 @@ describe("prefecture-scoped map", () => {
     mountMap(root, catalog, "kanto", null, tokyo);
     expect(root.querySelector<HTMLElement>(".ma-search-drawer")!.hidden).toBe(true);
     expect(root.querySelector<HTMLElement>(".ma-camera-card")!.hidden).toBe(true);
-    expect(root.querySelector<HTMLDetailsElement>(".ma-toolbox")!.open).toBe(true);
+    expect(root.querySelector<HTMLDetailsElement>(".ma-toolbox")!.open).toBe(false);
   });
 });

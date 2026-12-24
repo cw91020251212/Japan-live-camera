@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import {beforeEach, describe, expect, it, vi} from 'vitest';
+import {afterEach, beforeEach, describe, expect, it, vi} from 'vitest';
 
 const detailState = vi.hoisted(() => ({failOnce: false}));
 vi.mock('../src/onsen-details', async importOriginal => {
@@ -23,6 +23,13 @@ vi.hoisted(() => {
 });
 
 let root:HTMLElement;
+afterEach(async () => {
+  root.remove();
+  await Promise.resolve();
+  await Promise.resolve();
+  await Promise.resolve();
+  vi.restoreAllMocks();
+});
 beforeEach(() => {
   detailState.failOnce = true;
   history.replaceState({}, '', '/onsen/');

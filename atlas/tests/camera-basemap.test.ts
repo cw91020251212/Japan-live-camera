@@ -113,7 +113,7 @@ describe('synchronous vector camera basemap',()=>{
     centerMiyazaki();basemap=mountCameraBasemap(map,'45',false);
     const selected=container.querySelector('.ma-camera-land.is-selected')!;
     expect(selected.getAttribute('stroke')).toBe('#006d72');expect(selected.getAttribute('stroke-width')).toBe('2.75');
-    expect(selected.getAttribute('fill')).toBe('#c8e7df');
+    expect(selected.getAttribute('fill')).toBe(`url(#camera-pref-gradient-${miyazaki().properties.color})`);
     const other=container.querySelector('.ma-camera-land:not(.is-selected)')!;
     expect(other.getAttribute('fill')).toBe('#fcfcf8');
     basemap.setSelectedDetail(true);expect(container.querySelectorAll('.ma-camera-land')).toHaveLength(46);

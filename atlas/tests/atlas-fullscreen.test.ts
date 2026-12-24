@@ -1,10 +1,10 @@
 // @vitest-environment jsdom
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi, type Mock } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { bindAtlasFullscreen } from '../src/atlas-fullscreen';
 
 let sheet: HTMLElement, toggle: HTMLButtonElement, outside: HTMLButtonElement;
-let layout: ReturnType<typeof vi.fn>, closeList: ReturnType<typeof vi.fn>;
+let layout: Mock<() => void>, closeList: Mock<() => void>;
 let cleanup: () => void;
 let native: Element | null;
 function change(element: Element | null) {
@@ -34,8 +34,8 @@ beforeEach(() => {
   sheet = document.querySelector('.pa-sheet')!;
   toggle = document.querySelector('#toggle')!;
   outside = document.querySelector('#outside')!;
-  layout = vi.fn();
-  closeList = vi.fn(() => document.querySelector('#list')?.setAttribute('aria-expanded', 'false'));
+  layout = vi.fn<() => void>();
+  closeList = vi.fn<() => void>(() => document.querySelector('#list')?.setAttribute('aria-expanded', 'false'));
   native = null;
   Object.defineProperty(document, 'fullscreenElement', { get: () => native, configurable: true });
   Object.defineProperty(document, 'exitFullscreen', { value: vi.fn(async () => change(null)), configurable: true });
@@ -80,6 +80,10 @@ describe('atlas fullscreen CSS fallback', () => {
   });
   it('restores exact prior overflow priority, body styles and document scroll', () => {
     document.documentElement.style.setProperty('overflow', 'scroll', 'important');
+    const rootStyle = document.documentElement.style;
+    // jsdom 27 drops inline CSS priorities; model the browser readback and verify the restore call.
+    vi.spyOn(rootStyle, 'getPropertyPriority').mockImplementation(name => name === 'overflow' && rootStyle.getPropertyValue(name) === 'scroll' ? 'important' : '');
+    const restoreRootStyle = vi.spyOn(rootStyle, 'setProperty');
     document.body.style.cssText = 'overflow:auto;position:relative;top:12px;left:4px;width:85%;color:red';
     const before = document.body.style.cssText;
     vi.spyOn(window, 'scrollX', 'get').mockReturnValue(23);
@@ -89,8 +93,9 @@ describe('atlas fullscreen CSS fallback', () => {
     expect(document.body.style.left).toBe('-23px');
     escape();
     expect(document.body.style.cssText).toBe(before);
-    expect(document.documentElement.style.overflow).toBe('scroll');
-    expect(document.documentElement.style.getPropertyPriority('overflow')).toBe('important');
+    expect(rootStyle.getPropertyValue('overflow')).toBe('scroll');
+    expect(rootStyle.getPropertyPriority('overflow')).toBe('important');
+    expect(restoreRootStyle).toHaveBeenLastCalledWith('overflow', 'scroll', 'important');
     expect(window.scrollTo).toHaveBeenLastCalledWith(23, 456);
   });
   it('cycles keyboard focus and redirects focus when inert is unsupported', () => {

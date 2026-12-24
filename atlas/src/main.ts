@@ -32,12 +32,12 @@ const app=document.getElementById('app')!;
 clearMapResume();
 const startupUrl=clearTransientStartupParams(new URL(location.href));
 const state=history.state&&typeof history.state==='object'?{...history.state}:{};
-for(const key of ['atlasCamera','heritageDialog','heritageMap','mountainDialog','mountainMap'])delete state[key];
-history.replaceState(state,'',startupUrl.href);
-const canonicalUrl=canonicalAtlasUrl(new URL(location.href));
-if(canonicalUrl.href!==location.href)history.replaceState(history.state,'',canonicalUrl);
+let stateChanged=false;
+for(const key of ['atlasCamera','heritageDialog','heritageMap','mountainDialog','mountainMap'])if(key in state){delete state[key];stateChanged=true;}
+const canonicalUrl=canonicalAtlasUrl(startupUrl);
+if(stateChanged||canonicalUrl.href!==location.href)history.replaceState(state,'',canonicalUrl.href);
 const params=new URLSearchParams(canonicalUrl.search);
-const route=resolveAtlasRoute(location.pathname,params);
+const route=resolveAtlasRoute(canonicalUrl.pathname,params);
 const historyPage=route.kind==='history';
 const atlasPage=route.kind==='prefecture-map';
 const mapPage=route.kind==='map'||atlasPage||historyPage;

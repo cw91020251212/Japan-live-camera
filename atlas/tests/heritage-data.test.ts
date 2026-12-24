@@ -32,7 +32,7 @@ describe('verified heritage membership and listing metadata',()=>{
   it('deep-links each named component when one site has multiple components in the same county',()=>{
     const site={...fixture.sites[1],places:[...fixture.sites[1].places,{code:'22',label:'second Shizuoka component',lat:35.1,lon:138.6}]};
     expect(heritageMapHref(site,'22',site.places[2])).toBe('/heritage/?site=1418&pref=22&place=2');
-    expect(createHeritageDetails(site,'22',true).querySelector('a[href="/heritage/?site=1418&pref=22&place=2"]')).not.toBeNull();
+    expect(Array.from(createHeritageDetails(site,'22',true).querySelectorAll('a'),link=>link.getAttribute('href'))).toContain('/heritage/?site=1418&pref=22&place=2');
   });
   it('rejects malformed sites and coordinates without inventing replacements',()=>{
     expect(normalizeHeritageData({sites:[{...fixture.sites[0],places:[{code:'99',label:'fake',lat:30,lon:130}]}]}).sites).toEqual([]);
@@ -82,7 +82,7 @@ describe('verified heritage membership and listing metadata',()=>{
     const entry=root.querySelector<HTMLElement>('#world-heritage-1418')!;
     expect(entry.closest('details,[hidden]')).toBeNull();
     expect(entry.textContent).toContain('三保松原');expect(entry.textContent).not.toContain('河口湖');
-    expect(entry.querySelector('a[href="/heritage/?site=1418&pref=22"]')).not.toBeNull();
+    expect(Array.from(entry.querySelectorAll('a'),link=>link.getAttribute('href'))).toContain('/heritage/?site=1418&pref=22');
     expect(document.activeElement).toBe(entry);
     expect(root.querySelector('.lg-local-guide')?.textContent).toBe('Existing mascot');
     attachPrefectureHeritage(root,prefectureByCode('20')!,fixture);
