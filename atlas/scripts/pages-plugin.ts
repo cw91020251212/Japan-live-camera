@@ -190,26 +190,29 @@ export function pagesPlugin(): Plugin {
         return html.replace(/\bhref=(['"])(\/(?:[?#][^'"\s]*)?)\1/g, (_m, q, path) => `href=${q}${base}${path.slice(1)}${q}`);
       },
     },
-    generateBundle(_options, bundle) {
-      if (!enabled) return;
-      const byFile = new Map<string, ChunkMeta>();
-      const byModule = new Map<string, string>();
-      for (const item of Object.values(bundle)) {
-        if (item.type !== 'chunk') continue;
-        const importedCss = (item as { viteMetadata?: { importedCss?: Set<string> } }).viteMetadata?.importedCss;
-        byFile.set(item.fileName, {
-          fileName: item.fileName,
-          imports: item.imports,
-          css: importedCss ? [...importedCss] : [],
-        });
-        const facade = item.facadeModuleId?.replaceAll('\\', '/');
-        if (facade) byModule.set(facade, item.fileName);
-        for (const modId of Object.keys(item.modules)) {
-          const normalized = modId.replaceAll('\\', '/');
-          if (!byModule.has(normalized)) byModule.set(normalized, item.fileName);
+    generateBundle: {
+      order: 'post',
+      handler(_options, bundle) {
+        if (!enabled) return;
+        const byFile = new Map<string, ChunkMeta>();
+        const byModule = new Map<string, string>();
+        for (const item of Object.values(bundle)) {
+          if (item.type !== 'chunk') continue;
+          const importedCss = (item as { viteMetadata?: { importedCss?: Set<string> } }).viteMetadata?.importedCss;
+          byFile.set(item.fileName, {
+            fileName: item.fileName,
+            imports: item.imports,
+            css: importedCss ? [...importedCss] : [],
+          });
+          const facade = item.facadeModuleId?.replaceAll('\\', '/');
+          if (facade) byModule.set(facade, item.fileName);
+          for (const modId of Object.keys(item.modules)) {
+            const normalized = modId.replaceAll('\\', '/');
+            if (!byModule.has(normalized)) byModule.set(normalized, item.fileName);
+          }
         }
-      }
-      bundleIndex = { byFile, byModule };
+        bundleIndex = { byFile, byModule };
+      },
     },
     closeBundle() {
       if (!enabled) return;
