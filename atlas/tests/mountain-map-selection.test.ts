@@ -170,6 +170,22 @@ describe('日本百名山清單選峰',()=>{
     expect(document.activeElement).toBe(photo);
     dispose();
   });
+  it('研究照片燈箱開啟原始 WebP master，而 gallery 仍保留作者與授權',async()=>{
+    const mountain={...fuji,id:'m001'};
+    mountJapaneseMountains(root,new URLSearchParams('mount=m001'),[mountain]);
+    const dispose=bindPhotoLightbox(root);
+    await vi.waitFor(()=>expect(root.querySelector('.mt-photo-gallery img')).not.toBeNull());
+    const photo=root.querySelector<HTMLImageElement>('.mt-photo-gallery img')!;
+    const masterLink=photo.closest<HTMLAnchorElement>('a[href]')!;
+    expect(masterLink.getAttribute('href')).toContain('/photos/mountains/research/m001-01.webp');
+    expect(root.querySelector('.mt-photo-gallery figcaption')?.textContent).toContain('Japanexperterna.se');
+    expect(root.querySelector('.mt-photo-gallery figcaption')?.textContent).toContain('CC BY-SA 3.0');
+    photo.click();
+    const viewer=document.querySelector<HTMLDialogElement>('.photo-lightbox')!;
+    expect(viewer.querySelector<HTMLImageElement>('.photo-lightbox-image')?.src).toBe(new URL(masterLink.href,document.baseURI).href);
+    expect(viewer.querySelector<HTMLImageElement>('.photo-lightbox-image')?.alt).toBe(photo.alt);
+    dispose();
+  });
   it('從山岳地圖浮動視窗直接點擊縮圖也能開啟相片燈箱',()=>{
     const mountain={...fuji,id:'m001'};
     mountJapaneseMountains(root,new URLSearchParams(),[mountain]);

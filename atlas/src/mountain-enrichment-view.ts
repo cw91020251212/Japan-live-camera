@@ -1,4 +1,5 @@
 import {escapeHtml as esc} from './ui';
+import variantWidths from './mountain-photo-variant-widths.json';
 
 export type MountainResearchLink={title:string;url:string};
 export type MountainResearchRoute={name:string;trailhead:string;feature:string;sourceUrl:string;sourceTitle:string};
@@ -47,11 +48,22 @@ export function renderMountainPhotoGallery(mountainName:string,photos:readonly M
   const figures=photos.map(photo=>{
     const src=localImageUrl(baseUrl,photo.src);
     if(!src)return '';
+    const filename=photo.src.split('/').pop()??'';
+    const widths=(variantWidths as Record<string,number[]>)[filename]??[];
+    const sizes='(max-width: 500px) calc(100vw - 50px), (max-width: 760px) calc((100vw - 78px)/2), 305px';
+    const srcset=(format:'avif'|'webp'|'jpg')=>widths.map(width=>{
+      const name=filename.replace(/\.webp$/,'');
+      const url=localImageUrl(baseUrl,`photos/mountains/research/variants/${name}-${width}.${format}`);
+      return url?`${url} ${width}w`:'';
+    }).filter(Boolean).join(', ');
+    const avif=srcset('avif'),webp=srcset('webp'),jpeg=srcset('jpg');
+    const fallback=widths.length?localImageUrl(baseUrl,`photos/mountains/research/variants/${filename.replace(/\.webp$/,'')}-${widths[0]}.jpg`):src;
     const sourceUrl=httpsUrl(photo.sourceUrl);
     const title=photo.originalTitle||'照片來源作品';
     const source=sourceUrl?link(sourceUrl,title):esc(title);
     const license=photo.licenseUrl?link(photo.licenseUrl,photo.license):esc(photo.license);
-    return `<figure class="mt-mountain-photo"><img class="photo" src="${esc(src)}" alt="${esc(photo.alt)}" loading="lazy" decoding="async"><figcaption><span class="mt-photo-caption">${esc(photo.caption)}</span><span class="mt-photo-credit">作者：${esc(photo.author)}；原作：${source}；授權：${license}${photo.license.startsWith('CC BY-SA')?'；本站轉檔版本依此授權條款分享。':''}</span>${photo.modification?`<span class="mt-photo-modification">修改：${esc(photo.modification)}</span>`:''}</figcaption></figure>`;
+    const picture=`<picture>${avif?`<source type="image/avif" srcset="${esc(avif)}" sizes="${sizes}">`:''}${webp?`<source type="image/webp" srcset="${esc(webp)}" sizes="${sizes}">`:''}<img class="photo" src="${esc(fallback??src)}"${jpeg?` srcset="${esc(jpeg)}" sizes="${sizes}"`:''} alt="${esc(photo.alt)}" loading="lazy" decoding="async"></picture>`;
+    return `<figure class="mt-mountain-photo"><a href="${esc(src)}">${picture}</a><figcaption><span class="mt-photo-caption">${esc(photo.caption)}</span><span class="mt-photo-credit">作者：${esc(photo.author)}；原作：${source}；授權：${license}${photo.license.startsWith('CC BY-SA')?'；本站轉檔版本依此授權條款分享。':''}</span>${photo.modification?`<span class="mt-photo-modification">修改：${esc(photo.modification)}</span>`:''}</figcaption></figure>`;
   }).join('');
   if(!figures)return '';
   return `<section class="mt-photo-gallery" aria-label="${esc(mountainName)}實景照片"><h3>實景照片（${photos.length}）</h3><div class="mt-photo-gallery-grid">${figures}</div></section>`;

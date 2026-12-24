@@ -27,8 +27,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Install fixed geospatial dependencies
-        run: "python -m pip install --disable-pip-version-check --only-binary=:all: numpy==2.5.3 shapely==2.2.0 pyproj==3.8.0"
+      - name: Install fixed build dependencies
+        run: "python -m pip install --disable-pip-version-check --only-binary=:all: numpy==2.5.3 shapely==2.2.0 pyproj==3.8.0 pillow==12.3.0"
       - name: Test generated basemap comparison
         run: python atlas/scripts/test_generate_camera_basemap.py
       - name: Verify generated 47-prefecture camera basemap

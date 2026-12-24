@@ -3,6 +3,7 @@ import {existsSync} from 'node:fs';
 import {describe,expect,it} from 'vitest';
 import {JAPAN_100_MOUNTAINS} from '../src/mountain-data';
 import enrichment from '../src/mountain-enrichment.json';
+import variantWidths from '../src/mountain-photo-variant-widths.json';
 import {renderMountainEnrichmentMarkup,renderMountainPhotoGallery} from '../src/mountain-enrichment-view';
 
 type Research={
@@ -20,6 +21,8 @@ describe('日本百名山實用介紹與相片畫廊',()=>{
   it('100 座山均有來源支持的介紹、路線資料和可追溯相片授權',()=>{
     expect(Object.keys(records)).toHaveLength(100);
     expect(JAPAN_100_MOUNTAINS).toHaveLength(100);
+    expect(Object.values(records).flatMap(item=>item.photos)).toHaveLength(198);
+    expect(Object.keys(variantWidths)).toHaveLength(198);
     for(const mountain of JAPAN_100_MOUNTAINS){
       const item=records[mountain.id];
       expect(item,`${mountain.id} ${mountain.name}`).toBeTruthy();
@@ -28,6 +31,7 @@ describe('日本百名山實用介紹與相片畫廊',()=>{
       expect(item.sources.length,`${mountain.id} sources`).toBeGreaterThanOrEqual(2);
       expect(item.photos.length,`${mountain.id} photos`).toBeGreaterThan(0);
       for(const photo of item.photos){
+        expect((variantWidths as Record<string,number[]>)[photo.src.split('/').pop()!]?.length).toBeGreaterThan(0);
         expect(photo.src).toMatch(/^photos\/mountains\/research\/m\d{3}-\d{2}\.webp$/);
         expect(existsSync(new URL(`../public/${photo.src}`,import.meta.url)),`${mountain.id} photo`).toBe(true);
         expect(photo.sourceUrl).toMatch(/^https:\/\/commons\.wikimedia\.org\/wiki\/File:/);
@@ -68,6 +72,16 @@ describe('日本百名山實用介紹與相片畫廊',()=>{
     }],'/atlas/');
     for(const text of ['測試山實景照片','從山脊望向山頂','攝影者','Mountain view','CC BY-SA 4.0','縮細並轉為 WebP']) expect(html).toContain(text);
     expect(html).toContain('/atlas/photos/mountains/research/m001-01.webp');
+    expect(html).toContain('<picture>');
+    expect(html).toContain('type="image/avif"');
+    expect(html).toContain('type="image/webp"');
+    expect(html).toContain('srcset=');
+    for(const width of [480,768,1200]) expect(html).toContain(`${width}w`);
+    expect(html).toContain('/atlas/photos/mountains/research/variants/m001-01-480.jpg');
+    expect(html).toContain('sizes="(max-width: 500px) calc(100vw - 50px), (max-width: 760px) calc((100vw - 78px)/2), 305px"');
+    expect(html).toContain('href="/atlas/photos/mountains/research/m001-01.webp"');
+    expect(html).toContain('alt="山景"');
+    expect(html).toContain('CC BY-SA 4.0');
     expect(html).toContain('target="_blank" rel="noopener noreferrer"');
   });
 });
