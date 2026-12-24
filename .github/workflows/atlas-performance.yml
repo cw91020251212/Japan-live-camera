@@ -1,0 +1,54 @@
+name: Atlas performance
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'atlas/**'
+      - 'package*.json'
+      - '.github/workflows/atlas-performance.yml'
+  pull_request:
+    paths:
+      - 'atlas/**'
+      - 'package*.json'
+      - '.github/workflows/atlas-performance.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  lighthouse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build
+        env:
+          ARTICLE_PHOTO_DEPLOYED_FALLBACK: '1'
+      - name: Collect desktop Lighthouse reports
+        working-directory: atlas
+        env:
+          ATLAS_PERF_PROFILE: desktop
+        run: npx --yes @lhci/cli@0.17.0 autorun --config=lighthouserc.cjs
+      - name: Collect mobile Lighthouse reports
+        working-directory: atlas
+        env:
+          ATLAS_PERF_PROFILE: mobile
+        run: npx --yes @lhci/cli@0.17.0 autorun --config=lighthouserc.cjs
+      - name: Preserve Lighthouse reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: atlas-lighthouse-reports
+          path: performance-reports/
+          if-no-files-found: warn
+          retention-days: 30
