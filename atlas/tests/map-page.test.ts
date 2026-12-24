@@ -69,6 +69,26 @@ describe("map data and link safety", () => {
 });
 
 describe("mounted map view", () => {
+  it("updates the LIVE CAM count immediately for category, media and reset filters", () => {
+    const road: Camera = { ...photo, id: "road", category: "road", latitude: 36, longitude: 140 };
+    mountMap(root, { ...catalog, cameras: [...catalog.cameras, road] }, "all", null);
+    const total = () => root.querySelector(".ma-live-cam-total")?.textContent;
+    expect(total()).toBe("(5)");
+    clickText("找鏡頭");
+    expect(root.querySelectorAll(".ma-result-button")).toHaveLength(5);
+    clickText("天氣災害");
+    expect(root.querySelectorAll(".ma-result-button")).toHaveLength(4);
+    expect(total()).toBe("(4)");
+    clickText("只看有畫面");
+    expect(root.querySelectorAll(".ma-result-button")).toHaveLength(3);
+    expect(total()).toBe("(3)");
+    clickText("其他");
+    expect(root.querySelectorAll(".ma-result-button")).toHaveLength(0);
+    expect(total()).toBe("(0)");
+    clickText("恢復預設");
+    expect(root.querySelectorAll(".ma-result-button")).toHaveLength(5);
+    expect(total()).toBe("(5)");
+  });
   it("renders only visible valid cameras; national doors stay listed under the image filter", () => {
     mountMap(root, catalog, "kanto", null);
     expect(root.querySelector(".ma-map-count")?.textContent).toBe("3 個鏡頭 / 1 個入口");

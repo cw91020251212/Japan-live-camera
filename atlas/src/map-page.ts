@@ -457,7 +457,6 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
   const allCameras = regionCameras.filter((camera) => !pref
     || (camera.prefectureJa === pref.ja && camera.regionId === pref.regionId));
   let freeExplore = region === "all";
-  liveCamTotal.textContent = `(${allCameras.length})`;
   const resource = pref && !allCameras.length ? getPrefectureResource(pref.code) : undefined;
   // Regional/national doors have no prefecture identity; never relabel them.
   const allDoors: MapDoor[] = pref ? (resource && safeExternalUrl(resource.url) ? [{
@@ -577,7 +576,6 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
     if (!pref || freeExplore || (code && code === pref.code)) return;
     if (selected) clearSelection();
     freeExplore = true;
-    liveCamTotal.textContent = `(${exploreCameras.length})`;
     title.textContent = "日本地圖";
     boundaryNote.textContent = "自由探索";
     boundaryNote.dataset.state = "visible";
@@ -1406,6 +1404,7 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
       const filtered = category !== 'all' || imagesOnly;
       optionsSummary.textContent = filtered ? '地圖工具（已篩選）' : '地圖工具（選擇底圖）';
       optionsSummary.title = `篩選：${categories[category]}${imagesOnly?'・只看有畫面':''}`;
+      liveCamTotal.textContent = `(${visibleCameras.length})`;
       count.textContent = `${visibleCameras.length} 個鏡頭 / ${visibleDoors.length} 個入口`;
       if(pref)scopeCount.textContent=freeExplore
         ? `自由探索：${visibleCameras.length}／${exploreCameras.length} 個鏡頭`
