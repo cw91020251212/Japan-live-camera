@@ -3,3 +3,4 @@ dist
 .lighthouseci/
 performance-reports/
 atlas/public/photos/mountains/research/variants/
+atlas/public/mountain-enrichment/

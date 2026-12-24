@@ -13,6 +13,7 @@ import {fitJapanOverview} from './japan-map-standards';
 import {bindLeafletUserLocationWithHook,isJapanCoordinate} from './user-location';
 import {atlasMapRefreshMarkup,bindAtlasMapRefresh} from './atlas-map-refresh';
 import mountainPhotos from './mountain-photos.json';
+import {createMountainEnrichmentLoader,MOUNTAIN_ENRICHMENT_IDS} from './mountain-enrichment-loader';
 import './mountain-map.css';
 import './place-location.css';
 
@@ -24,15 +25,10 @@ const GSI_TERMS='https://www.gsi.go.jp/kikakuchousei/kikakuchousei40182.html';
 const GUIDE_SEARCH=(name:string)=>`https://tozangoods.com/?s=${encodeURIComponent(name.replace(/[（(].*?[）)]/g,''))}`;
 const VIDEO_ID=/^[\w-]{11}$/;
 type MountainPhoto={src:string;alt:string;caption:string;author:string;sourceUrl:string;license:string;licenseUrl?:string;modification?:string;originalTitle?:string};
-let mountainDetailDataPromise:Promise<{
-  enrichment:Record<string,unknown>;
-  render:typeof import('./mountain-enrichment-view');
-}>|undefined;
-function loadMountainDetailData(){
-  return mountainDetailDataPromise??=Promise.all([
-    import('./mountain-enrichment.json'),
-    import('./mountain-enrichment-view'),
-  ]).then(([enrichment,render])=>({enrichment:enrichment.default as Record<string,unknown>,render}));
+const loadMountainEnrichment=createMountainEnrichmentLoader(MOUNTAIN_ENRICHMENT_IDS,import.meta.env.BASE_URL);
+function loadMountainDetailData(mountainId:string){
+  return Promise.all([loadMountainEnrichment(mountainId),import('./mountain-enrichment-view')])
+    .then(([enrichment,render])=>({enrichment,render}));
 }
 
 export function bindMountainPlayer(button:HTMLButtonElement,slot:HTMLElement,videoId:string,title:string):void{
@@ -281,15 +277,34 @@ export function mountJapaneseMountains(root:HTMLElement,params:URLSearchParams,d
       if(poster){const label=document.createElement('span');label.className='mt-play-video-label';label.textContent='點擊封面載入播放';play.replaceChildren(poster,label);play.setAttribute('aria-label',`點擊封面載入並播放${title}`);}
       bindMountainPlayer(play,slot,video.videoId,title);
     });
-    void loadMountainDetailData().then(({enrichment,render})=>{
+    const loadResearch=()=>{
       if(target.dataset.mountainId!==mountain.id)return;
-      const research=enrichment[mountain.id] as {photos?:Parameters<typeof render.renderMountainPhotoGallery>[1]}|undefined;
-      const extraPhotoMarkup=render.renderMountainPhotoGallery(mountain.name,research?.photos||[],import.meta.env.BASE_URL);
-      const researchMarkup=research?render.renderMountainEnrichmentMarkup(research as Parameters<typeof render.renderMountainEnrichmentMarkup>[0]):'';
-      target.querySelector('.mt-detail-extra')?.replaceWith(document.createRange().createContextualFragment(`${extraPhotoMarkup}${researchMarkup}`));
-    }).catch(()=>{
-      if(target.dataset.mountainId===mountain.id){const extra=target.querySelector<HTMLElement>('.mt-detail-extra');if(extra)extra.textContent='山岳資料暫時未能載入；基本位置及登山連結仍可使用。';}
-    });
+      const extra=target.querySelector<HTMLElement>('.mt-detail-extra');
+      if(!extra)return;
+      extra.textContent='正在載入山岳資料與實景相片…';
+      void loadMountainDetailData(mountain.id).then(({enrichment,render})=>{
+        if(target.dataset.mountainId!==mountain.id)return;
+        const research=enrichment as {photos?:Parameters<typeof render.renderMountainPhotoGallery>[1]};
+        const extraPhotoMarkup=render.renderMountainPhotoGallery(mountain.name,research.photos||[],import.meta.env.BASE_URL);
+        const researchMarkup=render.renderMountainEnrichmentMarkup(enrichment as Parameters<typeof render.renderMountainEnrichmentMarkup>[0]);
+        const current=target.querySelector('.mt-detail-extra');
+        current?.replaceWith(document.createRange().createContextualFragment(`${extraPhotoMarkup}${researchMarkup}`));
+      }).catch(()=>{
+        if(target.dataset.mountainId!==mountain.id)return;
+        const current=target.querySelector<HTMLElement>('.mt-detail-extra');
+        if(!current)return;
+        current.replaceChildren();
+        const message=document.createElement('p');
+        message.textContent='山岳資料暫時未能載入；基本位置及登山連結仍可使用。';
+        const retry=document.createElement('button');
+        retry.type='button';
+        retry.className='mt-research-retry';
+        retry.textContent='重試載入';
+        retry.addEventListener('click',loadResearch,{once:true});
+        current.append(message,retry);
+      });
+    };
+    loadResearch();
   }
   let dialogSnapshot:{center:L.LatLng;zoom:number;x:number;y:number;returnFocus:HTMLElement|null;mountainId:string}|undefined;
   function closeDetailDialog(restoreView=true){

@@ -31,6 +31,7 @@ vi.mock('leaflet',()=>({default:{
 import {mountJapaneseMountains} from '../src/mountain-map';
 
 const fuji=JAPAN_100_MOUNTAINS.find(mountain=>mountain.name==='富士山')!;
+const research=(description:string)=>({description,routes:[],huts:[],highlights:[],visitorStats:null,sources:[],photos:[{src:'photos/mountains/research/m001-01.webp',alt:'實景相片',caption:'高山景色',author:'Japanexperterna.se',originalTitle:'Photo source',sourceUrl:'https://example.org/source',license:'CC BY-SA 3.0',licenseUrl:'https://creativecommons.org/licenses/by-sa/3.0/',modification:'縮圖轉檔'}]});
 let root:HTMLElement;
 let scrolled:HTMLElement[];
 let previousMatchMedia:PropertyDescriptor|undefined;
@@ -38,6 +39,7 @@ let previousScrollIntoView:PropertyDescriptor|undefined;
 
 beforeEach(()=>{
   state.markers=[];state.tileLayers=[];state.mapOptions=undefined;state.zoom=13;history.replaceState({},'','/atlas/mountains/');
+  vi.stubGlobal('fetch',vi.fn().mockResolvedValue({ok:true,status:200,json:async()=>research('山岳資料')}));
   root=document.createElement('main');document.body.append(root);scrolled=[];
   previousMatchMedia=Object.getOwnPropertyDescriptor(window,'matchMedia');
   Object.defineProperty(window,'matchMedia',{configurable:true,value:vi.fn(()=>({matches:true,addEventListener:vi.fn(),removeEventListener:vi.fn()}))});
@@ -49,6 +51,7 @@ afterEach(()=>{
   if(previousMatchMedia)Object.defineProperty(window,'matchMedia',previousMatchMedia);else Reflect.deleteProperty(window,'matchMedia');
   if(previousScrollIntoView)Object.defineProperty(HTMLElement.prototype,'scrollIntoView',previousScrollIntoView);else Reflect.deleteProperty(HTMLElement.prototype,'scrollIntoView');
   vi.restoreAllMocks();
+  vi.unstubAllGlobals();
 });
 
 function expectFullCardAndLocatedMap(){
@@ -185,6 +188,38 @@ describe('日本百名山清單選峰',()=>{
     expect(viewer.querySelector<HTMLImageElement>('.photo-lightbox-image')?.src).toBe(new URL(masterLink.href,document.baseURI).href);
     expect(viewer.querySelector<HTMLImageElement>('.photo-lightbox-image')?.alt).toBe(photo.alt);
     dispose();
+  });
+  it('快速切換十座山時，只讓目前山的延遲回應更新研究卡片，且同山重選沿用快取',async()=>{
+    const mountains=JAPAN_100_MOUNTAINS.slice(60,70);
+    const pending=new Map<string,(response:any)=>void>();
+    const fetcher=vi.fn((url:string)=>new Promise<any>(resolve=>pending.set(url,resolve)));
+    vi.stubGlobal('fetch',fetcher);
+    mountJapaneseMountains(root,new URLSearchParams(),mountains);
+    for(const mountain of mountains)root.querySelector<HTMLButtonElement>(`.mt-list-item[data-mountain="${mountain.id}"]`)!.click();
+    expect(pending.size).toBe(10);
+    const last=mountains.at(-1)!;
+    for(const mountain of [last,...mountains.slice(0,-1)]){
+      const url=[...pending.keys()].find(value=>value.endsWith(`/mountain-enrichment/${mountain.id}.json`))!;
+      pending.get(url)!({ok:true,status:200,json:async()=>research(`資料 ${mountain.id}`)});
+    }
+    await new Promise(resolve=>setTimeout(resolve,0));
+    expect(root.querySelector('.mt-detail-title')?.textContent).toBe(last.name);
+    expect(root.querySelector('.mt-mountain-description')?.textContent).toBe(`資料 ${last.id}`);
+    root.querySelector<HTMLButtonElement>(`.mt-list-item[data-mountain="${last.id}"]`)!.click();
+    expect(fetcher).toHaveBeenCalledTimes(10);
+    expect(fetcher.mock.calls.filter(([url])=>url.endsWith(`/mountain-enrichment/${last.id}.json`))).toHaveLength(1);
+  });
+  it('研究資料失敗時保留基本山岳資料，按重試可重新下載成功',async()=>{
+    const mountain=JAPAN_100_MOUNTAINS.find(item=>item.id==='m071')!;
+    const fetcher=vi.fn().mockResolvedValueOnce({ok:false,status:503,json:async()=>null}).mockResolvedValueOnce({ok:true,status:200,json:async()=>research('重試成功')});
+    vi.stubGlobal('fetch',fetcher);
+    mountJapaneseMountains(root,new URLSearchParams(`mount=${mountain.id}`),[mountain]);
+    await vi.waitFor(()=>expect(root.querySelector('.mt-research-retry')).not.toBeNull());
+    expect(root.querySelector('.mt-detail-title')?.textContent).toBe(mountain.name);
+    expect(root.querySelector('.mt-detail-extra')?.textContent).toContain('基本位置及登山連結仍可使用');
+    root.querySelector<HTMLButtonElement>('.mt-research-retry')!.click();
+    await vi.waitFor(()=>expect(root.querySelector('.mt-mountain-description')?.textContent).toBe('重試成功'));
+    expect(fetcher).toHaveBeenCalledTimes(2);
   });
   it('從山岳地圖浮動視窗直接點擊縮圖也能開啟相片燈箱',()=>{
     const mountain={...fuji,id:'m001'};
