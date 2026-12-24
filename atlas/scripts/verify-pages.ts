@@ -4,6 +4,7 @@ import { readFile, readdir, stat } from 'node:fs/promises';
 import { resolve, sep, extname } from 'node:path';
 import { socialRoot, socialPath } from './social-preview';
 import { normalizePagesBase, pagesRoutes } from './pages-plugin';
+import { localJsModuleSpecifiers } from './local-js-module-specifiers';
 
 const args = process.argv.slice(2);
 let base = '/', dir = 'dist-pages';
@@ -83,7 +84,15 @@ try {
       assert.equal((await fetch(url)).status, 200, `${file}: ${ref}`); resources++;
     }
   }
-  const scripts = await Promise.all(files.filter(f => f.endsWith('.js')).map(f => readFile(resolve(root,f),'utf8')));
+  const scripts = await Promise.all(files.filter(f => f.endsWith('.js')).map(async file => {
+    const source = await readFile(resolve(root,file),'utf8');
+    for (const specifier of localJsModuleSpecifiers(source)) {
+      const url = new URL(specifier, origin + base + file);
+      assert(url.pathname.startsWith(base), `unscoped JavaScript import in ${file}: ${specifier}`);
+      assert.equal((await fetch(url)).status, 200, `${file} import: ${specifier}`); resources++;
+    }
+    return source;
+  }));
   const javascript = scripts.join('\n');
   assert(javascript.includes(base + 'catalog.json'), 'built catalog fetch uses deployment base');
   assert(javascript.includes(base + 'photos/'), 'built photo data uses deployment base');

@@ -135,6 +135,14 @@ describe('portable GitHub Pages release', () => {
     expect(workflow).toContain('ref: ${{ github.sha }}');
     expect(workflow).not.toContain('github.event.workflow_run.head_sha');
   });
+  it('verifies the exact Pages artifact before uploading it', () => {
+    const workflow = readFileSync('../.github/workflows/deploy-pages.yml', 'utf8');
+    const verify = workflow.indexOf('run: npm --prefix atlas run verify:pages');
+    const upload = workflow.indexOf('actions/upload-pages-artifact@v3');
+    expect(verify).toBeGreaterThan(-1);
+    expect(upload).toBeGreaterThan(verify);
+    expect(workflow).toContain('--dir ../dist/atlas');
+  });
   it('keeps workflow manual-only and builds a Pages artifact with gated deployment', () => {
     const workflow = readFileSync('.github/workflows/github-pages.yml','utf8');
     expect(workflow).toContain('workflow_dispatch:');

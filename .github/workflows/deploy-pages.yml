@@ -43,6 +43,8 @@ jobs:
           # unavailable, the builder may use the already-published same-name
           # asset, which is still checked against the manifest SHA-256.
           ARTICLE_PHOTO_DEPLOYED_FALLBACK: '1'
+      - name: Verify built GitHub Pages artifact
+        run: npm --prefix atlas run verify:pages -- --base /Japan-live-camera/atlas/ --dir ../dist/atlas
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
