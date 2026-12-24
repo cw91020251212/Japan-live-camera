@@ -33,6 +33,11 @@ describe('onsen map uses the original Atlas map', () => {
     expect(css).not.toMatch(/\.on-map-frame\s+\.ma-map-basemap-control\s*\{/);
   });
 
+  it('keeps footbath marker numbers centered even when Leaflet CSS loads later', () => {
+    const css = readFileSync('src/onsen-map.css', 'utf8');
+    expect(css).toMatch(/\.on-map\s+\.on-bath-map-marker\s*\{[^}]*display:\s*grid\s*;\s*place-items:\s*center/);
+  });
+
   it('uses a light gray placeholder for the onsen search field', () => {
     const css = readFileSync('src/onsen-map.css', 'utf8');
     expect(css).toContain('.on-controls input::placeholder{color:#858d86;opacity:1}');

@@ -1,9 +1,10 @@
+import os
 import unittest
 
 from playwright.sync_api import sync_playwright
 
 
-BASE_URL = "http://127.0.0.1:4173/onsen/"
+BASE_URL = os.environ.get("ONSEN_TEST_URL", "http://127.0.0.1:4173/onsen/")
 CHROMIUM = "/usr/bin/chromium"
 
 
@@ -96,6 +97,28 @@ class OnsenCloseControlsBrowserTest(unittest.TestCase):
         self.assertFalse(title_is_covered, 'The close button covers the popup title')
         close.tap(timeout=2500)
         close.wait_for(state='detached', timeout=3000)
+
+    def test_footbath_numbers_are_centered_in_their_circles(self):
+        for mobile in (True, False):
+            page = self.new_page(mobile=mobile)
+            self.activate(page.locator('.on-tab[data-tab="baths"]'), mobile=mobile)
+            # Production can load Leaflet's default marker display after the page CSS.
+            page.add_style_tag(content='.leaflet-marker-icon { display: block; }')
+            markers = page.locator('.on-bath-map-marker')
+            self.assertEqual(markers.count(), 17)
+            for index in range(markers.count()):
+                with self.subTest(mobile=mobile, marker=index + 1):
+                    geometry = markers.nth(index).evaluate('''marker => {
+                        const circle = marker.getBoundingClientRect();
+                        const number = marker.querySelector('.on-bath-map-marker-number').getBoundingClientRect();
+                        return {dx: number.left + number.width / 2 - circle.left - circle.width / 2,
+                                dy: number.top + number.height / 2 - circle.top - circle.height / 2,
+                                halfDiagonal: Math.hypot(number.width / 2, number.height / 2),
+                                innerRadius: circle.width / 2 - parseFloat(getComputedStyle(marker).borderLeftWidth)};
+                    }''')
+                    self.assertAlmostEqual(geometry['dx'], 0, delta=0.5)
+                    self.assertAlmostEqual(geometry['dy'], 0, delta=0.5)
+                    self.assertLess(geometry['halfDiagonal'], geometry['innerRadius'])
 
     def test_mobile_onsen_popup_close_is_handled(self):
         page = self.new_page(mobile=True)
