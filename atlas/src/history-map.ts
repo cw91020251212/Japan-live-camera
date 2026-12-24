@@ -249,32 +249,8 @@ function nextRenderFrame(signal: AbortSignal): Promise<boolean> {
   });
 }
 
-async function clearApplicationCaches():Promise<void>{
-  try{sessionStorage.removeItem(`${BASE}catalog-cache-v1`);}catch{}
-  try{
-    if('caches' in window){
-      const names=await window.caches.keys();
-      await Promise.all(names.map(name=>window.caches.delete(name)));
-    }
-  }catch{}
-}
-
-async function cleanReloadPage():Promise<void>{
-  await clearApplicationCaches();
-  const next=new URL(window.location.href);
-  next.searchParams.set('hm-clean-reload',String(Date.now()));
-  window.location.replace(next.href);
-}
-
 export function mountHistory(root: HTMLElement): void {
   mounted.get(root)?.();
-  try{
-    const url=new URL(window.location.href);
-    if(url.searchParams.has('hm-clean-reload')){
-      url.searchParams.delete('hm-clean-reload');
-      window.history.replaceState(window.history.state,'',url.href);
-    }
-  }catch{}
   root.innerHTML = `<section class="hm-page" aria-labelledby="hm-title">
     <header class="hm-heading"><div><p class="hm-kicker">古道分區・舊國歸屬・歷史切片</p><h1 id="hm-title">日本歷史疆界與五畿七道</h1></div></header>
 	    <div class="hm-workspace">
@@ -368,7 +344,7 @@ export function mountHistory(root: HTMLElement): void {
   }
 	  let view:'history'|'roads'='history';
 	  let selected=0,currentReady=false,currentShapesReady=false,currentFailed=false,domainLoading=false,domainReady=false,oldReady=false,oldFailed=false,width=0,height=0,minK=0,layoutFrame=0;
-	  let dataGeneration=0,currentRenderStage:'idle'|'shapes'|'details'|'labels'|'ready'='idle';
+	  let dataGeneration=0,currentRenderGeneration=0,currentRenderStage:'idle'|'shapes'|'details'|'labels'|'ready'='idle';
 	  let selectedRoad:string|null=null;
 	  let paintFrame=0,pendingView:AtlasView|null=null;
   let focusPending=false,autoFocusTimer=0;
@@ -465,10 +441,18 @@ export function mountHistory(root: HTMLElement): void {
 	    svg.querySelector<SVGPathElement>('.hm-coastline-okinawa')?.remove();
 	    currentLabels.length=0;currentReady=false;currentShapesReady=false;currentRenderStage='idle';
 	  }
+  function cancelCurrentRender(clearPartial=true):void {
+    renderController.abort();
+    renderController=new AbortController();
+    currentRenderGeneration++;
+    currentPromise=null;
+    if(clearPartial&&!currentReady)releaseCurrentVisuals();
+  }
 	  function select(index:number):void {
 	    const nextIndex=Math.max(0,Math.min(SLICES.length-1,Math.round(index)));
 	    view='history';selectedRoad=null;selected=nextIndex;
 	    const key=SLICES[selected].key;
+	    if(key!=='2019'&&currentRenderStage!=='idle')cancelCurrentRender();
 	    updateSlice();
 	    if(key==='2019')void ensureCurrent();
 	    else if(staticGroups.has(key))void ensureStaticSlice(key);
@@ -491,7 +475,7 @@ export function mountHistory(root: HTMLElement): void {
       if(!validLineCollection(coastline))throw new Error('Invalid shared 2019 coastline GeoJSON');
       const coastlineByLayout=new Map(coastline.features.map(feature=>[text(feature.properties?.layout),feature.geometry]));
       if(!coastlineByLayout.has('mainland')||!coastlineByLayout.has('okinawa'))throw new Error('Shared coastline must contain mainland and Okinawa layouts');
-	      const active=()=>!controller.signal.aborted&&generation===dataGeneration;
+	      const active=()=>!controller.signal.aborted&&generation===currentRenderGeneration;
       if(!active())return;
 
       const mainlandClip=svg.querySelector<SVGClipPathElement>('#hm-mainland-clip')!;
@@ -608,7 +592,7 @@ export function mountHistory(root: HTMLElement): void {
 	  let currentPromise:Promise<void>|null=null;
 	  const ensureCurrent=():Promise<void>=>{
 	    if(currentReady||currentFailed)return Promise.resolve();
-	    if(!currentPromise){const task=loadCurrent(dataGeneration);currentPromise=task;void task.finally(()=>{if(currentPromise===task)currentPromise=null;});}
+	    if(!currentPromise){const generation=++currentRenderGeneration;const task=loadCurrent(generation);currentPromise=task;void task.finally(()=>{if(currentPromise===task)currentPromise=null;});}
 	    return currentPromise;
 	  };
   const staticSlicePromises=new Map<string,Promise<void>>();
@@ -715,9 +699,7 @@ export function mountHistory(root: HTMLElement): void {
       const layerReady=key==='2019'?currentReady&&!currentFailed:staticGroups.has(key)?!!staticGroups.get(key)?.querySelector('.hm-slice-boundary'):true;
       if(!oldReady||oldFailed||!layerReady||(domainWasChecked&&!domainReady))throw new Error('one or more map layers failed to load');
       setDataStatus(`資料版本：${manifest.version.replace(/^sha256-/,'').slice(0,12)}…｜資料更新：${manifest.updatedAt}`);
-      status.textContent='已清除暫存，正在以清潔狀態重新開啟歷史地圖…';
-      controller.abort();
-      await cleanReloadPage();
+      status.textContent='已清除暫存圖層並在原頁面重新載入最新歷史疆界資料。';
     }catch(error){
       if(controller.signal.aborted)return;
       dataVersion=previousVersion;dataUpdatedAt=previousUpdatedAt;refreshToken=previousRefreshToken;

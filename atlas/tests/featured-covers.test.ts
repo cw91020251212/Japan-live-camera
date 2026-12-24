@@ -4,30 +4,29 @@ import {readFileSync} from 'node:fs';
 import {mountFeaturedCovers} from '../src/featured-covers';
 import type {Catalog} from '../src/catalog';
 const catalog=JSON.parse(readFileSync('public/catalog.json','utf8')) as Catalog;
-it('keeps only the intended representative location cameras and puts the collection last',()=>{
+it('puts the nationwide Live Camera collection first, followed by representative cameras',()=>{
   const root=document.createElement('main');root.innerHTML='<section class="regional"></section>';mountFeaturedCovers(root,catalog);
   const cards=Array.from(root.querySelectorAll<HTMLElement>('.featured-cover-grid > a, .featured-cover-grid > details'));
   expect(cards).toHaveLength(5);
   expect(root.querySelector('.regional')!.nextElementSibling).toBe(root.querySelector('.featured-covers'));
-  const expectedTitles=['東京彩虹大橋','富士山','松山城','松本城'];
-  cards.slice(0,4).forEach((card,index)=>{
+  const expectedTitles=['日本多鏡頭 Live Camera 合集','東京彩虹大橋','富士山','松山城','松本城'];
+  cards.forEach((card,index)=>{
     expect(card.querySelector('.featured-caption strong')?.textContent).toBe(expectedTitles[index]);
   });
-  cards.slice(0,4).filter((card): card is HTMLAnchorElement => card.tagName==='A').forEach(a=>{
+  cards.slice(1).filter((card): card is HTMLAnchorElement => card.tagName==='A').forEach(a=>{
     const c=catalog.cameras.find(c=>c.id===new URL(a.href).searchParams.get('camera'))!;
     expect(c.hidden).toBe(false);
     const image=a.querySelector('img');
     if(image)expect(image.src).toContain(c.embedUrl!.split('/').pop());
   });
-  const fuji=cards[1]!;
-  expect(fuji.tagName).toBe('DETAILS');
-  expect(fuji.querySelector('summary img')?.getAttribute('src')).toContain('/photos/seasons/fuji-summer.webp');
-  expect(fuji.querySelector('summary .featured-caption strong')?.textContent).toBe('富士山');
-  const collection=cards[4] as HTMLAnchorElement;
+  const collection=cards[0] as HTMLAnchorElement;
   expect(collection.href).toBe('https://www.youtube.com/live/jL6x2Bfqdak?si=LsZYyhp_sZdq6txL');
   expect(collection.getAttribute('aria-label')).toContain('YouTube 直播合集');
   expect(collection.querySelector('img')!.src).toContain('/vi/jL6x2Bfqdak/');
-  expect(collection.querySelector('.featured-caption strong')!.textContent).toBe('日本多鏡頭 Live Camera 合集');
+  const fuji=cards[2]!;
+  expect(fuji.tagName).toBe('DETAILS');
+  expect(fuji.querySelector('summary img')?.getAttribute('src')).toContain('/photos/seasons/fuji-summer.webp');
+  expect(fuji.querySelector('summary .featured-caption strong')?.textContent).toBe('富士山');
   expect(root.querySelector('iframe')).toBeNull();
   const album=root.querySelector<HTMLElement>('.fuji-video-album')!;
   expect(album).not.toBeNull();
@@ -62,7 +61,7 @@ it('keeps the eleven user-excluded cameras out of the homepage while retaining t
 it('replaces an earlier featured section when the same root is hydrated again',()=>{
   const root=document.createElement('main');mountFeaturedCovers(root,catalog);mountFeaturedCovers(root,catalog);
   expect(root.querySelectorAll('.featured-covers')).toHaveLength(1);
-  expect(root.querySelectorAll('.featured-cover-grid > a, .featured-cover-grid > details')).toHaveLength(16);
+  expect(root.querySelectorAll('.featured-cover-grid > a, .featured-cover-grid > details')).toHaveLength(5);
 });
 it('keeps the nationwide collection visible when featured location cameras are absent',()=>{
   const root=document.createElement('main');root.innerHTML='<section class="regional"></section>';mountFeaturedCovers(root,{cameras:[],doors:[]});

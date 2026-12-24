@@ -1,10 +1,11 @@
 /* Shared responsive layout for every Atlas map route. Keep this separate from
    map-corners.css so the radius override remains radius-only and auditable. */
 @media (max-width: 760px) {
+  :root { --atlas-map-inset:19px; --atlas-map-height:min(70dvh,680px); --atlas-map-min-height:420px; --atlas-map-max-height:680px; }
   .ma-map-page { height:auto!important; min-height:0!important; grid-template-rows:auto auto auto!important; }
-  .ma-map-stage:not(.is-fullscreen) { margin-inline:19px!important; height:min(70dvh,680px)!important; min-height:420px!important; max-height:680px!important; }
+  .ma-map-stage:not(.is-fullscreen) { margin-inline:var(--atlas-map-inset)!important; height:min(70dvh,680px)!important; min-height:420px!important; max-height:680px!important; }
   #main.home-main:has(.wh-page) { width:100%!important; margin-inline:0!important; }
-  .wh-page,.mt-page,.hm-page { padding-inline:19px!important; }
+  .wh-page,.mt-page,.hm-page { padding-inline:var(--atlas-map-inset)!important; }
   .wh-page { width:100%!important; max-width:none!important; margin-inline:0!important; box-sizing:border-box!important; }
   .wh-map-frame:not(.is-fullscreen),
   .mt-map-frame:not(:fullscreen):not(.mt-map-expanded),
@@ -13,7 +14,7 @@
   .mt-map-frame:not(:fullscreen):not(.mt-map-expanded) .mt-map { height:min(70dvh,680px)!important; min-height:420px!important; max-height:680px!important; }
   .hm-map-frame:not(.is-fullscreen) { height:auto!important; min-height:0!important; max-height:none!important; }
   .hm-map-frame:not(.is-fullscreen) .hm-map-surface { height:min(70dvh,680px)!important; min-height:420px!important; max-height:680px!important; flex:0 0 auto!important; }
-  .pa-atlas { width:calc(100% - 38px)!important; }
+  .pa-atlas { width:100%!important; margin-inline:0!important; box-sizing:border-box!important; }
   .pa-sheet:not(.is-fullscreen) { height:min(70dvh,680px)!important; min-height:420px!important; max-height:680px!important; width:100%!important; margin-inline:0!important; }
   .castle-map-frame:not(.is-fullscreen) .castle-map { height:min(70dvh,680px)!important; min-height:420px!important; max-height:680px!important; }
 }
@@ -43,4 +44,31 @@
   :is(.wh-map-frame,.hm-map-frame,.mt-map-frame,.castle-map-frame,.pa-sheet,.ma-map-stage).is-fullscreen .atlas-map-scroll-rail,
   .mt-map-frame.mt-map-expanded .atlas-map-scroll-rail,
   .pa-sheet.is-fullscreen .atlas-map-scroll-rail { display: none; }
+}
+
+
+/* Geometry contract: every normal map surface uses the same frame box. Page-specific
+   files may style controls and content, but must not redefine the normal frame size. */
+:root { --atlas-map-frame-height:min(70vh,700px); --atlas-map-frame-min-height:430px; --atlas-map-frame-max-height:700px; }
+:is(.ma-map-stage,.wh-map,.mt-map,.castle-map,.hm-map-surface,.pa-sheet):not(.is-fullscreen):not(.mt-map-expanded) {
+  box-sizing:border-box;
+}
+@media (min-width:761px) {
+  :is(
+    .ma-map-stage:not(.is-fullscreen),
+    .wh-map-frame:not(.is-fullscreen) .wh-map,
+    .mt-map-frame:not(:fullscreen):not(.mt-map-expanded) .mt-map,
+    .castle-map-frame:not(.is-fullscreen) .castle-map,
+    .hm-map-frame:not(.is-fullscreen) .hm-map-surface,
+    .pa-sheet:not(.is-fullscreen)
+  ) {
+    height:var(--atlas-map-frame-height);
+    min-height:var(--atlas-map-frame-min-height);
+    max-height:var(--atlas-map-frame-max-height);
+  }
+}
+@media (max-width:760px) {
+  :is(.ma-map-stage,.wh-map,.mt-map,.castle-map,.hm-map-surface,.pa-sheet):not(.is-fullscreen):not(.mt-map-expanded) {
+    box-sizing:border-box;
+  }
 }
