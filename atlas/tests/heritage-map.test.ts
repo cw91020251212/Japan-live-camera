@@ -170,7 +170,8 @@ describe('nationwide heritage interaction',()=>{
     expect(article.querySelector('.place-location-coordinates')?.textContent).toBe(`${place.lat.toFixed(5)}, ${place.lon.toFixed(5)}`);
     const selectedRow=article.querySelector('.wh-place-links li.is-selected');
     expect(selectedRow?.textContent).toContain('萩反射爐');
-    expect(selectedRow?.querySelector('.wh-place-coordinates')?.textContent).toContain(`${place.lat.toFixed(5)}, ${place.lon.toFixed(5)}`);
+    expect(selectedRow?.querySelector<HTMLAnchorElement>(':scope > a')?.textContent).toContain('萩反射爐');
+    expect(selectedRow?.querySelector('.wh-place-coordinates')).toBeNull();
   });
   it('moves heritage-map #75, #76, #77 and #82 to the Japanese Wikipedia primary coordinates',()=>{
     const expected=[

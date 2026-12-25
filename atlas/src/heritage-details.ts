@@ -1,4 +1,4 @@
-import {HERITAGE_DATA, heritageCountyHref, heritageEntryId, heritageGoogleMapsUrl, heritageKindLabel, heritageMapHref, heritagePlaceHasPrefecture, heritagePlacePrefectureCodes, heritageSitesForPrefecture, type HeritageData, type HeritagePlace, type HeritageSite} from './heritage-data';
+import {HERITAGE_DATA, heritageCountyHref, heritageEntryId, heritageKindLabel, heritageMapHref, heritagePlaceHasPrefecture, heritagePlacePrefectureCodes, heritageSitesForPrefecture, type HeritageData, type HeritagePlace, type HeritageSite} from './heritage-data';
 import {prefectureByCode, type Prefecture} from './regions';
 import HERITAGE_LOCATIONS from 'virtual:place-locations/heritage';
 import {appendPlaceLocation, getPlaceLocationFromData} from './place-locations-ui';
@@ -48,6 +48,7 @@ export function createHeritageDetails(site:HeritageSite,prefCode?:string,county=
     figure.append(image,caption);article.append(figure);
     image.addEventListener('error',()=>{image.remove();},{once:true});
   }
+  if(locationPlace?.description)article.append(node('p',locationPlace.description,'wh-selected-place-description'));
   const places=node('ul','','wh-place-links');
   for(const [placeIndex,place] of site.places.entries()) {
     if(county&&(!prefCode||!heritagePlaceHasPrefecture(place,prefCode)))continue;
@@ -57,11 +58,7 @@ export function createHeritageDetails(site:HeritageSite,prefCode?:string,county=
     const link=node('a',`${placePrefectures} · ${place.label}${county?'：在世界遺產地圖定位':'：看縣內介紹'}`);
     link.href=county?heritageMapHref(site,linkCode,place):heritageCountyHref(site,linkCode);
     if(prefCode&&heritagePlaceHasPrefecture(place,prefCode))li.classList.add('is-selected');
-    if(place.description)li.append(node('p',place.description,'wh-place-description'));
-    const coordinates=node('span',`座標（代表位置）：${place.lat.toFixed(5)}, ${place.lon.toFixed(5)}`,'wh-place-coordinates');
-    const mapLink=node('a','Google 地圖定位 ↗','wh-place-map');mapLink.href=heritageGoogleMapsUrl(place);mapLink.target='_blank';mapLink.rel='noopener noreferrer';
-    mapLink.setAttribute('aria-label',`${site.zh}・${place.label}・Google 地圖座標 ${place.lat}, ${place.lon}（新分頁）`);
-    li.append(link,coordinates,mapLink);places.append(li);
+    li.append(link);places.append(li);
     appendPlaceLocation(li,getPlaceLocationFromData(`heritage-component:${site.id}:${placeIndex+1}`,place.label,HERITAGE_LOCATIONS));
   }
   article.append(node('p',county?'本縣收錄地點':'涉及都道府縣與代表地點','wh-places-title'),places);

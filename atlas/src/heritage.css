@@ -98,4 +98,6 @@ body.wh-detail-open{overflow:hidden!important;overscroll-behavior:none}
   .wh-map-scroll-rail-right{right:0}
   .wh-map-frame.is-fullscreen .wh-map-scroll-rail{display:none}
 }
-.wh-place-description{margin:3px 0;color:#40564d;font-size:.92rem;line-height:1.7;font-weight:400}
+.wh-selected-place-description{margin:12px 0;line-height:1.8;color:#40564d}
+.wh-place-links a{display:inline-flex;align-items:center;min-height:44px;padding:6px 0;color:#245c43;font-weight:700;text-underline-offset:3px}
+.wh-place-links li.is-selected a{color:#173d2e}

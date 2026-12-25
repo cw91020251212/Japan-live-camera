@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import {describe,it,expect,beforeEach} from 'vitest';
-import {HERITAGE_DATA,normalizeHeritageData,heritageSitesForPrefecture,filterHeritageSites,heritageCountyHref,heritageGoogleMapsUrl,heritageMapHref} from '../src/heritage-data';
+import {HERITAGE_DATA,normalizeHeritageData,heritageSitesForPrefecture,filterHeritageSites,heritageCountyHref,heritageMapHref} from '../src/heritage-data';
 import {createHeritageDetails,attachPrefectureHeritage} from '../src/heritage-details';
 import {prefectureByCode} from '../src/regions';
 
@@ -54,7 +54,7 @@ describe('verified heritage membership and listing metadata',()=>{
     expect(detail.textContent).toContain('列入標準：(i)、(iv)');
     expect(detail.textContent).toContain('測試木造城郭。');
   });
-  it('shows a coordinate and Google Maps link for every real component, including Yakushima',()=>{
+  it('makes every real component a direct detail link, including Yakushima',()=>{
     const locations=HERITAGE_DATA.sites.flatMap(site=>site.places.map(place=>({site,place})));
     expect(HERITAGE_DATA.sites).toHaveLength(27);
     expect(locations).toHaveLength(103);
@@ -63,11 +63,9 @@ describe('verified heritage membership and listing metadata',()=>{
       const rows=Array.from(detail.querySelectorAll('.wh-place-links li'));
       expect(rows).toHaveLength(site.places.length);
       rows.forEach((row,index)=>{
-        const place=site.places[index],coordinate=row.querySelector('.wh-place-coordinates')?.textContent;
-        const link=row.querySelector<HTMLAnchorElement>('.wh-place-map');
-        expect(coordinate).toContain(`${place.lat.toFixed(5)}, ${place.lon.toFixed(5)}`);
-        expect(link?.target).toBe('_blank');
-        expect(new URL(link!.href).searchParams.get('query')).toBe(`${place.lat},${place.lon}`);
+        const link=row.querySelector<HTMLAnchorElement>(':scope > a');
+        expect(link?.textContent).toContain(site.places[index].label);
+        expect(link?.href).toMatch(new RegExp(`(?:site=${site.id}|world-heritage-${site.id})`));
       });
     }
     const ancientKyoto=HERITAGE_DATA.sites.find(site=>site.id==='688')!;
@@ -80,7 +78,6 @@ describe('verified heritage membership and listing metadata',()=>{
     expect(ancientKyoto.places.every(place=>place.code==='26'||place.label==='延曆寺')).toBe(true);
     const yakushima=HERITAGE_DATA.sites.find(site=>site.id==='662')!;
     expect(yakushima.places[0].label).toContain('屋久島');
-    expect(heritageGoogleMapsUrl(yakushima.places[0])).toContain('google.com/maps/search/');
   });
   it('gives every Fuji World Heritage component its own explanation and verified photo coverage where available',()=>{
     const fuji=HERITAGE_DATA.sites.find(site=>site.id==='1418')!;
@@ -88,9 +85,17 @@ describe('verified heritage membership and listing metadata',()=>{
     expect(fuji.places.every(place=>place.description?.length&&place.description.length>=30)).toBe(true);
     expect(fuji.places.filter(place=>place.photo).length).toBe(21);
     const detail=createHeritageDetails(fuji);
-    expect(detail.querySelectorAll('.wh-place-description')).toHaveLength(25);
+    expect(detail.querySelectorAll('.wh-place-links > li > a')).toHaveLength(25);
+    expect(detail.querySelectorAll('.wh-place-description')).toHaveLength(0);
     expect(detail.textContent).toContain('御師住宅');
     expect(detail.textContent).toContain('忍野八海');
+  });
+  it('shows the selected component explanation above the compact component links',()=>{
+    const fuji=HERITAGE_DATA.sites.find(site=>site.id==='1418')!,place=fuji.places.find(item=>item.label.startsWith('忍野八海：'))!;
+    const detail=createHeritageDetails(fuji,undefined,false,place);
+    expect(detail.querySelector('.wh-selected-place-description')?.textContent).toBe(place.description);
+    expect(detail.querySelectorAll('.wh-place-links .wh-place-description')).toHaveLength(0);
+    expect(detail.querySelectorAll('.wh-place-links .wh-place-coordinates')).toHaveLength(0);
   });
   it('shows matched county entries by default and makes reciprocal links exact',()=>{
     document.body.innerHTML='<main><article class="pf-page"><header class="pf-hero"><nav class="pf-shortcuts"></nav></header><div class="lg-local-guide">Existing mascot</div></article></main>';
