@@ -7477,7 +7477,7 @@
       "id": "heritage-component:870:1",
       "name": "東大寺",
       "kind": "representative",
-      "label": "UNESCO官方構成資產座標（代表點，非入口）",
+      "label": "資產代表位置（非入口）",
       "latitude": 34.6888888889,
       "longitude": 135.839722222,
       "sources": [
@@ -7501,9 +7501,93 @@
     },
     {
       "id": "heritage-component:870:2",
+      "name": "興福寺",
+      "kind": "representative",
+      "label": "資產代表位置（非入口）",
+      "latitude": 34.682883,
+      "longitude": 135.8322271,
+      "sources": [
+        { "label": "UNESCO官方世界遺產名錄", "url": "https://whc.unesco.org/en/list/870/" },
+        { "label": "UNESCO官方構成地點GeoJSON（CC BY-SA 4.0）", "url": "https://data.unesco.org/api/explore/v2.1/catalog/datasets/whc001/exports/geojson/?lang=en&timezone=UTC" },
+        { "label": "UNESCO GeoJSON資料集與授權說明", "url": "https://data.unesco.org/explore/assets/whc001/export/" },
+        { "label": "CC BY-SA 4.0授權條款", "url": "https://creativecommons.org/licenses/by-sa/4.0/" }
+      ]
+    },
+    {
+      "id": "heritage-component:870:3",
+      "name": "藥師寺",
+      "kind": "representative",
+      "label": "資產代表位置（非入口）",
+      "latitude": 34.66859,
+      "longitude": 135.7843,
+      "sources": [
+        { "label": "UNESCO官方世界遺產名錄", "url": "https://whc.unesco.org/en/list/870/" },
+        { "label": "UNESCO官方構成地點GeoJSON（CC BY-SA 4.0）", "url": "https://data.unesco.org/api/explore/v2.1/catalog/datasets/whc001/exports/geojson/?lang=en&timezone=UTC" },
+        { "label": "UNESCO GeoJSON資料集與授權說明", "url": "https://data.unesco.org/explore/assets/whc001/export/" },
+        { "label": "CC BY-SA 4.0授權條款", "url": "https://creativecommons.org/licenses/by-sa/4.0/" }
+      ]
+    },
+    {
+      "id": "heritage-component:870:4",
+      "name": "元興寺",
+      "kind": "representative",
+      "label": "資產代表位置（非入口）",
+      "latitude": 34.67781,
+      "longitude": 135.83119,
+      "sources": [
+        { "label": "UNESCO官方世界遺產名錄", "url": "https://whc.unesco.org/en/list/870/" },
+        { "label": "UNESCO官方構成地點GeoJSON（CC BY-SA 4.0）", "url": "https://data.unesco.org/api/explore/v2.1/catalog/datasets/whc001/exports/geojson/?lang=en&timezone=UTC" },
+        { "label": "UNESCO GeoJSON資料集與授權說明", "url": "https://data.unesco.org/explore/assets/whc001/export/" },
+        { "label": "CC BY-SA 4.0授權條款", "url": "https://creativecommons.org/licenses/by-sa/4.0/" }
+      ]
+    },
+    {
+      "id": "heritage-component:870:5",
+      "name": "唐招提寺",
+      "kind": "representative",
+      "label": "資產代表位置（非入口）",
+      "latitude": 34.67556,
+      "longitude": 135.78483,
+      "sources": [
+        { "label": "UNESCO官方世界遺產名錄", "url": "https://whc.unesco.org/en/list/870/" },
+        { "label": "UNESCO官方構成地點GeoJSON（CC BY-SA 4.0）", "url": "https://data.unesco.org/api/explore/v2.1/catalog/datasets/whc001/exports/geojson/?lang=en&timezone=UTC" },
+        { "label": "UNESCO GeoJSON資料集與授權說明", "url": "https://data.unesco.org/explore/assets/whc001/export/" },
+        { "label": "CC BY-SA 4.0授權條款", "url": "https://creativecommons.org/licenses/by-sa/4.0/" }
+      ]
+    },
+    {
+      "id": "heritage-component:870:6",
+      "name": "春日大社",
+      "kind": "representative",
+      "label": "資產代表位置（非入口）",
+      "latitude": 34.6813804,
+      "longitude": 135.8483856,
+      "sources": [
+        { "label": "UNESCO官方世界遺產名錄", "url": "https://whc.unesco.org/en/list/870/" },
+        { "label": "UNESCO官方構成地點GeoJSON（CC BY-SA 4.0）", "url": "https://data.unesco.org/api/explore/v2.1/catalog/datasets/whc001/exports/geojson/?lang=en&timezone=UTC" },
+        { "label": "UNESCO GeoJSON資料集與授權說明", "url": "https://data.unesco.org/explore/assets/whc001/export/" },
+        { "label": "CC BY-SA 4.0授權條款", "url": "https://creativecommons.org/licenses/by-sa/4.0/" }
+      ]
+    },
+    {
+      "id": "heritage-component:870:7",
+      "name": "春日山原始林",
+      "kind": "representative",
+      "label": "資產代表位置（非入口）",
+      "latitude": 34.68197,
+      "longitude": 135.85838,
+      "sources": [
+        { "label": "UNESCO官方世界遺產名錄", "url": "https://whc.unesco.org/en/list/870/" },
+        { "label": "UNESCO官方構成地點GeoJSON（CC BY-SA 4.0）", "url": "https://data.unesco.org/api/explore/v2.1/catalog/datasets/whc001/exports/geojson/?lang=en&timezone=UTC" },
+        { "label": "UNESCO GeoJSON資料集與授權說明", "url": "https://data.unesco.org/explore/assets/whc001/export/" },
+        { "label": "CC BY-SA 4.0授權條款", "url": "https://creativecommons.org/licenses/by-sa/4.0/" }
+      ]
+    },
+    {
+      "id": "heritage-component:870:8",
       "name": "平城宮跡",
       "kind": "representative",
-      "label": "UNESCO官方構成資產座標（代表點，非入口）",
+      "label": "資產代表位置（非入口）",
       "latitude": 34.6919444444,
       "longitude": 135.796944444,
       "sources": [

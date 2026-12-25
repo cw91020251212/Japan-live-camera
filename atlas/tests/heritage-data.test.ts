@@ -57,7 +57,7 @@ describe('verified heritage membership and listing metadata',()=>{
   it('shows a coordinate and Google Maps link for every real component, including Yakushima',()=>{
     const locations=HERITAGE_DATA.sites.flatMap(site=>site.places.map(place=>({site,place})));
     expect(HERITAGE_DATA.sites).toHaveLength(27);
-    expect(locations).toHaveLength(61);
+    expect(locations).toHaveLength(67);
     for(const site of HERITAGE_DATA.sites){
       const detail=createHeritageDetails(site);
       const rows=Array.from(detail.querySelectorAll('.wh-place-links li'));

@@ -49,7 +49,8 @@ def generate(cache):
             page['existingPhoto'] = photos[item['code']]
         assert page['publicStatus'] == 200 and page['publicUrl'] == page['publicFinalUrl']
         profiles[item['code']] = {'intro': item['intro'], 'sourceUrl': page['publicUrl'],
-                                  'sourceName': f'日本政府觀光局（JNTO）・{item["name"]}'}
+                                  'sourceName': f'日本政府觀光局（JNTO）・{item["name"]}',
+                                  **({'relatedLinks': item['relatedLinks']} if item.get('relatedLinks') else {})}
     for code, photo in photos.items():
         assert code in profiles
         assert (ROOT / 'public' / photo['url'].lstrip('/')).is_file()

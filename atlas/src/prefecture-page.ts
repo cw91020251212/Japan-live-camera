@@ -147,9 +147,17 @@ export function mountPrefecture(root: HTMLElement, catalog: Catalog, pref: Prefe
   const guides: { label: string; url: string }[] = [];
   if (localUrl && language) guides.push({ label: `${pref.zh}觀光官網（${language}）`, url: localUrl });
   if (source && !guides.some(guide => guide.url === source)) guides.push({ label: '日本政府觀光局指南', url: source });
+  const linkedUrls = new Set(guides.map(guide => guide.url));
+  const relatedLinks: { label: string; url: string; note: string }[] = [];
+  for (const item of Array.isArray(profile?.relatedLinks) ? profile.relatedLinks : []) {
+    const label = text(item?.label);
+    const url = externalUrl(item?.url);
+    if (!label || !url || linkedUrls.has(url)) continue;
+    linkedUrls.add(url);
+    relatedLinks.push({ label, url, note: text(item?.note) });
+  }
   // Reserve guide destinations so repeated sight/credit/resource URLs remain text,
   // rather than adding another link to the same external page.
-  const linkedUrls = new Set(guides.map(guide => guide.url));
   const uniqueExternalLink = (label: string, href: string, className: string): HTMLAnchorElement | null => {
     if (linkedUrls.has(href)) return null;
     linkedUrls.add(href);
@@ -186,7 +194,7 @@ export function mountPrefecture(root: HTMLElement, catalog: Catalog, pref: Prefe
   locationLink.href = prefectureAtlasHref(pref, query);
   locationLink.setAttribute('aria-label', `看位置：${pref.zh}在日本地圖的位置`);
   shortcuts.append(locationLink);
-  if (sights.length || guides.length) {
+  if (sights.length || guides.length || relatedLinks.length) {
     const jumpSights = element('a', 'pf-jump', '景點與旅遊');
     jumpSights.href = '#pf-sights-title';
     shortcuts.append(jumpSights);
@@ -305,7 +313,7 @@ export function mountPrefecture(root: HTMLElement, catalog: Catalog, pref: Prefe
     page.append(core);
   }
 
-  if (sights.length || guides.length) {
+  if (sights.length || guides.length || relatedLinks.length) {
     const sightsSection = element('section', 'pf-sights');
     sightsSection.setAttribute('aria-labelledby', 'pf-sights-title');
     const sightsTitle = element('h2', 'pf-section-title', sights.length ? '景點與旅遊' : '旅遊資訊');
@@ -314,7 +322,7 @@ export function mountPrefecture(root: HTMLElement, catalog: Catalog, pref: Prefe
     sightsHead.append(sightsTitle);
     if (sights.length) sightsHead.append(element('span', 'pf-section-hint', '點景點看官方介紹'));
     sightsSection.append(sightsHead);
-    if (guides.length) {
+    if (guides.length || relatedLinks.length) {
       const tourism = element('div', 'pf-tourism');
       tourism.setAttribute('role', 'group');
       tourism.setAttribute('aria-label', '旅遊資訊');
@@ -323,6 +331,12 @@ export function mountPrefecture(root: HTMLElement, catalog: Catalog, pref: Prefe
       for (const guide of guides) {
         const row = element('li', 'pf-tourism-item');
         row.append(externalLink(guide.label, guide.url, 'pf-guide pf-external'));
+        links.append(row);
+      }
+      for (const related of relatedLinks) {
+        const row = element('li', 'pf-tourism-item');
+        row.append(externalLink(related.label, related.url, 'pf-related-link pf-external'));
+        if (related.note) row.append(element('p', 'pf-tourism-note', related.note));
         links.append(row);
       }
       tourism.append(links);

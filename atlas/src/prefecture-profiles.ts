@@ -10,10 +10,13 @@ export type ProfilePhoto = {
   licenseUrl?: string;
 };
 
+export type ProfileRelatedLink = { label: string; url: string; note?: string };
+
 export type PrefectureProfile = {
   intro: string;
   sourceUrl: string;
   sourceName: string;
+  relatedLinks?: ProfileRelatedLink[];
   photo?: ProfilePhoto;
 };
 
@@ -28,5 +31,9 @@ export function getPrefectureProfile(code: string): PrefectureProfile {
   const profile = PREFECTURE_PROFILES[code];
   const photo = code === '20' ? NAGANO_PHOTO : (EXISTING_PREFECTURE_PHOTOS[code] ?? getPrefecturePhoto(code));
   // Return independent objects so consumers cannot modify the shared editorial data.
-  return photo ? {...profile, photo: {...photo}} : {...profile};
+  return {
+    ...profile,
+    ...(profile.relatedLinks ? {relatedLinks: profile.relatedLinks.map(link => ({...link}))} : {}),
+    ...(photo ? {photo: {...photo}} : {}),
+  };
 }

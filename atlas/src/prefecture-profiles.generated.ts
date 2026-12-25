@@ -5,12 +5,20 @@ export const PREFECTURE_PROFILES: Record<string, Omit<PrefectureProfile, "photo"
   "01": {
     "intro": "北海道的夏季可看薰衣草花田與開闊原野，冬季則換成雪原和滑雪地形。函館的港城歷史街區與札幌的城市景觀各有不同。",
     "sourceUrl": "https://www.japan.travel/tw/destinations/hokkaido/hokkaido/?language=tw",
-    "sourceName": "日本政府觀光局（JNTO）・北海道"
+    "sourceName": "日本政府觀光局（JNTO）・北海道",
+    "relatedLinks": [
+      { "label": "知床世界自然遺產", "url": "https://whc.unesco.org/en/list/1193/", "note": "知床位於北海道東部，獲列世界自然遺產。" },
+      { "label": "日本北部繩文史前遺址群", "url": "https://whc.unesco.org/en/list/1632/", "note": "17處構成資產分布於北海道南部及東北北部。" },
+      { "label": "北海道官方旅遊網站", "url": "https://www.visit-hokkaido.jp/en/", "note": "北海道官方旅遊網站介紹阿伊努傳統與繩文文化。" }
+    ]
   },
   "02": {
     "intro": "青森的蘋果園與山林隨季節變換色彩，弘前春天可看城郭周邊的櫻花。夏季的睡魔祭以大型燈籠花車呈現地方節慶文化。",
     "sourceUrl": "https://www.japan.travel/tw/destinations/tohoku/aomori/?language=tw",
-    "sourceName": "日本政府觀光局（JNTO）・青森縣"
+    "sourceName": "日本政府觀光局（JNTO）・青森縣",
+    "relatedLinks": [
+      { "label": "青森官方觀光PR影片", "url": "https://aomori-tourism.com/movie/index_1_2.html", "note": "《青森 春の魅力 Aomori Japan》於2019年4月27日發布，片長2分43秒。" }
+    ]
   },
   "03": {
     "intro": "岩手東側的三陸海岸可看岩石海岸地形，內陸則是奧羽山脈與溫泉山區。平泉保存佛教文化遺產，地方民俗也留下自然信仰的痕跡。",
@@ -160,7 +168,11 @@ export const PREFECTURE_PROFILES: Record<string, Omit<PrefectureProfile, "photo"
   "32": {
     "intro": "島根的城下町與石見神樂延續地方歷史和表演文化，山間也留下銀礦遺跡。外海的隱岐群島有清澈海水與山地，可看島嶼海岸景色。",
     "sourceUrl": "https://www.japan.travel/tw/destinations/chugoku/shimane/?language=tw",
-    "sourceName": "日本政府觀光局（JNTO）・島根縣"
+    "sourceName": "日本政府觀光局（JNTO）・島根縣",
+    "relatedLinks": [
+      { "label": "石見銀山・龍源寺間步通行公告", "url": "https://www.city.oda.lg.jp/update_info/11584", "note": "2026年12月6日豪雨後發生土砂崩塌，步道暫停參觀；當時預計2027年1月內分段重開，仍以修復進度為準。" },
+      { "label": "石見銀山官方通行管制圖（2026年12月15日）", "url": "https://www.city.oda.lg.jp/files/original/202612250919263607bc53133.pdf", "note": "請以管制圖確認可通行區域；龍源寺間步的重開時間可能隨工程進度變動。" }
+    ]
   },
   "33": {
     "intro": "岡山的倉敷保留運河與商業街區，兒島則以牛仔布產業見長。夏季的桃與葡萄果園，呈現另一種農村風景。",
@@ -175,7 +187,10 @@ export const PREFECTURE_PROFILES: Record<string, Omit<PrefectureProfile, "photo"
   "35": {
     "intro": "山口的萩保留城下町街景與地方陶藝，海岸則有沙灘和漁港生活。秋吉台一帶的石灰岩地形與地下洞穴，提供不同於海濱的自然景觀。",
     "sourceUrl": "https://www.japan.travel/tw/destinations/chugoku/yamaguchi/?language=tw",
-    "sourceName": "日本政府觀光局（JNTO）・山口縣"
+    "sourceName": "日本政府觀光局（JNTO）・山口縣",
+    "relatedLinks": [
+      { "label": "Motonosumi Shrine（元乃隅神社）參拜公告", "url": "https://nanavi.jp/news/32692/", "note": "2026年11月25日更新：鳥居修繕期間不可穿行；2026年12月至2027年2月逢週末及假日可參拜，2027年3月起安排未定。" }
+    ]
   },
   "36": {
     "intro": "德島夏季的阿波舞呈現地方民俗，沿海可看鳴門潮流形成的漩渦。往祖谷與大步危走，景色轉為河谷、森林和秋季紅葉。",
@@ -215,7 +230,11 @@ export const PREFECTURE_PROFILES: Record<string, Omit<PrefectureProfile, "photo"
   "43": {
     "intro": "熊本的阿蘇火山地形包含廣闊破火山口，村落與農地分布其中。黑川等溫泉聚落保留山間街景，秋季可看紅葉與溫泉山區。",
     "sourceUrl": "https://www.japan.travel/tw/destinations/kyushu/kumamoto/?language=tw",
-    "sourceName": "日本政府觀光局（JNTO）・熊本縣"
+    "sourceName": "日本政府觀光局（JNTO）・熊本縣",
+    "relatedLinks": [
+      { "label": "熊本城天守開放資訊", "url": "https://castle.kumamoto-guide.jp/grand-unveiling/", "note": "天守於2021年4月26日重新開放；這不代表全城修復已完成。" },
+      { "label": "熊本城整體修復公告（2026年8月7日）", "url": "https://x.com/kumamoto_castle/status/2085643611031642376", "note": "城方當日表示工程正陸續恢復。此為2026年8月7日公告，不是12月即時工程狀態。" }
+    ]
   },
   "44": {
     "intro": "大分的別府與由布院以溫泉聚落見長，可看熱泉景觀及不同的砂浴、泥浴文化。國東半島的山林寺社與內陸鄉村，呈現另一種地方面貌。",

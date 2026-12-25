@@ -9,7 +9,7 @@ import { describe, expect, it } from 'vitest';
 
 type NamedItem = { name?: string; title?: string; destination?: boolean };
 type Guide = { items?: NamedItem[] };
-type Heritage = { id: string; zh: string; places: { label: string }[] };
+type Heritage = { id: string; zh: string; places: { label: string; lat: number; lon: number }[] };
 type Article = { key: string; title: string };
 
 function expectedPlaces(): Map<string, string> {
@@ -36,7 +36,7 @@ describe('full site location coverage', () => {
   it('has one sourced, named location record for every browsable destination', () => {
     const expected = expectedPlaces();
     const actual = PLACE_LOCATIONS.locations;
-    expect(expected.size).toBe(500);
+    expect(expected.size).toBe(506);
     expect(actual).toHaveLength(expected.size);
     expect(new Set(actual.map(location => location.id)).size).toBe(expected.size);
     expect(new Map(actual.map(location => [location.id, location.name]))).toEqual(expected);
@@ -46,6 +46,25 @@ describe('full site location coverage', () => {
       expect(location.sources.every(source => source.url.startsWith('https://'))).toBe(true);
       expect(Boolean(location.address) || Boolean(location.mapQuery) || (Number.isFinite(location.latitude) && Number.isFinite(location.longitude))).toBe(true);
     }
+  });
+
+  it('lists all eight Historic Monuments of Ancient Nara assets with matching map points', () => {
+    const nara = (heritageRaw.sites as Heritage[]).find(site => site.id === '870')!;
+    expect(nara.places.map(place => place.label)).toEqual([
+      '東大寺', '興福寺', '藥師寺', '元興寺', '唐招提寺', '春日大社', '春日山原始林', '平城宮跡',
+    ]);
+    const locations = new Map(PLACE_LOCATIONS.locations.map(location => [location.id, location]));
+    nara.places.forEach((place, index) => {
+      expect(locations.get(`heritage-component:870:${index + 1}`)).toMatchObject({
+        name: place.label, latitude: place.lat, longitude: place.lon,
+      });
+    });
+  });
+
+  it('labels Ancient Nara map points as representative locations, not UNESCO coordinates', () => {
+    const naraLocations = PLACE_LOCATIONS.locations.filter(location => location.id.startsWith('heritage-component:870:'));
+    expect(naraLocations).toHaveLength(8);
+    expect(naraLocations.every(location => location.label === '資產代表位置（非入口）')).toBe(true);
   });
 
   it('identifies every mountain point as a summit representative, not a trailhead', () => {

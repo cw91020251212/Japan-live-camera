@@ -54,6 +54,46 @@ describe('日本百名山實用介紹與相片畫廊',()=>{
     expect(html).toContain('target="_blank" rel="noopener noreferrer"');
   });
 
+  it('documents Fujisan component assets, closed-season risk and visitor resources',()=>{
+    const fuji=records.m072;
+    const text=fuji.highlights.map(item=>item.text).join(' ');
+    expect(text).toContain('25處構成資產');
+    expect(text).toContain('富士山本宮淺間大社');
+    expect(text).toContain('出口池');
+    expect(text).toContain('三保松原');
+    const offSeason=fuji.highlights.find(item=>item.sourceUrl==='https://www.fujisan-climb.jp/en/off-season/');
+    expect(offSeason?.text).toContain('2026年12月25日');
+    expect(offSeason?.text).toContain('五合目');
+    expect(offSeason?.text).toContain('危險');
+    expect(fuji.sources.map(item=>item.url)).toEqual(expect.arrayContaining([
+      'https://whc.unesco.org/en/list/1418/maps/',
+      'https://www.youtube.com/watch?v=KVdNsX5aBXo',
+      'https://www.japan.travel/en/fuji-guide/views-of-fuji/',
+    ]));
+  });
+
+  it('dates volcanic alert levels separately from older trail and road notices',()=>{
+    const aso=records.m097;
+    const asoWarning=aso.highlights.find(item=>item.sourceUrl==='https://www.data.jma.go.jp/vois/data/report/volinfo/VK20261225160000_503.html');
+    expect(asoWarning?.text).toContain('2026年12月25日16:00');
+    expect(asoWarning?.text).toContain('Level 2');
+    expect(asoWarning?.text).toContain('1公里');
+    const asoTrails=aso.highlights.find(item=>item.sourceUrl==='https://www.pref.kumamoto.jp/site/kenhoku/271310.html');
+    expect(asoTrails?.text).toContain('2026年9月2日');
+    expect(asoTrails?.text).toContain('不能視作');
+
+    const kirishima=records.m098;
+    const shinmoedake=kirishima.highlights.find(item=>item.sourceUrl==='https://www.data.jma.go.jp/vois/data/report/volinfo/VK20261225160000_551.html');
+    expect(shinmoedake?.text).toContain('2026年12月25日16:00');
+    expect(shinmoedake?.text).toContain('Level 2');
+    expect(shinmoedake?.text).toContain('2公里');
+    const sulfur=kirishima.highlights.find(item=>item.sourceUrl==='https://www.data.jma.go.jp/vois/data/tokyo/STOCK/activity_info/552.html');
+    expect(sulfur?.text).toContain('Level 1');
+    expect(sulfur?.text).toContain('100米');
+    expect(kirishima.highlights.map(item=>item.text).join(' ')).toContain('2026年12月24日');
+    expect(kirishima.highlights.map(item=>item.text).join(' ')).toContain('2026年10月7日');
+  });
+
   it('把研究文字安全編碼，並拒絕非 HTTPS 的外部來源連結',()=>{
     const html=renderMountainEnrichmentMarkup({
       description:'<script>alert(1)</script>',

@@ -100,6 +100,25 @@ describe('prefecture tourism page with one scoped camera destination', () => {
       .toEqual(countyMedia.map(media => `https://i.ytimg.com/vi/${media.previewVideoId}/hqdefault.jpg`));
   });
 
+  it('renders profile-provided official links and notes as safe tourism resources', () => {
+    sources.profile.mockReturnValue({ ...profile, relatedLinks: [
+      { label: '官方臨時公告', url: 'https://official.example.jp/notice', note: '公告內容。' },
+      { label: '不安全連結', url: 'javascript:alert(1)', note: '不應顯示' },
+      { label: '重複官方指南', url: profile.sourceUrl, note: '不應重複' },
+      { label: '', url: 'https://official.example.jp/empty-label', note: '不應顯示' },
+    ] });
+    mountPrefecture(root, catalog(), tokyo);
+    const notice = root.querySelector<HTMLAnchorElement>('.pf-tourism-item a[href="https://official.example.jp/notice"]');
+    expect(notice?.textContent).toBe('官方臨時公告 ↗');
+    expect(notice?.target).toBe('_blank');
+    expect(notice?.rel).toContain('noopener');
+    expect(notice?.parentElement?.textContent).toContain('公告內容。');
+    expect(root.querySelectorAll('.pf-tourism-item a')).toHaveLength(2);
+    expect(root.textContent).not.toContain('不安全連結');
+    expect(root.textContent).not.toContain('不應重複');
+    expect(root.querySelector('a[href^="javascript:"]')).toBeNull();
+  });
+
   it('keeps Saitama original official destinations and mascot story unique after source additions', async () => {
     const actualProfiles = await vi.importActual<typeof import('../src/prefecture-profiles')>('../src/prefecture-profiles');
     const actualSights = await vi.importActual<typeof import('../src/prefecture-sights')>('../src/prefecture-sights');

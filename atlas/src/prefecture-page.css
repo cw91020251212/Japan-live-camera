@@ -68,6 +68,8 @@
 .pf-page .pf-tourism-links { display: flex; flex-wrap: wrap; gap: 0 1.2rem; list-style: none; padding: 0; margin: 0; }
 .pf-page .pf-tourism-item { min-width: 0; max-width: 100%; }
 .pf-page .pf-guide { display: inline-flex; align-items: center; min-height: 44px; max-width: 100%; font-size: 1rem; line-height: 1.6; }
+.pf-page .pf-related-link { display: inline-flex; align-items: center; min-height: 44px; max-width: 100%; font-size: 1rem; line-height: 1.6; }
+.pf-page .pf-tourism-note { max-width: 48ch; margin: .05rem 0 .45rem; color: var(--pf-muted); font-size: .9rem; line-height: 1.5; }
 .pf-page .pf-sights-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.4rem; margin-top: .8rem; }
 .pf-page .pf-sight { min-width: 0; border-top: 1px solid var(--pf-rule); padding-top: .7rem; }
 .pf-page .pf-sight-name { font: 750 1.2rem/1.5 var(--serif, serif); }

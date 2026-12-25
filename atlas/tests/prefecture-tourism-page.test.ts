@@ -9,7 +9,7 @@ import { PREFECTURES } from '../src/regions';
 const languages = { 'zh-Hant': '繁體中文', en: '英文', ja: '日文' };
 
 describe('real prefecture pages', () => {
-  it.each(PREFECTURES)('$zh links once to its local portal, national guide and scoped camera map', pref => {
+  it.each(PREFECTURES)('$zh links once to its local portal, national guide, approved official sources and scoped camera map', pref => {
     const root = document.createElement('main');
     window.history.replaceState({}, '', `/places/${pref.code}`);
     mountPrefecture(root, { cameras: [], doors: [] }, pref);
@@ -18,7 +18,8 @@ describe('real prefecture pages', () => {
     const sights = getPrefectureSights(pref.code);
     const anchors = Array.from(root.querySelectorAll<HTMLAnchorElement>('a'));
     const guides = Array.from(root.querySelectorAll<HTMLAnchorElement>('.pf-tourism a'));
-    expect(guides.map(a => a.href)).toEqual([site.url, profile.sourceUrl]);
+    const expectedGuides = [site.url, profile.sourceUrl, ...(profile.relatedLinks ?? []).map(link => link.url)];
+    expect(guides.map(a => a.href)).toEqual(expectedGuides.map(url => new URL(url).href));
     expect(guides[0].textContent).toContain(`${pref.zh}觀光官網（${languages[site.language]}）`);
     expect(guides[1].textContent).toContain('日本政府觀光局指南');
     expect(anchors.filter(a => a.href === site.url || a.href === profile.sourceUrl)).toHaveLength(2);

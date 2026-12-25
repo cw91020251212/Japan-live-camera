@@ -9,6 +9,7 @@ const codes = Array.from({length: 47}, (_, i) => String(i + 1).padStart(2, '0'))
 const slugs = 'hokkaido aomori iwate miyagi akita yamagata fukushima ibaraki tochigi gunma saitama chiba tokyo kanagawa niigata toyama ishikawa fukui yamanashi nagano gifu shizuoka aichi mie shiga kyoto osaka hyogo nara wakayama tottori shimane okayama hiroshima yamaguchi tokushima kagawa ehime kochi fukuoka saga nagasaki kumamoto oita miyazaki kagoshima okinawa'.split(' ');
 const editorial = JSON.parse(readFileSync('data/prefecture-profiles.editorial.json', 'utf8')) as {
   code: string; name: string; intro: string; supportTerms: string[];
+  relatedLinks?: {label: string; url: string; note?: string}[];
 }[];
 const existingPhotos = JSON.parse(readFileSync('data/prefecture-profile-photos.json', 'utf8')) as Record<string, {
   url: string; alt: string; credit: string; creditUrl: string; licenseUrl: string; locationEvidence: string; provenance: string;
@@ -31,6 +32,7 @@ describe('JNTO-backed prefecture profiles', () => {
     expect(new Set(profiles.map(item => item.sourceUrl)).size).toBe(47);
     for (const [index, profile] of profiles.entries()) {
       expect(profile.intro).toBe(editorial[index].intro);
+      expect(profile.relatedLinks ?? []).toEqual(editorial[index].relatedLinks ?? []);
       expect(profile.intro.length).toBeGreaterThan(35);
       expect(profile.intro.length).toBeLessThan(160);
       expect(profile.intro.match(/。/g)?.length).toBe(2);
@@ -40,6 +42,23 @@ describe('JNTO-backed prefecture profiles', () => {
       expect(new URL(profile.sourceUrl).pathname.split('/').filter(Boolean).at(-1)).toBe(slugs[index]);
       expect(new URL(profile.sourceUrl).searchParams.get('language')).toBe('tw');
     }
+  });
+
+  it('includes only the approved county resources and returns independent link records', () => {
+    const expected: Record<string, string[]> = {
+      '01': ['知床世界自然遺產', '日本北部繩文史前遺址群', '北海道官方旅遊網站'],
+      '02': ['青森官方觀光PR影片'],
+      '32': ['石見銀山・龍源寺間步通行公告', '石見銀山官方通行管制圖（2026年12月15日）'],
+      '35': ['Motonosumi Shrine（元乃隅神社）參拜公告'],
+      '43': ['熊本城天守開放資訊', '熊本城整體修復公告（2026年8月7日）'],
+    };
+    for (const [code, labels] of Object.entries(expected)) {
+      expect(getPrefectureProfile(code).relatedLinks?.map(link => link.label)).toEqual(labels);
+    }
+
+    const first = getPrefectureProfile('01');
+    first.relatedLinks![0].label = '已修改';
+    expect(getPrefectureProfile('01').relatedLinks?.[0].label).toBe('知床世界自然遺產');
   });
 
   it('preserves successful actual HTTP GET verification, page identity and fact excerpts for each official page', () => {
