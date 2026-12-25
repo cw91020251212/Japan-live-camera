@@ -13,13 +13,91 @@ vi.mock('leaflet',()=>({default:{
   marker:(point:any,options:any)=>{const marker={point,options,handlers:{} as Record<string,(event?:any)=>void>,element:document.createElement('div'),popupContent:'',popupOptions:{},popupOpen:false,on(event:string,fn:()=>void){this.handlers[event]=fn;return this;},bindPopup(content:string,popupOptions:any){this.popupContent=content;this.popupOptions=popupOptions;return this;},openPopup(){this.popupOpen=true;return this;},getElement(){return this.element;},setZIndexOffset:vi.fn()};state.markers.push(marker);return marker;},
   layerGroup:()=>{const layer={layers:[] as any[],clearLayers(){this.layers=[];},addLayer(marker:any){this.layers.push(marker);return this;},addTo(map:any){map.addLayer(this);return this;}};state.markerLayer=layer;return layer;},
 } }));
-import {mountHeritage} from '../src/heritage-map';
+import {heritageOriginalPin,layoutHeritageMarkers,mountHeritage,visibleHeritageLabels} from '../src/heritage-map';
 let root:HTMLElement;
 const select=(css:string,value:string)=>{const el=root.querySelector<HTMLSelectElement>(css)!;el.value=value;el.dispatchEvent(new Event('change'));};
 const popupFor=(marker:any)=>{const popup=document.createElement('div');popup.innerHTML=marker.popupContent;root.querySelector('.wh-map')!.append(popup);return popup;};
 beforeEach(()=>{state.markers=[];history.replaceState({},'','/heritage/');root=document.createElement('main');document.body.append(root);});
 afterEach(()=>{root.remove();vi.restoreAllMocks();});
 describe('nationwide heritage interaction',()=>{
+  it('only subtracts the previous visual offset while Leaflet has retained that transform',()=>{
+    const pin={left:100,top:150,right:132,bottom:182},previous={x:40,y:-20,composed:'base translate(40px, -20px)'};
+    expect(heritageOriginalPin(pin,previous.composed,previous)).toEqual({left:60,top:170,right:92,bottom:202});
+    expect(heritageOriginalPin(pin,'new Leaflet position',previous)).toEqual(pin);
+  });
+  it('keeps the eight overview pins clickable without covering other heritage pins',()=>{
+    const candidates=Array.from({length:8},(_,index)=>({id:String(47+index),selected:false,pin:{left:300,top:200,right:332,bottom:232}}));
+    const obstacles=[{left:300,top:200,right:332,bottom:232},{left:250,top:200,right:282,bottom:232}];
+    const offsets=layoutHeritageMarkers(candidates,obstacles,{left:0,top:0,right:700,bottom:500});
+    const shown=candidates.map(candidate=>{const o=offsets.get(candidate.id)??{x:0,y:0},p=candidate.pin;return {left:p.left+o.x,top:p.top+o.y,right:p.right+o.x,bottom:p.bottom+o.y};});
+    const overlaps=(a:{left:number;right:number;top:number;bottom:number},b:typeof a)=>a.left<b.right&&a.right>b.left&&a.top<b.bottom&&a.bottom>b.top;
+    for(const pin of shown)for(const obstacle of obstacles)expect(overlaps(pin,obstacle)).toBe(false);
+    for(let i=0;i<shown.length;i++)for(let j=i+1;j<shown.length;j++)expect(overlaps(shown[i],shown[j])).toBe(false);
+  });
+  it.each([false,true])('moves the Fujisan summit marker away from an overlapping heritage marker when another marker is selected=%s',selected=>{
+    const pin={left:100,top:100,right:132,bottom:132},candidates=[{id:'37',pin,selected:false},{id:'48',pin:{left:260,top:100,right:292,bottom:132},selected}],obstacles=[{left:100,top:100,right:132,bottom:132}];
+    const offset=layoutHeritageMarkers(candidates,obstacles,{left:0,top:0,right:400,bottom:300}).get('37')??{x:0,y:0};
+    const shown={left:pin.left+offset.x,top:pin.top+offset.y,right:pin.right+offset.x,bottom:pin.bottom+offset.y};
+    expect(shown.left<obstacles[0].right+2&&shown.right>obstacles[0].left-2&&shown.top<obstacles[0].bottom+2&&shown.bottom>obstacles[0].top-2).toBe(false);
+  });
+  it.each(['48','54'])('leaves space for the selected #%s label after the pins fan out',selected=>{
+    const pins=[['47',379.5,260],['48',370.5,249],['49',371.5,249],['50',371.5,248],['51',373.5,248],['52',372.5,248],['53',373.5,247],['54',375.5,246]] as const;
+    const candidates=pins.map(([id,x,y])=>({id,selected:id===selected,pin:{left:x,top:y,right:x+32,bottom:y+32}}));
+    const offsets=layoutHeritageMarkers(candidates);
+    const displayed=candidates.map(candidate=>{const offset=offsets.get(candidate.id)??{x:0,y:0},p=candidate.pin;return {...candidate,pin:{left:p.left+offset.x,top:p.top+offset.y,right:p.right+offset.x,bottom:p.bottom+offset.y},label:{left:0,top:0,right:160,bottom:28}};});
+    expect(visibleHeritageLabels(displayed,{left:90,top:16,right:670,bottom:516},[]).has(selected)).toBe(true);
+  });
+  it.each(['48','54'])('keeps the selected overlapping Oshino Hakkai pin #%s paired with its own label',selected=>{
+    // Screen rectangles measured at the normal component-selection zoom, with official coordinates unchanged.
+    const pins=[['47',379.5,260],['48',370.5,249],['49',371.5,249],['50',371.5,248],['51',373.5,248],['52',372.5,248],['53',373.5,247],['54',375.5,246]] as const;
+    const candidates=pins.map(([id,x,y])=>({id,selected:id===selected,pin:{left:x,top:y,right:x+32,bottom:y+32},label:{left:0,top:0,right:128,bottom:28}}));
+    const before=JSON.stringify(candidates);
+    const positions=visibleHeritageLabels(candidates,{left:90,top:16,right:670,bottom:516},[]);
+    expect(positions.has(selected)).toBe(true);
+    expect(positions.has(selected==='48'?'54':'48')).toBe(false);
+    expect(JSON.stringify(candidates)).toBe(before);
+  });
+  it('hides names from every colliding pin when no pin is selected',()=>{
+    const pins=[['47',379.5,260],['48',370.5,249],['49',371.5,249],['50',371.5,248],['51',373.5,248],['52',372.5,248],['53',373.5,247],['54',375.5,246]] as const;
+    const candidates=pins.map(([id,x,y])=>({id,selected:false,pin:{left:x,top:y,right:x+32,bottom:y+32},label:{left:0,top:0,right:128,bottom:28}}));
+    expect(visibleHeritageLabels(candidates,{left:90,top:16,right:670,bottom:516},[]).size).toBe(0);
+  });
+  it('identifies the selected #48 marker by its exact name in the map readout',()=>{
+    mountHeritage(root,new URLSearchParams(),HERITAGE_DATA);
+    const marker=state.markers.find(item=>item.options.title.startsWith('#48 ·'))!;
+    marker.handlers.click();
+    expect(marker.element.classList.contains('is-selected')).toBe(true);
+    expect(root.querySelector('.wh-marker-readout-label')?.textContent).toContain('#48 · 富士山：信仰與藝術之源 · 忍野八海：御釜池');
+  });
+  it('visually fans out the eight overlapping Oshino pins without changing coordinates or marker count',()=>{
+    mountHeritage(root,new URLSearchParams(),HERITAGE_DATA);
+    const measured=new Map([['47',[379.5,260]],['48',[370.5,249]],['49',[371.5,249]],['50',[371.5,248]],['51',[373.5,248]],['52',[372.5,248]],['53',[373.5,247]],['54',[375.5,246]]] as const);
+    const candidates=state.markers.filter(marker=>measured.has(marker.options.title.match(/^#(\d+)/)?.[1]??'')).map(marker=>{
+      const id=marker.options.title.match(/^#(\d+)/)![1],[left,top]=measured.get(id)!;
+      return {id,selected:id==='48',point:marker.point,pin:{left,top,right:left+32,bottom:top+32}};
+    });
+    expect(candidates).toHaveLength(8);
+    const original=candidates.map(({id,point})=>[id,[...point]]);
+    const offsets=layoutHeritageMarkers(candidates);
+    const shown=candidates.map(candidate=>{
+      const offset=offsets.get(candidate.id)??{x:0,y:0};
+      return {id:candidate.id,left:candidate.pin.left+offset.x,top:candidate.pin.top+offset.y,right:candidate.pin.right+offset.x,bottom:candidate.pin.bottom+offset.y};
+    });
+    for(let i=0;i<shown.length;i++)for(let j=i+1;j<shown.length;j++){
+      const a=shown[i],b=shown[j];
+      expect(a.left<b.right-2&&a.right>b.left+2&&a.top<b.bottom-2&&a.bottom>b.top+2,`${a.id} overlaps ${b.id}`).toBe(false);
+    }
+    expect(offsets.get('48')).toEqual({x:0,y:0});
+    expect(candidates.map(({id,point})=>[id,[...point]])).toEqual(original);
+    expect(state.markerLayer.layers).toHaveLength(89);
+    const oshino=state.markers.filter(marker=>marker.options.title.includes('忍野八海：'));
+    expect(oshino).toHaveLength(8);
+    expect(oshino.every(marker=>marker.options.icon.html.includes('wh-marker-leader'))).toBe(true);
+    const summit=state.markers.find(marker=>marker.options.title.startsWith('#37 ·'))!;
+    expect(summit.options.icon.html).toContain('class="wh-marker-leader"');
+    expect(state.markers.filter(marker=>!marker.options.title.includes('忍野八海：')&&!marker.options.title.startsWith('#37 ·')).every(marker=>!marker.options.icon.html.includes('wh-marker-leader'))).toBe(true);
+  });
+
   it('gives every verified component a marker and a list button with cultural/natural distinction',()=>{
     mountHeritage(root,new URLSearchParams(),fixture);
     expect(root.querySelectorAll('.wh-site-select')).toHaveLength(3);
@@ -36,7 +114,8 @@ describe('nationwide heritage interaction',()=>{
   it('starts with optional filters collapsed, only the two-kind legend, and no empty detail card',()=>{
     mountHeritage(root,new URLSearchParams(),fixture);
     expect(root.querySelector<HTMLDetailsElement>('.wh-filter-panel')?.open).toBe(false);
-    expect(root.querySelector('#wh-map-help')?.textContent).toBe('● 文化遺產 ● 自然遺產');
+    expect(root.querySelector('#wh-map-help')?.textContent).toContain('● 文化遺產 ● 自然遺產');
+    expect(root.querySelector('#wh-map-help')?.textContent).toContain('定位仍使用原座標');
     expect(root.querySelector<HTMLElement>('.wh-selection')?.hidden).toBe(true);
     expect(root.querySelector('.wh-selection')?.textContent).toBe('');
   });
@@ -89,12 +168,12 @@ describe('nationwide heritage interaction',()=>{
     expect(state.map.setView).toHaveBeenLastCalledWith(member.point,11,{animate:false});
     expect(new URLSearchParams(location.search).get('pref')).toBe('22');
   });
-  it('keeps all 67 real pins and immediately selects each precise Nara component on arrival',()=>{
+  it('keeps all 89 real pins and immediately selects each precise Nara component on arrival',()=>{
     for(const id of ['660','870','1757']){
       const site=HERITAGE_DATA.sites.find(site=>site.id===id)!;
       site.places.forEach((place,index)=>{
         mountHeritage(root,new URLSearchParams(`site=${id}&pref=29&place=${index}`),HERITAGE_DATA);
-        expect(state.markerLayer.layers).toHaveLength(67);
+        expect(state.markerLayer.layers).toHaveLength(89);
         const active=state.markerLayer.layers.filter((marker:any)=>marker.element.classList.contains('is-selected'));
         expect(active).toHaveLength(1);expect(active[0].point).toEqual([place.lat,place.lon]);
         expect(state.map.setView).toHaveBeenLastCalledWith([place.lat,place.lon],11,{animate:false});
@@ -103,13 +182,49 @@ describe('nationwide heritage interaction',()=>{
       });
     }
   });
-  it('aligns Hagi marker #41, its title and licensed photo with the selected representative location',()=>{
+  it('renders all 25 UNESCO Fujisan components and a summit marker at the official coordinate',()=>{
+    const expected=[
+      {code:'22',label:'富士山上部區域（山頂代表點）',lat:35.3608305556,lon:138.7274972222,alsoCodes:['19']},
+      {code:'22',label:'山宮淺間神社',lat:35.2711083333,lon:138.6369416667},
+      {code:'22',label:'村山淺間神社',lat:35.2613888889,lon:138.6663888889},
+      {code:'22',label:'須山淺間神社',lat:35.2544416667,lon:138.8488888889},
+      {code:'22',label:'富士淺間神社（須走淺間神社）',lat:35.3625,lon:138.8633305556},
+      {code:'19',label:'富士御室淺間神社',lat:35.5105555556,lon:138.7458305556},
+      {code:'19',label:'御師住宅（舊外川家）',lat:35.4799972222,lon:138.7958305556},
+      {code:'19',label:'御師住宅（小佐野家）',lat:35.4761083333,lon:138.7938888889},
+      {code:'19',label:'山中湖',lat:35.4211083333,lon:138.8755555556},
+      {code:'19',label:'河口湖',lat:35.5130555556,lon:138.7466666667},
+      {code:'19',label:'忍野八海：出口池',lat:35.4536083333,lon:138.8366666667},
+      {code:'19',label:'忍野八海：御釜池',lat:35.4594416667,lon:138.8305555556},
+      {code:'19',label:'忍野八海：底抜池',lat:35.4594416667,lon:138.8313888889},
+      {code:'19',label:'忍野八海：銚子池',lat:35.4599972222,lon:138.8316666667},
+      {code:'19',label:'忍野八海：湧池',lat:35.4599972222,lon:138.8327777778},
+      {code:'19',label:'忍野八海：濁池',lat:35.4602777778,lon:138.8325},
+      {code:'19',label:'忍野八海：鏡池',lat:35.4608305556,lon:138.8330555556},
+      {code:'19',label:'忍野八海：菖蒲池',lat:35.4613888889,lon:138.8341666667},
+      {code:'19',label:'船津熔岩樹型',lat:35.4527777778,lon:138.7541666667},
+      {code:'19',label:'吉田熔岩樹型',lat:35.4472194444,lon:138.7594416667},
+      {code:'22',label:'人穴富士講遺跡',lat:35.3616666667,lon:138.5913888889},
+      {code:'22',label:'白糸瀑布',lat:35.3130555556,lon:138.5872194444},
+    ];
+    const fuji=HERITAGE_DATA.sites.find(site=>site.id==='1418')!;
+    expect(fuji.places).toHaveLength(25);
+    expect(fuji.places.slice(3)).toMatchObject(expected);
+    const summit=fuji.places.find(place=>place.label==='富士山上部區域（山頂代表點）')!;
+    mountHeritage(root,new URLSearchParams(`site=1418&pref=22&place=${fuji.places.indexOf(summit)}`),HERITAGE_DATA);
+    expect(state.markerLayer.layers).toHaveLength(89);
+    const marker=state.markers.find(item=>item.options.title.includes(summit.label))!;
+    expect(marker.options.title).toContain('#37');
+    expect(marker.point).toEqual([35.3608305556,138.7274972222]);
+    expect(root.querySelector('.wh-selected-place')?.textContent).toContain(summit.label);
+  });
+  it('aligns Hagi marker #63, its title and licensed photo with the selected representative location',()=>{
     const site=HERITAGE_DATA.sites.find(item=>item.id==='1484')!,index=site.places.findIndex(place=>place.label==='萩反射爐'),place=site.places[index];
     expect(index).toBeGreaterThanOrEqual(0);
     expect(place).toMatchObject({code:'35',lat:34.42815278,lon:131.41829722});
     mountHeritage(root,new URLSearchParams(`site=1484&pref=35&place=${index}`),HERITAGE_DATA);
     const marker=state.markers.find(item=>item.options.title.includes('萩反射爐'))!;
-    expect(marker.options.title).toContain('#41');expect(marker.point).toEqual([place.lat,place.lon]);
+    expect(marker.options.title).toContain('#63');expect(marker.point).toEqual([place.lat,place.lon]);
     expect(marker.popupContent).toContain('<h3>萩反射爐</h3>');
     expect(marker.popupContent).toContain('明治日本工業革命遺產');
     expect(marker.popupContent).toContain('heritage-1484-hagi-01.jpg');
@@ -117,7 +232,7 @@ describe('nationwide heritage interaction',()=>{
     expect(root.querySelector('.wh-selected-place')?.textContent).toContain('萩反射爐');
     expect(root.querySelector('.wh-marker-readout-label')?.textContent).toContain(`${place.lat.toFixed(5)}, ${place.lon.toFixed(5)}`);
     const article=root.querySelector<HTMLElement>('.wh-detail')!;
-    expect(article.querySelector('.wh-detail-title')?.textContent).toBe('#41 · 萩反射爐');
+    expect(article.querySelector('.wh-detail-title')?.textContent).toBe('#63 · 萩反射爐');
     expect(article.querySelector('.wh-selected-property')?.textContent).toBe('所屬世界遺產：明治日本工業革命遺產');
     const image=article.querySelector<HTMLImageElement>('.wh-photo img')!;
     expect(image.getAttribute('src')).toContain('/photos/heritage-1484-hagi-01.jpg');
@@ -134,12 +249,12 @@ describe('nationwide heritage interaction',()=>{
     expect(selectedRow?.textContent).toContain('萩反射爐');
     expect(selectedRow?.querySelector('.wh-place-coordinates')?.textContent).toContain(`${place.lat.toFixed(5)}, ${place.lon.toFixed(5)}`);
   });
-  it('moves heritage-map #39, #40, #41 and #46 to the Japanese Wikipedia primary coordinates',()=>{
+  it('moves heritage-map #61, #62, #63 and #68 to the Japanese Wikipedia primary coordinates',()=>{
     const expected=[
-      {number:'#39',code:'03',label:'橋野鐵礦山',lat:39.34386111,lon:141.68241667,locationId:'heritage-component:1484:1',wiki:'https://ja.wikipedia.org/wiki/橋野高炉跡'},
-      {number:'#40',code:'22',label:'韮山反射爐',lat:35.03936111,lon:138.96202778,locationId:'heritage-component:1484:2',wiki:'https://ja.wikipedia.org/wiki/韮山反射炉'},
-      {number:'#41',code:'35',label:'萩反射爐',lat:34.42815278,lon:131.41829722,locationId:'heritage-component:1484:3',wiki:'https://ja.wikipedia.org/wiki/萩反射炉'},
-      {number:'#46',code:'46',label:'舊集成館',lat:31.61722222,lon:130.57694444,locationId:'heritage-component:1484:8',wiki:'https://ja.wikipedia.org/wiki/仙巌園'},
+      {number:'#61',code:'03',label:'橋野鐵礦山',lat:39.34386111,lon:141.68241667,locationId:'heritage-component:1484:1',wiki:'https://ja.wikipedia.org/wiki/橋野高炉跡'},
+      {number:'#62',code:'22',label:'韮山反射爐',lat:35.03936111,lon:138.96202778,locationId:'heritage-component:1484:2',wiki:'https://ja.wikipedia.org/wiki/韮山反射炉'},
+      {number:'#63',code:'35',label:'萩反射爐',lat:34.42815278,lon:131.41829722,locationId:'heritage-component:1484:3',wiki:'https://ja.wikipedia.org/wiki/萩反射炉'},
+      {number:'#68',code:'46',label:'舊集成館',lat:31.61722222,lon:130.57694444,locationId:'heritage-component:1484:8',wiki:'https://ja.wikipedia.org/wiki/仙巌園'},
     ];
     const unchanged=[
       {code:'40',label:'官營八幡製鐵所',lat:33.8666666667,lon:130.8},
@@ -192,13 +307,13 @@ describe('nationwide heritage interaction',()=>{
   });
   it('gives verified Meiji components their own photos and keeps the Hashima photo as the site overview',()=>{
     const replacements=[
-      {number:'#39',label:'橋野鐵礦山',lat:39.34386111,lon:141.68241667,file:'heritage-1484-hashino-01.jpg',source:'File:Hashino-sanbankouroato.jpg',credit:'照片：橋野鐵礦山高爐遺構'},
-      {number:'#40',label:'韮山反射爐',lat:35.03936111,lon:138.96202778,file:'heritage-1484-nirayama-01.jpg',source:'File:Nirayama_Reverberatory_Furnaces.jpg',credit:'照片：韮山反射爐'},
-      {number:'#42',label:'官營八幡製鐵所',lat:33.8666666667,lon:130.8,file:'heritage-1484-yawata-01.jpg',source:'File:%E5%85%AB%E5%B9%A1%E8%A3%BD%E9%90%B5%E6%89%80_%E4%BF%AE%E7%B9%95%E5%B7%A5%E5%A0%B4.jpg',credit:'照片：官營八幡製鐵所修繕工場'},
-      {number:'#43',label:'三重津海軍所跡',lat:33.2,lon:130.3333333333,file:'heritage-1484-mietsu-01.jpg',source:'File:Mietsu_Naval_Dock_view_central.jpg',credit:'照片：三重津海軍所跡'},
-      {number:'#44',label:'舊哥拉巴住宅',lat:32.7333333333,lon:129.8666666667,file:'heritage-1484-glover-01.jpg',source:'File:Inside_of_former_Glover_house_-_panoramio.jpg',credit:'照片：舊哥拉巴住宅客用寢室'},
-      {number:'#45',label:'三角西港',lat:32.6166666667,lon:130.45,file:'heritage-1484-misumi-01.jpg',source:'File:Misumi-west_port_1.jpg',credit:'照片：三角西港'},
-      {number:'#46',label:'舊集成館',lat:31.61722222,lon:130.57694444,file:'heritage-1484-shuseikan-01.jpg',source:'File:Shoko_Shuseikan.jpg',credit:'照片：尚古集成館'},
+      {number:'#61',label:'橋野鐵礦山',lat:39.34386111,lon:141.68241667,file:'heritage-1484-hashino-01.jpg',source:'File:Hashino-sanbankouroato.jpg',credit:'照片：橋野鐵礦山高爐遺構'},
+      {number:'#62',label:'韮山反射爐',lat:35.03936111,lon:138.96202778,file:'heritage-1484-nirayama-01.jpg',source:'File:Nirayama_Reverberatory_Furnaces.jpg',credit:'照片：韮山反射爐'},
+      {number:'#64',label:'官營八幡製鐵所',lat:33.8666666667,lon:130.8,file:'heritage-1484-yawata-01.jpg',source:'File:%E5%85%AB%E5%B9%A1%E8%A3%BD%E9%90%B5%E6%89%80_%E4%BF%AE%E7%B9%95%E5%B7%A5%E5%A0%B4.jpg',credit:'照片：官營八幡製鐵所修繕工場'},
+      {number:'#65',label:'三重津海軍所跡',lat:33.2,lon:130.3333333333,file:'heritage-1484-mietsu-01.jpg',source:'File:Mietsu_Naval_Dock_view_central.jpg',credit:'照片：三重津海軍所跡'},
+      {number:'#66',label:'舊哥拉巴住宅',lat:32.7333333333,lon:129.8666666667,file:'heritage-1484-glover-01.jpg',source:'File:Inside_of_former_Glover_house_-_panoramio.jpg',credit:'照片：舊哥拉巴住宅客用寢室'},
+      {number:'#67',label:'三角西港',lat:32.6166666667,lon:130.45,file:'heritage-1484-misumi-01.jpg',source:'File:Misumi-west_port_1.jpg',credit:'照片：三角西港'},
+      {number:'#68',label:'舊集成館',lat:31.61722222,lon:130.57694444,file:'heritage-1484-shuseikan-01.jpg',source:'File:Shoko_Shuseikan.jpg',credit:'照片：尚古集成館'},
     ];
     const site=HERITAGE_DATA.sites.find(item=>item.id==='1484')!;
     const rawSite=(heritageRaw.sites as {id:string;places:{label:string;lat:number;lon:number;photo?:{url:string;sourceUrl:string;creditLine?:string}}[]}[]).find(item=>item.id==='1484')!;
@@ -233,7 +348,7 @@ describe('nationwide heritage interaction',()=>{
   it('pairs every real map pin number with its named component in the side directory',()=>{
     mountHeritage(root,new URLSearchParams(),HERITAGE_DATA);
     const rows=Array.from(root.querySelectorAll<HTMLButtonElement>('.wh-place-select'));
-    expect(rows).toHaveLength(67);expect(state.markerLayer.layers).toHaveLength(67);
+    expect(rows).toHaveLength(89);expect(state.markerLayer.layers).toHaveLength(89);
     const numbers=new Set<string>();
     for(const row of rows){
       const site=HERITAGE_DATA.sites.find(item=>item.id===row.dataset.site)!,index=Number(row.dataset.place),place=site.places[index];
@@ -243,20 +358,22 @@ describe('nationwide heritage interaction',()=>{
       expect(marker?.options.title.startsWith(`${number} · ${site.zh} · `)).toBe(true);
       expect(row.textContent).toContain(place.label);
     }
-    expect(numbers.size).toBe(67);
+    expect(numbers.size).toBe(89);
   });
   it('places the component name beside its stable number on the same fixed-coordinate marker',()=>{
     mountHeritage(root,new URLSearchParams(),HERITAGE_DATA);
     const marker=state.markerLayer.layers.find((item:any)=>item.options.title.includes('三保松原'))!;
+    const summit=state.markerLayer.layers.find((item:any)=>item.options.title.startsWith('#37 ·'))!;
     const site=HERITAGE_DATA.sites.find(item=>item.id==='1418')!,place=site.places.find(item=>item.label==='三保松原')!;
     expect(marker.options.icon.html).toContain(`class="wh-place-label" aria-hidden="true">${place.label}</span>`);
+    expect(summit.options.icon.html).toContain('class="wh-marker-leader"');
     expect(marker.options.icon.html).toContain('aria-hidden="true">');
     expect(marker.options.icon.iconSize).toEqual([32,32]);expect(marker.options.icon.iconAnchor).toEqual([16,16]);
     expect(state.map.on).toHaveBeenCalledWith('zoomend moveend',expect.any(Function));
   });
   it.each([
     ['1193','知床已登錄陸海域','#28','click',false],
-    ['1574','西表島已登錄森林區','#54','Enter',true],
+    ['1574','西表島已登錄森林區','#76','Enter',true],
   ] as const)('uses a two-step numbered summary and returns to the same natural-heritage pin for %s',(id,label,number,input,fullscreen)=>{
     vi.spyOn(window,'scrollTo').mockImplementation(()=>undefined);
     mountHeritage(root,new URLSearchParams(),HERITAGE_DATA);

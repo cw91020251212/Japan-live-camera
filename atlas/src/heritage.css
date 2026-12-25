@@ -98,3 +98,10 @@ body.wh-detail-open{overflow:hidden!important;overscroll-behavior:none}
   .wh-map-scroll-rail-right{right:0}
   .wh-map-frame.is-fullscreen .wh-map-scroll-rail{display:none}
 }
+
+/* Spread coincident heritage markers on screen while thin leaders preserve their true map anchors. */
+.wh-map .wh-marker-leader{position:absolute;z-index:0;display:block;overflow:visible;pointer-events:none}
+.wh-map .wh-marker-leader-outline{stroke:#fff;stroke-width:4;stroke-linecap:round;opacity:.9}
+.wh-map .wh-marker-leader-stroke{stroke:#314a3f;stroke-width:1.5;stroke-linecap:round;opacity:.9}
+.wh-map .wh-marker>span{position:relative;z-index:1}
+.wh-map .wh-marker:focus-visible{z-index:1200!important}

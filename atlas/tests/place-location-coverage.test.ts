@@ -36,7 +36,7 @@ describe('full site location coverage', () => {
   it('has one sourced, named location record for every browsable destination', () => {
     const expected = expectedPlaces();
     const actual = PLACE_LOCATIONS.locations;
-    expect(expected.size).toBe(506);
+    expect(expected.size).toBe(528);
     expect(actual).toHaveLength(expected.size);
     expect(new Set(actual.map(location => location.id)).size).toBe(expected.size);
     expect(new Map(actual.map(location => [location.id, location.name]))).toEqual(expected);
@@ -45,6 +45,22 @@ describe('full site location coverage', () => {
       expect(location.sources.length).toBeGreaterThan(0);
       expect(location.sources.every(source => source.url.startsWith('https://'))).toBe(true);
       expect(Boolean(location.address) || Boolean(location.mapQuery) || (Number.isFinite(location.latitude) && Number.isFinite(location.longitude))).toBe(true);
+    }
+  });
+
+  it('credits UNESCO data changes and ShareAlike for every added Fujisan location', () => {
+    const fujiLocations = PLACE_LOCATIONS.locations.filter(location => {
+      const index = Number(location.id.split(':').at(-1));
+      return location.id.startsWith('heritage-component:1418:') && index >= 4 && index <= 25;
+    });
+    expect(fujiLocations).toHaveLength(22);
+    for (const location of fujiLocations) {
+      const attribution = location.sources.find(source => source.url === 'https://creativecommons.org/licenses/by-sa/4.0/');
+      expect(attribution?.label).toContain('UNESCO');
+      expect(attribution?.label).toContain('繁體中文');
+      expect(attribution?.label).toContain('DMS');
+      expect(attribution?.label).toContain('十進位');
+      expect(attribution?.label).toContain('相同方式分享');
     }
   });
 

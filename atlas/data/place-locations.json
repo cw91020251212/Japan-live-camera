@@ -8794,6 +8794,666 @@
           "url": "https://creativecommons.org/licenses/by-sa/4.0/"
         }
       ]
+    },
+    {
+      "id": "heritage-component:1418:4",
+      "name": "富士山上部區域（山頂代表點）",
+      "kind": "representative",
+      "label": "UNESCO官方構成資產座標（代表點，非入口）",
+      "latitude": 35.3608305556,
+      "longitude": 138.7274972222,
+      "sources": [
+        {
+          "label": "UNESCO官方世界遺產名錄",
+          "url": "https://whc.unesco.org/en/list/1418/"
+        },
+        {
+          "label": "UNESCO富士山構成資產官方地圖（名稱與座標）",
+          "url": "https://whc.unesco.org/en/list/1418/maps/"
+        },
+        {
+          "label": "UNESCO官方構成地點GeoJSON（CC BY-SA 4.0）",
+          "url": "https://data.unesco.org/api/explore/v2.1/catalog/datasets/whc001/exports/geojson/?lang=en&timezone=UTC"
+        },
+        {
+          "label": "UNESCO GeoJSON資料集與授權說明",
+          "url": "https://data.unesco.org/explore/assets/whc001/export/"
+        },
+        {
+          "label": "資料：UNESCO；名稱譯為繁體中文、DMS座標轉為十進位；改編資料以CC BY-SA 4.0相同方式分享",
+          "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
+    },
+    {
+      "id": "heritage-component:1418:5",
+      "name": "山宮淺間神社",
+      "kind": "representative",
+      "label": "UNESCO官方構成資產座標（代表點，非入口）",
+      "latitude": 35.2711083333,
+      "longitude": 138.6369416667,
+      "sources": [
+        {
+          "label": "UNESCO官方世界遺產名錄",
+          "url": "https://whc.unesco.org/en/list/1418/"
+        },
+        {
+          "label": "UNESCO富士山構成資產官方地圖（名稱與座標）",
+          "url": "https://whc.unesco.org/en/list/1418/maps/"
+        },
+        {
+          "label": "UNESCO官方構成地點GeoJSON（CC BY-SA 4.0）",
+          "url": "https://data.unesco.org/api/explore/v2.1/catalog/datasets/whc001/exports/geojson/?lang=en&timezone=UTC"
+        },
+        {
+          "label": "UNESCO GeoJSON資料集與授權說明",
+          "url": "https://data.unesco.org/explore/assets/whc001/export/"
+        },
+        {
+          "label": "資料：UNESCO；名稱譯為繁體中文、DMS座標轉為十進位；改編資料以CC BY-SA 4.0相同方式分享",
+          "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
+    },
+    {
+      "id": "heritage-component:1418:6",
+      "name": "村山淺間神社",
+      "kind": "representative",
+      "label": "UNESCO官方構成資產座標（代表點，非入口）",
+      "latitude": 35.2613888889,
+      "longitude": 138.6663888889,
+      "sources": [
+        {
+          "label": "UNESCO官方世界遺產名錄",
+          "url": "https://whc.unesco.org/en/list/1418/"
+        },
+        {
+          "label": "UNESCO富士山構成資產官方地圖（名稱與座標）",
+          "url": "https://whc.unesco.org/en/list/1418/maps/"
+        },
+        {
+          "label": "UNESCO官方構成地點GeoJSON（CC BY-SA 4.0）",
+          "url": "https://data.unesco.org/api/explore/v2.1/catalog/datasets/whc001/exports/geojson/?lang=en&timezone=UTC"
+        },
+        {
+          "label": "UNESCO GeoJSON資料集與授權說明",
+          "url": "https://data.unesco.org/explore/assets/whc001/export/"
+        },
+        {
+          "label": "資料：UNESCO；名稱譯為繁體中文、DMS座標轉為十進位；改編資料以CC BY-SA 4.0相同方式分享",
+          "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
+    },
+    {
+      "id": "heritage-component:1418:7",
+      "name": "須山淺間神社",
+      "kind": "representative",
+      "label": "UNESCO官方構成資產座標（代表點，非入口）",
+      "latitude": 35.2544416667,
+      "longitude": 138.8488888889,
+      "sources": [
+        {
+          "label": "UNESCO官方世界遺產名錄",
+          "url": "https://whc.unesco.org/en/list/1418/"
+        },
+        {
+          "label": "UNESCO富士山構成資產官方地圖（名稱與座標）",
+          "url": "https://whc.unesco.org/en/list/1418/maps/"
+        },
+        {
+          "label": "UNESCO官方構成地點GeoJSON（CC BY-SA 4.0）",
+          "url": "https://data.unesco.org/api/explore/v2.1/catalog/datasets/whc001/exports/geojson/?lang=en&timezone=UTC"
+        },
+        {
+          "label": "UNESCO GeoJSON資料集與授權說明",
+          "url": "https://data.unesco.org/explore/assets/whc001/export/"
+        },
+        {
+          "label": "資料：UNESCO；名稱譯為繁體中文、DMS座標轉為十進位；改編資料以CC BY-SA 4.0相同方式分享",
+          "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
+    },
+    {
+      "id": "heritage-component:1418:8",
+      "name": "富士淺間神社（須走淺間神社）",
+      "kind": "representative",
+      "label": "UNESCO官方構成資產座標（代表點，非入口）",
+      "latitude": 35.3625,
+      "longitude": 138.8633305556,
+      "sources": [
+        {
+          "label": "UNESCO官方世界遺產名錄",
+          "url": "https://whc.unesco.org/en/list/1418/"
+        },
+        {
+          "label": "UNESCO富士山構成資產官方地圖（名稱與座標）",
+          "url": "https://whc.unesco.org/en/list/1418/maps/"
+        },
+        {
+          "label": "UNESCO官方構成地點GeoJSON（CC BY-SA 4.0）",
+          "url": "https://data.unesco.org/api/explore/v2.1/catalog/datasets/whc001/exports/geojson/?lang=en&timezone=UTC"
+        },
+        {
+          "label": "UNESCO GeoJSON資料集與授權說明",
+          "url": "https://data.unesco.org/explore/assets/whc001/export/"
+        },
+        {
+          "label": "資料：UNESCO；名稱譯為繁體中文、DMS座標轉為十進位；改編資料以CC BY-SA 4.0相同方式分享",
+          "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
+    },
+    {
+      "id": "heritage-component:1418:9",
+      "name": "富士御室淺間神社",
+      "kind": "representative",
+      "label": "UNESCO官方構成資產座標（代表點，非入口）",
+      "latitude": 35.5105555556,
+      "longitude": 138.7458305556,
+      "sources": [
+        {
+          "label": "UNESCO官方世界遺產名錄",
+          "url": "https://whc.unesco.org/en/list/1418/"
+        },
+        {
+          "label": "UNESCO富士山構成資產官方地圖（名稱與座標）",
+          "url": "https://whc.unesco.org/en/list/1418/maps/"
+        },
+        {
+          "label": "UNESCO官方構成地點GeoJSON（CC BY-SA 4.0）",
+          "url": "https://data.unesco.org/api/explore/v2.1/catalog/datasets/whc001/exports/geojson/?lang=en&timezone=UTC"
+        },
+        {
+          "label": "UNESCO GeoJSON資料集與授權說明",
+          "url": "https://data.unesco.org/explore/assets/whc001/export/"
+        },
+        {
+          "label": "資料：UNESCO；名稱譯為繁體中文、DMS座標轉為十進位；改編資料以CC BY-SA 4.0相同方式分享",
+          "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
+    },
+    {
+      "id": "heritage-component:1418:10",
+      "name": "御師住宅（舊外川家）",
+      "kind": "representative",
+      "label": "UNESCO官方構成資產座標（代表點，非入口）",
+      "latitude": 35.4799972222,
+      "longitude": 138.7958305556,
+      "sources": [
+        {
+          "label": "UNESCO官方世界遺產名錄",
+          "url": "https://whc.unesco.org/en/list/1418/"
+        },
+        {
+          "label": "UNESCO富士山構成資產官方地圖（名稱與座標）",
+          "url": "https://whc.unesco.org/en/list/1418/maps/"
+        },
+        {
+          "label": "UNESCO官方構成地點GeoJSON（CC BY-SA 4.0）",
+          "url": "https://data.unesco.org/api/explore/v2.1/catalog/datasets/whc001/exports/geojson/?lang=en&timezone=UTC"
+        },
+        {
+          "label": "UNESCO GeoJSON資料集與授權說明",
+          "url": "https://data.unesco.org/explore/assets/whc001/export/"
+        },
+        {
+          "label": "資料：UNESCO；名稱譯為繁體中文、DMS座標轉為十進位；改編資料以CC BY-SA 4.0相同方式分享",
+          "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
+    },
+    {
+      "id": "heritage-component:1418:11",
+      "name": "御師住宅（小佐野家）",
+      "kind": "representative",
+      "label": "UNESCO官方構成資產座標（代表點，非入口）",
+      "latitude": 35.4761083333,
+      "longitude": 138.7938888889,
+      "sources": [
+        {
+          "label": "UNESCO官方世界遺產名錄",
+          "url": "https://whc.unesco.org/en/list/1418/"
+        },
+        {
+          "label": "UNESCO富士山構成資產官方地圖（名稱與座標）",
+          "url": "https://whc.unesco.org/en/list/1418/maps/"
+        },
+        {
+          "label": "UNESCO官方構成地點GeoJSON（CC BY-SA 4.0）",
+          "url": "https://data.unesco.org/api/explore/v2.1/catalog/datasets/whc001/exports/geojson/?lang=en&timezone=UTC"
+        },
+        {
+          "label": "UNESCO GeoJSON資料集與授權說明",
+          "url": "https://data.unesco.org/explore/assets/whc001/export/"
+        },
+        {
+          "label": "資料：UNESCO；名稱譯為繁體中文、DMS座標轉為十進位；改編資料以CC BY-SA 4.0相同方式分享",
+          "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
+    },
+    {
+      "id": "heritage-component:1418:12",
+      "name": "山中湖",
+      "kind": "representative",
+      "label": "UNESCO官方構成資產座標（代表點，非入口）",
+      "latitude": 35.4211083333,
+      "longitude": 138.8755555556,
+      "sources": [
+        {
+          "label": "UNESCO官方世界遺產名錄",
+          "url": "https://whc.unesco.org/en/list/1418/"
+        },
+        {
+          "label": "UNESCO富士山構成資產官方地圖（名稱與座標）",
+          "url": "https://whc.unesco.org/en/list/1418/maps/"
+        },
+        {
+          "label": "UNESCO官方構成地點GeoJSON（CC BY-SA 4.0）",
+          "url": "https://data.unesco.org/api/explore/v2.1/catalog/datasets/whc001/exports/geojson/?lang=en&timezone=UTC"
+        },
+        {
+          "label": "UNESCO GeoJSON資料集與授權說明",
+          "url": "https://data.unesco.org/explore/assets/whc001/export/"
+        },
+        {
+          "label": "資料：UNESCO；名稱譯為繁體中文、DMS座標轉為十進位；改編資料以CC BY-SA 4.0相同方式分享",
+          "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
+    },
+    {
+      "id": "heritage-component:1418:13",
+      "name": "河口湖",
+      "kind": "representative",
+      "label": "UNESCO官方構成資產座標（代表點，非入口）",
+      "latitude": 35.5130555556,
+      "longitude": 138.7466666667,
+      "sources": [
+        {
+          "label": "UNESCO官方世界遺產名錄",
+          "url": "https://whc.unesco.org/en/list/1418/"
+        },
+        {
+          "label": "UNESCO富士山構成資產官方地圖（名稱與座標）",
+          "url": "https://whc.unesco.org/en/list/1418/maps/"
+        },
+        {
+          "label": "UNESCO官方構成地點GeoJSON（CC BY-SA 4.0）",
+          "url": "https://data.unesco.org/api/explore/v2.1/catalog/datasets/whc001/exports/geojson/?lang=en&timezone=UTC"
+        },
+        {
+          "label": "UNESCO GeoJSON資料集與授權說明",
+          "url": "https://data.unesco.org/explore/assets/whc001/export/"
+        },
+        {
+          "label": "資料：UNESCO；名稱譯為繁體中文、DMS座標轉為十進位；改編資料以CC BY-SA 4.0相同方式分享",
+          "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
+    },
+    {
+      "id": "heritage-component:1418:14",
+      "name": "忍野八海：出口池",
+      "kind": "representative",
+      "label": "UNESCO官方構成資產座標（代表點，非入口）",
+      "latitude": 35.4536083333,
+      "longitude": 138.8366666667,
+      "sources": [
+        {
+          "label": "UNESCO官方世界遺產名錄",
+          "url": "https://whc.unesco.org/en/list/1418/"
+        },
+        {
+          "label": "UNESCO富士山構成資產官方地圖（名稱與座標）",
+          "url": "https://whc.unesco.org/en/list/1418/maps/"
+        },
+        {
+          "label": "UNESCO官方構成地點GeoJSON（CC BY-SA 4.0）",
+          "url": "https://data.unesco.org/api/explore/v2.1/catalog/datasets/whc001/exports/geojson/?lang=en&timezone=UTC"
+        },
+        {
+          "label": "UNESCO GeoJSON資料集與授權說明",
+          "url": "https://data.unesco.org/explore/assets/whc001/export/"
+        },
+        {
+          "label": "資料：UNESCO；名稱譯為繁體中文、DMS座標轉為十進位；改編資料以CC BY-SA 4.0相同方式分享",
+          "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
+    },
+    {
+      "id": "heritage-component:1418:15",
+      "name": "忍野八海：御釜池",
+      "kind": "representative",
+      "label": "UNESCO官方構成資產座標（代表點，非入口）",
+      "latitude": 35.4594416667,
+      "longitude": 138.8305555556,
+      "sources": [
+        {
+          "label": "UNESCO官方世界遺產名錄",
+          "url": "https://whc.unesco.org/en/list/1418/"
+        },
+        {
+          "label": "UNESCO富士山構成資產官方地圖（名稱與座標）",
+          "url": "https://whc.unesco.org/en/list/1418/maps/"
+        },
+        {
+          "label": "UNESCO官方構成地點GeoJSON（CC BY-SA 4.0）",
+          "url": "https://data.unesco.org/api/explore/v2.1/catalog/datasets/whc001/exports/geojson/?lang=en&timezone=UTC"
+        },
+        {
+          "label": "UNESCO GeoJSON資料集與授權說明",
+          "url": "https://data.unesco.org/explore/assets/whc001/export/"
+        },
+        {
+          "label": "資料：UNESCO；名稱譯為繁體中文、DMS座標轉為十進位；改編資料以CC BY-SA 4.0相同方式分享",
+          "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
+    },
+    {
+      "id": "heritage-component:1418:16",
+      "name": "忍野八海：底抜池",
+      "kind": "representative",
+      "label": "UNESCO官方構成資產座標（代表點，非入口）",
+      "latitude": 35.4594416667,
+      "longitude": 138.8313888889,
+      "sources": [
+        {
+          "label": "UNESCO官方世界遺產名錄",
+          "url": "https://whc.unesco.org/en/list/1418/"
+        },
+        {
+          "label": "UNESCO富士山構成資產官方地圖（名稱與座標）",
+          "url": "https://whc.unesco.org/en/list/1418/maps/"
+        },
+        {
+          "label": "UNESCO官方構成地點GeoJSON（CC BY-SA 4.0）",
+          "url": "https://data.unesco.org/api/explore/v2.1/catalog/datasets/whc001/exports/geojson/?lang=en&timezone=UTC"
+        },
+        {
+          "label": "UNESCO GeoJSON資料集與授權說明",
+          "url": "https://data.unesco.org/explore/assets/whc001/export/"
+        },
+        {
+          "label": "資料：UNESCO；名稱譯為繁體中文、DMS座標轉為十進位；改編資料以CC BY-SA 4.0相同方式分享",
+          "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
+    },
+    {
+      "id": "heritage-component:1418:17",
+      "name": "忍野八海：銚子池",
+      "kind": "representative",
+      "label": "UNESCO官方構成資產座標（代表點，非入口）",
+      "latitude": 35.4599972222,
+      "longitude": 138.8316666667,
+      "sources": [
+        {
+          "label": "UNESCO官方世界遺產名錄",
+          "url": "https://whc.unesco.org/en/list/1418/"
+        },
+        {
+          "label": "UNESCO富士山構成資產官方地圖（名稱與座標）",
+          "url": "https://whc.unesco.org/en/list/1418/maps/"
+        },
+        {
+          "label": "UNESCO官方構成地點GeoJSON（CC BY-SA 4.0）",
+          "url": "https://data.unesco.org/api/explore/v2.1/catalog/datasets/whc001/exports/geojson/?lang=en&timezone=UTC"
+        },
+        {
+          "label": "UNESCO GeoJSON資料集與授權說明",
+          "url": "https://data.unesco.org/explore/assets/whc001/export/"
+        },
+        {
+          "label": "資料：UNESCO；名稱譯為繁體中文、DMS座標轉為十進位；改編資料以CC BY-SA 4.0相同方式分享",
+          "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
+    },
+    {
+      "id": "heritage-component:1418:18",
+      "name": "忍野八海：湧池",
+      "kind": "representative",
+      "label": "UNESCO官方構成資產座標（代表點，非入口）",
+      "latitude": 35.4599972222,
+      "longitude": 138.8327777778,
+      "sources": [
+        {
+          "label": "UNESCO官方世界遺產名錄",
+          "url": "https://whc.unesco.org/en/list/1418/"
+        },
+        {
+          "label": "UNESCO富士山構成資產官方地圖（名稱與座標）",
+          "url": "https://whc.unesco.org/en/list/1418/maps/"
+        },
+        {
+          "label": "UNESCO官方構成地點GeoJSON（CC BY-SA 4.0）",
+          "url": "https://data.unesco.org/api/explore/v2.1/catalog/datasets/whc001/exports/geojson/?lang=en&timezone=UTC"
+        },
+        {
+          "label": "UNESCO GeoJSON資料集與授權說明",
+          "url": "https://data.unesco.org/explore/assets/whc001/export/"
+        },
+        {
+          "label": "資料：UNESCO；名稱譯為繁體中文、DMS座標轉為十進位；改編資料以CC BY-SA 4.0相同方式分享",
+          "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
+    },
+    {
+      "id": "heritage-component:1418:19",
+      "name": "忍野八海：濁池",
+      "kind": "representative",
+      "label": "UNESCO官方構成資產座標（代表點，非入口）",
+      "latitude": 35.4602777778,
+      "longitude": 138.8325,
+      "sources": [
+        {
+          "label": "UNESCO官方世界遺產名錄",
+          "url": "https://whc.unesco.org/en/list/1418/"
+        },
+        {
+          "label": "UNESCO富士山構成資產官方地圖（名稱與座標）",
+          "url": "https://whc.unesco.org/en/list/1418/maps/"
+        },
+        {
+          "label": "UNESCO官方構成地點GeoJSON（CC BY-SA 4.0）",
+          "url": "https://data.unesco.org/api/explore/v2.1/catalog/datasets/whc001/exports/geojson/?lang=en&timezone=UTC"
+        },
+        {
+          "label": "UNESCO GeoJSON資料集與授權說明",
+          "url": "https://data.unesco.org/explore/assets/whc001/export/"
+        },
+        {
+          "label": "資料：UNESCO；名稱譯為繁體中文、DMS座標轉為十進位；改編資料以CC BY-SA 4.0相同方式分享",
+          "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
+    },
+    {
+      "id": "heritage-component:1418:20",
+      "name": "忍野八海：鏡池",
+      "kind": "representative",
+      "label": "UNESCO官方構成資產座標（代表點，非入口）",
+      "latitude": 35.4608305556,
+      "longitude": 138.8330555556,
+      "sources": [
+        {
+          "label": "UNESCO官方世界遺產名錄",
+          "url": "https://whc.unesco.org/en/list/1418/"
+        },
+        {
+          "label": "UNESCO富士山構成資產官方地圖（名稱與座標）",
+          "url": "https://whc.unesco.org/en/list/1418/maps/"
+        },
+        {
+          "label": "UNESCO官方構成地點GeoJSON（CC BY-SA 4.0）",
+          "url": "https://data.unesco.org/api/explore/v2.1/catalog/datasets/whc001/exports/geojson/?lang=en&timezone=UTC"
+        },
+        {
+          "label": "UNESCO GeoJSON資料集與授權說明",
+          "url": "https://data.unesco.org/explore/assets/whc001/export/"
+        },
+        {
+          "label": "資料：UNESCO；名稱譯為繁體中文、DMS座標轉為十進位；改編資料以CC BY-SA 4.0相同方式分享",
+          "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
+    },
+    {
+      "id": "heritage-component:1418:21",
+      "name": "忍野八海：菖蒲池",
+      "kind": "representative",
+      "label": "UNESCO官方構成資產座標（代表點，非入口）",
+      "latitude": 35.4613888889,
+      "longitude": 138.8341666667,
+      "sources": [
+        {
+          "label": "UNESCO官方世界遺產名錄",
+          "url": "https://whc.unesco.org/en/list/1418/"
+        },
+        {
+          "label": "UNESCO富士山構成資產官方地圖（名稱與座標）",
+          "url": "https://whc.unesco.org/en/list/1418/maps/"
+        },
+        {
+          "label": "UNESCO官方構成地點GeoJSON（CC BY-SA 4.0）",
+          "url": "https://data.unesco.org/api/explore/v2.1/catalog/datasets/whc001/exports/geojson/?lang=en&timezone=UTC"
+        },
+        {
+          "label": "UNESCO GeoJSON資料集與授權說明",
+          "url": "https://data.unesco.org/explore/assets/whc001/export/"
+        },
+        {
+          "label": "資料：UNESCO；名稱譯為繁體中文、DMS座標轉為十進位；改編資料以CC BY-SA 4.0相同方式分享",
+          "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
+    },
+    {
+      "id": "heritage-component:1418:22",
+      "name": "船津熔岩樹型",
+      "kind": "representative",
+      "label": "UNESCO官方構成資產座標（代表點，非入口）",
+      "latitude": 35.4527777778,
+      "longitude": 138.7541666667,
+      "sources": [
+        {
+          "label": "UNESCO官方世界遺產名錄",
+          "url": "https://whc.unesco.org/en/list/1418/"
+        },
+        {
+          "label": "UNESCO富士山構成資產官方地圖（名稱與座標）",
+          "url": "https://whc.unesco.org/en/list/1418/maps/"
+        },
+        {
+          "label": "UNESCO官方構成地點GeoJSON（CC BY-SA 4.0）",
+          "url": "https://data.unesco.org/api/explore/v2.1/catalog/datasets/whc001/exports/geojson/?lang=en&timezone=UTC"
+        },
+        {
+          "label": "UNESCO GeoJSON資料集與授權說明",
+          "url": "https://data.unesco.org/explore/assets/whc001/export/"
+        },
+        {
+          "label": "資料：UNESCO；名稱譯為繁體中文、DMS座標轉為十進位；改編資料以CC BY-SA 4.0相同方式分享",
+          "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
+    },
+    {
+      "id": "heritage-component:1418:23",
+      "name": "吉田熔岩樹型",
+      "kind": "representative",
+      "label": "UNESCO官方構成資產座標（代表點，非入口）",
+      "latitude": 35.4472194444,
+      "longitude": 138.7594416667,
+      "sources": [
+        {
+          "label": "UNESCO官方世界遺產名錄",
+          "url": "https://whc.unesco.org/en/list/1418/"
+        },
+        {
+          "label": "UNESCO富士山構成資產官方地圖（名稱與座標）",
+          "url": "https://whc.unesco.org/en/list/1418/maps/"
+        },
+        {
+          "label": "UNESCO官方構成地點GeoJSON（CC BY-SA 4.0）",
+          "url": "https://data.unesco.org/api/explore/v2.1/catalog/datasets/whc001/exports/geojson/?lang=en&timezone=UTC"
+        },
+        {
+          "label": "UNESCO GeoJSON資料集與授權說明",
+          "url": "https://data.unesco.org/explore/assets/whc001/export/"
+        },
+        {
+          "label": "資料：UNESCO；名稱譯為繁體中文、DMS座標轉為十進位；改編資料以CC BY-SA 4.0相同方式分享",
+          "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
+    },
+    {
+      "id": "heritage-component:1418:24",
+      "name": "人穴富士講遺跡",
+      "kind": "representative",
+      "label": "UNESCO官方構成資產座標（代表點，非入口）",
+      "latitude": 35.3616666667,
+      "longitude": 138.5913888889,
+      "sources": [
+        {
+          "label": "UNESCO官方世界遺產名錄",
+          "url": "https://whc.unesco.org/en/list/1418/"
+        },
+        {
+          "label": "UNESCO富士山構成資產官方地圖（名稱與座標）",
+          "url": "https://whc.unesco.org/en/list/1418/maps/"
+        },
+        {
+          "label": "UNESCO官方構成地點GeoJSON（CC BY-SA 4.0）",
+          "url": "https://data.unesco.org/api/explore/v2.1/catalog/datasets/whc001/exports/geojson/?lang=en&timezone=UTC"
+        },
+        {
+          "label": "UNESCO GeoJSON資料集與授權說明",
+          "url": "https://data.unesco.org/explore/assets/whc001/export/"
+        },
+        {
+          "label": "資料：UNESCO；名稱譯為繁體中文、DMS座標轉為十進位；改編資料以CC BY-SA 4.0相同方式分享",
+          "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
+    },
+    {
+      "id": "heritage-component:1418:25",
+      "name": "白糸瀑布",
+      "kind": "representative",
+      "label": "UNESCO官方構成資產座標（代表點，非入口）",
+      "latitude": 35.3130555556,
+      "longitude": 138.5872194444,
+      "sources": [
+        {
+          "label": "UNESCO官方世界遺產名錄",
+          "url": "https://whc.unesco.org/en/list/1418/"
+        },
+        {
+          "label": "UNESCO富士山構成資產官方地圖（名稱與座標）",
+          "url": "https://whc.unesco.org/en/list/1418/maps/"
+        },
+        {
+          "label": "UNESCO官方構成地點GeoJSON（CC BY-SA 4.0）",
+          "url": "https://data.unesco.org/api/explore/v2.1/catalog/datasets/whc001/exports/geojson/?lang=en&timezone=UTC"
+        },
+        {
+          "label": "UNESCO GeoJSON資料集與授權說明",
+          "url": "https://data.unesco.org/explore/assets/whc001/export/"
+        },
+        {
+          "label": "資料：UNESCO；名稱譯為繁體中文、DMS座標轉為十進位；改編資料以CC BY-SA 4.0相同方式分享",
+          "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
     }
   ]
 }
