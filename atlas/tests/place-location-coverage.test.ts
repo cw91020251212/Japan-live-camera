@@ -36,7 +36,7 @@ describe('full site location coverage', () => {
   it('has one sourced, named location record for every browsable destination', () => {
     const expected = expectedPlaces();
     const actual = PLACE_LOCATIONS.locations;
-    expect(expected.size).toBe(559);
+    expect(expected.size).toBe(578);
     expect(actual).toHaveLength(expected.size);
     expect(new Set(actual.map(location => location.id)).size).toBe(expected.size);
     expect(new Map(actual.map(location => [location.id, location.name]))).toEqual(expected);

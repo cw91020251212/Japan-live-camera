@@ -334,8 +334,19 @@
         {
           "code": "21",
           "label": "白川鄉荻町村落",
+          "labelHans": "白川乡荻町村落",
+          "officialName": "Ogimachi Village",
+          "unescoComponentId": "734-001",
           "lat": 36.2583333333,
-          "lon": 136.908333333,
+          "lon": 136.9083333333,
+          "description": "白川鄉荻町村落是白川鄉與五箇山歷史村落的 UNESCO 構成部件，以合掌造民居、傳統聚落及適應山區環境的生活文化見證日本山村歷史。",
+          "mapUrl": "https://www.google.com/maps/search/?api=1&query=36.2583333333,136.9083333333",
+          "sourceUrl": "https://whc.unesco.org/en/list/734/maps/",
+          "imageRights": {
+            "status": "not-used",
+            "note": "未載入獨立圖片；避免使用未核實授權素材。"
+          },
+          "markerId": "heritage-component:734:1",
           "photo": {
             "url": "/photos/heritage-734-ogimachi-01.jpg",
             "caption": "白川鄉荻町的合掌造聚落與黃色田地。",
@@ -352,16 +363,55 @@
           }
         },
         {
-          "code": "16",
-          "label": "五箇山相倉村落",
-          "lat": 36.425,
-          "lon": 136.933333333
+          "code": "21",
+          "label": "白川鄉荻町村落 2",
+          "labelHans": "白川乡荻町村落 2",
+          "officialName": "Ogimachi Village 2",
+          "unescoComponentId": "734-002",
+          "lat": 36.2555555556,
+          "lon": 136.9019444444,
+          "description": "白川鄉荻町村落 2是白川鄉與五箇山歷史村落的 UNESCO 構成部件，以合掌造民居、傳統聚落及適應山區環境的生活文化見證日本山村歷史。",
+          "mapUrl": "https://www.google.com/maps/search/?api=1&query=36.2555555556,136.9019444444",
+          "sourceUrl": "https://whc.unesco.org/en/list/734/maps/",
+          "imageRights": {
+            "status": "not-used",
+            "note": "未載入獨立圖片；避免使用未核實授權素材。"
+          }
         },
         {
-          "code": "16",
+          "code": "21",
+          "label": "五箇山相倉村落",
+          "labelHans": "五箇山相仓村落",
+          "officialName": "Ainokura Village",
+          "unescoComponentId": "734-003",
+          "lat": 36.425,
+          "lon": 136.9333333333,
+          "description": "五箇山相倉村落是白川鄉與五箇山歷史村落的 UNESCO 構成部件，以合掌造民居、傳統聚落及適應山區環境的生活文化見證日本山村歷史。",
+          "mapUrl": "https://www.google.com/maps/search/?api=1&query=36.425,136.9333333333",
+          "sourceUrl": "https://whc.unesco.org/en/list/734/maps/",
+          "imageRights": {
+            "status": "not-used",
+            "note": "未載入獨立圖片；避免使用未核實授權素材。"
+          },
+          "markerId": "heritage-component:734:2",
+          "photo": null
+        },
+        {
+          "code": "21",
           "label": "五箇山菅沼村落",
+          "labelHans": "五箇山菅沼村落",
+          "officialName": "Suganuma Village",
+          "unescoComponentId": "734-004",
           "lat": 36.4055555556,
-          "lon": 136.886111111,
+          "lon": 136.8861111111,
+          "description": "五箇山菅沼村落是白川鄉與五箇山歷史村落的 UNESCO 構成部件，以合掌造民居、傳統聚落及適應山區環境的生活文化見證日本山村歷史。",
+          "mapUrl": "https://www.google.com/maps/search/?api=1&query=36.4055555556,136.8861111111",
+          "sourceUrl": "https://whc.unesco.org/en/list/734/maps/",
+          "imageRights": {
+            "status": "not-used",
+            "note": "未載入獨立圖片；避免使用未核實授權素材。"
+          },
+          "markerId": "heritage-component:734:3",
           "photo": {
             "url": "/photos/heritage-734-suganuma-01.jpg",
             "caption": "五箇山菅沼的合掌造家屋與雪地。",
@@ -793,9 +843,233 @@
       "places": [
         {
           "code": "32",
-          "label": "石見銀山礦區及大森銀山聚落",
+          "label": "銀山柵內",
+          "labelHans": "银山栅内",
+          "officialName": "Ginzan Sakunouchi",
+          "unescoComponentId": "1246bis-001a",
           "lat": 35.1072222222,
-          "lon": 132.4375
+          "lon": 132.4375,
+          "description": "銀山柵內是石見銀山及文化景觀的 UNESCO 構成部件，見證銀礦開採、聚落生活、運輸道路與港口網絡所形成的文化景觀。",
+          "mapUrl": "https://www.google.com/maps/search/?api=1&query=35.1072222222,132.4375",
+          "sourceUrl": "https://whc.unesco.org/en/list/1246/maps/",
+          "imageRights": {
+            "status": "not-used",
+            "note": "未載入獨立圖片；避免使用未核實授權素材。"
+          },
+          "markerId": "heritage-component:1246:1"
+        },
+        {
+          "code": "32",
+          "label": "代官所跡",
+          "labelHans": "代官所遗址",
+          "officialName": "Daikansho Site",
+          "unescoComponentId": "1246bis-001b",
+          "lat": 35.1072222222,
+          "lon": 132.4375,
+          "description": "代官所跡是石見銀山及文化景觀的 UNESCO 構成部件，見證銀礦開採、聚落生活、運輸道路與港口網絡所形成的文化景觀。",
+          "mapUrl": "https://www.google.com/maps/search/?api=1&query=35.1072222222,132.4375",
+          "sourceUrl": "https://whc.unesco.org/en/list/1246/maps/",
+          "imageRights": {
+            "status": "not-used",
+            "note": "未載入獨立圖片；避免使用未核實授權素材。"
+          },
+          "markerId": "heritage-component:1246:1"
+        },
+        {
+          "code": "32",
+          "label": "矢瀧城跡",
+          "labelHans": "矢泷城遗址",
+          "officialName": "Yataki-jô Site",
+          "unescoComponentId": "1246bis-001c",
+          "lat": 35.0838888889,
+          "lon": 132.4169444444,
+          "description": "矢瀧城跡是石見銀山及文化景觀的 UNESCO 構成部件，見證銀礦開採、聚落生活、運輸道路與港口網絡所形成的文化景觀。",
+          "mapUrl": "https://www.google.com/maps/search/?api=1&query=35.0838888889,132.4169444444",
+          "sourceUrl": "https://whc.unesco.org/en/list/1246/maps/",
+          "imageRights": {
+            "status": "not-used",
+            "note": "未載入獨立圖片；避免使用未核實授權素材。"
+          }
+        },
+        {
+          "code": "32",
+          "label": "矢筈城跡",
+          "labelHans": "矢筈城遗址",
+          "officialName": "Yahazu-jô Site",
+          "unescoComponentId": "1246bis-001d",
+          "lat": 35.0961111111,
+          "lon": 132.4066666667,
+          "description": "矢筈城跡是石見銀山及文化景觀的 UNESCO 構成部件，見證銀礦開採、聚落生活、運輸道路與港口網絡所形成的文化景觀。",
+          "mapUrl": "https://www.google.com/maps/search/?api=1&query=35.0961111111,132.4066666667",
+          "sourceUrl": "https://whc.unesco.org/en/list/1246/maps/",
+          "imageRights": {
+            "status": "not-used",
+            "note": "未載入獨立圖片；避免使用未核實授權素材。"
+          }
+        },
+        {
+          "code": "32",
+          "label": "石見城跡",
+          "labelHans": "石见城遗址",
+          "officialName": "Iwami-jô Site",
+          "unescoComponentId": "1246bis-001e",
+          "lat": 35.1416666667,
+          "lon": 132.4208333333,
+          "description": "石見城跡是石見銀山及文化景觀的 UNESCO 構成部件，見證銀礦開採、聚落生活、運輸道路與港口網絡所形成的文化景觀。",
+          "mapUrl": "https://www.google.com/maps/search/?api=1&query=35.1416666667,132.4208333333",
+          "sourceUrl": "https://whc.unesco.org/en/list/1246/maps/",
+          "imageRights": {
+            "status": "not-used",
+            "note": "未載入獨立圖片；避免使用未核實授權素材。"
+          }
+        },
+        {
+          "code": "32",
+          "label": "大森銀山",
+          "labelHans": "大森银山",
+          "officialName": "Ômori-Ginzan",
+          "unescoComponentId": "1246bis-001f",
+          "lat": 35.1072222222,
+          "lon": 132.4375,
+          "description": "大森銀山是石見銀山及文化景觀的 UNESCO 構成部件，見證銀礦開採、聚落生活、運輸道路與港口網絡所形成的文化景觀。",
+          "mapUrl": "https://www.google.com/maps/search/?api=1&query=35.1072222222,132.4375",
+          "sourceUrl": "https://whc.unesco.org/en/list/1246/maps/",
+          "imageRights": {
+            "status": "not-used",
+            "note": "未載入獨立圖片；避免使用未核實授權素材。"
+          },
+          "markerId": "heritage-component:1246:1"
+        },
+        {
+          "code": "32",
+          "label": "宮之前",
+          "labelHans": "宫之前",
+          "officialName": "Miyanomae",
+          "unescoComponentId": "1246bis-001g",
+          "lat": 35.1072222222,
+          "lon": 132.4375,
+          "description": "宮之前是石見銀山及文化景觀的 UNESCO 構成部件，見證銀礦開採、聚落生活、運輸道路與港口網絡所形成的文化景觀。",
+          "mapUrl": "https://www.google.com/maps/search/?api=1&query=35.1072222222,132.4375",
+          "sourceUrl": "https://whc.unesco.org/en/list/1246/maps/",
+          "imageRights": {
+            "status": "not-used",
+            "note": "未載入獨立圖片；避免使用未核實授權素材。"
+          },
+          "markerId": "heritage-component:1246:1"
+        },
+        {
+          "code": "32",
+          "label": "熊谷家住宅",
+          "labelHans": "熊谷家住宅",
+          "officialName": "House of the Kumagai Family",
+          "unescoComponentId": "1246bis-001h",
+          "lat": 35.1072222222,
+          "lon": 132.4375,
+          "description": "熊谷家住宅是石見銀山及文化景觀的 UNESCO 構成部件，見證銀礦開採、聚落生活、運輸道路與港口網絡所形成的文化景觀。",
+          "mapUrl": "https://www.google.com/maps/search/?api=1&query=35.1072222222,132.4375",
+          "sourceUrl": "https://whc.unesco.org/en/list/1246/maps/",
+          "imageRights": {
+            "status": "not-used",
+            "note": "未載入獨立圖片；避免使用未核實授權素材。"
+          },
+          "markerId": "heritage-component:1246:1"
+        },
+        {
+          "code": "32",
+          "label": "羅漢寺五百羅漢",
+          "labelHans": "罗汉寺五百罗汉",
+          "officialName": "Rakan-ji Gohyakurakan",
+          "unescoComponentId": "1246bis-001i",
+          "lat": 35.1072222222,
+          "lon": 132.4375,
+          "description": "羅漢寺五百羅漢是石見銀山及文化景觀的 UNESCO 構成部件，見證銀礦開採、聚落生活、運輸道路與港口網絡所形成的文化景觀。",
+          "mapUrl": "https://www.google.com/maps/search/?api=1&query=35.1072222222,132.4375",
+          "sourceUrl": "https://whc.unesco.org/en/list/1246/maps/",
+          "imageRights": {
+            "status": "not-used",
+            "note": "未載入獨立圖片；避免使用未核實授權素材。"
+          },
+          "markerId": "heritage-component:1246:1"
+        },
+        {
+          "code": "32",
+          "label": "石見銀山街道 鞆ヶ浦道",
+          "labelHans": "石见银山街道 鞆浦道",
+          "officialName": "Iwami Ginzan Kaidô Tomogauradô",
+          "unescoComponentId": "1246bis-002a",
+          "lat": 35.1197222222,
+          "lon": 132.3877777778,
+          "description": "石見銀山街道 鞆ヶ浦道是石見銀山及文化景觀的 UNESCO 構成部件，見證銀礦開採、聚落生活、運輸道路與港口網絡所形成的文化景觀。",
+          "mapUrl": "https://www.google.com/maps/search/?api=1&query=35.1197222222,132.3877777778",
+          "sourceUrl": "https://whc.unesco.org/en/list/1246/maps/",
+          "imageRights": {
+            "status": "not-used",
+            "note": "未載入獨立圖片；避免使用未核實授權素材。"
+          }
+        },
+        {
+          "code": "32",
+          "label": "石見銀山街道 温泉津沖泊道",
+          "labelHans": "石见银山街道 温泉津冲泊道",
+          "officialName": "Iwami Ginzan Kaidô Yunotsu-Okidomaridô",
+          "unescoComponentId": "1246bis-002b",
+          "lat": 35.0972222222,
+          "lon": 132.3622222222,
+          "description": "石見銀山街道 温泉津沖泊道是石見銀山及文化景觀的 UNESCO 構成部件，見證銀礦開採、聚落生活、運輸道路與港口網絡所形成的文化景觀。",
+          "mapUrl": "https://www.google.com/maps/search/?api=1&query=35.0972222222,132.3622222222",
+          "sourceUrl": "https://whc.unesco.org/en/list/1246/maps/",
+          "imageRights": {
+            "status": "not-used",
+            "note": "未載入獨立圖片；避免使用未核實授權素材。"
+          }
+        },
+        {
+          "code": "32",
+          "label": "鞆ヶ浦",
+          "labelHans": "鞆浦",
+          "officialName": "Tomogaura",
+          "unescoComponentId": "1246bis-003a",
+          "lat": 35.1258333333,
+          "lon": 132.3772222222,
+          "description": "鞆ヶ浦是石見銀山及文化景觀的 UNESCO 構成部件，見證銀礦開採、聚落生活、運輸道路與港口網絡所形成的文化景觀。",
+          "mapUrl": "https://www.google.com/maps/search/?api=1&query=35.1258333333,132.3772222222",
+          "sourceUrl": "https://whc.unesco.org/en/list/1246/maps/",
+          "imageRights": {
+            "status": "not-used",
+            "note": "未載入獨立圖片；避免使用未核實授權素材。"
+          }
+        },
+        {
+          "code": "32",
+          "label": "沖泊",
+          "labelHans": "冲泊",
+          "officialName": "Okidomari",
+          "unescoComponentId": "1246bis-003b",
+          "lat": 35.085,
+          "lon": 132.3416666667,
+          "description": "沖泊是石見銀山及文化景觀的 UNESCO 構成部件，見證銀礦開採、聚落生活、運輸道路與港口網絡所形成的文化景觀。",
+          "mapUrl": "https://www.google.com/maps/search/?api=1&query=35.085,132.3416666667",
+          "sourceUrl": "https://whc.unesco.org/en/list/1246/maps/",
+          "imageRights": {
+            "status": "not-used",
+            "note": "未載入獨立圖片；避免使用未核實授權素材。"
+          }
+        },
+        {
+          "code": "32",
+          "label": "溫泉津",
+          "labelHans": "温泉津",
+          "officialName": "Yunotsu",
+          "unescoComponentId": "1246bis-003c",
+          "lat": 35.0961111111,
+          "lon": 132.3477777778,
+          "description": "溫泉津是石見銀山及文化景觀的 UNESCO 構成部件，見證銀礦開採、聚落生活、運輸道路與港口網絡所形成的文化景觀。",
+          "mapUrl": "https://www.google.com/maps/search/?api=1&query=35.0961111111,132.3477777778",
+          "sourceUrl": "https://whc.unesco.org/en/list/1246/maps/",
+          "imageRights": {
+            "status": "not-used",
+            "note": "未載入獨立圖片；避免使用未核實授權素材。"
+          }
         }
       ],
       "inscriptionNote": "2007年正式列入；2010年記錄為小幅邊界修改，並非重大擴展或重新列入。",
@@ -828,8 +1102,19 @@
         {
           "code": "03",
           "label": "中尊寺",
+          "labelHans": "中尊寺",
+          "officialName": "Chûson-ji",
+          "unescoComponentId": "1277rev-001",
           "lat": 39.0011111111,
           "lon": 141.1077777778,
+          "description": "中尊寺是平泉淨土寺院與遺跡的 UNESCO 構成部件，呈現十二世紀寺院、庭園與考古遺址融合佛教淨土觀念的景觀。",
+          "mapUrl": "https://www.google.com/maps/search/?api=1&query=39.0011111111,141.1077777778",
+          "sourceUrl": "https://whc.unesco.org/en/list/1277/maps/",
+          "imageRights": {
+            "status": "not-used",
+            "note": "未載入獨立圖片；避免使用未核實授權素材。"
+          },
+          "markerId": "heritage-component:1277:1",
           "photo": {
             "url": "/photos/heritage-1277-chusonji-01.jpg",
             "caption": "中尊寺金色堂的外覆堂，石階穿過杉林通向入口。",
@@ -848,8 +1133,68 @@
         {
           "code": "03",
           "label": "毛越寺",
-          "lat": 38.9886111111,
-          "lon": 141.107777778
+          "labelHans": "毛越寺",
+          "officialName": "Môtsû-ji",
+          "unescoComponentId": "1277rev-002",
+          "lat": 38.9886083333,
+          "lon": 141.1077777778,
+          "description": "毛越寺是平泉淨土寺院與遺跡的 UNESCO 構成部件，呈現十二世紀寺院、庭園與考古遺址融合佛教淨土觀念的景觀。",
+          "mapUrl": "https://www.google.com/maps/search/?api=1&query=38.9886083333,141.1077777778",
+          "sourceUrl": "https://whc.unesco.org/en/list/1277/maps/",
+          "imageRights": {
+            "status": "not-used",
+            "note": "未載入獨立圖片；避免使用未核實授權素材。"
+          },
+          "markerId": "heritage-component:1277:2",
+          "photo": null
+        },
+        {
+          "code": "03",
+          "label": "觀自在王院跡",
+          "labelHans": "观自在王院迹",
+          "officialName": "Kanjizaiô-in Ato",
+          "unescoComponentId": "1277rev-003",
+          "lat": 38.9891666667,
+          "lon": 141.11,
+          "description": "觀自在王院跡是平泉淨土寺院與遺跡的 UNESCO 構成部件，呈現十二世紀寺院、庭園與考古遺址融合佛教淨土觀念的景觀。",
+          "mapUrl": "https://www.google.com/maps/search/?api=1&query=38.9891666667,141.11",
+          "sourceUrl": "https://whc.unesco.org/en/list/1277/maps/",
+          "imageRights": {
+            "status": "not-used",
+            "note": "未載入獨立圖片；避免使用未核實授權素材。"
+          }
+        },
+        {
+          "code": "03",
+          "label": "無量光院跡",
+          "labelHans": "无量光院迹",
+          "officialName": "Muryôkô-in Ato",
+          "unescoComponentId": "1277rev-004",
+          "lat": 38.9925,
+          "lon": 141.1155555556,
+          "description": "無量光院跡是平泉淨土寺院與遺跡的 UNESCO 構成部件，呈現十二世紀寺院、庭園與考古遺址融合佛教淨土觀念的景觀。",
+          "mapUrl": "https://www.google.com/maps/search/?api=1&query=38.9925,141.1155555556",
+          "sourceUrl": "https://whc.unesco.org/en/list/1277/maps/",
+          "imageRights": {
+            "status": "not-used",
+            "note": "未載入獨立圖片；避免使用未核實授權素材。"
+          }
+        },
+        {
+          "code": "03",
+          "label": "金雞山",
+          "labelHans": "金鸡山",
+          "officialName": "Mt Kinkeisan",
+          "unescoComponentId": "1277rev-005",
+          "lat": 38.9930555556,
+          "lon": 141.1091666667,
+          "description": "金雞山是平泉淨土寺院與遺跡的 UNESCO 構成部件，呈現十二世紀寺院、庭園與考古遺址融合佛教淨土觀念的景觀。",
+          "mapUrl": "https://www.google.com/maps/search/?api=1&query=38.9930555556,141.1091666667",
+          "sourceUrl": "https://whc.unesco.org/en/list/1277/maps/",
+          "imageRights": {
+            "status": "not-used",
+            "note": "未載入獨立圖片；避免使用未核實授權素材。"
+          }
         }
       ],
       "photo": {
@@ -1447,14 +1792,69 @@
         {
           "code": "10",
           "label": "富岡製絲廠",
+          "labelHans": "富冈制丝厂",
+          "officialName": "Tomioka Silk Mill",
+          "unescoComponentId": "1449-001",
           "lat": 36.2552777778,
-          "lon": 138.8877777778
+          "lon": 138.8877777778,
+          "description": "富岡製絲廠是富岡製絲廠及相關遺產的 UNESCO 構成部件，見證日本近代蠶絲生產、技術交流與產業化發展。",
+          "mapUrl": "https://www.google.com/maps/search/?api=1&query=36.2552777778,138.8877777778",
+          "sourceUrl": "https://whc.unesco.org/en/list/1449/maps/",
+          "imageRights": {
+            "status": "not-used",
+            "note": "未載入獨立圖片；避免使用未核實授權素材。"
+          },
+          "markerId": "heritage-component:1449:1",
+          "photo": null
+        },
+        {
+          "code": "10",
+          "label": "田島彌平舊宅",
+          "labelHans": "田岛弥平旧宅",
+          "officialName": "Tajima Yahei Sericulture Farm",
+          "unescoComponentId": "1449-002",
+          "lat": 36.2466666667,
+          "lon": 139.2391666667,
+          "description": "田島彌平舊宅是富岡製絲廠及相關遺產的 UNESCO 構成部件，見證日本近代蠶絲生產、技術交流與產業化發展。",
+          "mapUrl": "https://www.google.com/maps/search/?api=1&query=36.2466666667,139.2391666667",
+          "sourceUrl": "https://whc.unesco.org/en/list/1449/maps/",
+          "imageRights": {
+            "status": "not-used",
+            "note": "未載入獨立圖片；避免使用未核實授權素材。"
+          }
+        },
+        {
+          "code": "10",
+          "label": "高山社跡",
+          "labelHans": "高山社遗址",
+          "officialName": "Takayama-sha Sericulture School",
+          "unescoComponentId": "1449-003",
+          "lat": 36.2033333333,
+          "lon": 139.0316666667,
+          "description": "高山社跡是富岡製絲廠及相關遺產的 UNESCO 構成部件，見證日本近代蠶絲生產、技術交流與產業化發展。",
+          "mapUrl": "https://www.google.com/maps/search/?api=1&query=36.2033333333,139.0316666667",
+          "sourceUrl": "https://whc.unesco.org/en/list/1449/maps/",
+          "imageRights": {
+            "status": "not-used",
+            "note": "未載入獨立圖片；避免使用未核實授權素材。"
+          }
         },
         {
           "code": "10",
           "label": "荒船風穴",
+          "labelHans": "荒船风穴",
+          "officialName": "Arafune Cold Storage",
+          "unescoComponentId": "1449-004",
           "lat": 36.2466666667,
           "lon": 138.6352777778,
+          "description": "荒船風穴是富岡製絲廠及相關遺產的 UNESCO 構成部件，見證日本近代蠶絲生產、技術交流與產業化發展。",
+          "mapUrl": "https://www.google.com/maps/search/?api=1&query=36.2466666667,138.6352777778",
+          "sourceUrl": "https://whc.unesco.org/en/list/1449/maps/",
+          "imageRights": {
+            "status": "not-used",
+            "note": "未載入獨立圖片；避免使用未核實授權素材。"
+          },
+          "markerId": "heritage-component:1449:2",
           "photo": {
             "url": "/photos/heritage-1449-arafune-01.jpg",
             "caption": "荒船風穴的石砌冷藏庫遺構，位於杉林中。",

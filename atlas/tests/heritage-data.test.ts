@@ -54,10 +54,10 @@ describe('verified heritage membership and listing metadata',()=>{
     expect(detail.textContent).toContain('列入標準：(i)、(iv)');
     expect(detail.textContent).toContain('測試木造城郭。');
   });
-  it('makes every real component a direct detail link, including Yakushima',()=>{
+  it('makes every real component a direct detail link, including pilot UNESCO components',()=>{
     const locations=HERITAGE_DATA.sites.flatMap(site=>site.places.map(place=>({site,place})));
     expect(HERITAGE_DATA.sites).toHaveLength(27);
-    expect(locations).toHaveLength(120);
+    expect(locations).toHaveLength(139);
     for(const site of HERITAGE_DATA.sites){
       const detail=createHeritageDetails(site);
       const rows=Array.from(detail.querySelectorAll('.wh-place-links li'));

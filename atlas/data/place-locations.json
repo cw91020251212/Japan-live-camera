@@ -7596,84 +7596,6 @@
       ]
     },
     {
-      "id": "heritage-component:734:1",
-      "name": "白川鄉荻町村落",
-      "kind": "representative",
-      "label": "UNESCO官方構成資產座標（代表點，非入口）",
-      "latitude": 36.2583333333,
-      "longitude": 136.908333333,
-      "sources": [
-        {
-          "label": "UNESCO官方世界遺產名錄",
-          "url": "https://whc.unesco.org/en/list/734/"
-        },
-        {
-          "label": "UNESCO官方構成地點GeoJSON（CC BY-SA 4.0）",
-          "url": "https://data.unesco.org/api/explore/v2.1/catalog/datasets/whc001/exports/geojson/?lang=en&timezone=UTC"
-        },
-        {
-          "label": "UNESCO GeoJSON資料集與授權說明",
-          "url": "https://data.unesco.org/explore/assets/whc001/export/"
-        },
-        {
-          "label": "CC BY-SA 4.0授權條款",
-          "url": "https://creativecommons.org/licenses/by-sa/4.0/"
-        }
-      ]
-    },
-    {
-      "id": "heritage-component:734:2",
-      "name": "五箇山相倉村落",
-      "kind": "representative",
-      "label": "UNESCO官方構成資產座標（代表點，非入口）",
-      "latitude": 36.425,
-      "longitude": 136.933333333,
-      "sources": [
-        {
-          "label": "UNESCO官方世界遺產名錄",
-          "url": "https://whc.unesco.org/en/list/734/"
-        },
-        {
-          "label": "UNESCO官方構成地點GeoJSON（CC BY-SA 4.0）",
-          "url": "https://data.unesco.org/api/explore/v2.1/catalog/datasets/whc001/exports/geojson/?lang=en&timezone=UTC"
-        },
-        {
-          "label": "UNESCO GeoJSON資料集與授權說明",
-          "url": "https://data.unesco.org/explore/assets/whc001/export/"
-        },
-        {
-          "label": "CC BY-SA 4.0授權條款",
-          "url": "https://creativecommons.org/licenses/by-sa/4.0/"
-        }
-      ]
-    },
-    {
-      "id": "heritage-component:734:3",
-      "name": "五箇山菅沼村落",
-      "kind": "representative",
-      "label": "UNESCO官方構成資產座標（代表點，非入口）",
-      "latitude": 36.4055555556,
-      "longitude": 136.886111111,
-      "sources": [
-        {
-          "label": "UNESCO官方世界遺產名錄",
-          "url": "https://whc.unesco.org/en/list/734/"
-        },
-        {
-          "label": "UNESCO官方構成地點GeoJSON（CC BY-SA 4.0）",
-          "url": "https://data.unesco.org/api/explore/v2.1/catalog/datasets/whc001/exports/geojson/?lang=en&timezone=UTC"
-        },
-        {
-          "label": "UNESCO GeoJSON資料集與授權說明",
-          "url": "https://data.unesco.org/explore/assets/whc001/export/"
-        },
-        {
-          "label": "CC BY-SA 4.0授權條款",
-          "url": "https://creativecommons.org/licenses/by-sa/4.0/"
-        }
-      ]
-    },
-    {
       "id": "heritage-component:775:1",
       "name": "原爆圓頂館",
       "kind": "representative",
@@ -8154,84 +8076,6 @@
       ]
     },
     {
-      "id": "heritage-component:1246:1",
-      "name": "石見銀山礦區及大森銀山聚落",
-      "kind": "representative",
-      "label": "UNESCO官方構成資產座標（代表點，非入口）",
-      "latitude": 35.1072222222,
-      "longitude": 132.4375,
-      "sources": [
-        {
-          "label": "UNESCO官方世界遺產名錄",
-          "url": "https://whc.unesco.org/en/list/1246/"
-        },
-        {
-          "label": "UNESCO官方構成地點GeoJSON（CC BY-SA 4.0）",
-          "url": "https://data.unesco.org/api/explore/v2.1/catalog/datasets/whc001/exports/geojson/?lang=en&timezone=UTC"
-        },
-        {
-          "label": "UNESCO GeoJSON資料集與授權說明",
-          "url": "https://data.unesco.org/explore/assets/whc001/export/"
-        },
-        {
-          "label": "CC BY-SA 4.0授權條款",
-          "url": "https://creativecommons.org/licenses/by-sa/4.0/"
-        }
-      ]
-    },
-    {
-      "id": "heritage-component:1277:1",
-      "name": "中尊寺",
-      "kind": "representative",
-      "label": "UNESCO官方構成資產座標（代表點，非入口）",
-      "latitude": 39.0011111111,
-      "longitude": 141.1077777778,
-      "sources": [
-        {
-          "label": "UNESCO官方世界遺產名錄",
-          "url": "https://whc.unesco.org/en/list/1277/"
-        },
-        {
-          "label": "UNESCO官方構成地點GeoJSON（CC BY-SA 4.0）",
-          "url": "https://data.unesco.org/api/explore/v2.1/catalog/datasets/whc001/exports/geojson/?lang=en&timezone=UTC"
-        },
-        {
-          "label": "UNESCO GeoJSON資料集與授權說明",
-          "url": "https://data.unesco.org/explore/assets/whc001/export/"
-        },
-        {
-          "label": "CC BY-SA 4.0授權條款",
-          "url": "https://creativecommons.org/licenses/by-sa/4.0/"
-        }
-      ]
-    },
-    {
-      "id": "heritage-component:1277:2",
-      "name": "毛越寺",
-      "kind": "representative",
-      "label": "UNESCO官方構成資產座標（代表點，非入口）",
-      "latitude": 38.9886111111,
-      "longitude": 141.107777778,
-      "sources": [
-        {
-          "label": "UNESCO官方世界遺產名錄",
-          "url": "https://whc.unesco.org/en/list/1277/"
-        },
-        {
-          "label": "UNESCO官方構成地點GeoJSON（CC BY-SA 4.0）",
-          "url": "https://data.unesco.org/api/explore/v2.1/catalog/datasets/whc001/exports/geojson/?lang=en&timezone=UTC"
-        },
-        {
-          "label": "UNESCO GeoJSON資料集與授權說明",
-          "url": "https://data.unesco.org/explore/assets/whc001/export/"
-        },
-        {
-          "label": "CC BY-SA 4.0授權條款",
-          "url": "https://creativecommons.org/licenses/by-sa/4.0/"
-        }
-      ]
-    },
-    {
       "id": "heritage-component:1362:1",
       "name": "母島已登錄島域及周邊礁石",
       "kind": "representative",
@@ -8346,58 +8190,6 @@
         {
           "label": "UNESCO官方世界遺產名錄",
           "url": "https://whc.unesco.org/en/list/1418/"
-        },
-        {
-          "label": "UNESCO官方構成地點GeoJSON（CC BY-SA 4.0）",
-          "url": "https://data.unesco.org/api/explore/v2.1/catalog/datasets/whc001/exports/geojson/?lang=en&timezone=UTC"
-        },
-        {
-          "label": "UNESCO GeoJSON資料集與授權說明",
-          "url": "https://data.unesco.org/explore/assets/whc001/export/"
-        },
-        {
-          "label": "CC BY-SA 4.0授權條款",
-          "url": "https://creativecommons.org/licenses/by-sa/4.0/"
-        }
-      ]
-    },
-    {
-      "id": "heritage-component:1449:1",
-      "name": "富岡製絲廠",
-      "kind": "representative",
-      "label": "UNESCO官方構成資產座標（代表點，非入口）",
-      "latitude": 36.2552777778,
-      "longitude": 138.8877777778,
-      "sources": [
-        {
-          "label": "UNESCO官方世界遺產名錄",
-          "url": "https://whc.unesco.org/en/list/1449/"
-        },
-        {
-          "label": "UNESCO官方構成地點GeoJSON（CC BY-SA 4.0）",
-          "url": "https://data.unesco.org/api/explore/v2.1/catalog/datasets/whc001/exports/geojson/?lang=en&timezone=UTC"
-        },
-        {
-          "label": "UNESCO GeoJSON資料集與授權說明",
-          "url": "https://data.unesco.org/explore/assets/whc001/export/"
-        },
-        {
-          "label": "CC BY-SA 4.0授權條款",
-          "url": "https://creativecommons.org/licenses/by-sa/4.0/"
-        }
-      ]
-    },
-    {
-      "id": "heritage-component:1449:2",
-      "name": "荒船風穴",
-      "kind": "representative",
-      "label": "UNESCO官方構成資產座標（代表點，非入口）",
-      "latitude": 36.2466666667,
-      "longitude": 138.6352777778,
-      "sources": [
-        {
-          "label": "UNESCO官方世界遺產名錄",
-          "url": "https://whc.unesco.org/en/list/1449/"
         },
         {
           "label": "UNESCO官方構成地點GeoJSON（CC BY-SA 4.0）",
@@ -10218,6 +10010,708 @@
         {
           "label": "CC BY-SA IGO 3.0授權條款",
           "url": "https://creativecommons.org/licenses/by-sa/3.0/igo/"
+        }
+      ]
+    },
+    {
+      "id": "heritage-component:1277:1",
+      "name": "中尊寺",
+      "kind": "representative",
+      "label": "UNESCO官方構成部件座標（代表點，非入口）",
+      "latitude": 39.0011111111,
+      "longitude": 141.1077777778,
+      "sources": [
+        {
+          "label": "UNESCO官方世界遺產名錄",
+          "url": "https://whc.unesco.org/en/list/1277/"
+        },
+        {
+          "label": "UNESCO官方構成地點地圖",
+          "url": "https://whc.unesco.org/en/list/1277/maps/"
+        },
+        {
+          "label": "UNESCO資料集與授權說明",
+          "url": "https://data.unesco.org/explore/assets/whc001/export/"
+        },
+        {
+          "label": "CC BY-SA 4.0授權條款",
+          "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
+    },
+    {
+      "id": "heritage-component:1277:2",
+      "name": "毛越寺",
+      "kind": "representative",
+      "label": "UNESCO官方構成部件座標（代表點，非入口）",
+      "latitude": 38.9886083333,
+      "longitude": 141.1077777778,
+      "sources": [
+        {
+          "label": "UNESCO官方世界遺產名錄",
+          "url": "https://whc.unesco.org/en/list/1277/"
+        },
+        {
+          "label": "UNESCO官方構成地點地圖",
+          "url": "https://whc.unesco.org/en/list/1277/maps/"
+        },
+        {
+          "label": "UNESCO資料集與授權說明",
+          "url": "https://data.unesco.org/explore/assets/whc001/export/"
+        },
+        {
+          "label": "CC BY-SA 4.0授權條款",
+          "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
+    },
+    {
+      "id": "heritage-component:1277:3",
+      "name": "觀自在王院跡",
+      "kind": "representative",
+      "label": "UNESCO官方構成部件座標（代表點，非入口）",
+      "latitude": 38.9891666667,
+      "longitude": 141.11,
+      "sources": [
+        {
+          "label": "UNESCO官方世界遺產名錄",
+          "url": "https://whc.unesco.org/en/list/1277/"
+        },
+        {
+          "label": "UNESCO官方構成地點地圖",
+          "url": "https://whc.unesco.org/en/list/1277/maps/"
+        },
+        {
+          "label": "UNESCO資料集與授權說明",
+          "url": "https://data.unesco.org/explore/assets/whc001/export/"
+        },
+        {
+          "label": "CC BY-SA 4.0授權條款",
+          "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
+    },
+    {
+      "id": "heritage-component:1277:4",
+      "name": "無量光院跡",
+      "kind": "representative",
+      "label": "UNESCO官方構成部件座標（代表點，非入口）",
+      "latitude": 38.9925,
+      "longitude": 141.1155555556,
+      "sources": [
+        {
+          "label": "UNESCO官方世界遺產名錄",
+          "url": "https://whc.unesco.org/en/list/1277/"
+        },
+        {
+          "label": "UNESCO官方構成地點地圖",
+          "url": "https://whc.unesco.org/en/list/1277/maps/"
+        },
+        {
+          "label": "UNESCO資料集與授權說明",
+          "url": "https://data.unesco.org/explore/assets/whc001/export/"
+        },
+        {
+          "label": "CC BY-SA 4.0授權條款",
+          "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
+    },
+    {
+      "id": "heritage-component:1277:5",
+      "name": "金雞山",
+      "kind": "representative",
+      "label": "UNESCO官方構成部件座標（代表點，非入口）",
+      "latitude": 38.9930555556,
+      "longitude": 141.1091666667,
+      "sources": [
+        {
+          "label": "UNESCO官方世界遺產名錄",
+          "url": "https://whc.unesco.org/en/list/1277/"
+        },
+        {
+          "label": "UNESCO官方構成地點地圖",
+          "url": "https://whc.unesco.org/en/list/1277/maps/"
+        },
+        {
+          "label": "UNESCO資料集與授權說明",
+          "url": "https://data.unesco.org/explore/assets/whc001/export/"
+        },
+        {
+          "label": "CC BY-SA 4.0授權條款",
+          "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
+    },
+    {
+      "id": "heritage-component:734:1",
+      "name": "白川鄉荻町村落",
+      "kind": "representative",
+      "label": "UNESCO官方構成部件座標（代表點，非入口）",
+      "latitude": 36.2583333333,
+      "longitude": 136.9083333333,
+      "sources": [
+        {
+          "label": "UNESCO官方世界遺產名錄",
+          "url": "https://whc.unesco.org/en/list/734/"
+        },
+        {
+          "label": "UNESCO官方構成地點地圖",
+          "url": "https://whc.unesco.org/en/list/734/maps/"
+        },
+        {
+          "label": "UNESCO資料集與授權說明",
+          "url": "https://data.unesco.org/explore/assets/whc001/export/"
+        },
+        {
+          "label": "CC BY-SA 4.0授權條款",
+          "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
+    },
+    {
+      "id": "heritage-component:734:2",
+      "name": "白川鄉荻町村落 2",
+      "kind": "representative",
+      "label": "UNESCO官方構成部件座標（代表點，非入口）",
+      "latitude": 36.2555555556,
+      "longitude": 136.9019444444,
+      "sources": [
+        {
+          "label": "UNESCO官方世界遺產名錄",
+          "url": "https://whc.unesco.org/en/list/734/"
+        },
+        {
+          "label": "UNESCO官方構成地點地圖",
+          "url": "https://whc.unesco.org/en/list/734/maps/"
+        },
+        {
+          "label": "UNESCO資料集與授權說明",
+          "url": "https://data.unesco.org/explore/assets/whc001/export/"
+        },
+        {
+          "label": "CC BY-SA 4.0授權條款",
+          "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
+    },
+    {
+      "id": "heritage-component:734:3",
+      "name": "五箇山相倉村落",
+      "kind": "representative",
+      "label": "UNESCO官方構成部件座標（共用代表位置；非獨立 marker）",
+      "latitude": 36.425,
+      "longitude": 136.9333333333,
+      "sources": [
+        {
+          "label": "UNESCO官方世界遺產名錄",
+          "url": "https://whc.unesco.org/en/list/734/"
+        },
+        {
+          "label": "UNESCO官方構成地點地圖",
+          "url": "https://whc.unesco.org/en/list/734/maps/"
+        },
+        {
+          "label": "UNESCO資料集與授權說明",
+          "url": "https://data.unesco.org/explore/assets/whc001/export/"
+        },
+        {
+          "label": "CC BY-SA 4.0授權條款",
+          "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
+    },
+    {
+      "id": "heritage-component:734:4",
+      "name": "五箇山菅沼村落",
+      "kind": "representative",
+      "label": "UNESCO官方構成部件座標（共用代表位置；非獨立 marker）",
+      "latitude": 36.4055555556,
+      "longitude": 136.8861111111,
+      "sources": [
+        {
+          "label": "UNESCO官方世界遺產名錄",
+          "url": "https://whc.unesco.org/en/list/734/"
+        },
+        {
+          "label": "UNESCO官方構成地點地圖",
+          "url": "https://whc.unesco.org/en/list/734/maps/"
+        },
+        {
+          "label": "UNESCO資料集與授權說明",
+          "url": "https://data.unesco.org/explore/assets/whc001/export/"
+        },
+        {
+          "label": "CC BY-SA 4.0授權條款",
+          "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
+    },
+    {
+      "id": "heritage-component:1449:1",
+      "name": "富岡製絲廠",
+      "kind": "representative",
+      "label": "UNESCO官方構成部件座標（代表點，非入口）",
+      "latitude": 36.2552777778,
+      "longitude": 138.8877777778,
+      "sources": [
+        {
+          "label": "UNESCO官方世界遺產名錄",
+          "url": "https://whc.unesco.org/en/list/1449/"
+        },
+        {
+          "label": "UNESCO官方構成地點地圖",
+          "url": "https://whc.unesco.org/en/list/1449/maps/"
+        },
+        {
+          "label": "UNESCO資料集與授權說明",
+          "url": "https://data.unesco.org/explore/assets/whc001/export/"
+        },
+        {
+          "label": "CC BY-SA 4.0授權條款",
+          "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
+    },
+    {
+      "id": "heritage-component:1449:2",
+      "name": "田島彌平舊宅",
+      "kind": "representative",
+      "label": "UNESCO官方構成部件座標（代表點，非入口）",
+      "latitude": 36.2466666667,
+      "longitude": 139.2391666667,
+      "sources": [
+        {
+          "label": "UNESCO官方世界遺產名錄",
+          "url": "https://whc.unesco.org/en/list/1449/"
+        },
+        {
+          "label": "UNESCO官方構成地點地圖",
+          "url": "https://whc.unesco.org/en/list/1449/maps/"
+        },
+        {
+          "label": "UNESCO資料集與授權說明",
+          "url": "https://data.unesco.org/explore/assets/whc001/export/"
+        },
+        {
+          "label": "CC BY-SA 4.0授權條款",
+          "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
+    },
+    {
+      "id": "heritage-component:1449:3",
+      "name": "高山社跡",
+      "kind": "representative",
+      "label": "UNESCO官方構成部件座標（代表點，非入口）",
+      "latitude": 36.2033333333,
+      "longitude": 139.0316666667,
+      "sources": [
+        {
+          "label": "UNESCO官方世界遺產名錄",
+          "url": "https://whc.unesco.org/en/list/1449/"
+        },
+        {
+          "label": "UNESCO官方構成地點地圖",
+          "url": "https://whc.unesco.org/en/list/1449/maps/"
+        },
+        {
+          "label": "UNESCO資料集與授權說明",
+          "url": "https://data.unesco.org/explore/assets/whc001/export/"
+        },
+        {
+          "label": "CC BY-SA 4.0授權條款",
+          "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
+    },
+    {
+      "id": "heritage-component:1449:4",
+      "name": "荒船風穴",
+      "kind": "representative",
+      "label": "UNESCO官方構成部件座標（共用代表位置；非獨立 marker）",
+      "latitude": 36.2466666667,
+      "longitude": 138.6352777778,
+      "sources": [
+        {
+          "label": "UNESCO官方世界遺產名錄",
+          "url": "https://whc.unesco.org/en/list/1449/"
+        },
+        {
+          "label": "UNESCO官方構成地點地圖",
+          "url": "https://whc.unesco.org/en/list/1449/maps/"
+        },
+        {
+          "label": "UNESCO資料集與授權說明",
+          "url": "https://data.unesco.org/explore/assets/whc001/export/"
+        },
+        {
+          "label": "CC BY-SA 4.0授權條款",
+          "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
+    },
+    {
+      "id": "heritage-component:1246:1",
+      "name": "銀山柵內",
+      "kind": "representative",
+      "label": "UNESCO官方構成部件座標（代表點，非入口）",
+      "latitude": 35.1072222222,
+      "longitude": 132.4375,
+      "sources": [
+        {
+          "label": "UNESCO官方世界遺產名錄",
+          "url": "https://whc.unesco.org/en/list/1246/"
+        },
+        {
+          "label": "UNESCO官方構成地點地圖",
+          "url": "https://whc.unesco.org/en/list/1246/maps/"
+        },
+        {
+          "label": "UNESCO資料集與授權說明",
+          "url": "https://data.unesco.org/explore/assets/whc001/export/"
+        },
+        {
+          "label": "CC BY-SA 4.0授權條款",
+          "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
+    },
+    {
+      "id": "heritage-component:1246:2",
+      "name": "代官所跡",
+      "kind": "representative",
+      "label": "UNESCO官方構成部件座標（共用代表位置；非獨立 marker）",
+      "latitude": 35.1072222222,
+      "longitude": 132.4375,
+      "sources": [
+        {
+          "label": "UNESCO官方世界遺產名錄",
+          "url": "https://whc.unesco.org/en/list/1246/"
+        },
+        {
+          "label": "UNESCO官方構成地點地圖",
+          "url": "https://whc.unesco.org/en/list/1246/maps/"
+        },
+        {
+          "label": "UNESCO資料集與授權說明",
+          "url": "https://data.unesco.org/explore/assets/whc001/export/"
+        },
+        {
+          "label": "CC BY-SA 4.0授權條款",
+          "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
+    },
+    {
+      "id": "heritage-component:1246:3",
+      "name": "矢瀧城跡",
+      "kind": "representative",
+      "label": "UNESCO官方構成部件座標（代表點，非入口）",
+      "latitude": 35.0838888889,
+      "longitude": 132.4169444444,
+      "sources": [
+        {
+          "label": "UNESCO官方世界遺產名錄",
+          "url": "https://whc.unesco.org/en/list/1246/"
+        },
+        {
+          "label": "UNESCO官方構成地點地圖",
+          "url": "https://whc.unesco.org/en/list/1246/maps/"
+        },
+        {
+          "label": "UNESCO資料集與授權說明",
+          "url": "https://data.unesco.org/explore/assets/whc001/export/"
+        },
+        {
+          "label": "CC BY-SA 4.0授權條款",
+          "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
+    },
+    {
+      "id": "heritage-component:1246:4",
+      "name": "矢筈城跡",
+      "kind": "representative",
+      "label": "UNESCO官方構成部件座標（代表點，非入口）",
+      "latitude": 35.0961111111,
+      "longitude": 132.4066666667,
+      "sources": [
+        {
+          "label": "UNESCO官方世界遺產名錄",
+          "url": "https://whc.unesco.org/en/list/1246/"
+        },
+        {
+          "label": "UNESCO官方構成地點地圖",
+          "url": "https://whc.unesco.org/en/list/1246/maps/"
+        },
+        {
+          "label": "UNESCO資料集與授權說明",
+          "url": "https://data.unesco.org/explore/assets/whc001/export/"
+        },
+        {
+          "label": "CC BY-SA 4.0授權條款",
+          "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
+    },
+    {
+      "id": "heritage-component:1246:5",
+      "name": "石見城跡",
+      "kind": "representative",
+      "label": "UNESCO官方構成部件座標（代表點，非入口）",
+      "latitude": 35.1416666667,
+      "longitude": 132.4208333333,
+      "sources": [
+        {
+          "label": "UNESCO官方世界遺產名錄",
+          "url": "https://whc.unesco.org/en/list/1246/"
+        },
+        {
+          "label": "UNESCO官方構成地點地圖",
+          "url": "https://whc.unesco.org/en/list/1246/maps/"
+        },
+        {
+          "label": "UNESCO資料集與授權說明",
+          "url": "https://data.unesco.org/explore/assets/whc001/export/"
+        },
+        {
+          "label": "CC BY-SA 4.0授權條款",
+          "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
+    },
+    {
+      "id": "heritage-component:1246:6",
+      "name": "大森銀山",
+      "kind": "representative",
+      "label": "UNESCO官方構成部件座標（共用代表位置；非獨立 marker）",
+      "latitude": 35.1072222222,
+      "longitude": 132.4375,
+      "sources": [
+        {
+          "label": "UNESCO官方世界遺產名錄",
+          "url": "https://whc.unesco.org/en/list/1246/"
+        },
+        {
+          "label": "UNESCO官方構成地點地圖",
+          "url": "https://whc.unesco.org/en/list/1246/maps/"
+        },
+        {
+          "label": "UNESCO資料集與授權說明",
+          "url": "https://data.unesco.org/explore/assets/whc001/export/"
+        },
+        {
+          "label": "CC BY-SA 4.0授權條款",
+          "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
+    },
+    {
+      "id": "heritage-component:1246:7",
+      "name": "宮之前",
+      "kind": "representative",
+      "label": "UNESCO官方構成部件座標（共用代表位置；非獨立 marker）",
+      "latitude": 35.1072222222,
+      "longitude": 132.4375,
+      "sources": [
+        {
+          "label": "UNESCO官方世界遺產名錄",
+          "url": "https://whc.unesco.org/en/list/1246/"
+        },
+        {
+          "label": "UNESCO官方構成地點地圖",
+          "url": "https://whc.unesco.org/en/list/1246/maps/"
+        },
+        {
+          "label": "UNESCO資料集與授權說明",
+          "url": "https://data.unesco.org/explore/assets/whc001/export/"
+        },
+        {
+          "label": "CC BY-SA 4.0授權條款",
+          "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
+    },
+    {
+      "id": "heritage-component:1246:8",
+      "name": "熊谷家住宅",
+      "kind": "representative",
+      "label": "UNESCO官方構成部件座標（共用代表位置；非獨立 marker）",
+      "latitude": 35.1072222222,
+      "longitude": 132.4375,
+      "sources": [
+        {
+          "label": "UNESCO官方世界遺產名錄",
+          "url": "https://whc.unesco.org/en/list/1246/"
+        },
+        {
+          "label": "UNESCO官方構成地點地圖",
+          "url": "https://whc.unesco.org/en/list/1246/maps/"
+        },
+        {
+          "label": "UNESCO資料集與授權說明",
+          "url": "https://data.unesco.org/explore/assets/whc001/export/"
+        },
+        {
+          "label": "CC BY-SA 4.0授權條款",
+          "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
+    },
+    {
+      "id": "heritage-component:1246:9",
+      "name": "羅漢寺五百羅漢",
+      "kind": "representative",
+      "label": "UNESCO官方構成部件座標（共用代表位置；非獨立 marker）",
+      "latitude": 35.1072222222,
+      "longitude": 132.4375,
+      "sources": [
+        {
+          "label": "UNESCO官方世界遺產名錄",
+          "url": "https://whc.unesco.org/en/list/1246/"
+        },
+        {
+          "label": "UNESCO官方構成地點地圖",
+          "url": "https://whc.unesco.org/en/list/1246/maps/"
+        },
+        {
+          "label": "UNESCO資料集與授權說明",
+          "url": "https://data.unesco.org/explore/assets/whc001/export/"
+        },
+        {
+          "label": "CC BY-SA 4.0授權條款",
+          "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
+    },
+    {
+      "id": "heritage-component:1246:10",
+      "name": "石見銀山街道 鞆ヶ浦道",
+      "kind": "representative",
+      "label": "UNESCO官方構成部件座標（代表點，非入口）",
+      "latitude": 35.1197222222,
+      "longitude": 132.3877777778,
+      "sources": [
+        {
+          "label": "UNESCO官方世界遺產名錄",
+          "url": "https://whc.unesco.org/en/list/1246/"
+        },
+        {
+          "label": "UNESCO官方構成地點地圖",
+          "url": "https://whc.unesco.org/en/list/1246/maps/"
+        },
+        {
+          "label": "UNESCO資料集與授權說明",
+          "url": "https://data.unesco.org/explore/assets/whc001/export/"
+        },
+        {
+          "label": "CC BY-SA 4.0授權條款",
+          "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
+    },
+    {
+      "id": "heritage-component:1246:11",
+      "name": "石見銀山街道 温泉津沖泊道",
+      "kind": "representative",
+      "label": "UNESCO官方構成部件座標（代表點，非入口）",
+      "latitude": 35.0972222222,
+      "longitude": 132.3622222222,
+      "sources": [
+        {
+          "label": "UNESCO官方世界遺產名錄",
+          "url": "https://whc.unesco.org/en/list/1246/"
+        },
+        {
+          "label": "UNESCO官方構成地點地圖",
+          "url": "https://whc.unesco.org/en/list/1246/maps/"
+        },
+        {
+          "label": "UNESCO資料集與授權說明",
+          "url": "https://data.unesco.org/explore/assets/whc001/export/"
+        },
+        {
+          "label": "CC BY-SA 4.0授權條款",
+          "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
+    },
+    {
+      "id": "heritage-component:1246:12",
+      "name": "鞆ヶ浦",
+      "kind": "representative",
+      "label": "UNESCO官方構成部件座標（代表點，非入口）",
+      "latitude": 35.1258333333,
+      "longitude": 132.3772222222,
+      "sources": [
+        {
+          "label": "UNESCO官方世界遺產名錄",
+          "url": "https://whc.unesco.org/en/list/1246/"
+        },
+        {
+          "label": "UNESCO官方構成地點地圖",
+          "url": "https://whc.unesco.org/en/list/1246/maps/"
+        },
+        {
+          "label": "UNESCO資料集與授權說明",
+          "url": "https://data.unesco.org/explore/assets/whc001/export/"
+        },
+        {
+          "label": "CC BY-SA 4.0授權條款",
+          "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
+    },
+    {
+      "id": "heritage-component:1246:13",
+      "name": "沖泊",
+      "kind": "representative",
+      "label": "UNESCO官方構成部件座標（代表點，非入口）",
+      "latitude": 35.085,
+      "longitude": 132.3416666667,
+      "sources": [
+        {
+          "label": "UNESCO官方世界遺產名錄",
+          "url": "https://whc.unesco.org/en/list/1246/"
+        },
+        {
+          "label": "UNESCO官方構成地點地圖",
+          "url": "https://whc.unesco.org/en/list/1246/maps/"
+        },
+        {
+          "label": "UNESCO資料集與授權說明",
+          "url": "https://data.unesco.org/explore/assets/whc001/export/"
+        },
+        {
+          "label": "CC BY-SA 4.0授權條款",
+          "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
+    },
+    {
+      "id": "heritage-component:1246:14",
+      "name": "溫泉津",
+      "kind": "representative",
+      "label": "UNESCO官方構成部件座標（代表點，非入口）",
+      "latitude": 35.0961111111,
+      "longitude": 132.3477777778,
+      "sources": [
+        {
+          "label": "UNESCO官方世界遺產名錄",
+          "url": "https://whc.unesco.org/en/list/1246/"
+        },
+        {
+          "label": "UNESCO官方構成地點地圖",
+          "url": "https://whc.unesco.org/en/list/1246/maps/"
+        },
+        {
+          "label": "UNESCO資料集與授權說明",
+          "url": "https://data.unesco.org/explore/assets/whc001/export/"
+        },
+        {
+          "label": "CC BY-SA 4.0授權條款",
+          "url": "https://creativecommons.org/licenses/by-sa/4.0/"
         }
       ]
     }

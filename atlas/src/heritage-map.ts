@@ -72,10 +72,16 @@ export function mountHeritage(root:HTMLElement,params:URLSearchParams,data:Herit
   const markerLayer=L.layerGroup().addTo(map);
   const markers=new Map<string,L.Marker>();
   const key=(site:HeritageSite,place:HeritagePlace)=>`${site.id}:${site.places.indexOf(place)}`;
+  const markerKey=(site:HeritageSite,place:HeritagePlace)=>place.markerId??key(site,place);
   const markerNumbers=new Map<string,string>();let sequence=0;
   let labelFrame=0;
   let activePlaceLabels:HTMLElement[]=[];
-  for(const site of data.sites)for(const place of site.places)markerNumbers.set(key(site,place),String(++sequence).padStart(2,'0'));
+  const numberedMarkers=new Set<string>();
+  for(const site of data.sites)for(const place of site.places){
+    const group=markerKey(site,place);
+    if(!numberedMarkers.has(group)){numberedMarkers.add(group);sequence+=1;}
+    markerNumbers.set(key(site,place),String(sequence).padStart(2,'0'));
+  }
   const national=()=>fitJapanOverview(map);
   function updateUrl(){
     const url=new URL(location.href);
@@ -90,8 +96,9 @@ export function mountHeritage(root:HTMLElement,params:URLSearchParams,data:Herit
       const active=button.dataset.site===selected?.id && (!button.dataset.place || button.dataset.place===String(selected?.places.indexOf(selectedPlace!)));
       button.setAttribute('aria-pressed',String(active));
     });
+    const selectedMarker=selected&&selectedPlace?markers.get(key(selected,selectedPlace)):undefined;
     for(const [id,marker] of markers){
-      const active=!!selected&&!!selectedPlace&&id===key(selected,selectedPlace);
+      const active=!!selectedMarker&&marker===selectedMarker;
       marker.getElement()?.classList.toggle('is-selected',active);marker.setZIndexOffset(active?1000:0);
     }
     refreshPlaceLabels();
@@ -266,30 +273,35 @@ export function mountHeritage(root:HTMLElement,params:URLSearchParams,data:Herit
       const places=site.places.filter(place=>!pref||heritagePlaceHasPrefecture(place,pref));
       button.addEventListener('click',()=>choose(site,places.find(place=>place===selectedPlace)??places[0],true));row.append(button);
       const localList=document.createElement('ul');localList.className='wh-local-list';
+      const renderedMarkers=new Map<string,L.Marker>();
       for(const place of places){
         points.push(place);
         const local=document.createElement('li'),pick=document.createElement('button');pick.type='button';pick.dataset.site=site.id;pick.dataset.place=String(site.places.indexOf(place));pick.className='wh-place-select';
         const placePrefectures=heritagePlacePrefectureCodes(place).map(code=>PREFECTURES.find(p=>p.code===code)?.zh).filter(Boolean).join('／');
         const number=markerNumbers.get(key(site,place))??'??';
-        pick.textContent=`#${number} · ${placePrefectures} · ${place.label}`;
+        pick.textContent=`#${number} · ${placePrefectures} · ${place.label}${place.markerId?' · 共用 marker':''}`;
         pick.addEventListener('click',()=>choose(site,place,true));local.append(pick);localList.append(local);
-        const marker=L.marker([place.lat,place.lon],{keyboard:true,title:`#${number} · ${site.zh} · ${placePrefectures} · ${place.label}`,alt:`#${number} · ${site.zh} · ${placePrefectures} · ${place.label}`,
-          icon:L.divIcon({className:`wh-marker wh-${site.kind}`,html:`<span aria-hidden="true">${number}</span><span class="wh-place-label" aria-hidden="true">${esc(place.label)}</span>`,iconSize:[32,32],iconAnchor:[16,16]})});
-        // Reserve the top edge for the map's fullscreen control and its touch target.
-        marker.bindPopup(heritagePopup(site,place,number),{maxWidth:340,minWidth:230,autoPan:true,keepInView:true,autoPanPaddingTopLeft:[5,80],autoPanPaddingBottomRight:[56,8]});
-        marker.on('click',()=>chooseMarker(site,place,marker));
-        marker.on('keydown',event=>{
-          const original=(event as L.LeafletKeyboardEvent).originalEvent;
-          if(original.key==='Enter'||original.key===' '){
-            L.DomEvent.stop(original);chooseMarker(site,place,marker);
-          }
-        });
-        markers.set(key(site,place),marker);markerLayer.addLayer(marker);
+        const group=markerKey(site,place);let marker=renderedMarkers.get(group);
+        if(!marker){
+          marker=L.marker([place.lat,place.lon],{keyboard:true,title:`#${number} · ${site.zh} · ${placePrefectures} · ${place.label}`,alt:`#${number} · ${site.zh} · ${placePrefectures} · ${place.label}`,
+            icon:L.divIcon({className:`wh-marker wh-${site.kind}`,html:`<span aria-hidden="true">${number}</span><span class="wh-place-label" aria-hidden="true">${esc(place.label)}</span>`,iconSize:[32,32],iconAnchor:[16,16]})});
+          // Reserve the top edge for the map's fullscreen control and its touch target.
+          marker.bindPopup(heritagePopup(site,place,number),{maxWidth:340,minWidth:230,autoPan:true,keepInView:true,autoPanPaddingTopLeft:[5,80],autoPanPaddingBottomRight:[56,8]});
+          marker.on('click',()=>chooseMarker(site,place,marker!));
+          marker.on('keydown',event=>{
+            const original=(event as L.LeafletKeyboardEvent).originalEvent;
+            if(original.key==='Enter'||original.key===' '){
+              L.DomEvent.stop(original);chooseMarker(site,place,marker!);
+            }
+          });
+          renderedMarkers.set(group,marker);markerLayer.addLayer(marker);
+        }
+        markers.set(key(site,place),marker);
       }
       row.append(localList);list.append(row);
     }
     if(!sites.length){const empty=document.createElement('li');empty.className='wh-empty';empty.textContent=data.sites.length?'此篩選沒有已列入名錄的世界遺產。':'世界遺產資料準備中。';list.append(empty);}
-    status.textContent=`${sites.length} 項遺產 · ${points.length} 個代表地點${selected&&!sites.includes(selected)?' · 目前選取的遺產不在此篩選內':''}`;
+    status.textContent=`${sites.length} 項遺產 · ${points.length} 個構成部件 · ${new Set(markers.values()).size} 個地圖 marker${selected&&!sites.includes(selected)?' · 目前選取的遺產不在此篩選內':''}`;
     if(fit){if(points.length)map.fitBounds(L.latLngBounds(points.map(p=>L.latLng(p.lat,p.lon))),{padding:[25,25],maxZoom:10,animate:false});else national();}
     paintSelection();updateUrl();
   }
