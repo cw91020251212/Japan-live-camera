@@ -7,86 +7,13 @@ import {escapeHtml as esc, icon} from './ui';
 import {bindAtlasFullscreen} from './atlas-fullscreen';
 import {atlasMapRefreshMarkup,bindAtlasMapRefresh} from './atlas-map-refresh';
 import {bindLeafletUserLocationWithHook,isJapanCoordinate} from './user-location';
-import {visibleMountainLabels as visiblePlaceLabels,type MountainLabelCandidate as PlaceLabelCandidate,type MountainLabelSide as PlaceLabelSide,type LabelRect} from './mountain-map-labels';
+import {visibleMountainLabels as visiblePlaceLabels,type MountainLabelCandidate as PlaceLabelCandidate,type LabelRect} from './mountain-map-labels';
 import {mountSharedBasemapControl} from './shared-basemap-control';
 import {bindMapOverlayDismissal} from './map-overlay-dismissal';
 import {fitJapanOverview} from './japan-map-standards';
 import {createMountLifecycle} from './mount-lifecycle';
 import './heritage.css';
 import './heritage-fullscreen.css';
-
-const heritagePinsOverlap=(a:LabelRect,b:LabelRect,gap=2)=>a.left<b.right+gap&&a.right>b.left-gap&&a.top<b.bottom+gap&&a.bottom>b.top-gap;
-export function visibleHeritageLabels(candidates:PlaceLabelCandidate[],viewport:LabelRect,obstacles:LabelRect[]=[]):Map<string,PlaceLabelSide>{
-  const placements=visiblePlaceLabels(candidates,viewport,obstacles);
-  const selected=candidates.find(candidate=>candidate.selected);
-  const ambiguous=candidates.filter(candidate=>selected
-    ?candidate.id!==selected.id&&heritagePinsOverlap(candidate.pin,selected.pin)
-    :candidates.some(other=>other.id!==candidate.id&&heritagePinsOverlap(candidate.pin,other.pin)));
-  for(const candidate of ambiguous)placements.delete(candidate.id);
-  return placements;
-}
-export function layoutHeritageMarkers(candidates:{id:string;pin:LabelRect;selected:boolean}[],obstacles:LabelRect[]=[],viewport?:LabelRect):Map<string,{x:number;y:number}>{
-  const ordered=[...candidates].sort((a,b)=>a.id.localeCompare(b.id)),remaining=new Set(ordered.map(candidate=>candidate.id));
-  const offsets=new Map<string,{x:number;y:number}>();
-  for(const seed of ordered){
-    if(!remaining.delete(seed.id))continue;
-    const cluster=[seed];
-    for(let index=0;index<cluster.length;index++)for(const candidate of ordered){
-      if(remaining.has(candidate.id)&&heritagePinsOverlap(cluster[index].pin,candidate.pin)){remaining.delete(candidate.id);cluster.push(candidate);}
-    }
-    if(cluster.length<2)continue;
-    const center=cluster.find(candidate=>candidate.selected)??cluster[0];
-    offsets.set(center.id,{x:0,y:0});
-    const satellites=cluster.filter(candidate=>candidate.id!==center.id).sort((a,b)=>a.id.localeCompare(b.id));
-    const centerX=(center.pin.left+center.pin.right)/2,centerY=(center.pin.top+center.pin.bottom)/2;
-    const radius=Math.max(center.selected?125:52,satellites.length*5.2);
-    satellites.forEach((candidate,index)=>{
-      const angle=-Math.PI/2+2*Math.PI*index/satellites.length;
-      offsets.set(candidate.id,{x:centerX+radius*Math.cos(angle)-(candidate.pin.left+candidate.pin.right)/2,y:centerY+radius*Math.sin(angle)-(candidate.pin.top+candidate.pin.bottom)/2});
-    });
-  }
-  if(viewport){
-    const fixed=ordered.filter(candidate=>candidate.selected||(!offsets.has(candidate.id)&&!obstacles.some(other=>heritagePinsOverlap(candidate.pin,other)))).map(candidate=>candidate.pin);
-    const occupied=[...obstacles,...fixed];
-    for(const candidate of ordered){
-      const preferred=offsets.get(candidate.id)??{x:0,y:0},p=candidate.pin;
-      if(candidate.selected||(!offsets.has(candidate.id)&&!obstacles.some(other=>heritagePinsOverlap(p,other))))continue;
-      if(p.right<viewport.left-140||p.left>viewport.right+140||p.bottom<viewport.top-140||p.top>viewport.bottom+140)continue;
-      let found=false;
-      for(let ring=0;ring<=12&&!found;ring++)for(let dx=-ring;dx<=ring&&!found;dx++)for(let dy=-ring;dy<=ring&&!found;dy++){
-        if(Math.max(Math.abs(dx),Math.abs(dy))!==ring)continue;
-        const x=preferred.x+dx*36,y=preferred.y+dy*36,rect={left:p.left+x,top:p.top+y,right:p.right+x,bottom:p.bottom+y};
-        if(rect.left<viewport.left||rect.right>viewport.right||rect.top<viewport.top||rect.bottom>viewport.bottom||occupied.some(other=>heritagePinsOverlap(rect,other)))continue;
-        offsets.set(candidate.id,{x,y});found=true;
-      }
-      if(!found)offsets.set(candidate.id,preferred);
-      const placed=offsets.get(candidate.id)!;
-      occupied.push({left:p.left+placed.x,top:p.top+placed.y,right:p.right+placed.x,bottom:p.bottom+placed.y});
-    }
-  }
-  return offsets;
-}
-const markerOffsetState=new WeakMap<HTMLElement,{base:string;x:number;y:number;composed:string}>();
-export function heritageOriginalPin(bounds:LabelRect,currentTransform:string,previous:{x:number;y:number;composed:string}|undefined):LabelRect{
-  if(!previous||currentTransform!==previous.composed)return bounds;
-  return {left:bounds.left-previous.x,top:bounds.top-previous.y,right:bounds.right-previous.x,bottom:bounds.bottom-previous.y};
-}
-function applyHeritageMarkerOffset(element:HTMLElement,offset:{x:number;y:number}){
-  const previous=markerOffsetState.get(element),current=element.style.transform;
-  const base=previous&&current===previous.composed?previous.base:current;
-  const composed=offset.x||offset.y?`${base}${base?' ':''}translate(${offset.x}px, ${offset.y}px)`:base;
-  if(current!==composed)element.style.transform=composed;
-  markerOffsetState.set(element,{base,x:offset.x,y:offset.y,composed:element.style.transform});
-  const svg=element.querySelector<SVGSVGElement>('.wh-marker-leader');
-  if(!svg)return;
-  svg.style.display=offset.x||offset.y?'block':'none';
-  const extent=Math.ceil(Math.max(48,Math.abs(offset.x)+16,Math.abs(offset.y)+16)+8);
-  svg.style.left=`${16-extent}px`;svg.style.top=`${16-extent}px`;svg.style.width=`${extent*2}px`;svg.style.height=`${extent*2}px`;
-  svg.setAttribute('viewBox',`${16-extent} ${16-extent} ${extent*2} ${extent*2}`);
-  for(const line of Array.from(svg.querySelectorAll('line'))){
-    line.setAttribute('x1',String(16-offset.x));line.setAttribute('y1',String(16-offset.y));line.setAttribute('x2','16');line.setAttribute('y2','16');
-  }
-}
 
 const mounted=new WeakMap<HTMLElement,()=>void>();
 function heritagePopup(site:HeritageSite,place:HeritagePlace,number:string):string{
@@ -124,7 +51,7 @@ export function mountHeritage(root:HTMLElement,params:URLSearchParams,data:Herit
     <p class="wh-marker-readout" role="status" aria-live="polite" aria-atomic="true" hidden><span class="wh-marker-readout-label"></span><a class="wh-google-map" target="_blank" rel="noopener noreferrer">Google 地圖定位 ↗</a></p>
     <div class="wh-detail-dialog" hidden role="dialog" aria-modal="true" aria-label="世界遺產詳細資料"><div class="wh-detail-dialog-panel"><button type="button" class="wh-dialog-close" aria-label="關閉世界遺產詳細資料">關閉</button><section class="wh-dialog-detail" aria-label="世界遺產詳細資料"></section></div></div>
     </div>
-    <p class="wh-note" id="wh-map-help"><span class="wh-legend-cultural">● 文化遺產</span> <span class="wh-legend-natural">● 自然遺產</span> <span>密集標記以引線分散顯示，定位仍使用原座標。</span></p></div>
+    <p class="wh-note" id="wh-map-help"><span class="wh-legend-cultural">● 文化遺產</span> <span class="wh-legend-natural">● 自然遺產</span></p></div>
     <div class="wh-reading"><section class="wh-selection" aria-label="選取遺產詳情" hidden></section>
     <section class="wh-directory" aria-labelledby="wh-list-title"><h2 id="wh-list-title">遺產文字目錄</h2><ul class="wh-list"></ul></section></div></div>
     <p class="wh-note wh-data-note atlas-map-note">資料：UNESCO 世界遺產名錄${data.asOf?` · 更新至 ${esc(data.asOf)}`:''}。列入年份為首次列入名錄的年份；擴展另列。</p>
@@ -149,7 +76,6 @@ export function mountHeritage(root:HTMLElement,params:URLSearchParams,data:Herit
   let labelFrame=0;
   let activePlaceLabels:HTMLElement[]=[];
   for(const site of data.sites)for(const place of site.places)markerNumbers.set(key(site,place),String(++sequence).padStart(2,'0'));
-  const fanOutMarkerIds=new Set(data.sites.flatMap(site=>site.id==='1418'?site.places.filter(place=>place.label.startsWith('忍野八海：')||place.label==='富士山上部區域（山頂代表點）').map(place=>key(site,place)):[]));
   const national=()=>fitJapanOverview(map);
   function updateUrl(){
     const url=new URL(location.href);
@@ -174,20 +100,6 @@ export function mountHeritage(root:HTMLElement,params:URLSearchParams,data:Herit
     if(labelFrame&&typeof cancelAnimationFrame==='function')cancelAnimationFrame(labelFrame);
     const update=()=>{
       labelFrame=0;
-      const layoutCandidates:{id:string;pin:LabelRect;selected:boolean}[]=[];
-      const elementById=new Map<string,HTMLElement>();
-      for(const [id,marker] of markers){
-        if(!fanOutMarkerIds.has(id))continue;
-        const element=marker.getElement();if(!element)continue;
-        const bounds=element.getBoundingClientRect();if(!bounds.width||!bounds.height)continue;
-        const previous=markerOffsetState.get(element);
-        layoutCandidates.push({id,selected:!!selected&&!!selectedPlace&&id===key(selected,selectedPlace),pin:heritageOriginalPin(bounds,element.style.transform,previous)});
-        elementById.set(id,element);
-      }
-      const mapRect=get<HTMLElement>('.wh-map').getBoundingClientRect();
-      const otherPins=Array.from(markers.entries()).filter(([id])=>!fanOutMarkerIds.has(id)).map(([,marker])=>marker.getElement()?.getBoundingClientRect()).filter((bounds):bounds is DOMRect=>!!bounds&&!!bounds.width&&!!bounds.height);
-      const markerOffsets=layoutHeritageMarkers(layoutCandidates,otherPins,mapRect.width&&mapRect.height?mapRect:undefined);
-      for(const [id,element] of elementById)applyHeritageMarkerOffset(element,markerOffsets.get(id)??{x:0,y:0});
       const showAll=map.getZoom()>=8;
       const selectedId=selected&&selectedPlace?key(selected,selectedPlace):null;
       if(!showAll&&!selectedId){
@@ -195,6 +107,7 @@ export function mountHeritage(root:HTMLElement,params:URLSearchParams,data:Herit
         activePlaceLabels=[];
         return;
       }
+      const mapRect=get<HTMLElement>('.wh-map').getBoundingClientRect();
       const viewBounds=showAll&&typeof map.getBounds==='function'?map.getBounds().pad(0.15):null;
       const labelById=new Map<string,HTMLElement>();
       const candidates:PlaceLabelCandidate[]=[];
@@ -210,7 +123,7 @@ export function mountHeritage(root:HTMLElement,params:URLSearchParams,data:Herit
       const rect=(element:Element|null):LabelRect|null=>{if(!element)return null;const r=element.getBoundingClientRect();return r.width&&r.height?{left:r.left,top:r.top,right:r.right,bottom:r.bottom}:null;};
       const frame=get<HTMLElement>('.wh-map-frame');
       const obstacles=[...Array.from(frame.querySelectorAll<HTMLElement>('.leaflet-control')),get<HTMLButtonElement>('.wh-fullscreen'),get<HTMLElement>('.wh-marker-readout')].filter(element=>!element.hidden).map(rect).filter((item):item is LabelRect=>Boolean(item));
-      const placements=visibleHeritageLabels(candidates,{left:mapRect.left,top:mapRect.top,right:mapRect.right,bottom:mapRect.bottom},obstacles);
+      const placements=visiblePlaceLabels(candidates,{left:mapRect.left,top:mapRect.top,right:mapRect.right,bottom:mapRect.bottom},obstacles);
       for(const label of activePlaceLabels)label.classList.remove('is-visible','is-top','is-right','is-left','is-bottom');
       const nextActive:HTMLElement[]=[];
       for(const [id,side] of placements){
@@ -358,11 +271,10 @@ export function mountHeritage(root:HTMLElement,params:URLSearchParams,data:Herit
         const local=document.createElement('li'),pick=document.createElement('button');pick.type='button';pick.dataset.site=site.id;pick.dataset.place=String(site.places.indexOf(place));pick.className='wh-place-select';
         const placePrefectures=heritagePlacePrefectureCodes(place).map(code=>PREFECTURES.find(p=>p.code===code)?.zh).filter(Boolean).join('／');
         const number=markerNumbers.get(key(site,place))??'??';
-        const leader=fanOutMarkerIds.has(key(site,place))?'<svg class="wh-marker-leader" aria-hidden="true"><line class="wh-marker-leader-outline"/><line class="wh-marker-leader-stroke"/></svg>':'';
         pick.textContent=`#${number} · ${placePrefectures} · ${place.label}`;
         pick.addEventListener('click',()=>choose(site,place,true));local.append(pick);localList.append(local);
         const marker=L.marker([place.lat,place.lon],{keyboard:true,title:`#${number} · ${site.zh} · ${placePrefectures} · ${place.label}`,alt:`#${number} · ${site.zh} · ${placePrefectures} · ${place.label}`,
-          icon:L.divIcon({className:`wh-marker wh-${site.kind}`,html:`${leader}<span aria-hidden="true">${number}</span><span class="wh-place-label" aria-hidden="true">${esc(place.label)}</span>`,iconSize:[32,32],iconAnchor:[16,16]})});
+          icon:L.divIcon({className:`wh-marker wh-${site.kind}`,html:`<span aria-hidden="true">${number}</span><span class="wh-place-label" aria-hidden="true">${esc(place.label)}</span>`,iconSize:[32,32],iconAnchor:[16,16]})});
         // Reserve the top edge for the map's fullscreen control and its touch target.
         marker.bindPopup(heritagePopup(site,place,number),{maxWidth:340,minWidth:230,autoPan:true,keepInView:true,autoPanPaddingTopLeft:[5,80],autoPanPaddingBottomRight:[56,8]});
         marker.on('click',()=>chooseMarker(site,place,marker));

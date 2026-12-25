@@ -13,90 +13,13 @@ vi.mock('leaflet',()=>({default:{
   marker:(point:any,options:any)=>{const marker={point,options,handlers:{} as Record<string,(event?:any)=>void>,element:document.createElement('div'),popupContent:'',popupOptions:{},popupOpen:false,on(event:string,fn:()=>void){this.handlers[event]=fn;return this;},bindPopup(content:string,popupOptions:any){this.popupContent=content;this.popupOptions=popupOptions;return this;},openPopup(){this.popupOpen=true;return this;},getElement(){return this.element;},setZIndexOffset:vi.fn()};state.markers.push(marker);return marker;},
   layerGroup:()=>{const layer={layers:[] as any[],clearLayers(){this.layers=[];},addLayer(marker:any){this.layers.push(marker);return this;},addTo(map:any){map.addLayer(this);return this;}};state.markerLayer=layer;return layer;},
 } }));
-import {heritageOriginalPin,layoutHeritageMarkers,mountHeritage,visibleHeritageLabels} from '../src/heritage-map';
+import {mountHeritage} from '../src/heritage-map';
 let root:HTMLElement;
 const select=(css:string,value:string)=>{const el=root.querySelector<HTMLSelectElement>(css)!;el.value=value;el.dispatchEvent(new Event('change'));};
 const popupFor=(marker:any)=>{const popup=document.createElement('div');popup.innerHTML=marker.popupContent;root.querySelector('.wh-map')!.append(popup);return popup;};
 beforeEach(()=>{state.markers=[];history.replaceState({},'','/heritage/');root=document.createElement('main');document.body.append(root);});
 afterEach(()=>{root.remove();vi.restoreAllMocks();});
 describe('nationwide heritage interaction',()=>{
-  it('only subtracts the previous visual offset while Leaflet has retained that transform',()=>{
-    const pin={left:100,top:150,right:132,bottom:182},previous={x:40,y:-20,composed:'base translate(40px, -20px)'};
-    expect(heritageOriginalPin(pin,previous.composed,previous)).toEqual({left:60,top:170,right:92,bottom:202});
-    expect(heritageOriginalPin(pin,'new Leaflet position',previous)).toEqual(pin);
-  });
-  it('keeps the eight overview pins clickable without covering other heritage pins',()=>{
-    const candidates=Array.from({length:8},(_,index)=>({id:String(47+index),selected:false,pin:{left:300,top:200,right:332,bottom:232}}));
-    const obstacles=[{left:300,top:200,right:332,bottom:232},{left:250,top:200,right:282,bottom:232}];
-    const offsets=layoutHeritageMarkers(candidates,obstacles,{left:0,top:0,right:700,bottom:500});
-    const shown=candidates.map(candidate=>{const o=offsets.get(candidate.id)??{x:0,y:0},p=candidate.pin;return {left:p.left+o.x,top:p.top+o.y,right:p.right+o.x,bottom:p.bottom+o.y};});
-    const overlaps=(a:{left:number;right:number;top:number;bottom:number},b:typeof a)=>a.left<b.right&&a.right>b.left&&a.top<b.bottom&&a.bottom>b.top;
-    for(const pin of shown)for(const obstacle of obstacles)expect(overlaps(pin,obstacle)).toBe(false);
-    for(let i=0;i<shown.length;i++)for(let j=i+1;j<shown.length;j++)expect(overlaps(shown[i],shown[j])).toBe(false);
-  });
-  it.each([false,true])('moves the Fujisan summit marker away from an overlapping heritage marker when another marker is selected=%s',selected=>{
-    const pin={left:100,top:100,right:132,bottom:132},candidates=[{id:'37',pin,selected:false},{id:'48',pin:{left:260,top:100,right:292,bottom:132},selected}],obstacles=[{left:100,top:100,right:132,bottom:132}];
-    const offset=layoutHeritageMarkers(candidates,obstacles,{left:0,top:0,right:400,bottom:300}).get('37')??{x:0,y:0};
-    const shown={left:pin.left+offset.x,top:pin.top+offset.y,right:pin.right+offset.x,bottom:pin.bottom+offset.y};
-    expect(shown.left<obstacles[0].right+2&&shown.right>obstacles[0].left-2&&shown.top<obstacles[0].bottom+2&&shown.bottom>obstacles[0].top-2).toBe(false);
-  });
-  it.each(['48','54'])('leaves space for the selected #%s label after the pins fan out',selected=>{
-    const pins=[['47',379.5,260],['48',370.5,249],['49',371.5,249],['50',371.5,248],['51',373.5,248],['52',372.5,248],['53',373.5,247],['54',375.5,246]] as const;
-    const candidates=pins.map(([id,x,y])=>({id,selected:id===selected,pin:{left:x,top:y,right:x+32,bottom:y+32}}));
-    const offsets=layoutHeritageMarkers(candidates);
-    const displayed=candidates.map(candidate=>{const offset=offsets.get(candidate.id)??{x:0,y:0},p=candidate.pin;return {...candidate,pin:{left:p.left+offset.x,top:p.top+offset.y,right:p.right+offset.x,bottom:p.bottom+offset.y},label:{left:0,top:0,right:160,bottom:28}};});
-    expect(visibleHeritageLabels(displayed,{left:90,top:16,right:670,bottom:516},[]).has(selected)).toBe(true);
-  });
-  it.each(['48','54'])('keeps the selected overlapping Oshino Hakkai pin #%s paired with its own label',selected=>{
-    // Screen rectangles measured at the normal component-selection zoom, with official coordinates unchanged.
-    const pins=[['47',379.5,260],['48',370.5,249],['49',371.5,249],['50',371.5,248],['51',373.5,248],['52',372.5,248],['53',373.5,247],['54',375.5,246]] as const;
-    const candidates=pins.map(([id,x,y])=>({id,selected:id===selected,pin:{left:x,top:y,right:x+32,bottom:y+32},label:{left:0,top:0,right:128,bottom:28}}));
-    const before=JSON.stringify(candidates);
-    const positions=visibleHeritageLabels(candidates,{left:90,top:16,right:670,bottom:516},[]);
-    expect(positions.has(selected)).toBe(true);
-    expect(positions.has(selected==='48'?'54':'48')).toBe(false);
-    expect(JSON.stringify(candidates)).toBe(before);
-  });
-  it('hides names from every colliding pin when no pin is selected',()=>{
-    const pins=[['47',379.5,260],['48',370.5,249],['49',371.5,249],['50',371.5,248],['51',373.5,248],['52',372.5,248],['53',373.5,247],['54',375.5,246]] as const;
-    const candidates=pins.map(([id,x,y])=>({id,selected:false,pin:{left:x,top:y,right:x+32,bottom:y+32},label:{left:0,top:0,right:128,bottom:28}}));
-    expect(visibleHeritageLabels(candidates,{left:90,top:16,right:670,bottom:516},[]).size).toBe(0);
-  });
-  it('identifies the selected #62 marker by its exact name in the map readout',()=>{
-    mountHeritage(root,new URLSearchParams(),HERITAGE_DATA);
-    const marker=state.markers.find(item=>item.options.title.startsWith('#62 ·'))!;
-    marker.handlers.click();
-    expect(marker.element.classList.contains('is-selected')).toBe(true);
-    expect(root.querySelector('.wh-marker-readout-label')?.textContent).toContain('#62 · 富士山：信仰與藝術之源 · 忍野八海：御釜池');
-  });
-  it('visually fans out the eight overlapping Oshino pins without changing coordinates or marker count',()=>{
-    mountHeritage(root,new URLSearchParams(),HERITAGE_DATA);
-    const measured=new Map([['47',[379.5,260]],['48',[370.5,249]],['49',[371.5,249]],['50',[371.5,248]],['51',[373.5,248]],['52',[372.5,248]],['53',[373.5,247]],['54',[375.5,246]]] as const);
-    const candidates=state.markers.filter(marker=>measured.has(marker.options.title.match(/^#(\d+)/)?.[1]??'')).map(marker=>{
-      const id=marker.options.title.match(/^#(\d+)/)![1],[left,top]=measured.get(id)!;
-      return {id,selected:id==='48',point:marker.point,pin:{left,top,right:left+32,bottom:top+32}};
-    });
-    expect(candidates).toHaveLength(8);
-    const original=candidates.map(({id,point})=>[id,[...point]]);
-    const offsets=layoutHeritageMarkers(candidates);
-    const shown=candidates.map(candidate=>{
-      const offset=offsets.get(candidate.id)??{x:0,y:0};
-      return {id:candidate.id,left:candidate.pin.left+offset.x,top:candidate.pin.top+offset.y,right:candidate.pin.right+offset.x,bottom:candidate.pin.bottom+offset.y};
-    });
-    for(let i=0;i<shown.length;i++)for(let j=i+1;j<shown.length;j++){
-      const a=shown[i],b=shown[j];
-      expect(a.left<b.right-2&&a.right>b.left+2&&a.top<b.bottom-2&&a.bottom>b.top+2,`${a.id} overlaps ${b.id}`).toBe(false);
-    }
-    expect(offsets.get('48')).toEqual({x:0,y:0});
-    expect(candidates.map(({id,point})=>[id,[...point]])).toEqual(original);
-    expect(state.markerLayer.layers).toHaveLength(103);
-    const oshino=state.markers.filter(marker=>marker.options.title.includes('忍野八海：'));
-    expect(oshino).toHaveLength(8);
-    expect(oshino.every(marker=>marker.options.icon.html.includes('wh-marker-leader'))).toBe(true);
-    const summit=state.markers.find(marker=>marker.options.title.startsWith('#51 ·'))!;
-    expect(summit.options.icon.html).toContain('class="wh-marker-leader"');
-    expect(state.markers.filter(marker=>!marker.options.title.includes('忍野八海：')&&!marker.options.title.startsWith('#51 ·')).every(marker=>!marker.options.icon.html.includes('wh-marker-leader'))).toBe(true);
-  });
 
   it('gives every verified component a marker and a list button with cultural/natural distinction',()=>{
     mountHeritage(root,new URLSearchParams(),fixture);
@@ -115,7 +38,7 @@ describe('nationwide heritage interaction',()=>{
     mountHeritage(root,new URLSearchParams(),fixture);
     expect(root.querySelector<HTMLDetailsElement>('.wh-filter-panel')?.open).toBe(false);
     expect(root.querySelector('#wh-map-help')?.textContent).toContain('● 文化遺產 ● 自然遺產');
-    expect(root.querySelector('#wh-map-help')?.textContent).toContain('定位仍使用原座標');
+    expect(root.querySelector('#wh-map-help')?.textContent).not.toContain('定位仍使用原座標');
     expect(root.querySelector<HTMLElement>('.wh-selection')?.hidden).toBe(true);
     expect(root.querySelector('.wh-selection')?.textContent).toBe('');
   });
@@ -363,10 +286,9 @@ describe('nationwide heritage interaction',()=>{
   it('places the component name beside its stable number on the same fixed-coordinate marker',()=>{
     mountHeritage(root,new URLSearchParams(),HERITAGE_DATA);
     const marker=state.markerLayer.layers.find((item:any)=>item.options.title.includes('三保松原'))!;
-    const summit=state.markerLayer.layers.find((item:any)=>item.options.title.startsWith('#51 ·'))!;
     const site=HERITAGE_DATA.sites.find(item=>item.id==='1418')!,place=site.places.find(item=>item.label==='三保松原')!;
     expect(marker.options.icon.html).toContain(`class="wh-place-label" aria-hidden="true">${place.label}</span>`);
-    expect(summit.options.icon.html).toContain('class="wh-marker-leader"');
+    expect(state.markerLayer.layers.every((item:any)=>!item.options.icon.html.includes('wh-marker-leader'))).toBe(true);
     expect(marker.options.icon.html).toContain('aria-hidden="true">');
     expect(marker.options.icon.iconSize).toEqual([32,32]);expect(marker.options.icon.iconAnchor).toEqual([16,16]);
     expect(state.map.on).toHaveBeenCalledWith('zoomend moveend',expect.any(Function));
