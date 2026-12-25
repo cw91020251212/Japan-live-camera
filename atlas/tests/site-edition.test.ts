@@ -22,8 +22,8 @@ describe('website colophon', () => {
     await import('../src/main');
     const footer = document.querySelector('main + footer');
     expect(footer?.querySelector('.edition-byline')?.textContent).toBe('資料整理：Wong wai');
-    expect(footer?.querySelector('.edition-name')?.textContent).toBe('日本在望 V1.0');
-    expect(footer?.querySelector('.edition-version')?.textContent).toBe('V1.0');
+    expect(footer?.querySelector('.edition-name')?.textContent).toBe('日本在望 V1.1');
+    expect(footer?.querySelector('.edition-version')?.textContent).toBe('V1.1');
     expect(document.querySelectorAll('.edition-byline')).toHaveLength(1);
     const editionStyles = readFileSync('src/site-edition.css', 'utf8');
     expect(editionStyles).toContain('.edition-foot .edition-version');
