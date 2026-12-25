@@ -57,6 +57,7 @@ export function createHeritageDetails(site:HeritageSite,prefCode?:string,county=
     const link=node('a',`${placePrefectures} · ${place.label}${county?'：在世界遺產地圖定位':'：看縣內介紹'}`);
     link.href=county?heritageMapHref(site,linkCode,place):heritageCountyHref(site,linkCode);
     if(prefCode&&heritagePlaceHasPrefecture(place,prefCode))li.classList.add('is-selected');
+    if(place.description)li.append(node('p',place.description,'wh-place-description'));
     const coordinates=node('span',`座標（代表位置）：${place.lat.toFixed(5)}, ${place.lon.toFixed(5)}`,'wh-place-coordinates');
     const mapLink=node('a','Google 地圖定位 ↗','wh-place-map');mapLink.href=heritageGoogleMapsUrl(place);mapLink.target='_blank';mapLink.rel='noopener noreferrer';
     mapLink.setAttribute('aria-label',`${site.zh}・${place.label}・Google 地圖座標 ${place.lat}, ${place.lon}（新分頁）`);

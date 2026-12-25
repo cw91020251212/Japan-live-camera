@@ -4,7 +4,7 @@ import HERITAGE_LOCATIONS from 'virtual:place-locations/heritage';
 import {getPlaceLocationFromData} from './place-locations-ui';
 
 export type HeritageKind = 'cultural' | 'natural';
-export interface HeritagePlace {code:string; label:string; lat:number; lon:number; alsoCodes?:string[]; photo?:HeritagePhoto}
+export interface HeritagePlace {code:string; label:string; lat:number; lon:number; alsoCodes?:string[]; description?:string; photo?:HeritagePhoto}
 export interface HeritagePhoto {url:string;caption:string;alt:string;author:string;license:string;sourceUrl:string;licenseUrl:string;width:number;height:number;creditLine?:string;creditUrl?:string;attributionNote?:string}
 export interface HeritageSite {
   id:string; zh:string; officialName:string; kind:HeritageKind; year:number;

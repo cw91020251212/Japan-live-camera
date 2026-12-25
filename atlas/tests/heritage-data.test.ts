@@ -82,6 +82,16 @@ describe('verified heritage membership and listing metadata',()=>{
     expect(yakushima.places[0].label).toContain('屋久島');
     expect(heritageGoogleMapsUrl(yakushima.places[0])).toContain('google.com/maps/search/');
   });
+  it('gives every Fuji World Heritage component its own explanation and verified photo coverage where available',()=>{
+    const fuji=HERITAGE_DATA.sites.find(site=>site.id==='1418')!;
+    expect(fuji.places).toHaveLength(25);
+    expect(fuji.places.every(place=>place.description?.length&&place.description.length>=30)).toBe(true);
+    expect(fuji.places.filter(place=>place.photo).length).toBe(21);
+    const detail=createHeritageDetails(fuji);
+    expect(detail.querySelectorAll('.wh-place-description')).toHaveLength(25);
+    expect(detail.textContent).toContain('御師住宅');
+    expect(detail.textContent).toContain('忍野八海');
+  });
   it('shows matched county entries by default and makes reciprocal links exact',()=>{
     document.body.innerHTML='<main><article class="pf-page"><header class="pf-hero"><nav class="pf-shortcuts"></nav></header><div class="lg-local-guide">Existing mascot</div></article></main>';
     const root=document.querySelector('main')!;

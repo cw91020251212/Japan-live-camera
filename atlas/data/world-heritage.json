@@ -963,7 +963,8 @@
             "creditLine": "照片：河口淺間神社拜殿與大杉",
             "creditUrl": "https://commons.wikimedia.org/wiki/File:Kawaguchi-asama-jinja_haiden_and_sugi_(1).JPG",
             "attributionNote": "照片等比例縮小至 1280 × 851，保留原構圖。"
-          }
+          },
+          "description": "河口淺間神社位於河口湖畔，是富士山北麓信仰與御山行的重要神社。神社境內的七本杉等古木、祭祀空間與富士山景觀，共同保留富士講與地方祭典連結的文化景觀。"
         },
         {
           "code": "22",
@@ -983,7 +984,8 @@
             "creditLine": "照片：富士山本宮淺間大社本殿",
             "creditUrl": "https://commons.wikimedia.org/wiki/File:Fujinomiya_Hongu_Sengen_Taisha_Honden.jpg",
             "attributionNote": "照片等比例縮小至 1280 × 960，保留原構圖；衍生版本依 CC BY-SA 3.0 授權。"
-          }
+          },
+          "description": "富士山本宮淺間大社是富士山信仰的重要中心，社殿面向富士山，湧玉池的湧水亦與富士山地下水及禊祓傳統相連。大社同時承擔富士山登拜入口與淺間信仰的歷史記憶。"
         },
         {
           "code": "22",
@@ -1003,7 +1005,8 @@
             "creditLine": "照片：三保松原與富士山",
             "creditUrl": "https://commons.wikimedia.org/wiki/File:%E4%B8%89%E4%BF%9D%E3%81%AE%E6%9D%BE%E5%8E%9F%2C_Miho_no_matsubara_-_panoramio.jpg",
             "attributionNote": "照片等比例縮小至 1280 × 853，保留原構圖；衍生版本依 CC BY-SA 3.0 授權。"
-          }
+          },
+          "description": "三保松原是駿河灣沿岸的松林景觀，與海面及富士山形成著名的「三保松原—富士山」視線。它既是日本繪畫與文學反覆描寫的景色，也是富士山世界遺產中代表藝術景觀價值的構成資產。"
         },
         {
           "code": "22",
@@ -1012,133 +1015,407 @@
           "lon": 138.7274972222,
           "alsoCodes": [
             "19"
-          ]
+          ],
+          "description": "富士山上部區域是 UNESCO 1418-001 的山頂核心，包含通往山頂的朝聖路線與火山口周邊的信仰遺跡；山頂火山口長久被視為神明所在，登頂與繞行火山口是富士山信仰的重要實踐。",
+          "photo": {
+            "url": "/photos/summit-crater-of-mount-fuji-july-2010.jpg",
+            "caption": "富士山山頂劍峰眺望火山口；代表 UNESCO 1418-001 山頂區域。",
+            "alt": "富士山山頂劍峰眺望火山口；代表 UNESCO 1418-001 山頂區域。",
+            "author": "Shift",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Summit_crater_of_Mount_Fuji_-_July_2010.jpg",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "width": 1280,
+            "height": 960,
+            "creditLine": "照片：富士山山頂劍峰眺望火山口；代表 UNESCO 1418-001 山頂區域。",
+            "creditUrl": "https://commons.wikimedia.org/wiki/File:Summit_crater_of_Mount_Fuji_-_July_2010.jpg",
+            "attributionNote": "圖片縮放至不超過 1280 像素，保留 Wikimedia Commons 授權資訊。"
+          }
         },
         {
           "code": "22",
           "label": "山宮淺間神社",
           "lat": 35.2711083333,
-          "lon": 138.6369416667
+          "lon": 138.6369416667,
+          "description": "山宮淺間神社以直接面向富士山的遙拜所為核心。遙拜所位於熔岩流前端，周圍有熔岩礫石塁；沒有本殿、以遙拜富士山為中心的配置，被視為保留古代富士山祭祀形態的遺構。",
+          "photo": {
+            "url": "/photos/yamamiya-sengen-jinja-haiden.jpg",
+            "caption": "山宮淺間神社拜殿及境內景觀。",
+            "alt": "山宮淺間神社拜殿及境內景觀。",
+            "author": "Saigen Jiro",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yamamiya-sengen-jinja_haiden.JPG",
+            "license": "CC0",
+            "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+            "width": 1280,
+            "height": 850,
+            "creditLine": "照片：山宮淺間神社拜殿及境內景觀。",
+            "creditUrl": "https://commons.wikimedia.org/wiki/File:Yamamiya-sengen-jinja_haiden.JPG",
+            "attributionNote": "圖片縮放至不超過 1280 像素，保留 Wikimedia Commons 授權資訊。"
+          }
         },
         {
           "code": "22",
           "label": "村山淺間神社",
           "lat": 35.2613888889,
-          "lon": 138.6663888889
+          "lon": 138.6663888889,
+          "description": "村山曾是富士山修驗道的中心。明治初年廢佛毀釋前，當地以興法寺為中心，並由村山三坊等管理登拜道與山頂大日堂；境內現仍可見淺間神社、興法寺大日堂、水垢離場與護摩壇等信仰遺構。"
         },
         {
           "code": "22",
           "label": "須山淺間神社",
           "lat": 35.2544416667,
-          "lon": 138.8488888889
+          "lon": 138.8488888889,
+          "description": "須山淺間神社是須山口登山道的起點。早期登山者會在此行禊並祈求登山安全；現存本殿傳為 1823 年建立，境內也保留被稱為「古宮」的小社與杉木林。1524 年棟札證明神社當時已經存在。",
+          "photo": {
+            "url": "/photos/suyama-sengen-jinja-shrine.jpg",
+            "caption": "須山淺間神社本殿。",
+            "alt": "須山淺間神社本殿。",
+            "author": "Sablier de Verrie",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Suyama_Sengen-jinja_Shrine.jpg",
+            "license": "CC0",
+            "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+            "width": 1280,
+            "height": 853,
+            "creditLine": "照片：須山淺間神社本殿。",
+            "creditUrl": "https://commons.wikimedia.org/wiki/File:Suyama_Sengen-jinja_Shrine.jpg",
+            "attributionNote": "圖片縮放至不超過 1280 像素，保留 Wikimedia Commons 授權資訊。"
+          }
         },
         {
           "code": "22",
           "label": "富士淺間神社（須走淺間神社）",
           "lat": 35.3625,
-          "lon": 138.8633305556
+          "lon": 138.8633305556,
+          "description": "富士淺間神社位於富士山東麓，是須走口登山道的起點，亦稱須走淺間神社或東口本宮。神社沿革記載，802 年東麓噴火後曾設齋場祈求鎮火，807 年在鎮火祭遺址奉祀神明；2013 年與富士山一同列入世界文化遺產。",
+          "photo": {
+            "url": "/photos/torii-subashiri-sengen-shrine-3.jpg",
+            "caption": "須走淺間神社鳥居。",
+            "alt": "須走淺間神社鳥居。",
+            "author": "そらみみ",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Torii_of_Subashiri_Sengen_Shrine_3.JPG",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "width": 1280,
+            "height": 960,
+            "creditLine": "照片：須走淺間神社鳥居。",
+            "creditUrl": "https://commons.wikimedia.org/wiki/File:Torii_of_Subashiri_Sengen_Shrine_3.JPG",
+            "attributionNote": "圖片縮放至不超過 1280 像素，保留 Wikimedia Commons 授權資訊。"
+          }
         },
         {
           "code": "19",
           "label": "富士御室淺間神社",
           "lat": 35.5105555556,
-          "lon": 138.7458305556
+          "lon": 138.7458305556,
+          "description": "富士御室淺間神社由富士山二合目的本宮與河口湖畔的里宮構成。本宮相傳於 699 年在富士山二合目奉祀，後來本宮本殿移至里宮；二合目奧宮與本宮、里宮境內於 2013 年列為富士山世界文化遺產構成資產。",
+          "photo": {
+            "url": "/photos/fuji-omuro-sengen-jinja-hongu.jpg",
+            "caption": "富士御室淺間神社本宮。",
+            "alt": "富士御室淺間神社本宮。",
+            "author": "Masanori88",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fuji-omuro-sengen-jinja-Hongu.jpg",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "width": 1280,
+            "height": 960,
+            "creditLine": "照片：富士御室淺間神社本宮。",
+            "creditUrl": "https://commons.wikimedia.org/wiki/File:Fuji-omuro-sengen-jinja-Hongu.jpg",
+            "attributionNote": "圖片縮放至不超過 1280 像素，保留 Wikimedia Commons 授權資訊。"
+          }
         },
         {
           "code": "19",
           "label": "御師住宅（舊外川家）",
           "lat": 35.4799972222,
-          "lon": 138.7958305556
+          "lon": 138.7958305556,
+          "description": "舊外川家住宅是支撐富士山信仰的御師住宅。御師為信徒提供住宿、登山準備、餐食並代為祈禱；主屋建於 1768 年，幕末增建裏座敷，並保存住宅內祭祀富士山之神的神殿與接待空間。",
+          "photo": {
+            "url": "/photos/former-togawa-family-house.jpg",
+            "caption": "富士吉田御師舊外川家住宅。",
+            "alt": "富士吉田御師舊外川家住宅。",
+            "author": "Sakaori",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_former-Togawa_family_house.JPG",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "width": 1280,
+            "height": 960,
+            "creditLine": "照片：富士吉田御師舊外川家住宅。",
+            "creditUrl": "https://commons.wikimedia.org/wiki/File:The_former-Togawa_family_house.JPG",
+            "attributionNote": "圖片縮放至不超過 1280 像素，保留 Wikimedia Commons 授權資訊。"
+          }
         },
         {
           "code": "19",
           "label": "御師住宅（小佐野家）",
           "lat": 35.4761083333,
-          "lon": 138.7938888889
+          "lon": 138.7938888889,
+          "description": "小佐野家住宅是 UNESCO 1418-010 所列的御師住宅，與舊外川家住宅共同代表富士吉田御師町支撐富士山信仰、接待登山信徒的住宿設施。官方資料把兩處合列為御師住宅，反映御師町在信仰旅行中的重要角色。"
         },
         {
           "code": "19",
           "label": "山中湖",
           "lat": 35.4211083333,
-          "lon": 138.8755555556
+          "lon": 138.8755555556,
+          "description": "山中湖是富士五湖之一，也是 UNESCO 1418-011 的構成資產。它是富士五湖中面積最大的湖泊，從空中俯瞰湖形近似鯨魚；湖泊與富士山的組合，構成富士山信仰與藝術景觀的重要背景。",
+          "photo": {
+            "url": "/photos/yamanakako-lake.jpg",
+            "caption": "山中湖及富士山麓景觀。",
+            "alt": "山中湖及富士山麓景觀。",
+            "author": "Jordy Meow",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yamanakako_Lake.jpg",
+            "license": "CC BY 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+            "width": 1280,
+            "height": 853,
+            "creditLine": "照片：山中湖及富士山麓景觀。",
+            "creditUrl": "https://commons.wikimedia.org/wiki/File:Yamanakako_Lake.jpg",
+            "attributionNote": "圖片縮放至不超過 1280 像素，保留 Wikimedia Commons 授權資訊。"
+          }
         },
         {
           "code": "19",
           "label": "河口湖",
           "lat": 35.5130555556,
-          "lon": 138.7466666667
+          "lon": 138.7466666667,
+          "description": "河口湖是 UNESCO 1418-012 的構成資產，也是富士五湖中面積第二大、湖岸線最長者；它是五湖中唯一有橋樑橫跨湖面的湖泊。湖面與富士山的組合，正是富士山自然景觀與藝術表現的重要背景。",
+          "photo": {
+            "url": "/photos/mount-fuji-from-lake-kawaguchi.jpg",
+            "caption": "從河口湖眺望富士山。",
+            "alt": "從河口湖眺望富士山。",
+            "author": "Subramaniam K V",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mount_Fuji_from_Lake_Kawaguchi.jpg",
+            "license": "CC BY 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+            "width": 1280,
+            "height": 853,
+            "creditLine": "照片：從河口湖眺望富士山。",
+            "creditUrl": "https://commons.wikimedia.org/wiki/File:Mount_Fuji_from_Lake_Kawaguchi.jpg",
+            "attributionNote": "圖片縮放至不超過 1280 像素，保留 Wikimedia Commons 授權資訊。"
+          }
         },
         {
           "code": "19",
           "label": "忍野八海：出口池",
           "lat": 35.4536083333,
-          "lon": 138.8366666667
+          "lon": 138.8366666667,
+          "description": "出口池是忍野八海八座湧泉之一。八泉因形狀、景觀與傳說形成江戶後期的巡禮地；出口池也是 UNESCO 1418-013 單獨列出的構成資產。",
+          "photo": {
+            "url": "/photos/deguchi-ike-oshino.jpg",
+            "caption": "忍野八海出口池。",
+            "alt": "忍野八海出口池。",
+            "author": "663highland",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:231028_Deguchi-ike_Oshino_Hakkai_springs_Oshino_Yamanashi_pref_Japan02s3.jpg",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "width": 1280,
+            "height": 853,
+            "creditLine": "照片：忍野八海出口池。",
+            "creditUrl": "https://commons.wikimedia.org/wiki/File:231028_Deguchi-ike_Oshino_Hakkai_springs_Oshino_Yamanashi_pref_Japan02s3.jpg",
+            "attributionNote": "圖片縮放至不超過 1280 像素，保留 Wikimedia Commons 授權資訊。"
+          }
         },
         {
           "code": "19",
           "label": "忍野八海：御釜池",
           "lat": 35.4594416667,
-          "lon": 138.8305555556
+          "lon": 138.8305555556,
+          "description": "御釜池是忍野八海八座湧泉之一，也是 UNESCO 單獨列出的構成資產。它以小巧的泉眼景觀呈現富士山地下水系統與巡禮地景的關係。",
+          "photo": {
+            "url": "/photos/okama-ike-oshino.jpg",
+            "caption": "忍野八海御釜池。",
+            "alt": "忍野八海御釜池。",
+            "author": "663highland",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:231028_Okama-ike_Oshino_Hakkai_springs_Oshino_Yamanashi_pref_Japan01s3.jpg",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "width": 1280,
+            "height": 853,
+            "creditLine": "照片：忍野八海御釜池。",
+            "creditUrl": "https://commons.wikimedia.org/wiki/File:231028_Okama-ike_Oshino_Hakkai_springs_Oshino_Yamanashi_pref_Japan01s3.jpg",
+            "attributionNote": "圖片縮放至不超過 1280 像素，保留 Wikimedia Commons 授權資訊。"
+          }
         },
         {
           "code": "19",
           "label": "忍野八海：底抜池",
           "lat": 35.4594416667,
-          "lon": 138.8313888889
+          "lon": 138.8313888889,
+          "description": "底抜池是忍野八海八座湧泉之一，位於忍野村；與其他七池共同構成山梨縣官方所稱的八海，並由 UNESCO 以 1418-015 單獨列入系列構成資產。",
+          "photo": {
+            "url": "/photos/sokonashi-ike-oshino.jpg",
+            "caption": "忍野八海底抜池。",
+            "alt": "忍野八海底抜池。",
+            "author": "663highland",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:231028_Sokonashi-ike_Oshino_Hakkai_springs_Oshino_Yamanashi_pref_Japan01s3.jpg",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "width": 1280,
+            "height": 853,
+            "creditLine": "照片：忍野八海底抜池。",
+            "creditUrl": "https://commons.wikimedia.org/wiki/File:231028_Sokonashi-ike_Oshino_Hakkai_springs_Oshino_Yamanashi_pref_Japan01s3.jpg",
+            "attributionNote": "圖片縮放至不超過 1280 像素，保留 Wikimedia Commons 授權資訊。"
+          }
         },
         {
           "code": "19",
           "label": "忍野八海：銚子池",
           "lat": 35.4599972222,
-          "lon": 138.8316666667
+          "lon": 138.8316666667,
+          "description": "銚子池是忍野八海八座湧泉之一。UNESCO 將八座湧泉分別列為系列中的構成資產，銚子池則為 1418-016，呈現富士山地下水與地方巡禮景觀的連結。",
+          "photo": {
+            "url": "/photos/choshi-ike-oshino.jpg",
+            "caption": "忍野八海銚子池。",
+            "alt": "忍野八海銚子池。",
+            "author": "663highland",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:231028_Choshi-ike_Oshino_Hakkai_springs_Oshino_Yamanashi_pref_Japan01s3.jpg",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "width": 1280,
+            "height": 853,
+            "creditLine": "照片：忍野八海銚子池。",
+            "creditUrl": "https://commons.wikimedia.org/wiki/File:231028_Choshi-ike_Oshino_Hakkai_springs_Oshino_Yamanashi_pref_Japan01s3.jpg",
+            "attributionNote": "圖片縮放至不超過 1280 像素，保留 Wikimedia Commons 授權資訊。"
+          }
         },
         {
           "code": "19",
           "label": "忍野八海：湧池",
           "lat": 35.4599972222,
-          "lon": 138.8327777778
+          "lon": 138.8327777778,
+          "description": "湧池是忍野八海八座湧泉之一，也是八池中 UNESCO 登錄面積最大的單一池塘。它與其餘七池共同構成富士山信仰與水景巡禮的重要地景。",
+          "photo": {
+            "url": "/photos/waku-ike-oshino.jpg",
+            "caption": "忍野八海湧池。",
+            "alt": "忍野八海湧池。",
+            "author": "663highland",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:231028_Waku-ike_Oshino_Hakkai_springs_Oshino_Yamanashi_pref_Japan01s3.jpg",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "width": 1280,
+            "height": 853,
+            "creditLine": "照片：忍野八海湧池。",
+            "creditUrl": "https://commons.wikimedia.org/wiki/File:231028_Waku-ike_Oshino_Hakkai_springs_Oshino_Yamanashi_pref_Japan01s3.jpg",
+            "attributionNote": "圖片縮放至不超過 1280 像素，保留 Wikimedia Commons 授權資訊。"
+          }
         },
         {
           "code": "19",
           "label": "忍野八海：濁池",
           "lat": 35.4602777778,
-          "lon": 138.8325
+          "lon": 138.8325,
+          "description": "濁池是忍野八海八座湧泉之一。山梨縣官方將八池視為湧泉群，UNESCO 則以 1418-018 單獨登錄濁池，保存其在系列地景中的獨立身份。",
+          "photo": {
+            "url": "/photos/nigori-ike-oshino.jpg",
+            "caption": "忍野八海濁池。",
+            "alt": "忍野八海濁池。",
+            "author": "663highland",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:231028_Nigori-ike_Oshino_Hakkai_springs_Oshino_Yamanashi_pref_Japan03s3.jpg",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "width": 1280,
+            "height": 853,
+            "creditLine": "照片：忍野八海濁池。",
+            "creditUrl": "https://commons.wikimedia.org/wiki/File:231028_Nigori-ike_Oshino_Hakkai_springs_Oshino_Yamanashi_pref_Japan03s3.jpg",
+            "attributionNote": "圖片縮放至不超過 1280 像素，保留 Wikimedia Commons 授權資訊。"
+          }
         },
         {
           "code": "19",
           "label": "忍野八海：鏡池",
           "lat": 35.4608305556,
-          "lon": 138.8330555556
+          "lon": 138.8330555556,
+          "description": "鏡池是忍野八海八座湧泉之一；UNESCO 以 Kagamikke Pond 登錄，Commons 檔案則常用 Kagami Pond，兩者均指向忍野八海的同一池塘。",
+          "photo": {
+            "url": "/photos/kagami-ike-oshino.jpg",
+            "caption": "忍野八海鏡池。",
+            "alt": "忍野八海鏡池。",
+            "author": "663highland",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:231028_Kagami-ike_Oshino_Hakkai_springs_Oshino_Yamanashi_pref_Japan01s3.jpg",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "width": 1280,
+            "height": 853,
+            "creditLine": "照片：忍野八海鏡池。",
+            "creditUrl": "https://commons.wikimedia.org/wiki/File:231028_Kagami-ike_Oshino_Hakkai_springs_Oshino_Yamanashi_pref_Japan01s3.jpg",
+            "attributionNote": "圖片縮放至不超過 1280 像素，保留 Wikimedia Commons 授權資訊。"
+          }
         },
         {
           "code": "19",
           "label": "忍野八海：菖蒲池",
           "lat": 35.4613888889,
-          "lon": 138.8341666667
+          "lon": 138.8341666667,
+          "description": "菖蒲池是忍野八海最北側的湧泉，也是 UNESCO 系列中的第 20 號構成資產；它與其餘七池共同構成山梨縣官方所稱的八座湧泉。",
+          "photo": {
+            "url": "/photos/shobu-ike-oshino.jpg",
+            "caption": "忍野八海菖蒲池。",
+            "alt": "忍野八海菖蒲池。",
+            "author": "663highland",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:231028_Shobu-ike_Oshino_Hakkai_springs_Oshino_Yamanashi_pref_Japan01s3.jpg",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "width": 1280,
+            "height": 853,
+            "creditLine": "照片：忍野八海菖蒲池。",
+            "creditUrl": "https://commons.wikimedia.org/wiki/File:231028_Shobu-ike_Oshino_Hakkai_springs_Oshino_Yamanashi_pref_Japan01s3.jpg",
+            "attributionNote": "圖片縮放至不超過 1280 像素，保留 Wikimedia Commons 授權資訊。"
+          }
         },
         {
           "code": "19",
           "label": "船津熔岩樹型",
           "lat": 35.4527777778,
-          "lon": 138.7541666667
+          "lon": 138.7541666667,
+          "description": "船津胎內樹型由 10 世紀劍丸尾熔岩流在富士山北坡留下的樹型組成。熔岩包裹森林樹木、樹木燃盡後，冷卻熔岩中便留下樹幹形狀的空洞，成為富士山世界遺產的地質與信仰景觀。"
         },
         {
           "code": "19",
           "label": "吉田熔岩樹型",
           "lat": 35.4472194444,
-          "lon": 138.7594416667
+          "lon": 138.7594416667,
+          "description": "吉田胎內樹型包括劍丸尾熔岩流留下的熔岩洞穴，位於船津胎內樹型東南約 700 公尺的上吉田境內；最大的洞穴「吉田胎內」也是富士講巡禮信眾的聖地，與船津胎內同為世界遺產構成資產。"
         },
         {
           "code": "22",
           "label": "人穴富士講遺跡",
           "lat": 35.3616666667,
-          "lon": 138.5913888889
+          "lon": 138.5913888889,
+          "description": "人穴在富士講形成前已被視為富士山神淺間大菩薩的居所。17 世紀早期，富士講精神祖師長谷川角行曾在此修行；18 世紀中期後，巡禮信眾在洞口留下 200 多塊石碑，見證富士講信仰的發展。",
+          "photo": {
+            "url": "/photos/fujikou-iseki.jpg",
+            "caption": "人穴富士講遺跡及石碑。",
+            "alt": "人穴富士講遺跡及石碑。",
+            "author": "Ennui",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fujikou_iseki.jpg",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "width": 1280,
+            "height": 960,
+            "creditLine": "照片：人穴富士講遺跡及石碑。",
+            "creditUrl": "https://commons.wikimedia.org/wiki/File:Fujikou_iseki.jpg",
+            "attributionNote": "圖片縮放至不超過 1280 像素，保留 Wikimedia Commons 授權資訊。"
+          }
         },
         {
           "code": "22",
           "label": "白糸瀑布",
           "lat": 35.3130555556,
-          "lon": 138.5872194444
+          "lon": 138.5872194444,
+          "description": "白糸瀑布是富士山世界遺產系列中以瀑布為主題的自然景觀構成資產。瀑布位於富士山西南麓，以多股細流沿岩壁落下的景觀，呈現富士山火山地形與水景之美。",
+          "photo": {
+            "url": "/photos/shiraito-falls-fujinomiya.jpg",
+            "caption": "富士宮白糸瀑布。",
+            "alt": "富士宮白糸瀑布。",
+            "author": "Alpsdake",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Shiraito_Falls_(Fujinomiya).jpg",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.en",
+            "width": 1280,
+            "height": 853,
+            "creditLine": "照片：富士宮白糸瀑布。",
+            "creditUrl": "https://commons.wikimedia.org/wiki/File:Shiraito_Falls_(Fujinomiya).jpg",
+            "attributionNote": "圖片縮放至不超過 1280 像素，保留 Wikimedia Commons 授權資訊。"
+          }
         }
       ],
       "photo": {
