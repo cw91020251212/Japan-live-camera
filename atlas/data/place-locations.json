@@ -7266,7 +7266,7 @@
       ]
     },
     {
-      "id": "heritage-component:688:1",
+      "id": "heritage-component:688:15",
       "name": "清水寺",
       "kind": "representative",
       "label": "UNESCO官方構成資產座標（代表點，非入口）",
@@ -7292,7 +7292,7 @@
       ]
     },
     {
-      "id": "heritage-component:688:2",
+      "id": "heritage-component:688:16",
       "name": "延曆寺",
       "kind": "representative",
       "label": "UNESCO官方構成資產座標（代表點，非入口）",
@@ -7318,7 +7318,7 @@
       ]
     },
     {
-      "id": "heritage-component:688:3",
+      "id": "heritage-component:688:17",
       "name": "鹿苑寺（金閣寺）",
       "kind": "representative",
       "label": "UNESCO官方構成資產座標（代表點，非入口）",
@@ -7340,6 +7340,258 @@
         {
           "label": "CC BY-SA 4.0授權條款",
           "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
+    },
+    {
+      "id": "heritage-component:688:1",
+      "name": "賀茂別雷神社（上賀茂神社）",
+      "kind": "representative",
+      "label": "UNESCO官方構成資產座標（代表點，非入口）",
+      "latitude": 35.0605277778,
+      "longitude": 135.7532222222,
+      "sources": [
+        {
+          "label": "京都府官方古都京都資產頁",
+          "url": "https://www.pref.kyoto.jp/isan/kamomuke.html"
+        },
+        {
+          "label": "UNESCO官方世界遺產構成資產資料",
+          "url": "https://whc.unesco.org/en/list/688/maps/"
+        }
+      ]
+    },
+    {
+      "id": "heritage-component:688:2",
+      "name": "賀茂御祖神社（下鴨神社）",
+      "kind": "representative",
+      "label": "UNESCO官方構成資產座標（代表點，非入口）",
+      "latitude": 35.03876111,
+      "longitude": 135.77354167,
+      "sources": [
+        {
+          "label": "京都府官方古都京都資產頁",
+          "url": "https://www.pref.kyoto.jp/isan/kamomio.html"
+        },
+        {
+          "label": "UNESCO官方世界遺產構成資產資料",
+          "url": "https://whc.unesco.org/en/list/688/maps/"
+        }
+      ]
+    },
+    {
+      "id": "heritage-component:688:3",
+      "name": "教王護国寺（東寺）",
+      "kind": "representative",
+      "label": "UNESCO官方構成資產座標（代表點，非入口）",
+      "latitude": 34.9807166667,
+      "longitude": 135.7478055556,
+      "sources": [
+        {
+          "label": "京都府官方古都京都資產頁",
+          "url": "https://www.pref.kyoto.jp/isan/kyouou.html"
+        },
+        {
+          "label": "UNESCO官方世界遺產構成資產資料",
+          "url": "https://whc.unesco.org/en/list/688/maps/"
+        }
+      ]
+    },
+    {
+      "id": "heritage-component:688:4",
+      "name": "醍醐寺",
+      "kind": "representative",
+      "label": "官方地址代表點（非官方測量座標）",
+      "latitude": 34.9506612,
+      "longitude": 135.818727,
+      "sources": [
+        {
+          "label": "京都府官方古都京都資產頁",
+          "url": "https://www.pref.kyoto.jp/isan/daigoji.html"
+        },
+        {
+          "label": "資產官方資訊頁",
+          "url": "https://www.daigoji.or.jp/access/"
+        }
+      ]
+    },
+    {
+      "id": "heritage-component:688:5",
+      "name": "仁和寺",
+      "kind": "representative",
+      "label": "UNESCO官方構成資產座標（代表點，非入口）",
+      "latitude": 35.03123333,
+      "longitude": 135.71413056,
+      "sources": [
+        {
+          "label": "京都府官方古都京都資產頁",
+          "url": "https://www.pref.kyoto.jp/isan/ninnaji.html"
+        },
+        {
+          "label": "UNESCO官方世界遺產構成資產資料",
+          "url": "https://whc.unesco.org/en/list/688/maps/"
+        }
+      ]
+    },
+    {
+      "id": "heritage-component:688:6",
+      "name": "平等院",
+      "kind": "representative",
+      "label": "官方地址代表點（非官方測量座標）",
+      "latitude": 34.889275,
+      "longitude": 135.807659,
+      "sources": [
+        {
+          "label": "京都府官方古都京都資產頁",
+          "url": "https://www.pref.kyoto.jp/isan/byoudou.html"
+        },
+        {
+          "label": "資產官方資訊頁",
+          "url": "https://www.byodoin.or.jp/"
+        }
+      ]
+    },
+    {
+      "id": "heritage-component:688:7",
+      "name": "宇治上神社",
+      "kind": "representative",
+      "label": "UNESCO官方構成資產座標（代表點，非入口）",
+      "latitude": 34.891997,
+      "longitude": 135.811756,
+      "sources": [
+        {
+          "label": "京都府官方古都京都資產頁",
+          "url": "https://www.pref.kyoto.jp/isan/ujigami.html"
+        },
+        {
+          "label": "UNESCO官方世界遺產構成資產資料",
+          "url": "https://whc.unesco.org/en/list/688/maps/"
+        }
+      ]
+    },
+    {
+      "id": "heritage-component:688:8",
+      "name": "高山寺",
+      "kind": "representative",
+      "label": "UNESCO官方構成資產座標（代表點，非入口）",
+      "latitude": 35.0604056,
+      "longitude": 135.6788472,
+      "sources": [
+        {
+          "label": "京都府官方古都京都資產頁",
+          "url": "https://www.pref.kyoto.jp/isan/kozanji.html"
+        },
+        {
+          "label": "UNESCO官方世界遺產構成資產資料",
+          "url": "https://whc.unesco.org/en/list/688/maps/"
+        }
+      ]
+    },
+    {
+      "id": "heritage-component:688:9",
+      "name": "西芳寺（苔寺）",
+      "kind": "representative",
+      "label": "官方地址代表點（非官方測量座標）",
+      "latitude": 34.9921777,
+      "longitude": 135.6837103,
+      "sources": [
+        {
+          "label": "京都府官方古都京都資產頁",
+          "url": "https://www.pref.kyoto.jp/isan/saihouji.html"
+        },
+        {
+          "label": "資產官方資訊頁",
+          "url": "https://saihoji-kokedera.com/"
+        }
+      ]
+    },
+    {
+      "id": "heritage-component:688:10",
+      "name": "天龍寺",
+      "kind": "representative",
+      "label": "UNESCO官方構成資產座標（代表點，非入口）",
+      "latitude": 35.0166833,
+      "longitude": 135.6747139,
+      "sources": [
+        {
+          "label": "京都府官方古都京都資產頁",
+          "url": "https://www.pref.kyoto.jp/isan/tenryuji.html"
+        },
+        {
+          "label": "UNESCO官方世界遺產構成資產資料",
+          "url": "https://whc.unesco.org/en/list/688/maps/"
+        }
+      ]
+    },
+    {
+      "id": "heritage-component:688:11",
+      "name": "慈照寺（銀閣寺）",
+      "kind": "representative",
+      "label": "官方地址代表點（非官方測量座標）",
+      "latitude": 35.0270625,
+      "longitude": 135.7981875,
+      "sources": [
+        {
+          "label": "京都府官方古都京都資產頁",
+          "url": "https://www.pref.kyoto.jp/isan/jishouji.html"
+        },
+        {
+          "label": "資產官方資訊頁",
+          "url": "https://www.shokoku-ji.jp/ginkakuji/"
+        }
+      ]
+    },
+    {
+      "id": "heritage-component:688:12",
+      "name": "龍安寺",
+      "kind": "representative",
+      "label": "官方地址代表點（非官方測量座標）",
+      "latitude": 35.03444,
+      "longitude": 135.71833,
+      "sources": [
+        {
+          "label": "京都府官方古都京都資產頁",
+          "url": "https://www.pref.kyoto.jp/isan/ryoanji.html"
+        },
+        {
+          "label": "資產官方資訊頁",
+          "url": "http://www.ryoanji.jp/smph/eng/"
+        }
+      ]
+    },
+    {
+      "id": "heritage-component:688:13",
+      "name": "本願寺（西本願寺）",
+      "kind": "representative",
+      "label": "官方地址代表點（非官方測量座標）",
+      "latitude": 34.9919375,
+      "longitude": 135.7523125,
+      "sources": [
+        {
+          "label": "京都府官方古都京都資產頁",
+          "url": "https://www.pref.kyoto.jp/isan/honganji.html"
+        },
+        {
+          "label": "資產官方資訊頁",
+          "url": "https://www.hongwanji.kyoto/access/"
+        }
+      ]
+    },
+    {
+      "id": "heritage-component:688:14",
+      "name": "二条城",
+      "kind": "representative",
+      "label": "官方地址代表點（非官方測量座標）",
+      "latitude": 35.0142,
+      "longitude": 135.7485,
+      "sources": [
+        {
+          "label": "京都府官方古都京都資產頁",
+          "url": "https://www.pref.kyoto.jp/isan/nijyoujo.html"
+        },
+        {
+          "label": "資產官方資訊頁",
+          "url": "https://nijo-jocastle.city.kyoto.lg.jp/access/"
         }
       ]
     },
