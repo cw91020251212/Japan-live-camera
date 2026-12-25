@@ -57,7 +57,7 @@ describe('verified heritage membership and listing metadata',()=>{
   it('shows a coordinate and Google Maps link for every real component, including Yakushima',()=>{
     const locations=HERITAGE_DATA.sites.flatMap(site=>site.places.map(place=>({site,place})));
     expect(HERITAGE_DATA.sites).toHaveLength(27);
-    expect(locations).toHaveLength(89);
+    expect(locations).toHaveLength(103);
     for(const site of HERITAGE_DATA.sites){
       const detail=createHeritageDetails(site);
       const rows=Array.from(detail.querySelectorAll('.wh-place-links li'));
@@ -70,6 +70,14 @@ describe('verified heritage membership and listing metadata',()=>{
         expect(new URL(link!.href).searchParams.get('query')).toBe(`${place.lat},${place.lon}`);
       });
     }
+    const ancientKyoto=HERITAGE_DATA.sites.find(site=>site.id==='688')!;
+    expect(ancientKyoto.places).toHaveLength(17);
+    expect(ancientKyoto.places.map(place=>place.label)).toEqual([
+      '賀茂別雷神社（上賀茂神社）','賀茂御祖神社（下鴨神社）','教王護国寺（東寺）','醍醐寺','仁和寺',
+      '平等院','宇治上神社','高山寺','西芳寺（苔寺）','天龍寺','慈照寺（銀閣寺）','龍安寺',
+      '本願寺（西本願寺）','二条城','清水寺','延曆寺','鹿苑寺（金閣寺）'
+    ]);
+    expect(ancientKyoto.places.every(place=>place.code==='26'||place.label==='延曆寺')).toBe(true);
     const yakushima=HERITAGE_DATA.sites.find(site=>site.id==='662')!;
     expect(yakushima.places[0].label).toContain('屋久島');
     expect(heritageGoogleMapsUrl(yakushima.places[0])).toContain('google.com/maps/search/');
