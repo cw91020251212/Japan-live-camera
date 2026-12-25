@@ -1,0 +1,45 @@
+{
+  "asOf": "2026-12-26",
+  "source": "https://whc.unesco.org/en/syndication/",
+  "sourceLicense": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "scope": "第一批試點：白川鄉與五箇山、石見銀山、平泉、富岡製絲廠",
+  "statuses": [
+    "covered-independent",
+    "covered-shared",
+    "missing",
+    "route-or-area",
+    "needs-review"
+  ],
+  "components": [
+    {"heritageId":"734","componentId":"734-001","officialName":"Ogimachi Village","label":"白川鄉荻町村落","labelHans":"白川乡荻町村落","latitude":36.2583333333,"longitude":136.9083333333,"representation":"covered-independent","markerId":"heritage-component:734:1","sourceUrl":"https://whc.unesco.org/en/list/734/maps/"},
+    {"heritageId":"734","componentId":"734-002","officialName":"Ogimachi Village 2","label":"白川鄉荻町村落 2","labelHans":"白川乡荻町村落 2","latitude":36.2555555556,"longitude":136.9019444444,"representation":"missing","sourceUrl":"https://whc.unesco.org/en/list/734/maps/"},
+    {"heritageId":"734","componentId":"734-003","officialName":"Ainokura Village","label":"五箇山相倉村落","labelHans":"五箇山相仓村落","latitude":36.425,"longitude":136.9333333333,"representation":"covered-independent","markerId":"heritage-component:734:2","sourceUrl":"https://whc.unesco.org/en/list/734/maps/"},
+    {"heritageId":"734","componentId":"734-004","officialName":"Suganuma Village","label":"五箇山菅沼村落","labelHans":"五箇山菅沼村落","latitude":36.4055555556,"longitude":136.8861111111,"representation":"covered-independent","markerId":"heritage-component:734:3","sourceUrl":"https://whc.unesco.org/en/list/734/maps/"},
+
+    {"heritageId":"1277","componentId":"1277rev-001","officialName":"Chûson-ji","label":"中尊寺","labelHans":"中尊寺","latitude":39.0011111111,"longitude":141.1077777778,"representation":"covered-independent","markerId":"heritage-component:1277:1","sourceUrl":"https://whc.unesco.org/en/list/1277/maps/"},
+    {"heritageId":"1277","componentId":"1277rev-002","officialName":"Môtsû-ji","label":"毛越寺","labelHans":"毛越寺","latitude":38.9886083333,"longitude":141.1077777778,"representation":"covered-independent","markerId":"heritage-component:1277:2","sourceUrl":"https://whc.unesco.org/en/list/1277/maps/"},
+    {"heritageId":"1277","componentId":"1277rev-003","officialName":"Kanjizaiô-in Ato","label":"觀自在王院跡","labelHans":"观自在王院迹","latitude":38.9891666667,"longitude":141.110,"representation":"missing","sourceUrl":"https://whc.unesco.org/en/list/1277/maps/"},
+    {"heritageId":"1277","componentId":"1277rev-004","officialName":"Muryôkô-in Ato","label":"無量光院跡","labelHans":"无量光院迹","latitude":38.9925,"longitude":141.1155555556,"representation":"missing","sourceUrl":"https://whc.unesco.org/en/list/1277/maps/"},
+    {"heritageId":"1277","componentId":"1277rev-005","officialName":"Mt Kinkeisan","label":"金雞山","labelHans":"金鸡山","latitude":38.9930555556,"longitude":141.1091666667,"representation":"missing","sourceUrl":"https://whc.unesco.org/en/list/1277/maps/"},
+
+    {"heritageId":"1449","componentId":"1449-001","officialName":"Tomioka Silk Mill","label":"富岡製絲廠","labelHans":"富冈制丝厂","latitude":36.2552777778,"longitude":138.8877777778,"representation":"covered-independent","markerId":"heritage-component:1449:1","sourceUrl":"https://whc.unesco.org/en/list/1449/maps/"},
+    {"heritageId":"1449","componentId":"1449-002","officialName":"Tajima Yahei Sericulture Farm","label":"田島彌平舊宅","labelHans":"田岛弥平旧宅","latitude":36.2466666667,"longitude":139.2391666667,"representation":"missing","sourceUrl":"https://whc.unesco.org/en/list/1449/maps/"},
+    {"heritageId":"1449","componentId":"1449-003","officialName":"Takayama-sha Sericulture School","label":"高山社跡","labelHans":"高山社遗址","latitude":36.2033333333,"longitude":139.0316666667,"representation":"missing","sourceUrl":"https://whc.unesco.org/en/list/1449/maps/"},
+    {"heritageId":"1449","componentId":"1449-004","officialName":"Arafune Cold Storage","label":"荒船風穴","labelHans":"荒船风穴","latitude":36.2466666667,"longitude":138.6352777778,"representation":"covered-independent","markerId":"heritage-component:1449:2","sourceUrl":"https://whc.unesco.org/en/list/1449/maps/"},
+
+    {"heritageId":"1246","componentId":"1246bis-001a","officialName":"Ginzan Sakunouchi","label":"銀山柵內","labelHans":"银山栅内","latitude":35.1072222222,"longitude":132.4375,"representation":"covered-independent","markerId":"heritage-component:1246:1","sourceUrl":"https://whc.unesco.org/en/list/1246/maps/"},
+    {"heritageId":"1246","componentId":"1246bis-001b","officialName":"Daikansho Site","label":"代官所跡","labelHans":"代官所遗址","latitude":35.1072222222,"longitude":132.4375,"representation":"covered-shared","markerId":"heritage-component:1246:1","sourceUrl":"https://whc.unesco.org/en/list/1246/maps/"},
+    {"heritageId":"1246","componentId":"1246bis-001c","officialName":"Yataki-jô Site","label":"矢瀧城跡","labelHans":"矢泷城遗址","latitude":35.0838888889,"longitude":132.4169444444,"representation":"missing","sourceUrl":"https://whc.unesco.org/en/list/1246/maps/"},
+    {"heritageId":"1246","componentId":"1246bis-001d","officialName":"Yahazu-jô Site","label":"矢筈城跡","labelHans":"矢筈城遗址","latitude":35.0961111111,"longitude":132.4066666667,"representation":"missing","sourceUrl":"https://whc.unesco.org/en/list/1246/maps/"},
+    {"heritageId":"1246","componentId":"1246bis-001e","officialName":"Iwami-jô Site","label":"石見城跡","labelHans":"石见城遗址","latitude":35.1416666667,"longitude":132.4208333333,"representation":"missing","sourceUrl":"https://whc.unesco.org/en/list/1246/maps/"},
+    {"heritageId":"1246","componentId":"1246bis-001f","officialName":"Ômori-Ginzan","label":"大森銀山","labelHans":"大森银山","latitude":35.1072222222,"longitude":132.4375,"representation":"covered-shared","markerId":"heritage-component:1246:1","sourceUrl":"https://whc.unesco.org/en/list/1246/maps/"},
+    {"heritageId":"1246","componentId":"1246bis-001g","officialName":"Miyanomae","label":"宮之前","labelHans":"宫之前","latitude":35.1072222222,"longitude":132.4375,"representation":"covered-shared","markerId":"heritage-component:1246:1","sourceUrl":"https://whc.unesco.org/en/list/1246/maps/"},
+    {"heritageId":"1246","componentId":"1246bis-001h","officialName":"House of the Kumagai Family","label":"熊谷家住宅","labelHans":"熊谷家住宅","latitude":35.1072222222,"longitude":132.4375,"representation":"covered-shared","markerId":"heritage-component:1246:1","sourceUrl":"https://whc.unesco.org/en/list/1246/maps/"},
+    {"heritageId":"1246","componentId":"1246bis-001i","officialName":"Rakan-ji Gohyakurakan","label":"羅漢寺五百羅漢","labelHans":"罗汉寺五百罗汉","latitude":35.1072222222,"longitude":132.4375,"representation":"covered-shared","markerId":"heritage-component:1246:1","sourceUrl":"https://whc.unesco.org/en/list/1246/maps/"},
+    {"heritageId":"1246","componentId":"1246bis-002a","officialName":"Iwami Ginzan Kaidô Tomogauradô","label":"石見銀山街道 鞆ヶ浦道","labelHans":"石见银山街道 鞆浦道","latitude":35.1197222222,"longitude":132.3877777778,"representation":"missing","sourceUrl":"https://whc.unesco.org/en/list/1246/maps/"},
+    {"heritageId":"1246","componentId":"1246bis-002b","officialName":"Iwami Ginzan Kaidô Yunotsu-Okidomaridô","label":"石見銀山街道 温泉津沖泊道","labelHans":"石见银山街道 温泉津冲泊道","latitude":35.0972222222,"longitude":132.3622222222,"representation":"missing","sourceUrl":"https://whc.unesco.org/en/list/1246/maps/"},
+    {"heritageId":"1246","componentId":"1246bis-003a","officialName":"Tomogaura","label":"鞆ヶ浦","labelHans":"鞆浦","latitude":35.1258333333,"longitude":132.3772222222,"representation":"missing","sourceUrl":"https://whc.unesco.org/en/list/1246/maps/"},
+    {"heritageId":"1246","componentId":"1246bis-003b","officialName":"Okidomari","label":"沖泊","labelHans":"冲泊","latitude":35.085,"longitude":132.3416666667,"representation":"missing","sourceUrl":"https://whc.unesco.org/en/list/1246/maps/"},
+    {"heritageId":"1246","componentId":"1246bis-003c","officialName":"Yunotsu","label":"溫泉津","labelHans":"温泉津","latitude":35.0961111111,"longitude":132.3477777778,"representation":"missing","sourceUrl":"https://whc.unesco.org/en/list/1246/maps/"}
+  ]
+}
