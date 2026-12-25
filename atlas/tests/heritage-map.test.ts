@@ -166,8 +166,8 @@ describe('nationwide heritage interaction',()=>{
     expect(credits[0].href).toContain('File:%E8%90%A9%E5%8F%8D%E5%B0%84%E7%82%89_01.jpg');
     expect(credits[1].textContent).toBe('CC BY-SA 4.0');
     expect(credits[1].href).toBe('https://creativecommons.org/licenses/by-sa/4.0/');
-    expect(article.querySelector<HTMLElement>('.place-location')?.dataset.locationId).toBe('heritage-component:1484:3');
-    expect(article.querySelector('.place-location-coordinates')?.textContent).toBe(`${place.lat.toFixed(5)}, ${place.lon.toFixed(5)}`);
+    expect(article.querySelector('.place-location')).toBeNull();
+    expect(article.querySelector('.place-location-coordinates')).toBeNull();
     const selectedRow=article.querySelector('.wh-place-links li.is-selected');
     expect(selectedRow?.textContent).toContain('萩反射爐');
     expect(selectedRow?.querySelector<HTMLAnchorElement>(':scope > a')?.textContent).toContain('萩反射爐');
@@ -313,7 +313,7 @@ describe('nationwide heritage interaction',()=>{
     expect(dialog.hidden).toBe(false);expect(frame.contains(dialog)).toBe(true);expect(document.body.classList.contains('wh-detail-open')).toBe(true);
     expect(article.dataset.site).toBe(id);expect(article.textContent).toContain(site.officialName);expect(article.textContent).toContain(site.summary);expect(article.textContent).toContain(`列入年份：${site.year}`);
     expect(article.querySelectorAll('.wh-place-links li')).toHaveLength(site.places.length);
-    expect(article.querySelector<HTMLAnchorElement>('.wh-source')?.href).toBe(site.url);
+    expect(article.querySelector<HTMLAnchorElement>('.wh-sources a')?.href).toBe(site.url);
     expect(article.querySelector('.wh-return-map')?.textContent).toContain(number);
     expect(document.activeElement).toBe(dialog.querySelector('.wh-dialog-close'));
     article.querySelector<HTMLButtonElement>('.wh-return-map')!.click();

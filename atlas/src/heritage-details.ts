@@ -1,9 +1,6 @@
 import {HERITAGE_DATA, heritageCountyHref, heritageEntryId, heritageKindLabel, heritageMapHref, heritagePlaceHasPrefecture, heritagePlacePrefectureCodes, heritageSitesForPrefecture, type HeritageData, type HeritagePlace, type HeritageSite} from './heritage-data';
 import {prefectureByCode, type Prefecture} from './regions';
-import HERITAGE_LOCATIONS from 'virtual:place-locations/heritage';
-import {appendPlaceLocation, getPlaceLocationFromData} from './place-locations-ui';
 import './heritage.css';
-import './place-location.css';
 
 function node<K extends keyof HTMLElementTagNameMap>(tag:K,text:string,className=''):HTMLElementTagNameMap[K] {
   const el=document.createElement(tag);el.textContent=text;el.className=className;return el;
@@ -12,20 +9,8 @@ export function createHeritageDetails(site:HeritageSite,prefCode?:string,county=
   const article=node('article','','wh-detail');
   article.dataset.site=site.id;
   const title=node(county?'h3':'h2',site.zh,'wh-detail-title');title.tabIndex=-1;
-  article.append(title,node('p',site.officialName,'wh-official-name'),node('p',`${heritageKindLabel(site.kind)} · 列入年份：${site.year}`,'wh-meta'));
-  if(site.extensions?.length)article.append(node('p',`擴展年份：${site.extensions.join('、')}`,'wh-meta'));
-  if(site.inscriptionNote)article.append(node('p',site.inscriptionNote,'wh-inscription-note'));
-  if(site.criteria.length)article.append(node('p',`列入標準：${site.criteria.map(c=>`(${c})`).join('、')}`,'wh-criteria'));
-  article.append(node('p',site.summary,'wh-summary'));
+  article.append(title,node('p',site.officialName,'wh-official-name'));
   const locationPlace=selectedPlace??(county&&prefCode?site.places.find(place=>heritagePlaceHasPrefecture(place,prefCode)):undefined);
-  const locationPlaceIndex=locationPlace?site.places.indexOf(locationPlace):-1;
-  const location=locationPlaceIndex>=0
-    ?getPlaceLocationFromData(`heritage-component:${site.id}:${locationPlaceIndex+1}`,locationPlace!.label,HERITAGE_LOCATIONS)
-    :getPlaceLocationFromData(`heritage-site:${site.id}`,site.zh,HERITAGE_LOCATIONS);
-  appendPlaceLocation(article,location);
-  const source=node('a','UNESCO 官方名錄 ↗','wh-source');source.href=site.url;source.target='_blank';source.rel='noopener noreferrer';
-  source.setAttribute('aria-label',`${site.zh}・UNESCO 官方名錄（新分頁）`);
-  article.append(source);
   const photo=locationPlace?.photo??site.photo;
   const safeCredit=(value:string)=>{try{const u=new URL(value);return ['https:','http:'].includes(u.protocol)&&!u.username&&!u.password;}catch{return false;}};
   if(!county&&photo&&photo.url.startsWith('/photos/')&&!photo.url.split('/').includes('..')
@@ -49,17 +34,26 @@ export function createHeritageDetails(site:HeritageSite,prefCode?:string,county=
     image.addEventListener('error',()=>{image.remove();},{once:true});
   }
   if(locationPlace?.description)article.append(node('p',locationPlace.description,'wh-selected-place-description'));
+  article.append(node('p',`${heritageKindLabel(site.kind)} · 列入年份：${site.year}`,'wh-meta'));
+  if(site.extensions?.length)article.append(node('p',`擴展年份：${site.extensions.join('、')}`,'wh-meta'));
+  if(site.inscriptionNote)article.append(node('p',site.inscriptionNote,'wh-inscription-note'));
+  if(site.criteria.length)article.append(node('p',`列入標準：${site.criteria.map(c=>`(${c})`).join('、')}`,'wh-criteria'));
+  article.append(node('p',site.summary,'wh-summary'));
+  const sources=document.createElement('details');sources.className='wh-sources';
+  const sourceSummary=node('summary','資料來源');
+  const source=node('a','UNESCO 官方名錄 ↗');source.href=site.url;source.target='_blank';source.rel='noopener noreferrer';
+  source.setAttribute('aria-label',`${site.zh}・UNESCO 官方名錄（新分頁）`);
+  sources.append(sourceSummary,source);article.append(sources);
   const places=node('ul','','wh-place-links');
-  for(const [placeIndex,place] of site.places.entries()) {
+  for(const place of site.places) {
     if(county&&(!prefCode||!heritagePlaceHasPrefecture(place,prefCode)))continue;
     const li=node('li','');
     const placePrefectures=heritagePlacePrefectureCodes(place).map(code=>prefectureByCode(code)?.zh).filter(Boolean).join('／');
     const linkCode=prefCode&&heritagePlaceHasPrefecture(place,prefCode)?prefCode:place.code;
-    const link=node('a',`${placePrefectures} · ${place.label}${county?'：在世界遺產地圖定位':'：看縣內介紹'}`);
+    const link=node('a',placePrefectures?`${placePrefectures} · ${place.label}`:place.label);
     link.href=county?heritageMapHref(site,linkCode,place):heritageCountyHref(site,linkCode);
     if(prefCode&&heritagePlaceHasPrefecture(place,prefCode))li.classList.add('is-selected');
     li.append(link);places.append(li);
-    appendPlaceLocation(li,getPlaceLocationFromData(`heritage-component:${site.id}:${placeIndex+1}`,place.label,HERITAGE_LOCATIONS));
   }
   article.append(node('p',county?'本縣收錄地點':'涉及都道府縣與代表地點','wh-places-title'),places);
   return article;

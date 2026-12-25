@@ -101,3 +101,10 @@ body.wh-detail-open{overflow:hidden!important;overscroll-behavior:none}
 .wh-selected-place-description{margin:12px 0;line-height:1.8;color:#40564d}
 .wh-place-links a{display:inline-flex;align-items:center;min-height:44px;padding:6px 0;color:#245c43;font-weight:700;text-underline-offset:3px}
 .wh-place-links li.is-selected a{color:#173d2e}
+
+/* Keep component links compact so a page shows many destinations at once. */
+.wh-place-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:2px 18px;padding:0;margin:0;list-style:none}
+.wh-place-links li{min-width:0;padding:0}
+.wh-place-links a{display:flex;align-items:center;min-height:40px;padding:5px 8px;border-radius:6px;color:#245c43;font-weight:700;text-underline-offset:3px}
+.wh-place-links a:hover{background:#e8efe6}
+.wh-place-links li.is-selected a{color:#173d2e;background:#dbe9db}
