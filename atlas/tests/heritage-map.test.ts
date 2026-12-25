@@ -91,12 +91,12 @@ describe('nationwide heritage interaction',()=>{
     expect(state.map.setView).toHaveBeenLastCalledWith(member.point,11,{animate:false});
     expect(new URLSearchParams(location.search).get('pref')).toBe('22');
   });
-  it('keeps all 103 real pins and immediately selects each precise Nara component on arrival',()=>{
+  it('keeps all 120 real pins and immediately selects each precise Nara component on arrival',()=>{
     for(const id of ['660','870','1757']){
       const site=HERITAGE_DATA.sites.find(site=>site.id===id)!;
       site.places.forEach((place,index)=>{
         mountHeritage(root,new URLSearchParams(`site=${id}&pref=29&place=${index}`),HERITAGE_DATA);
-        expect(state.markerLayer.layers).toHaveLength(103);
+        expect(state.markerLayer.layers).toHaveLength(120);
         const active=state.markerLayer.layers.filter((marker:any)=>marker.element.classList.contains('is-selected'));
         expect(active).toHaveLength(1);expect(active[0].point).toEqual([place.lat,place.lon]);
         expect(state.map.setView).toHaveBeenLastCalledWith([place.lat,place.lon],11,{animate:false});
@@ -135,7 +135,7 @@ describe('nationwide heritage interaction',()=>{
     expect(fuji.places.slice(3)).toMatchObject(expected);
     const summit=fuji.places.find(place=>place.label==='富士山上部區域（山頂代表點）')!;
     mountHeritage(root,new URLSearchParams(`site=1418&pref=22&place=${fuji.places.indexOf(summit)}`),HERITAGE_DATA);
-    expect(state.markerLayer.layers).toHaveLength(103);
+    expect(state.markerLayer.layers).toHaveLength(120);
     const marker=state.markers.find(item=>item.options.title.includes(summit.label))!;
     expect(marker.options.title).toContain('#51');
     expect(marker.point).toEqual([35.3608305556,138.7274972222]);
@@ -272,7 +272,7 @@ describe('nationwide heritage interaction',()=>{
   it('pairs every real map pin number with its named component in the side directory',()=>{
     mountHeritage(root,new URLSearchParams(),HERITAGE_DATA);
     const rows=Array.from(root.querySelectorAll<HTMLButtonElement>('.wh-place-select'));
-    expect(rows).toHaveLength(103);expect(state.markerLayer.layers).toHaveLength(103);
+    expect(rows).toHaveLength(120);expect(state.markerLayer.layers).toHaveLength(120);
     const numbers=new Set<string>();
     for(const row of rows){
       const site=HERITAGE_DATA.sites.find(item=>item.id===row.dataset.site)!,index=Number(row.dataset.place),place=site.places[index];
@@ -282,7 +282,7 @@ describe('nationwide heritage interaction',()=>{
       expect(marker?.options.title.startsWith(`${number} · ${site.zh} · `)).toBe(true);
       expect(row.textContent).toContain(place.label);
     }
-    expect(numbers.size).toBe(103);
+    expect(numbers.size).toBe(120);
   });
   it('places the component name beside its stable number on the same fixed-coordinate marker',()=>{
     mountHeritage(root,new URLSearchParams(),HERITAGE_DATA);

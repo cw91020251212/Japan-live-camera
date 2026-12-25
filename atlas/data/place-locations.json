@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-13",
+  "asOf": "2026-12-26",
   "locations": [
     {
       "id": "sight:01:1",
@@ -7759,10 +7759,22 @@
       "latitude": 34.682883,
       "longitude": 135.8322271,
       "sources": [
-        { "label": "UNESCO官方世界遺產名錄", "url": "https://whc.unesco.org/en/list/870/" },
-        { "label": "UNESCO官方構成地點GeoJSON（CC BY-SA 4.0）", "url": "https://data.unesco.org/api/explore/v2.1/catalog/datasets/whc001/exports/geojson/?lang=en&timezone=UTC" },
-        { "label": "UNESCO GeoJSON資料集與授權說明", "url": "https://data.unesco.org/explore/assets/whc001/export/" },
-        { "label": "CC BY-SA 4.0授權條款", "url": "https://creativecommons.org/licenses/by-sa/4.0/" }
+        {
+          "label": "UNESCO官方世界遺產名錄",
+          "url": "https://whc.unesco.org/en/list/870/"
+        },
+        {
+          "label": "UNESCO官方構成地點GeoJSON（CC BY-SA 4.0）",
+          "url": "https://data.unesco.org/api/explore/v2.1/catalog/datasets/whc001/exports/geojson/?lang=en&timezone=UTC"
+        },
+        {
+          "label": "UNESCO GeoJSON資料集與授權說明",
+          "url": "https://data.unesco.org/explore/assets/whc001/export/"
+        },
+        {
+          "label": "CC BY-SA 4.0授權條款",
+          "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
       ]
     },
     {
@@ -7773,10 +7785,22 @@
       "latitude": 34.66859,
       "longitude": 135.7843,
       "sources": [
-        { "label": "UNESCO官方世界遺產名錄", "url": "https://whc.unesco.org/en/list/870/" },
-        { "label": "UNESCO官方構成地點GeoJSON（CC BY-SA 4.0）", "url": "https://data.unesco.org/api/explore/v2.1/catalog/datasets/whc001/exports/geojson/?lang=en&timezone=UTC" },
-        { "label": "UNESCO GeoJSON資料集與授權說明", "url": "https://data.unesco.org/explore/assets/whc001/export/" },
-        { "label": "CC BY-SA 4.0授權條款", "url": "https://creativecommons.org/licenses/by-sa/4.0/" }
+        {
+          "label": "UNESCO官方世界遺產名錄",
+          "url": "https://whc.unesco.org/en/list/870/"
+        },
+        {
+          "label": "UNESCO官方構成地點GeoJSON（CC BY-SA 4.0）",
+          "url": "https://data.unesco.org/api/explore/v2.1/catalog/datasets/whc001/exports/geojson/?lang=en&timezone=UTC"
+        },
+        {
+          "label": "UNESCO GeoJSON資料集與授權說明",
+          "url": "https://data.unesco.org/explore/assets/whc001/export/"
+        },
+        {
+          "label": "CC BY-SA 4.0授權條款",
+          "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
       ]
     },
     {
@@ -7787,10 +7811,22 @@
       "latitude": 34.67781,
       "longitude": 135.83119,
       "sources": [
-        { "label": "UNESCO官方世界遺產名錄", "url": "https://whc.unesco.org/en/list/870/" },
-        { "label": "UNESCO官方構成地點GeoJSON（CC BY-SA 4.0）", "url": "https://data.unesco.org/api/explore/v2.1/catalog/datasets/whc001/exports/geojson/?lang=en&timezone=UTC" },
-        { "label": "UNESCO GeoJSON資料集與授權說明", "url": "https://data.unesco.org/explore/assets/whc001/export/" },
-        { "label": "CC BY-SA 4.0授權條款", "url": "https://creativecommons.org/licenses/by-sa/4.0/" }
+        {
+          "label": "UNESCO官方世界遺產名錄",
+          "url": "https://whc.unesco.org/en/list/870/"
+        },
+        {
+          "label": "UNESCO官方構成地點GeoJSON（CC BY-SA 4.0）",
+          "url": "https://data.unesco.org/api/explore/v2.1/catalog/datasets/whc001/exports/geojson/?lang=en&timezone=UTC"
+        },
+        {
+          "label": "UNESCO GeoJSON資料集與授權說明",
+          "url": "https://data.unesco.org/explore/assets/whc001/export/"
+        },
+        {
+          "label": "CC BY-SA 4.0授權條款",
+          "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
       ]
     },
     {
@@ -7801,10 +7837,22 @@
       "latitude": 34.67556,
       "longitude": 135.78483,
       "sources": [
-        { "label": "UNESCO官方世界遺產名錄", "url": "https://whc.unesco.org/en/list/870/" },
-        { "label": "UNESCO官方構成地點GeoJSON（CC BY-SA 4.0）", "url": "https://data.unesco.org/api/explore/v2.1/catalog/datasets/whc001/exports/geojson/?lang=en&timezone=UTC" },
-        { "label": "UNESCO GeoJSON資料集與授權說明", "url": "https://data.unesco.org/explore/assets/whc001/export/" },
-        { "label": "CC BY-SA 4.0授權條款", "url": "https://creativecommons.org/licenses/by-sa/4.0/" }
+        {
+          "label": "UNESCO官方世界遺產名錄",
+          "url": "https://whc.unesco.org/en/list/870/"
+        },
+        {
+          "label": "UNESCO官方構成地點GeoJSON（CC BY-SA 4.0）",
+          "url": "https://data.unesco.org/api/explore/v2.1/catalog/datasets/whc001/exports/geojson/?lang=en&timezone=UTC"
+        },
+        {
+          "label": "UNESCO GeoJSON資料集與授權說明",
+          "url": "https://data.unesco.org/explore/assets/whc001/export/"
+        },
+        {
+          "label": "CC BY-SA 4.0授權條款",
+          "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
       ]
     },
     {
@@ -7815,10 +7863,22 @@
       "latitude": 34.6813804,
       "longitude": 135.8483856,
       "sources": [
-        { "label": "UNESCO官方世界遺產名錄", "url": "https://whc.unesco.org/en/list/870/" },
-        { "label": "UNESCO官方構成地點GeoJSON（CC BY-SA 4.0）", "url": "https://data.unesco.org/api/explore/v2.1/catalog/datasets/whc001/exports/geojson/?lang=en&timezone=UTC" },
-        { "label": "UNESCO GeoJSON資料集與授權說明", "url": "https://data.unesco.org/explore/assets/whc001/export/" },
-        { "label": "CC BY-SA 4.0授權條款", "url": "https://creativecommons.org/licenses/by-sa/4.0/" }
+        {
+          "label": "UNESCO官方世界遺產名錄",
+          "url": "https://whc.unesco.org/en/list/870/"
+        },
+        {
+          "label": "UNESCO官方構成地點GeoJSON（CC BY-SA 4.0）",
+          "url": "https://data.unesco.org/api/explore/v2.1/catalog/datasets/whc001/exports/geojson/?lang=en&timezone=UTC"
+        },
+        {
+          "label": "UNESCO GeoJSON資料集與授權說明",
+          "url": "https://data.unesco.org/explore/assets/whc001/export/"
+        },
+        {
+          "label": "CC BY-SA 4.0授權條款",
+          "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
       ]
     },
     {
@@ -7829,10 +7889,22 @@
       "latitude": 34.68197,
       "longitude": 135.85838,
       "sources": [
-        { "label": "UNESCO官方世界遺產名錄", "url": "https://whc.unesco.org/en/list/870/" },
-        { "label": "UNESCO官方構成地點GeoJSON（CC BY-SA 4.0）", "url": "https://data.unesco.org/api/explore/v2.1/catalog/datasets/whc001/exports/geojson/?lang=en&timezone=UTC" },
-        { "label": "UNESCO GeoJSON資料集與授權說明", "url": "https://data.unesco.org/explore/assets/whc001/export/" },
-        { "label": "CC BY-SA 4.0授權條款", "url": "https://creativecommons.org/licenses/by-sa/4.0/" }
+        {
+          "label": "UNESCO官方世界遺產名錄",
+          "url": "https://whc.unesco.org/en/list/870/"
+        },
+        {
+          "label": "UNESCO官方構成地點GeoJSON（CC BY-SA 4.0）",
+          "url": "https://data.unesco.org/api/explore/v2.1/catalog/datasets/whc001/exports/geojson/?lang=en&timezone=UTC"
+        },
+        {
+          "label": "UNESCO GeoJSON資料集與授權說明",
+          "url": "https://data.unesco.org/explore/assets/whc001/export/"
+        },
+        {
+          "label": "CC BY-SA 4.0授權條款",
+          "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
       ]
     },
     {
@@ -8996,58 +9068,6 @@
       ]
     },
     {
-      "id": "heritage-component:1757:1",
-      "name": "飛鳥宮跡",
-      "kind": "representative",
-      "label": "UNESCO官方構成資產座標（代表點，非入口）",
-      "latitude": 34.4719444445,
-      "longitude": 135.820277778,
-      "sources": [
-        {
-          "label": "UNESCO官方世界遺產名錄",
-          "url": "https://whc.unesco.org/en/list/1757/"
-        },
-        {
-          "label": "UNESCO官方構成地點GeoJSON（CC BY-SA 4.0）",
-          "url": "https://data.unesco.org/api/explore/v2.1/catalog/datasets/whc001/exports/geojson/?lang=en&timezone=UTC"
-        },
-        {
-          "label": "UNESCO GeoJSON資料集與授權說明",
-          "url": "https://data.unesco.org/explore/assets/whc001/export/"
-        },
-        {
-          "label": "CC BY-SA 4.0授權條款",
-          "url": "https://creativecommons.org/licenses/by-sa/4.0/"
-        }
-      ]
-    },
-    {
-      "id": "heritage-component:1757:2",
-      "name": "藤原宮跡",
-      "kind": "representative",
-      "label": "UNESCO官方構成資產座標（代表點，非入口）",
-      "latitude": 34.5022222222,
-      "longitude": 135.8075,
-      "sources": [
-        {
-          "label": "UNESCO官方世界遺產名錄",
-          "url": "https://whc.unesco.org/en/list/1757/"
-        },
-        {
-          "label": "UNESCO官方構成地點GeoJSON（CC BY-SA 4.0）",
-          "url": "https://data.unesco.org/api/explore/v2.1/catalog/datasets/whc001/exports/geojson/?lang=en&timezone=UTC"
-        },
-        {
-          "label": "UNESCO GeoJSON資料集與授權說明",
-          "url": "https://data.unesco.org/explore/assets/whc001/export/"
-        },
-        {
-          "label": "CC BY-SA 4.0授權條款",
-          "url": "https://creativecommons.org/licenses/by-sa/4.0/"
-        }
-      ]
-    },
-    {
       "id": "heritage-component:1418:4",
       "name": "富士山上部區域（山頂代表點）",
       "kind": "representative",
@@ -9704,6 +9724,500 @@
         {
           "label": "資料：UNESCO；名稱譯為繁體中文、DMS座標轉為十進位；改編資料以CC BY-SA 4.0相同方式分享",
           "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
+    },
+    {
+      "id": "heritage-component:1757:1",
+      "name": "飛鳥宮跡",
+      "kind": "representative",
+      "label": "UNESCO官方構成資產座標（代表點，非入口）",
+      "latitude": 34.4719444445,
+      "longitude": 135.8202777778,
+      "sources": [
+        {
+          "label": "UNESCO官方世界遺產名錄",
+          "url": "https://whc.unesco.org/en/list/1757/"
+        },
+        {
+          "label": "UNESCO官方構成地點地理資料（CC BY-SA IGO 3.0）",
+          "url": "https://whc.unesco.org/en/list/1757/maps/"
+        },
+        {
+          "label": "UNESCO內容授權說明",
+          "url": "https://whc.unesco.org/en/licenses/6"
+        },
+        {
+          "label": "CC BY-SA IGO 3.0授權條款",
+          "url": "https://creativecommons.org/licenses/by-sa/3.0/igo/"
+        }
+      ]
+    },
+    {
+      "id": "heritage-component:1757:2",
+      "name": "飛鳥水池庭園遺址",
+      "kind": "representative",
+      "label": "UNESCO官方構成資產座標（代表點，非入口）",
+      "latitude": 34.4741666667,
+      "longitude": 135.8186111111,
+      "sources": [
+        {
+          "label": "UNESCO官方世界遺產名錄",
+          "url": "https://whc.unesco.org/en/list/1757/"
+        },
+        {
+          "label": "UNESCO官方構成地點地理資料（CC BY-SA IGO 3.0）",
+          "url": "https://whc.unesco.org/en/list/1757/maps/"
+        },
+        {
+          "label": "UNESCO內容授權說明",
+          "url": "https://whc.unesco.org/en/licenses/6"
+        },
+        {
+          "label": "CC BY-SA IGO 3.0授權條款",
+          "url": "https://creativecommons.org/licenses/by-sa/3.0/igo/"
+        }
+      ]
+    },
+    {
+      "id": "heritage-component:1757:3",
+      "name": "飛鳥水時計遺址",
+      "kind": "representative",
+      "label": "UNESCO官方構成資產座標（代表點，非入口）",
+      "latitude": 34.4802777778,
+      "longitude": 135.8183333333,
+      "sources": [
+        {
+          "label": "UNESCO官方世界遺產名錄",
+          "url": "https://whc.unesco.org/en/list/1757/"
+        },
+        {
+          "label": "UNESCO官方構成地點地理資料（CC BY-SA IGO 3.0）",
+          "url": "https://whc.unesco.org/en/list/1757/maps/"
+        },
+        {
+          "label": "UNESCO內容授權說明",
+          "url": "https://whc.unesco.org/en/licenses/6"
+        },
+        {
+          "label": "CC BY-SA IGO 3.0授權條款",
+          "url": "https://creativecommons.org/licenses/by-sa/3.0/igo/"
+        }
+      ]
+    },
+    {
+      "id": "heritage-component:1757:4",
+      "name": "酒船石祭祀遺址",
+      "kind": "representative",
+      "label": "UNESCO官方構成資產座標（代表點，非入口）",
+      "latitude": 34.4758333333,
+      "longitude": 135.8233333333,
+      "sources": [
+        {
+          "label": "UNESCO官方世界遺產名錄",
+          "url": "https://whc.unesco.org/en/list/1757/"
+        },
+        {
+          "label": "UNESCO官方構成地點地理資料（CC BY-SA IGO 3.0）",
+          "url": "https://whc.unesco.org/en/list/1757/maps/"
+        },
+        {
+          "label": "UNESCO內容授權說明",
+          "url": "https://whc.unesco.org/en/licenses/6"
+        },
+        {
+          "label": "CC BY-SA IGO 3.0授權條款",
+          "url": "https://creativecommons.org/licenses/by-sa/3.0/igo/"
+        }
+      ]
+    },
+    {
+      "id": "heritage-component:1757:5",
+      "name": "飛鳥寺遺址",
+      "kind": "representative",
+      "label": "UNESCO官方構成資產座標（代表點，非入口）",
+      "latitude": 34.4786111111,
+      "longitude": 135.8202777778,
+      "sources": [
+        {
+          "label": "UNESCO官方世界遺產名錄",
+          "url": "https://whc.unesco.org/en/list/1757/"
+        },
+        {
+          "label": "UNESCO官方構成地點地理資料（CC BY-SA IGO 3.0）",
+          "url": "https://whc.unesco.org/en/list/1757/maps/"
+        },
+        {
+          "label": "UNESCO內容授權說明",
+          "url": "https://whc.unesco.org/en/licenses/6"
+        },
+        {
+          "label": "CC BY-SA IGO 3.0授權條款",
+          "url": "https://creativecommons.org/licenses/by-sa/3.0/igo/"
+        }
+      ]
+    },
+    {
+      "id": "heritage-component:1757:6",
+      "name": "橘寺遺址",
+      "kind": "representative",
+      "label": "UNESCO官方構成資產座標（代表點，非入口）",
+      "latitude": 34.47,
+      "longitude": 135.8180555556,
+      "sources": [
+        {
+          "label": "UNESCO官方世界遺產名錄",
+          "url": "https://whc.unesco.org/en/list/1757/"
+        },
+        {
+          "label": "UNESCO官方構成地點地理資料（CC BY-SA IGO 3.0）",
+          "url": "https://whc.unesco.org/en/list/1757/maps/"
+        },
+        {
+          "label": "UNESCO內容授權說明",
+          "url": "https://whc.unesco.org/en/licenses/6"
+        },
+        {
+          "label": "CC BY-SA IGO 3.0授權條款",
+          "url": "https://creativecommons.org/licenses/by-sa/3.0/igo/"
+        }
+      ]
+    },
+    {
+      "id": "heritage-component:1757:7",
+      "name": "山田寺遺址",
+      "kind": "representative",
+      "label": "UNESCO官方構成資產座標（代表點，非入口）",
+      "latitude": 34.4841666667,
+      "longitude": 135.83,
+      "sources": [
+        {
+          "label": "UNESCO官方世界遺產名錄",
+          "url": "https://whc.unesco.org/en/list/1757/"
+        },
+        {
+          "label": "UNESCO官方構成地點地理資料（CC BY-SA IGO 3.0）",
+          "url": "https://whc.unesco.org/en/list/1757/maps/"
+        },
+        {
+          "label": "UNESCO內容授權說明",
+          "url": "https://whc.unesco.org/en/licenses/6"
+        },
+        {
+          "label": "CC BY-SA IGO 3.0授權條款",
+          "url": "https://creativecommons.org/licenses/by-sa/3.0/igo/"
+        }
+      ]
+    },
+    {
+      "id": "heritage-component:1757:8",
+      "name": "川原寺遺址",
+      "kind": "representative",
+      "label": "UNESCO官方構成資產座標（代表點，非入口）",
+      "latitude": 34.4722222222,
+      "longitude": 135.8172222222,
+      "sources": [
+        {
+          "label": "UNESCO官方世界遺產名錄",
+          "url": "https://whc.unesco.org/en/list/1757/"
+        },
+        {
+          "label": "UNESCO官方構成地點地理資料（CC BY-SA IGO 3.0）",
+          "url": "https://whc.unesco.org/en/list/1757/maps/"
+        },
+        {
+          "label": "UNESCO內容授權說明",
+          "url": "https://whc.unesco.org/en/licenses/6"
+        },
+        {
+          "label": "CC BY-SA IGO 3.0授權條款",
+          "url": "https://creativecommons.org/licenses/by-sa/3.0/igo/"
+        }
+      ]
+    },
+    {
+      "id": "heritage-component:1757:9",
+      "name": "檜隈寺遺址",
+      "kind": "representative",
+      "label": "UNESCO官方構成資產座標（代表點，非入口）",
+      "latitude": 34.4563888889,
+      "longitude": 135.8030555556,
+      "sources": [
+        {
+          "label": "UNESCO官方世界遺產名錄",
+          "url": "https://whc.unesco.org/en/list/1757/"
+        },
+        {
+          "label": "UNESCO官方構成地點地理資料（CC BY-SA IGO 3.0）",
+          "url": "https://whc.unesco.org/en/list/1757/maps/"
+        },
+        {
+          "label": "UNESCO內容授權說明",
+          "url": "https://whc.unesco.org/en/licenses/6"
+        },
+        {
+          "label": "CC BY-SA IGO 3.0授權條款",
+          "url": "https://creativecommons.org/licenses/by-sa/3.0/igo/"
+        }
+      ]
+    },
+    {
+      "id": "heritage-component:1757:10",
+      "name": "石舞台古墳",
+      "kind": "representative",
+      "label": "UNESCO官方構成資產座標（代表點，非入口）",
+      "latitude": 34.4669444444,
+      "longitude": 135.8261111111,
+      "sources": [
+        {
+          "label": "UNESCO官方世界遺產名錄",
+          "url": "https://whc.unesco.org/en/list/1757/"
+        },
+        {
+          "label": "UNESCO官方構成地點地理資料（CC BY-SA IGO 3.0）",
+          "url": "https://whc.unesco.org/en/list/1757/maps/"
+        },
+        {
+          "label": "UNESCO內容授權說明",
+          "url": "https://whc.unesco.org/en/licenses/6"
+        },
+        {
+          "label": "CC BY-SA IGO 3.0授權條款",
+          "url": "https://creativecommons.org/licenses/by-sa/3.0/igo/"
+        }
+      ]
+    },
+    {
+      "id": "heritage-component:1757:11",
+      "name": "菖蒲池古墳",
+      "kind": "representative",
+      "label": "UNESCO官方構成資產座標（代表點，非入口）",
+      "latitude": 34.4725,
+      "longitude": 135.8077777778,
+      "sources": [
+        {
+          "label": "UNESCO官方世界遺產名錄",
+          "url": "https://whc.unesco.org/en/list/1757/"
+        },
+        {
+          "label": "UNESCO官方構成地點地理資料（CC BY-SA IGO 3.0）",
+          "url": "https://whc.unesco.org/en/list/1757/maps/"
+        },
+        {
+          "label": "UNESCO內容授權說明",
+          "url": "https://whc.unesco.org/en/licenses/6"
+        },
+        {
+          "label": "CC BY-SA IGO 3.0授權條款",
+          "url": "https://creativecommons.org/licenses/by-sa/3.0/igo/"
+        }
+      ]
+    },
+    {
+      "id": "heritage-component:1757:12",
+      "name": "牽牛子塚古墳",
+      "kind": "representative",
+      "label": "UNESCO官方構成資產座標（代表點，非入口）",
+      "latitude": 34.4663888889,
+      "longitude": 135.7919444444,
+      "sources": [
+        {
+          "label": "UNESCO官方世界遺產名錄",
+          "url": "https://whc.unesco.org/en/list/1757/"
+        },
+        {
+          "label": "UNESCO官方構成地點地理資料（CC BY-SA IGO 3.0）",
+          "url": "https://whc.unesco.org/en/list/1757/maps/"
+        },
+        {
+          "label": "UNESCO內容授權說明",
+          "url": "https://whc.unesco.org/en/licenses/6"
+        },
+        {
+          "label": "CC BY-SA IGO 3.0授權條款",
+          "url": "https://creativecommons.org/licenses/by-sa/3.0/igo/"
+        }
+      ]
+    },
+    {
+      "id": "heritage-component:1757:13",
+      "name": "藤原宮跡",
+      "kind": "representative",
+      "label": "UNESCO官方構成資產座標（代表點，非入口）",
+      "latitude": 34.5022222222,
+      "longitude": 135.8075,
+      "sources": [
+        {
+          "label": "UNESCO官方世界遺產名錄",
+          "url": "https://whc.unesco.org/en/list/1757/"
+        },
+        {
+          "label": "UNESCO官方構成地點地理資料（CC BY-SA IGO 3.0）",
+          "url": "https://whc.unesco.org/en/list/1757/maps/"
+        },
+        {
+          "label": "UNESCO內容授權說明",
+          "url": "https://whc.unesco.org/en/licenses/6"
+        },
+        {
+          "label": "CC BY-SA IGO 3.0授權條款",
+          "url": "https://creativecommons.org/licenses/by-sa/3.0/igo/"
+        }
+      ]
+    },
+    {
+      "id": "heritage-component:1757:14",
+      "name": "大官大寺遺址",
+      "kind": "representative",
+      "label": "UNESCO官方構成資產座標（代表點，非入口）",
+      "latitude": 34.4888888889,
+      "longitude": 135.8177777778,
+      "sources": [
+        {
+          "label": "UNESCO官方世界遺產名錄",
+          "url": "https://whc.unesco.org/en/list/1757/"
+        },
+        {
+          "label": "UNESCO官方構成地點地理資料（CC BY-SA IGO 3.0）",
+          "url": "https://whc.unesco.org/en/list/1757/maps/"
+        },
+        {
+          "label": "UNESCO內容授權說明",
+          "url": "https://whc.unesco.org/en/licenses/6"
+        },
+        {
+          "label": "CC BY-SA IGO 3.0授權條款",
+          "url": "https://creativecommons.org/licenses/by-sa/3.0/igo/"
+        }
+      ]
+    },
+    {
+      "id": "heritage-component:1757:15",
+      "name": "本藥師寺遺址",
+      "kind": "representative",
+      "label": "UNESCO官方構成資產座標（代表點，非入口）",
+      "latitude": 34.4927777778,
+      "longitude": 135.8002777778,
+      "sources": [
+        {
+          "label": "UNESCO官方世界遺產名錄",
+          "url": "https://whc.unesco.org/en/list/1757/"
+        },
+        {
+          "label": "UNESCO官方構成地點地理資料（CC BY-SA IGO 3.0）",
+          "url": "https://whc.unesco.org/en/list/1757/maps/"
+        },
+        {
+          "label": "UNESCO內容授權說明",
+          "url": "https://whc.unesco.org/en/licenses/6"
+        },
+        {
+          "label": "CC BY-SA IGO 3.0授權條款",
+          "url": "https://creativecommons.org/licenses/by-sa/3.0/igo/"
+        }
+      ]
+    },
+    {
+      "id": "heritage-component:1757:16",
+      "name": "天武天皇與持統天皇陵古墳",
+      "kind": "representative",
+      "label": "UNESCO官方構成資產座標（代表點，非入口）",
+      "latitude": 34.4686111111,
+      "longitude": 135.8077777778,
+      "sources": [
+        {
+          "label": "UNESCO官方世界遺產名錄",
+          "url": "https://whc.unesco.org/en/list/1757/"
+        },
+        {
+          "label": "UNESCO官方構成地點地理資料（CC BY-SA IGO 3.0）",
+          "url": "https://whc.unesco.org/en/list/1757/maps/"
+        },
+        {
+          "label": "UNESCO內容授權說明",
+          "url": "https://whc.unesco.org/en/licenses/6"
+        },
+        {
+          "label": "CC BY-SA IGO 3.0授權條款",
+          "url": "https://creativecommons.org/licenses/by-sa/3.0/igo/"
+        }
+      ]
+    },
+    {
+      "id": "heritage-component:1757:17",
+      "name": "中尾山古墳",
+      "kind": "representative",
+      "label": "UNESCO官方構成資產座標（代表點，非入口）",
+      "latitude": 34.4641666667,
+      "longitude": 135.8061111111,
+      "sources": [
+        {
+          "label": "UNESCO官方世界遺產名錄",
+          "url": "https://whc.unesco.org/en/list/1757/"
+        },
+        {
+          "label": "UNESCO官方構成地點地理資料（CC BY-SA IGO 3.0）",
+          "url": "https://whc.unesco.org/en/list/1757/maps/"
+        },
+        {
+          "label": "UNESCO內容授權說明",
+          "url": "https://whc.unesco.org/en/licenses/6"
+        },
+        {
+          "label": "CC BY-SA IGO 3.0授權條款",
+          "url": "https://creativecommons.org/licenses/by-sa/3.0/igo/"
+        }
+      ]
+    },
+    {
+      "id": "heritage-component:1757:18",
+      "name": "Kitora古墳",
+      "kind": "representative",
+      "label": "UNESCO官方構成資產座標（代表點，非入口）",
+      "latitude": 34.4511111111,
+      "longitude": 135.805,
+      "sources": [
+        {
+          "label": "UNESCO官方世界遺產名錄",
+          "url": "https://whc.unesco.org/en/list/1757/"
+        },
+        {
+          "label": "UNESCO官方構成地點地理資料（CC BY-SA IGO 3.0）",
+          "url": "https://whc.unesco.org/en/list/1757/maps/"
+        },
+        {
+          "label": "UNESCO內容授權說明",
+          "url": "https://whc.unesco.org/en/licenses/6"
+        },
+        {
+          "label": "CC BY-SA IGO 3.0授權條款",
+          "url": "https://creativecommons.org/licenses/by-sa/3.0/igo/"
+        }
+      ]
+    },
+    {
+      "id": "heritage-component:1757:19",
+      "name": "高松塚古墳",
+      "kind": "representative",
+      "label": "UNESCO官方構成資產座標（代表點，非入口）",
+      "latitude": 34.4622222222,
+      "longitude": 135.8061111111,
+      "sources": [
+        {
+          "label": "UNESCO官方世界遺產名錄",
+          "url": "https://whc.unesco.org/en/list/1757/"
+        },
+        {
+          "label": "UNESCO官方構成地點地理資料（CC BY-SA IGO 3.0）",
+          "url": "https://whc.unesco.org/en/list/1757/maps/"
+        },
+        {
+          "label": "UNESCO內容授權說明",
+          "url": "https://whc.unesco.org/en/licenses/6"
+        },
+        {
+          "label": "CC BY-SA IGO 3.0授權條款",
+          "url": "https://creativecommons.org/licenses/by-sa/3.0/igo/"
         }
       ]
     }

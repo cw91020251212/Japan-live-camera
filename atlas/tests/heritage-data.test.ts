@@ -57,7 +57,7 @@ describe('verified heritage membership and listing metadata',()=>{
   it('makes every real component a direct detail link, including Yakushima',()=>{
     const locations=HERITAGE_DATA.sites.flatMap(site=>site.places.map(place=>({site,place})));
     expect(HERITAGE_DATA.sites).toHaveLength(27);
-    expect(locations).toHaveLength(103);
+    expect(locations).toHaveLength(120);
     for(const site of HERITAGE_DATA.sites){
       const detail=createHeritageDetails(site);
       const rows=Array.from(detail.querySelectorAll('.wh-place-links li'));
@@ -78,6 +78,19 @@ describe('verified heritage membership and listing metadata',()=>{
     expect(ancientKyoto.places.every(place=>place.code==='26'||place.label==='延曆寺')).toBe(true);
     const yakushima=HERITAGE_DATA.sites.find(site=>site.id==='662')!;
     expect(yakushima.places[0].label).toContain('屋久島');
+  });
+  it('contains all 19 UNESCO component parts of Asuka-Fujiwara with verified metadata',()=>{
+    const asuka=HERITAGE_DATA.sites.find(site=>site.id==='1757')!;
+    expect(asuka.places).toHaveLength(19);
+    expect(asuka.places.map(place=>place.unescoComponentId)).toEqual(
+      Array.from({length:19},(_,index)=>`1757-${String(index+1).padStart(3,'0')}`)
+    );
+    expect(asuka.places.every(place=>place.code==='29'&&place.officialName&&place.label&&place.labelHans
+      &&place.description&&place.description.length>=20&&place.mapUrl?.startsWith('https://www.google.com/maps/search/')
+      &&place.sourceUrl==='https://whc.unesco.org/en/list/1757/maps/')).toBe(true);
+    expect(asuka.places.filter(place=>place.photo).map(place=>place.unescoComponentId)).toEqual(['1757-001']);
+    expect(asuka.places.filter(place=>place.imageRights?.status==='not-used')).toHaveLength(18);
+    expect(asuka.places[1]).toMatchObject({lat:34.4741666667,lon:135.8186111111,label:'飛鳥水池庭園遺址',labelHans:'飞鸟水池庭园遗址'});
   });
   it('gives every Fuji World Heritage component its own explanation and verified photo coverage where available',()=>{
     const fuji=HERITAGE_DATA.sites.find(site=>site.id==='1418')!;

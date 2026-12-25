@@ -2149,9 +2149,15 @@
       "places": [
         {
           "code": "29",
+          "unescoComponentId": "1757-001",
+          "officialName": "Asuka Palace Site",
           "label": "飛鳥宮跡",
+          "labelHans": "飞鸟宫迹",
           "lat": 34.4719444445,
-          "lon": 135.820277778,
+          "lon": 135.8202777778,
+          "description": "飛鳥京的宮殿遺址，保存早期中央集權國家政治核心的考古證據。",
+          "mapUrl": "https://www.google.com/maps/search/?api=1&query=34.4719444445,135.8202777778",
+          "sourceUrl": "https://whc.unesco.org/en/list/1757/maps/",
           "photo": {
             "url": "/photos/heritage-1757-asuka-01.jpg",
             "caption": "飛鳥宮跡的石鋪遺構，後方是田地與民居。",
@@ -2169,9 +2175,291 @@
         },
         {
           "code": "29",
+          "unescoComponentId": "1757-002",
+          "officialName": "Asuka Pond Garden Site",
+          "label": "飛鳥水池庭園遺址",
+          "labelHans": "飞鸟水池庭园遗址",
+          "lat": 34.4741666667,
+          "lon": 135.8186111111,
+          "description": "飛鳥宮周邊的園池遺址，反映早期都城景觀、儀式與水利工程。",
+          "mapUrl": "https://www.google.com/maps/search/?api=1&query=34.4741666667,135.8186111111",
+          "sourceUrl": "https://whc.unesco.org/en/list/1757/maps/",
+          "imageRights": {
+            "status": "not-used",
+            "note": "未載入獨立圖片；避免使用未核實授權素材。遺產主圖的圖片授權見 site.photo。"
+          }
+        },
+        {
+          "code": "29",
+          "unescoComponentId": "1757-003",
+          "officialName": "Asuka Water Clock Site",
+          "label": "飛鳥水時計遺址",
+          "labelHans": "飞鸟水钟遗址",
+          "lat": 34.4802777778,
+          "lon": 135.8183333333,
+          "description": "以漏刻等設施見證古代都城的計時、行政管理與技術交流。",
+          "mapUrl": "https://www.google.com/maps/search/?api=1&query=34.4802777778,135.8183333333",
+          "sourceUrl": "https://whc.unesco.org/en/list/1757/maps/",
+          "imageRights": {
+            "status": "not-used",
+            "note": "未載入獨立圖片；避免使用未核實授權素材。遺產主圖的圖片授權見 site.photo。"
+          }
+        },
+        {
+          "code": "29",
+          "unescoComponentId": "1757-004",
+          "officialName": "Sakafuneishi Ritual Site",
+          "label": "酒船石祭祀遺址",
+          "labelHans": "酒船石祭祀遗址",
+          "lat": 34.4758333333,
+          "lon": 135.8233333333,
+          "description": "以石造遺構及相關水路呈現飛鳥時代的祭祀活動與宮苑規劃。",
+          "mapUrl": "https://www.google.com/maps/search/?api=1&query=34.4758333333,135.8233333333",
+          "sourceUrl": "https://whc.unesco.org/en/list/1757/maps/",
+          "imageRights": {
+            "status": "not-used",
+            "note": "未載入獨立圖片；避免使用未核實授權素材。遺產主圖的圖片授權見 site.photo。"
+          }
+        },
+        {
+          "code": "29",
+          "unescoComponentId": "1757-005",
+          "officialName": "Asuka-dera Temple Site",
+          "label": "飛鳥寺遺址",
+          "labelHans": "飞鸟寺遗址",
+          "lat": 34.4786111111,
+          "lon": 135.8202777778,
+          "description": "日本最早的佛教寺院遺址之一，見證佛教傳入及其融入國家形成的過程。",
+          "mapUrl": "https://www.google.com/maps/search/?api=1&query=34.4786111111,135.8202777778",
+          "sourceUrl": "https://whc.unesco.org/en/list/1757/maps/",
+          "imageRights": {
+            "status": "not-used",
+            "note": "未載入獨立圖片；避免使用未核實授權素材。遺產主圖的圖片授權見 site.photo。"
+          }
+        },
+        {
+          "code": "29",
+          "unescoComponentId": "1757-006",
+          "officialName": "Tachibana-dera Temple Site",
+          "label": "橘寺遺址",
+          "labelHans": "橘寺遗址",
+          "lat": 34.47,
+          "lon": 135.8180555556,
+          "description": "與聖德太子傳承相關的寺院遺址，保存飛鳥時代佛教建築與信仰的證據。",
+          "mapUrl": "https://www.google.com/maps/search/?api=1&query=34.47,135.8180555556",
+          "sourceUrl": "https://whc.unesco.org/en/list/1757/maps/",
+          "imageRights": {
+            "status": "not-used",
+            "note": "未載入獨立圖片；避免使用未核實授權素材。遺產主圖的圖片授權見 site.photo。"
+          }
+        },
+        {
+          "code": "29",
+          "unescoComponentId": "1757-007",
+          "officialName": "Yamada-dera Temple Site",
+          "label": "山田寺遺址",
+          "labelHans": "山田寺遗址",
+          "lat": 34.4841666667,
+          "lon": 135.83,
+          "description": "蘇我氏建立的寺院遺址，出土建築構件展示早期寺院的規模與工藝。",
+          "mapUrl": "https://www.google.com/maps/search/?api=1&query=34.4841666667,135.83",
+          "sourceUrl": "https://whc.unesco.org/en/list/1757/maps/",
+          "imageRights": {
+            "status": "not-used",
+            "note": "未載入獨立圖片；避免使用未核實授權素材。遺產主圖的圖片授權見 site.photo。"
+          }
+        },
+        {
+          "code": "29",
+          "unescoComponentId": "1757-008",
+          "officialName": "Kawara-dera Temple Site",
+          "label": "川原寺遺址",
+          "labelHans": "川原寺遗址",
+          "lat": 34.4722222222,
+          "lon": 135.8172222222,
+          "description": "飛鳥時代重要官寺遺址，呈現國家支持佛教及寺院配置的發展。",
+          "mapUrl": "https://www.google.com/maps/search/?api=1&query=34.4722222222,135.8172222222",
+          "sourceUrl": "https://whc.unesco.org/en/list/1757/maps/",
+          "imageRights": {
+            "status": "not-used",
+            "note": "未載入獨立圖片；避免使用未核實授權素材。遺產主圖的圖片授權見 site.photo。"
+          }
+        },
+        {
+          "code": "29",
+          "unescoComponentId": "1757-009",
+          "officialName": "Hinokuma-dera Temple Site",
+          "label": "檜隈寺遺址",
+          "labelHans": "桧隈寺遗址",
+          "lat": 34.4563888889,
+          "lon": 135.8030555556,
+          "description": "位於檜隈地區的寺院遺址，反映飛鳥時代佛教網絡與都城周邊聚落。",
+          "mapUrl": "https://www.google.com/maps/search/?api=1&query=34.4563888889,135.8030555556",
+          "sourceUrl": "https://whc.unesco.org/en/list/1757/maps/",
+          "imageRights": {
+            "status": "not-used",
+            "note": "未載入獨立圖片；避免使用未核實授權素材。遺產主圖的圖片授權見 site.photo。"
+          }
+        },
+        {
+          "code": "29",
+          "unescoComponentId": "1757-010",
+          "officialName": "Ishibutai Mounded Tomb",
+          "label": "石舞台古墳",
+          "labelHans": "石舞台古坟",
+          "lat": 34.4669444444,
+          "lon": 135.8261111111,
+          "description": "大型石室墳墓，以巨石構造見證豪族權力與飛鳥時代墓葬傳統。",
+          "mapUrl": "https://www.google.com/maps/search/?api=1&query=34.4669444444,135.8261111111",
+          "sourceUrl": "https://whc.unesco.org/en/list/1757/maps/",
+          "imageRights": {
+            "status": "not-used",
+            "note": "未載入獨立圖片；避免使用未核實授權素材。遺產主圖的圖片授權見 site.photo。"
+          }
+        },
+        {
+          "code": "29",
+          "unescoComponentId": "1757-011",
+          "officialName": "Shobuike Mounded Tomb",
+          "label": "菖蒲池古墳",
+          "labelHans": "菖蒲池古坟",
+          "lat": 34.4725,
+          "lon": 135.8077777778,
+          "description": "古墳遺址保存石室與葬送文化的證據，呈現都城周邊墓葬配置。",
+          "mapUrl": "https://www.google.com/maps/search/?api=1&query=34.4725,135.8077777778",
+          "sourceUrl": "https://whc.unesco.org/en/list/1757/maps/",
+          "imageRights": {
+            "status": "not-used",
+            "note": "未載入獨立圖片；避免使用未核實授權素材。遺產主圖的圖片授權見 site.photo。"
+          }
+        },
+        {
+          "code": "29",
+          "unescoComponentId": "1757-012",
+          "officialName": "Kengoshizuka Mounded Tomb",
+          "label": "牽牛子塚古墳",
+          "labelHans": "牵牛子冢古坟",
+          "lat": 34.4663888889,
+          "lon": 135.7919444444,
+          "description": "飛鳥時代晚期的古墳，特殊石室形式反映王族及有力者的葬制。",
+          "mapUrl": "https://www.google.com/maps/search/?api=1&query=34.4663888889,135.7919444444",
+          "sourceUrl": "https://whc.unesco.org/en/list/1757/maps/",
+          "imageRights": {
+            "status": "not-used",
+            "note": "未載入獨立圖片；避免使用未核實授權素材。遺產主圖的圖片授權見 site.photo。"
+          }
+        },
+        {
+          "code": "29",
+          "unescoComponentId": "1757-013",
+          "officialName": "Fujiwara Palace Site",
           "label": "藤原宮跡",
+          "labelHans": "藤原宫迹",
           "lat": 34.5022222222,
-          "lon": 135.8075
+          "lon": 135.8075,
+          "description": "藤原京中央宮殿與官署遺址，展示律令制都城的軸線、規劃與行政體系。",
+          "mapUrl": "https://www.google.com/maps/search/?api=1&query=34.5022222222,135.8075",
+          "sourceUrl": "https://whc.unesco.org/en/list/1757/maps/",
+          "imageRights": {
+            "status": "not-used",
+            "note": "未載入獨立圖片；避免使用未核實授權素材。遺產主圖的圖片授權見 site.photo。"
+          }
+        },
+        {
+          "code": "29",
+          "unescoComponentId": "1757-014",
+          "officialName": "Daikandaiji Temple Site",
+          "label": "大官大寺遺址",
+          "labelHans": "大官大寺遗址",
+          "lat": 34.4888888889,
+          "lon": 135.8177777778,
+          "description": "藤原京時期國家寺院的遺址，見證大型寺院在中央集權體制中的角色。",
+          "mapUrl": "https://www.google.com/maps/search/?api=1&query=34.4888888889,135.8177777778",
+          "sourceUrl": "https://whc.unesco.org/en/list/1757/maps/",
+          "imageRights": {
+            "status": "not-used",
+            "note": "未載入獨立圖片；避免使用未核實授權素材。遺產主圖的圖片授權見 site.photo。"
+          }
+        },
+        {
+          "code": "29",
+          "unescoComponentId": "1757-015",
+          "officialName": "Motoyakushiji Temple Site",
+          "label": "本藥師寺遺址",
+          "labelHans": "本药师寺遗址",
+          "lat": 34.4927777778,
+          "lon": 135.8002777778,
+          "description": "藤原京的國家寺院遺址，保存伽藍配置與佛教公共性發展的考古證據。",
+          "mapUrl": "https://www.google.com/maps/search/?api=1&query=34.4927777778,135.8002777778",
+          "sourceUrl": "https://whc.unesco.org/en/list/1757/maps/",
+          "imageRights": {
+            "status": "not-used",
+            "note": "未載入獨立圖片；避免使用未核實授權素材。遺產主圖的圖片授權見 site.photo。"
+          }
+        },
+        {
+          "code": "29",
+          "unescoComponentId": "1757-016",
+          "officialName": "Mounded Tomb of Emperor Temmu and Empress Jito",
+          "label": "天武天皇與持統天皇陵古墳",
+          "labelHans": "天武天皇与持统天皇陵古坟",
+          "lat": 34.4686111111,
+          "lon": 135.8077777778,
+          "description": "與天武天皇、持統天皇相關的陵墓，呈現皇權、葬制與藤原京時期的政治秩序。",
+          "mapUrl": "https://www.google.com/maps/search/?api=1&query=34.4686111111,135.8077777778",
+          "sourceUrl": "https://whc.unesco.org/en/list/1757/maps/",
+          "imageRights": {
+            "status": "not-used",
+            "note": "未載入獨立圖片；避免使用未核實授權素材。遺產主圖的圖片授權見 site.photo。"
+          }
+        },
+        {
+          "code": "29",
+          "unescoComponentId": "1757-017",
+          "officialName": "Nakaoyama Mounded Tomb",
+          "label": "中尾山古墳",
+          "labelHans": "中尾山古坟",
+          "lat": 34.4641666667,
+          "lon": 135.8061111111,
+          "description": "飛鳥地區晚期古墳，保存精緻石室與高位墓葬傳統的證據。",
+          "mapUrl": "https://www.google.com/maps/search/?api=1&query=34.4641666667,135.8061111111",
+          "sourceUrl": "https://whc.unesco.org/en/list/1757/maps/",
+          "imageRights": {
+            "status": "not-used",
+            "note": "未載入獨立圖片；避免使用未核實授權素材。遺產主圖的圖片授權見 site.photo。"
+          }
+        },
+        {
+          "code": "29",
+          "unescoComponentId": "1757-018",
+          "officialName": "Kitora Mounded Tomb",
+          "label": "Kitora古墳",
+          "labelHans": "Kitora古坟",
+          "lat": 34.4511111111,
+          "lon": 135.805,
+          "description": "以石室壁畫著稱的古墳，反映東亞交流、天文觀念與飛鳥時代葬制。",
+          "mapUrl": "https://www.google.com/maps/search/?api=1&query=34.4511111111,135.805",
+          "sourceUrl": "https://whc.unesco.org/en/list/1757/maps/",
+          "imageRights": {
+            "status": "not-used",
+            "note": "未載入獨立圖片；避免使用未核實授權素材。遺產主圖的圖片授權見 site.photo。"
+          }
+        },
+        {
+          "code": "29",
+          "unescoComponentId": "1757-019",
+          "officialName": "Takamatsuzuka Mounded Tomb",
+          "label": "高松塚古墳",
+          "labelHans": "高松塚古坟",
+          "lat": 34.4622222222,
+          "lon": 135.8061111111,
+          "description": "保存著名壁畫的古墳，見證飛鳥時代的墓室藝術與來自東亞的文化交流。",
+          "mapUrl": "https://www.google.com/maps/search/?api=1&query=34.4622222222,135.8061111111",
+          "sourceUrl": "https://whc.unesco.org/en/list/1757/maps/",
+          "imageRights": {
+            "status": "not-used",
+            "note": "未載入獨立圖片；避免使用未核實授權素材。遺產主圖的圖片授權見 site.photo。"
+          }
         }
       ],
       "inscriptionNote": "2026年正式列入世界遺產名錄，並非候選遺產。",
@@ -2187,7 +2475,10 @@
         "height": 853,
         "creditLine": "Fujiwara-kyo Kashihara Nara pref Japan04bs5.jpg",
         "attributionNote": "照片等比例縮小，保留原構圖。"
-      }
+      },
+      "componentSourceUrl": "https://whc.unesco.org/en/list/1757/maps/",
+      "componentCount": 19,
+      "imageRightsNote": "新增構成地點未載入獨立圖片；僅保留已核實主圖，避免未核實授權素材。主圖授權資訊見 photo。"
     }
   ]
 }
