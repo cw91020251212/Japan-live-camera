@@ -51,13 +51,13 @@ describe('nationwide heritage interaction',()=>{
     expect(root.querySelector<HTMLElement>('.wh-selection')?.hidden).toBe(true);
     expect(root.querySelector('.wh-selection')?.textContent).toBe('');
   });
-  it('shows the filtered world-heritage count inside the map',()=>{
+  it('shows the filtered world-heritage scope above the map',()=>{
     mountHeritage(root,new URLSearchParams(),fixture);
-    expect(root.querySelector('.wh-map-count-number')?.textContent).toBe('3');
+    expect(root.querySelector('.wh-status')?.textContent).toContain('全部世界遺產：3 項');
     select('.wh-kind','natural');
-    expect(root.querySelector('.wh-map-count-number')?.textContent).toBe('1');
+    expect(root.querySelector('.wh-status')?.textContent).toContain('自然遺產：1 項');
     select('.wh-kind','cultural');
-    expect(root.querySelector('.wh-map-count-number')?.textContent).toBe('2');
+    expect(root.querySelector('.wh-status')?.textContent).toContain('文化遺產：2 項');
   });
   it('在有合適本地照片的遺產彈窗顯示小圖，並讓無相片或不安全路徑回退為純標題',()=>{
     const photo={url:'/photos/heritage-test.webp',caption:'測試相片',alt:'測試遺產相片',author:'測試作者',license:'CC BY 4.0',sourceUrl:'https://example.org/photo',licenseUrl:'https://creativecommons.org/licenses/by/4.0/',width:1200,height:800};
