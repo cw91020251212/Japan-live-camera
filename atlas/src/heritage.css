@@ -130,6 +130,9 @@ body.wh-detail-open{overflow:hidden!important;overscroll-behavior:none}
 .wh-site-current::after{position:absolute;right:12px;content:"▾";color:#315c48}
 .wh-site-current[aria-expanded="true"]::after{content:"▴"}
 .wh-site-current svg{flex:0 0 18px}
+.wh-current-leading{display:inline-flex;align-items:center;justify-content:center;min-width:18px;font-size:1rem;font-weight:800;font-variant-numeric:tabular-nums;line-height:1}
+.wh-current-filter-icon{display:inline-flex;align-items:center;justify-content:center}
+.wh-current-number{white-space:nowrap}
 .wh-filter-current{display:flex;align-items:center;gap:6px;flex:1 1 auto;margin:0;min-width:0;max-width:none;overflow:hidden;font-size:1rem;text-align:left}.wh-filter-name{min-width:0;flex:1 1 auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.wh-filter-count{flex:0 0 auto;white-space:nowrap}
 .wh-site-options{box-sizing:border-box}
 .wh-site-options button{grid-template-columns:1.5rem minmax(0,1fr) auto;gap:6px;padding-inline:8px}

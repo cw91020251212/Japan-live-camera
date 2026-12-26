@@ -85,6 +85,22 @@ describe('nationwide heritage interaction',()=>{
     expect(state.markerLayer.layers).toHaveLength(2);
     expect(root.querySelectorAll('.wh-place-select')).toHaveLength(2);
   });
+  it('shows the selected heritage catalog number in place of the filter icon',()=>{
+    mountHeritage(root,new URLSearchParams(),HERITAGE_DATA);
+    const button=root.querySelector<HTMLButtonElement>('.wh-site-current')!;
+    const number=button.querySelector<HTMLElement>('.wh-current-number');
+    const icon=button.querySelector('.wh-current-filter-icon');
+    expect(number?.textContent).toBe('');
+    expect(number?.hasAttribute('hidden')).toBe(true);
+    expect(icon?.hasAttribute('hidden')).toBe(false);
+    const asuka=HERITAGE_DATA.sites.find(site=>site.zh==='飛鳥與藤原古都')!;
+    expect(HERITAGE_DATA.sites.indexOf(asuka)+1).toBe(27);
+    select('.wh-site-filter',asuka.id);
+    expect(number?.textContent).toBe('27');
+    expect(number?.hasAttribute('hidden')).toBe(false);
+    expect(icon?.hasAttribute('hidden')).toBe(true);
+    expect(root.querySelector('.wh-filter-current')?.textContent).toBe('飛鳥與藤原古都・19處');
+  });
   it('在有合適本地照片的遺產彈窗顯示小圖，並讓無相片或不安全路徑回退為純標題',()=>{
     const photo={url:'/photos/heritage-test.webp',caption:'測試相片',alt:'測試遺產相片',author:'測試作者',license:'CC BY 4.0',sourceUrl:'https://example.org/photo',licenseUrl:'https://creativecommons.org/licenses/by/4.0/',width:1200,height:800};
     const data={...fixture,sites:fixture.sites.map(site=>site.id==='1418'?{...site,photo}:site.id==='661'?{...site,photo:{...photo,url:'/photos/../outside.webp'}}:site)};
