@@ -2,6 +2,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { Camera } from "../src/classify";
 import type { Catalog } from "../src/catalog";
+import { PREFECTURES } from "../src/regions";
 import { isMappableCamera, matchesMapSearch, mountMap, safeExternalUrl, youtubeEmbedUrl } from "../src/map-page";
 
 const photo: Camera = {
@@ -69,6 +70,31 @@ describe("map data and link safety", () => {
 });
 
 describe("mounted map view", () => {
+  it("offers a LIVE CAM prefecture picker with camera counts before selection", () => {
+    const hokkaido: Camera = { ...photo, id: "hokkaido", name: "北海道海岸鏡頭", place: "札幌", prefectureJa: "北海道", prefectureZh: "北海道", regionId: "hokkaido", latitude: 43, longitude: 141 };
+    mountMap(root, { ...catalog, cameras: [...catalog.cameras, hokkaido] }, "all", null);
+    const toggle = root.querySelector<HTMLButtonElement>(".ma-prefecture-picker .pa-picker-toggle");
+    expect(toggle?.querySelector(".ma-prefecture-picker-label")?.textContent).toBe("LIVE CAM");
+    expect(toggle?.querySelector("svg")).toBeTruthy();
+    expect(toggle?.querySelector(".ma-live-cam-total")?.textContent).toBe("(5)");
+    expect(toggle?.getAttribute("aria-haspopup")).toBe("listbox");
+    toggle!.querySelector<HTMLElement>(".ma-live-cam-total")!.click();
+    const tokyo = root.querySelector<HTMLButtonElement>('.ma-prefecture-picker [data-pref-code="13"]');
+    const hokkaidoOption = root.querySelector<HTMLButtonElement>('.ma-prefecture-picker [data-pref-code="01"]');
+    expect(toggle?.getAttribute("aria-expanded")).toBe("true");
+    expect(tokyo?.textContent).toContain("東京都");
+    expect(tokyo?.querySelector(".ma-pref-camera-count")?.textContent).toBe("3");
+    expect(tokyo?.getAttribute("aria-label")).toBe("東京都，3 個鏡頭");
+    expect(hokkaidoOption?.querySelector(".ma-pref-camera-count")?.textContent).toBe("1");
+  });
+  it("shows the selected prefecture and its camera count on a scoped map", () => {
+    const hokkaido: Camera = { ...photo, id: "hokkaido", name: "北海道海岸鏡頭", place: "札幌", prefectureJa: "北海道", prefectureZh: "北海道", regionId: "hokkaido", latitude: 43, longitude: 141 };
+    mountMap(root, { ...catalog, cameras: [...catalog.cameras, hokkaido] }, "hokkaido", null, PREFECTURES.find(item => item.code === "01")!);
+    expect(root.querySelector(".ma-prefecture-picker .ma-prefecture-picker-label")?.textContent).toBe("北海道");
+    expect(root.querySelector(".ma-live-cam-total")?.textContent).toBe("(1)");
+    expect(root.querySelector(".ma-map-count")?.textContent).toBe("1 個鏡頭 / 0 個入口");
+  });
+
   it("updates the LIVE CAM count immediately for category, media and reset filters", () => {
     const road: Camera = { ...photo, id: "road", category: "road", latitude: 36, longitude: 140 };
     mountMap(root, { ...catalog, cameras: [...catalog.cameras, road] }, "all", null);

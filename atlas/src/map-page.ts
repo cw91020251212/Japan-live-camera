@@ -15,6 +15,7 @@ import type { Catalog } from "./catalog";
 import type { Camera, Category } from "./classify";
 import type { OfficialDoor } from "./select";
 import { JAPAN_BOUNDS, PREFECTURES, REGIONS, regionBounds, type RegionId, type Prefecture } from "./regions";
+import { bindPrefecturePicker } from "./atlas-pref-picker";
 import { mountCameraBasemap } from "./camera-basemap";
 import { bindAtlasFullscreen } from "./atlas-fullscreen";
 import {bindAtlasMapRefresh,createAtlasMapRefreshButton,resetAtlasMapToInitialState} from "./atlas-map-refresh";
@@ -287,11 +288,11 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
   }else topLine.append(title);
   topLine.append(listToggle, count, toolbox);
   controls.append(topLine);
-  const cue = el("p", "ma-map-cue");
+  const cue = el("div", "ma-map-cue");
   cue.id = "camera-map-cue";
   const liveCamTotal = el("span", "ma-live-cam-total");
-  cue.append(document.createRange().createContextualFragment(icon('video',20)),
-    el("span", "ma-live-cam-label", "LIVE CAM"), liveCamTotal);
+  const prefecturePickerHost = el("div", "ma-prefecture-picker");
+  cue.append(prefecturePickerHost);
   controls.append(cue);
   const mapAlert = el("div", "ma-map-alert");
   mapAlert.hidden = true;
@@ -458,6 +459,24 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
   const regionCameras = exploreCameras.filter((camera) => region === "all" || camera.regionId === region);
   const allCameras = regionCameras.filter((camera) => !pref
     || (camera.prefectureJa === pref.ja && camera.regionId === pref.regionId));
+  const prefectureCameraCounts = new Map(PREFECTURES.map(item => [item.code,
+    exploreCameras.filter(camera => camera.regionId === item.regionId && camera.prefectureJa === item.ja).length]));
+  const prefecturePicker = bindPrefecturePicker(prefecturePickerHost, code => {
+    const next = PREFECTURES.find(item => item.code === code);
+    if (next) window.location.assign(new URL(mapRouteHref(next.regionId, next), window.location.origin).href);
+  });
+  const prefecturePickerToggle = prefecturePickerHost.querySelector<HTMLButtonElement>(".pa-picker-toggle")!;
+  for (const option of Array.from(prefecturePickerHost.querySelectorAll<HTMLButtonElement>("[data-pref-code]"))) {
+    const selectedPref = PREFECTURES.find(item => item.code === option.dataset.prefCode);
+    if (!selectedPref) continue;
+    const cameraCount = prefectureCameraCounts.get(selectedPref.code) ?? 0;
+    option.append(el("span", "ma-pref-camera-count", String(cameraCount)));
+    option.setAttribute("aria-label", `${selectedPref.zh}，${cameraCount} 個鏡頭`);
+  }
+  prefecturePicker.setCurrent(pref?.code ?? null);
+  prefecturePickerToggle.replaceChildren(document.createRange().createContextualFragment(icon('video',20)),
+    el("span", "ma-prefecture-picker-label", pref?.zh ?? "LIVE CAM"), liveCamTotal);
+  prefecturePickerToggle.title = "按都道府縣篩選鏡頭";
   let freeExplore = region === "all";
   const resource = pref && !allCameras.length ? getPrefectureResource(pref.code) : undefined;
   // Regional/national doors have no prefecture identity; never relabel them.
@@ -1505,6 +1524,7 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
       optionsSummary.textContent = filtered ? '地圖工具（已篩選）' : '地圖工具（選擇底圖）';
       optionsSummary.title = `篩選：${categories[category]}${imagesOnly?'・只看有畫面':''}`;
       liveCamTotal.textContent = `(${visibleCameras.length})`;
+      prefecturePickerToggle.setAttribute("aria-label", `LIVE CAM ${pref?.zh ?? "全國"}・${visibleCameras.length} 個鏡頭・選擇都道府縣`);
       count.textContent = `${visibleCameras.length} 個鏡頭 / ${visibleDoors.length} 個入口`;
       if(pref)scopeCount.textContent=freeExplore
         ? `自由探索：${visibleCameras.length}／${exploreCameras.length} 個鏡頭`
@@ -1697,6 +1717,7 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
     mapAlert.hidden = false;
     mapElement.hidden = true;
     boundaryNote.hidden = true;
+    prefecturePicker.destroy();
     cue.replaceChildren(el("span", "", "LIVE CAM 鏡頭清單 · 互動地圖暫不可用"));
     stopCameraDetail?.();
     stopUserLocation(); stopUserLocation=()=>{};
@@ -1773,6 +1794,7 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
     removalObserver.disconnect();
     unbindMapOverlayDismissal();
     unbindMapRefresh();
+    prefecturePicker.destroy();
     document.removeEventListener("pointerdown", outsideTools);
     document.removeEventListener("focusin", outsideTools);
     window.removeEventListener("atlas-memory-change", memoryChanged);

@@ -26,7 +26,8 @@ describe('camera map gesture contract',()=>{
     expect(map.getZoom()).toBe(9);
     root.querySelector<HTMLAnchorElement>('.leaflet-control-zoom-out')!.click();
     expect(map.getZoom()).toBe(8);
-    expect(root.querySelector('.ma-map-cue')?.textContent).toContain('LIVE CAM');
+    const expectedTitle=scope==='county'?'東京都':scope==='empty county'?'青森縣':'LIVE CAM';
+    expect(root.querySelector('.ma-prefecture-picker-label')?.textContent).toBe(expectedTitle);
     expect(root.querySelector('.ma-map-cue')?.textContent).not.toContain('固定編號對應來源座標');
     expect(root.querySelector('.ma-map-cue')?.textContent).not.toContain('同一座標多鏡頭會列出成員');
     expect(root.querySelector('.ma-map-cue svg path')).not.toBeNull();

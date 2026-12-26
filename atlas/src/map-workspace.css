@@ -7,6 +7,9 @@
 .ma-map-cue svg { flex: 0 0 20px; }
 .ma-live-cam-label { color: #81331f; font-weight: 750; white-space: nowrap; }
 .ma-live-cam-total { color: #81331f; font-weight: 750; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ma-map-cue .ma-prefecture-picker .pa-picker-toggle { min-height: 32px; padding: 0 .15rem; border: 0; border-radius: 0; background: transparent; box-shadow: none; color: #81331f; font: inherit; font-weight: 750; }
+.ma-map-cue .ma-prefecture-picker .pa-picker-toggle:hover { background: transparent; color: #542e13; }
+.ma-pref-camera-count { margin-left: auto; color: #536458; font-size: .85em; font-variant-numeric: tabular-nums; }
 .ma-area-title { color: #263a30; font: 600 1rem/1.4 var(--serif); }
 .ma-map-page .ma-find, .ma-map-page .ma-tools-opener {
   color: #263a30 !important; background: transparent; border: 0; font-size: .85rem; font-weight: 550; text-decoration: none; line-height: 1.4;
