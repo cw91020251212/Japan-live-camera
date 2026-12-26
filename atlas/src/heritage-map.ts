@@ -73,15 +73,12 @@ export function mountHeritage(root:HTMLElement,params:URLSearchParams,data:Herit
   const markers=new Map<string,L.Marker>();
   const key=(site:HeritageSite,place:HeritagePlace)=>`${site.id}:${site.places.indexOf(place)}`;
   const markerKey=(site:HeritageSite,place:HeritagePlace)=>place.markerId??key(site,place);
-  const markerNumbers=new Map<string,string>();let sequence=0;
+  const markerNumbers=new Map<string,string>();
   let labelFrame=0;
   let activePlaceLabels:HTMLElement[]=[];
-  const numberedMarkers=new Set<string>();
-  for(const site of data.sites)for(const place of site.places){
-    const group=markerKey(site,place);
-    if(!numberedMarkers.has(group)){numberedMarkers.add(group);sequence+=1;}
-    markerNumbers.set(key(site,place),String(sequence).padStart(2,'0'));
-  }
+  data.sites.forEach((site,siteIndex)=>site.places.forEach((place,placeIndex)=>{
+    markerNumbers.set(key(site,place),`${siteIndex+1}-${placeIndex+1}`);
+  }));
   const national=()=>fitJapanOverview(map);
   function updateUrl(){
     const url=new URL(location.href);

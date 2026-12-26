@@ -7,13 +7,10 @@ import {getPlaceLocation} from '../src/place-locations';
 import heritageRaw from '../data/world-heritage.json';
 const state=vi.hoisted(()=>({markers:[] as any[],map:undefined as any,mapOptions:undefined as any,markerLayer:undefined as any}));
 const markerNumber=(siteId:string,label:string)=>{
-  const seen=new Set<string>();let sequence=0;
-  for(const site of HERITAGE_DATA.sites)for(const [index,place] of site.places.entries()){
-    const group=place.markerId??`${site.id}:${index}`;
-    if(!seen.has(group)){seen.add(group);sequence+=1;}
-    if(site.id===siteId&&place.label===label)return String(sequence).padStart(2,'0');
-  }
-  throw new Error(`Unknown heritage component: ${siteId}/${label}`);
+  const siteIndex=HERITAGE_DATA.sites.findIndex(site=>site.id===siteId);
+  const site=HERITAGE_DATA.sites[siteIndex],placeIndex=site?.places.findIndex(place=>place.label===label)??-1;
+  if(!site||placeIndex<0)throw new Error(`Unknown heritage component: ${siteId}/${label}`);
+  return `${siteIndex+1}-${placeIndex+1}`;
 };
 vi.mock('leaflet',()=>({default:{
   DomEvent:{stop:vi.fn()},map:(_element:HTMLElement,options:any)=>{const map={fitBounds:vi.fn(),setView:vi.fn(),getZoom:vi.fn(()=>10),addLayer:vi.fn(),on:vi.fn(),invalidateSize:vi.fn(),remove:vi.fn(),closePopup:vi.fn(()=>state.markers.forEach(marker=>marker.popupOpen=false)),scrollWheelZoom:{enable:vi.fn(),disable:vi.fn()}};state.map=map;state.mapOptions=options;return map;},
@@ -100,7 +97,7 @@ describe('nationwide heritage interaction',()=>{
     const count=state.markers.length;
     expect(state.markerLayer.layers).toHaveLength(count);
     expect(state.markerLayer.layers).toContain(member);
-    expect(state.markerLayer.layers.every((marker:any)=>/^#\d{2} · /.test(marker.options.title))).toBe(true);
+    expect(state.markerLayer.layers.every((marker:any)=>/^#\d+-\d+ · /.test(marker.options.title))).toBe(true);
     expect(root.querySelector('.wh-cluster')).toBeNull();
     const directory=root.querySelector<HTMLButtonElement>('.wh-place-select[data-site="1418"][data-place="1"]')!;
     directory.click();
@@ -206,13 +203,8 @@ describe('nationwide heritage interaction',()=>{
     ];
     const site=HERITAGE_DATA.sites.find(item=>item.id==='1484')!;
     const rawSite=(heritageRaw.sites as {id:string;places:{code:string;label:string;lat:number;lon:number;photo?:{url:string}}[]}[]).find(item=>item.id==='1484')!;
-    let sequence=0;
     const numbers=new Map<string,string>();
-    const groups=new Set<string>();
-    for(const item of HERITAGE_DATA.sites)for(const [index,place] of item.places.entries()){
-      const group=place.markerId??`${item.id}:${index}`;if(!groups.has(group)){groups.add(group);sequence+=1;}
-      numbers.set(`${item.id}:${index}`,String(sequence).padStart(2,'0'));
-    }
+    HERITAGE_DATA.sites.forEach((item,siteIndex)=>item.places.forEach((place,index)=>numbers.set(`${item.id}:${index}`,`${siteIndex+1}-${index+1}`)));
     mountHeritage(root,new URLSearchParams(),HERITAGE_DATA);
     for(const item of expected){
       const index=site.places.findIndex(place=>place.label===item.label),place=site.places[index],raw=rawSite.places.find(candidate=>candidate.label===item.label)!;
@@ -263,13 +255,8 @@ describe('nationwide heritage interaction',()=>{
     ];
     const site=HERITAGE_DATA.sites.find(item=>item.id==='1484')!;
     const rawSite=(heritageRaw.sites as {id:string;places:{label:string;lat:number;lon:number;photo?:{url:string;sourceUrl:string;creditLine?:string}}[]}[]).find(item=>item.id==='1484')!;
-    let sequence=0;
     const numbers=new Map<string,string>();
-    const groups=new Set<string>();
-    for(const item of HERITAGE_DATA.sites)for(const [index,place] of item.places.entries()){
-      const group=place.markerId??`${item.id}:${index}`;if(!groups.has(group)){groups.add(group);sequence+=1;}
-      numbers.set(`${item.id}:${index}`,String(sequence).padStart(2,'0'));
-    }
+    HERITAGE_DATA.sites.forEach((item,siteIndex)=>item.places.forEach((place,index)=>numbers.set(`${item.id}:${index}`,`${siteIndex+1}-${index+1}`)));
     for(const item of replacements){
       const index=site.places.findIndex(place=>place.label===item.label);
       const place=site.places[index],raw=rawSite.places.find(candidate=>candidate.label===item.label)!;
@@ -302,13 +289,13 @@ describe('nationwide heritage interaction',()=>{
     const numbers=new Set<string>();
     for(const row of rows){
       const site=HERITAGE_DATA.sites.find(item=>item.id===row.dataset.site)!,index=Number(row.dataset.place),place=site.places[index];
-      const number=row.textContent?.match(/^#\d+/)?.[0];
-      const marker=state.markerLayer.layers.find((item:any)=>item.options.title.startsWith(`${number} · ${site.zh} · `));
+      const number=row.textContent?.match(/^#\d+(?:-\d+)?/)?.[0];
+      const marker=place.markerId?state.markerLayer.layers.find((item:any)=>item.options.title.includes(site.zh)):state.markerLayer.layers.find((item:any)=>item.options.title.startsWith(`${number} · ${site.zh} · `));
       expect(number).toBeTruthy();numbers.add(number!);
       expect(marker).toBeTruthy();
       expect(row.textContent).toContain(place.label);
     }
-    expect(numbers.size).toBe(134);
+    expect(numbers.size).toBe(139);
   });
   it('places the component name beside its stable number on the same fixed-coordinate marker',()=>{
     mountHeritage(root,new URLSearchParams(),HERITAGE_DATA);
@@ -420,7 +407,7 @@ describe('nationwide heritage interaction',()=>{
     marker.handlers.click();
     expect(state.map.setView).toHaveBeenLastCalledWith(marker.point,15,{animate:false});
     expect(marker.popupContent).toContain(site.zh);
-    const number=marker.options.title.match(/^#\d+/)?.[0];
+    const number=marker.options.title.match(/^#\d+(?:-\d+)?/)?.[0];
     expect(number).toBeTruthy();
     expect(root.querySelector('.wh-marker-readout-label')?.textContent).toContain(`${number} · ${site.zh} · ${place.label}`);
     expect(root.querySelector('.wh-marker-readout-label')?.textContent).toContain(`${place.lat.toFixed(5)}, ${place.lon.toFixed(5)}`);
