@@ -2,6 +2,9 @@
 @media(max-width:760px){.wh-workspace{grid-template-columns:minmax(0,1fr);gap:14px}.wh-map-column{position:static}.wh-map-frame{margin-inline:11px}.wh-map{height:min(68vh,640px);min-height:400px;max-height:640px}.wh-page{padding:16px 8px}.wh-controls{padding:12px;gap:10px}.wh-controls label{min-width:140px}.wh-controls label:last-of-type{flex-basis:100%}.wh-selection{padding:16px}.wh-heading{gap:4px}.wh-heading>a{white-space:normal}.wh-note{font-size:.88rem}.wh-county .wh-detail{padding:14px}.wh-directory{margin-bottom:10px}}
 @media(prefers-reduced-motion:reduce){.wh-page *{scroll-behavior:auto!important}}
 
+/* One compact choice is enough for the first view. */
+.wh-primary-filter{width:100%}.wh-primary-filter select{display:block;width:100%;min-width:0}.wh-secondary-controls[hidden]{display:none!important}
+
 .wh-sources{margin:14px 0 0;border-top:1px solid #cad5cd;padding-top:8px;line-height:1.8;color:#4c6058;font-size:.92rem}.wh-sources summary{cursor:pointer;font-weight:700;min-height:44px;padding:10px 0}.wh-sources p{margin:10px 0}.wh-sources a:focus-visible{outline:3px solid #a95919;outline-offset:3px}
 /* Use a visible 44px close target and keep its popup away from the map's top-right fullscreen control. */
 .wh-map.leaflet-container a.leaflet-popup-close-button{z-index:4;display:grid;place-items:center;width:44px;height:44px;padding:0;border:1px solid #91a296;border-radius:8px;background:#fffef9;color:#294d3e;font-size:24px;line-height:44px;box-shadow:0 1px 4px #1c2d2638}
