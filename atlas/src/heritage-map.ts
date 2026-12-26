@@ -44,7 +44,7 @@ export function mountHeritage(root:HTMLElement,params:URLSearchParams,data:Herit
   if(selected && arrivalPref && !selected.places.some(place=>heritagePlaceHasPrefecture(place,arrivalPref))) {selected=undefined;selectedPlace=undefined;}
   root.innerHTML=`<section class="wh-page" aria-labelledby="wh-title">
     <div class="wh-heading"><div><h1 id="wh-title">日本世界遺產地圖</h1></div></div>
-    <details class="wh-filter-panel"><summary>${icon('filter',18)}<span>篩選</span><span class="wh-filter-current" aria-live="polite"></span></summary><div class="wh-controls"><div class="wh-primary-filter"><select class="wh-site-filter" aria-label="世界遺產"><option value="">全部世界遺產</option>${data.sites.map((site,index)=>`<option value="${esc(site.id)}">${index+1}．${esc(site.zh)}</option>`).join('')}</select></div>
+    <details class="wh-filter-panel"><summary>${icon('filter',18)}<span>篩選</span><span class="wh-filter-current" aria-live="polite"></span></summary><div class="wh-controls"><div class="wh-primary-filter"><select class="wh-site-filter" aria-label="世界遺產"><option value="">全部世界遺產</option>${data.sites.map((site,index)=>`<option value="${esc(site.id)}">${index+1}．${esc(site.zh)} · ${site.places.length} 個景點</option>`).join('')}</select></div>
     <div class="wh-secondary-controls" hidden><label>遺產類別<select class="wh-kind"><option value="all">全部遺產</option><option value="cultural">文化遺產</option><option value="natural">自然遺產</option></select></label>
     <label>都道府縣<select class="wh-pref"><option value="">全日本</option>${PREFECTURES.map(p=>`<option value="${p.code}">${esc(p.zh)}</option>`).join('')}</select></label>
     <label>排列<select class="wh-order"><option value="early">按列入年份（由早到近）</option><option value="late">按列入年份（由近到早）</option></select></label></div></div></details>
