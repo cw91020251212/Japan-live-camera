@@ -268,9 +268,9 @@ export function mountHeritage(root:HTMLElement,params:URLSearchParams,data:Herit
     const points:HeritagePlace[]=[];
     for(const site of sites){
       const row=document.createElement('li');row.className='wh-list-item';
-      const button=document.createElement('button');button.type='button';button.className='wh-site-select';button.dataset.site=site.id;
-      button.textContent=`${site.zh} · ${heritageKindLabel(site.kind)} · 列入年份：${site.year}`;
       const places=site.places.filter(place=>!pref||heritagePlaceHasPrefecture(place,pref));
+      const button=document.createElement('button');button.type='button';button.className='wh-site-select';button.dataset.site=site.id;
+      button.textContent=`${site.zh} · ${heritageKindLabel(site.kind)} · ${places.length} 個景點 · 列入年份：${site.year}`;
       button.addEventListener('click',()=>choose(site,places.find(place=>place===selectedPlace)??places[0],true));row.append(button);
       const localList=document.createElement('ul');localList.className='wh-local-list';
       const renderedMarkers=new Map<string,L.Marker>();
