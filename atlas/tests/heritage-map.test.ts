@@ -51,6 +51,14 @@ describe('nationwide heritage interaction',()=>{
     expect(root.querySelector<HTMLElement>('.wh-selection')?.hidden).toBe(true);
     expect(root.querySelector('.wh-selection')?.textContent).toBe('');
   });
+  it('shows the filtered world-heritage count inside the map',()=>{
+    mountHeritage(root,new URLSearchParams(),fixture);
+    expect(root.querySelector('.wh-map-count-number')?.textContent).toBe('3');
+    select('.wh-kind','natural');
+    expect(root.querySelector('.wh-map-count-number')?.textContent).toBe('1');
+    select('.wh-kind','cultural');
+    expect(root.querySelector('.wh-map-count-number')?.textContent).toBe('2');
+  });
   it('在有合適本地照片的遺產彈窗顯示小圖，並讓無相片或不安全路徑回退為純標題',()=>{
     const photo={url:'/photos/heritage-test.webp',caption:'測試相片',alt:'測試遺產相片',author:'測試作者',license:'CC BY 4.0',sourceUrl:'https://example.org/photo',licenseUrl:'https://creativecommons.org/licenses/by/4.0/',width:1200,height:800};
     const data={...fixture,sites:fixture.sites.map(site=>site.id==='1418'?{...site,photo}:site.id==='661'?{...site,photo:{...photo,url:'/photos/../outside.webp'}}:site)};

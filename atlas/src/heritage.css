@@ -79,6 +79,10 @@ body.wh-detail-open{overflow:hidden!important;overscroll-behavior:none}
 
 /* Keep the basemap trigger inside the map, clear of the fullscreen control. */
 .wh-map-frame{position:relative}
+.wh-map-count{position:absolute;z-index:700;top:10px;right:10px;display:flex;align-items:baseline;gap:5px;min-width:116px;padding:7px 11px;border:1px solid #b7c9bb;border-radius:9px;background:#fffef4eF;color:#234a38;box-shadow:0 1px 5px #23382e30;pointer-events:none;text-align:center;white-space:nowrap}
+.wh-map-count-number{font-size:1.35rem;line-height:1;font-variant-numeric:tabular-nums}
+.wh-map-count span{font-size:.82rem;font-weight:700}
+.wh-map-frame.is-fullscreen .wh-map-count{top:max(10px,env(safe-area-inset-top,0px));right:max(10px,env(safe-area-inset-right,0px))}
 .wh-basemap-host{position:absolute;z-index:700;top:10px;left:52px;width:34px;height:34px}
 .wh-page .wh-basemap-host .atlas-basemap-control--icon{width:34px;min-width:34px;height:34px;box-sizing:border-box;padding:0}
 .wh-map-frame.is-fullscreen .wh-basemap-host{top:max(10px,env(safe-area-inset-top,0px));left:calc(max(10px,env(safe-area-inset-left,0px)) + 42px)}
