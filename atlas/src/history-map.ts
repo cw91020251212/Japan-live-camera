@@ -353,7 +353,8 @@ export function mountHistory(root: HTMLElement): void {
   let lastLabelK=-1,lastLabelCount=-1;
   const viewport=bindAtlasViewport(svg,{extent:{width:960,height:960},onChange:paint,onCommit:next=>{if(paintFrame){window.cancelAnimationFrame(paintFrame);paintFrame=0;pendingView=null;draw(next);}else updateLabels(next.k);}});
   const userLocationMarker=get<SVGCircleElement>('.hm-user-location-marker');
-  const unbindUserLocation=bindUserLocation(userLocationButton,position=>{const [x,y]=atlasPointFromGeo(position.latitude,position.longitude);const next=viewport.getView();viewport.setView({k:Math.max(next.k,minK*1.8),cx:x,cy:y},{allowCenterOutside:true});userLocationMarker.setAttribute('cx',String(x));userLocationMarker.setAttribute('cy',String(y));userLocationMarker.removeAttribute('hidden');});
+  const showUserLocation=(position:{latitude:number;longitude:number}):void=>{const [x,y]=atlasPointFromGeo(position.latitude,position.longitude);const next=viewport.getView();viewport.setView({k:Math.max(next.k,minK*1.8),cx:x,cy:y},{allowCenterOutside:true});userLocationMarker.setAttribute('cx',String(x));userLocationMarker.setAttribute('cy',String(y));userLocationMarker.removeAttribute('hidden');};
+  let unbindUserLocation=bindUserLocation(userLocationButton,showUserLocation);
   function draw(next:AtlasView):void {const tx=width/2-next.cx*next.k,ty=height/2-next.cy*next.k;world.setAttribute('transform',`matrix(${next.k} 0 0 ${next.k} ${tx} ${ty})`);updateLabels(next.k);}
   function paint(next:AtlasView,continuous=false):void {if(!continuous){if(paintFrame)window.cancelAnimationFrame(paintFrame);paintFrame=0;pendingView=null;draw(next);return;}pendingView=next;if(!paintFrame)paintFrame=window.requestAnimationFrame(()=>{paintFrame=0;const latest=pendingView;pendingView=null;if(latest)draw(latest);});}
   function stopAutoCentering():void {if(autoFocusTimer)window.clearTimeout(autoFocusTimer);autoFocusTimer=0;world.classList.remove('hm-auto-centering');}
@@ -698,6 +699,11 @@ export function mountHistory(root: HTMLElement): void {
       if(refreshController.signal.aborted)throw new Error('refresh timeout');
       const layerReady=key==='2019'?currentReady&&!currentFailed:staticGroups.has(key)?!!staticGroups.get(key)?.querySelector('.hm-slice-boundary'):true;
       if(!oldReady||oldFailed||!layerReady||(domainWasChecked&&!domainReady))throw new Error('one or more map layers failed to load');
+      domainToggle.checked=false;boundaryToggle.checked=true;labelToggle.checked=true;
+      if(fullscreen.getAttribute('aria-pressed')==='true')fullscreen.click();
+      unbindUserLocation();userLocationMarker.setAttribute('hidden','');userLocationButton.disabled=false;delete userLocationButton.dataset.locationState;userLocationButton.title='定位我目前位置';userLocationButton.setAttribute('aria-label','定位我目前位置');unbindUserLocation=bindUserLocation(userLocationButton,showUserLocation);
+      select(0);viewport.setView({k:minK,cx:MAP_FRAME.width/2,cy:MAP_FRAME.height/2});updateSlice();
+      try{window.sessionStorage.removeItem('hm-pending-year');}catch{}
       setDataStatus(`資料版本：${manifest.version.replace(/^sha256-/,'').slice(0,12)}…｜資料更新：${manifest.updatedAt}`);
       status.textContent='已清除暫存圖層並在原頁面重新載入最新歷史疆界資料。';
     }catch(error){

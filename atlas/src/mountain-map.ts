@@ -136,9 +136,16 @@ export function mountJapaneseMountains(root:HTMLElement,params:URLSearchParams,d
     L.tileLayer('https://cyberjapandata.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png',{pane:'mt-contour-pane',minZoom:9,maxZoom:17,maxNativeZoom:18,opacity:0.24,updateWhenZooming:false,keepBuffer:1,attribution:gsiAttribution}),
   ];
   const basemap=mountSharedBasemapControl(map,get<HTMLElement>('.mt-basemap-host'),{originalLayers,originalLabel:'國土地理院地形圖',compact:true});
-  const unbindUserLocation=bindLeafletUserLocationWithHook(userLocationButton,map,position=>{
+  const bindUserLocation=()=>bindLeafletUserLocationWithHook(userLocationButton,map,position=>{
     if(!isJapanCoordinate(position))basemap.setMode('streets');
   });
+  let unbindUserLocation=bindUserLocation();
+  const resetUserLocation=()=>{
+    unbindUserLocation();
+    userLocationButton.disabled=false;delete userLocationButton.dataset.locationState;
+    userLocationButton.title='定位我目前位置';userLocationButton.setAttribute('aria-label','定位我目前位置');
+    unbindUserLocation=bindUserLocation();
+  };
   // Keep every summit as its own marker at every zoom; IDs do not change with scale.
   const markerLayer=L.layerGroup().addTo(map);
   const markers=new Map<string,L.Marker>();
@@ -206,7 +213,10 @@ export function mountJapaneseMountains(root:HTMLElement,params:URLSearchParams,d
       map.closePopup();
       if(!dialog.hidden){clearDialogHistory();closeDetailDialog(false);}
       selected=undefined;query='';search.value='';area='全部區域';areaSelect.value=area;order='name';sort.value=order;
-      picker?.setCurrent(null);
+      picker?.reset();
+      detailGenerations.set(detail,(detailGenerations.get(detail)||0)+1);detail.removeAttribute('data-mountain-id');detail.innerHTML='<p class="mt-placeholder">從地圖或下方目錄選一座山，查看標高、所在地、登山指南及影片。</p>';
+      detailGenerations.set(dialogDetail,(detailGenerations.get(dialogDetail)||0)+1);dialogDetail.removeAttribute('data-mountain-id');dialogDetail.replaceChildren();
+      resetUserLocation();
       basemap.setMode('original');
       render();fitJapan();closeSettings();
       setFallbackFullscreen(false);
@@ -248,7 +258,9 @@ export function mountJapaneseMountains(root:HTMLElement,params:URLSearchParams,d
     }
     list.querySelectorAll<HTMLButtonElement>('[data-mountain]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.mountain===selected?.id)));
   }
+  const detailGenerations=new WeakMap<HTMLElement,number>();
   function renderDetail(mountain:JapaneseMountain,target:HTMLElement=detail){
+    const generation=(detailGenerations.get(target)||0)+1;detailGenerations.set(target,generation);
     const mapUrl=`https://www.google.com/maps/search/?api=1&query=${mountain.latitude},${mountain.longitude}`;
     const photo=(mountainPhotos as Record<string,MountainPhoto>)[mountain.id];
     const photoMarkup=photo?`<figure class="mt-mountain-photo"><img class="photo" src="${esc(import.meta.env.BASE_URL+photo.src.replace(/^\//,''))}" alt="${esc(photo.alt)}" loading="lazy" decoding="async"><figcaption><span class="mt-photo-caption">${esc(photo.caption)}</span><span class="mt-photo-credit">作者：${esc(photo.author)}；來源：<a href="${esc(photo.sourceUrl)}" target="_blank" rel="noopener noreferrer">${esc(photo.originalTitle||'照片來源')}</a>；授權：${photo.licenseUrl?`<a href="${esc(photo.licenseUrl)}" target="_blank" rel="noopener noreferrer">${esc(photo.license)}</a>`:esc(photo.license)}${photo.license.startsWith('CC BY-SA')?`；本站轉檔版本依此授權條款分享。`:''}</span>${photo.modification!==undefined?`<span class="mt-photo-modification">修改：${esc(photo.modification)}</span>`:''}</figcaption></figure>`:'';
@@ -283,14 +295,14 @@ export function mountJapaneseMountains(root:HTMLElement,params:URLSearchParams,d
       if(!extra)return;
       extra.textContent='正在載入山岳資料與實景相片…';
       void loadMountainDetailData(mountain.id).then(({enrichment,render})=>{
-        if(target.dataset.mountainId!==mountain.id)return;
+        if(target.dataset.mountainId!==mountain.id||detailGenerations.get(target)!==generation)return;
         const research=enrichment as {photos?:Parameters<typeof render.renderMountainPhotoGallery>[1]};
         const extraPhotoMarkup=render.renderMountainPhotoGallery(mountain.name,research.photos||[],import.meta.env.BASE_URL);
         const researchMarkup=render.renderMountainEnrichmentMarkup(enrichment as Parameters<typeof render.renderMountainEnrichmentMarkup>[0]);
         const current=target.querySelector('.mt-detail-extra');
         current?.replaceWith(document.createRange().createContextualFragment(`${extraPhotoMarkup}${researchMarkup}`));
       }).catch(()=>{
-        if(target.dataset.mountainId!==mountain.id)return;
+        if(target.dataset.mountainId!==mountain.id||detailGenerations.get(target)!==generation)return;
         const current=target.querySelector<HTMLElement>('.mt-detail-extra');
         if(!current)return;
         current.replaceChildren();

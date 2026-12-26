@@ -395,6 +395,62 @@ describe('Japan historical map slices and five-capitals/seven-circuits overlay',
     expect(fetch.mock.calls.some(([input])=>String(input).includes(`provinces-1868-dissolved.geojson?v=${version}`))).toBe(true);
   });
 
+  it('resets successful refreshes to the initial map, layer, location, and fullscreen state',async()=>{
+    const fetch=vi.mocked(globalThis.fetch),original=fetch.getMockImplementation()!;
+    await vi.waitFor(()=>expect(root.querySelector('.hm-data-status')?.textContent).toContain('資料版本：'));
+    await vi.waitFor(()=>expect(root.querySelectorAll('.hm-old-boundary')).toHaveLength(68));
+    const world=root.querySelector<SVGGElement>('.hm-world')!,initialTransform=world.getAttribute('transform');
+    root.querySelector<HTMLButtonElement>('[data-year="1868"]')!.click();
+    await vi.waitFor(()=>expect(root.querySelectorAll('.hm-static-1868 .hm-slice-boundary')).toHaveLength(73));
+    const domain=root.querySelector<HTMLInputElement>('[data-domain-layer]')!;
+    domain.click();
+    await vi.waitFor(()=>expect(root.querySelectorAll('.hm-domain-boundary')).toHaveLength(featureCount('history-data/domains-1868.geojson')));
+    root.querySelector<HTMLInputElement>('[data-boundary-layer]')!.click();
+    root.querySelector<HTMLInputElement>('[data-label-layer]')!.click();
+    root.querySelector<HTMLButtonElement>('[data-map-view="roads"]')!.click();
+    const roadFilter=root.querySelector<HTMLButtonElement>('[data-road-filter]')!;
+    roadFilter.click();
+    expect(world.getAttribute('transform')).not.toBe(initialTransform);
+    const locationButton=root.querySelector<HTMLButtonElement>('.hm-user-location')!;
+    let finishLocation:PositionCallback|undefined;
+    Object.defineProperty(navigator,'geolocation',{configurable:true,value:{getCurrentPosition:(success:PositionCallback)=>{finishLocation=success;}}});
+    locationButton.click();
+    finishLocation!({coords:{latitude:35.6,longitude:139.7,accuracy:10} as GeolocationCoordinates,timestamp:Date.now()} as GeolocationPosition);
+    expect(root.querySelector<SVGCircleElement>('.hm-user-location-marker')?.hasAttribute('hidden')).toBe(false);
+    locationButton.click();
+    expect(locationButton.disabled).toBe(true);
+    root.querySelector<HTMLButtonElement>('.wh-fullscreen')!.click();
+    expect(root.querySelector('.wh-fullscreen')?.getAttribute('aria-pressed')).toBe('true');
+    window.sessionStorage.setItem('hm-pending-year','1868');
+    const version=`sha256-${'e'.repeat(64)}`,manifest={...(readJson('history-data/manifest.json') as Record<string,unknown>),version,updatedAt:'2099-01-01T00:00:00Z'};
+    fetch.mockImplementation((input)=>String(input).includes('history-data/manifest.json?refresh=')?Promise.resolve({ok:true,json:async()=>manifest} as unknown as Response):original(input));
+
+    root.querySelector<HTMLButtonElement>('.hm-refresh')!.click();
+    await vi.waitFor(()=>expect(root.querySelector('.hm-timeline-status')?.textContent).toContain('已清除暫存'));
+
+    expect(root.querySelector<HTMLInputElement>('.hm-year-range')?.value).toBe('0');
+    expect(root.querySelector('[data-year="bakumatsu"]')?.getAttribute('aria-pressed')).toBe('true');
+    expect(root.querySelector('[data-year="1868"]')?.getAttribute('aria-pressed')).toBe('false');
+    expect(root.querySelector('[data-map-view="roads"]')?.getAttribute('aria-pressed')).toBe('false');
+    expect(root.querySelector('[data-road-filter]')?.getAttribute('aria-pressed')).toBe('false');
+    expect(domain.checked).toBe(false);
+    expect(root.querySelector<HTMLInputElement>('[data-boundary-layer]')?.checked).toBe(true);
+    expect(root.querySelector<HTMLInputElement>('[data-label-layer]')?.checked).toBe(true);
+    expect(root.querySelector('.hm-slices')?.classList.contains('hm-boundaries-hidden')).toBe(false);
+    expect(root.querySelector('.hm-slices')?.classList.contains('hm-labels-hidden')).toBe(false);
+    expect(root.querySelector('.wh-fullscreen')?.getAttribute('aria-pressed')).toBe('false');
+    expect(root.querySelector('.hm-map-frame')?.classList.contains('is-fullscreen')).toBe(false);
+    expect(locationButton.disabled).toBe(false);
+    expect(root.querySelector<SVGCircleElement>('.hm-user-location-marker')?.hasAttribute('hidden')).toBe(true);
+    finishLocation!({coords:{latitude:35.7,longitude:139.8,accuracy:10} as GeolocationCoordinates,timestamp:Date.now()} as GeolocationPosition);
+    expect(root.querySelector<SVGCircleElement>('.hm-user-location-marker')?.hasAttribute('hidden')).toBe(true);
+    await vi.waitFor(()=>expect(world.getAttribute('transform')).toBe(initialTransform));
+    expect(window.sessionStorage.getItem('hm-pending-year')).toBeNull();
+    expect(root.querySelector('.hm-data-status')?.textContent).toContain(version.slice(7,19));
+    expect(root.querySelectorAll('.hm-old-boundary')).toHaveLength(68);
+    expect(fetch.mock.calls.some(([input])=>String(input).includes(`domains-1868.geojson?v=${version}`))).toBe(true);
+  });
+
   it('rejects older manifests without changing the current map version',async()=>{
     const fetch=vi.mocked(globalThis.fetch),original=fetch.getMockImplementation()!;
     await vi.waitFor(()=>expect(root.querySelector('.hm-data-status')?.textContent).toContain('資料版本：'));
@@ -415,6 +471,10 @@ describe('Japan historical map slices and five-capitals/seven-circuits overlay',
     await vi.waitFor(()=>expect(root.querySelectorAll('.hm-old-boundary')).toHaveLength(68));
     root.querySelector<HTMLButtonElement>('[data-year="1920"]')!.click();
     await vi.waitFor(()=>expect(root.querySelectorAll('.hm-static-1920 .hm-slice-boundary')).toHaveLength(47));
+    root.querySelector<HTMLInputElement>('[data-boundary-layer]')!.click();
+    root.querySelector<HTMLInputElement>('[data-label-layer]')!.click();
+    root.querySelector<HTMLButtonElement>('.hm-zoom-in')!.click();
+    const transform=root.querySelector('.hm-world')?.getAttribute('transform');
     const version=`sha256-${'b'.repeat(64)}`,manifest={...(readJson('history-data/manifest.json') as Record<string,unknown>),version,updatedAt:'2026-12-22T12:01:00Z'};
     fetch.mockImplementation((input)=>{
       const url=String(input);
@@ -427,6 +487,9 @@ describe('Japan historical map slices and five-capitals/seven-circuits overlay',
     expect(root.querySelectorAll('.hm-static-1920 .hm-slice-boundary')).toHaveLength(47);
     expect(root.querySelector('.hm-data-status')?.textContent).toContain('028916455f7c');
     expect(root.querySelector('[data-year="1920"]')?.getAttribute('aria-pressed')).toBe('true');
+    expect(root.querySelector<HTMLInputElement>('[data-boundary-layer]')?.checked).toBe(false);
+    expect(root.querySelector<HTMLInputElement>('[data-label-layer]')?.checked).toBe(false);
+    expect(root.querySelector('.hm-world')?.getAttribute('transform')).toBe(transform);
     expect(root.querySelector<HTMLButtonElement>('.hm-refresh')?.disabled).toBe(false);
   });
 

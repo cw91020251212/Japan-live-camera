@@ -189,6 +189,20 @@ describe('continuously zoomable prefecture geography',()=>{
     for(const a of Array.from(root.querySelectorAll('a')))expect(a.getAttribute('href')).not.toContain('example.com');
   });
 
+  it('refreshes to the original prefecture and national view without losing the directory return context',()=>{
+    history.replaceState(null,'','/prefecture-map?pref=23&area=kanto&find=Aichi&unwanted=discard#old');
+    mount('pref=23&area=kanto&find=Aichi');pick('47');
+    expect(history.state.atlasCamera.selected).toBe('47');
+    button('.atlas-map-refresh').click();
+    const url=new URL(location.href);
+    expect(url.searchParams.get('pref')).toBe('23');
+    expect(url.searchParams.get('area')).toBe('kanto');
+    expect(url.searchParams.get('find')).toBe('Aichi');
+    expect(url.searchParams.has('unwanted')).toBe(false);
+    expect(url.hash).toBe('');expect(history.state).toBeNull();
+    mount(url.search.slice(1));expectFit('all');expectSelection('23');
+  });
+
   it('restores stored free cameras and selected prefectures independently of the origin, retaining safe directory links',()=>{
     mount('pref=23&area=kansai&find=愛知&redirect=bad');pick('47');button('.pa-in').click();key(map(),'ArrowLeft');
     const before=matrix(),state={...history.state.atlasCamera};expect(state.scope).toBe('free');

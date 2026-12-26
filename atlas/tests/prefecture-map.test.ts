@@ -146,6 +146,28 @@ describe("prefecture-scoped map", () => {
     expect(root.querySelector(".ma-map-count")?.textContent).toBe("2 個鏡頭 / 0 個入口");
   });
 
+  it("refreshes a prefecture map without changing its scope or directory return context", () => {
+    history.replaceState({oldCamera: true}, "", "/map/kanto?pref=13&area=kanto&find=Tokyo&camera=tokyo&q=asakusa#camera");
+    mountMap(root, catalog, "kanto", "tokyo", tokyo);
+    filter("道路");
+    click(".atlas-map-refresh");
+    const url = new URL(location.href);
+    expect(url.pathname).toBe("/map/kanto");
+    expect(url.searchParams.get("pref")).toBe("13");
+    expect(url.searchParams.get("area")).toBe("kanto");
+    expect(url.searchParams.get("find")).toBe("Tokyo");
+    expect(url.searchParams.has("camera")).toBe(false);
+    expect(url.searchParams.has("q")).toBe(false);
+    expect(url.hash).toBe("");
+    expect(history.state).toBeNull();
+    const route = resolveAtlasRoute(url.pathname, url.searchParams);
+    expect(route.kind).toBe("map");
+    if (route.kind !== "map") throw Error("expected map");
+    mountMap(root, catalog, route.region, null, route.pref);
+    expect(root.querySelector(".ma-area-title")?.textContent).toBe("東京都地圖");
+    expect(root.querySelector(".ma-map-count")?.textContent).toBe("2 個鏡頭 / 0 個入口");
+  });
+
   it("preserves pref on selecting/closing/searching and writes scoped selection memory", () => {
     const remember = vi.spyOn(memory, "rememberMap");
     mountMap(root, catalog, "kanto", "tokyo", tokyo);

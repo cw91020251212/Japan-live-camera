@@ -3,7 +3,7 @@ import {mountainNumber} from './mountain-map-labels';
 import {normalize} from './ui';
 import './atlas-pref-picker.css';
 
-export type MountainPicker={setCurrent(id:string|null):void;close():void;destroy():void};
+export type MountainPicker={setCurrent(id:string|null):void;close():void;reset():void;destroy():void};
 
 let nextId=0;
 
@@ -89,6 +89,7 @@ export function bindMountainPicker(host:HTMLElement,mountains:readonly JapaneseM
   const api:MountainPicker={
     setCurrent(id){if(destroyed)return;byId.get(current??'')?.setAttribute('aria-selected','false');current=id&&byId.has(id)?id:null;byId.get(current??'')?.setAttribute('aria-selected','true');const mountain=sorted.find(item=>item.id===current);toggle.setAttribute('aria-label',mountain?`選百名山，目前選擇${mountain.name}`:'選百名山');toggle.title=mountain?`選百名山：${mountain.name}`:'選百名山';},
     close(){close(panel.contains(doc.activeElement));},
+    reset(){if(destroyed)return;close(panel.contains(doc.activeElement));search.value='';filter();api.setCurrent(null);},
     destroy(){if(destroyed)return;close(panel.contains(doc.activeElement));destroyed=true;observer?.disconnect();host.removeEventListener('click',click);host.removeEventListener('keydown',keydown);host.removeEventListener('pointerdown',stop);host.removeEventListener('focusout',focusout);search.removeEventListener('input',filter);panel.removeEventListener('wheel',wheel);panel.removeEventListener('touchstart',touchstart);panel.removeEventListener('touchmove',touchmove);doc.removeEventListener('pointerdown',outside,true);win?.removeEventListener('resize',measure);toggle.remove();panel.remove();host.classList.remove('pa-picker');}
   };
   api.setCurrent(null);return api;

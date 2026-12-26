@@ -2,7 +2,11 @@
 import {readFileSync} from 'node:fs';
 import {beforeEach, describe, expect, it, vi} from 'vitest';
 
-vi.mock('../src/home', () => ({mountHome: vi.fn()}));
+vi.mock('../src/home', () => ({
+  mountHome: vi.fn(),
+  mountHomeShell: vi.fn(() => ({resume: document.createElement('div'), consumeEarlySearch: () => ({submitted: false, typed: false})})),
+}));
+vi.mock('../src/home-hydrate', () => ({hydrateHome: vi.fn()}));
 vi.mock('../src/prefecture-page', () => ({mountPrefecture: vi.fn()}));
 vi.mock('../src/prefecture-atlas', () => ({mountPrefectureAtlas: vi.fn()}));
 vi.mock('../src/map-page', () => ({mountMap: vi.fn()}));

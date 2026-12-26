@@ -1,13 +1,13 @@
 import './prefecture-atlas.css';
 import {PREFECTURES, REGIONS, prefectureByCode, type Prefecture} from './regions';
-import {backToDirectory, backToPlace} from './directory-context';
+import {backToDirectory, backToPlace, directoryContext} from './directory-context';
 import {PREF_GEOMETRY, MAP_FRAME, PREF_COASTLINE, PREF_INTERNAL_BOUNDARIES} from './prefecture-map-geometry';
 import {PREFECTURE_ATLAS_LABELS} from './prefecture-atlas-labels';
 import {PREFECTURE_LABEL_FONT,visibleMapLabels} from './map-label-layout';
 import {bindAtlasViewport, type AtlasView} from './atlas-viewport';
 import {bindPrefecturePicker} from './atlas-pref-picker';
 import {bindAtlasFullscreen} from './atlas-fullscreen';
-import {atlasMapRefreshMarkup,bindAtlasMapRefresh} from './atlas-map-refresh';
+import {atlasMapRefreshMarkup,bindAtlasMapRefresh,resetAtlasMapToInitialState} from './atlas-map-refresh';
 import {bindMapOverlayDismissal} from './map-overlay-dismissal';
 import {atlasPointFromGeo, bindUserLocation} from './user-location-core';
 import {escapeHtml as esc, icon} from './ui';
@@ -64,7 +64,8 @@ export function mountPrefectureAtlas(root:HTMLElement,params:URLSearchParams):vo
   svg.insertAdjacentHTML('afterbegin',`<defs>${gradientDefinitions()}</defs>`);
   world.querySelector('.pa-land-underlay')!.setAttribute('fill',gradientFill('#a6cdb2'));
   const region=get<HTMLSelectElement>('.pa-view select'),inBtn=get<HTMLButtonElement>('.pa-in'),outBtn=get<HTMLButtonElement>('.pa-out'),reset=get<HTMLButtonElement>('.pa-reset'),userLocationButton=get<HTMLButtonElement>('.pa-user-location'),status=get<HTMLElement>('.pa-status');
-  const unbindMapRefresh=bindAtlasMapRefresh(get<HTMLButtonElement>('.atlas-map-refresh'));
+  const resetParams=directoryContext(params);if(origin)resetParams.set('pref',origin.code);
+  const unbindMapRefresh=bindAtlasMapRefresh(get<HTMLButtonElement>('.atlas-map-refresh'),()=>resetAtlasMapToInitialState(resetParams));
   const shapes=new Map(Array.from(world.querySelectorAll<SVGAElement>('.pa-shape-link')).map(a=>[a.dataset.mapCode!,a]));
   const texts=new Map(Array.from(world.querySelectorAll<SVGTextElement>('.pa-name')).map(t=>[t.dataset.mapCode!,t]));
   const picker=bindPrefecturePicker(get('.pa-picker'),go);

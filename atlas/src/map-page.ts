@@ -10,14 +10,14 @@ import "./map-workspace.css";
 import "./live-boundary.css";
 import "./camera-priority.css";
 import { escapeHtml, icon } from "./ui";
-import { backToPlace } from "./directory-context";
+import { backToPlace, directoryContext } from "./directory-context";
 import type { Catalog } from "./catalog";
 import type { Camera, Category } from "./classify";
 import type { OfficialDoor } from "./select";
 import { JAPAN_BOUNDS, PREFECTURES, REGIONS, regionBounds, type RegionId, type Prefecture } from "./regions";
 import { mountCameraBasemap } from "./camera-basemap";
 import { bindAtlasFullscreen } from "./atlas-fullscreen";
-import {bindAtlasMapRefresh,createAtlasMapRefreshButton} from "./atlas-map-refresh";
+import {bindAtlasMapRefresh,createAtlasMapRefreshButton,resetAtlasMapToInitialState} from "./atlas-map-refresh";
 import { bindLeafletUserLocationWithHook, isJapanCoordinate } from "./user-location";
 import { addLiveBoundary, fetchLiveBoundary, liveBoundaryBounds } from "./live-boundary";
 import { getPrefectureResource } from "./prefecture-resources";
@@ -379,7 +379,9 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
   page.append(controls, mapStage, dock);
   root.replaceChildren(page);
   const unbindMapOverlayDismissal=bindMapOverlayDismissal(root);
-  const unbindMapRefresh=bindAtlasMapRefresh(mapRefresh);
+  const resetParams=directoryContext(new URLSearchParams(window.location.search));
+  if(pref)resetParams.set('pref',pref.code);
+  const unbindMapRefresh=bindAtlasMapRefresh(mapRefresh,()=>resetAtlasMapToInitialState(resetParams));
 
   let alive = true;
   let map: L.Map | null = null;

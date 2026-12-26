@@ -10,12 +10,13 @@ export function createAtlasMapRefreshButton():HTMLButtonElement{
   return button;
 }
 
-function resetAtlasMapToInitialState():void{
-  window.history.replaceState(null,'',window.location.pathname);
+export function resetAtlasMapToInitialState(params=new URLSearchParams()):void{
+  const query=params.toString();
+  window.history.replaceState(null,'',`${window.location.pathname}${query?`?${query}`:''}`);
   window.location.reload();
 }
 
-export function bindAtlasMapRefresh(button:HTMLButtonElement,reset:()=>void|Promise<void>=resetAtlasMapToInitialState):()=>void{
+export function bindAtlasMapRefresh(button:HTMLButtonElement,reset:()=>void|Promise<void>=()=>resetAtlasMapToInitialState()):()=>void{
   let resetting=false;
   const onClick=()=>{
     if(resetting)return;
