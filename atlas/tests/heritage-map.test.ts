@@ -352,6 +352,13 @@ describe('nationwide heritage interaction',()=>{
     expect(marker.options.icon.iconSize).toEqual([32,32]);expect(marker.options.icon.iconAnchor).toEqual([16,16]);
     expect(state.map.on).toHaveBeenCalledWith('zoomend moveend',expect.any(Function));
   });
+  it('marks five-character component numbers for a smaller in-circle label without shrinking shorter numbers',()=>{
+    mountHeritage(root,new URLSearchParams(),HERITAGE_DATA);
+    const long=state.markers.find((marker:any)=>marker.options.title.startsWith('#17-12 ·'))!;
+    const short=state.markers.find((marker:any)=>marker.options.title.startsWith('#17-1 ·'))!;
+    expect(long.options.icon.className).toContain('wh-marker-long-number');
+    expect(short.options.icon.className).not.toContain('wh-marker-long-number');
+  });
   it.each([
     ['1193','知床已登錄陸海域',`#${markerNumber('1193','知床已登錄陸海域')}`,'click',false],
     ['1574','西表島已登錄森林區',`#${markerNumber('1574','西表島已登錄森林區')}`,'Enter',true],

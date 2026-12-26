@@ -138,3 +138,6 @@ body.wh-detail-open{overflow:hidden!important;overscroll-behavior:none}
 .wh-site-options button{grid-template-columns:1.5rem minmax(0,1fr) auto;gap:6px;padding-inline:8px}
 .wh-option-number{text-align:left}
 @media(max-width:760px){.wh-filter-panel{margin:0 0 10px}}
+
+/* Five-character component numbers stay inside the fixed 32px heritage markers. */
+.wh-map .wh-marker.wh-marker-long-number>span:not(.wh-place-label){font-size:11px}

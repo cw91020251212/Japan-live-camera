@@ -286,7 +286,7 @@ export function mountHeritage(root:HTMLElement,params:URLSearchParams,data:Herit
         const group=markerKey(site,place);let marker=renderedMarkers.get(group);
         if(!marker){
           marker=L.marker([place.lat,place.lon],{keyboard:true,title:`#${number} · ${site.zh} · ${placePrefectures} · ${place.label}`,alt:`#${number} · ${site.zh} · ${placePrefectures} · ${place.label}`,
-            icon:L.divIcon({className:`wh-marker wh-${site.kind}`,html:`<span aria-hidden="true">${number}</span><span class="wh-place-label" aria-hidden="true">${esc(place.label)}</span>`,iconSize:[32,32],iconAnchor:[16,16]})});
+            icon:L.divIcon({className:`wh-marker wh-${site.kind}${number.length>4?' wh-marker-long-number':''}`,html:`<span aria-hidden="true">${number}</span><span class="wh-place-label" aria-hidden="true">${esc(place.label)}</span>`,iconSize:[32,32],iconAnchor:[16,16]})});
           // Reserve the top edge for the map's fullscreen control and its touch target.
           marker.bindPopup(heritagePopup(site,place,number),{maxWidth:340,minWidth:230,autoPan:true,keepInView:true,autoPanPaddingTopLeft:[5,80],autoPanPaddingBottomRight:[56,8]});
           marker.on('click',()=>chooseMarker(site,place,marker!));
