@@ -24,7 +24,7 @@ function heritagePopup(site:HeritageSite,place:HeritagePlace,number:string):stri
   const photoMarkup=photoSrc&&photo?.alt?`<img class="wh-popup-thumbnail" src="${esc(photoSrc)}" alt="${esc(photo.alt)}"${photo.width?` width="${photo.width}"`:''}${photo.height?` height="${photo.height}"`:''} loading="lazy" decoding="async">`:'';
   const photoCaption=photoMarkup&&photo?.creditLine?`<p class="wh-popup-photo-caption">${esc(photo.creditLine)}</p>`:'';
   const heading=photoMarkup?`<div class="wh-popup-heading">${photoMarkup}<div><h3>${esc(headingTitle)}</h3><p class="wh-popup-place">${esc(headingContext)}${esc(prefectures)} · ${esc(place.label)}</p></div>${photoCaption}</div>`:`<h3>${esc(headingTitle)}</h3><p class="wh-popup-place">${esc(headingContext)}${esc(prefectures)} · ${esc(place.label)}</p>`;
-  return `<article class="wh-map-popup"><p class="wh-popup-number">#${number} · ${esc(heritageKindLabel(site.kind))}</p>${heading}<p class="wh-popup-summary">${esc(site.summary)}</p><button type="button" class="wh-popup-detail">查看完整世界遺產資料</button><a href="${heritageGoogleMapsUrl(place)}" target="_blank" rel="noopener noreferrer">Google 地圖定位 ↗</a></article>`;
+  return `<article class="wh-map-popup"><p class="wh-popup-number">#${number} · ${esc(heritageKindLabel(site.kind))}</p><p class="wh-popup-parent">所屬世界遺產：${esc(site.zh)}</p>${heading}<p class="wh-popup-summary">${esc(site.summary)}</p><button type="button" class="wh-popup-detail">查看完整世界遺產資料</button><a href="${heritageGoogleMapsUrl(place)}" target="_blank" rel="noopener noreferrer">Google 地圖定位 ↗</a></article>`;
 }
 export function mountHeritage(root:HTMLElement,params:URLSearchParams,data:HeritageData=HERITAGE_DATA):void {
   mounted.get(root)?.();
@@ -51,7 +51,7 @@ export function mountHeritage(root:HTMLElement,params:URLSearchParams,data:Herit
     <p class="wh-marker-readout" role="status" aria-live="polite" aria-atomic="true" hidden><span class="wh-marker-readout-label"></span><a class="wh-google-map" target="_blank" rel="noopener noreferrer">Google 地圖定位 ↗</a></p>
     <div class="wh-detail-dialog" hidden role="dialog" aria-modal="true" aria-label="世界遺產詳細資料"><div class="wh-detail-dialog-panel"><button type="button" class="wh-dialog-close" aria-label="關閉世界遺產詳細資料">關閉</button><section class="wh-dialog-detail" aria-label="世界遺產詳細資料"></section></div></div>
     </div>
-    <p class="wh-note" id="wh-map-help"><span class="wh-legend-cultural">● 文化遺產</span> <span class="wh-legend-natural">● 自然遺產</span></p></div>
+    <p class="wh-note" id="wh-map-help"><span class="wh-legend-cultural">● 文化遺產</span> <span class="wh-legend-natural">● 自然遺產</span> · 地圖編號是構成部件；點按後可查看所屬世界遺產</p></div>
     <div class="wh-reading"><section class="wh-selection" aria-label="選取遺產詳情" hidden></section>
     <section class="wh-directory" aria-labelledby="wh-list-title"><h2 id="wh-list-title">遺產文字目錄</h2><ul class="wh-list"></ul></section></div></div>
     <p class="wh-note wh-data-note atlas-map-note">資料：UNESCO 世界遺產名錄${data.asOf?` · 更新至 ${esc(data.asOf)}`:''}。列入年份為首次列入名錄的年份；擴展另列。</p>
@@ -304,7 +304,7 @@ export function mountHeritage(root:HTMLElement,params:URLSearchParams,data:Herit
     const kindLabel=kind==='natural'?'自然遺產':kind==='cultural'?'文化遺產':'全部世界遺產';
     const prefectureLabel=pref?PREFECTURES.find(item=>item.code===pref)?.zh:'全日本';
     const scopeLabel=pref?`${prefectureLabel} · ${kindLabel}`:kindLabel;
-    status.textContent=`${scopeLabel}：${sites.length} 項 · ${points.length} 個構成部件 · ${new Set(markers.values()).size} 個地圖 marker${selected&&!sites.includes(selected)?' · 目前選取的遺產不在此篩選內':''}`;
+    status.textContent=`${scopeLabel}：${sites.length} 項世界遺產 · ${points.length} 個構成部件 · ${new Set(markers.values()).size} 個地圖 marker${selected&&!sites.includes(selected)?' · 目前選取的遺產不在此篩選內':''}`;
     if(fit){if(points.length)map.fitBounds(L.latLngBounds(points.map(p=>L.latLng(p.lat,p.lon))),{padding:[25,25],maxZoom:10,animate:false});else national();}
     paintSelection();updateUrl();
   }

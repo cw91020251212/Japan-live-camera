@@ -67,6 +67,7 @@ describe('nationwide heritage interaction',()=>{
     const image=withPhoto.querySelector<HTMLImageElement>('.wh-popup-thumbnail')!;
     expect(image.getAttribute('src')).toContain('photos/heritage-test.webp');
     expect(image.alt).toBe(photo.alt);expect(image.getAttribute('loading')).toBe('lazy');
+    expect(withPhoto.textContent).toContain('所屬世界遺產：富士山');
     expect(withPhoto.querySelector('.wh-popup-heading')?.textContent).toContain('富士山（測試）');
     expect(popupFor(state.markers.find(marker=>marker.options.title.includes('屋久島'))!).querySelector('img')).toBeNull();
     const unsafe=popupFor(state.markers.find(marker=>marker.options.title.includes('姬路城'))!);
