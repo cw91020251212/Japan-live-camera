@@ -13,6 +13,18 @@ describe('shared map refresh control', () => {
     expect(button.querySelector('svg')).not.toBeNull();
   });
 
+  it('clears saved map URL and history state before a default refresh reload', () => {
+    const button=createAtlasMapRefreshButton();
+    const replaceState=vi.fn(),reload=vi.fn();
+    vi.stubGlobal('window',{location:{pathname:'/atlas/onsen/',reload},history:{replaceState}});
+    try{
+      bindAtlasMapRefresh(button);
+      button.click();
+      expect(replaceState).toHaveBeenCalledWith(null,'','/atlas/onsen/');
+      expect(reload).toHaveBeenCalledOnce();
+    }finally{vi.unstubAllGlobals();}
+  });
+
   it('runs reset once on activation, restores availability and removes its handler during cleanup', () => {
     const button=createAtlasMapRefreshButton(),reset=vi.fn();
     const unbind=bindAtlasMapRefresh(button,reset);

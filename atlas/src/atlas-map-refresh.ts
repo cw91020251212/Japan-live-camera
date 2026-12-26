@@ -10,7 +10,12 @@ export function createAtlasMapRefreshButton():HTMLButtonElement{
   return button;
 }
 
-export function bindAtlasMapRefresh(button:HTMLButtonElement,reset:()=>void|Promise<void>=()=>window.location.reload()):()=>void{
+function resetAtlasMapToInitialState():void{
+  window.history.replaceState(null,'',window.location.pathname);
+  window.location.reload();
+}
+
+export function bindAtlasMapRefresh(button:HTMLButtonElement,reset:()=>void|Promise<void>=resetAtlasMapToInitialState):()=>void{
   let resetting=false;
   const onClick=()=>{
     if(resetting)return;
