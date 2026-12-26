@@ -122,3 +122,16 @@ body.wh-detail-open{overflow:hidden!important;overscroll-behavior:none}
 /* Keep the first view focused on one heritage choice; secondary filters stay closed. */
 .wh-primary-filter{display:flex;align-items:end;gap:10px;width:100%}.wh-primary-filter label{max-width:32rem}.wh-primary-filter .wh-reset{white-space:nowrap}.wh-extra-filters{width:100%;margin-top:2px}.wh-extra-filters>summary{display:inline-block;padding:8px 0;color:#315c48;font-size:.9rem;font-weight:700;cursor:pointer}.wh-secondary-controls{display:flex;align-items:end;gap:12px;flex-wrap:wrap;padding-top:8px}.wh-secondary-controls label{flex:1;min-width:160px}
 @media(max-width:760px){.wh-primary-filter{align-items:stretch}.wh-primary-filter label{min-width:0;max-width:none}.wh-primary-filter .wh-reset{min-height:44px}.wh-secondary-controls{display:grid;grid-template-columns:1fr}.wh-secondary-controls label{min-width:0}}
+
+/* A single value bar opens the list and shares the map frame's width. */
+.wh-filter-panel{margin:0 0 12px;background:transparent;border:0}
+.wh-filter-panel>.wh-controls{display:block;padding:0;border:0;background:transparent}
+.wh-controls .wh-site-current{position:relative;display:flex;align-items:center;gap:8px;padding:9px 34px 9px 12px;background:#fffef9}
+.wh-site-current::after{position:absolute;right:12px;content:"▾";color:#315c48}
+.wh-site-current[aria-expanded="true"]::after{content:"▴"}
+.wh-site-current svg{flex:0 0 18px}
+.wh-filter-current{margin:0;font-size:1rem;text-align:left}
+.wh-site-options{box-sizing:border-box}
+.wh-site-options button{grid-template-columns:1.5rem minmax(0,1fr) auto;gap:6px;padding-inline:8px}
+.wh-option-number{text-align:left}
+@media(max-width:760px){.wh-filter-panel{margin:0 0 10px}}

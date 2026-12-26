@@ -26,7 +26,28 @@ const popupFor=(marker:any)=>{const popup=document.createElement('div');popup.in
 beforeEach(()=>{state.markers=[];history.replaceState({},'','/heritage/');root=document.createElement('main');document.body.append(root);});
 afterEach(()=>{root.remove();vi.restoreAllMocks();});
 describe('nationwide heritage interaction',()=>{
-
+  it('opens the full heritage list directly from the map-width value bar and applies a choice',()=>{
+    mountHeritage(root,new URLSearchParams(),fixture);
+    const panel=root.querySelector<HTMLElement>('.wh-filter-panel')!;
+    const trigger=panel.querySelector<HTMLButtonElement>('.wh-site-current')!;
+    const options=panel.querySelector<HTMLElement>('.wh-site-options')!;
+    expect(panel.parentElement).toBe(root.querySelector('.wh-map-frame')?.parentElement);
+    expect(trigger.closest('details')).toBeNull();
+    expect(trigger.textContent).toContain('全部世界遺產');
+    expect(trigger.textContent).not.toContain('篩選');
+    expect(options.hidden).toBe(true);
+    trigger.click();
+    expect(options.hidden).toBe(false);
+    expect(trigger.getAttribute('aria-expanded')).toBe('true');
+    options.querySelector<HTMLButtonElement>('[data-site="1418"]')!.click();
+    expect(options.hidden).toBe(true);
+    expect(trigger.getAttribute('aria-expanded')).toBe('false');
+    expect(trigger.textContent).toContain('富士山（測試）');
+    expect(root.querySelectorAll('.wh-site-select')).toHaveLength(1);
+    trigger.click();
+    document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true}));
+    expect(options.hidden).toBe(true);
+  });
   it('gives every verified component a marker and a list button with cultural/natural distinction',()=>{
     mountHeritage(root,new URLSearchParams(),fixture);
     expect(root.querySelectorAll('.wh-site-select')).toHaveLength(3);
@@ -42,7 +63,7 @@ describe('nationwide heritage interaction',()=>{
   });
   it('starts with optional filters collapsed, only the two-kind legend, and no empty detail card',()=>{
     mountHeritage(root,new URLSearchParams(),fixture);
-    expect(root.querySelector<HTMLDetailsElement>('.wh-filter-panel')?.open).toBe(false);
+    expect(root.querySelector<HTMLElement>('.wh-site-options')?.hidden).toBe(true);
     expect(root.querySelector('#wh-map-help')?.textContent).toContain('● 文化遺產 ● 自然遺產');
     expect(root.querySelector('#wh-map-help')?.textContent).not.toContain('定位仍使用原座標');
     expect(root.querySelector<HTMLElement>('.wh-selection')?.hidden).toBe(true);
