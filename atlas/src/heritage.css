@@ -124,7 +124,7 @@ body.wh-detail-open{overflow:hidden!important;overscroll-behavior:none}
 @media(max-width:760px){.wh-primary-filter{align-items:stretch}.wh-primary-filter label{min-width:0;max-width:none}.wh-primary-filter .wh-reset{min-height:44px}.wh-secondary-controls{display:grid;grid-template-columns:1fr}.wh-secondary-controls label{min-width:0}}
 
 /* A single value bar opens the list and shares the map frame's width. */
-.wh-filter-panel{margin:0 0 12px;background:transparent;border:0}
+.wh-filter-panel{z-index:1001;margin:0 0 12px;background:transparent;border:0}
 .wh-filter-panel>.wh-controls{display:block;padding:0;border:0;background:transparent}
 .wh-controls .wh-site-current{position:relative;display:flex;align-items:center;gap:8px;padding:9px 34px 9px 12px;background:#fffef9}
 .wh-site-current::after{position:absolute;right:12px;content:"▾";color:#315c48}
