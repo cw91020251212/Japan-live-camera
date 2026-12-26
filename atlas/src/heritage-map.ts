@@ -160,7 +160,7 @@ export function mountHeritage(root:HTMLElement,params:URLSearchParams,data:Herit
     paintSelection();updateUrl();
     if(focus&&!preserveMapView){
       const heading=detail.querySelector<HTMLElement>('.wh-detail-title')!,doc=root.ownerDocument;
-      const reveal=()=>{if(root.contains(heading)){heading.focus({preventScroll:true});(wasFullscreen?detail:heading).scrollIntoView?.({block:wasFullscreen?'start':'nearest'});}};
+      const reveal=()=>{if(root.contains(heading)){heading.focus({preventScroll:true});(wasFullscreen?detail:heading).scrollIntoView?.({block:'start'});}};
       // Native fullscreen exits asynchronously; do not scroll to a still-hidden topic.
       if(doc.fullscreenElement===frame){
         const exited=()=>{if(doc.fullscreenElement===frame)return;doc.removeEventListener('fullscreenchange',exited);reveal();};
@@ -246,7 +246,9 @@ export function mountHeritage(root:HTMLElement,params:URLSearchParams,data:Herit
     dialogSnapshot=center?{center:L.latLng(center.lat,center.lng),zoom:map.getZoom(),x:window.scrollX,y:window.scrollY}:undefined;
     if(recordHistory)history.pushState({...history.state,heritageDialog:`${site.id}:${site.places.indexOf(place)}`},'',location.href);
     dialogDetail.replaceChildren(detailsForMap(site,selectedPrefCode,place,true));
-    dialogDetail.scrollTop=0;dialog.hidden=false;document.body.classList.add('wh-detail-open');dialogClose.focus({preventScroll:true});
+    dialogDetail.scrollTop=0;dialog.hidden=false;document.body.classList.add('wh-detail-open');
+    window.requestAnimationFrame?.(()=>{dialogDetail.scrollTop=0;});
+    dialogClose.focus({preventScroll:true});
   };
   const onHeritageHistory=()=>{
     const value=history.state?.heritageDialog;
