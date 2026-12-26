@@ -139,5 +139,6 @@ body.wh-detail-open{overflow:hidden!important;overscroll-behavior:none}
 .wh-option-number{text-align:left}
 @media(max-width:760px){.wh-filter-panel{margin:0 0 10px}}
 
-/* Five-character component numbers stay inside the fixed 32px heritage markers. */
-.wh-map .wh-marker.wh-marker-long-number>span:not(.wh-place-label){font-size:11px}
+/* Four- and five-character component numbers stay inside the fixed 32px heritage markers. */
+.wh-map .wh-marker.wh-marker-compact-number>span:not(.wh-place-label){font-size:12px}
+.wh-map .wh-marker.wh-marker-long-number>span:not(.wh-place-label){font-size:10px}

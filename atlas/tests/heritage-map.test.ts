@@ -359,6 +359,18 @@ describe('nationwide heritage interaction',()=>{
     expect(long.options.icon.className).toContain('wh-marker-long-number');
     expect(short.options.icon.className).not.toContain('wh-marker-long-number');
   });
+  it('leaves room inside the circle for long marker numbers',()=>{
+    const css=readFileSync('src/heritage.css','utf8');
+    expect(css).toMatch(/\.wh-marker\.wh-marker-long-number>span:not\(\.wh-place-label\)\{font-size:10px\}/);
+  });
+  it('gives four-character numbers a little more room without shrinking three-character numbers',()=>{
+    mountHeritage(root,new URLSearchParams(),HERITAGE_DATA);
+    const compact=state.markers.find((marker:any)=>marker.options.title.startsWith('#17-1 ·'))!;
+    const short=state.markers.find((marker:any)=>marker.options.title.startsWith('#1-1 ·'))!;
+    expect(compact.options.icon.className).toContain('wh-marker-compact-number');
+    expect(short.options.icon.className).not.toContain('wh-marker-compact-number');
+    expect(readFileSync('src/heritage.css','utf8')).toMatch(/\.wh-marker\.wh-marker-compact-number>span:not\(\.wh-place-label\)\{font-size:12px\}/);
+  });
   it.each([
     ['1193','知床已登錄陸海域',`#${markerNumber('1193','知床已登錄陸海域')}`,'click',false],
     ['1574','西表島已登錄森林區',`#${markerNumber('1574','西表島已登錄森林區')}`,'Enter',true],
