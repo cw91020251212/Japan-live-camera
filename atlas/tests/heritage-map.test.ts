@@ -48,13 +48,14 @@ describe('nationwide heritage interaction',()=>{
     expect(root.querySelector<HTMLElement>('.wh-selection')?.hidden).toBe(true);
     expect(root.querySelector('.wh-selection')?.textContent).toBe('');
   });
-  it('shows the filtered world-heritage scope above the map',()=>{
+  it('filters the map to one world-heritage property from the collapsed controls',()=>{
     mountHeritage(root,new URLSearchParams(),fixture);
-    expect(root.querySelector('.wh-status')?.textContent).toContain('全部世界遺產：3 項');
-    select('.wh-kind','natural');
-    expect(root.querySelector('.wh-status')?.textContent).toContain('自然遺產：1 項');
-    select('.wh-kind','cultural');
-    expect(root.querySelector('.wh-status')?.textContent).toContain('文化遺產：2 項');
+    expect(root.querySelectorAll('.wh-site-select')).toHaveLength(3);
+    select('.wh-site-filter','1418');
+    expect(root.querySelectorAll('.wh-site-select')).toHaveLength(1);
+    expect(root.querySelector('.wh-site-select')?.textContent).toContain('富士山');
+    expect(state.markerLayer.layers).toHaveLength(2);
+    expect(root.querySelectorAll('.wh-place-select')).toHaveLength(2);
   });
   it('在有合適本地照片的遺產彈窗顯示小圖，並讓無相片或不安全路徑回退為純標題',()=>{
     const photo={url:'/photos/heritage-test.webp',caption:'測試相片',alt:'測試遺產相片',author:'測試作者',license:'CC BY 4.0',sourceUrl:'https://example.org/photo',licenseUrl:'https://creativecommons.org/licenses/by/4.0/',width:1200,height:800};
