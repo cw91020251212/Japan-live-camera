@@ -44,7 +44,7 @@ export function mountHeritage(root:HTMLElement,params:URLSearchParams,data:Herit
   if(selected && arrivalPref && !selected.places.some(place=>heritagePlaceHasPrefecture(place,arrivalPref))) {selected=undefined;selectedPlace=undefined;}
   root.innerHTML=`<section class="wh-page" aria-labelledby="wh-title">
     <div class="wh-heading"><div><h1 id="wh-title">日本世界遺產地圖</h1></div></div>
-    <details class="wh-filter-panel"><summary>${icon('filter',18)}<span>篩選</span><span class="wh-filter-current" aria-live="polite"></span></summary><div class="wh-controls"><div class="wh-primary-filter"><select class="wh-site-filter" aria-label="世界遺產"><option value="">全部世界遺產</option>${data.sites.map((site,index)=>`<option value="${esc(site.id)}">${index+1}．${esc(site.zh)} · ${site.places.length} 個景點</option>`).join('')}</select></div>
+    <details class="wh-filter-panel"><summary>${icon('filter',18)}<span>篩選</span><span class="wh-filter-current" aria-live="polite"></span></summary><div class="wh-controls"><div class="wh-primary-filter"><select class="wh-site-filter" aria-label="世界遺產" tabindex="-1">${data.sites.map((site,index)=>`<option value="${esc(site.id)}">${index+1}．${esc(site.zh)} · ${site.places.length} 個景點</option>`).join('')}</select><button type="button" class="wh-site-current" aria-haspopup="listbox" aria-expanded="false"></button><div class="wh-site-options" role="listbox" hidden><button type="button" role="option" data-site="" aria-selected="true"><span class="wh-option-number">—</span><span>全部世界遺產</span><span class="wh-option-count">${data.sites.reduce((total,site)=>total+site.places.length,0)} 個景點</span></button>${data.sites.map((site,index)=>`<button type="button" role="option" data-site="${esc(site.id)}" aria-selected="false"><span class="wh-option-number">${index+1}</span><span>${esc(site.zh)}</span><span class="wh-option-count">${site.places.length} 個景點</span></button>`).join('')}</div></div>
     <div class="wh-secondary-controls" hidden><label>遺產類別<select class="wh-kind"><option value="all">全部遺產</option><option value="cultural">文化遺產</option><option value="natural">自然遺產</option></select></label>
     <label>都道府縣<select class="wh-pref"><option value="">全日本</option>${PREFECTURES.map(p=>`<option value="${p.code}">${esc(p.zh)}</option>`).join('')}</select></label>
     <label>排列<select class="wh-order"><option value="early">按列入年份（由早到近）</option><option value="late">按列入年份（由近到早）</option></select></label></div></div></details>
@@ -62,8 +62,8 @@ export function mountHeritage(root:HTMLElement,params:URLSearchParams,data:Herit
     <p>底圖可選 OpenStreetMap 道路圖或舊站同一套 OpenFreeMap Positron 道路／地名圖；授權及署名見地圖右下角；照片出處另見各遺產圖說。</p>
     </details></section>`;
   const get=<T extends Element>(s:string)=>root.querySelector<T>(s)!;
-  const siteFilterSelect=get<HTMLSelectElement>('.wh-site-filter'),kindSelect=get<HTMLSelectElement>('.wh-kind'),prefSelect=get<HTMLSelectElement>('.wh-pref'),sort=get<HTMLSelectElement>('.wh-order'),filterCurrent=get<HTMLElement>('.wh-filter-current');
-  const updateFilterCurrent=()=>{const site=data.sites.find(item=>item.id===siteFilter);filterCurrent.textContent=site?`${site.zh} · ${site.places.length} 個景點`:`全部世界遺產 · ${data.sites.reduce((total,item)=>total+item.places.length,0)} 個景點`;filterCurrent.title=filterCurrent.textContent;};
+  const siteFilterSelect=get<HTMLSelectElement>('.wh-site-filter'),siteCurrent=get<HTMLButtonElement>('.wh-site-current'),siteOptions=get<HTMLElement>('.wh-site-options'),kindSelect=get<HTMLSelectElement>('.wh-kind'),prefSelect=get<HTMLSelectElement>('.wh-pref'),sort=get<HTMLSelectElement>('.wh-order'),filterCurrent=get<HTMLElement>('.wh-filter-current');
+  const updateFilterCurrent=()=>{const site=data.sites.find(item=>item.id===siteFilter);const text=site?`${site.zh} · ${site.places.length} 個景點`:`全部世界遺產 · ${data.sites.reduce((total,item)=>total+item.places.length,0)} 個景點`;filterCurrent.textContent=text;filterCurrent.title=text;siteCurrent.textContent=text;siteOptions.querySelectorAll<HTMLElement>('[role=option]').forEach(option=>option.setAttribute('aria-selected',option.dataset.site===siteFilter?'true':'false'));};
   siteFilterSelect.value=siteFilter;kindSelect.value=kind;prefSelect.value=pref;sort.value=order;updateFilterCurrent();
   const list=get<HTMLUListElement>('.wh-list'),detail=get<HTMLElement>('.wh-selection');
   const userLocationButton=get<HTMLButtonElement>('.wh-user-location');
@@ -304,6 +304,8 @@ export function mountHeritage(root:HTMLElement,params:URLSearchParams,data:Herit
     if(fit){if(points.length)map.fitBounds(L.latLngBounds(points.map(p=>L.latLng(p.lat,p.lon))),{padding:[25,25],maxZoom:10,animate:false});else national();}
     paintSelection();updateUrl();
   }
+  siteCurrent.addEventListener('click',()=>{siteOptions.hidden=!siteOptions.hidden;siteCurrent.setAttribute('aria-expanded',String(!siteOptions.hidden));});
+  siteOptions.addEventListener('click',event=>{const option=(event.target as Element).closest<HTMLElement>('[role=option]');if(!option)return;siteFilterSelect.value=option.dataset.site??'';siteOptions.hidden=true;siteCurrent.setAttribute('aria-expanded','false');siteFilterSelect.dispatchEvent(new Event('change'));});
   siteFilterSelect.addEventListener('change',()=>{siteFilter=siteFilterSelect.value;updateFilterCurrent();selected=siteFilter?data.sites.find(site=>site.id===siteFilter):selected;selectedPlace=selected?.places[0];render();});
   kindSelect.addEventListener('change',()=>{kind=kindSelect.value;render();});
   prefSelect.addEventListener('change',()=>{pref=prefSelect.value;render();});
