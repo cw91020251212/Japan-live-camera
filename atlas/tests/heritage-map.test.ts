@@ -71,11 +71,15 @@ describe('nationwide heritage interaction',()=>{
   });
   it('filters the map to one world-heritage property from the collapsed controls',()=>{
     mountHeritage(root,new URLSearchParams(),fixture);
-    expect(root.querySelector('.wh-filter-current')?.textContent).toContain('全部世界遺產');
+    expect(root.querySelector('.wh-filter-current')?.textContent).toBe('全部世界遺產・4處');
+    expect(root.querySelector('.wh-filter-name')?.textContent).toBe('全部世界遺產');
+    expect(root.querySelector('.wh-filter-count')?.textContent).toBe('・4處');
+    expect(root.querySelector('.wh-filter-current')?.textContent).not.toContain('景點');
     expect(root.querySelector<HTMLSelectElement>('.wh-site-filter')?.options[1].textContent).toContain('個景點');
     expect(root.querySelectorAll('.wh-site-select')).toHaveLength(3);
     select('.wh-site-filter','1418');
-    expect(root.querySelector('.wh-filter-current')?.textContent).toBe('富士山（測試） · 2 個景點');
+    expect(root.querySelector('.wh-filter-current')?.textContent).toBe('富士山（測試）・2處');
+    expect(root.querySelector('.wh-filter-count')?.textContent).toBe('・2處');
     expect(root.querySelectorAll('.wh-site-select')).toHaveLength(1);
     expect(root.querySelector('.wh-site-select')?.textContent).toContain('富士山');
     expect(state.markerLayer.layers).toHaveLength(2);
