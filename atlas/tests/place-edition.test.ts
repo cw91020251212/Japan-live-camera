@@ -33,6 +33,19 @@ afterEach(() => {
 });
 
 describe('prefecture reading edition content and semantics', () => {
+  it('stores a verified YouTube video card for every one of the 424 additional guide sights', () => {
+    const videos = PREFECTURES.flatMap(pref => getLocalGuide(pref.code)!.items
+      .filter(item => item.video)
+      .map(item => ({ code: pref.code, item, video: item.video! })));
+    expect(videos).toHaveLength(424);
+    expect(new Set(videos.map(({ code, item }) => `${code}:${item.title}`)).size).toBe(424);
+    expect(new Set(videos.map(({ video }) => video.videoId)).size).toBe(424);
+    for (const { video } of videos) {
+      expect(video.videoId).toMatch(/^[A-Za-z0-9_-]{11}$/);
+      expect(video.title.trim()).not.toBe('');
+    }
+  });
+
   it.each(PREFECTURES)('$code $zh keeps its full guide, all photos and one scoped LIVE CAM in normal and XL modes', pref => {
     const root = document.createElement('main');
     document.body.append(root);
@@ -117,8 +130,21 @@ describe('prefecture reading edition content and semantics', () => {
       expect(page.querySelectorAll('.pf-sight-photo.pf-article-photo img')).toHaveLength(articlePhotos.filter(article => article.code === pref.code
         && article.kind === 'sight' && !overriddenSightTitles.has(article.title)).length);
       const officialYoutubePosterCount = page.querySelectorAll('.lg-official-media-load img').length;
-      const attractionVideoPosterCount = page.querySelectorAll('.pf-sight-video-thumbnail').length;
-      expect(page.querySelectorAll('img')).toHaveLength(expectedPhotos.length + inlineSightCount + expectedArticles.length + staticEmbeds.length + quotations.length + officialYoutubePosterCount + attractionVideoPosterCount);
+      const youtubeVideoPosterCount = page.querySelectorAll('.pf-sight-video-thumbnail').length;
+      const guideVideoItems = guide.items.filter(item => item.video);
+      const guideVideoCards = Array.from(page.querySelectorAll<HTMLAnchorElement>('.pf-local-guide .pf-sight-video, .pf-hiroshima-history .pf-sight-video'));
+      expect(guideVideoCards).toHaveLength(guideVideoItems.length);
+      for (const item of guideVideoItems) {
+        const card = item === mergedHiroshimaItem
+          ? page.querySelector<HTMLAnchorElement>('.pf-hiroshima-history .pf-sight-video')
+          : Array.from(page.querySelectorAll<HTMLElement>('.lg-item')).find(entry => entry.getAttribute('aria-label') === item.title)
+            ?.querySelector<HTMLAnchorElement>('.pf-sight-video');
+        expect(card?.getAttribute('href')).toBe(`https://www.youtube.com/watch?v=${item.video!.videoId}`);
+        expect(card?.querySelector('img')?.getAttribute('src')).toBe(`https://i.ytimg.com/vi/${item.video!.videoId}/hqdefault.jpg`);
+        expect(card?.querySelector('.pf-sight-video-title')?.textContent).toBe(item.video!.title);
+        expect(card?.querySelector('.pf-sight-video-context')?.textContent).toBe(`相關景點：${item.title}`);
+      }
+      expect(page.querySelectorAll('img')).toHaveLength(expectedPhotos.length + inlineSightCount + expectedArticles.length + staticEmbeds.length + quotations.length + officialYoutubePosterCount + youtubeVideoPosterCount);
       expect(page.querySelector('.pf-hero .pf-article-photo, .pf-extra-gallery .pf-article-photo')).toBeNull();
       const hero = page.querySelector('.pf-hero')!;
       const lead = profile.photo ? undefined : extraPhotos[0];

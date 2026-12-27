@@ -16,7 +16,11 @@
         "text": "冬季雪祭期間，到札幌市大通公園看大型雪像與入夜燈光。薄野會場另有冰雕，兩處呈現不同的冰雪造型。",
         "sourceLabel": "札幌觀光協會・札幌雪祭",
         "url": "https://www.sapporo.travel/event/event-list/sapporo_snow_festival/",
-        "area": "central"
+        "area": "central",
+        "video": {
+          "title": "さっぽろ雪まつり開幕　早くも賑わう　大通会場に136基の雪像　夜にはプロジェクションマッピングも",
+          "videoId": "BU1p897wJpk"
+        }
       },
       {
         "category": "walk",
@@ -30,7 +34,11 @@
         },
         "area": "central",
         "destination": true,
-        "checkedOn": "2026-12-10"
+        "checkedOn": "2026-12-10",
+        "video": {
+          "title": "バラ香る庭園から歴史の扉へ――大通公園12丁目 サンクガーデンと札幌資料館めぐり",
+          "videoId": "ceKPD6tB7DU"
+        }
       },
       {
         "category": "food",
@@ -46,7 +54,11 @@
         "text": "到白老町Upopoy認識阿伊努文化，在交流館欣賞傳統舞蹈。園內有重建的茅草民居，可入內了解生活與文化。",
         "sourceLabel": "Upopoy官方・國立民族共生公園",
         "url": "https://ainu-upopoy.go.jp/en/facility/park/",
-        "area": "central"
+        "area": "central",
+        "video": {
+          "title": "Upopoy: Discover, Feel and Think about the World of the Ainu",
+          "videoId": "E0aPXpO-KRI"
+        }
       },
       {
         "category": "walk",
@@ -54,7 +66,11 @@
         "text": "在小樽市沿運河南段步道散步，留意昔日港口的石造倉庫。黃昏煤氣燈亮起，倉庫倒映水面，適合日落前後走訪。",
         "sourceLabel": "北海道觀光振興機構・小樽運河",
         "url": "https://www.visit-hokkaido.jp/en/spot/detail_10040.html",
-        "area": "central"
+        "area": "central",
+        "video": {
+          "title": "【小樽運河】夜の小樽をぶらり観光！ 見どころ・魅力もご紹介します",
+          "videoId": "q4ejYmWmf2M"
+        }
       },
       {
         "category": "walk",
@@ -63,7 +79,11 @@
         "sourceLabel": "北海道官方旅遊網站・有珠山纜車",
         "url": "https://www.visit-hokkaido.jp/tw/spot/detail_10424.html",
         "checkedOn": "2026-12-10",
-        "area": "central"
+        "area": "central",
+        "video": {
+          "title": "有珠山に新展望台「USU 360」誕生！",
+          "videoId": "Obl46LvFp10"
+        }
       },
       {
         "category": "walk",
@@ -72,7 +92,11 @@
         "sourceLabel": "函館市官方觀光網站・元町散步路線",
         "url": "https://www.hakobura.jp/courses/1",
         "area": "south",
-        "checkedOn": "2026-12-10"
+        "checkedOn": "2026-12-10",
+        "video": {
+          "title": "4K【函館旅行】日本一美しい坂ばかり！八幡坂など北海道函館元町の海辺を望む坂をめぐる散歩  / Walk on famous Slopes of Hakodate Hokkaido Japan",
+          "videoId": "_LOB6jtcePU"
+        }
       },
       {
         "category": "walk",
@@ -81,7 +105,11 @@
         "sourceLabel": "大沼國定公園・夏季散步路線",
         "url": "https://onumakouen.com/notice_jp/10951/",
         "area": "south",
-        "checkedOn": "2026-12-10"
+        "checkedOn": "2026-12-10",
+        "video": {
+          "title": "北海道・大沼国定公園（島巡りの路コース）を散策　2025.8.14",
+          "videoId": "Lz9XnPo1sVA"
+        }
       },
       {
         "category": "season",
@@ -90,7 +118,11 @@
         "sourceLabel": "北海道官方旅遊網站・白金青池",
         "url": "https://www.visit-hokkaido.jp/tw/spot/detail_10511.html",
         "area": "north",
-        "checkedOn": "2026-12-10"
+        "checkedOn": "2026-12-10",
+        "video": {
+          "title": "[4K] 青い池/美瑛町北海道　Blue Pond/Biei Town Hokkaido",
+          "videoId": "jM4w6JULAxI"
+        }
       },
       {
         "category": "walk",
@@ -99,7 +131,11 @@
         "sourceLabel": "北海道官方旅遊網站・宗谷岬",
         "url": "https://www.visit-hokkaido.jp/tw/spot/detail_10140.html",
         "area": "north",
-        "checkedOn": "2026-12-10"
+        "checkedOn": "2026-12-10",
+        "video": {
+          "title": "宗谷岬/北海道稚内市【日本最北端】日本最北端の地の碑〜間宮林蔵の銅像〜旧海軍望楼〜あけぼのの像〜ラペルーズ顕彰碑〜祈りの塔〜世界平和の鐘〜宗谷岬灯台【旅行VLOG】",
+          "videoId": "G48n0csRif4"
+        }
       },
       {
         "category": "season",
@@ -108,7 +144,11 @@
         "sourceLabel": "北海道官方旅遊網站・細岡展望台",
         "url": "https://www.visit-hokkaido.jp/spot/detail_10181.html",
         "area": "east",
-        "checkedOn": "2026-12-10"
+        "checkedOn": "2026-12-10",
+        "video": {
+          "title": "【釧路湿原国立公園 細岡展望台】日本最大級の湿原を一望｜釧路が誇る自然景観と散策ナビゲート",
+          "videoId": "BLv-Xyq9VVw"
+        }
       },
       {
         "category": "walk",
@@ -117,7 +157,11 @@
         "sourceLabel": "知床五湖・高架木道",
         "url": "https://www.goko.go.jp/elevated_wooden_path.html",
         "area": "east",
-        "checkedOn": "2026-12-10"
+        "checkedOn": "2026-12-10",
+        "video": {
+          "title": "【日本語】知床五湖2つの楽しみ方～高架木道と地上遊歩道～",
+          "videoId": "psidrj9brno"
+        }
       },
       {
         "category": "craft",
@@ -127,7 +171,11 @@
         "url": "https://www.ebetsu-kanko.jp/archives/sightseeing/123.html",
         "checkedOn": "2026-12-10",
         "destination": true,
-        "area": "central"
+        "area": "central",
+        "video": {
+          "title": "【北海道】レンガのある街① 江別市セラミックアートセンター Ebetsu City Ceramic Art Center",
+          "videoId": "joyHd8_WMyk"
+        }
       },
       {
         "category": "castle",
@@ -137,7 +185,11 @@
         "url": "https://www.visit-hokkaido.jp/spot/detail_10425.html",
         "checkedOn": "2026-12-10",
         "destination": true,
-        "area": "central"
+        "area": "central",
+        "video": {
+          "title": "高校生ガイドが幕末の世界を案内　白老町・仙台藩元陣屋資料館　ACT FOR HOKKAIDOで２０２４年６月１３日に放送",
+          "videoId": "psYmFS3YN-g"
+        }
       },
       {
         "category": "walk",
@@ -147,7 +199,11 @@
         "url": "https://www.visit-hokkaido.jp/spot/detail_10342.html",
         "checkedOn": "2026-12-10",
         "destination": true,
-        "area": "central"
+        "area": "central",
+        "video": {
+          "title": "【北海道積丹】神威岬の先端へ 女人禁制だった絶景の岬と悲恋の伝説を歩く",
+          "videoId": "SKwJ4Y-qLyQ"
+        }
       },
       {
         "category": "walk",
@@ -157,7 +213,11 @@
         "url": "https://www.visit-hokkaido.jp/spot/detail_11428.html",
         "checkedOn": "2026-12-10",
         "destination": true,
-        "area": "central"
+        "area": "central",
+        "video": {
+          "title": "【冬】大湯沼川足湯　登別温泉観光PR動画",
+          "videoId": "JbGXVl6jNuM"
+        }
       },
       {
         "category": "walk",
@@ -167,7 +227,11 @@
         "url": "https://www.city.mikasa.hokkaido.jp/museum/detail/00001422.html",
         "checkedOn": "2026-12-10",
         "destination": true,
-        "area": "central"
+        "area": "central",
+        "video": {
+          "title": "三笠ジオパークショートムービー　「野外博物館エリア」",
+          "videoId": "FwkMFRz7F7o"
+        }
       },
       {
         "category": "castle",
@@ -181,6 +245,10 @@
         "extraSource": {
           "sourceLabel": "北海道數位博物館・開館日期",
           "url": "https://hokkaido-digital-museum.jp/zh-tw/facility/matsumae-castle-museum/"
+        },
+        "video": {
+          "title": "松前城の桜と紫陽花、春から初夏へ",
+          "videoId": "8wu7iSE9XSU"
         }
       },
       {
@@ -191,7 +259,11 @@
         "url": "https://www.town.yakumo.lg.jp/html-contents/ainuhistory/jpn/ainu/guide/072.html",
         "checkedOn": "2026-12-10",
         "destination": true,
-        "area": "south"
+        "area": "south",
+        "video": {
+          "title": "八雲町郷土資料館、八雲町木彫り熊資料館",
+          "videoId": "n2YJUJJbPaQ"
+        }
       },
       {
         "category": "history",
@@ -201,7 +273,11 @@
         "url": "https://www.visit-hokkaido.jp/spot/detail_10312.html",
         "checkedOn": "2026-12-10",
         "destination": true,
-        "area": "south"
+        "area": "south",
+        "video": {
+          "title": "【北海道江差町】日本遺産の構成文化財02　旧中村家住宅",
+          "videoId": "HRdtgorw2zU"
+        }
       },
       {
         "category": "walk",
@@ -211,7 +287,11 @@
         "url": "https://www.visit-hokkaido.jp/spot/detail_10096.html",
         "checkedOn": "2026-12-10",
         "destination": true,
-        "area": "south"
+        "area": "south",
+        "video": {
+          "title": "4K 【恵山】北海道、函館の近くにこんな素敵な山が！活火山の壮大な景色と海を見ながら歩けるお山です！",
+          "videoId": "8M-9NKLA1R4"
+        }
       },
       {
         "category": "walk",
@@ -221,7 +301,11 @@
         "url": "https://www.town.otobe.lg.jp/section/sangyou/diu5g10000000dsp.html",
         "checkedOn": "2026-12-10",
         "destination": true,
-        "area": "south"
+        "area": "south",
+        "video": {
+          "title": "【乙部町】美しすぎる白い断崖「シラフラ」【前編】【北海道】【４K高画質収録】【ぼっち旅】【2025夏】",
+          "videoId": "s5dWlNH5QAE"
+        }
       },
       {
         "category": "craft",
@@ -231,7 +315,11 @@
         "url": "https://www.visit-hokkaido.jp/spot/detail_13181.html",
         "checkedOn": "2026-12-10",
         "destination": true,
-        "area": "north"
+        "area": "north",
+        "video": {
+          "title": "旭川デザインセンター､3年に一度のショップリニューアルオープン",
+          "videoId": "II9VjLXRqro"
+        }
       },
       {
         "category": "history",
@@ -241,7 +329,11 @@
         "url": "https://www.visit-hokkaido.jp/spot/detail_10529.html",
         "checkedOn": "2026-12-10",
         "destination": true,
-        "area": "north"
+        "area": "north",
+        "video": {
+          "title": "鰊番屋まつり【小平町】",
+          "videoId": "4WatRPpJHX4"
+        }
       },
       {
         "category": "season",
@@ -251,7 +343,11 @@
         "url": "https://www.visit-hokkaido.jp/spot/detail_10174.html",
         "checkedOn": "2026-12-10",
         "destination": true,
-        "area": "north"
+        "area": "north",
+        "video": {
+          "title": "ファーム富田の四季【公式】",
+          "videoId": "4y_X7pBESJ4"
+        }
       },
       {
         "category": "walk",
@@ -261,7 +357,11 @@
         "url": "https://www.visit-hokkaido.jp/en/spot/detail_10386.html",
         "checkedOn": "2026-12-10",
         "destination": true,
-        "area": "north"
+        "area": "north",
+        "video": {
+          "title": "【礼文島】利尻富士を眺める桃岩展望台トレッキング♪",
+          "videoId": "9xBSUmSnCMI"
+        }
       },
       {
         "category": "walk",
@@ -271,7 +371,11 @@
         "url": "https://www.visit-hokkaido.jp/spot/detail_10385.html",
         "checkedOn": "2026-12-10",
         "destination": true,
-        "area": "north"
+        "area": "north",
+        "video": {
+          "title": "サロベツ原生花園/北海道豊富町【ウォーキング】サロベツ原野に咲く花を楽しめる木道歩き【旅行VLOG】サロベツ湿原センター,泥炭,利尻島,エゾカンゾウ,カキツバタ,コバイケイソウ,泥炭浚渫船,揚げ芋",
+          "videoId": "t0RAVkEfr2w"
+        }
       },
       {
         "category": "craft",
@@ -281,7 +385,11 @@
         "url": "https://www.akanainu.jp/onnecise/",
         "checkedOn": "2026-12-10",
         "destination": true,
-        "area": "east"
+        "area": "east",
+        "video": {
+          "title": "オンネチセ、阿寒湖アイヌシアター＜イコロ＞",
+          "videoId": "5cFKDKuDpyo"
+        }
       },
       {
         "category": "castle",
@@ -291,7 +399,11 @@
         "url": "https://nemuro-kankou.com/spot/spot3111/",
         "checkedOn": "2026-12-10",
         "destination": true,
-        "area": "east"
+        "area": "east",
+        "video": {
+          "title": "ヲンネモトチャシ跡紹介動画（国指定史跡根室半島チャシ跡群）",
+          "videoId": "v0Z_VyWRJkc"
+        }
       },
       {
         "category": "season",
@@ -301,7 +413,11 @@
         "url": "https://www.visit-hokkaido.jp/spot/detail_11171.html",
         "checkedOn": "2026-12-10",
         "destination": true,
-        "area": "east"
+        "area": "east",
+        "video": {
+          "title": "【大空町ニュース】ひがしもこと芝桜まつり開催中",
+          "videoId": "95Eul1a8qck"
+        }
       },
       {
         "category": "walk",
@@ -311,7 +427,11 @@
         "url": "https://betsukai.jp/kanko/kanko_spot/keikan_spot/10kei/todowara/",
         "checkedOn": "2026-12-10",
         "destination": true,
-        "area": "east"
+        "area": "east",
+        "video": {
+          "title": "野付半島トドワラのどこまでも続くような木道を歩く　Walk along a tree-lined path on the Todowara Peninsula of Hokkaido",
+          "videoId": "LKWtJDPefeI"
+        }
       },
       {
         "category": "history",
@@ -321,7 +441,11 @@
         "url": "https://www.visit-hokkaido.jp/spot/detail_10178.html",
         "checkedOn": "2026-12-10",
         "destination": true,
-        "area": "east"
+        "area": "east",
+        "video": {
+          "title": "【HTBニュース】上士幌町の「幻の橋」　タウシュベツ川橋梁のいま",
+          "videoId": "7-F36pIR7oc"
+        }
       },
       {
         "category": "athlete",
@@ -349,7 +473,11 @@
           "sourceLabel": "延伸閱讀・hyouten.com",
           "url": "https://www.hyouten.com/miura"
         },
-        "area": "north"
+        "area": "north",
+        "video": {
+          "title": "こんにちは！ 近藤弘子です。「キャンバスプリント 口述筆記の書斎」を紹介します😊",
+          "videoId": "cwAWHdPjjTM"
+        }
       },
       {
         "category": "mascot",
@@ -377,7 +505,11 @@
           "url": "https://334.co.jp/en/"
         },
         "area": "south",
-        "destination": true
+        "destination": true,
+        "video": {
+          "title": "The Night View from Mt. Hakodate & Ropeway",
+          "videoId": "mYh_MZ0LT_k"
+        }
       },
       {
         "category": "season",
@@ -391,7 +523,11 @@
           "url": "https://www.city.asahikawa.hokkaido.jp/asahiyamazoo/"
         },
         "area": "north",
-        "destination": true
+        "destination": true,
+        "video": {
+          "title": "【360度動画】2021年1月1日のペンギンの散歩　その①",
+          "videoId": "LYy3cSHLBWQ"
+        }
       },
       {
         "category": "season",
@@ -405,7 +541,11 @@
           "url": "https://www.ms-aurora.com/abashiri/"
         },
         "area": "east",
-        "destination": true
+        "destination": true,
+        "video": {
+          "title": "【公式】網走流氷観光砕氷船おーろら",
+          "videoId": "SGpEKx5TzSw"
+        }
       },
       {
         "category": "season",
@@ -458,7 +598,11 @@
         },
         "checkedOn": "2026-12-10",
         "destination": true,
-        "area": "central"
+        "area": "central",
+        "video": {
+          "title": "地獄谷　登別温泉 観光ＰＲ動画",
+          "videoId": "FGHszxZNSu4"
+        }
       },
       {
         "category": "season",
@@ -472,7 +616,11 @@
         },
         "checkedOn": "2026-12-10",
         "destination": true,
-        "area": "north"
+        "area": "north",
+        "video": {
+          "title": "소운쿄 은하·유성 폭포 | Ginga & Ryusei Falls | 層雲峡 銀河・流星の滝",
+          "videoId": "Dlx7x5yf6Js"
+        }
       },
       {
         "category": "history",
@@ -486,7 +634,11 @@
         },
         "checkedOn": "2026-12-10",
         "destination": true,
-        "area": "east"
+        "area": "east",
+        "video": {
+          "title": "【網走監獄】世界最古の木造行刑建築｜北海道・網走の歴史を歩く4K",
+          "videoId": "jINMnLp-kOc"
+        }
       },
       {
         "category": "season",
@@ -500,7 +652,11 @@
         },
         "checkedOn": "2026-12-10",
         "destination": true,
-        "area": "east"
+        "area": "east",
+        "video": {
+          "title": "阿寒摩周 | 阿寒でおすすめのアクティビティ | 日本の国立公園",
+          "videoId": "HapSlVqFw-E"
+        }
       },
       {
         "category": "season",
@@ -514,7 +670,11 @@
         },
         "checkedOn": "2026-12-10",
         "destination": true,
-        "area": "east"
+        "area": "east",
+        "video": {
+          "title": "屈斜路湖で足湯を造る・砂湯 【#道東移住生活】",
+          "videoId": "QvQIYMLy3xM"
+        }
       },
       {
         "category": "season",
@@ -528,7 +688,11 @@
         },
         "checkedOn": "2026-12-10",
         "destination": true,
-        "area": "east"
+        "area": "east",
+        "video": {
+          "title": "釧路湿原の散策路～温根内木道・探勝歩道編",
+          "videoId": "oIyCMW9oAlE"
+        }
       },
       {
         "category": "walk",
@@ -542,7 +706,11 @@
         },
         "checkedOn": "2026-12-10",
         "destination": true,
-        "area": "east"
+        "area": "east",
+        "video": {
+          "title": "白銀の北海道・釧路湿原を駆け抜ける「ＳＬ冬の湿原号」の運行始まる",
+          "videoId": "dHU4Xw8T94U"
+        }
       },
       {
         "category": "season",
@@ -552,7 +720,11 @@
         "url": "https://www.visit-hokkaido.jp/spot/detail_10015.html",
         "checkedOn": "2026-12-10",
         "destination": true,
-        "area": "east"
+        "area": "east",
+        "video": {
+          "title": "Experience drift ice sightseeing on an icebreaker operated during the winter  | Gourmet Bus Tour",
+          "videoId": "7sO9kN2j4S4"
+        }
       }
     ],
     "areas": [
@@ -606,7 +778,11 @@
         "title": "青森睡魔祭",
         "text": "青森市通常每年八月舉行睡魔祭，巨型人形燈籠山車巡行，跳人舞者高呼口號隨隊起舞。",
         "sourceLabel": "青森縣官方觀光網：青森睡魔祭",
-        "url": "https://aomori-tourism.com/spot/detail_15.html"
+        "url": "https://aomori-tourism.com/spot/detail_15.html",
+        "video": {
+          "title": "【LIVEアーカイブ】2026.8.2 青森ねぶた祭 ～1日目～【解説なし・生音・チャットOK】Aomori Nebuta Festival 2026",
+          "videoId": "PoblOB36aSA"
+        }
       },
       {
         "category": "food",
@@ -620,14 +796,22 @@
         "title": "奧入瀨溪流",
         "text": "十和田市的奧入瀨溪流沿岸有步道，可近看清流與苔蘚。五月中旬至六月中旬賞新綠，十月中下旬賞紅葉。",
         "sourceLabel": "青森縣官方觀光網：奧入瀨溪流",
-        "url": "https://aomori-tourism.com/spot/detail_339.html"
+        "url": "https://aomori-tourism.com/spot/detail_339.html",
+        "video": {
+          "title": "【新緑の奥入瀬〜渓流歩き編】人気の奥入瀬渓流散策コース、石ケ戸から子ノ口まで約9kmを歩いてみました。（2025.6.10撮影）",
+          "videoId": "RdNrYWuigs4"
+        }
       },
       {
         "category": "season",
         "title": "弘前公園櫻花",
         "text": "弘前市的櫻花祭通常在四月下旬至五月上旬舉行。到弘前公園賞櫻，花落時可留意外濠水面鋪滿花瓣的花筏。",
         "sourceLabel": "青森縣官方觀光網：弘前公園與弘前城",
-        "url": "https://aomori-tourism.com/spot/detail_205.html"
+        "url": "https://aomori-tourism.com/spot/detail_205.html",
+        "video": {
+          "title": "4K映像「弘前さくらまつり 花筏 桜の絨毯 日本三大桜」cherry blossom japan 日本一の桜の名所 弘前公園 美しい四季 春 青森県 4月中旬 お花見 絶景自然風景 8K撮影",
+          "videoId": "AgUDdnsvwYI"
+        }
       },
       {
         "category": "craft",
@@ -636,7 +820,11 @@
         "sourceLabel": "青森縣官方觀光資訊 Amazing AOMORI｜津軽伝承工芸館",
         "url": "https://aomori-tourism.com/spot/detail_261.html",
         "checkedOn": "2026-12-10",
-        "destination": true
+        "destination": true,
+        "video": {
+          "title": "【こけし灯ろう】日本一 津軽名物【青森県黒石市】 4K",
+          "videoId": "pgszekjPqJE"
+        }
       },
       {
         "category": "castle",
@@ -645,7 +833,11 @@
         "sourceLabel": "北海道・北東北繩文遺跡群世界遺產官方網站｜Sannai Maruyama Site",
         "url": "https://jomon-japan.jp/en/learn/jomon-sites/sannai-maruyama",
         "checkedOn": "2026-12-10",
-        "destination": true
+        "destination": true,
+        "video": {
+          "title": "Sannai-Maruyama - Aomori - 国指定特別史跡 三内丸山遺跡 - 4K Ultra HD",
+          "videoId": "9XqmbQ-GROY"
+        }
       },
       {
         "category": "history",
@@ -654,7 +846,11 @@
         "sourceLabel": "青森縣官方觀光資訊 Amazing AOMORI｜青函連絡船メモリアルシップ八甲田丸",
         "url": "https://aomori-tourism.com/spot/detail_3.html",
         "checkedOn": "2026-12-10",
-        "destination": true
+        "destination": true,
+        "video": {
+          "title": "日本唯一！国鉄車両だらけの車両甲板に潜入【青函連絡船・八甲田丸】",
+          "videoId": "fVHhP0Tr2JQ"
+        }
       },
       {
         "category": "athlete",
@@ -680,6 +876,10 @@
         "extraSource": {
           "sourceLabel": "延伸閱讀・plib.pref.aomori.lg.jp",
           "url": "https://www.plib.pref.aomori.lg.jp/bungakukan/exhibition/permanent-exhibition/en/"
+        },
+        "video": {
+          "title": "あおもりボイスパーク#3伊藤文一さん",
+          "videoId": "nXJct0X3TJI"
         }
       },
       {
@@ -713,7 +913,11 @@
         "title": "盛岡三颯舞",
         "text": "盛岡市區通常每年8月上旬舉行三颯舞夏祭。看舞者抱着太鼓邊打邊跳，也可留意各地傳統三颯舞團的不同舞步。",
         "sourceLabel": "盛岡市官方網站・三颯舞",
-        "url": "https://www.city.morioka.iwate.jp/kanko_sports_bunka/rkeishi_bunkazai/rekishi/1022409/1022410/index.html"
+        "url": "https://www.city.morioka.iwate.jp/kanko_sports_bunka/rkeishi_bunkazai/rekishi/1022409/1022410/index.html",
+        "video": {
+          "title": "ICT特別番組「盛岡さんさ踊り2025」生中継1日目",
+          "videoId": "aCNMpEOwlDM"
+        }
       },
       {
         "category": "food",
@@ -727,14 +931,22 @@
         "title": "中尊寺金色堂",
         "text": "平泉町中尊寺的金色堂建於1124年，保留創建時的堂宇面貌。留意內外金箔與夜光貝螺鈿，感受平安時代佛教工藝。",
         "sourceLabel": "中尊寺官方網站・金色堂",
-        "url": "https://www.chusonji.or.jp/know/konjikido.html"
+        "url": "https://www.chusonji.or.jp/know/konjikido.html",
+        "video": {
+          "title": "いわて風土記 よみがえった金色堂",
+          "videoId": "oLW6UcKSzMk"
+        }
       },
       {
         "category": "craft",
         "title": "岩鑄鐵器館",
         "text": "盛岡市南仙北的岩鑄鐵器館可近距離看南部鐵器製造，留意澆鑄與漆着色工序。展示與賣店也能比較傳統及現代款式。",
         "sourceLabel": "岩鑄官方網站・岩鑄鐵器館",
-        "url": "https://iwachu.co.jp/pages/about-tekkikan"
+        "url": "https://iwachu.co.jp/pages/about-tekkikan",
+        "video": {
+          "title": "南部鉄器 岩鋳 Iwachu Casting Works  Nanbu Cast Ironware | 岩手･盛岡観光動画",
+          "videoId": "rUTGYkxb8is"
+        }
       },
       {
         "category": "season",
@@ -743,7 +955,11 @@
         "sourceLabel": "岩手縣觀光協會・いわての旅〈御在所園地〉",
         "url": "https://iwatetabi.jp/spots/5557/",
         "checkedOn": "2026-12-10",
-        "destination": true
+        "destination": true,
+        "video": {
+          "title": "【2025東北夏の旅】岩手八幡平 御在所湿原の青と緑と赤【2025.7.6撮影】",
+          "videoId": "pwsLsyqAIMI"
+        }
       },
       {
         "category": "castle",
@@ -752,7 +968,11 @@
         "sourceLabel": "岩手縣觀光協會・いわての旅〈盛岡城跡公園（岩手公園）〉",
         "url": "https://iwatetabi.jp/spots/5300/",
         "checkedOn": "2026-12-10",
-        "destination": true
+        "destination": true,
+        "video": {
+          "title": "盛岡城跡公園(盛岡市)",
+          "videoId": "TZuiWXLSL2Q"
+        }
       },
       {
         "category": "walk",
@@ -761,7 +981,11 @@
         "sourceLabel": "田野畑村官方觀光資訊〈北山崎（北山崎展望台）〉",
         "url": "https://www.vill.tanohata.iwate.jp/kankou/see/kitayamazaki.html",
         "checkedOn": "2026-12-10",
-        "destination": true
+        "destination": true,
+        "video": {
+          "title": "4K「北山崎」三陸海岸を代表する景勝地（岩手県） Kitayamazaki Observatory, Iwate Pref.",
+          "videoId": "I_fmt45s_ck"
+        }
       },
       {
         "category": "athlete",
@@ -787,6 +1011,10 @@
         "extraSource": {
           "sourceLabel": "盛岡市官方略歷",
           "url": "https://www.city.morioka.iwate.jp/kanko_sports_bunka/geijutsu/internet_bijutsukan/kennai/fukazawakouko/1003366.html"
+        },
+        "video": {
+          "title": "ぶっくまーく岩手　＃６４「深沢紅子野の花美術館」岩手県盛岡市【ミュージアム編】",
+          "videoId": "jbaa3MfbZxI"
         }
       },
       {
@@ -810,7 +1038,11 @@
         "url": "https://www.city.oshu.iwate.jp/ohtani/knowabout/9600.html",
         "checkedOn": "2026-12-10",
         "detail": "棒球",
-        "destination": true
+        "destination": true,
+        "video": {
+          "title": "大谷翔平選手の聖地を巡る！水沢江刺駅＆奥州市伝統産業会館【聖地巡礼 Part 1】Shohei Ohtani",
+          "videoId": "WIVWpOzxcak"
+        }
       }
     ]
   },
@@ -830,7 +1062,11 @@
         "title": "仙台七夕祭",
         "text": "仙台市中心商店街通常每年八月掛起大型七夕飾物。留意各店手工製作的和紙短冊與彩色吹流，沿拱廊慢慢欣賞。",
         "sourceLabel": "宮城縣觀光聯盟：仙台七夕與松島夏旅",
-        "url": "https://www.miyagi-kankou.or.jp/theme/detail.php?id=15782"
+        "url": "https://www.miyagi-kankou.or.jp/theme/detail.php?id=15782",
+        "video": {
+          "title": "【伊達武将隊】仙台七夕の歴史と賑わい　仙台市内各地で受け継がれてきた伝統と想【仙台・宮城にございん旅 特別編】",
+          "videoId": "yA7iNi8_90g"
+        }
       },
       {
         "category": "food",
@@ -844,21 +1080,33 @@
         "title": "松島海岸",
         "text": "到松島町海岸欣賞日本三景之一的松島，海灣散布著二百六十多座島嶼。可從松島棧橋乘遊覽船，近看島嶼與曲折海岸。",
         "sourceLabel": "宮城縣觀光聯盟：仙台七夕與松島夏旅",
-        "url": "https://www.miyagi-kankou.or.jp/theme/detail.php?id=15782"
+        "url": "https://www.miyagi-kankou.or.jp/theme/detail.php?id=15782",
+        "video": {
+          "title": "【８K】日本三景・松島の風を感じる島めぐり遊覧船",
+          "videoId": "lyv9YxH-O6I"
+        }
       },
       {
         "category": "castle",
         "title": "仙台城跡",
         "text": "仙台市青葉山的仙台城現為遺址，可看石垣與復建的脇櫓。在本丸跡的伊達政宗騎馬像旁，能俯瞰市區與太平洋。",
         "sourceLabel": "仙台觀光國際協會：仙台城跡",
-        "url": "https://www.sentabi.jp/spots/60"
+        "url": "https://www.sentabi.jp/spots/60",
+        "video": {
+          "title": "仙台城跡を散策してきました",
+          "videoId": "49ml0pp7opQ"
+        }
       },
       {
         "category": "craft",
         "title": "鳴子木芥子彩繪",
         "text": "到大崎市鳴子溫泉的菅原屋，體驗木芥子人偶彩繪，也可親手車削木製身體。工匠會替完成的人偶上保護蠟，體驗須預約。",
         "sourceLabel": "宮城縣官方觀光網：木芥子工坊體驗",
-        "url": "https://visitmiyagi.com/feature/kokeshi-doll-workshops/"
+        "url": "https://visitmiyagi.com/feature/kokeshi-doll-workshops/",
+        "video": {
+          "title": "伝統の鳴子こけし　児童が絵付けを体験　宮城・大崎市",
+          "videoId": "l40sbCmef8g"
+        }
       },
       {
         "category": "season",
@@ -867,7 +1115,11 @@
         "sourceLabel": "栗原市觀光物產協會｜伊豆沼・内沼",
         "url": "https://visit-kurihara.travel/spots/16",
         "checkedOn": "2026-12-10",
-        "destination": true
+        "destination": true,
+        "video": {
+          "title": "伊豆沼・内沼－朝のひととき その３－マガンの飛び立ち",
+          "videoId": "79ge434PkCo"
+        }
       },
       {
         "category": "history",
@@ -876,7 +1128,11 @@
         "sourceLabel": "登米市政府｜教育資料館",
         "url": "https://www.city.tome.miyagi.jp/kanko/tourism/see/rekishi/kyouikushiryokan.html",
         "checkedOn": "2026-12-10",
-        "destination": true
+        "destination": true,
+        "video": {
+          "title": "【おいでよ宮城】登米市｜教育資料館｜旧登米高等尋常小学校校舎",
+          "videoId": "_QDAfl7XGUM"
+        }
       },
       {
         "category": "walk",
@@ -885,7 +1141,11 @@
         "sourceLabel": "宮城縣觀光戰略課・宮城Olle官方網站｜気仙沼・唐桑コース",
         "url": "https://www.miyagiolle.jp/course/kesennuma/",
         "checkedOn": "2026-12-10",
-        "destination": true
+        "destination": true,
+        "video": {
+          "title": "宮城オルレ 気仙沼・唐桑コース　MIYAGI OLLE Kesennuma /Karakuwa Trail Course",
+          "videoId": "4sC8rbYpZ1M"
+        }
       },
       {
         "category": "athlete",
@@ -899,7 +1159,11 @@
           "sourceLabel": "荒川静香官方履歷",
           "url": "https://shizuka-arakawa.com/english/profile/"
         },
-        "destination": true
+        "destination": true,
+        "video": {
+          "title": "金メダリスト２人のモニュメントが地下鉄東西線「国際センター駅」前に！羽生結弦選手と荒川静香さんの手形もあり、フィギュアスケートファンにはたまらない場所です！【ハシュカリ#502 国際センター駅】",
+          "videoId": "hZhiD1FxlJY"
+        }
       },
       {
         "category": "people",
@@ -912,6 +1176,10 @@
         "extraSource": {
           "sourceLabel": "仙台市設施介紹",
           "url": "https://www.city.sendai.jp/sesakukoho/kurashi/shisetsu/kokyo/bunka/bunka-tenji/1518.html"
+        },
+        "video": {
+          "title": "荒城の月を作詞した「土井晩翠」の旧居「晩翠草堂」仙台市を訪れる。詩人、英文学者として有名です。",
+          "videoId": "vX-xZQ9ujzE"
         }
       },
       {
@@ -945,7 +1213,11 @@
         "title": "秋田竿燈祭",
         "text": "通常每年8月在秋田市竿燈大通舉行。夜間看表演者平衡掛滿燈籠的長竹竿，燈火形似稻穗，寄託祈求豐收的心意。",
         "sourceLabel": "秋田市觀光網站｜秋田竿燈祭",
-        "url": "https://www.akita-yulala.jp/en/festival/kanto-festival"
+        "url": "https://www.akita-yulala.jp/en/festival/kanto-festival",
+        "video": {
+          "title": "秋田竿燈まつり【KANTO】　ナレーション無し",
+          "videoId": "TFc0xZ3iVBQ"
+        }
       },
       {
         "category": "food",
@@ -959,21 +1231,33 @@
         "title": "男鹿生剝鬼館",
         "text": "男鹿市真山的生剝鬼館展示面具與服裝，並以影片介紹習俗。鄰接的男鹿真山傳承館有實演，可近距離認識當地傳統。",
         "sourceLabel": "秋田縣官方觀光網站｜生剝鬼館與男鹿真山傳承館",
-        "url": "https://akita-fun.jp/spots/17"
+        "url": "https://akita-fun.jp/spots/17",
+        "video": {
+          "title": "なまはげ館/男鹿真山伝承館(Namahage Museum/ Oga Shinzan Folklore Museum)",
+          "videoId": "xKtUN8Y_dfU"
+        }
       },
       {
         "category": "walk",
         "title": "角館武家屋敷通",
         "text": "在仙北市角館沿武家屋敷通散步，看看宅邸與櫻花樹。以防火空地分隔的武士內町與商人外町，仍保留昔日城下町格局。",
         "sourceLabel": "田澤湖・角館觀光協會｜武家屋敷通",
-        "url": "https://tazawako-kakunodate.com/spots/5996/"
+        "url": "https://tazawako-kakunodate.com/spots/5996/",
+        "video": {
+          "title": "角館武家屋敷通りライブ映像-Kakunodate Samurai District",
+          "videoId": "NqMCWu_4QLY"
+        }
       },
       {
         "category": "festival",
         "title": "大曲花火競技大會",
         "text": "通常每年8月在大仙市大曲的雄物川河畔舉行。全國花火師在此競技，除了各自作品，也可留意結合音樂與光影的大會花火。",
         "sourceLabel": "秋田縣官方觀光網站｜全國花火競技大會",
-        "url": "https://akita-fun.jp/spots/48"
+        "url": "https://akita-fun.jp/spots/48",
+        "video": {
+          "title": "94th Omagari Hanabi National Fireworks Competition",
+          "videoId": "X27QeudxKNQ"
+        }
       },
       {
         "category": "season",
@@ -982,7 +1266,11 @@
         "sourceLabel": "秋田縣觀光連盟・秋田縣官方觀光網站〈中島台・獅子ヶ鼻湿原〉",
         "url": "https://akita-fun.jp/spots/168",
         "checkedOn": "2026-12-10",
-        "destination": true
+        "destination": true,
+        "video": {
+          "title": "にかほ市観光PR動画2018⑤「中島台・獅子ヶ鼻湿原」",
+          "videoId": "_sN-HxsiY7s"
+        }
       },
       {
         "category": "craft",
@@ -991,7 +1279,11 @@
         "sourceLabel": "秋田縣觀光連盟・秋田縣官方觀光網站〈わっぱビルヂング（曲げわっぱ製作体験）〉",
         "url": "https://akita-fun.jp/spots/23",
         "checkedOn": "2026-12-10",
-        "destination": true
+        "destination": true,
+        "video": {
+          "title": "【伝統工芸品】職人さん直伝で曲げわっぱ製作体験！",
+          "videoId": "0ED5vpo7LDo"
+        }
       },
       {
         "category": "castle",
@@ -1000,7 +1292,11 @@
         "sourceLabel": "東北夢之櫻街道推進協議會〈No.72 Senshu Park〉",
         "url": "https://www.tohoku-sakurakaido.jp/en/sakuratourism/view/72",
         "checkedOn": "2026-12-10",
-        "destination": true
+        "destination": true,
+        "video": {
+          "title": "千秋公園（１）　久保田城 御隅櫓と桜",
+          "videoId": "O5aslmXHaqI"
+        }
       },
       {
         "category": "athlete",
@@ -1022,7 +1318,11 @@
         "sourceLabel": "秋田市立赤れんが郷土館：勝平得之記念館介紹",
         "url": "https://www.city.akita.lg.jp/kanko/kanrenshisetsu/1003617/1009785/1002320.html",
         "checkedOn": "2026-12-10",
-        "detail": "木版畫家"
+        "detail": "木版畫家",
+        "video": {
+          "title": "勝平得之をフカボル。",
+          "videoId": "d6ze_aT0lRI"
+        }
       },
       {
         "category": "mascot",
@@ -1044,7 +1344,11 @@
         "sourceLabel": "北海道・北東北繩文遺跡群世界遺產官方網站｜大湯環状列石",
         "url": "https://jomon-japan.jp/learn/jomon-sites/oyu",
         "destination": true,
-        "checkedOn": "2026-12-10"
+        "checkedOn": "2026-12-10",
+        "video": {
+          "title": "【FPV】大湯環状列石 Kazuno City, UNESCO World Cultural Heritage \" \"Oyu Stone Circles FPV introduction.",
+          "videoId": "umCj771Z-Dc"
+        }
       }
     ]
   },
@@ -1064,28 +1368,44 @@
         "title": "山形花笠祭",
         "text": "通常每年八月在山形市中心舉行，舞者手持紅花裝飾的花笠巡遊。沿七日町通至文翔館前，可留意不同流派的轉笠舞姿。",
         "sourceLabel": "山形縣官方觀光網｜山形花笠祭",
-        "url": "https://yamagatakanko.com/festivals/detail_2955.html"
+        "url": "https://yamagatakanko.com/festivals/detail_2955.html",
+        "video": {
+          "title": "「山形花笠まつり」開幕、掛け声響き渡る",
+          "videoId": "M7wTyfIKHR0"
+        }
       },
       {
         "category": "season",
         "title": "藏王樹冰",
         "text": "冬季到山形市藏王地藏岳一帶，乘藏王纜車轉往地藏山頂站，看冰雪覆滿針葉樹的樹冰群。景觀會隨氣象條件變化。",
         "sourceLabel": "山形縣官方觀光網｜藏王樹冰",
-        "url": "https://yamagatakanko.com/attractions/detail_2721.html"
+        "url": "https://yamagatakanko.com/attractions/detail_2721.html",
+        "video": {
+          "title": "【4K空撮】02蔵王ロープウェイ地蔵山頂駅からみる樹氷群〈やまがた景観物語〉",
+          "videoId": "RcETmPI7l0M"
+        }
       },
       {
         "category": "food",
         "title": "日本第一芋煮會",
         "text": "通常每年九月在山形市馬見崎川河岸舉行，可品嘗秋季鄉土料理芋煮。現場用超過六米的大鍋配合重型機械烹煮。",
         "sourceLabel": "山形縣官方觀光網｜日本第一芋煮會節",
-        "url": "https://yamagatakanko.com/festivals/detail_2957.html"
+        "url": "https://yamagatakanko.com/festivals/detail_2957.html",
+        "video": {
+          "title": "【3万人分イッキ調理】重機ですくう！日本一の芋煮会フェスティバル　直径6.5メートルの大鍋で豪快に名物を提供（山形市）",
+          "videoId": "5nnt2IY5tec"
+        }
       },
       {
         "category": "history",
         "title": "山寺立石寺",
         "text": "到山形市山寺立石寺，沿石階參拜松尾芭蕉留下蟬聲名句的古寺。五大堂可俯瞰山間田園，往奧之院共有一千零十五級石階。",
         "sourceLabel": "山形縣官方觀光網｜山寺寶珠山立石寺",
-        "url": "https://yamagatakanko.com/attractions/detail_2352.html"
+        "url": "https://yamagatakanko.com/attractions/detail_2352.html",
+        "video": {
+          "title": "【旅】立石寺（山寺）五大堂までのルート紹介～1,015段の石段を上ると大絶景～",
+          "videoId": "QOfBwY26sQo"
+        }
       },
       {
         "category": "craft",
@@ -1094,7 +1414,11 @@
         "sourceLabel": "七右エ門窯官方網站〈陶芸教室〉",
         "url": "https://sitiemon.com/pottery/",
         "checkedOn": "2026-12-10",
-        "destination": true
+        "destination": true,
+        "video": {
+          "title": "【七右エ門窯】継承200年！伝統技術で陶芸体験！！【いぎなり東北産】",
+          "videoId": "C5m0EJyXTlk"
+        }
       },
       {
         "category": "castle",
@@ -1103,7 +1427,11 @@
         "sourceLabel": "山形市政府〈霞城公園（国指定史跡山形城跡）について〉",
         "url": "https://www.city.yamagata-yamagata.lg.jp/kurashi/koen/1006541/1006545/1015528.html",
         "checkedOn": "2026-12-10",
-        "destination": true
+        "destination": true,
+        "video": {
+          "title": "Yamagata Castle - Nationally Designated Historic Site",
+          "videoId": "ZL7zv5tG8vc"
+        }
       },
       {
         "category": "walk",
@@ -1112,7 +1440,11 @@
         "sourceLabel": "銀山溫泉官方網站〈散策〉",
         "url": "https://www.ginzanonsen.jp/ginzan/walk.html",
         "checkedOn": "2026-12-10",
-        "destination": true
+        "destination": true,
+        "video": {
+          "title": "11しろがね橋から見る銀山温泉街の大正ロマン〈やまがた景観物語〉",
+          "videoId": "vS10Rnyp30o"
+        }
       },
       {
         "category": "athlete",
@@ -1138,6 +1470,10 @@
         "extraSource": {
           "sourceLabel": "延伸閱讀・mokichi.or.jp",
           "url": "https://www.mokichi.or.jp/about-mokichi/rough-anniversary/"
+        },
+        "video": {
+          "title": "斎藤茂吉記念館 / Saito Mokichi Memorial Museum",
+          "videoId": "TE_ZP8dsmUE"
         }
       },
       {
@@ -1171,7 +1507,11 @@
         "title": "相馬野馬追",
         "text": "通常每年五月底舉行，主會場在南相馬市雲雀ヶ原祭場地。看甲冑騎馬武者競馬，並爭奪從空中落下的神旗。",
         "sourceLabel": "南相馬市相馬野馬追指南",
-        "url": "https://www.city.minamisoma.lg.jp/tourist/events/nomaoi/index.html"
+        "url": "https://www.city.minamisoma.lg.jp/tourist/events/nomaoi/index.html",
+        "video": {
+          "title": "【4K】相馬野馬追2025｜公式PV｜2025年は5月24日〜26日開催！",
+          "videoId": "P7ulKaL3D6k"
+        }
       },
       {
         "category": "food",
@@ -1185,14 +1525,22 @@
         "title": "鶴城紅瓦天守",
         "text": "會津若松市鶴城的天守於一九六五年重建，並換回幕末樣式的紅瓦。館內介紹會津歷史，頂層可眺望城下町。",
         "sourceLabel": "會津若松觀光局鶴城天守指南",
-        "url": "https://www.tsurugajo.com/tsurugajo/tensyukaku/"
+        "url": "https://www.tsurugajo.com/tsurugajo/tensyukaku/",
+        "video": {
+          "title": "リニューアルした鶴ヶ城に市長と行ってみた",
+          "videoId": "06CgV6vtRag"
+        }
       },
       {
         "category": "craft",
         "title": "土湯木芥子",
         "text": "到福島市土湯溫泉看木芥子，辨認頭頂黑色蛇眼圈紋與紅色髮飾。溫泉街亦可體驗彩繪，沿途有足湯可歇腳。",
         "sourceLabel": "福島縣觀光物產交流協會初訪指南",
-        "url": "https://www.tif.ne.jp/jp/welcome.html"
+        "url": "https://www.tif.ne.jp/jp/welcome.html",
+        "video": {
+          "title": "【伝統こけし工人】福島県土湯こけし渡辺忠雄『伝承 DENSHO 』",
+          "videoId": "kkKsItg-fFc"
+        }
       },
       {
         "category": "season",
@@ -1201,7 +1549,11 @@
         "sourceLabel": "福島市觀光會議協會・花見山公園",
         "url": "https://www.f-kankou.jp/spot/nature/1660",
         "checkedOn": "2026-12-10",
-        "destination": true
+        "destination": true,
+        "video": {
+          "title": "【東北屈指の桜の名所】花見山公園2022！絶対行きたいふくしま花廻廊スポット",
+          "videoId": "ch2hg_AmS3o"
+        }
       },
       {
         "category": "history",
@@ -1210,7 +1562,11 @@
         "sourceLabel": "白河市政府・ここからみちのく「白河関跡」（国指定史跡）",
         "url": "https://www.city.shirakawa.fukushima.jp/page/page001743.html",
         "checkedOn": "2026-12-10",
-        "destination": true
+        "destination": true,
+        "video": {
+          "title": "【白河市観光パンフレット動画】白河関跡",
+          "videoId": "bVQPTyvaAJA"
+        }
       },
       {
         "category": "walk",
@@ -1219,7 +1575,11 @@
         "sourceLabel": "裏磐梯觀光協會・五色沼湖沼群（五色沼自然探勝路）",
         "url": "https://www.urabandai-inf.com/?page_id=141",
         "checkedOn": "2026-12-10",
-        "destination": true
+        "destination": true,
+        "video": {
+          "title": "五色沼自然探勝路を散策！初夏の裏磐梯高原の散策",
+          "videoId": "yER0aXvSss8"
+        }
       },
       {
         "category": "athlete",
@@ -1245,6 +1605,10 @@
         "extraSource": {
           "sourceLabel": "こおりやま文学の森資料館",
           "url": "https://www.bunka-manabi.or.jp/bungakunomori/event/exhibition/000265.html"
+        },
+        "video": {
+          "title": "【朗読】宮本百合子「貧しき人々の群」（青空文庫）【字幕付】",
+          "videoId": "6utfRBskH2k"
         }
       },
       {
@@ -1278,7 +1642,11 @@
         "title": "國營常陸海濱公園",
         "text": "到常陸那珂市的國營常陸海濱公園，春季看粉蝶花，秋季則有掃帚草與波斯菊。園內另有摩天輪與野餐空間。",
         "sourceLabel": "國營常陸海濱公園・官方介紹",
-        "url": "https://www.hitachikaihin.jp/foreign-language/en/en.html"
+        "url": "https://www.hitachikaihin.jp/foreign-language/en/en.html",
+        "video": {
+          "title": "U字工事の旅！発見#342　国営ひたち海浜公園　～茨城県・ひたちなか市～",
+          "videoId": "DgaTnOhC4JY"
+        }
       },
       {
         "category": "food",
@@ -1292,21 +1660,33 @@
         "title": "水戶梅祭",
         "text": "水戶市偕樂園與弘道館通常每年2月中旬至3月中旬舉辦梅祭。偕樂園約百個品種的梅花依早、中、晚花期接續綻放。",
         "sourceLabel": "水戶觀光會議協會・水戶梅祭",
-        "url": "https://visitmito.jp/en/season/ume-festival-in-mito/"
+        "url": "https://visitmito.jp/en/season/ume-festival-in-mito/",
+        "video": {
+          "title": "偕楽園で梅まつり始まる…水戸",
+          "videoId": "Vw8-5Nu9DF8"
+        }
       },
       {
         "category": "walk",
         "title": "袋田瀑布",
         "text": "到大子町袋田瀑布，可經觀瀑隧道欣賞高120米的瀑布。秋季看溪谷紅葉，也可沿吊橋後的登山路走向上游生瀨瀑布。",
         "sourceLabel": "大子町・袋田瀑布與生瀨瀑布",
-        "url": "https://www.town.daigo.ibaraki.jp/page/page001474.html"
+        "url": "https://www.town.daigo.ibaraki.jp/page/page001474.html",
+        "video": {
+          "title": "【絶景茨城】袋田の滝（紅葉）｜VISIT IBARAKI,JAPAN",
+          "videoId": "zkKthOyfzmI"
+        }
       },
       {
         "category": "craft",
         "title": "笠間工藝之丘",
         "text": "笠間市的笠間工藝之丘設有陶藝常設展與人間國寶作品展示室，也可參加笠間燒創作體驗，從器物認識當地陶藝。",
         "sourceLabel": "茨城縣影視委員會・笠間工藝之丘",
-        "url": "https://www.ibarakiguide.jp/ibaraki-fc/location.php?mode=detail&code=186&page=52"
+        "url": "https://www.ibarakiguide.jp/ibaraki-fc/location.php?mode=detail&code=186&page=52",
+        "video": {
+          "title": "笠間工芸の丘　プロモーションビデオ　ロングバージョン",
+          "videoId": "ZlD_8sgLMOs"
+        }
       },
       {
         "category": "castle",
@@ -1315,7 +1695,11 @@
         "sourceLabel": "茨城縣政府・觀光いばらき〈弘道館〉",
         "url": "https://www.ibarakiguide.jp/spot.php?mode=detail&code=648",
         "checkedOn": "2026-12-10",
-        "destination": true
+        "destination": true,
+        "video": {
+          "title": "【絶景茨城／日本遺産】弘道館［4K］茨城県水戸市｜VISIT IBARAKI, JAPAN",
+          "videoId": "vLj8v1vAsjo"
+        }
       },
       {
         "category": "history",
@@ -1324,7 +1708,11 @@
         "sourceLabel": "鹿島神宮〈境内案内〉",
         "url": "https://kashimajingu.jp/guidance/%e5%a2%83%e5%86%85%e6%a1%88%e5%86%85/",
         "checkedOn": "2026-12-10",
-        "destination": true
+        "destination": true,
+        "video": {
+          "title": "【鹿島神宮】厳粛な森の先に奥宮、地震抑える要石、神秘的な御手洗池【夏休みSPハスラー茨城横断】",
+          "videoId": "chomV-TECYQ"
+        }
       },
       {
         "category": "walk",
@@ -1333,7 +1721,11 @@
         "sourceLabel": "櫻川市觀光協會〈真壁の町並み〉",
         "url": "https://www.kankou-sakuragawa.jp/page/page000141.html",
         "checkedOn": "2026-12-10",
-        "destination": true
+        "destination": true,
+        "video": {
+          "title": "真壁のまち歩き",
+          "videoId": "-uBBcs-Z9nE"
+        }
       },
       {
         "category": "athlete",
@@ -1351,7 +1743,11 @@
         "sourceLabel": "常總市官方網站｜地域交流中心館內案內",
         "url": "https://www.city.joso.lg.jp/kurashi_gyousei/kurashi/shisetsu_koukyou/facility/tiikikoryu/koryucenter_6f.html",
         "checkedOn": "2026-12-10",
-        "detail": "歌人、小說家"
+        "detail": "歌人、小說家",
+        "video": {
+          "title": "茨城県映画『長塚節 その生涯と作品』（1956年（昭和31年度）制作）",
+          "videoId": "2SwwOGIpBUI"
+        }
       },
       {
         "category": "mascot",
@@ -1391,21 +1787,33 @@
         "title": "益子陶器市",
         "text": "益子町通常在春季黃金週及十一月三日前後舉辦陶器市。攤位有日用杯盤與花器，也能直接與陶藝家交談。",
         "sourceLabel": "益子町政府・益子陶器市",
-        "url": "https://www.town.mashiko.lg.jp/sp/page/page000110.html"
+        "url": "https://www.town.mashiko.lg.jp/sp/page/page000110.html",
+        "video": {
+          "title": "【益子陶器市2025🍂】器と人が織りなす秋の景色。日本最大級の芸術と器のお祭りを巡る｜益子｜陶器｜作家｜食べ歩き｜隠れ家｜mashiko｜pottery fair｜",
+          "videoId": "h_AYXvnsqIg"
+        }
       },
       {
         "category": "festival",
         "title": "鹿沼秋祭",
         "text": "秋季在鹿沼市今宮神社及周邊街區，看雕刻山車巡行。傍晚山車亮起提燈，並有稱為「ぶっつけ」的祭樂競演。",
         "sourceLabel": "鹿沼市觀光協會・鹿沼秋祭",
-        "url": "https://kanuma-kanko.jp/purpose/%E9%B9%BF%E6%B2%BC%E7%A7%8B%E3%81%BE%E3%81%A4%E3%82%8A/"
+        "url": "https://kanuma-kanko.jp/purpose/%E9%B9%BF%E6%B2%BC%E7%A7%8B%E3%81%BE%E3%81%A4%E3%82%8A/",
+        "video": {
+          "title": "鹿沼秋まつりPV",
+          "videoId": "ysD193fLIjE"
+        }
       },
       {
         "category": "season",
         "title": "足利花卉公園藤花",
         "text": "足利市的足利花卉公園，藤花通常於四月中旬至五月中旬開放。大藤棚與八十米白藤隧道是賞花重點。",
         "sourceLabel": "足利花卉公園・藤花物語",
-        "url": "https://www.ashikaga.co.jp/season/season03.html"
+        "url": "https://www.ashikaga.co.jp/season/season03.html",
+        "video": {
+          "title": "130506大藤・白藤のトンネル・きばな藤のトンネル",
+          "videoId": "j2jwJpz-AUw"
+        }
       },
       {
         "category": "castle",
@@ -1414,7 +1822,11 @@
         "sourceLabel": "那須烏山市觀光協會｜烏山城跡（國指定史跡）",
         "url": "https://www.nasukarasuyama.com/watch/%E7%83%8F%E5%B1%B1%E5%9F%8E%E8%B7%A1/",
         "checkedOn": "2026-12-10",
-        "destination": true
+        "destination": true,
+        "video": {
+          "title": "【烏山城跡　解説③】車橋跡",
+          "videoId": "6n8O26czmxw"
+        }
       },
       {
         "category": "history",
@@ -1423,7 +1835,11 @@
         "sourceLabel": "宇都宮觀光會議協會・宇都宮觀光導航｜大谷資料館",
         "url": "https://www.utsunomiya-cvb.org/spot/detail_10001.html",
         "checkedOn": "2026-12-10",
-        "destination": true
+        "destination": true,
+        "video": {
+          "title": "大谷資料館（宇都宮市大谷石文化推進協議会）",
+          "videoId": "v2heX_qClok"
+        }
       },
       {
         "category": "walk",
@@ -1432,7 +1848,11 @@
         "sourceLabel": "栃木市觀光協會｜藏之街散策地圖（kura_nonbiri）",
         "url": "https://www.tochigi-kankou.or.jp/assets/data/kura_nonbiri.pdf",
         "checkedOn": "2026-12-10",
-        "destination": true
+        "destination": true,
+        "video": {
+          "title": "【てくてくさんぽ】栃木 巴波川沿いの蔵の町並み、商都の賑わい〈横山郷土館、岡田記念館、日光例幣使街道〉Walk around Tochigi,TOCHIGI JAPAN",
+          "videoId": "g4RumY9iLHE"
+        }
       },
       {
         "category": "athlete",
@@ -1445,6 +1865,10 @@
         "extraSource": {
           "sourceLabel": "大田原市官方市報",
           "url": "https://www.city.ohtawara.tochigi.jp/docs/2018022800018/file_contents/NO-1248_26.pdf"
+        },
+        "video": {
+          "title": "20180115定例記者会見",
+          "videoId": "O7NK6jIj064"
         }
       },
       {
@@ -1458,6 +1882,10 @@
         "extraSource": {
           "sourceLabel": "栃木縣政府：吉屋信子人物介紹",
           "url": "https://www.pref.tochigi.lg.jp/c05/intro/tochigiken/hakken/jinbutsu2_10.html"
+        },
+        "video": {
+          "title": "【栃木ディープ旅行】殺生石や戦争博物館や仮面博物館に行きモンゴルのゲルに泊まる栃木旅【vlog】",
+          "videoId": "oMCXnLWbkzk"
         }
       },
       {
@@ -1491,7 +1919,11 @@
         "title": "草津湯畑",
         "text": "到草津町溫泉街中心的湯畑，看大量泉水湧出。沿周邊旅館街散步，再到御座之湯或大滝乃湯泡公共溫泉。",
         "sourceLabel": "群馬縣官方觀光指南｜草津溫泉",
-        "url": "https://www.visit-gunma.jp/en/spots/kusatsu-onsen/"
+        "url": "https://www.visit-gunma.jp/en/spots/kusatsu-onsen/",
+        "video": {
+          "title": "Yubatake -Symbol of KusatsuOnsen- 　湯畑",
+          "videoId": "CjOCF9EhjEM"
+        }
       },
       {
         "category": "food",
@@ -1505,14 +1937,22 @@
         "title": "富岡製糸場",
         "text": "在富岡市參觀1872年創立的製絲工廠，如今是世界遺產。留意紅磚建築，認識日本明治時期的製絲現代化。",
         "sourceLabel": "群馬縣官方觀光指南｜富岡製糸場",
-        "url": "https://www.visit-gunma.jp/en/spots/tomioka-silk-mill/"
+        "url": "https://www.visit-gunma.jp/en/spots/tomioka-silk-mill/",
+        "video": {
+          "title": "２分で見学！富岡製糸場　世界遺産登録から10年",
+          "videoId": "MBNFsWWH5XQ"
+        }
       },
       {
         "category": "festival",
         "title": "高崎祭大花火大會",
         "text": "高崎市烏川和田橋上游河岸是花火施放地點。2026年8月的官方介紹以短時間密集施放約一萬五千發為特色。",
         "sourceLabel": "高崎祭官方網站｜大花火大會",
-        "url": "https://www.takasaki-matsuri.jp/oohanabi_taikai/"
+        "url": "https://www.takasaki-matsuri.jp/oohanabi_taikai/",
+        "video": {
+          "title": "LIVE｜【第52回 高崎大花火大会】　群馬県高崎市/烏川和田橋上流河川敷",
+          "videoId": "hMcv7BIQB_A"
+        }
       },
       {
         "category": "craft",
@@ -1528,7 +1968,11 @@
         "sourceLabel": "群馬縣官方觀光指南｜Fukiware no Taki Falls",
         "url": "https://www.visit-gunma.jp/en/spots/fukiware-no-taki-falls/",
         "checkedOn": "2026-12-10",
-        "destination": true
+        "destination": true,
+        "video": {
+          "title": "Fukiware no taki Falls, Gunma | One Minute Japan Travel Guide",
+          "videoId": "L1B1EUs42Dc"
+        }
       },
       {
         "category": "castle",
@@ -1537,7 +1981,11 @@
         "sourceLabel": "群馬縣、群馬縣觀光物產國際協會｜國指定史跡「岩櫃城跡」",
         "url": "https://gunma-kanko.jp/spots/37",
         "checkedOn": "2026-12-10",
-        "destination": true
+        "destination": true,
+        "video": {
+          "title": "名勝「吾妻峡」と国史跡「岩櫃城跡」、岩櫃山の動画",
+          "videoId": "qqd3Agfp8gs"
+        }
       },
       {
         "category": "walk",
@@ -1546,7 +1994,11 @@
         "sourceLabel": "桐生市政府｜桐生新町傳統建造物群保存地區概要",
         "url": "https://www.city.kiryu.lg.jp/kankou/spot/denken/about/1003081.html",
         "checkedOn": "2026-12-10",
-        "destination": true
+        "destination": true,
+        "video": {
+          "title": "【つながる３５市町村】ノスタルジックな街並み　桐生新町重伝建地区の魅力＝桐生市＝(26/05/05)",
+          "videoId": "1Drp6EgTPt8"
+        }
       },
       {
         "category": "athlete",
@@ -1559,6 +2011,10 @@
         "extraSource": {
           "sourceLabel": "延伸閱讀・jsl-women.com",
           "url": "https://jsl-women.com/softball2022/wowcollection/y_ueno.html"
+        },
+        "video": {
+          "title": "金メダルの記憶を刻む、黄金のポスト（東京オリンピック金メダル記念のポスト・高崎駅西口1F）2026.3.17",
+          "videoId": "xoqHp0TeVnM"
         }
       },
       {
@@ -1572,6 +2028,10 @@
         "extraSource": {
           "sourceLabel": "延伸閱讀・city.midori.gunma.jp",
           "url": "https://www.city.midori.gunma.jp/tomihiro/1004717/1003446.html"
+        },
+        "video": {
+          "title": "「館内散歩」",
+          "videoId": "mutTcGX1vn0"
         }
       },
       {
@@ -1605,14 +2065,22 @@
         "title": "秩父夜祭",
         "text": "秩父市的秩父神社及市街通常每年12月舉行夜祭。六座華麗山車巡行，留意團子坂拉車上坡與冬夜花火。",
         "sourceLabel": "埼玉縣物產觀光協會：秩父夜祭",
-        "url": "https://chocotabi-saitama.jp/spot/159300/"
+        "url": "https://chocotabi-saitama.jp/spot/159300/",
+        "video": {
+          "title": "秩父夜祭LIVE2026！団子坂曳きあげや4千発の花火に秩父市観光大使のアキラ100％さんご出演などライブでたっぷりお送りします！！",
+          "videoId": "61rkuaLrj3I"
+        }
       },
       {
         "category": "craft",
         "title": "大宮盆栽美術館",
         "text": "到埼玉市大宮盆栽美術館，近看盆栽樹形與日式座敷的陳設方式；二樓露台可俯瞰盆栽庭園的整體布局。",
         "sourceLabel": "埼玉市觀光國際協會：大宮盆栽美術館詳介",
-        "url": "https://www.stib.jp/saitamacity-visitorsguide/spots/learnmore_omiyabonsaiartmuseum/"
+        "url": "https://www.stib.jp/saitamacity-visitorsguide/spots/learnmore_omiyabonsaiartmuseum/",
+        "video": {
+          "title": "さいたま市大宮盆栽美術館｜世界初の公立盆栽美術館で名品を鑑賞！ 四季の庭園をゆっくり散策【埼玉県・さいたま市】",
+          "videoId": "pXTa9IpKZn4"
+        }
       },
       {
         "category": "food",
@@ -1626,14 +2094,22 @@
         "title": "川越城本丸御殿",
         "text": "川越市保留1848年興建的本丸御殿部分建築，並非天守。入內可看主座敷與家老居室，了解藩政時期的空間配置。",
         "sourceLabel": "埼玉市觀光國際協會：三市周遊指南",
-        "url": "https://visitsaitamacity.jp/features/22"
+        "url": "https://visitsaitamacity.jp/features/22",
+        "video": {
+          "title": "川越城本丸御殿【川越市】",
+          "videoId": "4xmMaZdCP0k"
+        }
       },
       {
         "category": "walk",
         "title": "長瀞岩疊",
         "text": "長瀞町的岩疊距長瀞站步行約五分鐘，可沿荒川欣賞岩石地景。秋季看溪谷紅葉，也可乘船從河上觀看兩岸景色。",
         "sourceLabel": "埼玉縣物產觀光協會：長瀞溪谷與岩疊",
-        "url": "https://chocotabi-saitama.jp/spot/34447/"
+        "url": "https://chocotabi-saitama.jp/spot/34447/",
+        "video": {
+          "title": "[環境音​] 荒川の音 埼玉県秩父郡長瀞町 [EMOCAL/エモーカル] #環境音 #ASMR  川の音、リラックス、癒し、作業用",
+          "videoId": "xViOrPW7NYs"
+        }
       },
       {
         "category": "season",
@@ -1642,7 +2118,11 @@
         "sourceLabel": "埼玉縣物產觀光協會・埼玉觀光情報〈巾着田曼珠沙華公園〉",
         "url": "https://saitama-supportdesk.com/ja/spots/post-22221/",
         "checkedOn": "2026-12-10",
-        "destination": true
+        "destination": true,
+        "video": {
+          "title": "巾着田曼珠沙華公園",
+          "videoId": "B4bdk399CMw"
+        }
       },
       {
         "category": "history",
@@ -1651,7 +2131,11 @@
         "sourceLabel": "埼玉縣物產觀光協會〈所沢航空記念公園：芝生広場〉",
         "url": "https://chocotabi-saitama.jp/business/location/509/",
         "checkedOn": "2026-12-10",
-        "destination": true
+        "destination": true,
+        "video": {
+          "title": "所沢航空記念公園　紹介動画",
+          "videoId": "gtGPQ8VYEJo"
+        }
       },
       {
         "category": "castle",
@@ -1660,7 +2144,11 @@
         "sourceLabel": "行田市觀光協會〈埼玉古墳群（国指定特別史跡）〉",
         "url": "https://www.gyoda-kankoukyoukai.jp/spot/671",
         "checkedOn": "2026-12-10",
-        "destination": true
+        "destination": true,
+        "video": {
+          "title": "【公式】さきたま空中ガイドツアー「VR埼玉古墳群」　Sakitama Aerial Guided Tour: VR Sakitama Burial Mounds",
+          "videoId": "9o_HioYZEkc"
+        }
       },
       {
         "category": "craft",
@@ -1669,7 +2157,11 @@
         "sourceLabel": "小川町政府〈小川町和紙体験学習センター〉",
         "url": "https://www.town.ogawa.saitama.jp/gyosei/sosiki/11/15/2/67.html",
         "checkedOn": "2026-12-10",
-        "destination": true
+        "destination": true,
+        "video": {
+          "title": "小川町和紙体験（埼玉県）世界にひとつの和紙が作れちゃう！三兄弟が紙すき初体験♪",
+          "videoId": "lmK7yHgQkZw"
+        }
       },
       {
         "category": "athlete",
@@ -1682,6 +2174,10 @@
         "extraSource": {
           "sourceLabel": "寄居町：新井千鶴引退公告",
           "url": "https://www.town.yorii.saitama.jp/soshiki/22/araitizuru-townmayorcomment.html"
+        },
+        "video": {
+          "title": "【柔道チャンネル】東京五輪（柔道）金メダリスト・新井千鶴｜YouTube動画",
+          "videoId": "l-z7DwsOr2s"
         }
       },
       {
@@ -1691,7 +2187,11 @@
         "sourceLabel": "熊谷市：熊谷市立荻野吟子記念館",
         "url": "https://www.city.kumagaya.lg.jp/shisetsu/bunka/oginoginkokinenkan2.html",
         "checkedOn": "2026-12-10",
-        "detail": "醫師、歷史人物"
+        "detail": "醫師、歷史人物",
+        "video": {
+          "title": "日本の女医第1号荻野吟子の生涯2-3",
+          "videoId": "0unc9MrPhZQ"
+        }
       },
       {
         "category": "mascot",
@@ -1724,7 +2224,11 @@
         "title": "佐原大祭",
         "text": "香取市佐原通常每年七月及十月舉行大祭。掛有大型人偶與精緻木雕的山車穿行老街，伴隨佐原囃子的樂聲。",
         "sourceLabel": "香取市・佐原大祭",
-        "url": "https://www.city.katori.lg.jp/sightseeing/matsuri/"
+        "url": "https://www.city.katori.lg.jp/sightseeing/matsuri/",
+        "video": {
+          "title": "公式【佐原の大祭 秋祭り】大迫力！大人形山車１３台が勢ぞろい＜千葉＞",
+          "videoId": "bQzKdhVAKkM"
+        }
       },
       {
         "category": "food",
@@ -1738,7 +2242,11 @@
         "title": "鋸山採石遺跡",
         "text": "從富津市金谷出發登鋸山，可沿步道近看昔日採石留下的垂直岩壁。東京灣展望台能俯瞰海岸，山上亦有日本寺石佛。",
         "sourceLabel": "千葉縣觀光物產協會・鋸山步道指南",
-        "url": "https://www.visitchiba.jp/things/mt-nokogiri-hiking-trail-guide/"
+        "url": "https://www.visitchiba.jp/things/mt-nokogiri-hiking-trail-guide/",
+        "video": {
+          "title": "【鋸山】“地獄のぞき”と石切場を歩く絶景観光ハイク！初心者も安心のゆったり低山コース【千葉】",
+          "videoId": "Q4JQSCSxBew"
+        }
       },
       {
         "category": "season",
@@ -1747,7 +2255,11 @@
         "sourceLabel": "千葉縣觀光物產協會・ちば觀光ナビ〈長谷山 本土寺〉",
         "url": "https://maruchiba.jp/spot/detail_10041.html",
         "checkedOn": "2026-12-10",
-        "destination": true
+        "destination": true,
+        "video": {
+          "title": "松戸市長谷山本土寺2023 06 18",
+          "videoId": "FaY1cfMa_B8"
+        }
       },
       {
         "category": "craft",
@@ -1756,7 +2268,11 @@
         "sourceLabel": "千葉縣觀光物產協會・Visit Chiba〈Boso no Mura | Travel to a day in the life of Japan’s past〉",
         "url": "https://www.visitchiba.jp/things/boso-no-mura/",
         "checkedOn": "2026-12-10",
-        "destination": true
+        "destination": true,
+        "video": {
+          "title": "小さな和ろうそく作り",
+          "videoId": "4AJlb7abpvo"
+        }
       },
       {
         "category": "castle",
@@ -1765,7 +2281,11 @@
         "sourceLabel": "千葉縣觀光物產協會・ちば觀光ナビ〈城山公園（館山城）〉",
         "url": "https://maruchiba.jp/spot/detail_10428.html",
         "checkedOn": "2026-12-10",
-        "destination": true
+        "destination": true,
+        "video": {
+          "title": "館山城・城山公園",
+          "videoId": "vkeTOKUOuDs"
+        }
       },
       {
         "category": "history",
@@ -1774,7 +2294,11 @@
         "sourceLabel": "千葉縣觀光物產協會・ちば觀光ナビ〈千葉市立加曽利貝塚博物館〔千葉市〕〉",
         "url": "https://maruchiba.jp/spot/detail_10101.html",
         "checkedOn": "2026-12-10",
-        "destination": true
+        "destination": true,
+        "video": {
+          "title": "【3D-360°】千葉市立加曽利貝塚博物館 ｜ 千葉県千葉市　文化施設",
+          "videoId": "-2kpG_f-at0"
+        }
       },
       {
         "category": "athlete",
@@ -1800,6 +2324,10 @@
         "extraSource": {
           "sourceLabel": "現代俳句協會",
           "url": "https://gendaihaiku.gr.jp/page-20141/"
+        },
+        "video": {
+          "title": "鈴木真砂女",
+          "videoId": "FGlZr3g6Bv8"
         }
       },
       {
@@ -1833,35 +2361,55 @@
         "title": "淺草三社祭",
         "text": "台東區淺草神社的三社祭自江戶時代延續至今，可感受下町祭典氣氛。2026年一屆於5月15至17日舉行。",
         "sourceLabel": "東京觀光財團：三社祭",
-        "url": "https://www.gotokyo.org/en/spot/ev030/index.html"
+        "url": "https://www.gotokyo.org/en/spot/ev030/index.html",
+        "video": {
+          "title": "令和8年 浅草神社例大祭 三社祭",
+          "videoId": "JmGPsdiM3Z0"
+        }
       },
       {
         "category": "food",
         "title": "月島文字燒街",
         "text": "中央區月島的文字燒街聚集專門店，可在桌上鐵板親手烹調。麵糊配高麗菜與海鮮等材料，用小鏟品嚐東京地方滋味。",
         "sourceLabel": "東京觀光財團：月島文字燒街",
-        "url": "https://www.gotokyo.org/en/spot/85/index.html"
+        "url": "https://www.gotokyo.org/en/spot/85/index.html",
+        "video": {
+          "title": "【4K】 Tokyo Walk | Tsukishima | Monjya Street | 月島もんじゃストリート | もんじゃの店が沢山 月島の下町風景",
+          "videoId": "7yaBLMH5TYY"
+        }
       },
       {
         "category": "history",
         "title": "濱離宮恩賜庭園",
         "text": "中央區濱離宮曾是德川將軍家的庭園，池水連通東京灣，隨潮汐漲退。可沿池散步，到中島茶屋喝抹茶。",
         "sourceLabel": "東京觀光財團：濱離宮恩賜庭園",
-        "url": "https://www.gotokyo.org/en/spot/20/index.html"
+        "url": "https://www.gotokyo.org/en/spot/20/index.html",
+        "video": {
+          "title": "おうちで楽しめる！浜離宮恩賜庭園の花の見所～総集編～",
+          "videoId": "fUlHVhqb6C4"
+        }
       },
       {
         "category": "people",
         "title": "葛飾北齋的畫室",
         "text": "墨田北齋美術館的常設展用原尺寸複製畫介紹葛飾北齋。看過浮世繪後，可走到畫室模型前，找出北齋和女兒一起工作的身影。",
         "sourceLabel": "日本政府觀光局・墨田北齋美術館",
-        "url": "https://www.japan.travel/en/spot/1689/"
+        "url": "https://www.japan.travel/en/spot/1689/",
+        "video": {
+          "title": "The Sumida Hokusai Museum PV 2020 60s ver.（すみだ北斎美術館PV 2020 60秒ver.）",
+          "videoId": "wJfxTqlYBfE"
+        }
       },
       {
         "category": "walk",
         "title": "高尾山步道",
         "text": "八王子市高尾山有難度不同的步道，也可搭纜車到半山再步行。途中參訪藥王院，留意寺內長鼻紅臉的天狗像。",
         "sourceLabel": "東京觀光財團：高尾山及周邊指南",
-        "url": "https://www.gotokyo.org/en/destinations/outlying-area/mt-takao-and-around/index.html"
+        "url": "https://www.gotokyo.org/en/destinations/outlying-area/mt-takao-and-around/index.html",
+        "video": {
+          "title": "【4K 高尾山ダイジェスト】ケーブルカーから山頂まで – Mt. Takao Highlights",
+          "videoId": "9l3hm7XRRuc"
+        }
       },
       {
         "category": "season",
@@ -1870,7 +2418,11 @@
         "sourceLabel": "國營昭和紀念公園官方網站｜User guide",
         "url": "https://www.showakinen-koen.jp/guide-english/",
         "checkedOn": "2026-12-10",
-        "destination": true
+        "destination": true,
+        "video": {
+          "title": "【国営昭和記念公園】ソメイヨシノ 2020｜Cherry Blossoms",
+          "videoId": "Zqa4Q0IQZ14"
+        }
       },
       {
         "category": "craft",
@@ -1879,7 +2431,11 @@
         "sourceLabel": "東京觀光財團 GO TOKYO｜江戶切子體驗・墨田江戶切子館",
         "url": "https://www.gotokyo.org/tc/workshop/sd016/index.html",
         "checkedOn": "2026-12-10",
-        "destination": true
+        "destination": true,
+        "video": {
+          "title": "江戸切子体験（すみだ江戸切子館）",
+          "videoId": "oFQUG9vMeIE"
+        }
       },
       {
         "category": "castle",
@@ -1888,7 +2444,11 @@
         "sourceLabel": "八王子市政府｜八王子城跡",
         "url": "https://www.city.hachioji.tokyo.jp/kurashi/kyoiku/005/bunkazaikanrenshisetsu/p005201.html",
         "checkedOn": "2026-12-10",
-        "destination": true
+        "destination": true,
+        "video": {
+          "title": "【城めぐり】北条氏照ゆかりの　八王子城（居館地区・根小屋地区）　東京都【攻略ルート】",
+          "videoId": "mWSrJW5AIiE"
+        }
       },
       {
         "category": "athlete",
@@ -1914,6 +2474,10 @@
         "extraSource": {
           "sourceLabel": "台東區立一葉記念館藏品介紹",
           "url": "https://www.taitogeibun.net/ichiyo/kannai/collection/"
+        },
+        "video": {
+          "title": "【なぜ？なに？はっけん！台東区の文化施設】～一葉記念館～",
+          "videoId": "XRRnaXzwcQM"
         }
       },
       {
@@ -1950,21 +2514,33 @@
         "title": "湘南平塚七夕祭",
         "text": "通常每年7月在平塚市中心舉行，以湘南星光商店街為主要會場。大型七夕飾物懸滿街道，部分高逾五米，晚上亮燈。",
         "sourceLabel": "神奈川縣觀光協會｜湘南平塚七夕祭",
-        "url": "https://visitkanagawa.jp/destination/shonan-hiratsuka-tanabata-festival/1610"
+        "url": "https://visitkanagawa.jp/destination/shonan-hiratsuka-tanabata-festival/1610",
+        "video": {
+          "title": "湘南ひらつか七夕まつり【スライドショー】（2026年（令和８年）版）",
+          "videoId": "VtdRSh4ThmU"
+        }
       },
       {
         "category": "craft",
         "title": "畑宿寄木會館",
         "text": "到箱根町畑宿寄木會館認識寄木細工。館內以工具與展板介紹製作過程，也可看製作示範或體驗拼製杯墊。",
         "sourceLabel": "箱根町觀光協會｜畑宿寄木會館",
-        "url": "https://www.hakone.or.jp/5518"
+        "url": "https://www.hakone.or.jp/5518",
+        "video": {
+          "title": "箱根寄木細工ができるまで",
+          "videoId": "73SQ5SgWOYk"
+        }
       },
       {
         "category": "castle",
         "title": "小田原城天守",
         "text": "小田原市的天守是1960年以鋼筋混凝土復建，外觀參照江戶時代模型與圖紙。館內介紹北條氏歷史，頂層可眺望相模灣。",
         "sourceLabel": "小田原市｜小田原城天守閣",
-        "url": "https://odawaracastle.com/castlepark/tennsyukaku/"
+        "url": "https://odawaracastle.com/castlepark/tennsyukaku/",
+        "video": {
+          "title": "天守閣（小田原城）内部は歴史資料館 最上階の展望デッキからは相模湾や箱根の山並みが一望できます　４K",
+          "videoId": "w9rE3sS2GP0"
+        }
       },
       {
         "category": "season",
@@ -1973,7 +2549,11 @@
         "sourceLabel": "湘南二宮觀光協會｜吾妻山公園",
         "url": "https://shonan-ninomiya-kankou.com/sightseeing/spot/%e5%90%be%e5%a6%bb%e5%b1%b1%e5%85%ac%e5%9c%92/",
         "checkedOn": "2026-12-10",
-        "destination": true
+        "destination": true,
+        "video": {
+          "title": "上空から見た吾妻山公園～満開の菜の花と富士山をお楽しみください～",
+          "videoId": "lnNEWjTcZCI"
+        }
       },
       {
         "category": "history",
@@ -1982,7 +2562,11 @@
         "sourceLabel": "神奈川縣觀光協會・觀光かながわNOW｜川崎市立日本民家園【川崎市】",
         "url": "https://www.kanagawa-kankou.or.jp/spot/80",
         "checkedOn": "2026-12-10",
-        "destination": true
+        "destination": true,
+        "video": {
+          "title": "日本民家園・生田緑地PR動画（60秒版）",
+          "videoId": "L22uoShkSuA"
+        }
       },
       {
         "category": "walk",
@@ -1991,7 +2575,11 @@
         "sourceLabel": "神奈川縣官方觀光網站 Visit Kanagawa｜Jogashima",
         "url": "https://visitkanagawa.jp/destination/jogashima/36",
         "checkedOn": "2026-12-10",
-        "destination": true
+        "destination": true,
+        "video": {
+          "title": "【三浦半島】絶景スポット！馬の背洞門・ウミウ展望台／城ヶ島Part2 ／Japan Seaside Hiking ! Jogashima Part２、Kanagawa",
+          "videoId": "GvUb8YU1MHg"
+        }
       },
       {
         "category": "athlete",
@@ -2017,6 +2605,10 @@
         "extraSource": {
           "sourceLabel": "鎌倉市：紀念館一般公開",
           "url": "https://www.city.kamakura.kanagawa.jp/gakusyuc/yoshiya-koukai.html"
+        },
+        "video": {
+          "title": "吉屋信子記念館",
+          "videoId": "EtnUaRFxZT0"
         }
       },
       {
@@ -2050,7 +2642,11 @@
         "title": "長岡大花火",
         "text": "長岡市信濃川大手大橋一帶通常每年8月舉行大花火。留意紀念中越地震災後復興的「鳳凰」花火。",
         "sourceLabel": "日本政府觀光局・長岡大花火",
-        "url": "https://www.japan.travel/en/spot/256/"
+        "url": "https://www.japan.travel/en/spot/256/",
+        "video": {
+          "title": "【2026長岡花火】復興祈願花火フェニックス「フェニックス2026」［2026.8.3］｜Nagaoka FireWorks【Phoenix】",
+          "videoId": "lNZWC3_xIRA"
+        }
       },
       {
         "category": "food",
@@ -2064,14 +2660,22 @@
         "title": "佐渡金山坑道",
         "text": "到佐渡市下相川的佐渡金山走進採礦坑道。宗太夫坑以人偶重現採掘作業，道遊坑保留近代採礦設備。",
         "sourceLabel": "佐渡觀光交流機構・史跡佐渡金山",
-        "url": "https://www.visitsado.com/spot/detail0098/"
+        "url": "https://www.visitsado.com/spot/detail0098/",
+        "video": {
+          "title": "【佐渡島観光】佐渡島旅行で世界遺産の佐渡金山を観光しました！宗太夫坑｜道遊坑｜道遊の割戸",
+          "videoId": "2rPQXoOSujM"
+        }
       },
       {
         "category": "walk",
         "title": "彌彥神社",
         "text": "彌彥村的彌彥神社位於彌彥山麓，可在老杉與古櫸環繞的境內散步。現有社殿於1916年重建。",
         "sourceLabel": "彌彥觀光協會・彌彥神社",
-        "url": "https://www.e-yahiko.com/spot/yahikojinnja/"
+        "url": "https://www.e-yahiko.com/spot/yahikojinnja/",
+        "video": {
+          "title": "【弥彦村観光PR動画】彌彦神社 -Yahiko,Niigata,Japan-",
+          "videoId": "3jrL5ZUoHlI"
+        }
       },
       {
         "category": "season",
@@ -2080,7 +2684,11 @@
         "sourceLabel": "新潟縣觀光協會・にいがた観光ナビ〈美人林〉",
         "url": "https://niigata-kankou.or.jp/spot/detail_10084.html",
         "checkedOn": "2026-12-10",
-        "destination": true
+        "destination": true,
+        "video": {
+          "title": "身も心も癒される新緑の美人林へ　新潟県十日町市の松之山のブナ林",
+          "videoId": "QhKxLSES7DE"
+        }
       },
       {
         "category": "craft",
@@ -2089,7 +2697,11 @@
         "sourceLabel": "新潟縣觀光協會・にいがた観光ナビ〈燕市産業史料館〉",
         "url": "https://niigata-kankou.or.jp/spot/detail_9852.html",
         "checkedOn": "2026-12-10",
-        "destination": true
+        "destination": true,
+        "video": {
+          "title": "燕市産業史料館 本館",
+          "videoId": "lVymFLZwobo"
+        }
       },
       {
         "category": "castle",
@@ -2098,7 +2710,11 @@
         "sourceLabel": "新潟縣觀光協會・にいがた観光ナビ〈新発田城・新発田城址公園〉",
         "url": "https://niigata-kankou.or.jp/spot/detail_10246.html",
         "checkedOn": "2026-12-10",
-        "destination": true
+        "destination": true,
+        "video": {
+          "title": "【新発田城】なぜ屋根に鯱が3匹？重要文化財の表門・旧二の丸隅櫓と2004年復元の櫓をめぐる",
+          "videoId": "0Hf7UN6l4_8"
+        }
       },
       {
         "category": "athlete",
@@ -2124,6 +2740,10 @@
         "extraSource": {
           "sourceLabel": "延伸閱讀・pref.niigata.lg.jp",
           "url": "https://www.pref.niigata.lg.jp/sec/nagaoka_kikaku/1356811832538.html"
+        },
+        "video": {
+          "title": "「良寛記念館館内放送」",
+          "videoId": "2MGMj77-g7E"
         }
       },
       {
@@ -2157,14 +2777,22 @@
         "title": "立山室堂雪壁",
         "text": "立山町室堂的雪壁走廊，通常每年四月中旬至六月下旬開放步行。沿路近看高聳雪牆，越近季末高度越低。",
         "sourceLabel": "富山縣官方觀光網站・立山黑部路線",
-        "url": "https://visit-toyama-japan.com/zh-TW/travel-inspiration/tateyama-kurobe-alpine-route"
+        "url": "https://visit-toyama-japan.com/zh-TW/travel-inspiration/tateyama-kurobe-alpine-route",
+        "video": {
+          "title": "立山黒部アルペンルート 雪の大谷！徹底解説と楽しみ方",
+          "videoId": "k5NVDhIvOt0"
+        }
       },
       {
         "category": "festival",
         "title": "越中八尾風之盆",
         "text": "富山市八尾通常每年九月舉行風之盆。戴編笠的舞者隨胡弓與三味線沿街起舞，各町的服飾和舞步各有特色。",
         "sourceLabel": "富山縣觀光推進機構・風之盆指南",
-        "url": "https://www.info-toyama.com/stories/owarakazenobon_toyama"
+        "url": "https://www.info-toyama.com/stories/owarakazenobon_toyama",
+        "video": {
+          "title": "「おわら風の盆」富山市八尾町",
+          "videoId": "RX4FjpNajwM"
+        }
       },
       {
         "category": "food",
@@ -2178,14 +2806,22 @@
         "title": "高岡錫飾手作",
         "text": "高岡市金屋町的大寺幸八郎商店可體驗錫飾製作。剪裁錫條後敲出紋理，製成戒指或手鍊，也可看看附設畫廊。",
         "sourceLabel": "富山縣官方觀光網站・高岡錫業工藝",
-        "url": "https://visit-toyama-japan.com/zh-TW/travel-inspiration/craft-of-takaoka-tin"
+        "url": "https://visit-toyama-japan.com/zh-TW/travel-inspiration/craft-of-takaoka-tin",
+        "video": {
+          "title": "Takaoka, Japan | Turning a Sheet of Tin into a Fish Brooch | Discover HOKURIKU",
+          "videoId": "Kuucza_r-KA"
+        }
       },
       {
         "category": "history",
         "title": "五箇山合掌聚落",
         "text": "南礪市五箇山的相倉與菅沼保留茅葺合掌家屋，至今仍有人居住。到聚落資料館看養蠶與製硝歷史，勿闖入民宅。",
         "sourceLabel": "富山縣觀光推進機構・五箇山合掌聚落",
-        "url": "https://www.info-toyama.com/stories/gokayama"
+        "url": "https://www.info-toyama.com/stories/gokayama",
+        "video": {
+          "title": "【富山・南砺市】日本の原風景！世界遺産・五箇山合掌造り集落を散策！🌟",
+          "videoId": "eMukFK_hPqE"
+        }
       },
       {
         "category": "castle",
@@ -2194,7 +2830,11 @@
         "sourceLabel": "富山縣官方觀光網站／とやま觀光推進機構：国宝「瑞龍寺」を訪ねる（高岡市）",
         "url": "https://www.info-toyama.com/stories/zuiryuji",
         "checkedOn": "2026-12-10",
-        "destination": true
+        "destination": true,
+        "video": {
+          "title": "富山県高岡市　国宝 瑞龍寺（冬）｜National Treasure Zuiryu-ji Temple in Winter, Takaoka, Toyama, Japan",
+          "videoId": "xsugF8sMm7o"
+        }
       },
       {
         "category": "walk",
@@ -2203,7 +2843,11 @@
         "sourceLabel": "富山市觀光協會：岩瀬のまちなみ／岩瀬観光",
         "url": "https://www.toyamashi-kankoukyoukai.jp/spot/iwasenomachimami/",
         "checkedOn": "2026-12-10",
-        "destination": true
+        "destination": true,
+        "video": {
+          "title": "【富山市 岩瀬】北前船の廻船問屋が並ぶ美しい町",
+          "videoId": "dZJHb-_dyJo"
+        }
       },
       {
         "category": "food",
@@ -2212,7 +2856,11 @@
         "sourceLabel": "富山縣官方觀光網站／とやま觀光推進機構：氷見漁港場外市場「ひみ番屋街」／氷見温泉郷「総湯」",
         "url": "https://www.info-toyama.com/attractions/21006",
         "checkedOn": "2026-12-10",
-        "destination": true
+        "destination": true,
+        "video": {
+          "title": "ひみ寒ぶりを食べに行こう！氷見市・ひみ番屋街",
+          "videoId": "flIMVg8vcOc"
+        }
       },
       {
         "category": "athlete",
@@ -2238,6 +2886,10 @@
         "extraSource": {
           "sourceLabel": "延伸閱讀・city.toyama.toyama.jp",
           "url": "https://www.city.toyama.toyama.jp/etc/minzokumingei/takamura/takamura_sakuhin.html"
+        },
+        "video": {
+          "title": "【富山県水墨美術館】篁牛人展が開幕（2021/8/11放送）",
+          "videoId": "ETnUB_etGvM"
         }
       },
       {
@@ -2267,14 +2919,22 @@
         "title": "兼六園雪吊",
         "text": "冬季到金澤市兼六園，留意松樹上呈圓錐狀的雪吊繩索。這是保護枝條免被積雪壓斷的傳統技術，也是冬日庭園特色。",
         "sourceLabel": "金澤市觀光協會：兼六園",
-        "url": "https://visitkanazawa.jp/en/attractions/detail_10106.html"
+        "url": "https://visitkanazawa.jp/en/attractions/detail_10106.html",
+        "video": {
+          "title": "兼六園の庭園管理　雪吊り「竹又吊り・しぼり」",
+          "videoId": "569CmI_kibU"
+        }
       },
       {
         "category": "festival",
         "title": "金澤百萬石祭",
         "text": "初夏到金澤市感受百萬石祭，祭典紀念前田利家入城。百萬石行列是重點，並有延續數百年的金澤傳統行事。",
         "sourceLabel": "金澤百萬石祭實行委員會",
-        "url": "https://100mangoku.net/"
+        "url": "https://100mangoku.net/",
+        "video": {
+          "title": "【華やかな時代絵巻】初夏の石川・金沢を彩る金沢百万石まつり　メインの百万石行列が多くの観衆を魅了",
+          "videoId": "FPf5Chttb0I"
+        }
       },
       {
         "category": "food",
@@ -2288,7 +2948,11 @@
         "title": "九谷燒美術館",
         "text": "到加賀市大聖寺的石川縣九谷燒美術館，欣賞從古九谷起的彩繪瓷器。青手、色繪五彩與赤繪金襴分置不同展示空間。",
         "sourceLabel": "石川縣觀光連盟：九谷燒美術館",
-        "url": "https://www.hot-ishikawa.jp/spot/detail_4601.html"
+        "url": "https://www.hot-ishikawa.jp/spot/detail_4601.html",
+        "video": {
+          "title": "古九谷の杜 加賀市大聖寺 Japan beautiful countryside Walk KAGA Vlog",
+          "videoId": "fh339DZAyJ4"
+        }
       },
       {
         "category": "castle",
@@ -2297,7 +2961,11 @@
         "sourceLabel": "石川縣觀光連盟｜金沢城公園",
         "url": "https://www.hot-ishikawa.jp/spot/detail_5036.html",
         "checkedOn": "2026-12-10",
-        "destination": true
+        "destination": true,
+        "video": {
+          "title": "金沢城公園 Kanazawa Castle Park",
+          "videoId": "4daZt3BFFN0"
+        }
       },
       {
         "category": "history",
@@ -2306,7 +2974,11 @@
         "sourceLabel": "石川縣觀光連盟｜石川県立歴史博物館（いしかわ赤レンガミュージアム）",
         "url": "https://www.hot-ishikawa.jp/spot/detail_4644.html",
         "checkedOn": "2026-12-10",
-        "destination": true
+        "destination": true,
+        "video": {
+          "title": "【4K】旧陸軍兵器庫の面影「石川県立歴史博物館」：金沢市 | nippon.com",
+          "videoId": "jBXmCZ9kEHI"
+        }
       },
       {
         "category": "walk",
@@ -2315,7 +2987,11 @@
         "sourceLabel": "加賀市觀光資訊中心 KAGA旅・まちネット｜鶴仙渓",
         "url": "https://www.tabimati.net/spot/detail_184.html",
         "checkedOn": "2026-12-10",
-        "destination": true
+        "destination": true,
+        "video": {
+          "title": "【ぶらり石川散策】加賀温泉郷山中温泉「鶴仙渓」",
+          "videoId": "-UeJ0eE-xa8"
+        }
       },
       {
         "category": "athlete",
@@ -2328,6 +3004,10 @@
         "extraSource": {
           "sourceLabel": "日本奧林匹克委員會",
           "url": "https://www.joc.or.jp/news/014105.html"
+        },
+        "video": {
+          "title": "“姉妹で金”称える…レスリング川井姉妹の地元・石川県津幡町に『金色のポスト』日本郵便等が設置",
+          "videoId": "_kYXyeWPPds"
         }
       },
       {
@@ -2341,6 +3021,10 @@
         "extraSource": {
           "sourceLabel": "人物介紹",
           "url": "https://yukinokagakukan.kagashi-ss.com/profile/"
+        },
+        "video": {
+          "title": "雪と氷の実験室 #02 チンダル像",
+          "videoId": "J0Sj5jFa3gw"
         }
       },
       {
@@ -2381,14 +3065,22 @@
         "title": "三國祭",
         "text": "坂井市三國神社的例祭，以約6.5米高的武者人偶山車為看點。山車伴隨笛子、太鼓與三味線的祭樂，巡行三國街巷。",
         "sourceLabel": "福井縣觀光聯盟・三國祭",
-        "url": "https://www.fuku-e.com/event/detail_5285.html"
+        "url": "https://www.fuku-e.com/event/detail_5285.html",
+        "video": {
+          "title": "【祭】北陸三大祭の一つ「三国祭」山車屋台に大きな武者人形がのる～坂井市【動画紀行・福井県】Mikuni Festival",
+          "videoId": "GSsM95vfxEg"
+        }
       },
       {
         "category": "castle",
         "title": "丸岡城",
         "text": "坂井市丸岡城是日本現存十二天守之一，外觀兩層、內部三層。天守正進行大型修理，官方預計至2027年11月，出發前留意參觀公告。",
         "sourceLabel": "福井縣觀光聯盟・丸岡城",
-        "url": "https://www.fuku-e.com/spot/detail_1018.html"
+        "url": "https://www.fuku-e.com/spot/detail_1018.html",
+        "video": {
+          "title": "丸岡藩誕生400年！丸岡城って何がスゴいの？？『丸岡藩・丸岡城』【凄ロック！】",
+          "videoId": "OuLJQjma6Ng"
+        }
       },
       {
         "category": "season",
@@ -2397,7 +3089,11 @@
         "sourceLabel": "越前町觀光聯盟・越前岬水仙ランド",
         "url": "https://www.town-echizen.jp/spot/spot01Detail.php?id=274",
         "checkedOn": "2026-12-10",
-        "destination": true
+        "destination": true,
+        "video": {
+          "title": "散策 越前岬水仙ランド 福井県越前町 4KHDR",
+          "videoId": "AtGnIONcnAc"
+        }
       },
       {
         "category": "craft",
@@ -2406,7 +3102,11 @@
         "sourceLabel": "福井縣觀光聯盟・Papyrus House",
         "url": "https://www.fuku-e.com/en/attractions/detail_2032.html",
         "checkedOn": "2026-12-10",
-        "destination": true
+        "destination": true,
+        "video": {
+          "title": "Making washi in Echizen city!",
+          "videoId": "0qW7xlYIwXk"
+        }
       },
       {
         "category": "history",
@@ -2415,7 +3115,11 @@
         "sourceLabel": "若狹町政府・熊川宿 歷史",
         "url": "https://www.town.fukui-wakasa.lg.jp/soshiki/kankoumatizukurika/gyomuannai/1/3/3224.html",
         "checkedOn": "2026-12-10",
-        "destination": true
+        "destination": true,
+        "video": {
+          "title": "【若一調査隊】鯖街道沿いに残る古き宿場町　福井県「熊川宿」建物に残された数々の工夫",
+          "videoId": "jYbvwGcx1kY"
+        }
       },
       {
         "category": "walk",
@@ -2424,7 +3128,11 @@
         "sourceLabel": "港都敦賀觀光協會・気比の松原",
         "url": "https://tsuruga-kanko.jp/spot/nature/kehi-pine-park/",
         "checkedOn": "2026-12-10",
-        "destination": true
+        "destination": true,
+        "video": {
+          "title": "【福井県敦賀】気比の松原を散策！！",
+          "videoId": "BRxLg-JTZS4"
+        }
       },
       {
         "category": "athlete",
@@ -2446,7 +3154,11 @@
         "sourceLabel": "小濱市政府：山川登美子記念館",
         "url": "https://www1.city.obama.fukui.jp/kanko-bunka/kanko/meshoto/327.html",
         "checkedOn": "2026-12-10",
-        "detail": "歌人"
+        "detail": "歌人",
+        "video": {
+          "title": "山川登美子を訪ねて＜福井県・まちかど県政＞",
+          "videoId": "NbK4qg30i6c"
+        }
       },
       {
         "category": "mascot",
@@ -2479,7 +3191,11 @@
         "title": "精進湖子抱富士",
         "text": "在富士河口湖町精進湖畔，看富士山與前方大室山重疊的「子抱富士」。這是富士五湖中最小的湖，適合湖畔散步與取景。",
         "sourceLabel": "富士河口湖町官方觀光網・四湖巡遊",
-        "url": "https://fujisan.ne.jp/feature/806/"
+        "url": "https://fujisan.ne.jp/feature/806/",
+        "video": {
+          "title": "一人遊日本(四)，「抱子富士」，只有在精進湖Lake Shojiko才能看到的奇景!",
+          "videoId": "iwQbMsw4koM"
+        }
       },
       {
         "category": "food",
@@ -2493,21 +3209,33 @@
         "title": "河口湖湖上祭",
         "text": "富士河口湖町的河口湖湖上祭在夏季八月舉行，可到船津浜一帶觀賞湖上花火。連發花火照亮湖面，平浜停車場周邊亦有攤檔。",
         "sourceLabel": "富士河口湖町官方觀光網・湖上花火特集",
-        "url": "https://fujisan.ne.jp/feature/804/"
+        "url": "https://fujisan.ne.jp/feature/804/",
+        "video": {
+          "title": "【ライブ】河口湖湖上祭2025　大花火大会［LIVE］Kawaguchiko Lake Festival　The Grand Fireworks Show",
+          "videoId": "1EmvBTAdyuE"
+        }
       },
       {
         "category": "craft",
         "title": "甲州印傳博物館",
         "text": "甲府市中央的印傳博物館設於印傳屋本店二樓，展示歷代皮革工藝作品。可留意甲州印傳在鹿皮上以漆描出紋樣的傳統技法。",
         "sourceLabel": "山梨觀光推進機構・印傳博物館",
-        "url": "https://www.yamanashi-kankou.jp/kankou/spot/p1_4848.html"
+        "url": "https://www.yamanashi-kankou.jp/kankou/spot/p1_4848.html",
+        "video": {
+          "title": "【イベント】印傳博物館",
+          "videoId": "71e5WXMtyUc"
+        }
       },
       {
         "category": "history",
         "title": "武田神社館跡",
         "text": "甲府市武田神社建於躑躅崎館遺址，曾是武田信虎、信玄與勝賴三代施政之地。神社祭祀武田信玄，可從甲府站乘巴士前往。",
         "sourceLabel": "山梨觀光推進機構・武田信玄歷史路線",
-        "url": "https://www.yamanashi-kankou.jp/course/study/013.html"
+        "url": "https://www.yamanashi-kankou.jp/course/study/013.html",
+        "video": {
+          "title": "【甲府市観光】武田信玄の居城「躑躅ヶ崎館」跡！500年の時を超えた武田神社の魅力を紹介！【旅行VLOG、レビュー】無料で見学！信玄ミュージアムも必見！戦国時代きっての名将とされる武田信玄の足跡を辿る！",
+          "videoId": "Kj8PFf7O5k0"
+        }
       },
       {
         "category": "season",
@@ -2516,7 +3244,11 @@
         "sourceLabel": "北杜市觀光協會｜明野のひまわり畑",
         "url": "https://www.hokuto-kanko.jp/spot/akeno_sunflower/",
         "checkedOn": "2026-12-10",
-        "destination": true
+        "destination": true,
+        "video": {
+          "title": "［HD］北杜市明野サンフラワーフェスのひまわり　Sunflower festival",
+          "videoId": "cqfQ92Ey-ME"
+        }
       },
       {
         "category": "castle",
@@ -2525,7 +3257,11 @@
         "sourceLabel": "山梨觀光推進機構・富士之國山梨觀光網｜舞鶴城公園",
         "url": "https://www.yamanashi-kankou.jp/kankou/spot/p2_4404.html",
         "checkedOn": "2026-12-10",
-        "destination": true
+        "destination": true,
+        "video": {
+          "title": "【4K・POV】山梨県甲府市 舞鶴城公園を散歩",
+          "videoId": "U433ZRoccqw"
+        }
       },
       {
         "category": "food",
@@ -2534,7 +3270,11 @@
         "sourceLabel": "甲州市勝沼葡萄之丘官方網站｜観る・地下ワインカーヴ",
         "url": "https://budounooka.com/see.html",
         "checkedOn": "2026-12-10",
-        "destination": true
+        "destination": true,
+        "video": {
+          "title": "勝沼ぶどうの丘　地下ワインカーヴ",
+          "videoId": "d5UXdKO-zP8"
+        }
       },
       {
         "category": "athlete",
@@ -2556,7 +3296,11 @@
         "sourceLabel": "甲州市觀光協會：一葉之里歷史路線",
         "url": "https://www.koshu-kankou.jp/soshiki/1/ichiyou.html",
         "checkedOn": "2026-12-10",
-        "detail": "小說家"
+        "detail": "小說家",
+        "video": {
+          "title": "樋口一葉の足跡～短歌と史跡をたどる～",
+          "videoId": "KXS426DcPRU"
+        }
       },
       {
         "category": "mascot",
@@ -2589,7 +3333,11 @@
         "title": "松本城現存天守",
         "text": "松本市的國寶松本城保留現存五重六層木造天守。登樓只能走樓梯，內部階梯狹窄陡峭，宜穿方便步行的鞋。",
         "sourceLabel": "松本市松本城參觀指南",
-        "url": "https://www.city.matsumoto.nagano.jp/soshiki/135/4118.html"
+        "url": "https://www.city.matsumoto.nagano.jp/soshiki/135/4118.html",
+        "video": {
+          "title": "国宝「松本城」 Matsumoto Castle",
+          "videoId": "FgujhK9LBuo"
+        }
       },
       {
         "category": "food",
@@ -2603,21 +3351,33 @@
         "title": "諏訪湖祭湖上花火",
         "text": "諏訪市上諏訪溫泉的諏訪湖上通常每年8月舉行花火大會。留意湖面綻放的水上連發花火，四周山岳令聲響迴盪。",
         "sourceLabel": "諏訪觀光協會諏訪湖花火介紹",
-        "url": "https://www.suwakanko.jp/story/hanabi-suwako/"
+        "url": "https://www.suwakanko.jp/story/hanabi-suwako/",
+        "video": {
+          "title": "【ライブ配信】第78回諏訪湖祭湖上花火大会",
+          "videoId": "lS1WylYdeZ8"
+        }
       },
       {
         "category": "walk",
         "title": "上高地自然研究路",
         "text": "在上高地沿河童橋至大正池的自然研究路散步，可看梓川與燒岳。也可選林間木棧道，春季留意樹木萌芽。",
         "sourceLabel": "上高地官方網站步道指南",
-        "url": "https://www.kamikochi.or.jp/enjoy/walking/"
+        "url": "https://www.kamikochi.or.jp/enjoy/walking/",
+        "video": {
+          "title": "上高地の歩き方［河童橋〜明神池コース］【上高地公式チャンネルGREENTRAIL】",
+          "videoId": "XmDC_DWvit4"
+        }
       },
       {
         "category": "history",
         "title": "善光寺戒壇巡禮",
         "text": "長野市善光寺的戒壇巡禮穿過瑠璃壇下方全黑的迴廊。參拜者摸索「極樂之鎖」，是與秘佛本尊結緣的宗教儀式。",
         "sourceLabel": "善光寺官方網站內內陣介紹",
-        "url": "https://www.zenkoji.jp/about/nainaijin/"
+        "url": "https://www.zenkoji.jp/about/nainaijin/",
+        "video": {
+          "title": "＜前編＞長野に行ってきた！善光寺でお戒壇巡りへGO♪",
+          "videoId": "xN5WfzQlArE"
+        }
       },
       {
         "category": "season",
@@ -2626,7 +3386,11 @@
         "sourceLabel": "諏訪市官方網站〈霧ヶ峰の概要〉",
         "url": "https://www.city.suwa.lg.jp/site/enjoy/36685.html",
         "checkedOn": "2026-12-10",
-        "destination": true
+        "destination": true,
+        "video": {
+          "title": "ニッコウキスゲの花が咲く霧ヶ峰 車山高原・4K",
+          "videoId": "BJHdMo9TcMY"
+        }
       },
       {
         "category": "craft",
@@ -2635,7 +3399,11 @@
         "sourceLabel": "鹽尻市官方網站〈木曽漆器館〉",
         "url": "https://www.city.shiojiri.lg.jp/soshiki/75/3803.html",
         "checkedOn": "2026-12-10",
-        "destination": true
+        "destination": true,
+        "video": {
+          "title": "Japan Travel: Kiso Lacquerware traditional handcraft, Nagano18 Moopon",
+          "videoId": "pSGMIYREnG0"
+        }
       },
       {
         "category": "walk",
@@ -2644,7 +3412,11 @@
         "sourceLabel": "長野縣官方觀光網站 Go! NAGANO〈中山道の宿場町「妻籠宿」を巡る おすすめスポットや楽しみ方、アクセス情報など総まとめ〉",
         "url": "https://www.go-nagano.net/tradition-and-culture/id21649",
         "checkedOn": "2026-12-10",
-        "destination": true
+        "destination": true,
+        "video": {
+          "title": "[ 8K 3D VR180 ] 江戸時代の町並み、中山道の宿場町「妻籠宿」（長野県木曽郡南木曽町）Tsumago-juku,a historic town with old streetscapes",
+          "videoId": "WNzRFnLzEzk"
+        }
       },
       {
         "category": "athlete",
@@ -2657,6 +3429,10 @@
         "extraSource": {
           "sourceLabel": "延伸閱讀・city.chino.lg.jp",
           "url": "https://www.city.chino.lg.jp/soshiki/sportskenkou/71.html"
+        },
+        "video": {
+          "title": "NAO ICE VAL | 茅野市運動公園国際スケートセンターの様子",
+          "videoId": "yiBbi_1U1tI"
         }
       },
       {
@@ -2666,7 +3442,11 @@
         "sourceLabel": "松川村｜安曇野ちひろ美術館",
         "url": "https://www.vill.matsukawa.nagano.jp/tourism/?content=257",
         "checkedOn": "2026-12-10",
-        "detail": "繪本畫家"
+        "detail": "繪本畫家",
+        "video": {
+          "title": "【安曇野ちひろ美術館】美しい風景の一部のような美術館",
+          "videoId": "raWfBjuTvuo"
+        }
       },
       {
         "category": "mascot",
@@ -2699,7 +3479,11 @@
         "title": "高山祭",
         "text": "高山市通常每年四月與十月舉行高山祭，分別是日枝神社與櫻山八幡宮的祭典。重點是華麗祭典花車與祭禮巡遊。",
         "sourceLabel": "飛驒・高山觀光會議協會・高山祭指南",
-        "url": "https://www.hidatakayama.or.jp/special/detail_55.html"
+        "url": "https://www.hidatakayama.or.jp/special/detail_55.html",
+        "video": {
+          "title": "春の高山祭(山王祭) 2023 屋台巡行 / 崑崗台・五台山・鳳凰台・大国台ほか",
+          "videoId": "pfzvAwXKwbg"
+        }
       },
       {
         "category": "food",
@@ -2713,14 +3497,22 @@
         "title": "郡上舞",
         "text": "郡上市八幡町通常每年七月中旬至九月上旬舉行郡上舞。遊客可與居民圍圈共舞，盂蘭盆節期間另有徹夜舞蹈。",
         "sourceLabel": "岐阜縣觀光聯盟・郡上舞",
-        "url": "https://www.kankou-gifu.jp/spot/detail_1157.html"
+        "url": "https://www.kankou-gifu.jp/spot/detail_1157.html",
+        "video": {
+          "title": "【公式】岐阜県郡上市 「郡上おどり」 =高画質 4K=",
+          "videoId": "RIf-ch7VT2A"
+        }
       },
       {
         "category": "craft",
         "title": "美濃和紙",
         "text": "在美濃市板取川畔的美濃和紙之里會館，可以預約親手抄紙。楮樹皮先經浸洗、煮軟和搗鬆，再把纖維拌入水槽。雙手握住稱為「簀桁」的抄紙框，舀起紙漿，前後左右搖動，讓纖維交錯成薄薄一張。館內可以選擇抄一張傳統尺寸的美濃紙，或做一張明信片。市內另一處「美濃和紙あかりアート館」則以燈光展示和紙，讓人看清紙張的色澤和紋理。",
         "sourceLabel": "岐阜縣觀光聯盟・美濃和紙專題",
-        "url": "https://www.kankou-gifu.jp/article/detail_6.html"
+        "url": "https://www.kankou-gifu.jp/article/detail_6.html",
+        "video": {
+          "title": "美濃和紙の里会館で紙すき体験",
+          "videoId": "ku1e8W4Qbdo"
+        }
       },
       {
         "category": "season",
@@ -2729,7 +3521,11 @@
         "sourceLabel": "岐阜縣觀光聯盟｜岐阜の旅ガイド〈付知峡〉",
         "url": "https://www.kankou-gifu.jp/spot/detail_5700.html",
         "checkedOn": "2026-12-10",
-        "destination": true
+        "destination": true,
+        "video": {
+          "title": "岐阜の名景　#16（付知峡）",
+          "videoId": "uNLgFoMx2HU"
+        }
       },
       {
         "category": "castle",
@@ -2738,7 +3534,11 @@
         "sourceLabel": "岐阜縣觀光聯盟｜岐阜の旅ガイド〈岩村城跡〉",
         "url": "https://www.kankou-gifu.jp/spot/detail_1344.html",
         "checkedOn": "2026-12-10",
-        "destination": true
+        "destination": true,
+        "video": {
+          "title": "動画deえ～な！恵那めぐり 日本三大山城 岩村城跡",
+          "videoId": "JL19HWqGrbA"
+        }
       },
       {
         "category": "history",
@@ -2747,7 +3547,11 @@
         "sourceLabel": "岐阜縣觀光聯盟｜岐阜の旅ガイド〈岐阜関ケ原古戦場記念館〉",
         "url": "https://www.kankou-gifu.jp/spot/detail_7168.html",
         "checkedOn": "2026-12-10",
-        "destination": true
+        "destination": true,
+        "video": {
+          "title": "【岐阜関ケ原古戦場記念館】記念館紹介",
+          "videoId": "tctA5d2EKnA"
+        }
       },
       {
         "category": "walk",
@@ -2756,7 +3560,11 @@
         "sourceLabel": "岐阜縣觀光聯盟｜岐阜の旅ガイド〈馬籠宿〉",
         "url": "https://www.kankou-gifu.jp/spot/detail_1363.html",
         "checkedOn": "2026-12-10",
-        "destination": true
+        "destination": true,
+        "video": {
+          "title": "岐阜の名景　#45（馬籠宿）",
+          "videoId": "LBGeOE3jrJ0"
+        }
       },
       {
         "category": "athlete",
@@ -2769,7 +3577,11 @@
           "url": "https://www.asahi.com/special/08-09/gallery/081111takahashi/200109a.html"
         },
         "checkedOn": "2026-12-10",
-        "detail": "田徑・女子馬拉松"
+        "detail": "田徑・女子馬拉松",
+        "video": {
+          "title": "【高橋尚子ロード　長良川河畔】　　2023年8月31日（木）　　Gifu-Japan",
+          "videoId": "pUqPLEFs-hQ"
+        }
       },
       {
         "category": "people",
@@ -2782,6 +3594,10 @@
         "extraSource": {
           "sourceLabel": "延伸閱讀・rekihaku.gifu.gifu.jp",
           "url": "https://www.rekihaku.gifu.gifu.jp/katoukinen/eizou/"
+        },
+        "video": {
+          "title": "【岐阜市】岐阜市！情報チャンネル「長良川うかいミュージアム／加藤栄三・東一記念美術館」",
+          "videoId": "1NDm_88ZMds"
         }
       },
       {
@@ -2815,14 +3631,22 @@
         "title": "三保松原",
         "text": "到靜岡市清水區沿海松林散步，欣賞松原與富士山同框的景色。「羽衣之松」是天女羽衣傳說的舞台。",
         "sourceLabel": "三保松原官方網站・三保松原介紹",
-        "url": "https://miho-no-matsubara.jp/about/"
+        "url": "https://miho-no-matsubara.jp/about/",
+        "video": {
+          "title": "Miho no Matsubara (Pine grove at Miho)【Discover Shizuoka City】",
+          "videoId": "tueyB7tsnD0"
+        }
       },
       {
         "category": "festival",
         "title": "濱松祭",
         "text": "濱松市通常在春末黃金週舉行祭典，白天看巨型風箏以摩擦切斷對手風箏線，晚上欣賞精雕花車巡遊。",
         "sourceLabel": "日本政府觀光局・濱松祭",
-        "url": "https://www.japan.travel/en/spot/2043/"
+        "url": "https://www.japan.travel/en/spot/2043/",
+        "video": {
+          "title": "「浜松まつり」開幕　凧揚げ合戦や御殿屋台引き回し",
+          "videoId": "FL7a7a-0USE"
+        }
       },
       {
         "category": "food",
@@ -2836,7 +3660,11 @@
         "title": "茶之都博物館",
         "text": "島田市金谷的茶之都博物館介紹茶的產業、歷史與文化。可參加茶飲比較、抹茶研磨或茶道體驗。",
         "sourceLabel": "島田市觀光協會・富士之國茶之都博物館",
-        "url": "https://shimada-ta.jp/tourist/fujinokuni-tea-museum/"
+        "url": "https://shimada-ta.jp/tourist/fujinokuni-tea-museum/",
+        "video": {
+          "title": "施設紹介「ふじのくに茶の都ミュージアム」",
+          "videoId": "1tXwLdYDk9E"
+        }
       },
       {
         "category": "season",
@@ -2845,7 +3673,11 @@
         "sourceLabel": "靜岡縣觀光協會 Hello Navi｜靜岡縣早開櫻花名所九選：河津川沿岸",
         "url": "https://hellonavi.jp/feature/hayazaki-sakura",
         "checkedOn": "2026-12-10",
-        "destination": true
+        "destination": true,
+        "video": {
+          "title": "河津桜プロモーションビデオ（60秒ver）- 静岡県河津町",
+          "videoId": "8sbe9kJ2VmQ"
+        }
       },
       {
         "category": "craft",
@@ -2854,7 +3686,11 @@
         "sourceLabel": "靜岡縣觀光協會 Hello Navi｜駿府の工房 匠宿",
         "url": "https://hellonavi.jp/spot/1380",
         "checkedOn": "2026-12-10",
-        "destination": true
+        "destination": true,
+        "video": {
+          "title": "駿府の工房 匠宿　－国内最大級の伝統工芸体験施設－",
+          "videoId": "mygrAkOCFts"
+        }
       },
       {
         "category": "castle",
@@ -2863,7 +3699,11 @@
         "sourceLabel": "掛川城公園管理事務所｜掛川城御殿",
         "url": "https://kakegawajo.com/goten/",
         "checkedOn": "2026-12-10",
-        "destination": true
+        "destination": true,
+        "video": {
+          "title": "貴重な現存御殿に大興奮！(BS11 村井美樹と伊東潤のお城活TV 第3弾 掛川城　参ノ巻)",
+          "videoId": "1KVxun4H2nk"
+        }
       },
       {
         "category": "athlete",
@@ -2876,6 +3716,10 @@
         "extraSource": {
           "sourceLabel": "JOC：伊藤美誠東京2020成績",
           "url": "https://www.joc.or.jp/games/olympic/tokyo/sports/tabletennis/team/itomima.html"
+        },
+        "video": {
+          "title": "【東京2020】水谷隼選手・伊藤美誠選手凱旋報告会 in 磐田",
+          "videoId": "3BmccFJf-68"
         }
       },
       {
@@ -2889,6 +3733,10 @@
         "extraSource": {
           "sourceLabel": "延伸閱讀・city.atami.lg.jp",
           "url": "https://www.city.atami.lg.jp/shisetsu/bunka/1002036/1002046.html"
+        },
+        "video": {
+          "title": "JR東日本｢駅からハイキング｣　熱海駅(1/2)　2016/12/18",
+          "videoId": "h-cvwWBKvCE"
         }
       },
       {
@@ -2907,7 +3755,11 @@
         "sourceLabel": "內閣答辯第137號｜2020年4月3日富士山頂與舊測候所",
         "url": "https://www.shugiin.go.jp/internet/itdb_shitsumon.nsf/html/shitsumon/b201137.htm",
         "destination": true,
-        "checkedOn": "2026-12-10"
+        "checkedOn": "2026-12-10",
+        "video": {
+          "title": "富士山頂上、浅間大社奥宮・久須志神社で御朱印を拝受《2018年8月18日》",
+          "videoId": "yjqp6vdnNBE"
+        }
       }
     ]
   },
@@ -2927,7 +3779,11 @@
         "title": "犬山祭",
         "text": "犬山市城下町通常每年4月首個週末舉行犬山祭。十三輛三層車山奉納機關人偶，入夜點亮提燈巡行。",
         "sourceLabel": "犬山市觀光協會｜犬山祭",
-        "url": "https://inuyama.gr.jp/event/detail/1/"
+        "url": "https://inuyama.gr.jp/event/detail/1/",
+        "video": {
+          "title": "第385回犬山祭（市民制作）",
+          "videoId": "Z4TGHANxjGs"
+        }
       },
       {
         "category": "food",
@@ -2941,21 +3797,33 @@
         "title": "有松鳴海絞染",
         "text": "名古屋市綠區的有松・鳴海絞會館展示絞染歷史，並有現場示範。想親手製作，可預約絞染體驗。",
         "sourceLabel": "愛知縣官方觀光網｜有松・鳴海絞會館",
-        "url": "https://aichinow.pref.aichi.jp/spots/detail/1987/"
+        "url": "https://aichinow.pref.aichi.jp/spots/detail/1987/",
+        "video": {
+          "title": "有松で出会う染めの技 鳴海絞会館 | Discover Arimatsu’s Dyeing Craft “Narumi Shibori Kaikan”",
+          "videoId": "1fZuXbNUVzE"
+        }
       },
       {
         "category": "castle",
         "title": "國寶犬山城",
         "text": "犬山市的犬山城保留現存木造天守，城內可留意古木材與地板細節。登上最上層迴廊，眺望木曾川。",
         "sourceLabel": "犬山市觀光協會｜國寶犬山城",
-        "url": "https://inuyama.gr.jp/experience/detail/1/"
+        "url": "https://inuyama.gr.jp/experience/detail/1/",
+        "video": {
+          "title": "国宝犬山城　〜小澤諒祐と犬山ドローン旅〜",
+          "videoId": "ofara12wKOg"
+        }
       },
       {
         "category": "history",
         "title": "博物館明治村",
         "text": "犬山市內山的明治村是野外博物館，移築保存明治時代建築。沿園區步行，近看近代建築的不同面貌。",
         "sourceLabel": "愛知縣官方觀光網｜犬山市歷史文化特集",
-        "url": "https://aichinow.pref.aichi.jp/features/detail/173/"
+        "url": "https://aichinow.pref.aichi.jp/features/detail/173/",
+        "video": {
+          "title": "博物館明治村「歴史の世界へ誘う篇」",
+          "videoId": "enJXQZzVJ0w"
+        }
       },
       {
         "category": "season",
@@ -2964,7 +3832,11 @@
         "sourceLabel": "愛知縣官方觀光網站 Aichi Now｜香嵐渓",
         "url": "https://aichinow.pref.aichi.jp/spots/detail/1021/",
         "checkedOn": "2026-12-10",
-        "destination": true
+        "destination": true,
+        "video": {
+          "title": "「春の妖精」カタクリ満開…愛知・豊田市",
+          "videoId": "KJyUseUOU5Y"
+        }
       },
       {
         "category": "walk",
@@ -2973,7 +3845,11 @@
         "sourceLabel": "常滑市觀光協會 VISIT TOKONAME｜Pottery Footpath",
         "url": "https://www.tokoname-kankou.net/en/spot/detail/1/",
         "checkedOn": "2026-12-10",
-        "destination": true
+        "destination": true,
+        "video": {
+          "title": "常滑やきもの散歩道 Tokoname Pottery Trails",
+          "videoId": "tzYQTodLTlo"
+        }
       },
       {
         "category": "history",
@@ -2982,7 +3858,11 @@
         "sourceLabel": "半田市觀光協會・半田市觀光指南｜蔵のまちのエリア（半田運河）",
         "url": "https://www.handa-kankou.com/spot/kura/",
         "checkedOn": "2026-12-10",
-        "destination": true
+        "destination": true,
+        "video": {
+          "title": "愛知の旅No.11　蔵の町－半田－",
+          "videoId": "UXBckwCuxkA"
+        }
       },
       {
         "category": "athlete",
@@ -2995,6 +3875,10 @@
         "extraSource": {
           "sourceLabel": "大府市觀光協會",
           "url": "https://obu-kankou.gr.jp/recommendations/play/play-other/post-612"
+        },
+        "video": {
+          "title": "レスリング伊調馨が金　女子個人初の五輪4連覇(16/08/18)",
+          "videoId": "Sa4poXVlnf0"
         }
       },
       {
@@ -3008,6 +3892,10 @@
         "extraSource": {
           "sourceLabel": "三岸節子紀念美術館・休館公告",
           "url": "https://s-migishi.com/"
+        },
+        "video": {
+          "title": "さくらがさくまで―三岸節子と好太郎の貝殻旅行―",
+          "videoId": "IjZ2fbIa5mE"
         }
       },
       {
@@ -3037,7 +3925,11 @@
         "title": "伊勢神宮",
         "text": "到伊勢市參拜，按傳統先走外宮，再往五十鈴川畔的內宮。沿參道感受神宮森林，留意兩宮分別祭祀豐受大御神與天照大御神。",
         "sourceLabel": "伊勢神宮｜初訪神宮指南",
-        "url": "https://www.isejingu.or.jp/first/beginner.html"
+        "url": "https://www.isejingu.or.jp/first/beginner.html",
+        "video": {
+          "title": "【伊勢神宮】神宮を感じる　FEEL JINGU「参宮」4K　ISE-JINGU",
+          "videoId": "i1sp0eyLaIE"
+        }
       },
       {
         "category": "food",
@@ -3051,14 +3943,22 @@
         "title": "桑名石取祭",
         "text": "桑名市通常每年八月第一個星期日及前一天舉行石取祭。到春日神社周邊看華麗祭車巡行，聽鉦與太鼓交織的響亮囃子。",
         "sourceLabel": "三重縣觀光連盟｜桑名石取祭介紹",
-        "url": "https://www.kankomie.or.jp/report/1525"
+        "url": "https://www.kankomie.or.jp/report/1525",
+        "video": {
+          "title": "日本一やかましい午前0時？｢桑名石取祭｣叩き出し｜三重県桑名市（2026年8月1日）",
+          "videoId": "2K8agOP6mAU"
+        }
       },
       {
         "category": "castle",
         "title": "伊賀上野城",
         "text": "伊賀市上野公園的三層天守是昭和時期建造的模擬天守。可留意約三十米高的內堀石垣，並入內欣賞著名畫家的天井畫。",
         "sourceLabel": "津市觀光協會｜伊賀上野城",
-        "url": "https://tsukanko.jp/spot/s925/"
+        "url": "https://tsukanko.jp/spot/s925/",
+        "video": {
+          "title": "【若一調査隊】伊賀流忍者や松尾芭蕉ゆかり三重県伊賀市で伊賀上野城の歴史と魅力に迫る ！",
+          "videoId": "nAYf-VYORa8"
+        }
       },
       {
         "category": "season",
@@ -3067,7 +3967,11 @@
         "sourceLabel": "日本政府觀光局（JNTO）｜Akame 48 Waterfalls",
         "url": "https://www.japan.travel/en/spot/1215/",
         "checkedOn": "2026-12-10",
-        "destination": true
+        "destination": true,
+        "video": {
+          "title": "晩秋の赤目四十八滝 : A Relaxing Virtual Walk Through Akame 48 Waterfalls（Mie, Japan）",
+          "videoId": "9e7PQFx-YYY"
+        }
       },
       {
         "category": "craft",
@@ -3076,7 +3980,11 @@
         "sourceLabel": "三重縣觀光聯盟・觀光三重｜ばんこの里会館",
         "url": "https://www.kankomie.or.jp/spot/3130",
         "checkedOn": "2026-12-10",
-        "destination": true
+        "destination": true,
+        "video": {
+          "title": "ばんこの里会館　(四日市市)｜観光三重｜三重県の観光・旅行情報",
+          "videoId": "c62XhQYNymI"
+        }
       },
       {
         "category": "walk",
@@ -3085,7 +3993,11 @@
         "sourceLabel": "紀北町觀光協會｜世界遺産熊野古道「馬越峠」を満喫♪",
         "url": "https://kihoku-kanko.com/feature/16086/",
         "checkedOn": "2026-12-10",
-        "destination": true
+        "destination": true,
+        "video": {
+          "title": "熊野古道コース紹介（馬越峠コース）",
+          "videoId": "Xrj3A2_q2ok"
+        }
       },
       {
         "category": "athlete",
@@ -3094,7 +4006,11 @@
         "sourceLabel": "伊勢市官方網站｜野口みずき金メダルロード",
         "url": "https://www.city.ise.mie.jp/kyouiku/sports/shisetsu/baseball/1001831.html",
         "checkedOn": "2026-12-10",
-        "detail": "田徑／女子馬拉松"
+        "detail": "田徑／女子馬拉松",
+        "video": {
+          "title": "伊勢市の野口みずき金メダルロード　＜旅ラン三重編・ランプラ＞",
+          "videoId": "oi_VZXocBpc"
+        }
       },
       {
         "category": "people",
@@ -3107,6 +4023,10 @@
         "extraSource": {
           "sourceLabel": "延伸閱讀・norinagakinenkan.com",
           "url": "https://www.norinagakinenkan.com/pages/220/"
+        },
+        "video": {
+          "title": "心力をつくして　古事記伝への道",
+          "videoId": "Afhj10m1b6A"
         }
       },
       {
@@ -3147,21 +4067,33 @@
         "title": "大津祭",
         "text": "通常每年十月在大津市天孫神社及舊市街舉行，十三座曳山巡行。留意沿途的機關人偶表演，宵宮則可看提燈裝飾。",
         "sourceLabel": "滋賀縣觀光政策局・大津祭介紹",
-        "url": "https://www.pref.shiga.lg.jp/sa00/report/34165.html"
+        "url": "https://www.pref.shiga.lg.jp/sa00/report/34165.html",
+        "video": {
+          "title": "大津祭「本祭」曳山巡行（2025年10月12日　滋賀県大津市）Otsu Festival float parade in Otsu City, Shiga Prefecture",
+          "videoId": "62gYcgW3oNM"
+        }
       },
       {
         "category": "walk",
         "title": "八幡堀",
         "text": "在近江八幡市沿八幡堀石板步道散步，看白壁土藏與舊民宅。這條水路曾連接城下町與琵琶湖，也可乘船欣賞兩岸。",
         "sourceLabel": "近江八幡市官方觀光站・八幡堀",
-        "url": "https://www.omi8.com/stories/detail_141.html"
+        "url": "https://www.omi8.com/stories/detail_141.html",
+        "video": {
+          "title": "Hachiman-bori Canal - Shiga - 八幡堀 - 4K Ultra HD",
+          "videoId": "lRdesfXdaJs"
+        }
       },
       {
         "category": "craft",
         "title": "信樂燒與陶藝之森",
         "text": "到甲賀市信樂町的縣立陶藝之森，看陶藝美術館及大型戶外作品。信樂產業展示館設有信樂燒商店與藝廊，可挑選陶器。",
         "sourceLabel": "琵琶湖觀光局・滋賀縣立陶藝之森",
-        "url": "https://www.biwako-visitors.jp/spot/detail/706/"
+        "url": "https://www.biwako-visitors.jp/spot/detail/706/",
+        "video": {
+          "title": "【4K動画】信楽焼の魅力を伝える滋賀県立陶芸の森：滋賀県甲賀市信楽町| nippon.com",
+          "videoId": "GVfTNAzMd94"
+        }
       },
       {
         "category": "season",
@@ -3170,7 +4102,11 @@
         "sourceLabel": "琵琶湖觀光局｜滋賀縣官方觀光網站〈海津大崎〉",
         "url": "https://www.biwako-visitors.jp/spot/detail/869/",
         "checkedOn": "2026-12-10",
-        "destination": true
+        "destination": true,
+        "video": {
+          "title": "琵琶湖の春を彩る圧巻の桜並木　海津大崎",
+          "videoId": "eYf3xd-Fv3g"
+        }
       },
       {
         "category": "castle",
@@ -3179,7 +4115,11 @@
         "sourceLabel": "琵琶湖觀光局｜滋賀縣官方觀光網站〈安土城跡〉",
         "url": "https://www.biwako-visitors.jp/spot/detail/831/",
         "checkedOn": "2026-12-10",
-        "destination": true
+        "destination": true,
+        "video": {
+          "title": "安土城考古博物館　安土城跡紹介",
+          "videoId": "nS6vxpbTOBw"
+        }
       },
       {
         "category": "history",
@@ -3188,7 +4128,11 @@
         "sourceLabel": "草津市觀光物產協會｜〈國指定史跡 草津宿本陣〉；琵琶湖觀光局同名景點頁補充建築資料",
         "url": "https://kanko-kusatsu.com/spot/kusatsujyukuhonjin",
         "checkedOn": "2026-12-10",
-        "destination": true
+        "destination": true,
+        "video": {
+          "title": "国指定史跡 草津宿本陣～国内最大級の本陣～",
+          "videoId": "jNqhBKXeBEw"
+        }
       },
       {
         "category": "athlete",
@@ -3201,6 +4145,10 @@
         "extraSource": {
           "sourceLabel": "彥根市",
           "url": "https://www.city.hikone.lg.jp/kakuka/kanko_bunka/2/kankoutaisiitiran/30047.html"
+        },
+        "video": {
+          "title": "【大橋悠依選手】ゴールドポスト除幕式を開催！(滋賀県彦根市)",
+          "videoId": "rkK_KwFD5A4"
         }
       },
       {
@@ -3210,7 +4158,11 @@
         "sourceLabel": "滋賀縣立美術館",
         "url": "https://www.shigamuseum.jp/exhibitions/13627/",
         "checkedOn": "2026-12-10",
-        "detail": "日本畫家"
+        "detail": "日本畫家",
+        "video": {
+          "title": "【絵を描こう会】構図３：「葡萄」小倉遊亀 011",
+          "videoId": "BlRhBP7RgbY"
+        }
       },
       {
         "category": "mascot",
@@ -3243,42 +4195,66 @@
         "title": "祇園祭",
         "text": "京都市通常每年7月舉行八坂神社的祇園祭。山鉾巡行經過市中心街道，宵山則可看燈籠裝飾並聽祇園囃子。",
         "sourceLabel": "京都市官方旅遊指南：祇園祭",
-        "url": "https://kyoto.travel/en/travel-inspiration/gion-matsuri-festival/"
+        "url": "https://kyoto.travel/en/travel-inspiration/gion-matsuri-festival/",
+        "video": {
+          "title": "Gion Festival 2024 Yamaboko Junko in Kyoto",
+          "videoId": "YQNUqpHCp2U"
+        }
       },
       {
         "category": "food",
         "title": "宇治茶匠之館",
         "text": "到宇治市宇治川旁的匠之館，可品嘗玉露、抹茶或煎茶配茶點，也能在日本茶導師指導下學習泡茶。",
         "sourceLabel": "京都府官方旅遊網站：宇治茶道場匠之館",
-        "url": "https://www.kyototourism.org/zh-hant/sightseeing/32731/"
+        "url": "https://www.kyototourism.org/zh-hant/sightseeing/32731/",
+        "video": {
+          "title": "宇治にある「匠の館」で教えてもらう！お茶淹れ方体験レポート〜宇治玉露〜",
+          "videoId": "lVF2puqnlsQ"
+        }
       },
       {
         "category": "walk",
         "title": "天橋立松林沙洲",
         "text": "到宮津市天橋立沿松林沙洲散步或騎單車，可近看白沙與海岸。登上傘松公園或天橋立View Land則能俯瞰全景。",
         "sourceLabel": "京都府官方旅遊網站：天橋立",
-        "url": "https://www.kyototourism.org/zh-hant/sightseeing/829/"
+        "url": "https://www.kyototourism.org/zh-hant/sightseeing/829/",
+        "video": {
+          "title": "天橋立 京都 Amanohashidate Sandbar, Kyoto, Japan",
+          "videoId": "RYe1JA6RiyE"
+        }
       },
       {
         "category": "walk",
         "title": "伊根舟屋",
         "text": "伊根町灣岸的舟屋把一樓泊船處與二樓生活空間結合。可沿街散步或乘船看聚落，多數仍是民居，請勿擅自進入。",
         "sourceLabel": "京都府官方旅遊網站：海之京都景點與行程",
-        "url": "https://www.kyototourism.org/zh-hant/column/10030/"
+        "url": "https://www.kyototourism.org/zh-hant/column/10030/",
+        "video": {
+          "title": "【公式】京都府伊根町観光プロモーション動画（With コロナ）",
+          "videoId": "PqDKeqXn-oM"
+        }
       },
       {
         "category": "castle",
         "title": "福知山城",
         "text": "福知山市的天守於1986年重建，並非現存古天守；內部是鄉土資料館。城址仍可看石垣與豐磐之井。",
         "sourceLabel": "京都府官方旅遊網站：福知山城",
-        "url": "https://www.kyototourism.org/zh-hant/sightseeing/802/"
+        "url": "https://www.kyototourism.org/zh-hant/sightseeing/802/",
+        "video": {
+          "title": "福知山城紹介動画",
+          "videoId": "u2SG0de0Kbg"
+        }
       },
       {
         "category": "craft",
         "title": "丹後縮緬街道",
         "text": "與謝野町的縮緬街道保留傳統老屋、工廠與店面。沿街步行，可認識當地延續約300年的和服絲織品生產文化。",
         "sourceLabel": "京都府官方旅遊網站：海之京都景點與行程",
-        "url": "https://www.kyototourism.org/zh-hant/column/10030/"
+        "url": "https://www.kyototourism.org/zh-hant/column/10030/",
+        "video": {
+          "title": "【海の京都】与謝野町 ちりめん街道の散策 : Yosano Town - Chirimen Street（Kyoto, Japan）",
+          "videoId": "sZ23pJsP4XM"
+        }
       },
       {
         "category": "season",
@@ -3287,7 +4263,11 @@
         "sourceLabel": "京都府政府｜京都府立るり渓自然公園",
         "url": "https://www.pref.kyoto.jp/shizen-koen/rur.html",
         "checkedOn": "2026-12-10",
-        "destination": true
+        "destination": true,
+        "video": {
+          "title": "【るり渓】渓流沿いを散策 ! るり渓自然公園",
+          "videoId": "eJjKqnuHobM"
+        }
       },
       {
         "category": "history",
@@ -3296,7 +4276,11 @@
         "sourceLabel": "綾部市觀光協會｜グンゼ博物苑",
         "url": "https://www.ayabe-kankou.net/spot/gunze-hakubutuen/",
         "checkedOn": "2026-12-10",
-        "destination": true
+        "destination": true,
+        "video": {
+          "title": "ここに来ればグンゼの全てが分かる！京都府綾部市「グンゼ博物苑」レポート",
+          "videoId": "Fz0T7cdWp7w"
+        }
       },
       {
         "category": "castle",
@@ -3305,7 +4289,11 @@
         "sourceLabel": "日本觀光廳｜Shoryuji Castle Park（勝龍寺城公園）",
         "url": "https://www.mlit.go.jp/tagengo-db/en/R5-00192.html",
         "checkedOn": "2026-12-10",
-        "destination": true
+        "destination": true,
+        "video": {
+          "title": "長岡京市　勝竜寺城公園 桜",
+          "videoId": "gWRoOl2gh_c"
+        }
       },
       {
         "category": "athlete",
@@ -3327,7 +4315,11 @@
         "sourceLabel": "京都市京セラ美術館：館藏《人生の花》",
         "url": "https://kyotocity-kyocera.museum/100_selections/027",
         "checkedOn": "2026-12-10",
-        "detail": "日本畫家"
+        "detail": "日本畫家",
+        "video": {
+          "title": "京都市京セラ美術館開館1周年記念展「上村松園」解説動画　第１章 （全５章）",
+          "videoId": "hv86oSV4daE"
+        }
       },
       {
         "category": "mascot",
@@ -3360,35 +4352,55 @@
         "title": "天神祭",
         "text": "大阪市的天神祭通常每年七月舉行，以大阪天滿宮和大川為中心。看點是神轎巡行、夜間船渡御與河上花火。",
         "sourceLabel": "日本政府觀光局｜天神祭",
-        "url": "https://www.japan.travel/en/spot/30/"
+        "url": "https://www.japan.travel/en/spot/30/",
+        "video": {
+          "title": "大阪・天神祭 「船渡御」",
+          "videoId": "1PW5oe-F28A"
+        }
       },
       {
         "category": "food",
         "title": "道頓堀章魚燒",
         "text": "到大阪市道頓堀的粉食博物館品嚐章魚燒，觀看師傅製作。館內亦介紹粉食與醬汁歷史，可體驗製作章魚燒食品模型。",
         "sourceLabel": "大阪觀光局｜道頓堀粉食博物館",
-        "url": "https://osaka-info.jp/spot/dotonbori-konamon-museum/"
+        "url": "https://osaka-info.jp/spot/dotonbori-konamon-museum/",
+        "video": {
+          "title": "Takoyaki on Dotonbori Street, Osaka",
+          "videoId": "3nVdO-MM0t8"
+        }
       },
       {
         "category": "castle",
         "title": "大阪城天守閣",
         "text": "大阪市大阪城現今的天守閣於一九三一年復建，並非現存古天守。館內展示豐臣秀吉與城郭歷史，八樓可眺望城公園。",
         "sourceLabel": "大阪城天守閣｜官方導覽",
-        "url": "https://www.osakacastle.net/pdf/leaflet/english_202604.pdf"
+        "url": "https://www.osakacastle.net/pdf/leaflet/english_202604.pdf",
+        "video": {
+          "title": "Osaka Castle Museum Walking Tour | Things to do in OSAKA",
+          "videoId": "ej1jluu5Jts"
+        }
       },
       {
         "category": "season",
         "title": "箕面公園紅葉",
         "text": "箕面市的箕面公園可沿鋪設步道走向瀑布，秋季看紅葉映襯水流。途中可停留瀧安寺，並嚐裹粉油炸的楓葉點心。",
         "sourceLabel": "日本政府觀光局｜箕面公園",
-        "url": "https://www.japan.travel/en/spot/1080/"
+        "url": "https://www.japan.travel/en/spot/1080/",
+        "video": {
+          "title": "紅葉が見頃の「箕面の滝」を箕面駅から箕面大滝まで散策",
+          "videoId": "mPOk8mcDt3Q"
+        }
       },
       {
         "category": "craft",
         "title": "堺傳匠館刃物",
         "text": "到堺市堺傳匠館看廚刀的歷史與製造工序，留意以刀具材料製成的吊燈。館內亦展示注染工藝，一樓可選購堺刃物。",
         "sourceLabel": "大阪觀光局｜堺傳匠館",
-        "url": "https://osaka-info.jp/spot/sakai-traditional-crafts-museum/"
+        "url": "https://osaka-info.jp/spot/sakai-traditional-crafts-museum/",
+        "video": {
+          "title": "☆リニューアル☆「堺伝匠館」へ行こう♪",
+          "videoId": "WLVdbtcO_n0"
+        }
       },
       {
         "category": "history",
@@ -3397,7 +4409,11 @@
         "sourceLabel": "大阪觀光局｜Osaka Prefectural Sayamaike Museum",
         "url": "https://osaka-info.jp/en/spot/sayamaike-museum/",
         "checkedOn": "2026-12-10",
-        "destination": true
+        "destination": true,
+        "video": {
+          "title": "【Museum PV】大阪府立狭山池博物館（Osaka Pref. Sayamaike Museum）",
+          "videoId": "RociFYFISDg"
+        }
       },
       {
         "category": "walk",
@@ -3406,7 +4422,11 @@
         "sourceLabel": "大阪觀光局｜富田林寺內町",
         "url": "https://osaka-info.jp/spot/tondabayashi-jinaimachi/",
         "checkedOn": "2026-12-10",
-        "destination": true
+        "destination": true,
+        "video": {
+          "title": "富田林寺内町でくつろぎのひとときを過ごしませんか？",
+          "videoId": "7GayvawzWG8"
+        }
       },
       {
         "category": "castle",
@@ -3415,7 +4435,11 @@
         "sourceLabel": "大阪觀光局｜岸和田城",
         "url": "https://osaka-info.jp/spot/kishiwada-castle/",
         "checkedOn": "2026-12-10",
-        "destination": true
+        "destination": true,
+        "video": {
+          "title": "岸和田城公開動画③",
+          "videoId": "uvZp3uJAW8k"
+        }
       },
       {
         "category": "athlete",
@@ -3441,6 +4465,10 @@
         "extraSource": {
           "sourceLabel": "大阪樟蔭女子大學田辺聖子文學館",
           "url": "https://bungakukan.osaka-shoin.ac.jp/news/20260402.php"
+        },
+        "video": {
+          "title": "大阪樟蔭女子大学【田辺聖子文学館と大正名建築の樟古館】田辺聖子の愛蔵品展に行きました。スヌーピーのいる自室再現や愛藏品が展示。無料です。　 #shorts　＃大阪　＃交野　＃植物園 　#車なし旅行",
+          "videoId": "TV5U_6qJGx0"
         }
       },
       {
@@ -3463,7 +4491,11 @@
         "sourceLabel": "堺市博物館｜仁德天皇陵古墳百科",
         "url": "https://www.city.sakai.lg.jp/kanko/hakubutsukan/collection/mozukofungun/kofun.html",
         "destination": true,
-        "checkedOn": "2026-12-10"
+        "checkedOn": "2026-12-10",
+        "video": {
+          "title": "仁徳天皇陵古墳のドローン映像",
+          "videoId": "WkYBr3GiU9c"
+        }
       }
     ]
   },
@@ -3490,14 +4522,22 @@
         "title": "灘之打鬥祭",
         "text": "姬路市白濱町的松原八幡神社通常每年十月舉行秋祭。重點是三座神轎互相碰撞的神事，以及七台華麗祭典屋台巡行。",
         "sourceLabel": "兵庫縣觀光本部・灘之打鬥祭",
-        "url": "https://www.hyogo-tourism.jp/event/detail_2039.html"
+        "url": "https://www.hyogo-tourism.jp/event/detail_2039.html",
+        "video": {
+          "title": "「灘のけんか祭り」本宮　名物「神輿合わせ」に歓声　姫路",
+          "videoId": "8i3fmtKpDSM"
+        }
       },
       {
         "category": "walk",
         "title": "城崎溫泉街",
         "text": "豐岡市城崎溫泉的大谿川兩岸散布日式旅館，可穿浴衣沿河散步。鎮內七座公共浴場是特色，也有可歇腳的足湯。",
         "sourceLabel": "日本政府觀光局・城崎溫泉",
-        "url": "https://www.japan.travel/en/spot/2005/"
+        "url": "https://www.japan.travel/en/spot/2005/",
+        "video": {
+          "title": "城崎温泉1泊2日｜7つの外湯と浴衣でそぞろ歩く街並み、散り際の夜桜に包まれる大人旅 ♨️🌸",
+          "videoId": "_s_zYO6wlVE"
+        }
       },
       {
         "category": "season",
@@ -3506,7 +4546,11 @@
         "sourceLabel": "兵庫縣・兵庫觀光本部｜砥峰高原",
         "url": "https://www.hyogo-tourism.jp/spot/detail_1090.html",
         "checkedOn": "2026-12-10",
-        "destination": true
+        "destination": true,
+        "video": {
+          "title": "【播但線】ガジロウが行く！播但線の旅 〜砥峰高原編〜",
+          "videoId": "IqwLK-ZBiWE"
+        }
       },
       {
         "category": "craft",
@@ -3515,7 +4559,11 @@
         "sourceLabel": "丹波篠山市官方觀光網站｜丹波伝統工芸公園 立杭陶の郷",
         "url": "https://tourism.sasayama.jp/suenosato/",
         "checkedOn": "2026-12-10",
-        "destination": true
+        "destination": true,
+        "video": {
+          "title": "丹波焼＜立杭 陶の郷＞陶芸教室  Tamba-pottery",
+          "videoId": "lysVuJormOY"
+        }
       },
       {
         "category": "castle",
@@ -3524,7 +4572,11 @@
         "sourceLabel": "赤穗觀光協會｜赤穂城跡",
         "url": "https://ako-kankou.jp/sightseeing/ako-castle.html",
         "checkedOn": "2026-12-10",
-        "destination": true
+        "destination": true,
+        "video": {
+          "title": "【4K】赤穂城プロモーションムービー「赤穂城　物語のはじまり」（本編）",
+          "videoId": "3DGmEspEuzM"
+        }
       },
       {
         "category": "history",
@@ -3533,7 +4585,11 @@
         "sourceLabel": "朝來市政府｜史跡 生野銀山",
         "url": "https://www.city.asago.hyogo.jp/soshiki/24/1119.html",
         "checkedOn": "2026-12-10",
-        "destination": true
+        "destination": true,
+        "video": {
+          "title": "幕府の直轄鉱山として栄えた史跡、生野銀山。",
+          "videoId": "PGNOHxpCDts"
+        }
       },
       {
         "category": "athlete",
@@ -3559,6 +4615,10 @@
         "extraSource": {
           "sourceLabel": "延伸閱讀・city.takarazuka.hyogo.jp",
           "url": "https://www.city.takarazuka.hyogo.jp/citypromotion/monokotoba/7000042/7000045/7000168.html"
+        },
+        "video": {
+          "title": "手塚治虫の魅力が詰まった夢の世界、手塚治虫記念館【兵庫県宝塚市】",
+          "videoId": "x9oSwqb09mA"
         }
       },
       {
@@ -3592,14 +4652,22 @@
         "title": "東大寺與奈良公園",
         "text": "奈良市的東大寺可看約15米高的大佛與南大門金剛力士像。寺院周邊的奈良公園有野生鹿自由走動。",
         "sourceLabel": "奈良縣官方旅遊指南・奈良公園",
-        "url": "https://www.visitnara.jp/destinations/area/nara-park/"
+        "url": "https://www.visitnara.jp/destinations/area/nara-park/",
+        "video": {
+          "title": "奈良　「東大寺」Todaiji Temple in Nara",
+          "videoId": "deKYm8kOhx4"
+        }
       },
       {
         "category": "festival",
         "title": "若草山燒山",
         "text": "奈良市若草山通常每年1月舉行燒山，先放花火，再點燃山坡草地。冬夜可見火光照亮山形。",
         "sourceLabel": "奈良縣觀光協會・若草山燒山",
-        "url": "https://yamatoji.nara-kankou.or.jp/02nature/01mountain/01north_area/wakakusayama/event/wa19m8mbht/"
+        "url": "https://yamatoji.nara-kankou.or.jp/02nature/01mountain/01north_area/wakakusayama/event/wa19m8mbht/",
+        "video": {
+          "title": "【ライブ配信】若草山焼き2026 〜学長と一緒に眺める奈良の冬の風物詩〜",
+          "videoId": "8AiLW4l8xoo"
+        }
       },
       {
         "category": "food",
@@ -3613,14 +4681,22 @@
         "title": "吉野山櫻花",
         "text": "春天到吉野山看滿山櫻花，下千本至奧千本分區錯開綻放。可沿山路散步，順訪金峯山寺等修驗道聖地。",
         "sourceLabel": "日本政府觀光局・吉野山",
-        "url": "https://www.japan.travel/en/spot/985/"
+        "url": "https://www.japan.travel/en/spot/985/",
+        "video": {
+          "title": "【吉野山】 日本一の桜　満開の絶景！　一生に一度は見るべき桜の園",
+          "videoId": "D9QFIS0gshs"
+        }
       },
       {
         "category": "walk",
         "title": "奈良町町家",
         "text": "奈良市奈良町保留窄巷與商人町家，部分改為咖啡店和小店。到百年町家「奈良町熱鬧之家」可看昔日生活空間。",
         "sourceLabel": "日本政府觀光局・奈良町",
-        "url": "https://www.japan.travel/en/spot/2001/"
+        "url": "https://www.japan.travel/en/spot/2001/",
+        "video": {
+          "title": "奈良町にぎわいの家館内紹介",
+          "videoId": "TedekrUEQIc"
+        }
       },
       {
         "category": "craft",
@@ -3629,7 +4705,11 @@
         "sourceLabel": "奈良縣政府・工藝體驗奈良〈生駒市高山竹林園〉",
         "url": "https://www.pref.nara.lg.jp/kougei-taiken/1043.html",
         "checkedOn": "2026-12-10",
-        "destination": true
+        "destination": true,
+        "video": {
+          "title": "【オリジナル茶筌作りに挑戦！】ラブリータウンいこま27年4月1日（生駒市広報番組）",
+          "videoId": "68Z21BRzUAw"
+        }
       },
       {
         "category": "castle",
@@ -3638,7 +4718,11 @@
         "sourceLabel": "奈良縣觀光局・官方觀光網站「なら旅ネット」〈郡山城跡〉",
         "url": "https://yamatoji.nara-kankou.or.jp/03history/07castle/02west_area/koriyamajoseki/",
         "checkedOn": "2026-12-10",
-        "destination": true
+        "destination": true,
+        "video": {
+          "title": "大和郡山城編「第１話」｜奈良観光コンシェルジュが大和郡山市のお城をご紹介：Koriyama-Castle in Koriyama City｜Nara",
+          "videoId": "-wCvVLNyb6c"
+        }
       },
       {
         "category": "season",
@@ -3647,7 +4731,11 @@
         "sourceLabel": "天川村公所・官方觀光頁〈みたらい渓谷〉",
         "url": "https://www.vill.tenkawa.nara.jp/tourism/spot/5159/",
         "checkedOn": "2026-12-10",
-        "destination": true
+        "destination": true,
+        "video": {
+          "title": "関西屈指の渓谷美「みたらい渓谷」｜奈良観光コンシェルジュが天川村の渓谷をご紹介：Mitarai Valley in Tenkawa Village｜Nara",
+          "videoId": "Br9O5wnCYtU"
+        }
       },
       {
         "category": "athlete",
@@ -3669,6 +4757,10 @@
         "extraSource": {
           "sourceLabel": "東京文化財研究所｜上村松園年譜",
           "url": "https://www.tobunken.go.jp/materials/bukko/8636.html"
+        },
+        "video": {
+          "title": "奈良市・松伯美術館　日本画家　上村３代の挑戦紹介する展覧会",
+          "videoId": "gHOka2BV508"
         }
       },
       {
@@ -3702,14 +4794,22 @@
         "title": "熊野古道大門坂",
         "text": "在那智勝浦町沿長滿青苔的石階穿過古杉林，再往熊野那智大社與那智瀑布。全程多上坡階梯，宜穿防滑步行鞋。",
         "sourceLabel": "和歌山縣官方觀光網站・大門坂步行路線",
-        "url": "https://visitwakayama.jp/en/itineraries/detail_34.html"
+        "url": "https://visitwakayama.jp/en/itineraries/detail_34.html",
+        "video": {
+          "title": "世界遺産 熊野古道 大門坂 World Heritage Kumano-Kodo Daimon-Saka",
+          "videoId": "NZzNjRw9xHw"
+        }
       },
       {
         "category": "festival",
         "title": "那智扇祭",
         "text": "那智勝浦町的熊野那智大社通常每年七月舉行扇祭。扇神輿往那智瀑布前進，十二支大火把以火焰迎接並淨化神輿。",
         "sourceLabel": "和歌山縣觀光聯盟・那智扇祭",
-        "url": "https://www.wakayama-kanko.or.jp/events/detail_79.html"
+        "url": "https://www.wakayama-kanko.or.jp/events/detail_79.html",
+        "video": {
+          "title": "那智の扇祭り渡御祭（那智の火祭り）ライブ配信",
+          "videoId": "PXxFqwhN5iQ"
+        }
       },
       {
         "category": "food",
@@ -3723,14 +4823,22 @@
         "title": "高野山金剛峯寺",
         "text": "高野町的金剛峯寺是高野山真言宗總本山，可看彩繪襖門與蟠龍庭石庭。山上也有寺院宿坊，可體驗抄經或禪修。",
         "sourceLabel": "和歌山縣官方觀光網站・高野山",
-        "url": "https://visitwakayama.jp/en/stories/koyasan"
+        "url": "https://visitwakayama.jp/en/stories/koyasan",
+        "video": {
+          "title": "【世界遺産】総本山　金剛峯寺をお参りします！【前編】",
+          "videoId": "kffFjZ8-ZPg"
+        }
       },
       {
         "category": "castle",
         "title": "和歌山城",
         "text": "和歌山市的天守在戰火中焚毀，現為戰後復建，館內展示武具與甲冑。岡口門則是少數保存至今的原有建築。",
         "sourceLabel": "日本政府觀光局・和歌山城",
-        "url": "https://www.japan.travel/en/spot/957/"
+        "url": "https://www.japan.travel/en/spot/957/",
+        "video": {
+          "title": "和歌山市広報番組 ＿シリーズ「和歌山城築城の歴史に迫る」⑩岡口門",
+          "videoId": "T6tbkNN7JKI"
+        }
       },
       {
         "category": "season",
@@ -3739,7 +4847,11 @@
         "sourceLabel": "和歌山縣政府｜生石高原県立自然公園",
         "url": "https://www.pref.wakayama.lg.jp/prefg/032000/032500/park/area/03_oishi/index.html",
         "checkedOn": "2026-12-10",
-        "destination": true
+        "destination": true,
+        "video": {
+          "title": "ススキの草原広がる観光地「生石高原」　５年ぶりに春の風物詩『山焼き』　和歌山県（2023年3月12日）",
+          "videoId": "OQTT75atgW0"
+        }
       },
       {
         "category": "craft",
@@ -3748,7 +4860,11 @@
         "sourceLabel": "海南市觀光協會・海南觀光導航｜紀州漆器伝統産業会館（うるわし館）",
         "url": "https://www.kainankanko.com/highlight/kuroe/%E3%81%86%E3%82%8B%E3%82%8F%E3%81%97%E9%A4%A8%EF%BC%88%E7%B4%80%E5%B7%9E%E6%BC%86%E5%99%A8%E4%BC%9D%E7%B5%B1%E7%94%A3%E6%A5%AD%E4%BC%9A%E9%A4%A8%EF%BC%89.html",
         "checkedOn": "2026-12-10",
-        "destination": true
+        "destination": true,
+        "video": {
+          "title": "リポートプラス　第３回 「紀州漆器黒江塗りを体験してみた！」",
+          "videoId": "w24W-m-Ciu8"
+        }
       },
       {
         "category": "walk",
@@ -3757,7 +4873,11 @@
         "sourceLabel": "湯淺町觀光協會｜醸造の香り漂う 伝統的建造物群保存地区",
         "url": "https://www.yuasa-kankokyokai.com/article/1172/",
         "checkedOn": "2026-12-10",
-        "destination": true
+        "destination": true,
+        "video": {
+          "title": "【和歌山県湯浅町】醤油香る情緒あふれる古い町並みを堪能する約8.0kmの散歩道！所要時間 約4.5時間（※観光・食事時間含む）。2025年11月下旬。",
+          "videoId": "K42nChk3bBY"
+        }
       },
       {
         "category": "athlete",
@@ -3779,6 +4899,10 @@
         "extraSource": {
           "sourceLabel": "市立紀念館官方網站",
           "url": "https://www.ariyoshi-sawako.jp/"
+        },
+        "video": {
+          "title": "和歌山市出身の作家　有吉佐和子さんを知る【わがまち和歌山】",
+          "videoId": "-2YUp9xd8AM"
         }
       },
       {
@@ -3812,28 +4936,44 @@
         "title": "水木茂與《鬼太郎》",
         "text": "由境港站沿妖怪銅像走到水木茂紀念館。常設展從他的童年漫畫說起，再帶你走進《鬼太郎》的妖怪世界。",
         "sourceLabel": "鳥取縣觀光連盟・水木茂紀念館",
-        "url": "https://www.tottori-guide.jp/tourism/tour/view/1078"
+        "url": "https://www.tottori-guide.jp/tourism/tour/view/1078",
+        "video": {
+          "title": "【公式】水木しげる記念館案内",
+          "videoId": "6-J_d5PjeBc"
+        }
       },
       {
         "category": "food",
         "title": "境港松葉蟹",
         "text": "到境港市的境港水產物直賣中心找松葉蟹與紅楚蟹。市場旁有海鮮食堂，也設有可即場享用購入食品的用餐區。",
         "sourceLabel": "境港水產物直賣中心",
-        "url": "https://sanmaki-direct.jp/"
+        "url": "https://sanmaki-direct.jp/",
+        "video": {
+          "title": "【境港】カニ水揚げ日本一！境港の朝イチで潜入したら「本物」の旨さに衝撃を受けた…🦀",
+          "videoId": "Py292xTLgpI"
+        }
       },
       {
         "category": "festival",
         "title": "鳥取香香傘舞祭",
         "text": "鳥取市若櫻街道一帶通常於每年八月中旬舉行傘舞祭。舞蹈由因幡傘舞改編，彩傘與鈴聲是主要看點。",
         "sourceLabel": "鳥取縣官方觀光指南｜香香祭",
-        "url": "https://www.tottori-tour.jp/en/sightseeing/772/"
+        "url": "https://www.tottori-tour.jp/en/sightseeing/772/",
+        "video": {
+          "title": "第61回鳥取しゃんしゃん祭一斉傘踊り　智頭街道LIVE　【アーカイブ】",
+          "videoId": "hRDzxTa_zvs"
+        }
       },
       {
         "category": "history",
         "title": "倉吉白壁土藏群",
         "text": "沿倉吉市玉川散步，看看江戶與明治時期留下的白壁倉庫、紅色石州瓦及石橋。舊倉庫與町家也改作商店和咖啡店。",
         "sourceLabel": "倉吉觀光 MICE 協會｜白壁土藏群",
-        "url": "https://www.kurayoshi-kankou.jp/kurayoshi_area/shirakabedozogun/"
+        "url": "https://www.kurayoshi-kankou.jp/kurayoshi_area/shirakabedozogun/",
+        "video": {
+          "title": "ふら〜りお散歩　赤瓦白壁土蔵群",
+          "videoId": "f8fOHNVjIOc"
+        }
       },
       {
         "category": "season",
@@ -3842,7 +4982,11 @@
         "sourceLabel": "智頭町觀光協會暮らし屋｜芦津渓谷",
         "url": "https://chizukankou-kurashiya.jp/highlight/nature/ashizu/",
         "checkedOn": "2026-12-10",
-        "destination": true
+        "destination": true,
+        "video": {
+          "title": "芦津渓谷で五感を使った究極の癒やし体験「森林セラピー」鳥取県智頭町",
+          "videoId": "9n1fcCJxwQc"
+        }
       },
       {
         "category": "craft",
@@ -3851,7 +4995,11 @@
         "sourceLabel": "鳥取市政府｜鳥取市あおや和紙工房のご案内",
         "url": "https://www.city.tottori.lg.jp/page/5151.html",
         "checkedOn": "2026-12-10",
-        "destination": true
+        "destination": true,
+        "video": {
+          "title": "【青谷の超美し過ぎるランプシェード《Lampshade》Woo~!〖Japanese washi Paper〗紙すき体験も有るよPaper making experience】# 231",
+          "videoId": "8EbdaMrx5A8"
+        }
       },
       {
         "category": "castle",
@@ -3860,7 +5008,11 @@
         "sourceLabel": "鳥取市觀光協會｜鳥取城跡「日本（ひのもと）にかくれなき名山」に築かれた城",
         "url": "https://www.torican.jp/tottori-jouseki",
         "checkedOn": "2026-12-10",
-        "destination": true
+        "destination": true,
+        "video": {
+          "title": "4鳥取城跡の見どころ編",
+          "videoId": "TAVyLIs7DQw"
+        }
       },
       {
         "category": "walk",
@@ -3869,7 +5021,11 @@
         "sourceLabel": "岩美町政府｜浦富海岸自然探勝路",
         "url": "https://www.iwami.gr.jp/2473.htm",
         "checkedOn": "2026-12-10",
-        "destination": true
+        "destination": true,
+        "video": {
+          "title": "【鳥取・浦富海岸】こんなハイキングコース知らなかった！絶景の続く自然探勝路",
+          "videoId": "EZ1WYrvh2j0"
+        }
       },
       {
         "category": "athlete",
@@ -3882,6 +5038,10 @@
         "extraSource": {
           "sourceLabel": "延伸閱讀・pref.tottori.lg.jp",
           "url": "https://www.pref.tottori.lg.jp/299411.htm"
+        },
+        "video": {
+          "title": "鳥取県初の金メダル　入江聖奈選手の功績をたたえ「ゴールドポスト」設置",
+          "videoId": "fZALtcp93oY"
         }
       },
       {
@@ -3895,6 +5055,10 @@
         "extraSource": {
           "sourceLabel": "延伸閱讀・iwamikanko.org",
           "url": "https://www.iwamikanko.org/sightseeing/323/"
+        },
+        "video": {
+          "title": "【山陰最古温泉♨️岩井温泉・小説家・尾崎翠(おさきみどり)の生誕地・ゆかむりの郷・Tottori Iwai Hot springs?】# 230",
+          "videoId": "FpvcNtrmOkU"
         }
       },
       {
@@ -3928,7 +5092,11 @@
         "title": "出雲大社",
         "text": "到出雲市大社町參訪供奉大國主大神的出雲大社。留意國寶本殿的大社造建築，以及神樂殿懸掛的巨大注連繩。",
         "sourceLabel": "島根縣官方觀光網｜松江與出雲路線",
-        "url": "https://www.kankou-shimane.com/en/modelcourses/9639"
+        "url": "https://www.kankou-shimane.com/en/modelcourses/9639",
+        "video": {
+          "title": "【令和8年・8年ぶり8本目 】出雲大社神楽殿 日本一大しめ縄制作・奉納の軌跡",
+          "videoId": "KJE4bUVdR1A"
+        }
       },
       {
         "category": "food",
@@ -3942,21 +5110,33 @@
         "title": "石見神樂",
         "text": "石見地方每年九至十一月的秋祭盛行奉納神樂，以華麗衣裝演繹神話。大田市溫泉津的龍御前神社也有夜神樂公演。",
         "sourceLabel": "島根縣官方觀光網｜石見神樂觀賞指南",
-        "url": "https://www.kankou-shimane.com/pickup/6770.html"
+        "url": "https://www.kankou-shimane.com/pickup/6770.html",
+        "video": {
+          "title": "龍御前神社での夜神楽",
+          "videoId": "nqlzxh-Jklg"
+        }
       },
       {
         "category": "festival",
         "title": "松江水鄉祭花火",
         "text": "松江市宍道湖東岸可觀賞湖上花火，亮點是夜空與湖面的倒影。二〇二六年活動於八月一至二日舉行。",
         "sourceLabel": "島根縣官方觀光網｜松江水鄉祭2026",
-        "url": "https://www.kankou-shimane.com/events/43924"
+        "url": "https://www.kankou-shimane.com/events/43924",
+        "video": {
+          "title": "【圧巻の一万発】松江水郷祭 2026 湖上花火大会(1日目)",
+          "videoId": "7CQDUZYxj9E"
+        }
       },
       {
         "category": "walk",
         "title": "鹽見繩手",
         "text": "沿松江城北側護城河走鹽見繩手，欣賞老松與城下町建築。途中可到武家屋敷，或順訪小泉八雲紀念館與舊居。",
         "sourceLabel": "島根縣官方觀光網｜松江與出雲路線",
-        "url": "https://www.kankou-shimane.com/en/modelcourses/9639"
+        "url": "https://www.kankou-shimane.com/en/modelcourses/9639",
+        "video": {
+          "title": "【昼編】松江市観光PR動画　～そわそわ～",
+          "videoId": "8Y6HfeibYuw"
+        }
       },
       {
         "category": "season",
@@ -3965,7 +5145,11 @@
         "sourceLabel": "島根縣官方觀光資訊「しまね観光ナビ」｜国立公園三瓶山",
         "url": "https://www.kankou-shimane.com/destination/20287",
         "checkedOn": "2026-12-10",
-        "destination": true
+        "destination": true,
+        "video": {
+          "title": "Breakfast above the clouds on top of Mt. Sanbe. | Shimane, Japan",
+          "videoId": "s1l0bkQK6mI"
+        }
       },
       {
         "category": "craft",
@@ -3974,7 +5158,11 @@
         "sourceLabel": "島根縣官方觀光資訊「しまね観光ナビ」｜石州和紙会館",
         "url": "https://www.kankou-shimane.com/destination/21238",
         "checkedOn": "2026-12-10",
-        "destination": true
+        "destination": true,
+        "video": {
+          "title": "Special Episode : What is Sekishu Washi? (With Partial English Subtitles)",
+          "videoId": "yjnTG7Jb0pY"
+        }
       },
       {
         "category": "castle",
@@ -3983,7 +5171,11 @@
         "sourceLabel": "島根縣官方觀光資訊「しまね観光ナビ」｜月山富田城跡",
         "url": "https://www.kankou-shimane.com/destination/20377",
         "checkedOn": "2026-12-10",
-        "destination": true
+        "destination": true,
+        "video": {
+          "title": "月山富田城跡＠島根県観光連盟",
+          "videoId": "Uh98yQxqoik"
+        }
       },
       {
         "category": "athlete",
@@ -4009,6 +5201,10 @@
         "extraSource": {
           "sourceLabel": "延伸閱讀・hearn-museum-matsue.jp",
           "url": "https://www.hearn-museum-matsue.jp/hearn.html"
+        },
+        "video": {
+          "title": "【怪談アニメ】3分で分かる小泉八雲の怪談　第4話『小豆とぎ橋』【島根県松江市】",
+          "videoId": "ARl8fa3dua0"
         }
       },
       {
@@ -4022,6 +5218,10 @@
         "extraSource": {
           "sourceLabel": "延伸閱讀・kankou-shimane.com",
           "url": "https://www.kankou-shimane.com/shimanekko/design/"
+        },
+        "video": {
+          "title": "【しまねっこインスニャライブ】新しい「しまねっこのお家」にゃ♪",
+          "videoId": "zdzN1RaUWMc"
         }
       }
     ]
@@ -4042,7 +5242,11 @@
         "title": "倉敷美觀地區",
         "text": "到倉敷市沿柳樹河岸散步，看江戶至明治時期的商家與倉庫。舊建築如今設有店舖和咖啡館，也可乘小舟看街景。",
         "sourceLabel": "日本政府觀光局｜倉敷",
-        "url": "https://www.japan.travel/en/destinations/chugoku/okayama/kurashiki/"
+        "url": "https://www.japan.travel/en/destinations/chugoku/okayama/kurashiki/",
+        "video": {
+          "title": "倉敷美観地区/くらしき川舟流し",
+          "videoId": "CDbZnyrT-GY"
+        }
       },
       {
         "category": "food",
@@ -4056,14 +5260,22 @@
         "title": "Uraja 舞祭",
         "text": "岡山市中心通常每年八月舉行舞祭，舞者畫上溫羅妝巡遊街頭。壓軸「總舞」讓觀眾與舞者一起跳舞。",
         "sourceLabel": "Uraja 主辦方｜舞祭基礎知識",
-        "url": "https://uraja.jp/about/overview/"
+        "url": "https://uraja.jp/about/overview/",
+        "video": {
+          "title": "夏まつり「うらじゃ」始まる　2日間で3300人が踊りを披露　岡山",
+          "videoId": "fG_SJM7XrDw"
+        }
       },
       {
         "category": "craft",
         "title": "兒島牛仔褲街",
         "text": "到倉敷市兒島逛牛仔褲街，挑選本地製作的牛仔服飾。當地小型工房延續傳統機器與染色技術，可留意各店的布料特色。",
         "sourceLabel": "日本政府觀光局｜倉敷",
-        "url": "https://www.japan.travel/en/destinations/chugoku/okayama/kurashiki/"
+        "url": "https://www.japan.travel/en/destinations/chugoku/okayama/kurashiki/",
+        "video": {
+          "title": "【児島ジーンズ本店】第一弾！ジーンズストリートの見どころを名物店長がご案内します！児島ジーンズ【公式】",
+          "videoId": "FK22P_12dJ0"
+        }
       },
       {
         "category": "season",
@@ -4072,7 +5284,11 @@
         "sourceLabel": "一般社團法人真庭觀光局｜真庭觀光WEB〈神庭の滝〉",
         "url": "https://www.maniwa.or.jp/web/?c=spot-2&pk=2",
         "checkedOn": "2026-12-10",
-        "destination": true
+        "destination": true,
+        "video": {
+          "title": "神庭の滝",
+          "videoId": "qBLqnltObZY"
+        }
       },
       {
         "category": "castle",
@@ -4081,7 +5297,11 @@
         "sourceLabel": "公益社團法人岡山縣觀光聯盟｜岡山觀光WEB〈津山城（鶴山公園）〉",
         "url": "https://www.okayama-kanko.jp/spot/detail_10439.html",
         "checkedOn": "2026-12-10",
-        "destination": true
+        "destination": true,
+        "video": {
+          "title": "津山まなびの鉄道館と津山城(鶴山公園)の魅力を90秒で紹介!",
+          "videoId": "oQ0JcaqNZ_U"
+        }
       },
       {
         "category": "history",
@@ -4090,7 +5310,11 @@
         "sourceLabel": "公益社團法人岡山縣觀光聯盟｜岡山觀光WEB〈旧閑谷学校〉",
         "url": "https://www.okayama-kanko.jp/spot/detail_11002.html",
         "checkedOn": "2026-12-10",
-        "destination": true
+        "destination": true,
+        "video": {
+          "title": "特別史跡・旧閑谷学校",
+          "videoId": "Ew1kuOSt8-8"
+        }
       },
       {
         "category": "athlete",
@@ -4103,6 +5327,10 @@
         "extraSource": {
           "sourceLabel": "岡山市政府",
           "url": "https://www.city.okayama.jp/shisei/0000074075.html"
+        },
+        "video": {
+          "title": "2023.11.22　【紅葉の玉手箱】「人見絹枝と吉行あぐり秘話！」【4K映像（映像ジャーナリスト　宮﨑　賢）",
+          "videoId": "cMy2fcPqTFc"
         }
       },
       {
@@ -4116,6 +5344,10 @@
         "extraSource": {
           "sourceLabel": "夢二郷土美術館",
           "url": "https://yumeji-art-museum.com/category/birthplace-memorial-musuem/"
+        },
+        "video": {
+          "title": "夢二生家記念館・少年山荘 公式PR動画",
+          "videoId": "FxCFXCwMhS4"
         }
       },
       {
@@ -4156,7 +5388,11 @@
         "title": "廣島花節",
         "text": "通常每年五月，廣島市中區平和大通與和平紀念公園舉行花節。花飾巡遊與音樂舞臺之外，可看市民培育的花卉展示。",
         "sourceLabel": "廣島花節實行委員會：花節介紹",
-        "url": "https://www.hiroshima-ff.com/about/index.html"
+        "url": "https://www.hiroshima-ff.com/about/index.html",
+        "video": {
+          "title": "ゴールデンウィーク恒例　フラワーフェスティバル開幕　広島",
+          "videoId": "x75zbTQhW2w"
+        }
       },
       {
         "category": "craft",
@@ -4172,7 +5408,11 @@
         "sourceLabel": "庄原觀光推進機構・庄原觀光導航〈神龍湖〉",
         "url": "https://www.shobara-info.com/2945",
         "checkedOn": "2026-12-10",
-        "destination": true
+        "destination": true,
+        "video": {
+          "title": "「帝釈峡遊覧船」神龍湖の名所を巡る40分の水上散歩　2024.11.9　広島県神石郡神石高原町　撮影:CANON　EOS　R7＋SIGMA　10-18mm F2.8＋ジンバル SCORP-C",
+          "videoId": "54M57hw-DYI"
+        }
       },
       {
         "category": "castle",
@@ -4181,7 +5421,11 @@
         "sourceLabel": "廣島縣觀光聯盟・Dive! Hiroshima〈Fukuyama Castle Park〉",
         "url": "https://dive-hiroshima.com/en/explore/178/",
         "checkedOn": "2026-12-10",
-        "destination": true
+        "destination": true,
+        "video": {
+          "title": "城といきるまち　福山市 -Fukuyama Castle Illuminated- 60秒Ver.",
+          "videoId": "DTG0ONVXsiQ"
+        }
       },
       {
         "category": "history",
@@ -4190,7 +5434,11 @@
         "sourceLabel": "竹原市觀光協會・竹原觀光網站〈大久野島戦争遺構〉",
         "url": "https://www.takeharakankou.jp/beginner/war-heritage-site-ohkunoshima/",
         "checkedOn": "2026-12-10",
-        "destination": true
+        "destination": true,
+        "video": {
+          "title": "大久野島毒ガス工場｜瀬戸内の小さな島は、なぜ毒ガス製造の拠点になったのか？",
+          "videoId": "-nz0YLKTuT8"
+        }
       },
       {
         "category": "walk",
@@ -4199,7 +5447,11 @@
         "sourceLabel": "尾道觀光協會・尾道觀光導航〈古寺めぐりコース〉",
         "url": "https://www.ononavi.jp/spots/detail.html?detail_id=416",
         "checkedOn": "2026-12-10",
-        "destination": true
+        "destination": true,
+        "video": {
+          "title": "尾道古寺めぐり・路地裏めぐり（広島県尾道市）尾道駅→持光寺→光明寺→宝土寺→天寧寺→艮神社→妙宣寺→慈観寺→御袖天満宮→西郷寺→浄土寺→海龍寺",
+          "videoId": "-mj3xHzpQus"
+        }
       },
       {
         "category": "athlete",
@@ -4221,6 +5473,10 @@
         "extraSource": {
           "sourceLabel": "新宿區立圖書館：林芙美子生平",
           "url": "https://www.library.shinjuku.tokyo.jp/database/jinbutuyukari/060/post46.html"
+        },
+        "video": {
+          "title": "千光寺・文学のこみち・猫の細道／尾道を代表する絶景を満喫し、猫の細道で猫に出会う／広島県尾道市　2025.10.21【4K】",
+          "videoId": "XYvuG6HjQis"
         }
       },
       {
@@ -4250,28 +5506,44 @@
         "title": "錦帶橋",
         "text": "岩國市錦川上的五連木橋，以精細木組構成拱形橋身。走上橋看河景，春季賞櫻、秋季看紅葉各有景致。",
         "sourceLabel": "山口縣觀光連盟：錦帶橋",
-        "url": "https://yamaguchi-tourism.jp/spot/detail_11342.html"
+        "url": "https://yamaguchi-tourism.jp/spot/detail_11342.html",
+        "video": {
+          "title": "IWAKUNI City, Yamaguchi, Japan, 4K_錦帯橋のあるまち山口県岩国市_Short Ver. 【分散型旅行】",
+          "videoId": "9lkxGAgIRC4"
+        }
       },
       {
         "category": "food",
         "title": "唐戶市場河豚料理",
         "text": "到下關市唐戶市場品嚐河豚刺身與炸河豚。週末及日本假日的海鮮攤位還有河豚湯，可望着關門海峽吃午餐。",
         "sourceLabel": "山口縣觀光連盟：唐戶市場",
-        "url": "https://yamaguchi-tourism.jp/spot/detail_11069.html"
+        "url": "https://yamaguchi-tourism.jp/spot/detail_11069.html",
+        "video": {
+          "title": "【グルメ】ふぐの本場！下関で唐揚げからステーキまで食べ尽くしてみた！",
+          "videoId": "NZynKSeeOQI"
+        }
       },
       {
         "category": "festival",
         "title": "山口七夕燈籠祭",
         "text": "通常每年8月在山口市舉行，大殿地區與商店街以紅燈籠相連。留意提燈山笠，以及掛滿燈籠的大型燈籠樹。",
         "sourceLabel": "山口市故鄉祭實行委員會：燈籠祭歷史",
-        "url": "https://y-chouchin.jp/history"
+        "url": "https://y-chouchin.jp/history",
+        "video": {
+          "title": "みんなのふるさと　VOL205　　「山口の夜を紅く染める　山口七夕ちょうちんまつり」",
+          "videoId": "N3TqtlcW0pM"
+        }
       },
       {
         "category": "history",
         "title": "萩城下町",
         "text": "萩市城下町保留武士宅邸、土牆與舊街道格局，適合步行細看。可到菊屋家住宅，了解昔日富商生活與町屋建築。",
         "sourceLabel": "萩市觀光協會：萩城下町",
-        "url": "https://www.hagishi.com/en/locations/castle_town/"
+        "url": "https://www.hagishi.com/en/locations/castle_town/",
+        "video": {
+          "title": "萩城下町（Hagi Castle Town）山口県萩市（Hagi City,JAPAN）",
+          "videoId": "AcgdFE0xnGw"
+        }
       },
       {
         "category": "season",
@@ -4280,7 +5552,11 @@
         "sourceLabel": "山口縣觀光聯盟｜秋吉台",
         "url": "https://yamaguchi-tourism.jp/spot/detail_14537.html",
         "checkedOn": "2026-12-10",
-        "destination": true
+        "destination": true,
+        "video": {
+          "title": "【秋吉台】初めて秋吉台に来た人は展望台から若竹山まで歩いてみよう！#山口県  #観光 #旅行",
+          "videoId": "MqMO6gITXgw"
+        }
       },
       {
         "category": "craft",
@@ -4289,7 +5565,11 @@
         "sourceLabel": "山口觀光會議協會｜山口ふるさと伝承総合センター",
         "url": "https://yamaguchi-city.jp/details/aa_densyo.html",
         "checkedOn": "2026-12-10",
-        "destination": true
+        "destination": true,
+        "video": {
+          "title": "【第2回】山口ふるさと伝承総合センターで「大内塗」の箸作り体験",
+          "videoId": "9LCREPb96T4"
+        }
       },
       {
         "category": "castle",
@@ -4298,7 +5578,11 @@
         "sourceLabel": "山口縣觀光聯盟｜岩国城",
         "url": "https://yamaguchi-tourism.jp/spot/detail_11341.html",
         "checkedOn": "2026-12-10",
-        "destination": true
+        "destination": true,
+        "video": {
+          "title": "やまぐち映像図鑑 NO.033 岩国城［岩国市］ | Iwakuni Castle [ Iwakuni-city ]",
+          "videoId": "N0tLe48-Q10"
+        }
       },
       {
         "category": "athlete",
@@ -4311,6 +5595,10 @@
         "extraSource": {
           "sourceLabel": "山口市政府",
           "url": "https://www.city.yamaguchi.lg.jp/site/topics/141074.html"
+        },
+        "video": {
+          "title": "【山口旅行vlog-湯田温泉編-】 心癒される湯けむりの町のおすすめ10ヶ所を巡る。1日ゆったり日帰り旅行 | 地元のお店と素敵な神社⛩️",
+          "videoId": "8r2XGhPZHig"
         }
       },
       {
@@ -4324,6 +5612,10 @@
         "extraSource": {
           "sourceLabel": "長門市政府",
           "url": "https://www.city.nagato.yamaguchi.jp/site/kanko/2200.html"
+        },
+        "video": {
+          "title": "やまぐち映像図鑑 NO.063 金子みすゞ記念館［長門市］ | Kaneko Misuzu Memorial Museum [ Nagato-city ]",
+          "videoId": "kt3we8TGv9k"
         }
       },
       {
@@ -4357,7 +5649,11 @@
         "title": "阿波舞",
         "text": "德島市中心通常每年八月舉行阿波舞，舞團隨伴奏在街頭演舞。錯過夏祭，也可到阿波舞會館看全年公演。",
         "sourceLabel": "德島市官方觀光站：阿波舞",
-        "url": "https://funfun-tokushima.jp/event/%E9%98%BF%E6%B3%A2%E3%81%8A%E3%81%A9%E3%82%8A/"
+        "url": "https://funfun-tokushima.jp/event/%E9%98%BF%E6%B3%A2%E3%81%8A%E3%81%A9%E3%82%8A/",
+        "video": {
+          "title": "Tokushima City Awa Odori Tourism Promotion Video 180 Seconds　徳島市阿波おどり観光プロモーション動画180秒",
+          "videoId": "Gm0eGY4oW80"
+        }
       },
       {
         "category": "food",
@@ -4371,21 +5667,33 @@
         "title": "祖谷藤蔓橋",
         "text": "到三好市西祖谷走過以藤蔓編成的吊橋，橋面縫隙可見下方溪谷。橋身每三年換架，過橋後可順道看琵琶瀑布。",
         "sourceLabel": "三好市官方觀光站：祖谷藤蔓橋",
-        "url": "https://miyoshi-tourism.jp/ja/spot/46/"
+        "url": "https://miyoshi-tourism.jp/ja/spot/46/",
+        "video": {
+          "title": "あわっ子によるあわ文化の魅力発信　～ 祖谷のかずら橋 編 ～",
+          "videoId": "l136lFuujHE"
+        }
       },
       {
         "category": "craft",
         "title": "藍之館",
         "text": "藍住町的藍之館設於藍商奥村家舊宅，展示阿波藍的栽培與加工用具。館內可體驗以天然灰汁發酵染液進行藍染。",
         "sourceLabel": "德島縣觀光資訊阿波導航：藍之館",
-        "url": "https://www.awanavi.jp/archives/spot/2884"
+        "url": "https://www.awanavi.jp/archives/spot/2884",
+        "video": {
+          "title": "藍の館 ／徳島いきいきテレビ",
+          "videoId": "Sh9wgTQWFKs"
+        }
       },
       {
         "category": "season",
         "title": "鳴門漩渦",
         "text": "鳴門市的鳴門海峽可觀察潮汐形成的漩渦，春秋大潮時尤其壯觀。出發前先查潮汐表，平潮時看不到漩渦。",
         "sourceLabel": "鳴門市官方旅遊站：鳴門漩渦",
-        "url": "https://naruto-tourism.jp/en/spot/14864"
+        "url": "https://naruto-tourism.jp/en/spot/14864",
+        "video": {
+          "title": "Naruto Whirlpools 【Tokushima Prefecture】",
+          "videoId": "7lN3rUVcnFs"
+        }
       },
       {
         "category": "castle",
@@ -4394,7 +5702,11 @@
         "sourceLabel": "德島縣觀光協會・阿波ナビ〈徳島城跡〉",
         "url": "https://www.awanavi.jp/archives/spot/2829",
         "checkedOn": "2026-12-10",
-        "destination": true
+        "destination": true,
+        "video": {
+          "title": "【徳島城】阿波踊りが発祥した蜂須賀氏の城",
+          "videoId": "wxYKD7Coe7Q"
+        }
       },
       {
         "category": "history",
@@ -4403,7 +5715,11 @@
         "sourceLabel": "德島縣觀光協會・阿波ナビ〈鳴門市ドイツ館〉",
         "url": "https://www.awanavi.jp/archives/spot/2889",
         "checkedOn": "2026-12-10",
-        "destination": true
+        "destination": true,
+        "video": {
+          "title": "鳴門市ドイツ館",
+          "videoId": "kl15g0z7LoQ"
+        }
       },
       {
         "category": "walk",
@@ -4412,7 +5728,11 @@
         "sourceLabel": "德島縣觀光協會・阿波ナビ〈脇町うだつの町並み〉",
         "url": "https://www.awanavi.jp/archives/spot/19082",
         "checkedOn": "2026-12-10",
-        "destination": true
+        "destination": true,
+        "video": {
+          "title": "美馬市映像アーカイブ16 うだつの町並み",
+          "videoId": "r0eyVsto5nM"
+        }
       },
       {
         "category": "season",
@@ -4421,7 +5741,11 @@
         "sourceLabel": "德島縣觀光協會・阿波ナビ〈阿波の土柱〉",
         "url": "https://www.awanavi.jp/archives/spot/19024",
         "checkedOn": "2026-12-10",
-        "destination": true
+        "destination": true,
+        "video": {
+          "title": "阿波の土柱",
+          "videoId": "0nU8D_UkegE"
+        }
       },
       {
         "category": "athlete",
@@ -4447,6 +5771,10 @@
         "extraSource": {
           "sourceLabel": "延伸閱讀・bungakushodo.jp",
           "url": "https://www.bungakushodo.jp/introduction.html"
+        },
+        "video": {
+          "title": "追悼　瀬戸内寂聴さん　～徳島県立文学書道館の記帳所および瀬戸内寂聴記念室～",
+          "videoId": "WLWwywO5S0o"
         }
       },
       {
@@ -4487,14 +5815,22 @@
         "title": "丸龜城",
         "text": "丸龜市的丸龜城保留三層三階木造天守，是日本十二座現存天守之一。登城時留意石垣向上彎曲的「扇之坡度」。",
         "sourceLabel": "香川縣觀光協會｜丸龜城",
-        "url": "https://www.my-kagawa.jp/point/117"
+        "url": "https://www.my-kagawa.jp/point/117",
+        "video": {
+          "title": "丸亀城",
+          "videoId": "CXJuNvPcas0"
+        }
       },
       {
         "category": "festival",
         "title": "丸龜城祭",
         "text": "丸龜市通常每年五月在丸龜城舉行城祭，城區有多種活動。可一併走訪城內觀光案內所，看看當地傳統團扇。",
         "sourceLabel": "香川縣觀光協會｜丸龜城與城祭",
-        "url": "https://www.my-kagawa.jp/en/see-and-do/10084"
+        "url": "https://www.my-kagawa.jp/en/see-and-do/10084",
+        "video": {
+          "title": "城下町にぎわう「丸亀お城まつり」始まる　石川県七尾市の特産品販売も　香川",
+          "videoId": "-WHaOdYk5w8"
+        }
       },
       {
         "category": "season",
@@ -4503,7 +5839,11 @@
         "sourceLabel": "香川縣觀光協會｜寒霞渓",
         "url": "https://www.my-kagawa.jp/point/219/",
         "checkedOn": "2026-12-10",
-        "destination": true
+        "destination": true,
+        "video": {
+          "title": "【瀬戸内海 小豆島】寒霞渓の初夏 ロープウェイの空の旅　車窓から初夏を満喫しよう！ / 寒霞渓ロープウェイ",
+          "videoId": "fDYlkKD_dnI"
+        }
       },
       {
         "category": "craft",
@@ -4512,7 +5852,11 @@
         "sourceLabel": "香川縣觀光協會｜【ものづくり体験】丸亀うちわミュージアム",
         "url": "https://www.my-kagawa.jp/point/110/",
         "checkedOn": "2026-12-10",
-        "destination": true
+        "destination": true,
+        "video": {
+          "title": "丸亀うちわ｜４００年の歴史と職人技",
+          "videoId": "28PC9gDjroU"
+        }
       },
       {
         "category": "history",
@@ -4521,7 +5865,11 @@
         "sourceLabel": "香川縣觀光協會｜塩飽勤番所跡",
         "url": "https://www.my-kagawa.jp/point/112/",
         "checkedOn": "2026-12-10",
-        "destination": true
+        "destination": true,
+        "video": {
+          "title": "塩飽勤番所",
+          "videoId": "1cL0f9UQFAs"
+        }
       },
       {
         "category": "walk",
@@ -4530,7 +5878,11 @@
         "sourceLabel": "土庄町商工觀光課｜エンジェルロード",
         "url": "https://www.town.tonosho.kagawa.jp/gyosei/soshiki/shoko/4/3/172.html",
         "checkedOn": "2026-12-10",
-        "destination": true
+        "destination": true,
+        "video": {
+          "title": "【8K360°VR】香川県　エンジェルロード（小豆地域／土庄町）《香川県》",
+          "videoId": "qOqgWcNycaI"
+        }
       },
       {
         "category": "athlete",
@@ -4548,7 +5900,11 @@
         "sourceLabel": "二十四の瞳電影村｜壺井栄文學館",
         "url": "https://www.24hitomi.or.jp/tuboisakae/",
         "checkedOn": "2026-12-10",
-        "detail": "作家"
+        "detail": "作家",
+        "video": {
+          "title": "Twenty-Four Eyes Movie Village Stroll　『小豆島』",
+          "videoId": "ck-U8J32dkI"
+        }
       },
       {
         "category": "mascot",
@@ -4588,21 +5944,33 @@
         "title": "新居濱太鼓祭",
         "text": "新居濱市通常每年十月舉行太鼓祭，山根運動場等地可看太鼓台競演。留意金銀線刺繡飾幕，以及眾人將太鼓台高舉過頭的場面。",
         "sourceLabel": "愛媛縣官方觀光網・新居濱太鼓祭",
-        "url": "https://www.iyokannet.jp/event/2553"
+        "url": "https://www.iyokannet.jp/event/2553",
+        "video": {
+          "title": "新居浜太鼓祭り（令和元年（2019年））観光PR映像",
+          "videoId": "PS8PfSavr84"
+        }
       },
       {
         "category": "castle",
         "title": "松山城天守",
         "text": "松山市的松山城保有江戶時代現存天守，相連建物則為昭和時期復建。可留意瓦上的葵紋，並從頂層眺望市街。",
         "sourceLabel": "松山城官方網站・天守與本壇",
-        "url": "https://www.matsuyamajo.jp/discover/tenshu.html"
+        "url": "https://www.matsuyamajo.jp/discover/tenshu.html",
+        "video": {
+          "title": "観光地探訪　松山城　Matsuyama Castle",
+          "videoId": "8keJanYQNuQ"
+        }
       },
       {
         "category": "craft",
         "title": "今治毛巾 LAB",
         "text": "到今治市的今治毛巾本店與 LAB，可選購品牌認證毛巾。館內以吸水性五秒規則展示品質，也有毛巾織造體驗與織機示範。",
         "sourceLabel": "愛媛縣官方觀光網・今治毛巾本店與 LAB",
-        "url": "https://www.iyokannet.jp/spot/2643"
+        "url": "https://www.iyokannet.jp/spot/2643",
+        "video": {
+          "title": "【今治タオル】タオルへの想い篇 Passion for Towels【Imabari Towel】",
+          "videoId": "J-Nmb21Fe9Y"
+        }
       },
       {
         "category": "season",
@@ -4611,7 +5979,11 @@
         "sourceLabel": "愛媛縣官方觀光網站 Visit Ehime Japan｜Omogo Gorge (Omogokei)",
         "url": "https://www.visitehimejapan.com/en/things-to-do/spots/0024/",
         "checkedOn": "2026-12-10",
-        "destination": true
+        "destination": true,
+        "video": {
+          "title": "🏞️愛媛の真ん中に、こんな透明な川がある？｜面河渓",
+          "videoId": "3GbJrTk-v9Q"
+        }
       },
       {
         "category": "history",
@@ -4620,7 +5992,11 @@
         "sourceLabel": "愛媛縣官方觀光網站「いよ観ネット」｜道の駅 マイントピア別子",
         "url": "https://www.iyokannet.jp/spot/1710",
         "checkedOn": "2026-12-10",
-        "destination": true
+        "destination": true,
+        "video": {
+          "title": "マイントピア別子 観光坑道(近代ゾーン)",
+          "videoId": "NyoB00ik9aM"
+        }
       },
       {
         "category": "walk",
@@ -4629,7 +6005,11 @@
         "sourceLabel": "內子町觀光協會｜八日市・護国の町並み",
         "url": "https://www.we-love-uchiko.jp/spot/preservation_district/",
         "checkedOn": "2026-12-10",
-        "destination": true
+        "destination": true,
+        "video": {
+          "title": "【四国・愛媛】うちこちゃんがゆく！⑫町並み散歩👣観光スポット＆グルメ紹介！Walking Tour in Beautiful Townscape of Uchiko, JAPAN",
+          "videoId": "-6gi922xKWg"
+        }
       },
       {
         "category": "athlete",
@@ -4655,6 +6035,10 @@
         "extraSource": {
           "sourceLabel": "愛媛縣觀光物產協會「いよ觀ネット」",
           "url": "https://www.iyokannet.jp/spot/400"
+        },
+        "video": {
+          "title": "高畠華宵没後60年記念特別展「やなせたかしが見た高畠華宵の世界展ー懐かしき美の追憶ー」紹介動画",
+          "videoId": "oYMOLz4fMK0"
         }
       },
       {
@@ -4688,35 +6072,55 @@
         "title": "夜來祭鳴子舞",
         "text": "高知市通常每年八月舉行夜來祭，可在追手筋等演舞場看鳴子舞。各隊服裝與領隊彩車各有設計，舞者沿街演出。",
         "sourceLabel": "高知市觀光協會・夜來祭",
-        "url": "https://welcome-kochi.jp/yosakoi/"
+        "url": "https://welcome-kochi.jp/yosakoi/",
+        "video": {
+          "title": "〈高知 よさこい ２０２２〉よさこい鳴子踊り特別演舞　追手筋会場１０日",
+          "videoId": "8_ZF1ZXYrWM"
+        }
       },
       {
         "category": "food",
         "title": "稻草炙燒鰹魚",
         "text": "到高知市仁井田的土佐鰹魚道場，親手以稻草火炙燒鰹魚，再由店員切片上桌。當日鰹魚售完即止，宜早點到訪。",
         "sourceLabel": "高知縣官方旅遊網・土佐鰹魚道場",
-        "url": "https://visitkochijapan.com/zh_CN/activities/10430"
+        "url": "https://visitkochijapan.com/zh_CN/activities/10430",
+        "video": {
+          "title": "タタキ道場",
+          "videoId": "gYa2UtXDzMc"
+        }
       },
       {
         "category": "castle",
         "title": "高知城現存天守",
         "text": "高知市丸之內的高知城保留江戶時代天守，本丸御殿仍與天守相連。從追手門可把城門與天守一起攝入照片。",
         "sourceLabel": "高知城管理事務所・高知城看點",
-        "url": "https://kochipark.jp/kochijyo/highlights"
+        "url": "https://kochipark.jp/kochijyo/highlights",
+        "video": {
+          "title": "「高知城」日本で唯一、天守・本丸御殿・追手門が現存",
+          "videoId": "Znj5kHOg374"
+        }
       },
       {
         "category": "people",
         "title": "坂本龍馬寫給姐姐的信",
         "text": "高知市浦戶的坂本龍馬紀念館展出他寄給姐姐乙女的書信複製件。其中一封有他親手畫的新婚旅行見聞。",
         "sourceLabel": "高知縣立坂本龍馬紀念館・常設展",
-        "url": "https://ryoma-kinenkan.jp/collection/exhibition.html"
+        "url": "https://ryoma-kinenkan.jp/collection/exhibition.html",
+        "video": {
+          "title": "「龍馬は何者？龍馬の手紙から読み解く！高知県立坂本龍馬記念館」こうちeye2023/10/13放送",
+          "videoId": "gX_fKP7Uq_A"
+        }
       },
       {
         "category": "walk",
         "title": "桂濱海岸散步",
         "text": "到高知市桂濱沿海岸步道散步，可看面向太平洋的坂本龍馬像。走上龍王岬展望台，俯瞰沙灘與海面；階梯較陡。",
         "sourceLabel": "高知縣觀光推廣委員會・桂濱散策指南",
-        "url": "https://doppuri.kochi-tabi.jp/article/article.html?id=19"
+        "url": "https://doppuri.kochi-tabi.jp/article/article.html?id=19",
+        "video": {
+          "title": "桂浜/高知市浦戸【ウォーキング】坂本龍馬記念館〜龍王岬〜桂浜水族館〜坂本龍馬銅像〜桂浜海のテラス【旅行VLOG】竜宮橋,海津見神社,早高神社,高知県,満天の星,レストラン,神,バス停,待合所",
+          "videoId": "B7ESgtv8u9c"
+        }
       },
       {
         "category": "season",
@@ -4725,7 +6129,11 @@
         "sourceLabel": "高知縣觀光協會・Befu Gorge",
         "url": "https://visitkochijapan.com/en/see-and-do/10054",
         "checkedOn": "2026-12-10",
-        "destination": true
+        "destination": true,
+        "video": {
+          "title": "「紅葉の名所・べふ峡　渓谷が色づき始める」2023/10/31放送",
+          "videoId": "oa-eAi5EEbg"
+        }
       },
       {
         "category": "craft",
@@ -4734,7 +6142,11 @@
         "sourceLabel": "伊野町觀光協會・いの町紙の博物館",
         "url": "https://www.inofan.jp/spot/experience/n479/",
         "checkedOn": "2026-12-10",
-        "destination": true
+        "destination": true,
+        "video": {
+          "title": "［公式］いの町紙の博物館 土佐和紙の流し漉き実演",
+          "videoId": "-LBmVUzjfFU"
+        }
       },
       {
         "category": "history",
@@ -4743,7 +6155,11 @@
         "sourceLabel": "室戶市政府・吉良川のまちなみ",
         "url": "https://www.city.muroto.kochi.jp/pages/page0333.php",
         "checkedOn": "2026-12-10",
-        "destination": true
+        "destination": true,
+        "video": {
+          "title": "吉良川の町並み Townscape of Kiragawa",
+          "videoId": "cO5JYh775mE"
+        }
       },
       {
         "category": "athlete",
@@ -4769,6 +6185,10 @@
         "extraSource": {
           "sourceLabel": "延伸閱讀・kochi-bungaku.com",
           "url": "https://www.kochi-bungaku.com/about/sitemap/"
+        },
+        "video": {
+          "title": "生誕100周年記念　直木賞作家・宮尾登美子さんの企画展開催　山本一力さん語る宮尾さんの魅力【高知】 (26/04/23 19:09)",
+          "videoId": "tSguEWsW2tw"
         }
       },
       {
@@ -4802,28 +6222,44 @@
         "title": "博多祇園山笠",
         "text": "通常每年七月在福岡市櫛田神社及博多街頭舉行。可看華麗的飾山笠，壓軸追山笠則由各區隊伍抬山笠奔跑。",
         "sourceLabel": "福岡縣官方觀光站・博多祇園山笠",
-        "url": "https://www.crossroadfukuoka.jp/event/11429"
+        "url": "https://www.crossroadfukuoka.jp/event/11429",
+        "video": {
+          "title": "博多祇園山笠「追い山笠ならし」各流の舁き山笠が櫛田入り",
+          "videoId": "ubE3M1MXZvA"
+        }
       },
       {
         "category": "food",
         "title": "福岡屋台",
         "text": "福岡市中洲、天神及長濱一帶散布夜間屋台。除拉麵外，也可嚐餃子與關東煮，感受街邊小攤的飲食文化。",
         "sourceLabel": "福岡縣官方觀光站・屋台",
-        "url": "https://www.crossroadfukuoka.jp/spot/12645"
+        "url": "https://www.crossroadfukuoka.jp/spot/12645",
+        "video": {
+          "title": "Which Yatai area, Nakasu or Tenjin? Fukuoka's Open Air Food Stall | Fukuoka Series 7/7",
+          "videoId": "k1cbKTHQm3M"
+        }
       },
       {
         "category": "walk",
         "title": "柳川遊船",
         "text": "到柳川市乘小舟遊覽掘割水道，聽船夫說故事或唱歌。一般路線由柳川站附近出發，往沖端與御花周邊。",
         "sourceLabel": "柳川市觀光協會・川下り",
-        "url": "https://www.yanagawa-net.com/ohori/"
+        "url": "https://www.yanagawa-net.com/ohori/",
+        "video": {
+          "title": "柳川川下り@福岡県柳川市【福岡観光紹介ショートムービー】",
+          "videoId": "KxmWzdyI1dw"
+        }
       },
       {
         "category": "castle",
         "title": "小倉城",
         "text": "北九州市小倉城的現今天守於1959年重建。城內展示小倉歷史，可到五樓眺望市街，留意唐造式外觀。",
         "sourceLabel": "福岡縣官方觀光站・小倉城",
-        "url": "https://www.crossroadfukuoka.jp/spot/13192"
+        "url": "https://www.crossroadfukuoka.jp/spot/13192",
+        "video": {
+          "title": "🌙 白天到晚上都精彩！北九州「小倉城」魅力全公開",
+          "videoId": "gQpGo8VQ-0c"
+        }
       },
       {
         "category": "season",
@@ -4832,7 +6268,11 @@
         "sourceLabel": "福岡縣觀光聯盟「クロスロードふくおか」｜つづら棚田（うきは市）",
         "url": "https://www.crossroadfukuoka.jp/spot/12776",
         "checkedOn": "2026-12-10",
-        "destination": true
+        "destination": true,
+        "video": {
+          "title": "【ウオーキング】浮羽市 つづら棚田ウォーク",
+          "videoId": "Ef_dpHWRRRc"
+        }
       },
       {
         "category": "craft",
@@ -4841,7 +6281,11 @@
         "sourceLabel": "福岡縣東峰村觀光資訊網站｜小石原焼伝統産業会館",
         "url": "https://toho-info.com/spots/detail/fb860498-4979-4123-820a-15329a4ac478",
         "checkedOn": "2026-12-10",
-        "destination": true
+        "destination": true,
+        "video": {
+          "title": "東峰村 小石原焼伝統産業会館の紹介",
+          "videoId": "0Kd0b4crUCE"
+        }
       },
       {
         "category": "history",
@@ -4850,7 +6294,11 @@
         "sourceLabel": "太宰府市政府文化財課｜大宰府政庁跡",
         "url": "https://www.city.dazaifu.lg.jp/site/bunkazai/33684.html",
         "checkedOn": "2026-12-10",
-        "destination": true
+        "destination": true,
+        "video": {
+          "title": "【福岡／日本遺産】大宰府政庁跡／古代日本の西の都跡 - Dazaifu Government Office Ruins in FUKUOKA, JAPAN",
+          "videoId": "7D4pswadnfs"
+        }
       },
       {
         "category": "athlete",
@@ -4872,6 +6320,10 @@
         "extraSource": {
           "sourceLabel": "延伸閱讀・city.fukuoka.lg.jp",
           "url": "https://www.city.fukuoka.lg.jp/sawaraku/sawaraku-tamatebako/kankou/sazaesan/shoukai-map/sazae-katsuo-wakame.html"
+        },
+        "video": {
+          "title": "「サザエさん」たちの銅像完成…ゆかりの海岸近くに",
+          "videoId": "0L5u2XVfjSM"
         }
       },
       {
@@ -4905,7 +6357,11 @@
         "title": "唐津祭",
         "text": "唐津市通常每年十一月舉行唐津神社秋季大祭。十四台華麗曳山巡行舊城下町，夜間燈籠與御旅所的曳入場面是看點。",
         "sourceLabel": "唐津觀光協會・唐津祭",
-        "url": "https://www.karatsu-kankou.jp/feature/karatsukunchi/"
+        "url": "https://www.karatsu-kankou.jp/feature/karatsukunchi/",
+        "video": {
+          "title": "唐津くんち、御旅所に「曳き込み」（2025年11月3日）",
+          "videoId": "B7gjX4uzDyk"
+        }
       },
       {
         "category": "food",
@@ -4919,14 +6375,22 @@
         "title": "有田窯磚牆",
         "text": "沿有田町泉山大銀杏至有田陶磁美術館的後街散步。窯磚牆以廢棄耐火磚及窯具混合紅土砌成，可近看陶瓷產業留下的材料。",
         "sourceLabel": "有田觀光協會・窯磚牆後街",
-        "url": "https://www.arita.jp/spot/post_20.html"
+        "url": "https://www.arita.jp/spot/post_20.html",
+        "video": {
+          "title": "「有田まちなか案内ジュニア隊」～トンバイ塀～",
+          "videoId": "HT9zZQ3wQTo"
+        }
       },
       {
         "category": "castle",
         "title": "佐賀城本丸歷史館",
         "text": "佐賀市城跡上的歷史館復原了部分本丸御殿。走進長榻榻米廊道與大廣間，再看幕末佐賀藩科學技術的展覽。",
         "sourceLabel": "佐賀縣立佐賀城本丸歷史館・設施介紹",
-        "url": "https://saga-museum.jp/sagajou/facility/"
+        "url": "https://saga-museum.jp/sagajou/facility/",
+        "video": {
+          "title": "修学旅行体験 『佐賀城本丸歴史館』",
+          "videoId": "i5XmVuY9KAs"
+        }
       },
       {
         "category": "season",
@@ -4935,7 +6399,11 @@
         "sourceLabel": "佐賀縣觀光聯盟・あそぼーさが〈御船山楽園〉",
         "url": "https://www.asobo-saga.jp/spots/detail/a9685299-7bc0-4634-88be-2af700f4b54e",
         "checkedOn": "2026-12-10",
-        "destination": true
+        "destination": true,
+        "video": {
+          "title": "4K 御船山楽園 武雄温泉 佐賀県 Mifuneyama Garden, Kyushu JAPAN",
+          "videoId": "s0g2-ouO9Gg"
+        }
       },
       {
         "category": "walk",
@@ -4944,7 +6412,11 @@
         "sourceLabel": "唐津觀光協會〈虹の松原〉",
         "url": "https://www.karatsu-kankou.jp/spots/detail/1/",
         "checkedOn": "2026-12-10",
-        "destination": true
+        "destination": true,
+        "video": {
+          "title": "虹の松原　～この景色を、未来にも～",
+          "videoId": "caHfX8WZlhQ"
+        }
       },
       {
         "category": "history",
@@ -4953,7 +6425,11 @@
         "sourceLabel": "鹿島市政府〈肥前浜宿（ひぜんはましゅく）〉",
         "url": "https://www.city.saga-kashima.lg.jp/main/324.html",
         "checkedOn": "2026-12-10",
-        "destination": true
+        "destination": true,
+        "video": {
+          "title": "【佐賀鹿島市】『肥前浜宿〈酒蔵通り〉』を歩いてみた [むちゅうさんぽ#13]",
+          "videoId": "BNJQV_XbbMM"
+        }
       },
       {
         "category": "history",
@@ -4962,7 +6438,11 @@
         "sourceLabel": "太良町觀光協會〈大魚神社の海中鳥居・海中道路〉",
         "url": "https://tara-kankou.jp/spot/post-18.html",
         "checkedOn": "2026-12-10",
-        "destination": true
+        "destination": true,
+        "video": {
+          "title": "寄り道決定。｜干満で姿を変える 海中鳥居【太良・多良海道】",
+          "videoId": "W4wFDL1CZRI"
+        }
       },
       {
         "category": "athlete",
@@ -4988,6 +6468,10 @@
         "extraSource": {
           "sourceLabel": "小城市立中林梧竹紀念館",
           "url": "https://ogi.city.gochiku.jp/main/2.html"
+        },
+        "video": {
+          "title": "中林梧竹記念館収蔵品展「白の世界」 #小城市広報AR #小城市広報さくら2017年2月号 #小城市広報さくら2017年3月号",
+          "videoId": "YeCbbo9Yt30"
         }
       },
       {
@@ -5021,7 +6505,11 @@
         "title": "長崎宮日節",
         "text": "長崎市通常每年十月舉行諏訪神社秋祭。奉納表演融入舞龍及荷蘭船等異國元素，可留意諏訪神社與中央公園等場地。",
         "sourceLabel": "長崎縣觀光聯盟・長崎宮日節",
-        "url": "https://www.discover-nagasaki.com/zh-TW/events_multilingual/60489"
+        "url": "https://www.discover-nagasaki.com/zh-TW/events_multilingual/60489",
+        "video": {
+          "title": "【LIVE配信】令和8年 長崎くんち～奉納踊り中継～",
+          "videoId": "yNkWixYy6xA"
+        }
       },
       {
         "category": "food",
@@ -5035,14 +6523,22 @@
         "title": "出島和蘭商館跡",
         "text": "長崎市出島曾是江戶時代對荷蘭貿易的窗口。如今可走進復原建築，查看商館長住居的宴會場景與當時生活展示。",
         "sourceLabel": "長崎市官方觀光網站・出島指南",
-        "url": "https://www.at-nagasaki.jp/feature/dejima"
+        "url": "https://www.at-nagasaki.jp/feature/dejima",
+        "video": {
+          "title": "出島｜よみがえる出島オランダ商館",
+          "videoId": "szyq7O9Tqdg"
+        }
       },
       {
         "category": "craft",
         "title": "波佐見町陶藝館",
         "text": "到波佐見町陶藝館認識波佐見燒，二樓可看傳統飯碗與出口用陶瓷瓶。一樓設陶器商店，亦提供彩繪及拉坯體驗。",
         "sourceLabel": "長崎縣觀光聯盟・波佐見町陶藝館",
-        "url": "https://www.discover-nagasaki.com/en/sightseeing/467"
+        "url": "https://www.discover-nagasaki.com/en/sightseeing/467",
+        "video": {
+          "title": "【360°】陶芸の館（1階） ｜ 長崎県東彼杵郡波佐見町",
+          "videoId": "Ee6XCSyWpVk"
+        }
       },
       {
         "category": "season",
@@ -5051,7 +6547,11 @@
         "sourceLabel": "長崎縣觀光聯盟／長崎縣・Discover Nagasaki〈Nita Pass〉",
         "url": "https://www.discover-nagasaki.com/en/sightseeing/528",
         "checkedOn": "2026-12-10",
-        "destination": true
+        "destination": true,
+        "video": {
+          "title": "雲仙仁田峠 ミヤマキリシマ ｜雲仙ロープウェイ（公式動画）|雲仙温泉",
+          "videoId": "nouDz8pgAUo"
+        }
       },
       {
         "category": "castle",
@@ -5060,7 +6560,11 @@
         "sourceLabel": "長崎縣觀光聯盟／長崎縣・ながさき旅ネット〈島原城〉",
         "url": "https://www.nagasaki-tabinet.com/guide/298",
         "checkedOn": "2026-12-10",
-        "destination": true
+        "destination": true,
+        "video": {
+          "title": "島原城PV　Vol.1",
+          "videoId": "21ekUKaLzEE"
+        }
       },
       {
         "category": "walk",
@@ -5069,7 +6573,11 @@
         "sourceLabel": "長崎縣觀光聯盟／長崎縣・ながさき旅ネット〈寺院と教会の見える風景〉",
         "url": "https://www.nagasaki-tabinet.com/guide/358",
         "checkedOn": "2026-12-10",
-        "destination": true
+        "destination": true,
+        "video": {
+          "title": "【世界遺産の町 平戸】② 寺院と教会が見える風景とフランシスコ・ザビエル教会  Hirado the World Heritage Saint Francis Xavier Church",
+          "videoId": "QvGOV5QBZmE"
+        }
       },
       {
         "category": "athlete",
@@ -5095,6 +6603,10 @@
         "extraSource": {
           "sourceLabel": "長崎市文化財課",
           "url": "https://www.city.nagasaki.lg.jp/page/2468.html"
+        },
+        "video": {
+          "title": "シーボルトの娘・医の道へ〜楠本イネ",
+          "videoId": "rqyk-HnbOpw"
         }
       },
       {
@@ -5128,7 +6640,11 @@
         "title": "山鹿燈籠祭",
         "text": "山鹿市夏季的燈籠祭，以千人燈籠舞為焦點。浴衣舞者頭頂金燈籠，隨「よへほ節」緩緩起舞。",
         "sourceLabel": "山鹿市觀光課｜山鹿燈籠祭",
-        "url": "https://yamaga-tanbou.jp/about/toromatsuri/"
+        "url": "https://yamaga-tanbou.jp/about/toromatsuri/",
+        "video": {
+          "title": "【生中継】山鹿灯籠まつり「千人灯籠踊り」2024",
+          "videoId": "BmlxssSn6zA"
+        }
       },
       {
         "category": "food",
@@ -5142,14 +6658,22 @@
         "title": "水前寺成趣園",
         "text": "在熊本市中央區沿池塘散步，欣賞阿蘇泉水滋養的回遊式庭園。對岸有形似富士山的築山，園內亦可賞茶室。",
         "sourceLabel": "熊本市官方旅遊指南｜水前寺成趣園",
-        "url": "https://kumamoto-guide.jp/tw/spots/detail/75"
+        "url": "https://kumamoto-guide.jp/tw/spots/detail/75",
+        "video": {
+          "title": "【SKE48・井上瑠夏の熊本観光ガイドへの道】水前寺成趣園（熊本市）",
+          "videoId": "Gxf_oMsGpgg"
+        }
       },
       {
         "category": "craft",
         "title": "山鹿和紙燈籠",
         "text": "到山鹿燈籠民藝館或大宮神社燈籠殿看精巧紙藝。燈籠只用和紙與少量糨糊製作，連柱子和窗格也做成中空。",
         "sourceLabel": "山鹿市觀光課｜山鹿燈籠工藝",
-        "url": "https://yamaga-tanbou.jp/about/toromatsuri/"
+        "url": "https://yamaga-tanbou.jp/about/toromatsuri/",
+        "video": {
+          "title": "手技TEWAZA「山鹿灯籠」YAMAGA-TORO（GARDEN LANTERN）／伝統工芸 青山スクエア Japan traditional crafts Aoyama Square",
+          "videoId": "lol4nMDky6g"
+        }
       },
       {
         "category": "season",
@@ -5158,7 +6682,11 @@
         "sourceLabel": "菊池溪谷官方網站〈Kikuchi Gorge〉",
         "url": "https://kikuchikeikoku.com/kikuchi-gorge/",
         "checkedOn": "2026-12-10",
-        "destination": true
+        "destination": true,
+        "video": {
+          "title": "熊本県菊池市観光プロモーションビデオ",
+          "videoId": "OQQmdjUMYx0"
+        }
       },
       {
         "category": "castle",
@@ -5167,7 +6695,11 @@
         "sourceLabel": "熊本縣觀光連盟・官方熊本縣觀光網站〈鞠智城〉",
         "url": "https://kumamoto.guide/spots/detail/11136",
         "checkedOn": "2026-12-10",
-        "destination": true
+        "destination": true,
+        "video": {
+          "title": "【Kumamon TV】Unveiling the Secrets of Kikuchi Castle with Korou-kun!",
+          "videoId": "jV6WGYV2qSY"
+        }
       },
       {
         "category": "history",
@@ -5176,7 +6708,11 @@
         "sourceLabel": "宇城市觀光網站 Uki trip〈三角西港〉",
         "url": "https://ukitrip.city.uki.kumamoto.jp/sashiyori/785/",
         "checkedOn": "2026-12-10",
-        "destination": true
+        "destination": true,
+        "video": {
+          "title": "【建物／文化財】世界文化遺産 三角西港を歩く",
+          "videoId": "O4DXvuV6lfc"
+        }
       },
       {
         "category": "athlete",
@@ -5202,6 +6738,10 @@
         "extraSource": {
           "sourceLabel": "熊本縣立圖書館・くまもと文學歷史館",
           "url": "https://www2.library.pref.kumamoto.jp/bunreki/cat3/cat3/cat6"
+        },
+        "video": {
+          "title": "石牟礼道子『苦海浄土』刊行に寄せて",
+          "videoId": "n7VB2U4kA1M"
         }
       },
       {
@@ -5235,35 +6775,55 @@
         "title": "別府海地獄",
         "text": "到別府市海地獄看鈷藍色的高溫泉池，池色來自溶於泉水的硫酸鐵。園內另有利用溫泉熱栽培的熱帶睡蓮與足湯。",
         "sourceLabel": "別府地獄組合・海地獄",
-        "url": "https://www.beppu-jigoku.com/umi/index.html"
+        "url": "https://www.beppu-jigoku.com/umi/index.html",
+        "video": {
+          "title": "Hells of Beppu : Umi Jigoku - Oita - 海地獄 - 4K Ultra HD",
+          "videoId": "uAYl1Ljc9rA"
+        }
       },
       {
         "category": "food",
         "title": "鐵輪地獄蒸",
         "text": "到別府市地獄蒸工房鐵輪，體驗以溫泉蒸氣蒸熟海鮮與蔬菜。食材放入蒸籠再送入蒸釜，是當地沿用的烹調方式。",
         "sourceLabel": "大分縣觀光協會・地獄蒸料理體驗",
-        "url": "https://oita-tourism.com/en/stories/jigokumushi"
+        "url": "https://oita-tourism.com/en/stories/jigokumushi",
+        "video": {
+          "title": "鉄輪観光DVD.tw 6/10 地獄蒸工房",
+          "videoId": "V4xIQRqBY4Y"
+        }
       },
       {
         "category": "festival",
         "title": "日田祇園祭",
         "text": "日田市通常每年七月舉行祇園祭，彩飾山鉾伴着笛聲與太鼓巡行街道。夜間山鉾點亮提燈，可留意各町不同的裝飾。",
         "sourceLabel": "大分縣觀光協會・日田祇園祭",
-        "url": "https://oita-tourism.com/en/events/detail_1100.html"
+        "url": "https://oita-tourism.com/en/events/detail_1100.html",
+        "video": {
+          "title": "祭り　舞踊　祇園囃子　日田祇園　祇園山鉾集団顔見世　H28",
+          "videoId": "Q2Qbt3_g23w"
+        }
       },
       {
         "category": "history",
         "title": "臼杵石佛",
         "text": "到臼杵市深田看刻於岩壁上的國寶石佛，據推定雕於平安後期至鎌倉時代。古園石佛群的大日如來是代表作品。",
         "sourceLabel": "臼杵市觀光協會・臼杵石佛",
-        "url": "https://www.usuki-kanko.com/english"
+        "url": "https://www.usuki-kanko.com/english",
+        "video": {
+          "title": "国宝臼杵石仏（大分県臼杵市）",
+          "videoId": "r3LS3tg-YyI"
+        }
       },
       {
         "category": "walk",
         "title": "杵築城下町",
         "text": "在杵築市沿酢屋之坂與鹽屋之坂散步，看高台武家屋敷與谷地商人街的布局。大原邸可留意茅草屋頂及庭園。",
         "sourceLabel": "大分縣觀光協會・杵築城下町",
-        "url": "https://oita-tourism.com/en/attractions/detail_1051.html"
+        "url": "https://oita-tourism.com/en/attractions/detail_1051.html",
+        "video": {
+          "title": "坂道の城下町きつきＰＲ動画（full version）",
+          "videoId": "TYmHVjre4qE"
+        }
       },
       {
         "category": "season",
@@ -5272,7 +6832,11 @@
         "sourceLabel": "公益社團法人 Tourism Oita（ツーリズムおおいた）｜原尻の滝～祖母・傾・大崩ユネスコエコパークの見どころ～",
         "url": "https://www.visit-oita.jp/spots/detail/9164",
         "checkedOn": "2026-12-10",
-        "destination": true
+        "destination": true,
+        "video": {
+          "title": "未来に残したい大分『原尻の滝』",
+          "videoId": "j-E5JykoyKk"
+        }
       },
       {
         "category": "craft",
@@ -5281,7 +6845,11 @@
         "sourceLabel": "公益社團法人 Tourism Oita（ツーリズムおおいた）｜小鹿田焼の里（おんたやき）",
         "url": "https://www.visit-oita.jp/spots/detail/4665",
         "checkedOn": "2026-12-10",
-        "destination": true
+        "destination": true,
+        "video": {
+          "title": "小鹿田焼の里",
+          "videoId": "2Tx-qeiPYIg"
+        }
       },
       {
         "category": "castle",
@@ -5290,7 +6858,11 @@
         "sourceLabel": "公益社團法人 Tourism Oita（ツーリズムおおいた）｜祖母・傾・大崩ユネスコエコパークの見どころ～岡城跡～",
         "url": "https://www.visit-oita.jp/spots/detail/9162",
         "checkedOn": "2026-12-10",
-        "destination": true
+        "destination": true,
+        "video": {
+          "title": "[4K] 日本桜名所100選の天空の城「岡城」  Oka Castle Ruins in the Sky",
+          "videoId": "emh0-_3tr6c"
+        }
       },
       {
         "category": "athlete",
@@ -5316,6 +6888,10 @@
         "extraSource": {
           "sourceLabel": "臼杵市觀光協會",
           "url": "https://www.usuki-kanko.com/sightseeing/%E9%87%8E%E4%B8%8A%E5%BC%A5%E7%94%9F%E5%AD%90%E6%96%87%E5%AD%A6%E8%A8%98%E5%BF%B5%E9%A4%A8"
+        },
+        "video": {
+          "title": "臼杵を歩く#2【野上弥生子編】元大分合同新聞記者で地域ジャーナリスト神足博美が作家野上弥生子の足跡を紐解く！",
+          "videoId": "NWvBtGOeN08"
         }
       },
       {
@@ -5345,14 +6921,22 @@
         "title": "高千穗神樂",
         "text": "高千穗町的夜神樂季節通常為每年十一月下旬至翌年二月。高千穗神社神樂殿另有全年展演，選演四段日本神話舞蹈。",
         "sourceLabel": "宮崎縣觀光協會：高千穗神樂",
-        "url": "https://www.kanko-miyazaki.jp/event/1172"
+        "url": "https://www.kanko-miyazaki.jp/event/1172",
+        "video": {
+          "title": "高千穂神楽（高千穂神社）",
+          "videoId": "SZmbcmTfL7g"
+        }
       },
       {
         "category": "walk",
         "title": "青島與鬼之洗衣板",
         "text": "到宮崎市青島步行遊島，留意環繞海岸的波狀奇岩「鬼之洗衣板」。島內有茂密亞熱帶植物，中央是青島神社。",
         "sourceLabel": "宮崎縣觀光協會：青島",
-        "url": "https://www.kanko-miyazaki.jp/spot/1206"
+        "url": "https://www.kanko-miyazaki.jp/spot/1206",
+        "video": {
+          "title": "天然記念物  鬼の洗濯板",
+          "videoId": "kT7zWrLbtq4"
+        }
       },
       {
         "category": "food",
@@ -5366,7 +6950,11 @@
         "title": "鵜戶神宮",
         "text": "日南市鵜戶神宮的朱紅本殿位於海岬洞窟內，參道可望日向灘。也可體驗向龜石凹穴投擲「運玉」的祈願神事。",
         "sourceLabel": "宮崎縣觀光協會：鵜戶神宮",
-        "url": "https://www.kanko-miyazaki.jp/spot/1003"
+        "url": "https://www.kanko-miyazaki.jp/spot/1003",
+        "video": {
+          "title": "【鵜戸神宮】歴史と神話が残る九州を代表する神宮",
+          "videoId": "0IoZWeKfjXA"
+        }
       },
       {
         "category": "season",
@@ -5375,7 +6963,11 @@
         "sourceLabel": "宮崎縣觀光協會・宮崎縣官方觀光網站〈生駒高原〉",
         "url": "https://www.kanko-miyazaki.jp/spot/1025",
         "checkedOn": "2026-12-10",
-        "destination": true
+        "destination": true,
+        "video": {
+          "title": "2024.10.10 宮崎県小林市　生駒高原",
+          "videoId": "G05VDR9yG0w"
+        }
       },
       {
         "category": "craft",
@@ -5384,7 +6976,11 @@
         "sourceLabel": "宮崎縣觀光協會・宮崎縣官方觀光網站〈綾国際クラフトの城・綾城〉",
         "url": "https://www.kanko-miyazaki.jp/spot/1066",
         "checkedOn": "2026-12-10",
-        "destination": true
+        "destination": true,
+        "video": {
+          "title": "宮崎県綾町「綾へきやらんか -visit Aya- ～食と創作 綾町満喫ドライブ～★後編★」 Enjoy Aya’s Food & Crafts on a Scenic Drive",
+          "videoId": "2LKnxT2OJ8E"
+        }
       },
       {
         "category": "castle",
@@ -5393,7 +6989,11 @@
         "sourceLabel": "宮崎縣觀光協會・宮崎縣官方觀光網站〈西都原古墳群〉",
         "url": "https://www.kanko-miyazaki.jp/spot/1016",
         "checkedOn": "2026-12-10",
-        "destination": true
+        "destination": true,
+        "video": {
+          "title": "わたしたちのまち西都市の日本遺産",
+          "videoId": "w5JDOcP7i6c"
+        }
       },
       {
         "category": "history",
@@ -5402,7 +7002,11 @@
         "sourceLabel": "宮崎縣觀光協會・宮崎縣官方觀光網站〈天岩戸神社〉",
         "url": "https://www.kanko-miyazaki.jp/spot/1013",
         "checkedOn": "2026-12-10",
-        "destination": true
+        "destination": true,
+        "video": {
+          "title": "【宮﨑／観光名所】天岩戸神社／神話の舞台 天安河原を巡る - Amanoiwato Shrine in MIYAZAKI, JAPAN / stages of Japanese mythology",
+          "videoId": "MKRZLPp2Jt8"
+        }
       },
       {
         "category": "athlete",
@@ -5415,6 +7019,10 @@
         "extraSource": {
           "sourceLabel": "日本女子職業高爾夫協會",
           "url": "https://www.lpga.or.jp/members/info/1000541"
+        },
+        "video": {
+          "title": "大山志保 インタビュー【2015 リコーカップ】",
+          "videoId": "brKaMSgKoTY"
         }
       },
       {
@@ -5428,6 +7036,10 @@
         "extraSource": {
           "sourceLabel": "宮崎縣《Jaja》人物介紹",
           "url": "https://www.pref.miyazaki.lg.jp/contents/org/honbu/hisho/jaja/11_senjin.html"
+        },
+        "video": {
+          "title": "110034 ふるさとの画家 瑛九 2011年09月収録",
+          "videoId": "Y7R4pA29Plw"
         }
       },
       {
@@ -5461,7 +7073,11 @@
         "title": "櫻島熔岩公園足湯",
         "text": "鹿兒島市櫻島港旁的海濱公園，有約百米長的天然溫泉足湯。可一邊泡腳，一邊望錦江灣與背後的活火山櫻島。",
         "sourceLabel": "鹿兒島市觀光導覽・熔岩公園足湯",
-        "url": "https://www.kagoshima-yokanavi.jp/spot/10022"
+        "url": "https://www.kagoshima-yokanavi.jp/spot/10022",
+        "video": {
+          "title": "Japan Travel: Nagisa Park Foot Bath　with pleasant foot baths Sakurajima ,Kagoshima",
+          "videoId": "2N6B8lpDPLo"
+        }
       },
       {
         "category": "food",
@@ -5475,21 +7091,33 @@
         "title": "小原祭",
         "text": "通常每年十一月，鹿兒島市天文館的大街化作小原祭舞台。看各隊穿華麗服裝群舞，也可留意女性太鼓隊的演出。",
         "sourceLabel": "鹿兒島市觀光導覽・小原祭",
-        "url": "https://www.kagoshima-yokanavi.jp/article/ohara-fes"
+        "url": "https://www.kagoshima-yokanavi.jp/article/ohara-fes",
+        "video": {
+          "title": "おはら祭PV（フルバージョン）（観光振興課）",
+          "videoId": "tgrQyeoaGuc"
+        }
       },
       {
         "category": "season",
         "title": "指宿砂浴",
         "text": "冬天可到指宿市砂浴會館「砂樂」，穿浴衣讓工作人員覆上溫熱沙粒。海灘的沙由地下溫泉加熱，可伴着浪聲體驗。",
         "sourceLabel": "日本政府觀光局・指宿天然砂浴",
-        "url": "https://www.japan.travel/en/japans-local-treasures/ibusuki-hot-steam-sand-baths-2022/"
+        "url": "https://www.japan.travel/en/japans-local-treasures/ibusuki-hot-steam-sand-baths-2022/",
+        "video": {
+          "title": "【鹿児島県指宿】砂むし会館砂楽　砂の温泉!?ダイエットに美肌効果!!冷え性にも最適!!!この冬は指宿の砂蒸し温泉で決まり♡",
+          "videoId": "EpvCiS4iaY8"
+        }
       },
       {
         "category": "craft",
         "title": "薩摩切子工房",
         "text": "鹿兒島市仙巖園的島津薩摩切子工房，可近看職人吹製與切割水晶玻璃。旁邊的展示商店可欣賞完成品。",
         "sourceLabel": "仙巖園・島津薩摩切子工房",
-        "url": "https://www.senganen.jp/en/shimadzu-satsuma-kiriko-glassworks-2/"
+        "url": "https://www.senganen.jp/en/shimadzu-satsuma-kiriko-glassworks-2/",
+        "video": {
+          "title": "島津薩摩切子工場見学｜職人技が光る幻のガラスを間近で【仙巌園となり】",
+          "videoId": "RoJ4GmFa8Ow"
+        }
       },
       {
         "category": "castle",
@@ -5498,7 +7126,11 @@
         "sourceLabel": "鹿兒島縣觀光連盟｜鹿児島城（鶴丸城）御楼門",
         "url": "https://www.kagoshima-kankou.com/guide/12332",
         "checkedOn": "2026-12-10",
-        "destination": true
+        "destination": true,
+        "video": {
+          "title": "鹿児島城の御楼門　「県民の日」に特別公開（MBCごごナウ 2025年7月14日放送）",
+          "videoId": "TzQ7Az6uiT8"
+        }
       },
       {
         "category": "history",
@@ -5507,7 +7139,11 @@
         "sourceLabel": "鹿兒島縣觀光連盟｜上野原縄文の森",
         "url": "https://www.kagoshima-kankou.com/guide/10074",
         "checkedOn": "2026-12-10",
-        "destination": true
+        "destination": true,
+        "video": {
+          "title": "【縄文時代へタイムスリップ！～１万年前のムラ・上野原縄文の森～】MISSION鹿児島",
+          "videoId": "1M-nm6gI2kc"
+        }
       },
       {
         "category": "season",
@@ -5516,7 +7152,11 @@
         "sourceLabel": "鹿兒島縣觀光連盟｜曽木の滝公園",
         "url": "https://www.kagoshima-kankou.com/guide/10942",
         "checkedOn": "2026-12-10",
-        "destination": true
+        "destination": true,
+        "video": {
+          "title": "曽木の滝",
+          "videoId": "5MIzyy27Ifs"
+        }
       },
       {
         "category": "athlete",
@@ -5538,7 +7178,11 @@
         "sourceLabel": "鹿兒島市官方觀光網站：林芙美子文学碑・古里公園",
         "url": "https://www.kagoshima-yokanavi.jp/spot/10058",
         "checkedOn": "2026-12-10",
-        "detail": "小說家"
+        "detail": "小說家",
+        "video": {
+          "title": "第1222篇[日本九州]鹿兒島櫻島古里公園／林芙美子文學碑Ｘ日本施旅行｜Japan Kyushu Kagoshima Hayashi Fumiko Monument X Japan ShihTrip",
+          "videoId": "zo3NLg5-z2Q"
+        }
       },
       {
         "category": "mascot",
@@ -5571,7 +7215,11 @@
         "title": "那霸大拔河祭",
         "text": "通常每年十月在那霸市舉行，拔河場地在久茂地交叉路口。巨型繩索讓眾人合力拔河，國際通另有傳統表演與旗幟遊行。",
         "sourceLabel": "沖繩觀光會議局：那霸大拔河祭",
-        "url": "https://visitokinawajapan.com/zh-hant/discover/events/naha-tug-of-war-festival/"
+        "url": "https://visitokinawajapan.com/zh-hant/discover/events/naha-tug-of-war-festival/",
+        "video": {
+          "title": "【沖繩旅遊萬事通】沖繩傳統祭典活動系列 第52回 那覇大綱挽",
+          "videoId": "Wixj3UniB5Y"
+        }
       },
       {
         "category": "food",
@@ -5585,21 +7233,33 @@
         "title": "今歸仁城跡",
         "text": "到今歸仁村看北山王曾掌控的城郭遺址，沒有天守可登。蜿蜒城牆以未經加工的石塊堆砌，留意古生代石灰岩的質感。",
         "sourceLabel": "沖繩觀光會議局：今歸仁城跡",
-        "url": "https://visitokinawajapan.com/discover/world-heritage-top/nakijin-castle-ruins/"
+        "url": "https://visitokinawajapan.com/discover/world-heritage-top/nakijin-castle-ruins/",
+        "video": {
+          "title": "【今帰仁村】沖縄の世界遺産　今帰仁城跡",
+          "videoId": "AY58oqWiBFs"
+        }
       },
       {
         "category": "craft",
         "title": "壺屋陶器街",
         "text": "沿那霸市壺屋的石板陶器街散步，逛售賣沖繩陶器的店舖。BUKU-BUKU 茶屋旁的藝廊也可看琉球玻璃與紅型染作品。",
         "sourceLabel": "沖繩觀光會議局：認識那霸",
-        "url": "https://visitokinawajapan.com/travel-inspiration/get-to-know-naha/"
+        "url": "https://visitokinawajapan.com/travel-inspiration/get-to-know-naha/",
+        "video": {
+          "title": "【沖縄散歩】国際通り近く！シーサーや陶器が並ぶ「壺屋やちむん通り」を紹介",
+          "videoId": "SX_D_2KWt5Q"
+        }
       },
       {
         "category": "walk",
         "title": "識名園",
         "text": "那霸市識名園是琉球王家最大的別邸，昔日用於休養及接待外國使節。沿心字形池塘漫步，留意池中小島上的涼亭。",
         "sourceLabel": "沖繩觀光會議局：認識那霸",
-        "url": "https://visitokinawajapan.com/travel-inspiration/get-to-know-naha/"
+        "url": "https://visitokinawajapan.com/travel-inspiration/get-to-know-naha/",
+        "video": {
+          "title": "【識名園】緑がいっぱいの庭園でのんびりお散歩🌺｜Okinawa Vlog｜沖縄県那覇市",
+          "videoId": "AYubPsJtCyA"
+        }
       },
       {
         "category": "season",
@@ -5608,7 +7268,11 @@
         "sourceLabel": "沖繩觀光會議局 VISIT OKINAWA JAPAN｜Higashi Village Azalea Festival",
         "url": "https://visitokinawajapan.com/discover/events/higashi-village-azalea-festival/",
         "checkedOn": "2026-12-10",
-        "destination": true
+        "destination": true,
+        "video": {
+          "title": "【第43回東村つつじ祭り】沖縄北部の東村で開催された花まつりです。50,000本のつつじの花が見られます。後半のステージでは、映画「かなさんどー」の主題歌を歌っている前川守賢さんも出演されます。",
+          "videoId": "H7yHoOvc8-M"
+        }
       },
       {
         "category": "history",
@@ -5617,7 +7281,11 @@
         "sourceLabel": "沖繩縣平和祈念財團｜沖縄県平和祈念資料館",
         "url": "https://heiwa-irei-okinawa.jp/facility/heiwakinenshiryokan/",
         "checkedOn": "2026-12-10",
-        "destination": true
+        "destination": true,
+        "video": {
+          "title": "平和の心を世界へ－沖縄県平和祈念資料館建設記録－",
+          "videoId": "nw1BFdeXIHc"
+        }
       },
       {
         "category": "walk",
@@ -5626,7 +7294,11 @@
         "sourceLabel": "竹富町觀光協會｜島旅モデルコース 竹富島",
         "url": "https://painusima.com/modelcourse_taketomi/",
         "checkedOn": "2026-12-10",
-        "destination": true
+        "destination": true,
+        "video": {
+          "title": "10月の竹富島。集落からブーゲンビリアの道をのんびり歩いて西桟橋の絶景まで。",
+          "videoId": "Qflr_0wwI7Y"
+        }
       },
       {
         "category": "athlete",
@@ -5639,6 +7311,10 @@
         "extraSource": {
           "sourceLabel": "延伸閱讀・higashi-memorial.okinawa",
           "url": "https://higashi-memorial.okinawa/miyazato-ai.html"
+        },
+        "video": {
+          "title": "【宮里藍、水着姿赤面】",
+          "videoId": "eA9w5t5lZis"
         }
       },
       {
@@ -5652,6 +7328,10 @@
         "extraSource": {
           "sourceLabel": "丸木美術館｜宮良瑛子生涯",
           "url": "https://marukigallery.jp/post-2380/"
+        },
+        "video": {
+          "title": "那覇　　波の上「旭ヶ丘公園」",
+          "videoId": "5lNKQHV_yHI"
         }
       },
       {
@@ -5679,6 +7359,10 @@
         "extraSource": {
           "sourceLabel": "八重山觀光渡輪・碼頭銅像",
           "url": "https://yaeyama.co.jp/news/detail.php?id=156"
+        },
+        "video": {
+          "title": "石垣港  具志堅用高像  2023年6月21日撮影",
+          "videoId": "AskhjKE4fEw"
         }
       },
       {
@@ -5688,7 +7372,11 @@
         "sourceLabel": "與那國町觀光協會｜西崎",
         "url": "https://welcome-yonaguni.jp/guide/426/",
         "checkedOn": "2026-12-13",
-        "destination": true
+        "destination": true,
+        "video": {
+          "title": "西崎（いりざき）｜360度動画でVR体験！",
+          "videoId": "TV1u4d6Go5g"
+        }
       },
       {
         "category": "history",
@@ -5697,7 +7385,11 @@
         "sourceLabel": "與那國町觀光協會｜診療所開放片場",
         "url": "https://welcome-yonaguni.jp/guide/458/",
         "checkedOn": "2026-12-13",
-        "destination": true
+        "destination": true,
+        "video": {
+          "title": "【与那国島】Dr.コトー診療所のロケ地へ！あの名作ドラマの聖地を訪ねる旅｜日本最西端の絶景離島｜おすすめスポット",
+          "videoId": "dS5lg55bw-U"
+        }
       },
       {
         "category": "history",
@@ -5710,6 +7402,10 @@
         "extraSource": {
           "sourceLabel": "National Geographic｜遺址成因的不同觀點",
           "url": "https://www.nationalgeographic.com/history/article/yonaguni-jima-japan-underwater-city"
+        },
+        "video": {
+          "title": "【360°映像】🐟与那国島の海底遺跡🏰",
+          "videoId": "Bgu305HmDTw"
         }
       }
     ]

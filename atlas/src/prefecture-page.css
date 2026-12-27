@@ -79,6 +79,7 @@
 .pf-page .pf-sight-video { display: block; width: min(100%, 30rem); margin: .45rem 0 .65rem; overflow: hidden; border: 1px solid var(--pf-rule); background: #f7f7f2; text-decoration: none; }
 .pf-page .pf-sight-video-thumbnail { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #e2e6dc; }
 .pf-page .pf-sight-video-title { display: block; padding: .35rem .55rem .45rem; font-size: .9rem; font-weight: 650; line-height: 1.5; text-decoration: underline; text-underline-offset: .2em; }
+.pf-page .pf-sight-video-context { display: block; padding: 0 .55rem .45rem; color: var(--pf-muted); font-size: .9rem; line-height: 1.5; overflow-wrap: anywhere; }
 .pf-page .pf-sight-links { display: flex; flex-wrap: wrap; gap: 0 .8rem; margin-top: .05rem; }
 .pf-page .pf-sight-links a { display: inline-flex; align-items: center; min-height: 44px; max-width: 100%; font-size: .92rem; line-height: 1.5; }
 .pf-page .pf-sight-heritage { font-weight: 650; }

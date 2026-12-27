@@ -6,6 +6,7 @@ import { travelAnchor } from './travel-anchor';
 import { markTravelTarget } from './travel-target';
 import { appendOfficialGuideMedia } from './official-guide-media';
 import { appendPlaceLocation } from './place-locations-ui';
+import { createYouTubeVideoCard } from './youtube-video-card';
 import {
   applyEditorialQuotation,
   applyGuideArticlePhoto,
@@ -63,6 +64,8 @@ function renderItem(code: string, item: Item, source: (label: string, url: strin
     .filter((reading): reading is HTMLElement => reading !== null);
   entry.querySelector('h3')!.after(...readings);
   applyGuideArticlePhoto(entry, code, clean(item.title), item.category);
+  const video = createYouTubeVideoCard(item.video?.videoId, item.video?.title, item.title);
+  if (video) entry.append(video);
   if (item.destination) entry.dataset.destination = 'true';
   if (clean(item.detail)) entry.append(node('p', 'lg-item-detail', `${categoryName(item.category)} · ${clean(item.detail)}`));
   if (locationId) appendPlaceLocation(entry, resolvePlaceLocation(code, locationId, clean(item.title)));

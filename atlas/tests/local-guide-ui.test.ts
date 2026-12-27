@@ -65,6 +65,41 @@ describe('local guide visitor UI', () => {
     expect(root.querySelectorAll('.lg-item')).toHaveLength(11);
   });
 
+  it('renders only a valid optional video card with safe text, lazy thumbnail and secure YouTube link', () => {
+    const guide = sample();
+    (guide.items[0] as typeof guide.items[number] & { video?: { title: string; videoId: string } }).video = {
+      title: '<img src=x onerror=alert(1)> 樣本影片', videoId: 'Abcdefgh_-1',
+    };
+    (guide.items[1] as typeof guide.items[number] & { video?: { title: string; videoId: string } }).video = {
+      title: '錯誤 ID 不得顯示', videoId: 'bad-id',
+    };
+    (guide.items[2] as typeof guide.items[number] & { video?: { title: string; videoId: string } }).video = {
+      title: '   ', videoId: 'Abcdefgh_-1',
+    };
+
+    render(guide);
+
+    const cards = root.querySelectorAll<HTMLAnchorElement>('.lg-item a.pf-sight-video');
+    expect(cards).toHaveLength(1);
+    expect(cards[0].href).toBe('https://www.youtube.com/watch?v=Abcdefgh_-1');
+    expect(cards[0].target).toBe('_blank');
+    expect(cards[0].rel).toContain('noopener');
+    expect(cards[0].rel).toContain('noreferrer');
+    expect(cards[0].getAttribute('aria-label')).toContain('<img src=x onerror=alert(1)> 樣本影片');
+    expect(cards[0].getAttribute('aria-label')).toContain('樣本特色 1');
+    expect(cards[0].querySelector('img')?.getAttribute('src')).toBe('https://i.ytimg.com/vi/Abcdefgh_-1/hqdefault.jpg');
+    expect(cards[0].querySelector('img')?.loading).toBe('lazy');
+    expect(cards[0].querySelector('img')?.referrerPolicy).toBe('no-referrer');
+    expect(cards[0].querySelector('.pf-sight-video-title')?.textContent).toBe('<img src=x onerror=alert(1)> 樣本影片');
+    expect(cards[0].querySelector('.pf-sight-video-context')?.textContent).toBe('相關景點：樣本特色 1');
+    expect(root.querySelector('img[onerror]')).toBeNull();
+
+    const withoutVideos = sample();
+    root.replaceChildren();
+    render(withoutVideos);
+    expect(root.querySelector('.lg-item .pf-sight-video')).toBeNull();
+  });
+
   it('renders reading, location, seat, measured population and sourced practical arrival', () => {
     render();
     const facts = root.querySelector('.lg-facts')!;

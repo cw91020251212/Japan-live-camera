@@ -15,6 +15,7 @@ import { bindTravelTargets, findTravelTarget, markTravelTarget } from './travel-
 import { bindGuideInlinePhotos } from './guide-inline-photos';
 import { appendPlaceLocation } from './place-locations-ui';
 import { createJapaneseReading, createPronunciationPlayer, createTermPronunciationLine, getPrefecturePronunciation } from './pronunciation-player';
+import { createYouTubeVideoCard } from './youtube-video-card';
 import {
   applyHistoryArticles,
   applySightPhoto,
@@ -354,23 +355,8 @@ export function mountPrefecture(root: HTMLElement, catalog: Catalog, pref: Prefe
       official?.setAttribute('aria-label', `${sight.name}・${sight.sourceName}官方介紹（新分頁）`);
       name.append(official ?? document.createTextNode(sight.name));
       entry.append(name, element('p','pf-sight-description',sight.description));
-      const videoId = text(sight.video?.videoId);
-      const videoTitle = text(sight.video?.title);
-      if (/^[A-Za-z0-9_-]{11}$/.test(videoId) && videoTitle) {
-        const videoLink = element('a', 'pf-sight-video');
-        videoLink.href = `https://www.youtube.com/watch?v=${videoId}`;
-        videoLink.target = '_blank';
-        videoLink.rel = 'noopener noreferrer';
-        videoLink.setAttribute('aria-label', `${videoTitle}（YouTube 影片，新分頁）`);
-        const thumbnail = element('img', 'pf-sight-video-thumbnail');
-        thumbnail.src = `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`;
-        thumbnail.alt = '';
-        thumbnail.loading = 'lazy';
-        thumbnail.decoding = 'async';
-        thumbnail.referrerPolicy = 'no-referrer';
-        videoLink.append(thumbnail, element('span', 'pf-sight-video-title', videoTitle));
-        entry.append(videoLink);
-      }
+      const video = createYouTubeVideoCard(sight.video?.videoId, sight.video?.title, sight.name);
+      if (video) entry.append(video);
       const sightLinks = element('nav', 'pf-sight-links');
       sightLinks.setAttribute('aria-label', `${sight.name} 延伸旅遊資訊`);
       const usedSightUrls = new Set([externalUrl(sight.url)!]);
@@ -500,7 +486,12 @@ export function mountPrefecture(root: HTMLElement, catalog: Catalog, pref: Prefe
       // core locality card; keep its source/photo data, but do not render a
       // second copy later in the page.
       if (pref.code === '34') {
-        localGuide.querySelector('[aria-label="大久野島戰爭遺跡"]')?.remove();
+        const article = localGuide.querySelector<HTMLElement>('[aria-label="大久野島戰爭遺跡"]');
+        const video = article?.querySelector<HTMLAnchorElement>('.pf-sight-video');
+        const core = Array.from(page.querySelectorAll<HTMLElement>('.pf-hiroshima-history-item'))
+          .find(entry => entry.querySelector('.pf-hiroshima-history-link')?.textContent?.includes('大久野島'));
+        if (video && core) core.append(video);
+        article?.remove();
       }
       appendMascotStoryShortcuts(shortcuts, localGuide);
       // Shared URLs outlive replaced or withdrawn portraits. Keep this retired

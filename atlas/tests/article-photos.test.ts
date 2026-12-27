@@ -144,7 +144,9 @@ describe('article-only reviewed original photos', () => {
     expect(page.querySelectorAll(`img[src="${fixture.guide.photo.url}"]`)).toHaveLength(1);
     expect(page.querySelector('.pf-extra-gallery')).toBeNull(); expect(figure.querySelector('img')?.className).toBe('lg-inline-image');
     const wrong = entry.cloneNode(true) as HTMLElement; wrong.querySelector('.pf-article-photo')!.remove();
-    articlePhotos.appendGuideArticlePhoto(wrong, '01', fixture.guide.title, 'mascot', [fixture.guide]); expect(wrong.querySelector('img')).toBeNull();
+    articlePhotos.appendGuideArticlePhoto(wrong, '01', fixture.guide.title, 'mascot', [fixture.guide]);
+    expect(wrong.querySelector('.pf-article-photo img')).toBeNull();
+    expect(wrong.querySelector('.pf-sight-video-thumbnail')).not.toBeNull();
   });
   it('mounts sight photos independently, skips existing photos and remains idempotent without guides', () => {
     const page = sightPage(); document.body.append(page);
