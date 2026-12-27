@@ -23,7 +23,7 @@ function mount() {
 beforeEach(() => {
   localStorage.clear();
   media = { matches: true, addEventListener: vi.fn((_event, callback) => { onBreakpoint = callback; }) };
-  vi.stubGlobal('matchMedia', vi.fn((query: string) => query.includes('929.98') ? media : undefined));
+  vi.stubGlobal('matchMedia', vi.fn((query: string) => query.includes('929.98') || query.includes('prefers-reduced-motion') ? media : undefined));
   mount();
 });
 afterEach(() => {
@@ -47,6 +47,7 @@ describe('mobile gallery disclosure', () => {
     expect(pause().closest('[hidden]')).toBeNull();
     expect(pause().getAttribute('title')).toBe('暫停輪播');
     expect(pause().dataset.galleryAction).toBe('pause');
+    expect(root.querySelector<HTMLElement>('.hero-scene')?.dataset.galleryPlaying).toBe('true');
     expect(pause().querySelector('.gallery-toggle-play')).not.toBeNull();
     expect(pause().querySelector('.gallery-toggle-pause')).not.toBeNull();
     expect(root.querySelectorAll('[data-gallery-toggle]')).toHaveLength(1);
