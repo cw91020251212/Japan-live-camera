@@ -121,6 +121,12 @@ describe('compact homepage header',()=>{
 	    expect(button().getAttribute('aria-expanded')).toBe('false');
 	    mobile=true;resize();
     expect(panel().hidden).toBe(true);
+	  });
+
+  it('keeps the heritage navigation collapsed when the heritage map opens',async()=>{
+    await mount('/heritage/',false);
+    expect(document.querySelector('.home-menu-trigger')).not.toBeNull();
+    expect(document.querySelector<HTMLElement>('#home-navigation')?.hidden).toBe(true);
   });
 
   it('scopes compact layout to mobile home and removes the entire closed panel (CSS contract)',()=>{
