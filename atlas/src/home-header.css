@@ -39,9 +39,9 @@
     min-width: 44px;
     min-height: 44px;
     padding: 4px 7px;
-    border: 0;
+    border: 1px solid var(--border-strong);
     border-radius: 7px;
-    background: transparent;
+    background: #fffdf8;
     color: var(--ink);
     font-size: .8rem;
     font-weight: 500;
@@ -50,6 +50,7 @@
   }
   .site-header.home-site-header > .header-inner > .reading-trigger { grid-area: size; }
   .site-header.home-site-header > .header-inner > .share-trigger { grid-area: share; }
+  .site-header.home-site-header > .header-inner > :is(.reading-trigger, .share-trigger):active { background: #f1e6dc; }
   .home-site-header .reading-short-label { display: inline; }
   .site-header.home-site-header .reading-trigger,
   .site-header.home-site-header .home-menu-trigger {
