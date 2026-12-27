@@ -9,13 +9,14 @@ const prefecture=readFileSync('src/prefecture-page.css','utf8');
 const onsenIcon=readFileSync('src/onsen-icon.css','utf8');
 
 describe('responsive desktop primary navigation',()=>{
-  it('keeps the direct mountain and heritage destinations in a legible two-row layout',()=>{
+  it('keeps homepage destinations in a collapsed menu while map pages retain their two-row layout',()=>{
     expect(home).toContain('@media (min-width: 761px)');
     expect(map).toContain('@media (min-width: 769px)');
-    for(const css of [home,map]){
-      expect(css).toContain("grid-template-areas: 'brand reading share guide' 'nav nav nav nav'");
-      expect(css).toContain('nav .share-home-trigger { white-space: nowrap; }');
-    }
+    expect(home).toContain("grid-template-areas: 'brand menu'");
+    expect(home).toContain('.site-header.home-site-header .nav-row[hidden] { display: none !important; }');
+    expect(home).toContain('.site-header.home-site-header > .header-inner > .share-trigger { display: none; }');
+    expect(map).toContain("grid-template-areas: 'brand reading share guide' 'nav nav nav nav'");
+    expect(map).toContain('nav .share-home-trigger { white-space: nowrap; }');
     expect(main).toContain('<a href="/heritage/"');
     expect(main).toContain("href=\"${import.meta.env.BASE_URL}mountains/\"");
     expect(main).toContain('shareHomeButtonMarkup');
