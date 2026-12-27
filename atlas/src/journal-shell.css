@@ -1,40 +1,33 @@
 /* The navigation can breathe at every desktop width and reading size. */
 @media (min-width: 769px) {
-  .site-header:is(.home-site-header, .map-site-header) {
+  .site-header.map-site-header {
     height: auto;
     min-height: 0;
   }
-  .site-header:is(.home-site-header, .map-site-header) .header-inner {
+  .site-header.map-site-header .header-inner {
     height: auto;
     min-height: 0;
     grid-template-rows: minmax(52px, auto) auto;
   }
-  .site-header:is(.home-site-header, .map-site-header) .nav-row {
+  .site-header.map-site-header .nav-row {
     height: auto;
     min-height: 48px;
   }
-  .site-header:is(.home-site-header, .map-site-header) .header-inner nav {
+  .site-header.map-site-header .header-inner nav {
     height: auto;
     min-height: 48px;
     justify-content: flex-start;
     flex-wrap: wrap;
     gap: 0 clamp(14px, 1.6vw, 24px);
   }
-  .site-header:is(.home-site-header, .map-site-header) nav a,
-  .site-header:is(.home-site-header, .map-site-header) nav .share-home-trigger,
-  .site-header:is(.home-site-header, .map-site-header) nav .trip-trigger,
-  .site-header:is(.home-site-header, .map-site-header) nav .holiday-folder {
+  .site-header.map-site-header nav a,
+  .site-header.map-site-header nav .share-home-trigger,
+  .site-header.map-site-header nav .trip-trigger,
+  .site-header.map-site-header nav .holiday-folder {
     flex: 0 0 auto;
   }
 }
 /* Home navigation uses its existing compact menu through 760px. */
-@media (min-width: 761px) and (max-width: 768px) {
-  .site-header.home-site-header { height: auto; min-height: 0; }
-  .site-header.home-site-header .header-inner { height: auto; min-height: 0; grid-template-rows: minmax(52px, auto) auto; }
-  .site-header.home-site-header .nav-row { height: auto; min-height: 48px; }
-  .site-header.home-site-header .header-inner nav { height: auto; min-height: 48px; justify-content: flex-start; flex-wrap: wrap; gap: 0 16px; }
-  .site-header.home-site-header nav > * { flex: 0 0 auto; }
-}
 body:has(.home-main, .place-main) {
   background-color: #e8e4d9;
   background-image:

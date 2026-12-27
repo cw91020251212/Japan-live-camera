@@ -58,10 +58,12 @@ describe('compact homepage header',()=>{
     expect(phrasebookLink?.textContent).toContain('旅日一句通');
     expect(document.querySelector('.home-main a[href="/phrasebook/"]')).toBeNull();
     expect(panel().querySelector('a[href="/map/all"]')).not.toBeNull();
-    expect(panel().querySelector('.guide-trigger')).not.toBeNull();
+    expect(panel().querySelector('.guide-trigger')).toBeNull();
+    expect(document.querySelector('.home-site-header > .header-inner > .guide-trigger')).not.toBeNull();
     expect(panel().querySelector('.reading-trigger')).not.toBeNull();
-    expect(panel().querySelectorAll('.guide-trigger, .mobile-guide-trigger')).toHaveLength(1);
+    expect(document.querySelectorAll('.guide-trigger, .mobile-guide-trigger')).toHaveLength(1);
     expect(document.querySelector('.reading-trigger')?.getAttribute('aria-label')).toBe('字體大小');
+    expect(document.querySelectorAll('.home-site-header > .header-inner > button')).toHaveLength(3);
     const ids=Array.from(document.querySelectorAll('[id]'),el=>el.id);
     expect(new Set(ids).size).toBe(ids.length);
     button().click();
@@ -85,12 +87,12 @@ describe('compact homepage header',()=>{
   it('closes before the guide modal opens, then returns focus to a visible opener',async()=>{
     await mount();
     button().click();
-    panel().querySelector<HTMLButtonElement>('.guide-trigger')!.click();
+    document.querySelector<HTMLButtonElement>('.home-site-header > .header-inner > .guide-trigger')!.click();
     expect(panel().hidden).toBe(true);
     const dialog=document.querySelector<HTMLDialogElement>('.guide')!;
     expect(dialog.open).toBe(true);
     dialog.close();
-    expect(document.activeElement).toBe(button());
+    expect(document.activeElement).toBe(document.querySelector('.home-site-header > .header-inner > .guide-trigger'));
   });
 
   it('closes for reading-size and page links without duplicating entrances',async()=>{
