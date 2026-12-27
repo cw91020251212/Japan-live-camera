@@ -156,7 +156,7 @@ export function mountHeritage(root:HTMLElement,params:URLSearchParams,data:Herit
     markerReadoutLabel.textContent=`#${number} · ${site.zh} · ${place.label} · ${place.lat.toFixed(5)}, ${place.lon.toFixed(5)}`;
     googleMapLink.href=heritageGoogleMapsUrl(place);markerReadout.hidden=false;
     // Marker selection is informational: never move the view the visitor deliberately framed.
-    if(!preserveMapView)map.setView([place.lat,place.lon],Math.max(map.getZoom(),11),{animate:false});
+    if(!preserveMapView){const zoom=map.getZoom();map.setView([place.lat,place.lon],Number.isFinite(zoom)?Math.max(zoom,11):11,{animate:false});}
     paintSelection();updateUrl();
     if(focus&&!preserveMapView){
       const heading=detail.querySelector<HTMLElement>('.wh-detail-title')!,doc=root.ownerDocument;
@@ -184,6 +184,7 @@ export function mountHeritage(root:HTMLElement,params:URLSearchParams,data:Herit
     const article=createHeritageDetails(site,prefCode,false,returnPlace);
     const numberFor=(place:HeritagePlace)=>markerNumbers.get(key(site,place))??'??';
     const title=article.querySelector<HTMLElement>('.wh-detail-title');
+    if(inDialog&&title){const placeName=document.createElement('p');placeName.className='wh-dialog-selected-place';placeName.textContent=`目前地點：${returnPlace.label}`;title.after(placeName);}
     let after:HTMLElement|null=title;
     if(title&&site.id==='1484'&&returnPlace.label==='萩反射爐'){
       title.textContent=`#${numberFor(returnPlace)} · ${returnPlace.label}`;
@@ -324,7 +325,7 @@ export function mountHeritage(root:HTMLElement,params:URLSearchParams,data:Herit
   mapElement.addEventListener('click',onPopupCloseButton,true);
   map.on('click',recenterSelectedPlace);
   map.on('zoomend moveend',refreshPlaceLabels);
-  render(pref!==''||kind!=='all'||siteFilter!=='');if(selected&&selectedPlace)choose(selected,selectedPlace,false);else if(!pref&&kind==='all'&&!siteFilter)national();
+  render(pref!==''||kind!=='all'||siteFilter!=='');if(!pref&&kind==='all'&&!siteFilter)national();if(selected&&selectedPlace){choose(selected,selectedPlace,false);openDialog(selected,selectedPlace,false);}
   const frame=get<HTMLElement>('.wh-map-frame');
   const unbindMapOverlayDismissal=bindMapOverlayDismissal(root);
   const unbindUserLocation=bindLeafletUserLocationWithHook(userLocationButton,map,position=>{

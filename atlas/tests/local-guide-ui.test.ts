@@ -9,7 +9,7 @@ const sources = vi.hoisted(() => ({ guide: vi.fn(), profile: vi.fn(), sights: vi
 vi.mock('../src/local-guide-data', () => ({ getLocalGuide: sources.guide }));
 vi.mock('../src/prefecture-profiles', () => ({ getPrefectureProfile: sources.profile }));
 vi.mock('../src/prefecture-sights', () => ({ getPrefectureSights: sources.sights }));
-vi.mock('../src/extra-photos', () => ({ getExtraPhotos: () => [], createExtraPhoto: vi.fn() }));
+vi.mock('../src/extra-photos', () => ({ getExtraPhotos: () => [], createExtraPhoto: vi.fn(), normalizeExtraPhotos: () => [] }));
 vi.mock('../src/prefecture-tourism', () => ({ getLocalTourism: () => undefined }));
 vi.mock('../src/prefecture-resources', () => ({ getPrefectureResource: () => undefined }));
 import { createLocalGuide, localGuideHttpsUrl, renderLocalGuide } from '../src/local-guide';

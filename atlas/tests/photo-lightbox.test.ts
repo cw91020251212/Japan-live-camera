@@ -153,6 +153,19 @@ describe('site-wide photo lightbox',()=>{
     }
   });
 
+  it('opens an inline sight-card photo with its attribution and processing note',async()=>{
+    root.innerHTML=`<article class="pf-sight"><figure class="pf-extra-photo pf-sight-photo"><img src="/photos/shizuoka-sight-22-mount-fuji.webp" alt="富士山靜岡側實景"><figcaption><p>富士山（靜岡側）</p><details open><summary>攝影出處</summary><p class="pf-extra-provenance">攝影：Alpsdake · <a href="https://commons.wikimedia.org/wiki/File:Mount_Fuji_and_Fujinomiya.jpg">照片來源</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></p><p class="pf-extra-attribution-note">已按原比例縮小至最長邊 1,600 px，轉為 WebP，未裁切。</p></details></figcaption></figure></article>`;
+    await flushMutations();
+    const source=root.querySelector<HTMLImageElement>('.pf-sight-photo img')!;
+    expect(source.getAttribute('role')).toBe('button');
+    const click=new MouseEvent('click',{bubbles:true,cancelable:true});source.dispatchEvent(click);
+    const dialog=document.querySelector<HTMLDialogElement>('.photo-lightbox')!;
+    expect(click.defaultPrevented).toBe(true);
+    expect(dialog.querySelector<HTMLImageElement>('.photo-lightbox-image')?.alt).toBe('富士山靜岡側實景');
+    expect(dialog.querySelector('.photo-lightbox-caption .pf-extra-attribution-note')?.textContent).toBe('已按原比例縮小至最長邊 1,600 px，轉為 WebP，未裁切。');
+    expect(dialog.querySelector('a[href="https://creativecommons.org/licenses/by-sa/4.0/"]')?.textContent).toBe('CC BY-SA 4.0');
+  });
+
   it('zooms explicitly marked photos in floating map details by mouse and keyboard, without enabling map tiles',async()=>{
     root.innerHTML='<div class="leaflet-container"><div class="leaflet-popup"><div class="leaflet-popup-content"><img id="camera-photo" class="ma-pin-thumbnail" src="/photos/camera.webp" alt="福井市 YouTube 鏡頭位置參考相片"><img id="map-tile" src="/photos/tile.webp" alt="地圖底圖" width="800" height="600"></div></div></div>';
     await flushMutations();

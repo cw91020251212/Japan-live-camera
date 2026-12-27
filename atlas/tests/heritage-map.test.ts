@@ -3,9 +3,11 @@ import {existsSync, readFileSync} from 'node:fs';
 import {beforeEach,afterEach,describe,it,expect,vi} from 'vitest';
 import {fixture} from './fixtures/heritage';
 import {HERITAGE_DATA} from '../src/heritage-data';
+import {createHeritageDetails} from '../src/heritage-details';
+import {clearTransientStartupParams} from '../src/startup-url';
 import {getPlaceLocation} from '../src/place-locations';
 import heritageRaw from '../data/world-heritage.json';
-const state=vi.hoisted(()=>({markers:[] as any[],map:undefined as any,mapOptions:undefined as any,markerLayer:undefined as any}));
+const state=vi.hoisted(()=>({markers:[] as any[],map:undefined as any,mapOptions:undefined as any,markerLayer:undefined as any,startUninitialized:false}));
 const markerNumber=(siteId:string,label:string)=>{
   const siteIndex=HERITAGE_DATA.sites.findIndex(site=>site.id===siteId);
   const site=HERITAGE_DATA.sites[siteIndex],placeIndex=site?.places.findIndex(place=>place.label===label)??-1;
@@ -13,7 +15,7 @@ const markerNumber=(siteId:string,label:string)=>{
   return `${siteIndex+1}-${placeIndex+1}`;
 };
 vi.mock('leaflet',()=>({default:{
-  DomEvent:{stop:vi.fn()},map:(_element:HTMLElement,options:any)=>{const map={fitBounds:vi.fn(),setView:vi.fn(),getZoom:vi.fn(()=>10),addLayer:vi.fn(),on:vi.fn(),invalidateSize:vi.fn(),remove:vi.fn(),closePopup:vi.fn(()=>state.markers.forEach(marker=>marker.popupOpen=false)),scrollWheelZoom:{enable:vi.fn(),disable:vi.fn()}};state.map=map;state.mapOptions=options;return map;},
+  DomEvent:{stop:vi.fn()},map:(_element:HTMLElement,options:any)=>{let initialized=!state.startUninitialized;const map={fitBounds:vi.fn(()=>{initialized=true;}),setView:vi.fn((_point:any,zoom:number)=>{if(!Number.isFinite(zoom))throw new Error('Invalid map zoom');initialized=true;}),getZoom:vi.fn(()=>initialized?10:undefined),addLayer:vi.fn(),on:vi.fn(),invalidateSize:vi.fn(),remove:vi.fn(),closePopup:vi.fn(()=>state.markers.forEach(marker=>marker.popupOpen=false)),scrollWheelZoom:{enable:vi.fn(),disable:vi.fn()}};state.map=map;state.mapOptions=options;return map;},
   popup:()=>({setLatLng(){return this;},setContent(content:HTMLElement){document.body.append(content);return this;},openOn(){return this;}}),
   tileLayer:()=>({addTo:vi.fn()}),latLng:(lat:number,lon:number)=>[lat,lon],latLngBounds:(points:any)=>points,divIcon:(options:any)=>options,
   marker:(point:any,options:any)=>{const marker={point,options,handlers:{} as Record<string,(event?:any)=>void>,element:document.createElement('div'),popupContent:'',popupOptions:{},popupOpen:false,on(event:string,fn:()=>void){this.handlers[event]=fn;return this;},bindPopup(content:string,popupOptions:any){this.popupContent=content;this.popupOptions=popupOptions;return this;},openPopup(){this.popupOpen=true;return this;},getElement(){return this.element;},setZIndexOffset:vi.fn()};state.markers.push(marker);return marker;},
@@ -24,8 +26,35 @@ let root:HTMLElement;
 const select=(css:string,value:string)=>{const el=root.querySelector<HTMLSelectElement>(css)!;el.value=value;el.dispatchEvent(new Event('change'));};
 const popupFor=(marker:any)=>{const popup=document.createElement('div');popup.innerHTML=marker.popupContent;root.querySelector('.wh-map')!.append(popup);return popup;};
 beforeEach(()=>{state.markers=[];history.replaceState({},'','/heritage/');root=document.createElement('main');document.body.append(root);});
-afterEach(()=>{root.remove();vi.restoreAllMocks();});
+afterEach(()=>{root.remove();state.startUninitialized=false;vi.restoreAllMocks();});
 describe('nationwide heritage interaction',()=>{
+  it('opens a precise component on a fresh map before any zoom is set',()=>{
+    state.startUninitialized=true;
+    mountHeritage(root,new URLSearchParams('site=1418&pref=22&place=2'),HERITAGE_DATA);
+    const dialog=root.querySelector<HTMLElement>('.wh-detail-dialog')!;
+    expect(dialog.hidden).toBe(false);
+    expect(dialog.textContent).toContain('三保松原');
+    expect(Number.isFinite(state.map.setView.mock.calls.at(-1)[1])).toBe(true);
+  });
+  it('opens the exact Shizuoka heritage component details from each prefecture link',()=>{
+    for(const [id,count] of [['1418',9],['1484',1]] as const){
+      const site=HERITAGE_DATA.sites.find(item=>item.id===id)!;
+      const places=site.places.filter(place=>place.code==='22'||place.alsoCodes?.includes('22'));
+      const links=Array.from(createHeritageDetails(site,'22',true).querySelectorAll<HTMLAnchorElement>('.wh-place-links a'));
+      expect(links).toHaveLength(count);expect(places).toHaveLength(count);
+      links.forEach((link,index)=>{
+        const url=clearTransientStartupParams(new URL(link.href));
+        history.replaceState({},'',url.pathname+url.search);
+        mountHeritage(root,url.searchParams,HERITAGE_DATA);
+        const dialog=root.querySelector<HTMLElement>('.wh-detail-dialog')!;
+        expect(dialog.hidden,places[index].label).toBe(false);
+        expect(dialog.textContent).toContain(places[index].label);
+        expect(dialog.querySelector('.wh-detail')?.getAttribute('data-site')).toBe(id);
+        if(places[index].description)expect(dialog.textContent).toContain(places[index].description);
+        root.querySelector<HTMLButtonElement>('.wh-dialog-close')!.click();
+      });
+    }
+  });
   it('opens the full heritage list directly from the map-width value bar and applies a choice',()=>{
     mountHeritage(root,new URLSearchParams(),fixture);
     const panel=root.querySelector<HTMLElement>('.wh-filter-panel')!;

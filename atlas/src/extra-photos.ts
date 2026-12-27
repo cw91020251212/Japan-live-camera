@@ -27,6 +27,7 @@ function isPortraitGuide(code: string, title: unknown): title is string {
 }
 
 const portraitNotes = new Set(['保留全幅；縮小並轉為 WebP，未裁切。', '轉為 WebP，未裁切。']);
+const sightPhotoNotes = new Set(['已按原比例縮小至最長邊 1,600 px，轉為 WebP，未裁切。', '已轉為 WebP；尺寸不變，未裁切。']);
 function isAttributionLicense(license: unknown, licenseUrl: unknown): license is AttributionLicense {
   if (typeof license !== 'string' || typeof licenseUrl !== 'string') return false;
   const label = /^CC (BY|BY-SA) (1\.0|2\.0|2\.1|2\.5|3\.0|4\.0)$/.exec(license);
@@ -55,13 +56,16 @@ export function normalizeExtraPhotos(input: unknown): ExtraPhoto[] {
     if (!item || typeof item !== 'object') continue;
     const photo = item as Record<string, unknown>;
     if (typeof photo.code !== 'string' || !/^(?:0[1-9]|[1-3][0-9]|4[0-7])$/.test(photo.code)) continue;
-    if (typeof photo.url !== 'string' || !/^\/photos\/extra-[a-zA-Z0-9._-]+\.webp$/.test(photo.url)) continue;
+    if (typeof photo.url !== 'string'
+      || !/^\/photos\/(?:extra-[a-zA-Z0-9._-]+|shizuoka-sight-22-[a-z0-9-]+)\.webp$/.test(photo.url)) continue;
     if (!['caption', 'alt', 'author'].every(key => typeof photo[key] === 'string' && (photo[key] as string).trim())) continue;
     const legacyLicense = photo.license === 'CC0 1.0' || photo.license === '公有領域';
     if (!legacyLicense && !isAttributionLicense(photo.license, photo.licenseUrl)) continue;
     if (photo.role === 'portrait'
       && (!isPortraitGuide(photo.code, photo.guideTitle)
         || typeof photo.attributionNote !== 'string' || !portraitNotes.has(photo.attributionNote))) continue;
+    if (photo.role === 'photo' && photo.attributionNote !== undefined
+      && (typeof photo.attributionNote !== 'string' || !sightPhotoNotes.has(photo.attributionNote))) continue;
     if (!legacyLicense && photo.role !== 'portrait' && photo.role !== 'photo') continue;
     if (typeof photo.width !== 'number' || !Number.isSafeInteger(photo.width) || photo.width <= 0
       || typeof photo.height !== 'number' || !Number.isSafeInteger(photo.height) || photo.height <= 0) continue;
@@ -77,6 +81,7 @@ export function normalizeExtraPhotos(input: unknown): ExtraPhoto[] {
       ...(typeof photo.guideTitle === 'string' && photo.guideTitle.trim() ? { guideTitle: photo.guideTitle.trim() } : {}),
       ...(typeof photo.originalTitle === 'string' && photo.originalTitle.trim() ? { originalTitle: photo.originalTitle.trim() } : {}),
       ...(photo.role === 'portrait' ? { role: photo.role, attributionNote: photo.attributionNote as string } : {}),
+      ...(photo.role === 'photo' && typeof photo.attributionNote === 'string' ? { role: photo.role, attributionNote: photo.attributionNote } : {}),
       ...(photo.role === 'portrait' && photo.media === 'illustration' ? { media: 'illustration' as const } : {}),
     });
   }

@@ -94,8 +94,10 @@ describe('prefecture reading edition content and semantics', () => {
         expect(Array.from(block.querySelectorAll('figcaption a')).some(a => a.getAttribute('href') === q.sourcePage)).toBe(true);
       }
       const history = getHistoryArticles().filter(record => record.code === pref.code);
+      const overriddenSightTitles = new Set(sightPhotos.filter(photo => photo.code === pref.code && photo.photo).map(photo => photo.sightName));
       const expectedArticles = [
-        ...articlePhotos.filter(photo => photo.code === pref.code && photo.title !== mergedHiroshimaItem?.title),
+        ...articlePhotos.filter(photo => photo.code === pref.code && photo.title !== mergedHiroshimaItem?.title
+          && !(photo.kind === 'sight' && overriddenSightTitles.has(photo.title))),
         ...history.flatMap(record => (record.photos ?? []).map(photo => photo.article)),
       ];
       const staticEmbeds = getMascotStaticEmbeds(pref.code).filter(embed => !expectedArticles.some(article => article.kind === 'guide' && article.title === embed.title));
@@ -109,12 +111,13 @@ describe('prefecture reading edition content and semantics', () => {
       }
       expect(Array.from(page.querySelectorAll('.pf-article-photo img'), image => image.getAttribute('src')).sort())
         .toEqual(expectedArticles.map(article => article.photo.url).sort());
-      const legacySightCount = 0;
-      expect(page.querySelectorAll('.pf-sight-photo-link')).toHaveLength(sightPhotos.filter(photo => photo.code === pref.code).length);
-      expect(page.querySelectorAll('.pf-sight-photo:not(.pf-article-photo) img')).toHaveLength(legacySightCount);
-      expect(page.querySelectorAll('.pf-sight-photo.pf-article-photo img')).toHaveLength(articlePhotos.filter(article => article.code === pref.code && article.kind === 'sight').length);
+      const inlineSightCount = sightPhotos.filter(photo => photo.code === pref.code && photo.photo).length;
+      expect(page.querySelectorAll('.pf-sight-photo-link')).toHaveLength(sightPhotos.filter(photo => photo.code === pref.code && !photo.photo).length);
+      expect(page.querySelectorAll('.pf-sight-photo:not(.pf-article-photo) img')).toHaveLength(inlineSightCount);
+      expect(page.querySelectorAll('.pf-sight-photo.pf-article-photo img')).toHaveLength(articlePhotos.filter(article => article.code === pref.code
+        && article.kind === 'sight' && !overriddenSightTitles.has(article.title)).length);
       const officialYoutubePosterCount = page.querySelectorAll('.lg-official-media-load img').length;
-      expect(page.querySelectorAll('img')).toHaveLength(expectedPhotos.length + legacySightCount + expectedArticles.length + staticEmbeds.length + quotations.length + officialYoutubePosterCount);
+      expect(page.querySelectorAll('img')).toHaveLength(expectedPhotos.length + inlineSightCount + expectedArticles.length + staticEmbeds.length + quotations.length + officialYoutubePosterCount);
       expect(page.querySelector('.pf-hero .pf-article-photo, .pf-extra-gallery .pf-article-photo')).toBeNull();
       const hero = page.querySelector('.pf-hero')!;
       const lead = profile.photo ? undefined : extraPhotos[0];

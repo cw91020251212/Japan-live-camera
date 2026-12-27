@@ -111,6 +111,7 @@ function normalizeLocations(input: unknown): { asOf: string; locations: any[] } 
 }
 
 const PORTRAIT_NOTES = new Set(['保留全幅；縮小並轉為 WebP，未裁切。', '轉為 WebP，未裁切。']);
+const SIGHT_PHOTO_NOTES = new Set(['已按原比例縮小至最長邊 1,600 px，轉為 WebP，未裁切。', '已轉為 WebP；尺寸不變，未裁切。']);
 function isAttributionLicense(license: unknown, licenseUrl: unknown): boolean {
   if (typeof license !== 'string' || typeof licenseUrl !== 'string') return false;
   const label = /^CC (BY|BY-SA) (1\.0|2\.0|2\.1|2\.5|3\.0|4\.0)$/.exec(license);
@@ -127,13 +128,15 @@ function normalizeExtraPhotosData(input: unknown, portraitGuides: Set<string>): 
   for (const item of input) {
     if (!object(item)) continue;
     if (typeof item.code !== 'string' || !/^(?:0[1-9]|[1-3][0-9]|4[0-7])$/.test(item.code)) continue;
-    if (typeof item.url !== 'string' || !/^\/photos\/extra-[a-zA-Z0-9._-]+\.webp$/.test(item.url)) continue;
+    if (typeof item.url !== 'string' || !/^\/photos\/(?:extra-[a-zA-Z0-9._-]+|shizuoka-sight-22-[a-z0-9-]+)\.webp$/.test(item.url)) continue;
     if (!['caption', 'alt', 'author'].every(key => text(item[key]))) continue;
     const legacy = item.license === 'CC0 1.0' || item.license === '公有領域';
     if (!legacy && !isAttributionLicense(item.license, item.licenseUrl)) continue;
     if (item.role === 'portrait'
       && (!text(item.guideTitle) || !portraitGuides.has(`${item.code}:${item.guideTitle.trim()}`)
         || typeof item.attributionNote !== 'string' || !PORTRAIT_NOTES.has(item.attributionNote))) continue;
+    if (item.role === 'photo' && item.attributionNote !== undefined
+      && (typeof item.attributionNote !== 'string' || !SIGHT_PHOTO_NOTES.has(item.attributionNote))) continue;
     if (!legacy && item.role !== 'portrait' && item.role !== 'photo') continue;
     if (typeof item.width !== 'number' || !Number.isSafeInteger(item.width) || item.width <= 0
       || typeof item.height !== 'number' || !Number.isSafeInteger(item.height) || item.height <= 0) continue;
@@ -149,6 +152,7 @@ function normalizeExtraPhotosData(input: unknown, portraitGuides: Set<string>): 
       ...(text(item.guideTitle) ? { guideTitle: item.guideTitle.trim() } : {}),
       ...(text(item.originalTitle) ? { originalTitle: item.originalTitle.trim() } : {}),
       ...(item.role === 'portrait' ? { role: item.role, attributionNote: item.attributionNote } : {}),
+      ...(item.role === 'photo' && typeof item.attributionNote === 'string' ? { role: item.role, attributionNote: item.attributionNote } : {}),
       ...(item.role === 'portrait' && item.media === 'illustration' ? { media: 'illustration' } : {}),
     });
   }

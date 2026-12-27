@@ -27,8 +27,7 @@ import {icon} from './ui';
 import {clearTransientStartupParams} from './startup-url';
 
 const app=document.getElementById('app')!;
-// Map position, selection and filters are session-only. Do not resurrect a
-// confusing view after an abnormal close or a later fresh visit.
+// Clear saved map state, while keeping explicit deep links in the URL.
 clearMapResume();
 const startupUrl=clearTransientStartupParams(new URL(location.href));
 const state=history.state&&typeof history.state==='object'?{...history.state}:{};
