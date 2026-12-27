@@ -146,6 +146,10 @@ describe('名城互動地圖與人物',()=>{
     expect(popup.querySelector('.cm-popup-introduction')?.textContent).toBeTruthy();
     expect(popup.querySelector('.castle-map-open-card')?.textContent).toContain('查看完整沿革');
     expect(popup.querySelector('.cm-popup-external')?.getAttribute('href')).toContain('google.com/maps');
+    const streetView=popup.querySelector<HTMLAnchorElement>('.cm-popup-street-view')!;
+    expect(new URL(streetView.href).searchParams.get('map_action')).toBe('pano');
+    expect(new URL(streetView.href).searchParams.get('viewpoint')).toBe(`${marker.getLatLng().lat},${marker.getLatLng().lng}`);
+    expect(streetView.target).toBe('_blank');expect(streetView.rel).toContain('noopener');
     const css=readFileSync('src/castle-map.css','utf8');
     expect(css).toContain('-webkit-line-clamp: 3');
     expect(css).toContain('.cm-popup-actions { position: sticky');

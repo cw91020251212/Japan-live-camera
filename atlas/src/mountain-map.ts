@@ -6,7 +6,7 @@ import {mountainNumber,visibleMountainLabels,type MountainLabelCandidate} from '
 import {escapeHtml as esc, icon, normalize} from './ui';
 import {createStaticYoutubeThumbnail} from './youtube-thumbnail';
 import MOUNTAIN_LOCATIONS from 'virtual:place-locations/mountain';
-import {appendPlaceLocation, getPlaceLocationFromData} from './place-locations-ui';
+import {appendPlaceLocation, getPlaceLocationFromData, googleMapsStreetViewUrl} from './place-locations-ui';
 import {mountSharedBasemapControl} from './shared-basemap-control';
 import {bindMapOverlayDismissal} from './map-overlay-dismissal';
 import {fitJapanOverview} from './japan-map-standards';
@@ -419,7 +419,7 @@ export function mountJapaneseMountains(root:HTMLElement,params:URLSearchParams,d
         icon:L.divIcon({className:'mt-marker',html:`<span class="mt-pin-wrap" aria-hidden="true"><svg viewBox="0 0 32 40" focusable="false"><path class="mt-pin-path" d="M16 39S3 22.7 3 14a13 13 0 1 1 26 0c0 8.7-13 25-13 25Z"/><circle cx="16" cy="14" r="10.5"/><text class="mt-marker-number" x="16" y="17.5">${number}</text></svg></span><span class="mt-mountain-label" aria-hidden="true">${esc(mountain.name)}</span>`,iconSize:[32,40],iconAnchor:[16,39]})});
       const popupPhoto=(mountainPhotos as Record<string,{src:string;alt:string}>)[mountain.id];
       const popupPhotoMarkup=popupPhoto?`<img class="mt-popup-thumbnail" src="${esc(import.meta.env.BASE_URL+popupPhoto.src.replace(/^\//,''))}" alt="${esc(popupPhoto.alt)}" loading="lazy" decoding="async">`:'';
-      marker.bindPopup(`<div class="mt-map-popup"><div class="mt-map-popup-heading${popupPhotoMarkup?' has-thumbnail':''}">${popupPhotoMarkup}<div class="mt-map-popup-copy"><strong>#${number} · ${esc(mountain.name)}</strong><span>標高 ${mountain.heightMeters.toLocaleString('zh-Hant')} m · ${esc(mountain.region)}</span></div></div><button type="button" class="mt-popup-detail" data-mountain-id="${esc(mountain.id)}">查看完整山峰資料</button></div>`,{closeButton:true,autoPan:true,keepInView:true,autoPanPaddingTopLeft:[8,64],autoPanPaddingBottomRight:[56,8]});
+      marker.bindPopup(`<div class="mt-map-popup"><div class="mt-map-popup-heading${popupPhotoMarkup?' has-thumbnail':''}">${popupPhotoMarkup}<div class="mt-map-popup-copy"><strong>#${number} · ${esc(mountain.name)}</strong><span>標高 ${mountain.heightMeters.toLocaleString('zh-Hant')} m · ${esc(mountain.region)}</span></div></div><button type="button" class="mt-popup-detail" data-mountain-id="${esc(mountain.id)}">查看完整山峰資料</button><a class="mt-popup-street-view" href="${googleMapsStreetViewUrl(mountain.latitude,mountain.longitude)}" target="_blank" rel="noopener noreferrer">附近 360° 街景 ↗</a></div>`,{closeButton:true,autoPan:true,keepInView:true,autoPanPaddingTopLeft:[8,64],autoPanPaddingBottomRight:[56,8]});
       marker.on('click',()=>choose(mountain,'marker',false));
       markers.set(mountain.id,marker);markerLayer.addLayer(marker);
     }

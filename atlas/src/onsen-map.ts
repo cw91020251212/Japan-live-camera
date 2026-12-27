@@ -18,6 +18,7 @@ import {atlasMapRefreshMarkup,bindAtlasMapRefresh} from './atlas-map-refresh';
 import {visibleMountainLabels as visiblePlaceLabels, type MountainLabelCandidate as PlaceLabelCandidate, type LabelRect} from './mountain-map-labels';
 import {createStaticYoutubeThumbnail} from './youtube-thumbnail';
 import {fitJapanOverview} from './japan-map-standards';
+import {googleMapsStreetViewUrl} from './place-locations-ui';
 import './mountain-map.css';
 import './onsen-map.css';
 import './onsen-photo.css';
@@ -392,7 +393,7 @@ export function mountOnsenMap(root:HTMLElement,params:URLSearchParams):void{
       const key=areaKey(area),location=locationByArea.get(key);if(!location)continue;
       const number=locationNumberByArea.get(key)||'--';
       const marker=L.marker([location.lat,location.lon],{keyboard:true,title:`#${number} · ${area.name_zh_hant} · ${area.name_ja}`,alt:`#${number} · ${area.name_zh_hant}溫泉區代表位置`,icon:L.divIcon({className:'mt-marker',html:`<span class="mt-pin-wrap" aria-hidden="true"><svg viewBox="0 0 32 40" focusable="false"><path class="mt-pin-path" d="M16 39S3 22.7 3 14a13 13 0 1 1 26 0c0 8.7-13 25-13 25Z"/><circle cx="16" cy="14" r="10.5"/><text class="mt-marker-number" x="16" y="17.5">${esc(number)}</text></svg></span><span class="mt-mountain-label" aria-hidden="true">${esc(area.name_zh_hant)}</span>`,iconSize:[32,40],iconAnchor:[16,39]})});
-      marker.bindPopup(`<div class="mt-map-popup"><strong>#${number} · ${esc(area.name_zh_hant)}</strong><span>${esc(area.prefecture_zh_hant)} · 溫泉區代表位置</span><button type="button" class="mt-popup-detail" data-onsen-key="${esc(key)}">查看溫泉資料</button></div>`,{closeButton:true,autoPan:true,keepInView:true,autoPanPaddingTopLeft:[8,64],autoPanPaddingBottomRight:[56,8]});
+      marker.bindPopup(`<div class="mt-map-popup"><strong>#${number} · ${esc(area.name_zh_hant)}</strong><span>${esc(area.prefecture_zh_hant)} · 溫泉區代表位置</span><button type="button" class="mt-popup-detail" data-onsen-key="${esc(key)}">查看溫泉資料</button><a class="mt-popup-street-view" href="${googleMapsStreetViewUrl(location.lat,location.lon)}" target="_blank" rel="noopener noreferrer">附近 360° 街景 ↗</a></div>`,{closeButton:true,autoPan:true,keepInView:true,autoPanPaddingTopLeft:[8,64],autoPanPaddingBottomRight:[56,8]});
       marker.on('click',()=>selectArea(area,false));marker.on('add',()=>marker.getElement()?.classList.toggle('mt-active',selected===area));
       markers.set(key,marker);markerLayer.addLayer(marker);
     }
@@ -403,7 +404,7 @@ export function mountOnsenMap(root:HTMLElement,params:URLSearchParams):void{
     for(const location of filteredBathLocations()){
       const number=bathLocationNumberByKey.get(bathLocationKey(location))||'--';
       const marker=L.marker([location.lat,location.lon],{keyboard:true,title:`#${number} · ${location.name}`,alt:`#${number} · ${location.name}足湯位置`,icon:L.divIcon({className:'on-bath-map-marker',html:`<span class="on-bath-map-marker-number" aria-hidden="true">${esc(number)}</span>`,iconSize:[34,34],iconAnchor:[17,17]})});
-      marker.bindPopup(`<div class="mt-map-popup"><strong>#${esc(number)} · ${esc(location.name)}</strong><span>${esc(location.address)}${location.position_note?` · ${esc(location.position_note)}`:''}</span></div>`,{autoPanPaddingTopLeft:[8,64],autoPanPaddingBottomRight:[56,8]});
+      marker.bindPopup(`<div class="mt-map-popup"><strong>#${esc(number)} · ${esc(location.name)}</strong><span>${esc(location.address)}${location.position_note?` · ${esc(location.position_note)}`:''}</span><a class="mt-popup-street-view" href="${googleMapsStreetViewUrl(location.lat,location.lon)}" target="_blank" rel="noopener noreferrer">附近 360° 街景 ↗</a></div>`,{autoPanPaddingTopLeft:[8,64],autoPanPaddingBottomRight:[56,8]});
       bathMarkerLayer.addLayer(marker);
     }
     bathMarkerLayer.addTo(map);refreshPlaceLabels();

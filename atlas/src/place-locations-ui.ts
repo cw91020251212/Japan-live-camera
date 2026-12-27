@@ -38,6 +38,10 @@ export function googleMapsPlaceUrl(location: Pick<PlaceLocation, 'address' | 'ma
   return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
 }
 
+export function googleMapsStreetViewUrl(latitude: number, longitude: number): string {
+  return `https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${encodeURIComponent(`${latitude},${longitude}`)}`;
+}
+
 function textNode<K extends keyof HTMLElementTagNameMap>(document: Document, tag: K, className: string, text: string): HTMLElementTagNameMap[K] {
   const node = document.createElement(tag);
   node.className = className;

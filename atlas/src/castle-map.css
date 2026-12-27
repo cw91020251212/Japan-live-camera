@@ -321,6 +321,7 @@
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+.castle-map-popup .cm-popup-street-view { min-height: 44px; }
 .castle-map-section .leaflet-popup-content {
   margin: 9px 11px;
   width: min(290px, calc(100vw - 68px)) !important;

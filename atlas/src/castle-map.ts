@@ -7,7 +7,7 @@ import {bindMapOverlayDismissal} from './map-overlay-dismissal';
 import {bindLeafletUserLocationWithHook,isJapanCoordinate} from './user-location';
 import {type CastleRecord} from './castle-data';
 import CASTLE_LOCATIONS from 'virtual:place-locations/castle';
-import {getPlaceLocationFromData, locationCoordinates, googleMapsPlaceUrl} from './place-locations-ui';
+import {getPlaceLocationFromData, locationCoordinates, googleMapsPlaceUrl, googleMapsStreetViewUrl} from './place-locations-ui';
 import {escapeHtml as esc} from './ui';
 import {fitJapanOverview} from './japan-map-standards';
 import './castle-map.css';
@@ -26,11 +26,12 @@ function popupMarkup(castle:CastleRecord,number:string):string{
   const location=getPlaceLocationFromData(`castle:${castle.id}`,castle.name,CASTLE_LOCATIONS);
   const [lat,lon]=locationCoordinates(location,castle.coordinates);
   const mapUrl=location?googleMapsPlaceUrl(location):`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${lat},${lon}`)}`;
+  const streetViewUrl=googleMapsStreetViewUrl(lat,lon);
   const locationLabel=location?.label??'城郭代表位置';
   const photoSrc=castlePopupPhotoSrc(castle.photo.src,castle.photo.alt);
   const photoMarkup=photoSrc?`<img class="cm-popup-thumbnail" src="${esc(photoSrc)}" alt="${esc(castle.photo.alt)}" loading="lazy" decoding="async" referrerpolicy="no-referrer">`:'';
   const heading=photoMarkup?`<div class="cm-popup-heading has-thumbnail">${photoMarkup}<h3>${esc(castle.name)}</h3></div>`:`<div class="cm-popup-heading"><h3>${esc(castle.name)}</h3></div>`;
-  return `<article class="castle-map-popup"><p class="cm-popup-kicker">#${number} · ${esc(castle.prefecture)}・${esc(castle.city)}</p>${heading}<p class="cm-popup-status">${esc(castle.status)} · ${esc(castle.type)}</p><p class="cm-popup-introduction">${esc(castle.introduction)}</p><p class="cm-popup-location">${esc(locationLabel)}${location?.address?` · ${esc(location.address)}`:` · ${lat.toFixed(5)}, ${lon.toFixed(5)}`}</p><div class="cm-popup-actions"><button type="button" class="castle-map-open-card" data-castle="${esc(castle.id)}">查看完整沿革與人物資料</button><a class="cm-popup-external" href="${esc(mapUrl)}" target="_blank" rel="noopener noreferrer">在 Google 地圖開啟位置</a></div></article>`;
+  return `<article class="castle-map-popup"><p class="cm-popup-kicker">#${number} · ${esc(castle.prefecture)}・${esc(castle.city)}</p>${heading}<p class="cm-popup-status">${esc(castle.status)} · ${esc(castle.type)}</p><p class="cm-popup-introduction">${esc(castle.introduction)}</p><p class="cm-popup-location">${esc(locationLabel)}${location?.address?` · ${esc(location.address)}`:` · ${lat.toFixed(5)}, ${lon.toFixed(5)}`}</p><div class="cm-popup-actions"><button type="button" class="castle-map-open-card" data-castle="${esc(castle.id)}">查看完整沿革與人物資料</button><a class="cm-popup-external" href="${esc(mapUrl)}" target="_blank" rel="noopener noreferrer">在 Google 地圖開啟位置</a><a class="cm-popup-external cm-popup-street-view" href="${esc(streetViewUrl)}" target="_blank" rel="noopener noreferrer">附近 360° 街景 ↗</a></div></article>`;
 }
 
 export function mountCastleMap(host:HTMLElement,castles:readonly CastleRecord[],openCard:(castle:CastleRecord,returnToMap:()=>void)=>void,registerReturnToMap?:(castle:CastleRecord,returnToMap:()=>void)=>void):()=>void{

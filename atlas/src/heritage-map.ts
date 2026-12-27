@@ -12,6 +12,7 @@ import {mountSharedBasemapControl} from './shared-basemap-control';
 import {bindMapOverlayDismissal} from './map-overlay-dismissal';
 import {fitJapanOverview} from './japan-map-standards';
 import {createMountLifecycle} from './mount-lifecycle';
+import {googleMapsStreetViewUrl} from './place-locations-ui';
 import './heritage.css';
 import './heritage-fullscreen.css';
 
@@ -24,7 +25,7 @@ function heritagePopup(site:HeritageSite,place:HeritagePlace,number:string):stri
   const photoMarkup=photoSrc&&photo?.alt?`<img class="wh-popup-thumbnail" src="${esc(photoSrc)}" alt="${esc(photo.alt)}"${photo.width?` width="${photo.width}"`:''}${photo.height?` height="${photo.height}"`:''} loading="lazy" decoding="async">`:'';
   const photoCaption=photoMarkup&&photo?.creditLine?`<p class="wh-popup-photo-caption">${esc(photo.creditLine)}</p>`:'';
   const heading=photoMarkup?`<div class="wh-popup-heading">${photoMarkup}<div><h3>${esc(headingTitle)}</h3><p class="wh-popup-place">${esc(headingContext)}${esc(prefectures)} · ${esc(place.label)}</p></div>${photoCaption}</div>`:`<h3>${esc(headingTitle)}</h3><p class="wh-popup-place">${esc(headingContext)}${esc(prefectures)} · ${esc(place.label)}</p>`;
-  return `<article class="wh-map-popup"><p class="wh-popup-number">#${number} · ${esc(heritageKindLabel(site.kind))}</p><p class="wh-popup-parent">所屬世界遺產：${esc(site.zh)}</p>${heading}<p class="wh-popup-summary">${esc(site.summary)}</p><button type="button" class="wh-popup-detail">查看完整世界遺產資料</button><a href="${heritageGoogleMapsUrl(place)}" target="_blank" rel="noopener noreferrer">Google 地圖定位 ↗</a></article>`;
+  return `<article class="wh-map-popup"><p class="wh-popup-number">#${number} · ${esc(heritageKindLabel(site.kind))}</p><p class="wh-popup-parent">所屬世界遺產：${esc(site.zh)}</p>${heading}<p class="wh-popup-summary">${esc(site.summary)}</p><button type="button" class="wh-popup-detail">查看完整世界遺產資料</button><a href="${heritageGoogleMapsUrl(place)}" target="_blank" rel="noopener noreferrer">Google 地圖定位 ↗</a><a class="wh-street-view" href="${googleMapsStreetViewUrl(place.lat,place.lon)}" target="_blank" rel="noopener noreferrer">附近 360° 街景 ↗</a></article>`;
 }
 export function mountHeritage(root:HTMLElement,params:URLSearchParams,data:HeritageData=HERITAGE_DATA):void {
   mounted.get(root)?.();
