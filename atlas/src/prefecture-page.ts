@@ -322,7 +322,7 @@ export function mountPrefecture(root: HTMLElement, catalog: Catalog, pref: Prefe
     const sightsHead = element('div', 'pf-section-head');
     sightsHead.append(sightsTitle);
     if (sights.length) sightsHead.append(element('span', 'pf-section-hint',
-      sights.some(sight => sight.links?.length || sight.mapQuery) ? '點景點看簡介、地圖及延伸旅遊連結' : '點景點看官方介紹'));
+      sights.some(sight => sight.video || sight.links?.length || sight.mapQuery) ? '景點附影片縮圖、地圖及延伸旅遊連結' : '點景點看官方介紹'));
     sightsSection.append(sightsHead);
     if (guides.length || relatedLinks.length) {
       const tourism = element('div', 'pf-tourism');
@@ -354,6 +354,23 @@ export function mountPrefecture(root: HTMLElement, catalog: Catalog, pref: Prefe
       official?.setAttribute('aria-label', `${sight.name}・${sight.sourceName}官方介紹（新分頁）`);
       name.append(official ?? document.createTextNode(sight.name));
       entry.append(name, element('p','pf-sight-description',sight.description));
+      const videoId = text(sight.video?.videoId);
+      const videoTitle = text(sight.video?.title);
+      if (/^[A-Za-z0-9_-]{11}$/.test(videoId) && videoTitle) {
+        const videoLink = element('a', 'pf-sight-video');
+        videoLink.href = `https://www.youtube.com/watch?v=${videoId}`;
+        videoLink.target = '_blank';
+        videoLink.rel = 'noopener noreferrer';
+        videoLink.setAttribute('aria-label', `${videoTitle}（YouTube 影片，新分頁）`);
+        const thumbnail = element('img', 'pf-sight-video-thumbnail');
+        thumbnail.src = `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`;
+        thumbnail.alt = '';
+        thumbnail.loading = 'lazy';
+        thumbnail.decoding = 'async';
+        thumbnail.referrerPolicy = 'no-referrer';
+        videoLink.append(thumbnail, element('span', 'pf-sight-video-title', videoTitle));
+        entry.append(videoLink);
+      }
       const sightLinks = element('nav', 'pf-sight-links');
       sightLinks.setAttribute('aria-label', `${sight.name} 延伸旅遊資訊`);
       const usedSightUrls = new Set([externalUrl(sight.url)!]);

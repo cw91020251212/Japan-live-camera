@@ -2,6 +2,14 @@ import sightsJson from "../data/prefecture-sights.json?raw";
 
 export type PrefectureSightLink = { readonly label: string; readonly url: string };
 
+export type PrefectureSightVideo = {
+  readonly title: string;
+  readonly videoId: string;
+  readonly url: string;
+  readonly thumbnailUrl: string;
+  readonly matchType: 'exact' | 'related_culture';
+};
+
 export type PrefectureSight = {
   readonly name: string;
   readonly description: string;
@@ -10,6 +18,7 @@ export type PrefectureSight = {
   readonly links?: readonly PrefectureSightLink[];
   readonly mapQuery?: string;
   readonly heritageId?: string;
+  readonly video?: PrefectureSightVideo;
 };
 
 const parsed = JSON.parse(sightsJson) as Record<string, PrefectureSight[]>;
@@ -20,6 +29,7 @@ const sights: Readonly<Record<string, readonly PrefectureSight[]>> = Object.free
       Object.freeze(entries.map((entry) => Object.freeze({
         ...entry,
         ...(entry.links ? { links: Object.freeze(entry.links.map((link) => Object.freeze(link))) } : {}),
+        ...(entry.video ? { video: Object.freeze(entry.video) } : {}),
       }))),
     ]),
   ),

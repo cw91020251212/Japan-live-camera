@@ -76,6 +76,9 @@
 .pf-page .pf-sight-description { margin: .05rem 0 .35rem; max-width: 38ch; }
 .pf-page .pf-sight-source { display: inline-flex; align-items: center; min-height: 44px; }
 .pf-page .pf-sight .pf-sight-source { font: inherit; text-decoration-color: #9aafa3; }
+.pf-page .pf-sight-video { display: block; width: min(100%, 30rem); margin: .45rem 0 .65rem; overflow: hidden; border: 1px solid var(--pf-rule); background: #f7f7f2; text-decoration: none; }
+.pf-page .pf-sight-video-thumbnail { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #e2e6dc; }
+.pf-page .pf-sight-video-title { display: block; padding: .35rem .55rem .45rem; font-size: .9rem; font-weight: 650; line-height: 1.5; text-decoration: underline; text-underline-offset: .2em; }
 .pf-page .pf-sight-links { display: flex; flex-wrap: wrap; gap: 0 .8rem; margin-top: .05rem; }
 .pf-page .pf-sight-links a { display: inline-flex; align-items: center; min-height: 44px; max-width: 100%; font-size: .92rem; line-height: 1.5; }
 .pf-page .pf-sight-heritage { font-weight: 650; }
@@ -105,6 +108,7 @@
   .pf-page :is(.pf-sights, .pf-original-section) { margin-top: 1rem; }
   .pf-page .pf-sights-list { gap: .85rem; }
   .pf-page .pf-sight-description { font-size: .92rem; line-height: 1.55; }
+  .pf-page .pf-sight-video { width: min(100%, 34rem); }
 }
 @media (max-width: 380px) {
   .pf-page { width: calc(100% - 1rem); }

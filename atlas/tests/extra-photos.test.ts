@@ -145,7 +145,7 @@ describe('additional prefecture scenery', () => {
     expect(sources.photos).not.toHaveBeenCalled();
     expect(root.querySelector('.pf-extra-gallery')).toBeNull();
     expect(root.querySelector(`${extraScope} :is(figure, img)`)).toBeNull();
-    expect(root.querySelectorAll('img:not(.lg-inline-image)')).toHaveLength(0);
+    expect(root.querySelectorAll('img:not(.lg-inline-image):not(.pf-sight-video-thumbnail)')).toHaveLength(0);
   });
 
   it('retains exactly one camera action scoped to the current prefecture and directory context', () => {

@@ -77,7 +77,7 @@ describe('prefecture reading edition content and semantics', () => {
         ...(profile.photo ? [profile.photo.url] : []), ...extraPhotos.map(photo => photo.url),
       ])];
       // The complete original library is present once, whether in articles, hero or gallery.
-      const originals = Array.from(page.querySelectorAll('img')).filter(image => !image.closest('.pf-sight-photo, .pf-article-photo, .lg-mascot-static-embed, .lg-design-quotation, .lg-official-media'));
+      const originals = Array.from(page.querySelectorAll('img')).filter(image => !image.closest('.pf-sight-photo, .pf-article-photo, .pf-sight-video, .lg-mascot-static-embed, .lg-design-quotation, .lg-official-media'));
       expect(originals.map(image => image.getAttribute('src')).sort()).toEqual(expectedPhotos.sort());
       const countyVideos = OFFICIAL_GUIDE_MEDIA.filter(media => media.code === pref.code);
       expect(Array.from(page.querySelectorAll<HTMLImageElement>('.lg-official-media-load img'), image => image.getAttribute('src')).sort())
@@ -117,7 +117,8 @@ describe('prefecture reading edition content and semantics', () => {
       expect(page.querySelectorAll('.pf-sight-photo.pf-article-photo img')).toHaveLength(articlePhotos.filter(article => article.code === pref.code
         && article.kind === 'sight' && !overriddenSightTitles.has(article.title)).length);
       const officialYoutubePosterCount = page.querySelectorAll('.lg-official-media-load img').length;
-      expect(page.querySelectorAll('img')).toHaveLength(expectedPhotos.length + inlineSightCount + expectedArticles.length + staticEmbeds.length + quotations.length + officialYoutubePosterCount);
+      const attractionVideoPosterCount = page.querySelectorAll('.pf-sight-video-thumbnail').length;
+      expect(page.querySelectorAll('img')).toHaveLength(expectedPhotos.length + inlineSightCount + expectedArticles.length + staticEmbeds.length + quotations.length + officialYoutubePosterCount + attractionVideoPosterCount);
       expect(page.querySelector('.pf-hero .pf-article-photo, .pf-extra-gallery .pf-article-photo')).toBeNull();
       const hero = page.querySelector('.pf-hero')!;
       const lead = profile.photo ? undefined : extraPhotos[0];
