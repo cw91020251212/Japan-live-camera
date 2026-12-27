@@ -511,6 +511,14 @@ describe('日本百名山清單選峰',()=>{
     expect(image?.alt).toBe('山 <景色>');expect(image?.getAttribute('loading')).toBe('lazy');
     expect(popup.querySelector('.mt-map-popup-heading')?.classList.contains('has-thumbnail')).toBe(true);
   });
+  it('在百名山圖釘摘要提供使用山峰座標的 Street View 連結',()=>{
+    mountJapaneseMountains(root,new URLSearchParams(),[fuji]);
+    const marker=state.markers[0],popup=document.createElement('div');popup.innerHTML=marker.popupContent;
+    const link=popup.querySelector<HTMLAnchorElement>('.mt-popup-street-view')!;
+    expect(new URL(link.href).searchParams.get('map_action')).toBe('pano');
+    expect(new URL(link.href).searchParams.get('viewpoint')).toBe(`${fuji.latitude},${fuji.longitude}`);
+    expect(link.target).toBe('_blank');expect(link.rel).toContain('noopener');
+  });
   it('在每個獨立圖釘和目錄列顯示同一固定編號',()=>{
     const subset=JAPAN_100_MOUNTAINS.slice(0,3);
     mountJapaneseMountains(root,new URLSearchParams(),subset);

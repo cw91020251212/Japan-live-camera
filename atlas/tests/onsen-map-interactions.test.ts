@@ -87,6 +87,27 @@ describe('onsen map interactions', () => {
     expect(root.querySelectorAll('.on-bath-map-marker')).toHaveLength(0);
     expect(root.querySelectorAll('.mt-marker')).toHaveLength(60);
   });
+  it('opens Street View from an onsen-area map marker without requiring an API key',()=>{
+    const markerFactory=vi.spyOn(L,'marker');
+    mountOnsenMap(root,new URLSearchParams());
+    const marker=markerFactory.mock.results.map(result=>result.value as L.Marker).find(item=>item.options.alt?.includes('溫泉區代表位置'))!;
+    const popup=document.createElement('div');popup.innerHTML=String(marker.getPopup()?.getContent());
+    const link=popup.querySelector<HTMLAnchorElement>('.mt-popup-street-view')!;
+    expect(new URL(link.href).searchParams.get('map_action')).toBe('pano');
+    expect(new URL(link.href).searchParams.get('viewpoint')).toBe(`${marker.getLatLng().lat},${marker.getLatLng().lng}`);
+    expect(link.target).toBe('_blank');expect(link.rel).toContain('noopener');
+  });
+  it('opens Street View from a footbath map marker',()=>{
+    const markerFactory=vi.spyOn(L,'marker');
+    mountOnsenMap(root,new URLSearchParams());
+    root.querySelector<HTMLButtonElement>('.on-tab[data-tab="baths"]')!.click();
+    const marker=markerFactory.mock.results.map(result=>result.value as L.Marker).find(item=>item.options.alt?.includes('足湯位置'))!;
+    const popup=document.createElement('div');popup.innerHTML=String(marker.getPopup()?.getContent());
+    const link=popup.querySelector<HTMLAnchorElement>('.mt-popup-street-view')!;
+    expect(new URL(link.href).searchParams.get('map_action')).toBe('pano');
+    expect(new URL(link.href).searchParams.get('viewpoint')).toBe(`${marker.getLatLng().lat},${marker.getLatLng().lng}`);
+    expect(link.target).toBe('_blank');expect(link.rel).toContain('noopener');
+  });
   it('shows footbath-specific controls and status when filtering and restores the onsen search', () => {
     mountOnsenMap(root, new URLSearchParams());
     const controls = root.querySelector<HTMLFormElement>('.on-controls')!;

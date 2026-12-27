@@ -144,6 +144,15 @@ describe('nationwide heritage interaction',()=>{
     const unsafe=popupFor(state.markers.find(marker=>marker.options.title.includes('姬路城'))!);
     expect(unsafe.querySelector('img')).toBeNull();expect(unsafe.querySelector('h3')?.textContent).toBe('姬路城（測試）');
   });
+  it('世界遺產景點圖釘提供以該點座標開啟的 Street View 連結',()=>{
+    mountHeritage(root,new URLSearchParams(),HERITAGE_DATA);
+    const marker=state.markers.find(marker=>marker.options.title.includes('三保松原'))!;
+    const link=popupFor(marker).querySelector<HTMLAnchorElement>('.wh-street-view')!;
+    const url=new URL(link.href);
+    expect(url.searchParams.get('map_action')).toBe('pano');
+    expect(url.searchParams.get('viewpoint')).toBe(`${marker.point[0]},${marker.point[1]}`);
+    expect(link.target).toBe('_blank');expect(link.rel).toContain('noopener');
+  });
   it('keeps popup auto-pan clear of the fullscreen control',()=>{
     mountHeritage(root,new URLSearchParams(),fixture);
     expect(state.markers.every(marker=>marker.popupOptions.autoPan&&marker.popupOptions.keepInView)).toBe(true);
