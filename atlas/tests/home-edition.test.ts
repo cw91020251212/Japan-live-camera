@@ -87,6 +87,16 @@ describe('photo-first homepage edition', () => {
     expect(css).toMatch(/\.home-main \.hero-caption \.gallery-summary button svg\s*\{\s*width: 16px;\s*height: 16px;/);
   });
 
+  it('keeps the national camera entry visible below the heading on mobile', () => {
+    expect(root.querySelector('.home-editorial-intro .home-start a')?.getAttribute('href')).toBe('/map/all');
+    expect(css).not.toMatch(/\.home-main \.hero-inner \.home-start\s*,\s*\.home-main \.home-feature-links\s*\{\s*display:\s*none/);
+  });
+
+  it('uses minimal vertical padding on the carousel caption at all screen sizes', () => {
+    const journalCss = readFileSync('src/journal-home.css', 'utf8');
+    expect(journalCss).toMatch(/\.home-main \.hero \.hero-caption\s*\{[^}]*padding:\s*\.05rem \.85rem;/s);
+  });
+
   it('defines wrapping escape routes at 320px for default and XL reading modes (CSS contract)', () => {
     const narrow = css.slice(css.indexOf('@media (max-width: 380px)'));
     expect(narrow).toContain('.photo-description { grid-column: 1; grid-row: 1; min-width: 0; }');
