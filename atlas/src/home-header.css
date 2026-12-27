@@ -147,15 +147,18 @@
 	  display: grid;
 	  grid-template-columns: minmax(0, 1fr) auto;
 	  grid-template-areas: 'brand menu';
+	  grid-template-rows: 56px;
 	  gap: 6px;
 	  height: 56px;
 	  min-height: 56px;
 	  padding: 4px 0;
+	  align-items: center;
 	}
 	.site-header.home-site-header .brand { grid-area: brand; }
 	.site-header.home-site-header .home-menu-trigger {
 	  display: inline-flex;
 	  grid-area: menu;
+	  align-self: center;
 	  align-items: center;
 	  justify-content: center;
 	  min-width: 64px;
