@@ -104,17 +104,20 @@ describe('compact homepage header',()=>{
     expect(document.querySelectorAll('.guide-trigger')).toHaveLength(1);
   });
 
-  it('restores original desktop navigation and resets expansion across breakpoints',async()=>{
-    await mount('/',false);
-    expect(panel().hidden).toBe(false);
-    expect(panel().querySelector('a')!.getAttribute('href')).toBe('/');
-    mobile=true;resize();
-    expect(panel().hidden).toBe(true);
-    button().click();
-    mobile=false;resize();
-    expect(panel().hidden).toBe(false);
-    expect(button().getAttribute('aria-expanded')).toBe('false');
-    mobile=true;resize();
+	  it('keeps the homepage navigation collapsed on desktop and across breakpoints',async()=>{
+	    await mount('/',false);
+	    expect(panel().hidden).toBe(true);
+	    expect(panel().querySelector('a')!.getAttribute('href')).toBe('#regions');
+	    button().click();
+	    expect(panel().hidden).toBe(false);
+	    button().click();
+	    expect(panel().hidden).toBe(true);
+	    mobile=true;resize();
+	    expect(panel().hidden).toBe(true);
+	    mobile=false;resize();
+	    expect(panel().hidden).toBe(true);
+	    expect(button().getAttribute('aria-expanded')).toBe('false');
+	    mobile=true;resize();
     expect(panel().hidden).toBe(true);
   });
 
@@ -125,7 +128,9 @@ describe('compact homepage header',()=>{
     expect(css).toContain('height: 56px');
     expect(css).toContain('.site-header.home-site-header > .header-inner > .guide-trigger { display: none; }');
     expect(css).toContain('.site-header.home-site-header nav .reading-trigger');
-    expect(css).toContain('.site-header.home-site-header .nav-row[hidden] { display: none !important; }');
+	    expect(css).toContain('.site-header.home-site-header .nav-row[hidden] { display: none !important; }');
+	    expect(css).toContain("grid-template-areas: 'brand menu'");
+	    expect(css).toContain('.site-header.home-site-header > .header-inner > .share-trigger { display: none; }');
     expect(css).toContain('@media (max-width: 360px)');
     expect(css).toContain('.site-header.home-site-header .brand img { display: none; }');
     expect(css).toMatch(/\.site-header\.home-site-header \.brand b\s*\{[^}]*font-size: 1\.1rem;/);

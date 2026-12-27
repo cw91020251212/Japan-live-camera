@@ -94,22 +94,23 @@ primaryNav.insertBefore(onsenLink,castlesLink);
 
 const menu=document.querySelector<HTMLButtonElement>('.home-menu-trigger,.map-menu-trigger')!;
 const header=document.querySelector<HTMLElement>('.site-header')!;
-const navigation=document.getElementById(menu.getAttribute('aria-controls')!)!;
-const restoreVisibleOpener=(target:HTMLElement)=>{
-  (navigation.hidden&&navigation.contains(target)?menu:target).focus();
-};
-let closeMenu:((restoreFocus?:boolean)=>void)|undefined;
-if(menu){
-  const exploreLink=navigation.querySelector<HTMLAnchorElement>('a')!;
-  const mobile=window.matchMedia(compactHeader?'(max-width: 768px)':'(max-width: 760px)');
-  let expanded=false;
-  const holidayFolder=navigation.querySelector<HTMLDetailsElement>('.holiday-folder');
-  const setExpanded=(open:boolean,restoreFocus=false)=>{
-    expanded=mobile.matches&&open;
-    if(mobile.matches&&!expanded&&holidayFolder)holidayFolder.open=false;
-    menu.setAttribute('aria-expanded',String(expanded));
-    navigation.hidden=mobile.matches&&!expanded;
-    exploreLink.setAttribute('href',route.kind==='home'&&mobile.matches?'#regions':indexHref);
+	  const navigation=document.getElementById(menu.getAttribute('aria-controls')!)!;
+	  const restoreVisibleOpener=(target:HTMLElement)=>{
+	    (navigation.hidden&&navigation.contains(target)?menu:target).focus();
+	  };
+	  let closeMenu:((restoreFocus?:boolean)=>void)|undefined;
+	  if(menu){
+	    const exploreLink=navigation.querySelector<HTMLAnchorElement>('a')!;
+	    const mobile=window.matchMedia(compactHeader?'(max-width: 768px)':'(max-width: 760px)');
+	    const homeMenu=route.kind==='home';
+	    let expanded=false;
+	    const holidayFolder=navigation.querySelector<HTMLDetailsElement>('.holiday-folder');
+	    const setExpanded=(open:boolean,restoreFocus=false)=>{
+	      expanded=(homeMenu||mobile.matches)&&open;
+	      if(mobile.matches&&!expanded&&holidayFolder)holidayFolder.open=false;
+	      menu.setAttribute('aria-expanded',String(expanded));
+	      navigation.hidden=(homeMenu||mobile.matches)&&!expanded;
+	      exploreLink.setAttribute('href',route.kind==='home'&&homeMenu?'#regions':indexHref);
     if(restoreFocus)menu.focus();
   };
   closeMenu=(restoreFocus=false)=>setExpanded(false,restoreFocus);

@@ -160,6 +160,33 @@
   background-size: cover;
   background-position: center 56%;
 }
+.home-main .hero-picture {
+  overflow: hidden;
+  isolation: isolate;
+}
+.home-main .hero-picture::before,
+.home-main .hero-picture::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-position: inherit;
+  background-repeat: no-repeat;
+}
+.home-main .hero-picture::before {
+  z-index: 0;
+  background-image: var(--hero-desktop, url('/photos/hero-shinjuku.webp'));
+  background-size: cover;
+  background-position: center center;
+  filter: blur(18px);
+  opacity: .86;
+  transform: scale(1.08);
+}
+.home-main .hero-picture::after {
+  z-index: 1;
+  background-image: var(--hero-desktop, url('/photos/hero-shinjuku.webp'));
+  background-size: contain;
+}
 .home-main .hero-caption {
   position: static;
   display: flex;
@@ -286,7 +313,10 @@
   .home-main .region-grid.list-mode { grid-template-columns: 1fr; }
 }
 @media (max-width: 640px) {
-  .home-main .hero-picture { background-image: var(--hero-mobile, url('/photos/hero-shinjuku-sm.webp')); height: 13rem; }
+  .home-main .hero-picture,
+  .home-main .hero-picture::before,
+  .home-main .hero-picture::after { background-image: var(--hero-mobile, url('/photos/hero-shinjuku-sm.webp')); }
+  .home-main .hero-picture { height: 13rem; }
   .home-main .region-grid { grid-template-columns: 1fr; }
   .home-main .regional-head { align-items: flex-start; }
   .home-main .view-switch { align-self: flex-start; }
@@ -445,8 +475,8 @@ html[data-reading-size='xl'] .home-main .region-grid.list-mode { grid-template-c
 }
 
 .home-main .gallery-layer {
-  position: absolute; inset: 0; pointer-events: none;
-  background-image: var(--hero-desktop); background-size: contain; background-repeat: no-repeat; background-color: #203029;
+  position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  background-image: var(--hero-desktop); background-size: contain; background-repeat: no-repeat; background-color: transparent;
   animation: street-gallery-out 1.05s ease-in-out forwards;
 }
 @keyframes street-gallery-out { from { opacity: 1; } to { opacity: 0; } }

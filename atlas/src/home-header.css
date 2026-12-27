@@ -123,32 +123,89 @@
 }
 
 
-/* Keep every primary destination legible in two rows at common desktop widths. */
+/* Keep the homepage quiet at first load: desktop uses the same collapsed menu as mobile. */
 @media (min-width: 761px) {
-  .site-header.home-site-header { height: 104px; min-height: 104px; }
-  .site-header.home-site-header .header-inner {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto auto auto;
-    grid-template-rows: 52px 52px;
-    grid-template-areas: 'brand reading share guide' 'nav nav nav nav';
-    column-gap: 18px;
-    row-gap: 0;
-    height: 104px;
-    min-height: 104px;
-    padding: 0;
-  }
-  .site-header.home-site-header .brand { grid-area: brand; }
-  .site-header.home-site-header .reading-trigger { grid-area: reading; margin: 0; white-space: nowrap; }
-  .site-header.home-site-header .share-trigger { grid-area: share; white-space: nowrap; }
-  .site-header.home-site-header .guide-trigger { grid-area: guide; margin: 0; white-space: nowrap; }
-  .site-header.home-site-header .nav-row { grid-area: nav; min-width: 0; width: 100%; height: 52px; }
-  .site-header.home-site-header .header-inner nav {
-    justify-content: center;
-    gap: clamp(10px, 1.6vw, 24px);
-    width: 100%;
-    height: 52px;
-    margin: 0;
-  }
-  .site-header.home-site-header nav a,
-  .site-header.home-site-header nav .share-home-trigger { white-space: nowrap; }
+	.site-header.home-site-header { height: 56px; min-height: 56px; }
+	.site-header.home-site-header .header-inner {
+	  display: grid;
+	  grid-template-columns: minmax(0, 1fr) auto;
+	  grid-template-areas: 'brand menu';
+	  gap: 6px;
+	  height: 56px;
+	  min-height: 56px;
+	  padding: 4px 0;
+	}
+	.site-header.home-site-header .brand { grid-area: brand; }
+	.site-header.home-site-header .home-menu-trigger {
+	  display: inline-flex;
+	  grid-area: menu;
+	  align-items: center;
+	  justify-content: center;
+	  min-width: 64px;
+	  min-height: 44px;
+	  padding: 4px 12px;
+	  border: 1px solid var(--border-strong);
+	  border-radius: 7px;
+	  background: #fffdf8;
+	  color: var(--ink);
+	  font-size: .85rem;
+	  font-weight: 500;
+	  line-height: 1.35;
+	  white-space: nowrap;
+	}
+	.site-header.home-site-header .home-menu-trigger[aria-expanded='true'] { background: #f1e6dc; }
+	.site-header.home-site-header > .header-inner > .share-trigger { display: none; }
+	.site-header.home-site-header .nav-row {
+	  position: absolute;
+	  top: 100%;
+	  right: 0;
+	  display: flex;
+	  flex-direction: column;
+	  align-items: stretch;
+	  gap: 4px;
+	  width: min(360px, calc(100vw - 24px));
+	  max-height: min(720px, calc(100vh - 68px));
+	  overflow: auto;
+	  padding: 10px;
+	  background: var(--paper);
+	  border: 1px solid var(--border-strong);
+	  border-radius: var(--atlas-radius-panel, 12px);
+	  box-shadow: 0 8px 18px #17201920;
+	}
+	.site-header.home-site-header .nav-row[hidden] { display: none !important; }
+	.site-header.home-site-header nav {
+	  display: flex;
+	  flex-direction: column;
+	  align-items: stretch;
+	  gap: 4px;
+	  margin: 0;
+	}
+	.site-header.home-site-header nav a,
+	.site-header.home-site-header nav .share-home-trigger,
+	.site-header.home-site-header nav .trip-trigger,
+	.site-header.home-site-header nav .reading-trigger,
+	.site-header.home-site-header nav .holiday-folder summary,
+	.site-header.home-site-header .guide-trigger {
+	  display: flex;
+	  justify-content: flex-start;
+	  gap: 8px;
+	  width: 100%;
+	  min-height: 44px;
+	  padding: 8px 12px;
+	  font-size: .85rem;
+	  font-weight: 500;
+	  line-height: 1.35;
+	  white-space: normal;
+	  margin: 0;
+	  border: 0;
+	  border-radius: 4px;
+	  color: var(--ink);
+	  background: transparent;
+	}
+	.site-header.home-site-header nav a.active { background: #f5eae0; }
+	.site-header.home-site-header nav a.active:after { display: none; }
+	.site-header.home-site-header nav a > svg,
+	.site-header.home-site-header nav .share-home-trigger > svg,
+	.site-header.home-site-header nav .trip-trigger > svg,
+	.site-header.home-site-header .holiday-folder summary > svg { display: block; flex: 0 0 20px; width: 20px; height: 20px; }
 }

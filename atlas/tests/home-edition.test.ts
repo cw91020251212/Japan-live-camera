@@ -113,13 +113,17 @@ describe('photo-first homepage edition', () => {
     expect(root.querySelectorAll('.featured-cover-grid > a, .featured-cover-grid > details')).toHaveLength(5);
   });
 
-  it('keeps the mobile homepage clean and shows Fuji photos without cover cropping', () => {
-    expect(css).toContain('background-size: contain;');
-    expect(css).toContain('background-repeat: no-repeat;');
-    expect(css).toContain('aspect-ratio: 3 / 2;');
+	  it('keeps the mobile homepage clean and shows Fuji photos without cover cropping', () => {
+	    expect(css).toContain('background-size: contain;');
+	    expect(css).toContain('background-repeat: no-repeat;');
+	    expect(css).toContain('aspect-ratio: 3 / 2;');
     expect(css).toContain('.home-main .hero-inner .home-start');
     expect(css).toContain('.home-main .home-feature-links { display: none; }');
-    expect(readingCss).toContain('background-size: contain; background-repeat: no-repeat;');
-    expect(readingCss).not.toContain('background-image: var(--hero-desktop); background-size: cover;');
-  });
+	    expect(readingCss).toContain('background-size: contain; background-repeat: no-repeat;');
+	    expect(readingCss).toContain('.home-main .hero-picture::before');
+	    expect(readingCss).toContain('filter: blur(18px);');
+	    expect(readingCss).toContain('background-position: center center;');
+	    expect(readingCss).toContain('.home-main .hero-picture::after');
+	    expect(readingCss).not.toContain('background-image: var(--hero-desktop); background-size: cover;');
+	  });
 });
