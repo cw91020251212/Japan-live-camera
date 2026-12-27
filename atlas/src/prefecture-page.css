@@ -76,6 +76,9 @@
 .pf-page .pf-sight-description { margin: .05rem 0 .35rem; max-width: 38ch; }
 .pf-page .pf-sight-source { display: inline-flex; align-items: center; min-height: 44px; }
 .pf-page .pf-sight .pf-sight-source { font: inherit; text-decoration-color: #9aafa3; }
+.pf-page .pf-sight-links { display: flex; flex-wrap: wrap; gap: 0 .8rem; margin-top: .05rem; }
+.pf-page .pf-sight-links a { display: inline-flex; align-items: center; min-height: 44px; max-width: 100%; font-size: .92rem; line-height: 1.5; }
+.pf-page .pf-sight-heritage { font-weight: 650; }
 .pf-page .pf-original-list { list-style: none; padding: 0; margin: .8rem 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem 1.2rem; }
 .pf-page .pf-original { min-width: 0; border-top: 1px solid var(--pf-rule); padding-top: .6rem; }
 .pf-page .pf-original-link { display: inline-flex; align-items: center; min-height: 44px; }

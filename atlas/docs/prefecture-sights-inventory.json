@@ -415,6 +415,18 @@
         "url": "https://www.japan.travel/tw/spot/1287/",
         "discoveredOn": "https://www.japan.travel/tw/destinations/tokai/shizuoka/"
       }
+    ],
+    "supplementalSights": [
+      { "name": "富士山（靜岡側）", "url": "https://hellonavi.jp/feature/area_fuji", "discoveredOn": "https://hellonavi.jp/feature/area_fuji" },
+      { "name": "靜岡縣富士山世界遺產中心", "url": "https://hellonavi.jp/spot/1352", "discoveredOn": "https://hellonavi.jp/spot/1352" },
+      { "name": "白糸瀑布", "url": "https://hellonavi.jp/spot/1439", "discoveredOn": "https://hellonavi.jp/spot/1439" },
+      { "name": "三保松原", "url": "https://www.visit-shizuoka.com/spot/detail_255.html", "discoveredOn": "https://www.visit-shizuoka.com/spot/detail_255.html" },
+      { "name": "富士山本宮淺間大社", "url": "https://hellonavi.jp/spot/1391", "discoveredOn": "https://hellonavi.jp/spot/1391" },
+      { "name": "櫻桃小丸子樂園（清水夢幻廣場）", "url": "https://hellonavi.jp/spot/1193", "discoveredOn": "https://hellonavi.jp/spot/1193" },
+      { "name": "三島天空步道（三島スカイウォーク）", "url": "https://hellonavi.jp/spot/1008", "discoveredOn": "https://hellonavi.jp/spot/1008" },
+      { "name": "熱海 MOA 美術館", "url": "https://hellonavi.jp/spot/1387", "discoveredOn": "https://hellonavi.jp/spot/1387" },
+      { "name": "日本平夢露台", "url": "https://www.visit-shizuoka.com/spot/detail_329.html", "discoveredOn": "https://www.visit-shizuoka.com/spot/detail_329.html" },
+      { "name": "久能山東照宮", "url": "https://www.hellonavi.jp/spot/1454", "discoveredOn": "https://www.hellonavi.jp/spot/1454" }
     ]
   },
   {

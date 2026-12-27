@@ -1,0 +1,150 @@
+{
+  "prefectureCode": "22",
+  "prefecture": "靜岡縣",
+  "status": "候選更新；須待另一位助手依權威來源獨立交叉核對通過後方可發布",
+  "baselineNote": "原有兩項 JNTO 景點保留；本文件記錄新增十項的選點理由、旅遊描述及來源證據。",
+  "sights": [
+    {
+      "name": "富士山（靜岡側）",
+      "visitor_description": "從靜岡側登山路線登高賞駿河灣與雲海；山麓可親近清泉、瀑布與神社，感受火山自然和富士山信仰。",
+      "practical_note": "富士山跨靜岡、山梨兩縣；登山只涵蓋靜岡側富士宮、御殿場、須走三條路線。登山季節、入山登記、山屋與車輛管制按年度更新，行前應查看官方公告。",
+      "scope_note": "靜岡側登山及山麓觀光；不把山梨側景點列作靜岡景點。",
+      "map_search_name_ja": "富士山",
+      "heritage_property_id": "1418",
+      "sources": [
+        { "label": "靜岡縣官方旅遊指南：富士區域", "url": "https://hellonavi.jp/feature/area_fuji", "kind": "縣級官方旅遊指南", "verified_fact": "介紹富士山麓景點與戶外活動，包括白糸瀑布、富士山本宮淺間大社等；並指出白糸瀑布屬富士山世界遺產構成資產。" },
+        { "label": "靜岡縣官方「ぐるり富士山」指南", "url": "https://www.pref.shizuoka.jp/machizukuri/dobokujimusho/fujidoboku/1004260/1034565.html", "kind": "縣政府遺產與地點指南", "verified_fact": "列出靜岡縣內富士宮口登山道、淺間大社與白糸瀑布等地點，並說明富士山跨靜岡、山梨兩縣。" },
+        { "label": "富士登山官方網站：登山口與路線", "url": "https://www.fujisan-climb.jp/comparison-of-routes/", "kind": "官方登山路線資訊", "verified_fact": "列出富士宮、御殿場、須走三條靜岡縣側路線，並提供路線、交通和車輛管制資訊。" },
+        { "label": "富士登山官方網站：靜岡側登山規定", "url": "https://www.fujisan-climb.jp/shizuoka-notice/", "kind": "官方登山規則與公告", "verified_fact": "說明靜岡側登山的事前學習、入山手續及入山費；頁面標示規定按年度更新。" },
+        { "label": "UNESCO 世界遺產中心：富士山", "url": "https://whc.unesco.org/en/list/1418/", "kind": "世界遺產官方資料", "verified_fact": "確認富士山以信仰與藝術為主題列入世界文化遺產，系列遺產包含山頂及山麓多項構成資產。" }
+      ]
+    },
+    {
+      "name": "靜岡縣富士山世界遺產中心",
+      "visitor_description": "沿螺旋坡道看沉浸式登山投影，從展覽認識富士山信仰與藝術；天朗時可在頂層眺望富士山，也別錯過水盤倒影。",
+      "practical_note": "JR身延線富士宮站步行約8分鐘；由新幹線新富士站可轉路線巴士。頂層眺望富士山視天氣而定，行前宜查最新巴士班次。",
+      "scope_note": "中心位於靜岡縣富士宮市，是介紹富士山世界遺產的設施，但不在縣官方列出的25項構成資產名錄內。",
+      "map_search_name_ja": "静岡県富士山世界遺産センター",
+      "heritage_property_id": "",
+      "sources": [
+        { "label": "靜岡縣觀光指南：富士山世界遺產中心", "url": "https://hellonavi.jp/spot/1352", "kind": "縣級官方旅遊指南", "verified_fact": "介紹倒圓錐木格建築、水盤倒映富士山、螺旋坡道投影登山體驗及頂層觀景。" },
+        { "label": "中心官方網站", "url": "https://mtfuji-whc.jp/", "kind": "場館官方資訊", "verified_fact": "提供中心展覽、活動及參觀資訊。" },
+        { "label": "中心官方交通與停車", "url": "https://mtfuji-whc.jp/access-parking-lot-2-2-2-2/", "kind": "場館官方交通資訊", "verified_fact": "JR身延線富士宮站步行約8分鐘；從新幹線新富士站可轉乘路線巴士。" },
+        { "label": "富士宮市官方景點介紹", "url": "https://www.city.fujinomiya.lg.jp/1015150000/p001605.html", "kind": "市政府景點資料", "verified_fact": "確認設施位於靜岡縣富士宮市，並說明館內螺旋坡道投影與頂層眺望。" },
+        { "label": "靜岡縣官方富士山構成資產名錄", "url": "https://www.pref.shizuoka.jp/kankosports/kanko/mtfuji/1002809/1002802/1020132.html", "kind": "縣政府世界遺產資料", "verified_fact": "列出富士山世界文化遺產構成資產；世界遺產中心並不在該構成資產名錄內。" }
+      ]
+    },
+    {
+      "name": "白糸瀑布",
+      "visitor_description": "沿步道走近瀑布，欣賞富士山湧水從弧形岩壁化作白絲水幕；可再順遊音止瀑布，感受清涼水氣。",
+      "practical_note": "從富士宮站乘巴士約30分鐘；瀑潭一帶需走約100級階梯。班次出發前應以巴士營運方最新時刻為準。",
+      "scope_note": "本項只包括位於靜岡縣富士宮市的白糸瀑布，不含山梨縣同名景點；此瀑布是富士山世界文化遺產構成資產。",
+      "map_search_name_ja": "白糸の滝",
+      "heritage_property_id": "1418",
+      "sources": [
+        { "label": "靜岡縣觀光指南：白糸瀑布", "url": "https://hellonavi.jp/spot/1439", "kind": "縣級官方旅遊指南", "verified_fact": "介紹富士山湧水由岩壁湧出形成白色水幕，並提供富士宮市所在地與交通資訊。" },
+        { "label": "富士宮市官方景點與交通資料", "url": "https://www.city.fujinomiya.lg.jp/1025200000/p001794.html", "kind": "市政府景點與交通資料", "verified_fact": "列明所在地、數百道瀑流、相鄰音止瀑布，以及由富士宮站乘巴士約30分鐘等交通資訊。" },
+        { "label": "富士急靜岡巴士：富士宮地區路線", "url": "https://www.shizuokabus.co.jp/noriai-bus_fujinomiya/", "kind": "巴士營運方時刻表", "verified_fact": "列出富士宮站往白糸瀑布的巴士路線、乘車月台與時刻資訊。" },
+        { "label": "富士宮市觀光協會：白糸瀑布與音止瀑布", "url": "https://fujinomiya.gr.jp/guide/170/", "kind": "地方觀光協會景點指南", "verified_fact": "介紹瀑布景觀與歷史，並指出停車場至瀑布需行約100級階梯。" },
+        { "label": "UNESCO 世界遺產中心：富士山", "url": "https://whc.unesco.org/en/list/1418/", "kind": "世界遺產官方資料", "verified_fact": "富士山世界文化遺產系列列有山麓泉水與瀑布等構成資產。" }
+      ]
+    },
+    {
+      "name": "三保松原",
+      "visitor_description": "沿松林海岸散步，天朗時眺望富士山與駿河灣；到羽衣之松聽天女傳說，再沿神之道走往御穗神社。",
+      "practical_note": "由JR清水站乘巴士到「三保松原入口」後步行約15分鐘；直達「世界遺產三保松原」的巴士只在週末及假日行駛，出發前請核對班次。",
+      "scope_note": "位於靜岡市清水區三保，是富士山世界文化遺產的獨立構成資產。",
+      "map_search_name_ja": "三保松原",
+      "heritage_property_id": "1418",
+      "sources": [
+        { "label": "靜岡市官方旅遊指南：三保松原", "url": "https://www.visit-shizuoka.com/spot/detail_255.html", "kind": "地方政府旅遊指南", "verified_fact": "介紹松林、駿河灣、富士山景色、羽衣之松、神之道與「みほしるべ」，並提供公共交通資訊。" },
+        { "label": "三保松原官方介紹", "url": "https://miho-no-matsubara.jp/about/", "kind": "景點官方資訊", "verified_fact": "介紹三保半島、沿岸松林及羽衣傳說，並說明三保松原是富士山世界文化遺產構成資產。" },
+        { "label": "三保松原官方交通資訊", "url": "https://miho-no-matsubara.jp/access/", "kind": "景點官方交通安排", "verified_fact": "列明JR清水站乘巴士約25分鐘至入口站後步行約15分鐘；直達世界遺產站的巴士只於週末及假日行駛。" },
+        { "label": "靜岡縣官方富士山構成資產名錄", "url": "https://www.pref.shizuoka.jp/kankosports/kanko/mtfuji/1002809/1002802/1020132.html", "kind": "縣政府世界遺產資料", "verified_fact": "構成資產清單列有三保松原，所在地為靜岡市清水區三保、折戶。" }
+      ]
+    },
+    {
+      "name": "富士山本宮淺間大社",
+      "visitor_description": "走進朱紅樓門參拜，再到湧玉池看富士山雪融水從熔岩湧出；沿境內散步，感受山麓清泉與信仰交織的氛圍。",
+      "practical_note": "由JR身延線富士宮站步行約10分鐘；團體參拜或特殊祈禱需預約，祭典期間停車安排可能不同，行前宜看神社通知。",
+      "scope_note": "本宮位於靜岡縣富士宮市；本項只介紹山麓本宮，不把八合目以上的奧宮區域當作本宮景點。淺間大社是富士山世界文化遺產構成資產。",
+      "map_search_name_ja": "富士山本宮浅間大社",
+      "heritage_property_id": "1418",
+      "sources": [
+        { "label": "靜岡縣觀光指南：富士山本宮淺間大社", "url": "https://hellonavi.jp/spot/1391", "kind": "縣級官方旅遊指南", "verified_fact": "介紹朱紅本殿、湧玉池及流鏑馬，列明位於富士宮市及富士宮站步行約10分鐘。" },
+        { "label": "淺間大社官方境內與社殿介紹", "url": "https://fuji-hongu.or.jp/sengen/hongu/index.html", "kind": "神社官方資訊", "verified_fact": "介紹樓門、本殿與湧玉池，並說明八合目以上屬奧宮境內。" },
+        { "label": "UNESCO 世界遺產中心：富士山構成資產地圖", "url": "https://whc.unesco.org/en/list/1418/maps/", "kind": "世界遺產官方名錄", "verified_fact": "列有構成資產 1418-002：Fujisan Hongu Sengen Taisha Shrine。" },
+        { "label": "靜岡縣官方富士山構成資產名錄", "url": "https://www.pref.shizuoka.jp/kankosports/kanko/mtfuji/1002809/1002802/1020132.html", "kind": "縣政府世界遺產資料", "verified_fact": "列明富士山本宮淺間大社為靜岡縣內的富士山世界文化遺產構成資產。" }
+      ]
+    },
+    {
+      "name": "櫻桃小丸子樂園（清水夢幻廣場）",
+      "visitor_description": "走進櫻桃小丸子的動畫世界，逛重現的櫻家和教室、與角色拍照，再玩互動展區，重溫清水的日常風景。",
+      "practical_note": "JR清水站港口口（東口）有免費接駁巴士前往清水夢幻廣場，車程約8分鐘；行前查看營運方最新時刻表。",
+      "scope_note": "位於靜岡市清水區的清水夢幻廣場內；館內富士山造型物是投影裝置，並非富士山或其世界遺產構成資產。",
+      "map_search_name_ja": "ちびまる子ちゃんランド",
+      "heritage_property_id": "",
+      "sources": [
+        { "label": "靜岡縣觀光指南：清水夢幻廣場", "url": "https://hellonavi.jp/spot/1193", "kind": "縣級官方旅遊指南", "verified_fact": "確認場館位於靜岡市清水區，介紹園內櫻桃小丸子樂園、重現家居與教室。" },
+        { "label": "櫻桃小丸子樂園官方設施介紹", "url": "https://chibimarukochan-land.com/facilities/", "kind": "景點營運方官方資訊", "verified_fact": "介紹重現的櫻家、小學教室、動畫主題區、拍照點、資料展區及投影體驗。" },
+        { "label": "靜岡市官方旅遊指南：櫻桃小丸子樂園", "url": "https://www.visit-shizuoka.com/spot/detail_4.html", "kind": "地方政府旅遊指南", "verified_fact": "確認其為靜岡市清水區景點，介紹常設展、角色拍照與櫻桃桃子資料館。" },
+        { "label": "清水夢幻廣場營運方免費接駁巴士時刻", "url": "https://www.dream-plaza.co.jp/about/access/time-table.html", "kind": "場館營運方交通安排", "verified_fact": "列出JR清水站東口至清水夢幻廣場的免費接駁巴士，車程約8分鐘。" }
+      ]
+    },
+    {
+      "name": "三島天空步道（三島スカイウォーク）",
+      "visitor_description": "走過步行吊橋，同望富士山、駿河灣與伊豆群山；橋外還有森林步道和戶外活動，適合拍下山海全景。",
+      "practical_note": "森林冒險、天空塔、Segway、越野車及電動單車等活動有預約要求；連假周邊道路或較擠塞，行前查巴士與開放資訊。",
+      "scope_note": "位於靜岡縣三島市；景點本身不是富士山世界文化遺產構成資產。",
+      "map_search_name_ja": "三島スカイウォーク",
+      "heritage_property_id": "",
+      "sources": [
+        { "label": "靜岡縣觀光指南：三島天空步道", "url": "https://hellonavi.jp/spot/1008", "kind": "縣級官方旅遊指南", "verified_fact": "介紹吊橋上眺望富士山、駿河灣與伊豆群山，以及森林散步和戶外體驗。" },
+        { "label": "三島天空步道營運方官方網站", "url": "https://mishima-skywalk.jp/", "kind": "景點營運方官方資訊", "verified_fact": "介紹步行吊橋與多項戶外活動，列明所在地為靜岡縣三島市。" },
+        { "label": "三島天空步道營運方交通資訊", "url": "https://mishima-skywalk.jp/access/", "kind": "官方交通與參觀安排", "verified_fact": "提供三島站巴士交通資訊，並提醒連假周邊道路可能擠塞。" },
+        { "label": "富士山世界文化遺產構成資產清單", "url": "https://www.fujisan223.com/reason/kouseishisan/", "kind": "世界遺產官方資訊", "verified_fact": "列出25項構成資產，未列三島天空步道，因此景點本身不是構成資產。" }
+      ]
+    },
+    {
+      "name": "熱海 MOA 美術館",
+      "visitor_description": "穿過萬花筒光影大廳欣賞日本東洋藝術，再到茶之庭散步、在高台看相模灘與伊豆群島，享受藝術與海景。",
+      "practical_note": "位於靜岡縣熱海市；熱海站有巴士前往，車程約7分鐘。個人一般到館毋須預約；出發前查看最新巴士班次。",
+      "scope_note": "熱海市屬靜岡縣；MOA 美術館與富士山世界文化遺產無關，並非構成資產。",
+      "map_search_name_ja": "MOA美術館",
+      "heritage_property_id": "",
+      "sources": [
+        { "label": "靜岡縣觀光指南：MOA 美術館", "url": "https://hellonavi.jp/spot/1387", "kind": "縣級官方旅遊指南", "verified_fact": "介紹萬花筒光影大廳、可眺望相模灘的主大堂、茶之庭及茶室體驗，所在地列為熱海市。" },
+        { "label": "MOA 美術館官方參觀與交通指南", "url": "https://www.moaart.or.jp/guide/", "kind": "場館官方資訊與交通安排", "verified_fact": "說明個人到館毋須預約，並列JR熱海站乘巴士約7分鐘等交通資訊。" },
+        { "label": "熱海市官方旅遊網站：MOA 美術館", "url": "https://www.ataminews.gr.jp/spot/112", "kind": "地方政府旅遊指南", "verified_fact": "確認美術館位於靜岡縣熱海市，並介紹收藏、建築、庭園及高台海景。" }
+      ]
+    },
+    {
+      "name": "日本平夢露台",
+      "visitor_description": "沿戶外展望回廊賞富士山、駿河灣、三保松原與伊豆半島；館內可認識地方文化，也有靜岡茶休息空間。",
+      "practical_note": "夢露台鄰近日本平纜車站，可接續乘纜車往久能山東照宮；巴士、纜車與景觀均受班次或天氣影響，行前宜查官方資訊。",
+      "scope_note": "位於靜岡市；可眺望富士山不代表夢露台本身是富士山世界文化遺產構成資產。",
+      "map_search_name_ja": "日本平夢テラス",
+      "heritage_property_id": "",
+      "sources": [
+        { "label": "靜岡市官方旅遊指南：日本平夢露台", "url": "https://www.visit-shizuoka.com/spot/detail_329.html", "kind": "地方政府旅遊指南", "verified_fact": "介紹約200米戶外回廊、360度眺望富士山、駿河灣、三保松原及伊豆半島，並說明鄰近纜車。" },
+        { "label": "日本平夢露台官方網站", "url": "https://nihondaira-yume-terrace.jp/", "kind": "場館官方資訊", "verified_fact": "介紹展望回廊、歷史文化展示、靜岡茶休憩空間及前往久能山的纜車接駁。" },
+        { "label": "靜岡縣觀光指南：日本平旅遊路線", "url": "https://hellonavi.jp/article/nihondaira", "kind": "縣級官方旅遊指南", "verified_fact": "提供日本平區域旅遊路線及周邊景點參觀資訊。" },
+        { "label": "靜岡縣官方富士山構成資產名錄", "url": "https://www.pref.shizuoka.jp/kankosports/kanko/mtfuji/1002809/1002802/1020132.html", "kind": "縣政府世界遺產資料", "verified_fact": "官方構成資產清單列有三保松原等資產，但不包括日本平夢露台。" }
+      ]
+    },
+    {
+      "name": "久能山東照宮",
+      "visitor_description": "乘纜車或攀石階登山參拜，欣賞漆飾彩繪的國寶社殿與精細雕刻，再到博物館看德川家康及歷代將軍珍藏。",
+      "practical_note": "沒有汽車直達神社；可由日本平乘纜車，或由久能山下步行攀登1,159級石階。巴士與纜車班次出發前應核對。",
+      "scope_note": "位於靜岡市；不是富士山世界文化遺產構成資產。",
+      "map_search_name_ja": "久能山東照宮",
+      "heritage_property_id": "",
+      "sources": [
+        { "label": "靜岡縣觀光指南：久能山東照宮", "url": "https://www.hellonavi.jp/spot/1454", "kind": "縣級官方旅遊指南", "verified_fact": "介紹國寶彩色社殿、精細雕刻、家康墓所及博物館展品，並列出纜車或1,159級石階到訪方式。" },
+        { "label": "久能山東照宮官方網站", "url": "https://www.toshogu.or.jp/", "kind": "景點官方資訊", "verified_fact": "說明神社供奉德川家康，介紹漆塗、極彩色國寶社殿與桃山時代雕刻工藝。" },
+        { "label": "久能山東照宮官方交通指南", "url": "https://www.toshogu.or.jp/access/", "kind": "景點官方交通安排", "verified_fact": "說明沒有汽車直達，可乘日本平纜車或由久能山下步行；石階共1,159級。" },
+        { "label": "久能山東照宮官方博物館介紹", "url": "https://www.toshogu.or.jp/kt_museum/", "kind": "景點官方博物館資訊", "verified_fact": "博物館收藏逾2,000件德川家康及歷代將軍相關文物，並介紹常設與當期展覽資訊。" }
+      ]
+    }
+  ]
+}

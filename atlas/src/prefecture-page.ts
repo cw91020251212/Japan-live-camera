@@ -6,6 +6,7 @@ import { getPrefectureProfile } from './prefecture-profiles';
 import { getPrefectureResource } from './prefecture-resources';
 import { getLocalTourism } from './prefecture-tourism';
 import { PREFECTURE_PROFILES } from './prefecture-profiles.generated';
+import { HERITAGE_DATA, heritageCountyHref, heritagePlaceHasPrefecture } from './heritage-data';
 import { createExtraPhoto } from './extra-photo-render';
 import { appendMascotStoryShortcuts, createLocalGuide } from './local-guide';
 import { getGuideHeroTitle } from './guide-hero-links';
@@ -138,7 +139,7 @@ export function mountPrefecture(root: HTMLElement, catalog: Catalog, pref: Prefe
       : new Set<string>();
   const extraPhotos = allExtraPhotos.filter(photo => !Array.from(corePhotoUrls).some(requested => matchesLocalPhotoUrl(photo.url, requested)));
   const suppliedSights = resolvePrefectureSights(pref.code);
-  const sights = (Array.isArray(suppliedSights) ? suppliedSights : []).filter(sight => sight && externalUrl(sight.url) && text(sight.name) && text(sight.description) && text(sight.sourceName)).slice(0, 2);
+  const sights = (Array.isArray(suppliedSights) ? suppliedSights : []).filter(sight => sight && externalUrl(sight.url) && text(sight.name) && text(sight.description) && text(sight.sourceName)).slice(0, 12);
   const localTourism = getLocalTourism(pref.code);
   const languages = { 'zh-Hant': '繁體中文', ja: '日文', en: '英文' };
   const localUrl = externalUrl(localTourism?.url);
@@ -320,7 +321,8 @@ export function mountPrefecture(root: HTMLElement, catalog: Catalog, pref: Prefe
     sightsTitle.id = 'pf-sights-title';
     const sightsHead = element('div', 'pf-section-head');
     sightsHead.append(sightsTitle);
-    if (sights.length) sightsHead.append(element('span', 'pf-section-hint', '點景點看官方介紹'));
+    if (sights.length) sightsHead.append(element('span', 'pf-section-hint',
+      sights.some(sight => sight.links?.length || sight.mapQuery) ? '點景點看簡介、地圖及延伸旅遊連結' : '點景點看官方介紹'));
     sightsSection.append(sightsHead);
     if (guides.length || relatedLinks.length) {
       const tourism = element('div', 'pf-tourism');
@@ -352,8 +354,34 @@ export function mountPrefecture(root: HTMLElement, catalog: Catalog, pref: Prefe
       official?.setAttribute('aria-label', `${sight.name}・${sight.sourceName}官方介紹（新分頁）`);
       name.append(official ?? document.createTextNode(sight.name));
       entry.append(name, element('p','pf-sight-description',sight.description));
+      const sightLinks = element('nav', 'pf-sight-links');
+      sightLinks.setAttribute('aria-label', `${sight.name} 延伸旅遊資訊`);
+      const usedSightUrls = new Set([externalUrl(sight.url)!]);
+      for (const item of sight.links ?? []) {
+        const label = text(item?.label);
+        const url = externalUrl(item?.url);
+        if (!label || !url || usedSightUrls.has(url)) continue;
+        usedSightUrls.add(url);
+        const link = uniqueExternalLink(label, url, 'pf-sight-extra pf-external');
+        if (link) sightLinks.append(link);
+      }
       const locationIndex = suppliedSights.indexOf(sight) + 1;
-      appendPlaceLocation(entry, resolvePlaceLocation(pref.code, `sight:${pref.code}:${locationIndex}`, sight.name));
+      const location = resolvePlaceLocation(pref.code, `sight:${pref.code}:${locationIndex}`, sight.name);
+      const mapQuery = text(sight.mapQuery);
+      if (mapQuery && !location) {
+        const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapQuery)}`;
+        const mapLink = uniqueExternalLink('地圖', mapUrl, 'pf-sight-extra pf-sight-map pf-external');
+        if (mapLink) sightLinks.append(mapLink);
+      }
+      const heritage = HERITAGE_DATA.sites.find(site => site.id === text(sight.heritageId)
+        && site.places.some(place => heritagePlaceHasPrefecture(place, pref.code)));
+      if (heritage) {
+        const heritageLink = element('a', 'pf-sight-extra pf-sight-heritage', `「${heritage.zh}」世界遺產條目`);
+        heritageLink.href = heritageCountyHref(heritage, pref.code);
+        sightLinks.append(heritageLink);
+      }
+      if (sightLinks.childElementCount) entry.append(sightLinks);
+      appendPlaceLocation(entry, location);
       const readings = resolveTermPronunciations(pref.code, sight.name)
         .map(sample => createTermPronunciationLine(sample, sight.name))
         .filter((reading): reading is HTMLElement => reading !== null);

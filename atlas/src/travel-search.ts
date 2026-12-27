@@ -118,7 +118,7 @@ function materialize(): Locality[] {
       if (extra.url !== photo?.url) add(extra.caption, travelAnchor('photo', extra.caption), [extra.caption]);
     }
     const sights = getPrefectureSights(pref.code).filter(sight => sight && safeUrl(sight.url)
-      && clean(sight.name) && clean(sight.description) && clean(sight.sourceName)).slice(0, 2);
+      && clean(sight.name) && clean(sight.description) && clean(sight.sourceName)).slice(0, 12);
     for (const sight of sights) add(sight.name.trim(), travelAnchor('sight', sight.name),
       [sight.description, ...pronunciationBodies(pref.code, sight.name)]);
     if (guide?.code === pref.code) {

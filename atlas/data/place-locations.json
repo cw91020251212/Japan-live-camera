@@ -626,6 +626,136 @@
     },
     {
       "id": "sight:22:1",
+      "name": "富士山（靜岡側）",
+      "kind": "representative",
+      "label": "景點名稱搜尋（非精確座標）",
+      "mapQuery": "富士山 靜岡県 富士宮市",
+      "sources": [
+        {
+          "label": "靜岡縣官方觀光指南",
+          "url": "https://hellonavi.jp/feature/area_fuji"
+        }
+      ]
+    },
+    {
+      "id": "sight:22:2",
+      "name": "靜岡縣富士山世界遺產中心",
+      "kind": "representative",
+      "label": "景點名稱搜尋（非精確座標）",
+      "mapQuery": "静岡県富士山世界遺産センター 富士宮市",
+      "sources": [
+        {
+          "label": "靜岡縣官方觀光指南",
+          "url": "https://hellonavi.jp/spot/1352"
+        }
+      ]
+    },
+    {
+      "id": "sight:22:3",
+      "name": "白糸瀑布",
+      "kind": "representative",
+      "label": "景點名稱搜尋（非精確座標）",
+      "mapQuery": "白糸の滝 静岡県 富士宮市",
+      "sources": [
+        {
+          "label": "靜岡縣官方觀光指南",
+          "url": "https://hellonavi.jp/spot/1439"
+        }
+      ]
+    },
+    {
+      "id": "sight:22:4",
+      "name": "三保松原",
+      "kind": "representative",
+      "label": "景點名稱搜尋（非精確座標）",
+      "mapQuery": "三保松原 静岡市 清水区",
+      "sources": [
+        {
+          "label": "靜岡市官方觀光指南",
+          "url": "https://www.visit-shizuoka.com/spot/detail_255.html"
+        }
+      ]
+    },
+    {
+      "id": "sight:22:5",
+      "name": "富士山本宮淺間大社",
+      "kind": "representative",
+      "label": "景點名稱搜尋（非精確座標）",
+      "mapQuery": "富士山本宮浅間大社 静岡県 富士宮市",
+      "sources": [
+        {
+          "label": "靜岡縣官方觀光指南",
+          "url": "https://hellonavi.jp/spot/1391"
+        }
+      ]
+    },
+    {
+      "id": "sight:22:6",
+      "name": "櫻桃小丸子樂園（清水夢幻廣場）",
+      "kind": "representative",
+      "label": "景點名稱搜尋（非精確座標）",
+      "mapQuery": "ちびまる子ちゃんランド 静岡市 清水区",
+      "sources": [
+        {
+          "label": "靜岡縣官方觀光指南",
+          "url": "https://hellonavi.jp/spot/1193"
+        }
+      ]
+    },
+    {
+      "id": "sight:22:7",
+      "name": "三島天空步道（三島スカイウォーク）",
+      "kind": "representative",
+      "label": "景點名稱搜尋（非精確座標）",
+      "mapQuery": "三島スカイウォーク 静岡県 三島市",
+      "sources": [
+        {
+          "label": "靜岡縣官方觀光指南",
+          "url": "https://hellonavi.jp/spot/1008"
+        }
+      ]
+    },
+    {
+      "id": "sight:22:8",
+      "name": "熱海 MOA 美術館",
+      "kind": "representative",
+      "label": "景點名稱搜尋（非精確座標）",
+      "mapQuery": "MOA美術館 静岡県 熱海市",
+      "sources": [
+        {
+          "label": "靜岡縣官方觀光指南",
+          "url": "https://hellonavi.jp/spot/1387"
+        }
+      ]
+    },
+    {
+      "id": "sight:22:9",
+      "name": "日本平夢露台",
+      "kind": "representative",
+      "label": "景點名稱搜尋（非精確座標）",
+      "mapQuery": "日本平夢テラス 静岡市",
+      "sources": [
+        {
+          "label": "靜岡市官方觀光指南",
+          "url": "https://www.visit-shizuoka.com/spot/detail_329.html"
+        }
+      ]
+    },
+    {
+      "id": "sight:22:10",
+      "name": "久能山東照宮",
+      "kind": "representative",
+      "label": "景點名稱搜尋（非精確座標）",
+      "mapQuery": "久能山東照宮 静岡市",
+      "sources": [
+        {
+          "label": "靜岡縣官方觀光指南",
+          "url": "https://www.hellonavi.jp/spot/1454"
+        }
+      ]
+    },
+    {
+      "id": "sight:22:11",
       "name": "航空自衛隊濱松宣傳館",
       "kind": "representative",
       "label": "官方景點頁地圖座標（代表位置）",
@@ -639,7 +769,7 @@
       ]
     },
     {
-      "id": "sight:22:2",
+      "id": "sight:22:12",
       "name": "修禪寺",
       "kind": "representative",
       "label": "官方景點頁地圖座標（代表位置）",

@@ -37,7 +37,7 @@ describe('travel search over rendered prefecture content', () => {
     expect(searchTravel('ホッカイドウ')[0]?.code).toBe('01');
   });
 
-  it('indexes actual intros, both sights, every guide item, access and capitals for every page', () => {
+  it('indexes actual intros, all directory sights, every guide item, access and capitals for every page', () => {
     for (const pref of PREFECTURES) {
       const profile = getPrefectureProfile(pref.code);
       const intro = target(searchTravel(profile.intro), pref.code, 'travel-intro');
@@ -128,7 +128,7 @@ describe('travel search over rendered prefecture content', () => {
     for (const pref of PREFECTURES) {
       const articles = [
         ...getLocalGuide(pref.code)!.items.map(item => ({ title: item.title, text: item.text, kind: 'guide' as const })),
-        ...getPrefectureSights(pref.code).slice(0, 2).map(sight => ({ title: sight.name, text: sight.description, kind: 'sight' as const })),
+        ...getPrefectureSights(pref.code).slice(0, 12).map(sight => ({ title: sight.name, text: sight.description, kind: 'sight' as const })),
       ];
       for (const article of articles) {
         const readings = getTermPronunciations(pref.code, article.title);
@@ -158,16 +158,25 @@ describe('travel search over rendered prefecture content', () => {
     expect(target(searchTravel('北海道 溫泉'), '01', anchor)).toEqual(hit);
   });
 
-  it('indexes both sight teaching words without leaking unassociated/invalid readings or exceeding two sights', async () => {
+  it('indexes pronunciation for visible twelve sights, rejecting invalid readings and entries beyond the limit', async () => {
     vi.resetModules();
     const sights = await import('../src/prefecture-sights');
     const terms = await import('../src/pronunciation-terms');
     const originalSights = sights.getPrefectureSights;
     const originalTerms = terms.getTermPronunciations;
     const first = originalSights('01')[0];
-    const extra = { ...first, name: '函館山', description: '函館市街を見渡す展望地。' };
+    const fillers = Array.from({ length: 9 }, (_, index) => ({
+      ...first,
+      name: `測試景點${index + 1}`,
+      description: `這是測試景點的實用旅遊介紹${index + 1}。`,
+      url: `https://example.jp/filler-${index + 1}`,
+    }));
+    const twelfth = { ...first, name: '第十二景點', description: '這是第十二項景點的實用旅遊介紹。', url: 'https://example.jp/twelfth' };
+    const extra = { ...first, name: '函館山', description: '函館市街を見渡す展望地。', url: 'https://example.jp/extra' };
+    const expanded = [...originalSights('01'), ...fillers, twelfth, extra];
+    expect(expanded).toHaveLength(13);
     const sightSpy = vi.spyOn(sights, 'getPrefectureSights').mockImplementation(code =>
-      code === '01' ? [...originalSights(code), extra] : originalSights(code));
+      code === '01' ? expanded : originalSights(code));
     const termSpy = vi.spyOn(terms, 'getTermPronunciations').mockImplementation((code, title) => {
       const sample = (id: string, ja: string, kana: string, zhGloss?: string) => ({ code, title, id, ja, kana, zhGloss, source: first.url });
       if (code === '01' && title === first.name) return [
@@ -175,6 +184,7 @@ describe('travel search over rendered prefecture content', () => {
         sample('term-observation-deck', '展望台', 'てんぼうだい', '觀景平台'),
         sample('invalid-id', '隱藏詞', 'かくしことば'),
       ];
+      if (code === '01' && title === twelfth.name) return [sample('term-visible-twelfth', '第十二景點', 'だいじゅうにてん')];
       if (code === '01' && title === extra.name) return [sample('term-hakodate-yama', '函館山', 'はこだてやま')];
       return originalTerms(code, title);
     });
@@ -188,6 +198,8 @@ describe('travel search over rendered prefecture content', () => {
       expect(target(fresh.searchTravel('北海道 觀景平台'), '01', anchor)?.snippet).toBe('觀景平台');
       expect(target(fresh.searchTravel('北海道 かくしことば'), '01', anchor)).toBeUndefined();
       expect(target(fresh.searchTravel('北海道 ジンギスカン'), '01', anchor)).toBeUndefined();
+      expect(target(fresh.searchTravel('北海道 だいじゅうにてん'), '01', travelAnchor('sight', twelfth.name)))
+        .toMatchObject({ title: twelfth.name, match: 'body', snippet: 'だいじゅうにてん' });
       expect(target(fresh.searchTravel('北海道 はこだてやま'), '01', travelAnchor('sight', extra.name))).toBeUndefined();
       expect(fresh.searchTravel(`北海道 ${first.name}`)[0])
         .toMatchObject({ title: first.name, anchor, match: 'title' });

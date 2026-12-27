@@ -83,13 +83,13 @@ describe('exact sight photo bindings', () => {
 });
 
 describe('sight paragraph rendering regression', () => {
-  it.each(PREFECTURES)('$code preserves both sights, external links, anchors and one map action', pref => {
+  it.each(PREFECTURES)('$code preserves its directory sights, external links, anchors and one map action', pref => {
     const root = document.createElement('main'); document.body.append(root);
     window.history.replaceState({}, '', `/places/${pref.code}?area=north`);
     mountPrefecture(root, catalog, pref);
     const entries = Array.from(root.querySelectorAll<HTMLElement>('.pf-sight'));
     const canonical = (sights as Record<string, typeof sights['01']>)[pref.code];
-    expect(entries).toHaveLength(2);
+    expect(entries).toHaveLength(pref.code === '22' ? 12 : 2);
     entries.forEach((entry, index) => {
       const sight = canonical[index];
       expect(entry.id).toBe(travelAnchor('sight', sight.name));

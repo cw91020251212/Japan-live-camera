@@ -26,7 +26,7 @@ describe('real prefecture pages', () => {
     const shortcut = anchors.find(a => a.textContent === '景點與旅遊')!;
     expect(root.querySelector(shortcut.hash)).not.toBeNull();
     expect(root.querySelector('.pf-photo-image')?.getAttribute('src')).toBe(profile.photo?.url);
-    expect(sights).toHaveLength(2);
+    expect(sights).toHaveLength(pref.code === '22' ? 12 : 2);
     expect(Array.from(root.querySelectorAll<HTMLAnchorElement>('.pf-sight .pf-sight-source'), a => a.href)).toEqual(sights.map(s => s.url));
     const maps = anchors.filter(a => a.pathname.startsWith('/map/'));
     expect(maps).toHaveLength(1);

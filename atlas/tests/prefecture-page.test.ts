@@ -64,7 +64,7 @@ describe('prefecture tourism page with one scoped camera destination', () => {
     expect(root.querySelector('h1')?.textContent).toBe(pref.zh);
     const suppliedPhoto = actualProfiles.getPrefectureProfile(pref.code).photo;
     expect(root.querySelector('.pf-photo-image')?.getAttribute('src') ?? null).toBe(suppliedPhoto?.url ?? null);
-    expect(root.querySelectorAll('.pf-sight')).toHaveLength(2);
+    expect(root.querySelectorAll('.pf-sight')).toHaveLength(pref.code === '22' ? 12 : 2);
     expect(root.querySelector('.pf-guide')?.textContent).toBe('日本政府觀光局指南 ↗');
     expect(mapLinks()).toHaveLength(1);
     const link = mapLink();
@@ -328,10 +328,10 @@ describe('prefecture tourism page with one scoped camera destination', () => {
     expect(root.querySelectorAll(`a[href="${camera.pageUrl}"]`)).toHaveLength(1);
   });
 
-  it('retains two supplied sights and their official links, with no camera implication', () => {
+  it('retains supplied sights and their official links up to the page limit, with no camera implication', () => {
     sources.sights.mockReturnValue([...sights, { ...sights[0], name: '第三景點' }]);
     mountPrefecture(root, catalog(), tokyo);
-    expect(root.querySelectorAll('.pf-sight')).toHaveLength(2);
+    expect(root.querySelectorAll('.pf-sight')).toHaveLength(3);
     expect(root.querySelector('.pf-sight-description')?.textContent).toBe(sights[0].description);
     const link = root.querySelector<HTMLAnchorElement>('.pf-sight-source')!;
     expect(link.textContent).toBe(`${sights[0].name} ↗`);

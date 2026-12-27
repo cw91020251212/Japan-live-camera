@@ -295,16 +295,139 @@
   ],
   "22": [
     {
+      "name": "富士山（靜岡側）",
+      "description": "從靜岡側登山路線登高賞駿河灣與雲海；山麓可親近清泉、瀑布與神社，感受火山自然和富士山信仰。",
+      "url": "https://hellonavi.jp/feature/area_fuji",
+      "sourceName": "靜岡縣觀光指南（官方）",
+      "links": [
+        { "label": "靜岡側登山路線", "url": "https://www.fujisan-climb.jp/comparison-of-routes/" },
+        { "label": "登山規定・最新公告", "url": "https://www.fujisan-climb.jp/shizuoka-notice/" },
+        { "label": "UNESCO 世界遺產資料", "url": "https://whc.unesco.org/en/list/1418/" }
+      ],
+      "mapQuery": "富士山 靜岡県 富士宮市",
+      "heritageId": "1418"
+    },
+    {
+      "name": "靜岡縣富士山世界遺產中心",
+      "description": "沿螺旋坡道看沉浸式登山投影，從展覽認識富士山信仰與藝術；天朗時可在頂層眺望富士山，也別錯過水盤倒影。",
+      "url": "https://hellonavi.jp/spot/1352",
+      "sourceName": "靜岡縣觀光指南（官方）",
+      "links": [
+        { "label": "館方展覽・活動資訊", "url": "https://mtfuji-whc.jp/" },
+        { "label": "館方交通與停車", "url": "https://mtfuji-whc.jp/access-parking-lot-2-2-2-2/" },
+        { "label": "富士宮市官方介紹", "url": "https://www.city.fujinomiya.lg.jp/1015150000/p001605.html" }
+      ],
+      "mapQuery": "静岡県富士山世界遺産センター 富士宮市"
+    },
+    {
+      "name": "白糸瀑布",
+      "description": "沿步道走近瀑布，欣賞富士山湧水從弧形岩壁化作白絲水幕；可再順遊音止瀑布，感受清涼水氣。",
+      "url": "https://hellonavi.jp/spot/1439",
+      "sourceName": "靜岡縣觀光指南（官方）",
+      "links": [
+        { "label": "富士宮市景點・交通", "url": "https://www.city.fujinomiya.lg.jp/1025200000/p001794.html" },
+        { "label": "富士宮站巴士班次", "url": "https://www.shizuokabus.co.jp/noriai-bus_fujinomiya/" },
+        { "label": "UNESCO 世界遺產資料", "url": "https://whc.unesco.org/en/list/1418/" }
+      ],
+      "mapQuery": "白糸の滝 静岡県 富士宮市",
+      "heritageId": "1418"
+    },
+    {
+      "name": "三保松原",
+      "description": "沿松林海岸散步，天朗時眺望富士山與駿河灣；到羽衣之松聽天女傳說，再沿神之道走往御穗神社。",
+      "url": "https://www.visit-shizuoka.com/spot/detail_255.html",
+      "sourceName": "靜岡市觀光指南（官方）",
+      "links": [
+        { "label": "三保松原官方介紹", "url": "https://miho-no-matsubara.jp/about/" },
+        { "label": "景點交通資訊", "url": "https://miho-no-matsubara.jp/access/" },
+        { "label": "富士山世界遺產構成資產", "url": "https://www.pref.shizuoka.jp/kankosports/kanko/mtfuji/1002809/1002802/1020132.html" }
+      ],
+      "mapQuery": "三保松原 静岡市 清水区",
+      "heritageId": "1418"
+    },
+    {
+      "name": "富士山本宮淺間大社",
+      "description": "走進朱紅樓門參拜，再到湧玉池看富士山雪融水從熔岩湧出；沿境內散步，感受山麓清泉與信仰交織的氛圍。",
+      "url": "https://hellonavi.jp/spot/1391",
+      "sourceName": "靜岡縣觀光指南（官方）",
+      "links": [
+        { "label": "神社官方境內介紹", "url": "https://fuji-hongu.or.jp/sengen/hongu/index.html" },
+        { "label": "UNESCO 世界遺產構成資產", "url": "https://whc.unesco.org/en/list/1418/maps/" },
+        { "label": "富士山世界遺產構成資產（縣官方）", "url": "https://www.pref.shizuoka.jp/kankosports/kanko/mtfuji/1002809/1002802/1020132.html" }
+      ],
+      "mapQuery": "富士山本宮浅間大社 静岡県 富士宮市",
+      "heritageId": "1418"
+    },
+    {
+      "name": "櫻桃小丸子樂園（清水夢幻廣場）",
+      "description": "走進櫻桃小丸子的動畫世界，逛重現的櫻家和教室、與角色拍照，再玩互動展區，重溫清水的日常風景。",
+      "url": "https://hellonavi.jp/spot/1193",
+      "sourceName": "靜岡縣觀光指南（官方）",
+      "links": [
+        { "label": "館內設施・體驗", "url": "https://chibimarukochan-land.com/facilities/" },
+        { "label": "靜岡市旅遊介紹", "url": "https://www.visit-shizuoka.com/spot/detail_4.html" },
+        { "label": "免費接駁巴士時刻", "url": "https://www.dream-plaza.co.jp/about/access/time-table.html" }
+      ],
+      "mapQuery": "ちびまる子ちゃんランド 静岡市 清水区"
+    },
+    {
+      "name": "三島天空步道（三島スカイウォーク）",
+      "description": "走過步行吊橋，同望富士山、駿河灣與伊豆群山；橋外還有森林步道和戶外活動，適合拍下山海全景。",
+      "url": "https://hellonavi.jp/spot/1008",
+      "sourceName": "靜岡縣觀光指南（官方）",
+      "links": [
+        { "label": "營運方景點與活動資訊", "url": "https://mishima-skywalk.jp/" },
+        { "label": "交通與參觀安排", "url": "https://mishima-skywalk.jp/access/" }
+      ],
+      "mapQuery": "三島スカイウォーク 静岡県 三島市"
+    },
+    {
+      "name": "熱海 MOA 美術館",
+      "description": "穿過萬花筒光影大廳欣賞日本東洋藝術，再到茶之庭散步、在高台看相模灘與伊豆群島，享受藝術與海景。",
+      "url": "https://hellonavi.jp/spot/1387",
+      "sourceName": "靜岡縣觀光指南（官方）",
+      "links": [
+        { "label": "館方參觀・交通資訊", "url": "https://www.moaart.or.jp/guide/" },
+        { "label": "熱海市旅遊介紹", "url": "https://www.ataminews.gr.jp/spot/112" }
+      ],
+      "mapQuery": "MOA美術館 静岡県 熱海市"
+    },
+    {
+      "name": "日本平夢露台",
+      "description": "沿戶外展望回廊賞富士山、駿河灣、三保松原與伊豆半島；館內可認識地方文化，也有靜岡茶休息空間。",
+      "url": "https://www.visit-shizuoka.com/spot/detail_329.html",
+      "sourceName": "靜岡市觀光指南（官方）",
+      "links": [
+        { "label": "夢露台官方展望・設施介紹", "url": "https://nihondaira-yume-terrace.jp/" },
+        { "label": "日本平旅遊路線指南", "url": "https://hellonavi.jp/article/nihondaira" }
+      ],
+      "mapQuery": "日本平夢テラス 静岡市"
+    },
+    {
+      "name": "久能山東照宮",
+      "description": "乘纜車或攀石階登山參拜，欣賞漆飾彩繪的國寶社殿與精細雕刻，再到博物館看德川家康及歷代將軍珍藏。",
+      "url": "https://www.hellonavi.jp/spot/1454",
+      "sourceName": "靜岡縣觀光指南（官方）",
+      "links": [
+        { "label": "神社官方參拜資訊", "url": "https://www.toshogu.or.jp/" },
+        { "label": "官方交通指南", "url": "https://www.toshogu.or.jp/access/" },
+        { "label": "官方博物館・館藏介紹", "url": "https://www.toshogu.or.jp/kt_museum/" }
+      ],
+      "mapQuery": "久能山東照宮 静岡市"
+    },
+    {
       "name": "航空自衛隊濱松宣傳館",
       "description": "近看飛機與直升機展示，館內還有飛行模擬器。",
       "url": "https://www.japan.travel/tw/spot/1298/?language=tw",
-      "sourceName": "日本政府觀光局 JNTO"
+      "sourceName": "日本政府觀光局 JNTO",
+      "mapQuery": "航空自衛隊浜松広報館 エアーパーク 静岡県 浜松市"
     },
     {
       "name": "修禪寺",
       "description": "在伊豆溫泉鄉探訪古寺，秋季可看周邊紅葉。",
       "url": "https://www.japan.travel/tw/spot/1287/?language=tw",
-      "sourceName": "日本政府觀光局 JNTO"
+      "sourceName": "日本政府觀光局 JNTO",
+      "mapQuery": "修禅寺 静岡県 伊豆市"
     }
   ],
   "23": [
