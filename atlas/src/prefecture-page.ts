@@ -15,6 +15,7 @@ import { bindTravelTargets, findTravelTarget, markTravelTarget } from './travel-
 import { bindGuideInlinePhotos } from './guide-inline-photos';
 import { appendPlaceLocation } from './place-locations-ui';
 import { createJapaneseReading, createPronunciationPlayer, createTermPronunciationLine, getPrefecturePronunciation } from './pronunciation-player';
+import { createYouTubeVideoCard } from './youtube-video-card';
 import {
   applyHistoryArticles,
   applySightPhoto,
@@ -322,7 +323,7 @@ export function mountPrefecture(root: HTMLElement, catalog: Catalog, pref: Prefe
     const sightsHead = element('div', 'pf-section-head');
     sightsHead.append(sightsTitle);
     if (sights.length) sightsHead.append(element('span', 'pf-section-hint',
-      sights.some(sight => sight.links?.length || sight.mapQuery) ? '點景點看簡介、地圖及延伸旅遊連結' : '點景點看官方介紹'));
+      sights.some(sight => sight.video || sight.links?.length || sight.mapQuery) ? '景點附影片縮圖、地圖及延伸旅遊連結' : '點景點看官方介紹'));
     sightsSection.append(sightsHead);
     if (guides.length || relatedLinks.length) {
       const tourism = element('div', 'pf-tourism');
@@ -354,6 +355,8 @@ export function mountPrefecture(root: HTMLElement, catalog: Catalog, pref: Prefe
       official?.setAttribute('aria-label', `${sight.name}・${sight.sourceName}官方介紹（新分頁）`);
       name.append(official ?? document.createTextNode(sight.name));
       entry.append(name, element('p','pf-sight-description',sight.description));
+      const video = createYouTubeVideoCard(sight.video?.videoId, sight.video?.title, sight.name);
+      if (video) entry.append(video);
       const sightLinks = element('nav', 'pf-sight-links');
       sightLinks.setAttribute('aria-label', `${sight.name} 延伸旅遊資訊`);
       const usedSightUrls = new Set([externalUrl(sight.url)!]);
@@ -483,7 +486,12 @@ export function mountPrefecture(root: HTMLElement, catalog: Catalog, pref: Prefe
       // core locality card; keep its source/photo data, but do not render a
       // second copy later in the page.
       if (pref.code === '34') {
-        localGuide.querySelector('[aria-label="大久野島戰爭遺跡"]')?.remove();
+        const article = localGuide.querySelector<HTMLElement>('[aria-label="大久野島戰爭遺跡"]');
+        const video = article?.querySelector<HTMLAnchorElement>('.pf-sight-video');
+        const core = Array.from(page.querySelectorAll<HTMLElement>('.pf-hiroshima-history-item'))
+          .find(entry => entry.querySelector('.pf-hiroshima-history-link')?.textContent?.includes('大久野島'));
+        if (video && core) core.append(video);
+        article?.remove();
       }
       appendMascotStoryShortcuts(shortcuts, localGuide);
       // Shared URLs outlive replaced or withdrawn portraits. Keep this retired

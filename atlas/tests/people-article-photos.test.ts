@@ -103,7 +103,8 @@ describe('people photos belong to their real articles, not the open gallery', ()
     expect(scroll).toHaveBeenCalledWith({ preventScroll: true }); scroll.mockRestore();
     expect(Array.from(page.querySelectorAll<HTMLDetailsElement>('.lg-category')).every(details => details.open)).toBe(true);
     if (mode === 'external-only') {
-      expect(entry.querySelector('img')).toBeNull();
+      expect(entry.querySelector('img:not(.pf-sight-video-thumbnail)')).toBeNull();
+      expect(entry.querySelector('.pf-sight-video-thumbnail')).not.toBeNull();
       expect(entry.querySelectorAll('.lg-portrait-source')).toHaveLength(1);
       expect(entry.querySelector('.lg-portrait-source')?.textContent).toBe('查看高橋尚子的照片 ↗');
       expect(entry.textContent).not.toMatch(/人物肖像|未刊載|未有可|並非人物/);

@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 import {afterEach,beforeEach,describe,expect,it} from 'vitest';
 import {bindPhotoLightbox} from '../src/photo-lightbox';
+import {createYouTubeVideoCard} from '../src/youtube-video-card';
 
 let root:HTMLElement,dispose:()=>void;
 const flushMutations=()=>new Promise<void>(resolve=>setTimeout(resolve,0));
@@ -25,6 +26,17 @@ describe('site-wide photo lightbox',()=>{
     expect(dialog.querySelector('figcaption')?.textContent).toContain('春季景色');
     expect(dialog.querySelector('a[href="https://example.org/photographer"]')?.textContent).toBe('攝影者署名');
     expect(dialog.querySelector('.photo-lightbox-close')?.getAttribute('aria-label')).toBe('關閉照片');
+  });
+
+  it('leaves a shared video thumbnail clickable as a YouTube link instead of opening the photo lightbox',async()=>{
+    const card=createYouTubeVideoCard('Abcdefgh_-1','影片標題')!;
+    root.append(card);
+    await flushMutations();
+    const image=card.querySelector<HTMLImageElement>('img')!;
+    const click=new MouseEvent('click',{bubbles:true,cancelable:true});image.dispatchEvent(click);
+    expect(card.href).toBe('https://www.youtube.com/watch?v=Abcdefgh_-1');
+    expect(click.defaultPrevented).toBe(false);
+    expect(document.querySelector<HTMLDialogElement>('.photo-lightbox')?.hasAttribute('open')).toBe(false);
   });
 
   it('zooms, pans, and resets the full-screen image while keeping the caption in its own row',async()=>{

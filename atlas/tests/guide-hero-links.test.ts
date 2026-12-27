@@ -130,7 +130,7 @@ describe('actual original hero article allowlist', () => {
       const page = mount('01');
       expect(page.querySelectorAll('.pf-hero img')).toHaveLength(0);
       expect(page.querySelectorAll(`img[src="${original.url}"]`)).toHaveLength(1);
-      expect(Array.from(page.querySelectorAll('img')).filter(image => !image.closest('.pf-article-photo, .pf-sight-photo'))).toHaveLength(1);
+      expect(Array.from(page.querySelectorAll('img')).filter(image => !image.closest('.pf-article-photo, .pf-sight-photo, .pf-sight-video'))).toHaveLength(1);
       expect(page.querySelectorAll('.lg-item a[href="#travel-photo-main"]')).toHaveLength(0);
       const caption = page.querySelector<HTMLElement>('#travel-photo-main')!;
       const entry = caption.closest<HTMLElement>('.lg-item')!;

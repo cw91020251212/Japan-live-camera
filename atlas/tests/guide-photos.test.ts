@@ -111,7 +111,7 @@ describe('optional article photo bindings', () => {
     assertUniqueIds(page); assertVisibleImages(page);
     const remounted = mount();
     expect(remounted.querySelectorAll('.pf-extra-photo')).toHaveLength(4);
-    expect(remounted.querySelectorAll('.lg-item img')).toHaveLength(3);
+    expect(remounted.querySelectorAll('.lg-item .pf-extra-photo img')).toHaveLength(3);
     assertUniqueIds(remounted);
     expect(photos).toHaveLength(4);
   });
@@ -128,7 +128,7 @@ describe('optional article photo bindings', () => {
       expect(page.querySelectorAll('.pf-extra-photo')).toHaveLength(4);
       expect(page.querySelector('.pf-hero-text')).not.toBeNull();
       reciprocal(page, photos[0]); reciprocal(page, photos[3]);
-      expect(page.querySelectorAll('.lg-item img')).toHaveLength(2);
+      expect(page.querySelectorAll('.lg-item .pf-extra-photo img')).toHaveLength(2);
       assertUniqueIds(page); assertVisibleImages(page);
     }
     expect(photos.map(photo => photo.url)).toEqual([1, 2, 3, 4].map(index => shot(index).url));
