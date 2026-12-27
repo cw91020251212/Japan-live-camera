@@ -123,8 +123,8 @@ describe('compact homepage header',()=>{
     expect(panel().hidden).toBe(true);
 	  });
 
-  it('keeps the heritage navigation collapsed when the heritage map opens',async()=>{
-    await mount('/heritage/',false);
+  it.each(['/heritage/','/mascots/','/phrasebook/'])('keeps the non-map navigation collapsed on %s',async(path)=>{
+    await mount(path,false);
     expect(document.querySelector('.home-menu-trigger')).not.toBeNull();
     expect(document.querySelector<HTMLElement>('#home-navigation')?.hidden).toBe(true);
   });

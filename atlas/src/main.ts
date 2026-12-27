@@ -107,7 +107,7 @@ const header=document.querySelector<HTMLElement>('.site-header')!;
 	  if(menu){
 	    const exploreLink=navigation.querySelector<HTMLAnchorElement>('a')!;
 	    const mobile=window.matchMedia(compactHeader?'(max-width: 768px)':'(max-width: 760px)');
-    const homeMenu=route.kind==='home'||route.kind==='heritage';
+    const homeMenu=!compactHeader;
 	    let expanded=false;
 	    const holidayFolder=navigation.querySelector<HTMLDetailsElement>('.holiday-folder');
 	    const setExpanded=(open:boolean,restoreFocus=false)=>{
