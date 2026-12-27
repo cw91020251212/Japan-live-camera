@@ -226,7 +226,6 @@
     height: auto;
     aspect-ratio: 3 / 2;
   }
-  .home-main .hero-inner .home-start,
   .home-main .home-feature-links { display: none; }
   .home-main .hero .hero-caption {
     grid-template-columns: minmax(0, 1fr) auto;
@@ -255,7 +254,7 @@
   .home-main .hero-caption .gallery-disclosure { color: var(--home-accent); }
   .home-main .hero .hero-inner { display: block; padding: .75rem 0 0; }
   .home-main .hero h1 { font-size: 1.25rem; font-weight: 600; letter-spacing: .035em; }
-  .home-main .hero-inner .home-start { margin: .15rem 0 .4rem; }
+  .home-main .hero-inner .home-start { display: flex; margin: .15rem 0 .4rem; }
   .home-main .hero-inner .home-start .home-map-entry { font-size: .85rem; }
   .home-main .prefecture-directory.regional { margin-top: 1.15rem; padding-top: .65rem; }
   .home-main .home-feature-links { margin: 1.15rem 0 1.35rem; padding-top: .65rem; }
