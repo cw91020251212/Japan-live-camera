@@ -12,8 +12,8 @@ export function bindQuickScroll(doc: Document, win: Window = window): () => void
     return element;
   };
 
-  const up = button('回到頁面頂部', '↑');
-  const down = button('前往頁面底部', '↓');
+  const up = button('回到頁面頂部', '▲');
+  const down = button('前往頁面底部', '▼');
   controls.append(up, down);
   doc.body.append(controls);
 

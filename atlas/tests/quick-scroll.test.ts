@@ -28,6 +28,12 @@ afterEach(() => {
 });
 
 describe('floating quick-scroll controls', () => {
+  it('uses solid up and down triangles like the reference controls', () => {
+    mountQuickScroll();
+    expect(document.querySelector<HTMLButtonElement>('[aria-label="回到頁面頂部"]')?.textContent).toBe('▲');
+    expect(document.querySelector<HTMLButtonElement>('[aria-label="前往頁面底部"]')?.textContent).toBe('▼');
+  });
+
   it('shows only the down control at the top of a long page', () => {
     mountQuickScroll();
 
