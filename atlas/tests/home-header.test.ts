@@ -58,8 +58,8 @@ describe('compact homepage header',()=>{
     expect(phrasebookLink?.textContent).toContain('旅日一句通');
     expect(document.querySelector('.home-main a[href="/phrasebook/"]')).toBeNull();
     expect(panel().querySelector('a[href="/map/all"]')).not.toBeNull();
-    expect(panel().querySelector('.guide-trigger')).toBeNull();
-    expect(document.querySelector('.home-site-header > .header-inner > .guide-trigger')).not.toBeNull();
+    expect(panel().querySelector('.guide-trigger')).not.toBeNull();
+    expect(panel().querySelector('.guide-trigger')).not.toBeNull();
     expect(panel().querySelector('.reading-trigger')).not.toBeNull();
     expect(document.querySelectorAll('.guide-trigger, .mobile-guide-trigger')).toHaveLength(1);
     expect(document.querySelector('.reading-trigger')?.getAttribute('aria-label')).toBe('字體大小');
@@ -87,12 +87,12 @@ describe('compact homepage header',()=>{
   it('closes before the guide modal opens, then returns focus to a visible opener',async()=>{
     await mount();
     button().click();
-    document.querySelector<HTMLButtonElement>('.home-site-header > .header-inner > .guide-trigger')!.click();
+    panel().querySelector<HTMLButtonElement>('.guide-trigger')!.click();
     expect(panel().hidden).toBe(true);
     const dialog=document.querySelector<HTMLDialogElement>('.guide')!;
     expect(dialog.open).toBe(true);
     dialog.close();
-    expect(document.activeElement).toBe(document.querySelector('.home-site-header > .header-inner > .guide-trigger'));
+    expect(document.activeElement).toBe(button());
   });
 
   it('closes for reading-size and page links without duplicating entrances',async()=>{
@@ -128,7 +128,7 @@ describe('compact homepage header',()=>{
     expect(css).toContain('@media (max-width: 760px)');
     expect(css).toContain("grid-template-areas: 'brand menu'");
     expect(css).toContain('height: 56px');
-    expect(css).toContain('.site-header.home-site-header > .header-inner > .guide-trigger { display: none; }');
+    expect(css).toContain("grid-template-areas: 'brand size share menu'");
     expect(css).toContain('.site-header.home-site-header nav .reading-trigger');
 	    expect(css).toContain('.site-header.home-site-header .nav-row[hidden] { display: none !important; }');
 	    expect(css).toContain("grid-template-areas: 'brand menu'");

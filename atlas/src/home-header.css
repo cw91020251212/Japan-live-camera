@@ -9,7 +9,7 @@
     position: relative;
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto auto auto;
-    grid-template-areas: 'brand share guide menu';
+    grid-template-areas: 'brand size share menu';
     gap: 6px;
     width: calc(100% - 24px);
     height: 56px;
@@ -32,7 +32,7 @@
   .home-site-header .reading-glyph,
   .home-site-header .reading-full-label { display: none; }
   .site-header.home-site-header > .header-inner > .share-trigger,
-  .site-header.home-site-header > .header-inner > .guide-trigger {
+  .site-header.home-site-header > .header-inner > .reading-trigger {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -48,8 +48,8 @@
     line-height: 1.35;
     white-space: nowrap;
   }
+  .site-header.home-site-header > .header-inner > .reading-trigger { grid-area: size; }
   .site-header.home-site-header > .header-inner > .share-trigger { grid-area: share; }
-  .site-header.home-site-header > .header-inner > .guide-trigger { grid-area: guide; }
   .home-site-header .reading-short-label { display: inline; }
   .site-header.home-site-header .reading-trigger,
   .site-header.home-site-header .home-menu-trigger {
@@ -172,7 +172,7 @@
 	}
 	.site-header.home-site-header .home-menu-trigger[aria-expanded='true'] { background: #f1e6dc; }
 	.site-header.home-site-header > .header-inner > .share-trigger { display: none; }
-	.site-header.home-site-header > .header-inner > .guide-trigger { display: none; }
+	.site-header.home-site-header > .header-inner > .reading-trigger { display: none; }
 	.site-header.home-site-header .nav-row {
 	  position: absolute;
 	  top: 100%;
