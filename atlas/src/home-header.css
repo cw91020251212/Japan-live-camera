@@ -8,8 +8,8 @@
   :root[data-reading-size='xl'] .site-header.home-site-header .header-inner {
     position: relative;
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto auto;
-    grid-template-areas: 'brand size menu';
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: 'brand menu';
     gap: 6px;
     width: calc(100% - 24px);
     height: 56px;
@@ -31,6 +31,8 @@
   .site-header.home-site-header .brand img { width: 26px; height: 26px; }
   .home-site-header .reading-glyph,
   .home-site-header .reading-full-label { display: none; }
+  .site-header.home-site-header > .header-inner > .share-trigger,
+  .site-header.home-site-header > .header-inner > .guide-trigger { display: none; }
   .home-site-header .reading-short-label { display: inline; }
   .site-header.home-site-header .reading-trigger,
   .site-header.home-site-header .home-menu-trigger {
@@ -81,6 +83,7 @@
   .site-header.home-site-header nav a,
   .site-header.home-site-header nav .share-home-trigger,
   .site-header.home-site-header nav .trip-trigger,
+  .site-header.home-site-header nav .reading-trigger,
   .site-header.home-site-header nav .holiday-folder summary,
   .site-header.home-site-header .guide-trigger,
   .site-header.home-site-header .mobile-guide-trigger {

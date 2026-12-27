@@ -25,6 +25,10 @@
   flex: none;
   height: clamp(16rem, 32vw, 24rem);
   min-height: 0;
+  aspect-ratio: 3 / 2;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-color: #203029;
 }
 /* Results may grow, but neither the photograph nor its caption floats. */
 .home-main .hero:has(.result-box:not([hidden])) .hero-scene {
@@ -219,8 +223,11 @@
 @media (max-width: 929.98px) {
   .home-main .hero .hero-picture,
   .home-main .hero:has(.result-box:not([hidden])) .hero-picture {
-    height: clamp(178px, 55vw, 345px);
+    height: auto;
+    aspect-ratio: 3 / 2;
   }
+  .home-main .hero-inner .home-start,
+  .home-main .home-feature-links { display: none; }
   .home-main .hero .hero-caption {
     grid-template-columns: minmax(0, 1fr) auto;
     gap: .15rem .45rem;

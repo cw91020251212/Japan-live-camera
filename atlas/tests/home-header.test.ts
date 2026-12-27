@@ -59,6 +59,8 @@ describe('compact homepage header',()=>{
     expect(document.querySelector('.home-main a[href="/phrasebook/"]')).toBeNull();
     expect(panel().querySelector('a[href="/map/all"]')).not.toBeNull();
     expect(panel().querySelector('.guide-trigger')).not.toBeNull();
+    expect(panel().querySelector('.reading-trigger')).not.toBeNull();
+    expect(panel().querySelectorAll('.guide-trigger, .mobile-guide-trigger')).toHaveLength(1);
     expect(document.querySelector('.reading-trigger')?.getAttribute('aria-label')).toBe('字體大小');
     const ids=Array.from(document.querySelectorAll('[id]'),el=>el.id);
     expect(new Set(ids).size).toBe(ids.length);
@@ -119,8 +121,10 @@ describe('compact homepage header',()=>{
   it('scopes compact layout to mobile home and removes the entire closed panel (CSS contract)',()=>{
     const css=readFileSync('src/home-header.css','utf8');
     expect(css).toContain('@media (max-width: 760px)');
-    expect(css).toContain("grid-template-areas: 'brand size menu'");
+    expect(css).toContain("grid-template-areas: 'brand menu'");
     expect(css).toContain('height: 56px');
+    expect(css).toContain('.site-header.home-site-header > .header-inner > .guide-trigger { display: none; }');
+    expect(css).toContain('.site-header.home-site-header nav .reading-trigger');
     expect(css).toContain('.site-header.home-site-header .nav-row[hidden] { display: none !important; }');
     expect(css).toContain('@media (max-width: 360px)');
     expect(css).toContain('.site-header.home-site-header .brand img { display: none; }');

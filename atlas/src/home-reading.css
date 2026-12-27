@@ -446,7 +446,7 @@ html[data-reading-size='xl'] .home-main .region-grid.list-mode { grid-template-c
 
 .home-main .gallery-layer {
   position: absolute; inset: 0; pointer-events: none;
-  background-image: var(--hero-desktop); background-size: cover;
+  background-image: var(--hero-desktop); background-size: contain; background-repeat: no-repeat; background-color: #203029;
   animation: street-gallery-out 1.05s ease-in-out forwards;
 }
 @keyframes street-gallery-out { from { opacity: 1; } to { opacity: 0; } }
