@@ -440,6 +440,19 @@ html[data-reading-size='xl'] .home-main .region-grid.list-mode { grid-template-c
 }
 
 @media (min-width: 930px) {
+  .home-main .hero-caption {
+    display: flex; flex-wrap: nowrap; align-items: center;
+    padding: .08rem .6rem; gap: .35rem;
+  }
+  .home-main .photo-description {
+    flex: 1 1 auto; grid-column: auto; padding-bottom: 0;
+  }
+  .home-main .gallery-tools {
+    grid-column: auto; grid-row: auto; flex: 0 0 auto; border-top: 0; gap: 0 .15rem;
+  }
+  .home-main .gallery-summary {
+    grid-column: auto; grid-row: auto; border-top: 0;
+  }
   .home-main .hero-inner { grid-column: 1; grid-row: 1; }
   .home-main .hero-scene { grid-column: 2; grid-row: 1; }
 }

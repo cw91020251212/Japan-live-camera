@@ -127,5 +127,7 @@ describe('mobile gallery disclosure', () => {
     expect(css).not.toContain('.photo-switch .gallery-counter { display: none; }');
     expect(css).toContain('grid-column: 1 / -1; grid-row: 2;');
     expect(css).toContain('flex-wrap: wrap; align-items: center; justify-content: space-between;');
+    expect(css).toContain('display: flex; flex-wrap: nowrap; align-items: center;');
+    expect(css).toContain('grid-column: auto; grid-row: auto; flex: 0 0 auto; border-top: 0;');
   });
 });
