@@ -36,6 +36,7 @@ export function mountStreetGallery(scene:HTMLElement):void {
   if (!view) return;
   const win = view;
   const media = typeof win.matchMedia === 'function' ? win.matchMedia('(prefers-reduced-motion: reduce)') : undefined;
+  const narrowScreen = win.innerWidth < 930;
   const preferences = getGalleryPreferences();
   let selectedSeason:Season = 'all';
   let photos = seasonalPhotos.filter(() => true);
@@ -46,7 +47,7 @@ export function mountStreetGallery(scene:HTMLElement):void {
   let index = 0;
   // Reduced motion only disables the transition effect; it must not override
   // the user's saved play/pause preference or make desktop start paused.
-  let wantsPlay = !preferences.paused;
+  let wantsPlay = !preferences.paused && !(narrowScreen && media?.matches);
   let inView = true, pageSuspended = false, disposed = false;
   let timer:number|undefined;
   let layer:HTMLElement|undefined;
@@ -167,7 +168,10 @@ export function mountStreetGallery(scene:HTMLElement):void {
   listen(win, 'pagehide', () => { pageSuspended = true; schedule(); });
   listen(win, 'pageshow', () => { pageSuspended = false; schedule(); });
   const onMotion:EventListener = () => {
-    if (media?.matches) removeLayer();
+    if (media?.matches) {
+      removeLayer();
+      if (narrowScreen) wantsPlay = false;
+    }
     schedule();
   };
   if (media && typeof media.addEventListener === 'function') listen(media, 'change', onMotion);

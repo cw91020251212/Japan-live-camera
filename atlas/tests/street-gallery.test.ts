@@ -166,6 +166,7 @@ describe('street photography carousel', () => {
     } finally { seasonalPhotos.push(autumn); }
   });
   it('defaults to paused for reduced motion, permits explicit play, and never adds fade layers while reduced', () => {
+    Object.defineProperty(window, 'innerWidth', {configurable:true,value:375});
     setReduced(true);
     mountStreetGallery(scene);
     expect(vi.getTimerCount()).toBe(0);
@@ -300,6 +301,7 @@ describe('street photography carousel', () => {
     expect(saveGalleryPaused).not.toHaveBeenCalled();
     expect(saveGallerySeason).not.toHaveBeenCalled();
     vi.mocked(getGalleryPreferences).mockReturnValue({season:'spring',paused:false});
+    Object.defineProperty(window, 'innerWidth', {configurable:true,value:375});
     setReduced(true);
     mountStreetGallery(scene);
     expect(scene.dataset.galleryPlaying).toBe('false');
