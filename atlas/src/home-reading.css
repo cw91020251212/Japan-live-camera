@@ -214,6 +214,8 @@
   border-radius: .3rem;
 }
 .home-main .photo-switch button:hover { background: #dce7d9; }
+.home-main .gallery-play-toggle[data-gallery-action="play"] .gallery-toggle-pause,
+.home-main .gallery-play-toggle[data-gallery-action="pause"] .gallery-toggle-play { display: none; }
 /* Results expand in document flow; no modal overlay or nested scroll trap. */
 .home-main .result-box {
   position: static;
@@ -454,8 +456,6 @@ html[data-reading-size='xl'] .home-main .region-grid.list-mode { grid-template-c
   .home-main .gallery-summary button svg { display: block; width: 18px; height: 18px; overflow: visible; }
   .home-main .gallery-disclosure svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
   .home-main .gallery-play-toggle svg path { fill: currentColor; stroke: none; }
-  .home-main .gallery-play-toggle[data-gallery-action="play"] .gallery-toggle-pause,
-  .home-main .gallery-play-toggle[data-gallery-action="pause"] .gallery-toggle-play { display: none; }
   .home-main .gallery-tools { grid-column: 1 / -1; grid-row: 2; border-color: var(--home-border); gap: .1rem .4rem; }
   .home-main .photo-place { align-items: center; gap: .2rem; font-size: .9rem; font-weight: 550; line-height: 1.45; }
   .home-main .photo-place > svg { display: none; }
