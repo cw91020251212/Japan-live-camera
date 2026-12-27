@@ -20,7 +20,6 @@
 /* Every visible YouTube link is recognisable as a video, including plain text links. */
 a[href*="youtube.com"]:not(.pf-sight-video):not(.featured-cover-grid a)::before,
 a[href*="youtu.be"]:not(.pf-sight-video):not(.featured-cover-grid a)::before,
-.featured-cover-grid .featured-caption::before,
 .pf-sight-video-title::before {
   content: ''; display: inline-block; width: 1.05em; height: 1.05em; margin-inline-end: .35em;
   vertical-align: -.16em; background: var(--red);
