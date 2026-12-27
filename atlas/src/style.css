@@ -18,11 +18,12 @@
 .match-row {display:flex;align-items:stretch;border-bottom:1px solid #e6e6df}.match-row>a:first-child{flex:1;min-width:0;border-bottom:none}.match-row>a.match-youtube{align-self:center;flex:none;margin-right:12px;padding:8px 0 8px 9px;border:0;border-left:1px solid var(--line);color:var(--red);font-size:11px;white-space:nowrap}
 
 /* Every visible YouTube link is recognisable as a video, including plain text links. */
-a[href*="youtube.com"]:not(.pf-sight-video)::before,
-a[href*="youtu.be"]:not(.pf-sight-video)::before,
+a[href*="youtube.com"]:not(.pf-sight-video):not(.featured-cover-grid a)::before,
+a[href*="youtu.be"]:not(.pf-sight-video):not(.featured-cover-grid a)::before,
+.featured-cover-grid .featured-caption::before,
 .pf-sight-video-title::before {
   content: ''; display: inline-block; width: 1.05em; height: 1.05em; margin-inline-end: .35em;
-  vertical-align: -.16em; background: currentColor;
+  vertical-align: -.16em; background: var(--red);
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='2' y='6' width='13' height='12' rx='2' fill='none' stroke='black' stroke-width='2'/%3E%3Cpath d='m15 10 7-4v12l-7-4z' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='2' y='6' width='13' height='12' rx='2' fill='none' stroke='black' stroke-width='2'/%3E%3Cpath d='m15 10 7-4v12l-7-4z' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
 }
