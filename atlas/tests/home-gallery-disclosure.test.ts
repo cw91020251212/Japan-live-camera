@@ -114,12 +114,12 @@ describe('mobile gallery disclosure', () => {
     expect(panel().hidden).toBe(false);
   });
 
-  it('defines a light wrapping caption, compact 36px controls, and a single expanded counter (static CSS contract)', () => {
+  it('defines a light wrapping caption, compact 28px controls, and a single expanded counter (static CSS contract)', () => {
     const css = readFileSync('src/home-reading.css', 'utf8');
     expect(css).toContain('grid-template-columns: minmax(0, 1fr) auto');
-    expect(css).toContain('min-height: 36px; min-width: 36px;');
+    expect(css).toContain('min-height: 28px; min-width: 28px;');
     expect(css).toContain('.gallery-tools[hidden] { display: none !important; }');
-    expect(css).toMatch(/\.hero-caption \{ padding: \.15rem \.58rem; background: #f1f1e9; color: #252b25;/);
+    expect(css).toMatch(/\.hero-caption \{ padding: \.05rem \.45rem; background: #f1f1e9; color: #252b25;/);
     expect(css).toContain('.gallery-season-caption[hidden] { display: none !important; }');
     expect(css).toContain('.gallery-toggle-play');
     expect(css).toContain('.gallery-toggle-pause');

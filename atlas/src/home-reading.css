@@ -413,8 +413,8 @@ html[data-reading-size='xl'] .home-main .region-grid.list-mode { grid-template-c
 .home-main .season-picker { position: relative; display: inline-flex; align-items: center; }
 .home-main .season-picker > svg { position: absolute; right: .25rem; top: 50%; transform: translateY(-50%) rotate(90deg); pointer-events: none; color: #d2ded5; }
 .home-main .season-picker select, .home-main .gallery-tools button, .home-main .gallery-summary button {
-  width: auto; min-height: 36px; min-width: 36px; height: auto;
-  padding: .12rem .35rem; border: 0; border-radius: .2rem;
+  width: auto; min-height: 28px; min-width: 28px; height: auto;
+  padding: 0 .25rem; border: 0; border-radius: .2rem;
   color: #f1f5ef; background: transparent; font-family: inherit; font-size: .9rem; font-weight: 500; line-height: 1.4; cursor: pointer;
 }
 .home-main .season-picker select { appearance: none; padding-left: .05rem; padding-right: 1.22rem; }
@@ -430,10 +430,10 @@ html[data-reading-size='xl'] .home-main .region-grid.list-mode { grid-template-c
   .home-main .gallery-summary button {
     display: grid;
     place-items: center;
-    flex: 0 0 36px;
-    width: 36px;
-    height: 36px;
-    min-width: 36px;
+    flex: 0 0 28px;
+    width: 28px;
+    height: 28px;
+    min-width: 28px;
     padding: 0;
   }
   .home-main .gallery-summary button svg { display: block; width: 18px; height: 18px; }
@@ -448,18 +448,18 @@ html[data-reading-size='xl'] .home-main .region-grid.list-mode { grid-template-c
   .home-main { margin-top: .45rem; }
   .home-main .hero-scene { display: block; border-radius: .6rem .6rem 0 0; }
   .home-main .hero-picture { height: clamp(178px, 55vw, 345px); }
-  .home-main .hero-caption { padding: .15rem .58rem; background: #f1f1e9; color: #252b25; }
+  .home-main .hero-caption { padding: .05rem .45rem; background: #f1f1e9; color: #252b25; }
   .home-main .photo-description { grid-column: 1; grid-row: 1; justify-content: flex-start; align-items: center; padding: 0; gap: 0 .4rem; }
   .home-main .gallery-summary { grid-column: 2; grid-row: 1; display: flex; align-items: center; gap: .08rem; border: 0; }
   .home-main .gallery-disclosure { display: inline-grid; place-items: center; text-decoration: none; }
-  .home-main .gallery-summary button { display: grid; place-items: center; width: 36px; height: 36px; min-width: 36px; padding: 0; border: 0; border-radius: .2rem; color: #294435; background: transparent; }
+  .home-main .gallery-summary button { display: grid; place-items: center; width: 28px; height: 28px; min-width: 28px; padding: 0; border: 0; border-radius: .2rem; color: #294435; background: transparent; }
   .home-main .gallery-summary button svg { display: block; width: 18px; height: 18px; overflow: visible; }
   .home-main .gallery-disclosure svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
   .home-main .gallery-play-toggle svg path { fill: currentColor; stroke: none; }
   .home-main .gallery-tools { grid-column: 1 / -1; grid-row: 2; border-color: var(--home-border); gap: .1rem .4rem; }
-  .home-main .photo-place { align-items: center; gap: .2rem; font-size: .9rem; font-weight: 550; line-height: 1.45; }
+  .home-main .photo-place { align-items: center; gap: .2rem; font-size: .82rem; font-weight: 550; line-height: 1.2; }
   .home-main .photo-place > svg { display: none; }
-  .home-main .gallery-tools button, .home-main .gallery-summary button, .home-main .season-picker select { min-height: 36px; font-size: .8rem; font-weight: 450; color: #294435; }
+  .home-main .gallery-tools button, .home-main .gallery-summary button, .home-main .season-picker select { min-height: 28px; font-size: .75rem; font-weight: 450; color: #294435; }
   .home-main .photo-switch .gallery-counter, .home-main .photo-switch b { color: #294435; font-size: .8rem; }
   .home-main .season-picker > svg { color: #294435; }
   .home-main :is(.gallery-tools,.gallery-summary) :is(button,select):hover { background: #e1e6db; }
@@ -483,7 +483,7 @@ html[data-reading-size='xl'] .home-main .region-grid.list-mode { grid-template-c
   .home-main .map-banner a { width: auto; }
 }
 @media (max-width: 380px) {
-  .home-main .hero-caption { padding: .15rem .45rem; }
+  .home-main .hero-caption { padding: .05rem .35rem; }
   .home-main .hero-inner { padding-inline: .5rem; }
   .home-main .popular { column-gap: .28rem; }
 }
