@@ -1,0 +1,33 @@
+.atlas-quick-scroll {
+  position: fixed;
+  z-index: 999;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.atlas-quick-scroll button {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 1px solid #fffefa;
+  border-radius: 50%;
+  background: #173c2e;
+  box-shadow: 0 2px 8px #17201945;
+  color: #fffefa;
+  cursor: pointer;
+  font: 700 25px/1 system-ui, sans-serif;
+  pointer-events: auto;
+}
+
+.atlas-quick-scroll button:hover { background: #973c28; }
+.atlas-quick-scroll button:focus-visible { outline: 3px solid #d88a43; outline-offset: 3px; }
+.atlas-quick-scroll button[hidden] { display: none; }
+
+@media (forced-colors: active) {
+  .atlas-quick-scroll button { border: 1px solid ButtonText; background: ButtonFace; color: ButtonText; }
+}

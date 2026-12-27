@@ -10,7 +10,9 @@ import './site-edition.css';
 import './interface-corners.css';
 import './map-corners.css';
 import './onsen-icon.css';
+import './quick-scroll.css';
 import {bindPhotoLightbox} from './photo-lightbox';
+import {bindQuickScroll} from './quick-scroll';
 import './map-zoom-controls.css';
 import './journal-shell.css';
 import './site-back.css';
@@ -83,6 +85,8 @@ ${mapPage||mountainPage?'':siteFooter}
 <details class="guide-trip"><summary>行前資料</summary><p>出發前可查閱以下官方資料；大型活動及選舉的安排請再確認實際地區與日期。</p><ul><li><a href="https://www8.cao.go.jp/chosei/shukujitsu/gaiyou.html" target="_blank" rel="noopener noreferrer">日本內閣府：國民祝日（按年更新）</a></li><li><a href="https://www.japan.travel/en/events/" target="_blank" rel="noopener noreferrer">日本政府觀光局 JNTO：Japan Events（節慶與大型活動）</a></li><li><a href="https://www.soumu.go.jp/senkyo/senkyo_s/data/" target="_blank" rel="noopener noreferrer">日本總務省：選舉資料</a></li><li><a href="https://www.soumu.go.jp/senkyo/senkyo_s/links/senkan/index.html" target="_blank" rel="noopener noreferrer">日本總務省：47 都道府縣選舉管理委員會</a></li></ul></details>
 <details class="guide-sources"><summary>鏡頭資料與攝影出處</summary><p><a href="/photo-credits.html">所有照片的來源與授權</a></p><p>本目錄沿用 Japan-live-camera 整理的<a href="https://github.com/w16y/opendata-livecamera-jp" target="_blank" rel="noopener noreferrer">日本公開鏡頭資料</a>。沒有座標的官方網站另列於各地方。數目來自目錄，非在線狀態。</p></details>
 ${mapPage?`<p class="edition-map-byline">${byline}</p>`:''}</div></dialog>`;
+
+bindQuickScroll(document);
 
 const primaryNav=app.querySelector<HTMLElement>('nav[aria-label="主要導覽"]')!;
 const castlesLink=document.createElement('a');castlesLink.href=`${import.meta.env.BASE_URL}castles/`;castlesLink.innerHTML=`${icon('castle',20)} <span>日本名城</span>`;
