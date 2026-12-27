@@ -391,12 +391,12 @@ html[data-reading-size='xl'] .home-main .region-grid.list-mode { grid-template-c
 
 /* The picture has no controls; the caption and its toolbar occupy their own rows. */
 .home-main .hero-caption {
-  display: grid; grid-template-columns: minmax(0, 1fr) auto; padding: .45rem .8rem .12rem;
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; padding: .2rem .6rem .08rem;
   gap: 0 .2rem;
 }
 .home-main .photo-description {
   display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
-  grid-column: 1 / -1; gap: .1rem .6rem; padding-bottom: .24rem;
+  grid-column: 1 / -1; gap: .1rem .6rem; padding-bottom: .08rem;
 }
 .home-main .photo-description .photo-note { margin: 0; }
 .home-main .gallery-summary {
@@ -413,7 +413,7 @@ html[data-reading-size='xl'] .home-main .region-grid.list-mode { grid-template-c
 .home-main .season-picker { position: relative; display: inline-flex; align-items: center; }
 .home-main .season-picker > svg { position: absolute; right: .25rem; top: 50%; transform: translateY(-50%) rotate(90deg); pointer-events: none; color: #d2ded5; }
 .home-main .season-picker select, .home-main .gallery-tools button, .home-main .gallery-summary button {
-  width: auto; min-height: 44px; min-width: 44px; height: auto;
+  width: auto; min-height: 36px; min-width: 36px; height: auto;
   padding: .12rem .35rem; border: 0; border-radius: .2rem;
   color: #f1f5ef; background: transparent; font-family: inherit; font-size: .9rem; font-weight: 500; line-height: 1.4; cursor: pointer;
 }
@@ -430,10 +430,10 @@ html[data-reading-size='xl'] .home-main .region-grid.list-mode { grid-template-c
   .home-main .gallery-summary button {
     display: grid;
     place-items: center;
-    flex: 0 0 44px;
-    width: 44px;
-    height: 44px;
-    min-width: 44px;
+    flex: 0 0 36px;
+    width: 36px;
+    height: 36px;
+    min-width: 36px;
     padding: 0;
   }
   .home-main .gallery-summary button svg { display: block; width: 18px; height: 18px; }
@@ -452,14 +452,14 @@ html[data-reading-size='xl'] .home-main .region-grid.list-mode { grid-template-c
   .home-main .photo-description { grid-column: 1; grid-row: 1; justify-content: flex-start; align-items: center; padding: 0; gap: 0 .4rem; }
   .home-main .gallery-summary { grid-column: 2; grid-row: 1; display: flex; align-items: center; gap: .08rem; border: 0; }
   .home-main .gallery-disclosure { display: inline-grid; place-items: center; text-decoration: none; }
-  .home-main .gallery-summary button { display: grid; place-items: center; width: 44px; height: 44px; min-width: 44px; padding: 0; border: 0; border-radius: .2rem; color: #294435; background: transparent; }
+  .home-main .gallery-summary button { display: grid; place-items: center; width: 36px; height: 36px; min-width: 36px; padding: 0; border: 0; border-radius: .2rem; color: #294435; background: transparent; }
   .home-main .gallery-summary button svg { display: block; width: 18px; height: 18px; overflow: visible; }
   .home-main .gallery-disclosure svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
   .home-main .gallery-play-toggle svg path { fill: currentColor; stroke: none; }
   .home-main .gallery-tools { grid-column: 1 / -1; grid-row: 2; border-color: var(--home-border); gap: .1rem .4rem; }
   .home-main .photo-place { align-items: center; gap: .2rem; font-size: .9rem; font-weight: 550; line-height: 1.45; }
   .home-main .photo-place > svg { display: none; }
-  .home-main .gallery-tools button, .home-main .gallery-summary button, .home-main .season-picker select { font-size: .8rem; font-weight: 450; color: #294435; }
+  .home-main .gallery-tools button, .home-main .gallery-summary button, .home-main .season-picker select { min-height: 36px; font-size: .8rem; font-weight: 450; color: #294435; }
   .home-main .photo-switch .gallery-counter, .home-main .photo-switch b { color: #294435; font-size: .8rem; }
   .home-main .season-picker > svg { color: #294435; }
   .home-main :is(.gallery-tools,.gallery-summary) :is(button,select):hover { background: #e1e6db; }
