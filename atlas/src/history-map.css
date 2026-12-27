@@ -66,6 +66,7 @@
 
 /* The extra chip opens a separate circuit map; the slider remains year-only. */
 .hm-year-buttons{grid-template-columns:repeat(7,minmax(0,1fr))}
+.hm-timeline.is-roads .hm-year-buttons [data-year]{display:flex;visibility:visible}
 .hm-timeline [data-map-view][aria-pressed="true"]{background:#2e665e;border-color:#2e665e;color:#fff}
 .hm-year-range:disabled{opacity:.35;cursor:not-allowed}
 .hm-road-key[hidden]{display:none}

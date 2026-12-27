@@ -165,6 +165,9 @@ describe('Japan historical map slices and five-capitals/seven-circuits overlay',
     expect(root.querySelector<SVGGElement>('.hm-road-names')?.style.display).toBe('none');
     root.querySelector<HTMLButtonElement>('[data-map-view="roads"]')!.click();
     expect(root.querySelector<HTMLElement>('.hm-timeline')?.hidden).toBe(false);
+    expect(root.querySelector('.hm-timeline')?.classList.contains('is-roads')).toBe(true);
+    expect(Array.from(root.querySelectorAll<HTMLButtonElement>('[data-year]')).every(button=>!button.hidden&&button.style.display!=='none')).toBe(true);
+    expect(root.querySelectorAll('.hm-year-buttons [data-year]')).toHaveLength(6);
     const slider=root.querySelector<HTMLInputElement>('.hm-year-range')!;
     expect(slider.disabled).toBe(true);
     slider.value='2';slider.dispatchEvent(new Event('input',{bubbles:true}));
@@ -196,6 +199,7 @@ describe('Japan historical map slices and five-capitals/seven-circuits overlay',
     expect(rows.every(row=>row.querySelector('a[href]'))).toBe(true);
     root.querySelector<HTMLButtonElement>('[data-year="bakumatsu"]')!.click();
     expect(root.querySelector<HTMLElement>('.hm-timeline')?.hidden).toBe(false);
+    expect(root.querySelector('.hm-timeline')?.classList.contains('is-roads')).toBe(false);
     expect(slider.disabled).toBe(false);
     expect([fill('伊賀'),fill('伊勢')]).toEqual(separateHistory);
     expect(root.querySelector<SVGGElement>('.hm-road-names')?.style.display).toBe('none');

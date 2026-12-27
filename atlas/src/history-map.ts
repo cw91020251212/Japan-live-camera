@@ -309,7 +309,8 @@ export function mountHistory(root: HTMLElement): void {
   svg.querySelector('defs')?.insertAdjacentHTML('afterbegin',historyGradientDefinitions());
   const frame=get<HTMLElement>('.hm-map-frame'),fullscreen=get<HTMLButtonElement>('.wh-fullscreen'),userLocationButton=get<HTMLButtonElement>('.hm-user-location'),eraSlices=get<SVGGElement>('.hm-slices');
   const unbindMapOverlayDismissal=bindMapOverlayDismissal(root);
-	  const range=get<HTMLInputElement>('.hm-year-range'),output=get<HTMLOutputElement>('.hm-year-output');
+  const range=get<HTMLInputElement>('.hm-year-range'),output=get<HTMLOutputElement>('.hm-year-output');
+	  const timeline=get<HTMLElement>('.hm-timeline');
   const status=get<HTMLElement>('.hm-timeline-status');
   const boundaryToggle=get<HTMLInputElement>('[data-boundary-layer]'),labelToggle=get<HTMLInputElement>('[data-label-layer]'),domainToggle=get<HTMLInputElement>('[data-domain-layer]');
   const oldGroup=get<SVGGElement>('.hm-old-layer'),domainGroup=get<SVGGElement>('.hm-domain-layer');
@@ -411,8 +412,9 @@ export function mountHistory(root: HTMLElement): void {
   }
 	  function statusText(key:string):string {if(key==='bakumatsu')return oldFailed?'幕末六十八國資料載入失敗。':'幕末六十八國復原圖：不含北海道。';if(key==='1868')return `1868年73區切片：不含北海道。${domainToggle.checked?'藩領分組僅為局部示意，非完整藩界。':''}`;const slice=SLICES.find(s=>s.key===key)!;if(key==='1950')return '1950-10-01：47區資料；沖繩及奄美當時由美國軍政管理。';if(key==='2019'){if(currentFailed)return '2019年縣界資料載入失敗。';if(currentRenderStage==='shapes')return '正在繪製都道府縣界線…';if(currentRenderStage==='details')return '正在加入內部邊界與海岸線…';if(currentRenderStage==='labels')return '正在整理地名標籤…';return currentReady?'2019-01-01：47都道府縣，含北海道。':'正在載入2019年都道府縣資料…';}return `${slice.date}：47都道府縣，含北海道。`;}
 	  function updateSlice():void {
-    const slice=SLICES[selected],key=slice.key,roads=view==='roads';
-    range.value=String(selected);range.disabled=roads;output.value=roads?'五畿七道':slice.label;output.textContent=roads?'五畿七道':slice.label;
+	    const slice=SLICES[selected],key=slice.key,roads=view==='roads';
+	    timeline.classList.toggle('is-roads',roads);
+	    range.value=String(selected);range.disabled=roads;output.value=roads?'五畿七道':slice.label;output.textContent=roads?'五畿七道':slice.label;
 	    root.querySelectorAll<HTMLButtonElement>('[data-year]').forEach(button=>button.setAttribute('aria-pressed',String(!roads&&button.dataset.year===key)));
 	    root.querySelectorAll<HTMLButtonElement>('[data-map-view]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.mapView===view)));
 	    root.querySelectorAll<HTMLButtonElement>('[data-road-filter]').forEach(button=>button.setAttribute('aria-pressed',String(roads&&button.dataset.roadFilter===selectedRoad)));
