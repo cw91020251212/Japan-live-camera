@@ -133,7 +133,11 @@ const header=document.querySelector<HTMLElement>('.site-header')!;
   document.addEventListener('click',e=>{
     if(expanded&&e.target instanceof Node&&!header.contains(e.target))setExpanded(false);
   });
-  navigation.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>setExpanded(false)));
+  navigation.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{
+    const wasExpanded=expanded;
+    setExpanded(false);
+    if(wasExpanded)navigation.hidden=true;
+  }));
   // A map dialog must not retain its now-hidden menu item as native return focus.
   header.querySelector('.reading-trigger')!.addEventListener('click',()=>{
     setExpanded(false,compactHeader&&mobile.matches);
