@@ -10,8 +10,9 @@
   align-items: center;
   justify-content: center;
   gap: .45em;
-  min-height: 38px;
-  padding: .3rem .65rem;
+  height: 34px;
+  min-height: 34px;
+  padding: 0 .65rem;
   border: 1px solid #96a99e;
   border-radius: 6px;
   background: #fffef9;
@@ -23,6 +24,7 @@
   box-shadow: 0 1px 3px #283c3222;
 }
 :root[data-reading-size='xl'] .pa-picker .pa-picker-toggle {
+  height: 44px;
   min-height: 44px;
   font-size: 1.05rem;
 }

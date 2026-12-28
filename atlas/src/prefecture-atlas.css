@@ -56,10 +56,11 @@
   .pa-heading {padding:0 2px;}.pa-heading h1 {font-size:1.12rem;letter-spacing:0;}
   .pa-heading .pa-directory {font-size:.77rem;gap:.12em;}
   .pa-sheet {height:clamp(210px,calc(100svh - 101px),900px);}
-  .pa-toolbar {flex-wrap:wrap;row-gap:6px;}
-  .pa-toolbar>.pa-picker {flex:1 1 100%;margin-left:0;max-width:none;}
-  .pa-actions {position:relative;flex:1 0 100%;justify-content:flex-end;padding-left:40px;}
-  .pa-actions .pa-zoom {top:0;left:0;}
+  .pa-toolbar {align-items:center;gap:6px;}
+  .pa-toolbar>.pa-picker {flex:1 1 auto;margin-left:0;max-width:none;min-width:0;}
+  .pa-toolbar>.pa-picker .pa-picker-toggle {max-width:100%;overflow:hidden;text-overflow:ellipsis;}
+  .pa-actions {position:relative;flex:0 0 auto;justify-content:flex-end;padding-left:0;}
+  .pa-actions .pa-zoom,.pa-actions .pa-reset[hidden] {display:none!important;}
   .pa-actions .pa-fullscreen[data-icon-only] {width:34px;padding:0;}
 }
 @media(max-height:500px) and (orientation:landscape){.pa-sheet{height:max(156px,calc(100svh - 95px));}}

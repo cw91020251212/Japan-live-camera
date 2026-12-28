@@ -268,7 +268,8 @@ describe('in-map prefecture picker', () => {
     expect(css).toContain('touch-action: pan-y');
     expect(css).toContain('orientation: landscape');
     expect(css).not.toMatch(/position:\s*fixed|(?:^|\n)\s*(?:body|html)\b/);
-    expect(css).toContain('min-height: 38px');
+    expect(css).toContain('height: 34px');
+    expect(css).toContain('min-height: 34px');
     expect(css).toContain(":root[data-reading-size='xl'] .pa-picker .pa-picker-toggle");
     expect(css).toContain('min-height: 44px');
     expect(css).toContain('.pa-picker-panel[hidden]');

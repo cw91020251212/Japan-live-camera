@@ -72,6 +72,7 @@ describe('Atlas map inventory and shared overlay layout', () => {
   it('aligns the prefecture map, mountain chooser, and their dropdowns to the same top-left pattern', () => {
     expect(prefectureCss).toMatch(/\.pa-toolbar\s*\{[^}]*top:\s*10px;[^}]*left:\s*10px/s);
     expect(prefectureCss).toMatch(/\.pa-toolbar>\.pa-picker\s*\{[^}]*margin-left:\s*94px/s);
+    expect(pickerCss).toContain('height: 34px;');
     expect(prefectureCss).toMatch(/\.pa-actions \.pa-zoom\s*\{[^}]*top:\s*0;left:\s*0;[^}]*flex-direction:\s*column-reverse/s);
     expect(controlCss).toContain('.mt-map-frame :is(.atlas-map-refresh,.mt-picker-slot,.mt-basemap-host){top:10px!important}');
     expect(controlCss).toContain('.mt-map-frame:is(:fullscreen,.mt-map-expanded) :is(.atlas-map-refresh,.mt-picker-slot,.mt-basemap-host)');
