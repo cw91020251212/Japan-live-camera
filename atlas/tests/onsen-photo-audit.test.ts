@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { mountOnsenMap } from '../src/onsen-map';
-import { ONSEN_AREAS, ONSEN_PHOTOS, onsenVisualForArea } from '../src/onsen-data';
+import { ONSEN_AREAS, ONSEN_PHOTOS, onsenPhotosForArea, onsenVisualForArea } from '../src/onsen-data';
 
 vi.hoisted(() => {
   Object.defineProperty(SVGSVGElement.prototype, 'createSVGRect', { configurable: true, value: () => ({}) });
@@ -33,10 +33,11 @@ const replacements = [
 ] as const;
 
  describe('full onsen photo audit', () => {
-  it('keeps only 71 onsen photos after removing bad images and adding six verified replacements', () => {
-    expect(ONSEN_PHOTOS).toHaveLength(71);
+  it('keeps the six audit replacement photos as each area main image', () => {
+    expect(ONSEN_PHOTOS).toHaveLength(215);
     for (const [name, author, source, license] of replacements) {
-      const photo = ONSEN_PHOTOS.find(item => item.name_ja === name);
+      const area = ONSEN_AREAS.find(item => item.name_ja === name);
+      const photo = onsenPhotosForArea(area!)[0];
       expect(photo, name).toBeTruthy();
       expect(photo?.author).toBe(author);
       expect(photo?.source_url).toBe(source);
@@ -46,6 +47,43 @@ const replacements = [
       expect(photo?.modification_note).toBe('已縮放並轉為 WebP');
       expect(photo?.src).toMatch(/-audit-202612\.webp$/);
       expect(existsSync(resolve(process.cwd(), 'public', photo!.src)), photo?.src).toBe(true);
+    }
+  });
+
+  it('replaces only the thirteen selected older mains and keeps the protected audit photos', () => {
+    const replacements = [
+      ['02', '酸ヶ湯温泉', 'photos/onsen-sukayu.webp', 'photos/extra-02-dfd3dcd428.webp'],
+      ['02', '浅虫温泉', 'photos/onsen-asamushi.webp', 'photos/extra-02-d6e26908f1.webp'],
+      ['04', '鳴子温泉郷', 'photos/onsen-04-鳴子温泉郷.webp', 'photos/extra-04-3f34e4227a.webp'],
+      ['10', '伊香保温泉', 'photos/onsen-10-伊香保温泉.webp', 'photos/extra-10-2b251a8e6f.webp'],
+      ['16', '宇奈月温泉', 'photos/onsen-unazuki.webp', 'photos/extra-16-1cfbba5e4a.webp'],
+      ['17', '山代温泉', 'photos/onsen-17-山代温泉.webp', 'photos/extra-17-6ea99e8cb8.webp'],
+      ['28', '有馬温泉', 'photos/onsen-28-有馬温泉.webp', 'photos/extra-28-3b2154d9e3.webp'],
+      ['29', '十津川温泉', 'photos/onsen-29-十津川温泉.webp', 'photos/extra-29-5afb645dc0.webp'],
+      ['41', '嬉野温泉', 'photos/onsen-41-嬉野温泉.webp', 'photos/extra-41-59a69339d8.webp'],
+      ['44', '由布院温泉', 'photos/onsen-44-由布院温泉.webp', 'photos/extra-44-c428dad3cf.webp'],
+      ['07', '土湯温泉', 'photos/onsen-07-土湯温泉.webp', 'photos/extra-07-833f83858e.webp'],
+      ['25', 'おごと温泉', 'photos/onsen-25-おごと温泉.webp', 'photos/extra-25-f66fca14b9.webp'],
+      ['32', '温泉津温泉', 'photos/onsen-32-温泉津温泉.webp', 'photos/extra-32-e98ae52448.webp'],
+    ] as const;
+    expect(replacements).toHaveLength(13);
+    for (const [code, name, removed, promoted] of replacements) {
+      const photos = onsenPhotosForArea({ prefecture_code: code, name_ja: name });
+      expect(photos[0]?.src, name).toBe(promoted);
+      expect(photos.filter(photo => photo.src === promoted), name).toHaveLength(1);
+      expect(photos.some(photo => photo.src === removed), name).toBe(false);
+      expect(existsSync(resolve(process.cwd(), 'public', removed)), removed).toBe(false);
+      expect(existsSync(resolve(process.cwd(), 'public', promoted)), promoted).toBe(true);
+    }
+    const protectedMains = [
+      ['10', '草津温泉', 'photos/extra-10-8d2fcaabe0fd.webp'],
+      ['17', '和倉温泉', 'photos/onsen-17-和倉温泉-audit-202612.webp'],
+      ['30', '湯の峰温泉', 'photos/onsen-30-湯の峰温泉-audit-202612.webp'],
+      ['42', '小浜温泉', 'photos/onsen-42-小浜温泉-audit-202612.webp'],
+      ['43', '黒川温泉', 'photos/onsen-43-黒川温泉-audit-202612.webp'],
+    ] as const;
+    for (const [code, name, src] of protectedMains) {
+      expect(onsenPhotosForArea({ prefecture_code: code, name_ja: name })[0]?.src, name).toBe(src);
     }
   });
 

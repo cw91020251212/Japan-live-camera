@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import L from 'leaflet';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { mountOnsenMap } from '../src/onsen-map';
-import { ONSEN_PHOTOS } from '../src/onsen-photo-data';
+import { ONSEN_PHOTOS, onsenPhotosForArea } from '../src/onsen-photo-data';
 
 vi.hoisted(() => {
   Object.defineProperty(SVGSVGElement.prototype, 'createSVGRect', { configurable: true, value: () => ({}) });
@@ -258,6 +258,29 @@ describe('onsen map interactions', () => {
     Object.defineProperty(dialog, 'showModal', { configurable: true, value: vi.fn() });
     root.querySelector<HTMLButtonElement>('.on-photo-detail .on-photo-zoom')!.click();
     expect(dialog.querySelector<HTMLImageElement>('img')?.getAttribute('src')).toContain(photo.src);
+  });
+  it('shows every credited onsen photo in the detail gallery while cards keep the first image', async () => {
+    const photos = onsenPhotosForArea({ prefecture_code: '10', name_ja: '草津温泉' });
+    expect(photos.length).toBeGreaterThan(1);
+    expect(photos[0].src).toBe('photos/extra-10-8d2fcaabe0fd.webp');
+    mountOnsenMap(root, new URLSearchParams({ area: '10:草津温泉' }));
+    const card = Array.from(root.querySelectorAll<HTMLElement>('.on-area-card'))
+      .find(item => item.querySelector('.on-area-card-japanese')?.textContent === '草津温泉')!;
+    expect(card.querySelectorAll('.on-photo-card')).toHaveLength(1);
+    expect(card.querySelector<HTMLImageElement>('.on-photo-card img.photo')?.getAttribute('src')).toContain('extra-10-8d2fcaabe0fd-320.webp');
+    await vi.waitFor(() => expect(root.querySelectorAll('.on-detail .on-photo-gallery .on-photo-detail')).toHaveLength(photos.length));
+    const gallery = root.querySelector<HTMLElement>('.on-detail .on-photo-gallery')!;
+    expect(gallery.getAttribute('aria-label')).toContain(String(photos.length));
+    const figures = Array.from(gallery.querySelectorAll<HTMLElement>('.on-photo-detail'));
+    expect(figures.map(figure => figure.querySelector('img.photo')?.getAttribute('src')?.split('/').pop())).toEqual(photos.map(photo => photo.src.split('/').pop()));
+    for (const [index, photo] of photos.entries()) {
+      const figure = figures[index];
+      expect(figure.querySelector<HTMLImageElement>('img.photo')?.loading).toBe('lazy');
+      expect(figure.querySelector('.on-photo-caption')?.textContent).toBe(photo.caption);
+      expect(figure.querySelector('.on-photo-credit')?.textContent).toContain(photo.author);
+      expect(figure.querySelector('.on-photo-credit a')?.getAttribute('href')).toBe(new URL(photo.source_url).href);
+      expect(figure.querySelectorAll('.on-photo-credit a')[1]?.textContent).toBe(photo.license);
+    }
   });
   it('keeps the page when a search form is submitted', () => {
     mountOnsenMap(root, new URLSearchParams());
