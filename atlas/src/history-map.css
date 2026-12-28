@@ -106,4 +106,5 @@
   .hm-year-buttons{grid-template-columns:repeat(4,minmax(0,1fr));}
   .hm-year-buttons button strong{font-size:.72rem;}
   .hm-year-buttons button span{font-size:.62rem;}
+  .hm-map-frame:has(.hm-timeline.is-roads) .hm-timeline{order:-1;}
 }

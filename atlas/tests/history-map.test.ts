@@ -85,6 +85,7 @@ describe('Japan historical map slices and five-capitals/seven-circuits overlay',
     const css=readFileSync('src/history-map.css','utf8');
     expect(css).toContain('@media(min-width:641px) and (max-width:1100px)');
     expect(css).toContain('.hm-year-buttons{grid-template-columns:repeat(4,minmax(0,1fr));}');
+    expect(css).toContain('.hm-map-frame:has(.hm-timeline.is-roads) .hm-timeline{order:-1;}');
   });
 
   it('removes the browser outline from focused SVG groups while keeping a visible shape-level keyboard focus',()=>{
