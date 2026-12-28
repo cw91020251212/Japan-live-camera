@@ -18,6 +18,11 @@ const featuredCollections=[nationwideCollection,{
   title:'Japan Now（24/7 Live Cameras）',
   href:'https://www.youtube.com/live/jLm26eRhrWg?si=xz17Bdshpo-w_CxK',
 }] as const;
+const hakodateStationCamera={
+  videoId:'h-QmoNoLWws',
+  title:'函館站前 JR 列車直播鏡頭',
+  href:'https://www.youtube.com/live/h-QmoNoLWws?si=w31vHXR3_AP4RKwv',
+} as const;
 const mountedFeatured=new WeakMap<HTMLElement,HTMLElement>();
 
 export function mountFeaturedCovers(root:HTMLElement,catalog:Catalog){
@@ -37,6 +42,15 @@ export function mountFeaturedCovers(root:HTMLElement,catalog:Catalog){
     const label=document.createElement('strong');label.textContent=collection.title;
     const arrow=document.createElement('span');arrow.setAttribute('aria-hidden','true');arrow.textContent='→';
     caption.append(label,arrow);a.append(poster,caption);grid.append(a);
+  }
+  const stationPoster=createStaticYoutubeThumbnail(hakodateStationCamera.videoId,hakodateStationCamera.title,'list');
+  if(stationPoster){
+    const a=document.createElement('a');a.href=hakodateStationCamera.href;a.target='_blank';a.rel='noopener noreferrer';
+    a.setAttribute('aria-describedby','cover-note');a.setAttribute('aria-label',`${hakodateStationCamera.title}・開啟 YouTube 直播`);
+    const caption=document.createElement('span');caption.className='featured-caption';
+    const label=document.createElement('strong');label.textContent=hakodateStationCamera.title;
+    const arrow=document.createElement('span');arrow.setAttribute('aria-hidden','true');arrow.textContent='→';
+    caption.append(label,arrow);a.append(stationPoster,caption);grid.append(a);
   }
   for(const [id,title] of featured){
     const c=cameras.get(id);if(!c)continue;const poster=createYoutubePoster(c,'list',true);if(!poster)continue;
