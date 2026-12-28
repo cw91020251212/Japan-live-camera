@@ -13,6 +13,11 @@ const nationwideCollection={
   title:'日本多鏡頭 Live Camera 合集',
   href:'https://www.youtube.com/live/jL6x2Bfqdak?si=LsZYyhp_sZdq6txL',
 } as const;
+const featuredCollections=[nationwideCollection,{
+  videoId:'jLm26eRhrWg',
+  title:'Japan Now（24/7 Live Cameras）',
+  href:'https://www.youtube.com/live/jLm26eRhrWg?si=xz17Bdshpo-w_CxK',
+}] as const;
 const mountedFeatured=new WeakMap<HTMLElement,HTMLElement>();
 
 export function mountFeaturedCovers(root:HTMLElement,catalog:Catalog){
@@ -23,14 +28,15 @@ export function mountFeaturedCovers(root:HTMLElement,catalog:Catalog){
   const help=document.createElement('p');help.id='cover-note';help.textContent='精選鏡頭 · 影片封面非即時';
   const grid=document.createElement('div');grid.className='featured-cover-grid';
   const cameras=new Map(catalog.cameras.filter(c=>!c.hidden&&c.kind==='video').map(c=>[posterVideoId(c),c]));
-  const collectionPoster=createStaticYoutubeThumbnail(nationwideCollection.videoId,nationwideCollection.title,'list');
-  if(collectionPoster){
-    const a=document.createElement('a');a.href=nationwideCollection.href;a.target='_blank';a.rel='noopener noreferrer';
-    a.setAttribute('aria-describedby','cover-note');a.setAttribute('aria-label',`${nationwideCollection.title}・開啟 YouTube 直播合集`);
+  for(const collection of featuredCollections){
+    const poster=createStaticYoutubeThumbnail(collection.videoId,collection.title,'list');
+    if(!poster)continue;
+    const a=document.createElement('a');a.href=collection.href;a.target='_blank';a.rel='noopener noreferrer';
+    a.setAttribute('aria-describedby','cover-note');a.setAttribute('aria-label',`${collection.title}・開啟 YouTube 直播合集`);
     const caption=document.createElement('span');caption.className='featured-caption';
-    const label=document.createElement('strong');label.textContent=nationwideCollection.title;
+    const label=document.createElement('strong');label.textContent=collection.title;
     const arrow=document.createElement('span');arrow.setAttribute('aria-hidden','true');arrow.textContent='→';
-    caption.append(label,arrow);a.append(collectionPoster,caption);grid.append(a);
+    caption.append(label,arrow);a.append(poster,caption);grid.append(a);
   }
   for(const [id,title] of featured){
     const c=cameras.get(id);if(!c)continue;const poster=createYoutubePoster(c,'list',true);if(!poster)continue;
