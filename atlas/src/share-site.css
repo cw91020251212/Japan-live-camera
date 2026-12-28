@@ -57,10 +57,12 @@
 }
 /* Give desktop navigation its own row where large text would crowd the brand. */
 @media (min-width: 761px) and (max-width: 1250px) {
+  /* The homepage desktop header is intentionally only brand + menu. */
   .site-header.home-site-header .header-inner,
   :root[data-reading-size='xl'] .site-header.home-site-header .header-inner {
-    grid-template-columns: minmax(0, 1fr) auto auto auto;
-    grid-template-areas: 'brand size share guide' 'nav nav nav nav';
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: 'brand menu';
+    grid-template-rows: 56px;
     row-gap: 0;
   }
 }

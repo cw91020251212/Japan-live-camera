@@ -131,6 +131,7 @@ describe('compact homepage header',()=>{
 
   it('scopes compact layout to mobile home and removes the entire closed panel (CSS contract)',()=>{
     const css=readFileSync('src/home-header.css','utf8');
+    const sharedCss=readFileSync('src/share-site.css','utf8');
     expect(css).toContain('@media (max-width: 760px)');
     expect(css).toContain("grid-template-areas: 'brand menu'");
     expect(css).toContain('height: 56px');
@@ -143,6 +144,8 @@ describe('compact homepage header',()=>{
     expect(css).toContain('.site-header.home-site-header .brand img { display: none; }');
     expect(css).toMatch(/\.site-header\.home-site-header \.brand b\s*\{[^}]*font-size: 1\.1rem;/);
     expect(css).not.toMatch(/\.map-main/);
+    expect(sharedCss).toContain("grid-template-areas: 'brand menu';");
+    expect(sharedCss).toContain('grid-template-rows: 56px;');
   });
 });
 
