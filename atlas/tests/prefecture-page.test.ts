@@ -71,6 +71,8 @@ describe('prefecture tourism page with one scoped camera destination', () => {
     expect(link.closest('.pf-shortcuts')).not.toBeNull();
     expect(link.closest('.pf-hero')).not.toBeNull();
     expect(link.textContent).toBe('LIVE CAM · 鏡頭 1');
+    expect(link.firstElementChild?.matches('svg.pf-map-link-icon[aria-hidden="true"]')).toBe(true);
+    expect(link.querySelector('.pf-map-link-label')?.textContent).toBe('LIVE CAM · 鏡頭 1');
     expect(link.getAttribute('aria-label')).toContain(pref.zh);
     expect(link.getAttribute('aria-label')).toContain('1 個可定位鏡頭');
     expect(link.getAttribute('href')).toBe(`/map/${pref.regionId}?pref=${pref.code}&area=shikoku&find=%E6%9D%B1%E4%BA%AC`);
@@ -540,5 +542,13 @@ describe('prefecture tourism page with one scoped camera destination', () => {
     expect(css).toMatch(/\.pf-page \.pf-photo \{[^}]*grid-row:\s*3/);
     expect(css).toMatch(/\.pf-page \.pf-intro \{[^}]*grid-row: 4/);
     expect(css).not.toMatch(/(?:html|:root)\s*\{[^}]*font-size/);
+  });
+
+  it('styles the LIVE CAM camera icon as an orange-yellow outline without changing the green button', () => {
+    const css = readFileSync(`${process.cwd()}/src/prefecture-page.css`, 'utf8');
+    expect(css).toMatch(/\.pf-page \.pf-map-link-icon\s*\{[^}]*fill:\s*none/i);
+    expect(css).toMatch(/\.pf-page \.pf-map-link-icon\s*\{[^}]*stroke:\s*#ffb300/i);
+    expect(css).toMatch(/\.pf-page \.pf-map-link-icon\s*\{[^}]*stroke-width:\s*2/i);
+    expect(css).toMatch(/\.pf-page \.pf-map-link\s*\{[^}]*background:\s*var\(--pf-green\)/);
   });
 });

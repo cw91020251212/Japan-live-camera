@@ -204,7 +204,16 @@ export function mountPrefecture(root: HTMLElement, catalog: Catalog, pref: Prefe
   // Both old fragments land on the same, sole camera-map action.
   const cameraShortcut = element('span', 'pf-camera-shortcut');
   cameraShortcut.id = 'pf-map-title';
-  const jumpCameras = element('a', 'pf-jump pf-map-link', `LIVE CAM · 鏡頭 ${located.length}`);
+  const jumpCameras = element('a', 'pf-jump pf-map-link');
+  const cameraIcon = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  cameraIcon.setAttribute('class', 'pf-map-link-icon');
+  cameraIcon.setAttribute('viewBox', '0 0 24 24');
+  cameraIcon.setAttribute('aria-hidden', 'true');
+  cameraIcon.setAttribute('focusable', 'false');
+  const cameraShape = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+  cameraShape.setAttribute('d', 'M4 6.5h9.5A2.5 2.5 0 0 1 16 9v.6l5-2.8v11l-5-2.8v1.5a2.5 2.5 0 0 1-2.5 2.5H4A2.5 2.5 0 0 1 1.5 15V9A2.5 2.5 0 0 1 4 6.5Z');
+  cameraIcon.append(cameraShape);
+  jumpCameras.append(cameraIcon, element('span', 'pf-map-link-label', `LIVE CAM · 鏡頭 ${located.length}`));
   jumpCameras.id = 'pf-cameras-title';
   jumpCameras.href = mapHref;
   jumpCameras.setAttribute('aria-label', `LIVE CAM・${pref.zh}：${located.length} 個可定位鏡頭，開啟本縣篩選的鏡頭地圖`);

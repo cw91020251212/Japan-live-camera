@@ -50,7 +50,7 @@ it('keeps the eleven user-excluded cameras out of the homepage while retaining t
   const excluded=[
     ['PaV9QIXFcEQ','北海道釧路港'],['Iv2VUE_UhRQ','上高地河童橋'],['jqtsC5BYlIk','京都・渡月橋'],
     ['pgqwfZj9HPY','京都・伏見稲荷'],['u7Zib_9HbUU','鳥取砂丘'],['ofPnqExzc_I','桜島'],
-    ['nOk4cd0kkp8','浅草寺'],['D-nhuiwO47s','東京スカイツリー'],['oX4lNWun6xU','江の島'],['kZVcsYcLm_A','宮島'],['tHwWcSdBjjY','錦帯橋'],
+    ['nOk4cd0kkp8','浅草寺'],['T6dbhXczcLg','東京スカイツリー'],['oX4lNWun6xU','江の島'],['kZVcsYcLm_A','宮島'],['tHwWcSdBjjY','錦帯橋'],
   ];
   const displayed=Array.from(root.querySelectorAll('.featured-cover-grid .featured-caption strong'),node=>node.textContent);
   for(const [id,title] of excluded){

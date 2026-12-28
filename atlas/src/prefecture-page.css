@@ -32,6 +32,7 @@
 .pf-page .pf-location-link { font-weight: 700; white-space: nowrap; }
 .pf-page .pf-camera-shortcut { display: inline-flex; min-width: 0; max-width: 100%; }
 .pf-page .pf-map-link { justify-content: center; padding: .3rem .6rem; border-radius: .2rem; background: var(--pf-green); color: #fff; font-size: .9rem; font-weight: 700; text-decoration: none; }
+.pf-page .pf-map-link-icon { width: 1.2em; height: 1.2em; flex: 0 0 auto; margin-inline-end: .4em; fill: none; stroke: #ffb300; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
 .pf-page .pf-map-link:hover { background: #1f3d30; color: #fff; }
 .pf-page .pf-intro { margin: .55rem 0 .5rem; max-width: 38ch; line-height: 1.8; }
 .pf-page .pf-external { text-decoration: underline; text-underline-offset: .2em; }
