@@ -9,10 +9,10 @@
     "targetWidth": 320
   },
   "totals": {
-    "sourcePhotos": 215,
-    "sourceBytes": 75362836,
-    "variantFiles": 215,
-    "variantBytes": 3964978
+    "sourcePhotos": 211,
+    "sourceBytes": 73837390,
+    "variantFiles": 211,
+    "variantBytes": 3911430
   },
   "photos": [
     {
@@ -686,27 +686,27 @@
       "source": {
         "prefecture_code": "05",
         "name_ja": "玉川温泉",
-        "src": "photos/onsen-05-玉川温泉.webp",
-        "alt": "玉川溫泉戶外實景：玉川温泉 ガス噴出孔",
-        "caption": "玉川溫泉：玉川温泉 ガス噴出孔",
-        "author": "Hige-hige-Japan",
-        "source_url": "https://commons.wikimedia.org/wiki/File%3A%E7%8E%89%E5%B7%9D%E6%B8%A9%E6%B3%89_%E3%82%AC%E3%82%B9%E5%99%B4%E5%87%BA%E5%AD%94.JPG",
-        "license": "CC BY-SA 4.0",
-        "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+        "src": "photos/extra-05-be84a17c57.webp",
+        "alt": "玉川溫泉實景：湯煙繚繞的玉川溫泉源泉地",
+        "caption": "玉川溫泉：湯煙繚繞的玉川溫泉源泉地",
+        "author": "Raita Futo from Tokyo, Japan",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Tamagawa_Onsen_(44985135534).jpg",
+        "license": "CC BY 2.0",
+        "license_url": "https://creativecommons.org/licenses/by/2.0"
       },
       "master": {
-        "src": "photos/onsen-05-玉川温泉.webp",
+        "src": "photos/extra-05-be84a17c57.webp",
         "width": 1600,
-        "height": 1060,
-        "bytes": 347112,
-        "sha256": "a6fdce0397a2795f08f1acff18957f839e0da8aa162543dfa4dff9915a996a37"
+        "height": 1067,
+        "bytes": 436962,
+        "sha256": "87b1f370c37a326cfee3bd880ae425a2d5e6b2efcd49a468d205ac1bf2b471dd"
       },
       "thumbnail": {
-        "src": "photos/onsen-thumbnails/onsen-05-玉川温泉-320.webp",
+        "src": "photos/onsen-thumbnails/extra-05-be84a17c57-320.webp",
         "width": 320,
-        "height": 212,
-        "bytes": 8900,
-        "sha256": "786520f76ef41f4b6e8be3096bd26433c1f6ac21e93417114411da6914854d10",
+        "height": 213,
+        "bytes": 17886,
+        "sha256": "55969361424adf743fe9778b16e9f9d66865278bf1a16be559f553ee4eca4ca3",
         "format": "webp",
         "quality": 82
       }
@@ -736,35 +736,6 @@
         "height": 180,
         "bytes": 10390,
         "sha256": "22355100dabe386e8c32b94b49c802b6922f2bb5dccbf9c4c7915b6e6f7bef4a",
-        "format": "webp",
-        "quality": 82
-      }
-    },
-    {
-      "source": {
-        "prefecture_code": "05",
-        "name_ja": "玉川温泉",
-        "src": "photos/extra-05-be84a17c57.webp",
-        "alt": "玉川溫泉實景：湯煙繚繞的玉川溫泉源泉地",
-        "caption": "玉川溫泉：湯煙繚繞的玉川溫泉源泉地",
-        "author": "Raita Futo from Tokyo, Japan",
-        "source_url": "https://commons.wikimedia.org/wiki/File:Tamagawa_Onsen_(44985135534).jpg",
-        "license": "CC BY 2.0",
-        "license_url": "https://creativecommons.org/licenses/by/2.0"
-      },
-      "master": {
-        "src": "photos/extra-05-be84a17c57.webp",
-        "width": 1600,
-        "height": 1067,
-        "bytes": 436962,
-        "sha256": "87b1f370c37a326cfee3bd880ae425a2d5e6b2efcd49a468d205ac1bf2b471dd"
-      },
-      "thumbnail": {
-        "src": "photos/onsen-thumbnails/extra-05-be84a17c57-320.webp",
-        "width": 320,
-        "height": 213,
-        "bytes": 17886,
-        "sha256": "55969361424adf743fe9778b16e9f9d66865278bf1a16be559f553ee4eca4ca3",
         "format": "webp",
         "quality": 82
       }
@@ -1527,27 +1498,27 @@
       "source": {
         "prefecture_code": "15",
         "name_ja": "月岡温泉",
-        "src": "photos/onsen-15-月岡温泉.webp",
-        "alt": "月岡溫泉戶外實景：月岡温泉 月あかりの庭（2020年5月）",
-        "caption": "月岡溫泉：月岡温泉 月あかりの庭（2020年5月）",
-        "author": "Drph17",
-        "source_url": "https://commons.wikimedia.org/wiki/File%3ATsukioka_Onsen_Tsukiakari_May2020.jpg",
-        "license": "CC BY 4.0",
-        "license_url": "https://creativecommons.org/licenses/by/4.0"
+        "src": "photos/extra-15-fb6d3456af.webp",
+        "alt": "月岡溫泉實景：夜晚燈火的木造溫泉街商店",
+        "caption": "月岡溫泉：夜晚燈火的木造溫泉街商店",
+        "author": "663highland",
+        "source_url": "https://commons.wikimedia.org/wiki/File:160717_Tsukioka_Onsen_Shibata_Niigata_pref_Japan12s3.jpg",
+        "license": "CC BY 2.5",
+        "license_url": "https://creativecommons.org/licenses/by/2.5"
       },
       "master": {
-        "src": "photos/onsen-15-月岡温泉.webp",
+        "src": "photos/extra-15-fb6d3456af.webp",
         "width": 1600,
         "height": 1067,
-        "bytes": 838894,
-        "sha256": "0841f9cd307e81c2dbcac45b637cacc351ecec55c438bcfc690be54a979a96dc"
+        "bytes": 242244,
+        "sha256": "8c93ac040d4ec3ded16066b131a55b24f4fd19d8febff99dd0c65b1c92b5a2fe"
       },
       "thumbnail": {
-        "src": "photos/onsen-thumbnails/onsen-15-月岡温泉-320.webp",
+        "src": "photos/onsen-thumbnails/extra-15-fb6d3456af-320.webp",
         "width": 320,
         "height": 213,
-        "bytes": 25394,
-        "sha256": "2fc78b62ade9c753b3f7bd993bd58c0f845d2731e204524f4440b1a38002be17",
+        "bytes": 14980,
+        "sha256": "499197d52d2522cfd189f0e493e78dcb2a41c0945b7f6250f19694ceaf036658",
         "format": "webp",
         "quality": 82
       }
@@ -1577,35 +1548,6 @@
         "height": 213,
         "bytes": 23220,
         "sha256": "8c7deccd0384b1f3236cb8679a77d1a2b3fd88c858c30dbbc13c941959759f92",
-        "format": "webp",
-        "quality": 82
-      }
-    },
-    {
-      "source": {
-        "prefecture_code": "15",
-        "name_ja": "月岡温泉",
-        "src": "photos/extra-15-fb6d3456af.webp",
-        "alt": "月岡溫泉實景：夜晚燈火的木造溫泉街商店",
-        "caption": "月岡溫泉：夜晚燈火的木造溫泉街商店",
-        "author": "663highland",
-        "source_url": "https://commons.wikimedia.org/wiki/File:160717_Tsukioka_Onsen_Shibata_Niigata_pref_Japan12s3.jpg",
-        "license": "CC BY 2.5",
-        "license_url": "https://creativecommons.org/licenses/by/2.5"
-      },
-      "master": {
-        "src": "photos/extra-15-fb6d3456af.webp",
-        "width": 1600,
-        "height": 1067,
-        "bytes": 242244,
-        "sha256": "8c93ac040d4ec3ded16066b131a55b24f4fd19d8febff99dd0c65b1c92b5a2fe"
-      },
-      "thumbnail": {
-        "src": "photos/onsen-thumbnails/extra-15-fb6d3456af-320.webp",
-        "width": 320,
-        "height": 213,
-        "bytes": 14980,
-        "sha256": "499197d52d2522cfd189f0e493e78dcb2a41c0945b7f6250f19694ceaf036658",
         "format": "webp",
         "quality": 82
       }
@@ -3097,35 +3039,6 @@
       "source": {
         "prefecture_code": "41",
         "name_ja": "武雄温泉",
-        "src": "photos/onsen-41-武雄温泉.webp",
-        "alt": "武雄溫泉戶外實景：武雄温泉",
-        "caption": "武雄溫泉：武雄温泉",
-        "author": "warabi hatogaya",
-        "source_url": "https://commons.wikimedia.org/wiki/File%3A%E6%AD%A6%E9%9B%84%E6%B8%A9%E6%B3%89_-_panoramio_%282%29.jpg",
-        "license": "CC BY 3.0",
-        "license_url": "https://creativecommons.org/licenses/by/3.0"
-      },
-      "master": {
-        "src": "photos/onsen-41-武雄温泉.webp",
-        "width": 1600,
-        "height": 1200,
-        "bytes": 208386,
-        "sha256": "7abcd760352a4a8246c8ed8738412973ec667ef48215d85e54cc7bc63dceef46"
-      },
-      "thumbnail": {
-        "src": "photos/onsen-thumbnails/onsen-41-武雄温泉-320.webp",
-        "width": 320,
-        "height": 240,
-        "bytes": 7584,
-        "sha256": "b457a51b109c6172a23852923efd5ef0e60440529a113b3021f92772ba8666f4",
-        "format": "webp",
-        "quality": 82
-      }
-    },
-    {
-      "source": {
-        "prefecture_code": "41",
-        "name_ja": "武雄温泉",
         "src": "photos/extra-41-09274efdcf.webp",
         "alt": "武雄溫泉實景：武雄溫泉樓門",
         "caption": "武雄溫泉：武雄溫泉樓門",
@@ -3409,36 +3322,6 @@
         "height": 213,
         "bytes": 16704,
         "sha256": "1cefcaef06b4cc2f7ec8888b02a36101aceb72833a8862780ee4a621eb3ef5b4",
-        "format": "webp",
-        "quality": 82
-      }
-    },
-    {
-      "source": {
-        "prefecture_code": "43",
-        "name_ja": "黒川温泉",
-        "src": "photos/onsen-43-黒川温泉-audit-202612.webp",
-        "alt": "熊本縣南小國町黑川溫泉穴湯浴場內景",
-        "caption": "熊本縣黑川溫泉穴湯浴場內景。",
-        "author": "sk01",
-        "source_url": "https://commons.wikimedia.org/wiki/File:%E9%BB%92%E5%B7%9D%E6%B8%A9%E6%B3%89%E7%A9%B4%E6%B9%AF1_-_panoramio.jpg",
-        "license": "CC BY-SA 3.0",
-        "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
-        "modification_note": "已縮放並轉為 WebP"
-      },
-      "master": {
-        "src": "photos/onsen-43-黒川温泉-audit-202612.webp",
-        "width": 1600,
-        "height": 1200,
-        "bytes": 131054,
-        "sha256": "01c1e2bdc2fd273335a7d0c3c39219b3194a95585fae19c23baf41d5df060908"
-      },
-      "thumbnail": {
-        "src": "photos/onsen-thumbnails/onsen-43-黒川温泉-audit-202612-320.webp",
-        "width": 320,
-        "height": 240,
-        "bytes": 11670,
-        "sha256": "2809761a4b920df508c0f8496562be6b38e54c379ff79da7d5d3dc9edf1139ff",
         "format": "webp",
         "quality": 82
       }

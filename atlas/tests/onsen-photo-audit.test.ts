@@ -29,12 +29,11 @@ const replacements = [
   ['湯の峰温泉', 'Nekosuki', 'https://commons.wikimedia.org/wiki/File:Tsuboyu_yunomineonsen1.JPG', 'CC BY-SA 4.0'],
   ['二日市温泉', '筑紫太郎', 'https://commons.wikimedia.org/wiki/File:Gozenyu_201508.JPG', 'CC BY-SA 4.0'],
   ['小浜温泉', 'Asturio Cantabrio', 'https://commons.wikimedia.org/wiki/File:Obama-Onsen_2026-07_ac_(2).jpg', 'CC BY-SA 4.0'],
-  ['黒川温泉', 'sk01', 'https://commons.wikimedia.org/wiki/File:%E9%BB%92%E5%B7%9D%E6%B8%A9%E6%B3%89%E7%A9%B4%E6%B9%AF1_-_panoramio.jpg', 'CC BY-SA 3.0'],
 ] as const;
 
  describe('full onsen photo audit', () => {
-  it('keeps the six audit replacement photos as each area main image', () => {
-    expect(ONSEN_PHOTOS).toHaveLength(215);
+  it('keeps the remaining audit replacement photos as each area main image', () => {
+    expect(ONSEN_PHOTOS).toHaveLength(211);
     for (const [name, author, source, license] of replacements) {
       const area = ONSEN_AREAS.find(item => item.name_ja === name);
       const photo = onsenPhotosForArea(area!)[0];
@@ -75,12 +74,26 @@ const replacements = [
       expect(existsSync(resolve(process.cwd(), 'public', removed)), removed).toBe(false);
       expect(existsSync(resolve(process.cwd(), 'public', promoted)), promoted).toBe(true);
     }
+    const laterReplacements = [
+      ['43', '黒川温泉', 'photos/onsen-43-黒川温泉-audit-202612.webp', 'photos/extra-43-f0e5770a55.webp'],
+      ['41', '武雄温泉', 'photos/onsen-41-武雄温泉.webp', 'photos/extra-41-09274efdcf.webp'],
+      ['05', '玉川温泉', 'photos/onsen-05-玉川温泉.webp', 'photos/extra-05-be84a17c57.webp'],
+      ['15', '月岡温泉', 'photos/onsen-15-月岡温泉.webp', 'photos/extra-15-fb6d3456af.webp'],
+    ] as const;
+    expect(laterReplacements).toHaveLength(4);
+    for (const [code, name, removed, promoted] of laterReplacements) {
+      const photos = onsenPhotosForArea({ prefecture_code: code, name_ja: name });
+      expect(photos[0]?.src, name).toBe(promoted);
+      expect(photos.filter(photo => photo.src === promoted), name).toHaveLength(1);
+      expect(photos.some(photo => photo.src === removed), name).toBe(false);
+      expect(existsSync(resolve(process.cwd(), 'public', removed)), removed).toBe(false);
+      expect(existsSync(resolve(process.cwd(), 'public', promoted)), promoted).toBe(true);
+    }
     const protectedMains = [
       ['10', '草津温泉', 'photos/extra-10-8d2fcaabe0fd.webp'],
       ['17', '和倉温泉', 'photos/onsen-17-和倉温泉-audit-202612.webp'],
       ['30', '湯の峰温泉', 'photos/onsen-30-湯の峰温泉-audit-202612.webp'],
       ['42', '小浜温泉', 'photos/onsen-42-小浜温泉-audit-202612.webp'],
-      ['43', '黒川温泉', 'photos/onsen-43-黒川温泉-audit-202612.webp'],
     ] as const;
     for (const [code, name, src] of protectedMains) {
       expect(onsenPhotosForArea({ prefecture_code: code, name_ja: name })[0]?.src, name).toBe(src);
