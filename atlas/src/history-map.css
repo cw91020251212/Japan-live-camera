@@ -99,3 +99,11 @@
 /* SVG group focus can produce a huge browser outline; show keyboard focus on the actual prefecture shape instead. */
 .hm-prefecture:focus{outline:none}
 .hm-prefecture:focus-visible .hm-pref-shape{stroke:#a95919;stroke-width:2.5px;vector-effect:non-scaling-stroke;filter:brightness(.96)}
+
+/* Desktop windows with ordinary laptop widths need readable year controls.
+   Seven equal columns make the labels too narrow and the map frame clips them. */
+@media(min-width:641px) and (max-width:1100px){
+  .hm-year-buttons{grid-template-columns:repeat(4,minmax(0,1fr));}
+  .hm-year-buttons button strong{font-size:.72rem;}
+  .hm-year-buttons button span{font-size:.62rem;}
+}

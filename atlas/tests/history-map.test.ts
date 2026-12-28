@@ -82,6 +82,9 @@ describe('Japan historical map slices and five-capitals/seven-circuits overlay',
     expect(root.querySelectorAll('.hm-year-buttons button')).toHaveLength(7);
     expect(root.querySelector('[data-map-view="roads"]')?.getAttribute('aria-pressed')).toBe('false');
     expect(root.querySelector<HTMLElement>('.hm-roads')?.hidden).toBe(true);
+    const css=readFileSync('src/history-map.css','utf8');
+    expect(css).toContain('@media(min-width:641px) and (max-width:1100px)');
+    expect(css).toContain('.hm-year-buttons{grid-template-columns:repeat(4,minmax(0,1fr));}');
   });
 
   it('removes the browser outline from focused SVG groups while keeping a visible shape-level keyboard focus',()=>{
