@@ -1,5 +1,6 @@
 import { writeFileSync } from "node:fs";
 import vm from "node:vm";
+import { normalizeLiveCamJapanCamera } from "../src/livecam-japan";
 
 type RawCamera = { name?: string; sub?: string; videoId: string; lat?: number; lon?: number };
 
@@ -35,7 +36,12 @@ for (const [pref, cities] of Object.entries(context.window.CAMERAS ?? {})) {
       if (!Number.isFinite(camera.lat) || !Number.isFinite(camera.lon) || camera.lat! < 20 || camera.lat! > 50 || camera.lon! < 122 || camera.lon! > 154) continue;
       const name = (camera.name || city).trim();
       const provider = (camera.sub || "LiveCam Japan").trim();
-      output.push({ id: `curated:livecam-japan:${camera.videoId}`, name, place: city, prefectureJa: info.ja, prefectureZh: info.zh, regionId: info.regionId, category: categoryOf(`${name} ${provider}`), kind: "video", latitude: camera.lat, longitude: camera.lon, pageUrl: `https://www.youtube.com/watch?v=${camera.videoId}`, mediaUrl: null, embedUrl: `https://www.youtube.com/embed/${camera.videoId}`, provider: `LiveCam Japan · ${provider}`, refreshSeconds: null, hidden: false });
+      output.push(normalizeLiveCamJapanCamera({
+        id: `curated:livecam-japan:${camera.videoId}`, name, place: city, prefectureJa: info.ja, prefectureZh: info.zh, regionId: info.regionId,
+        category: categoryOf(`${name} ${provider}`), kind: "video", latitude: camera.lat, longitude: camera.lon,
+        pageUrl: `https://www.youtube.com/watch?v=${camera.videoId}`, mediaUrl: null, embedUrl: `https://www.youtube.com/embed/${camera.videoId}`,
+        provider: `LiveCam Japan · ${provider}`, refreshSeconds: null, hidden: false,
+      }));
     }
   }
 }

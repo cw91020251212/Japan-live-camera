@@ -6444,8 +6444,8 @@
     "hidden": false
   },
   {
-    "id": "curated:livecam-japan:wmxCe4jLqKI",
-    "name": "鉄道 (東京 赤羽駅周辺) Tokyo Japan Train",
+    "id": "curated:livecam-japan:akabane",
+    "name": "🚅[LIVE]鉄道ライブカメラ(東京 赤羽駅周辺) Tokyo Japan Train Live Camera",
     "place": "北区",
     "prefectureJa": "東京都",
     "prefectureZh": "東京都",
@@ -6454,9 +6454,9 @@
     "kind": "video",
     "latitude": 35.77893,
     "longitude": 139.72025,
-    "pageUrl": "https://www.youtube.com/watch?v=wmxCe4jLqKI",
+    "pageUrl": "https://www.youtube.com/@RailwayLiveCamera/live",
     "mediaUrl": null,
-    "embedUrl": "https://www.youtube.com/embed/wmxCe4jLqKI",
+    "embedUrl": null,
     "provider": "LiveCam Japan · Tokyo Akabane Live Camera",
     "refreshSeconds": null,
     "hidden": false
