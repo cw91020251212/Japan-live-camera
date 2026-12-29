@@ -4,16 +4,17 @@ import {readFileSync} from 'node:fs';
 import {mountFeaturedCovers} from '../src/featured-covers';
 import type {Catalog} from '../src/catalog';
 const catalog=JSON.parse(readFileSync('public/catalog.json','utf8')) as Catalog;
-it('puts the nationwide Live Camera collection first, followed by representative cameras',()=>{
+it('removes Japan Now, keeps Hakodate third, and moves Tokyo Rainbow Bridge to second',()=>{
   const root=document.createElement('main');root.innerHTML='<section class="regional"></section>';mountFeaturedCovers(root,catalog);
   const cards=Array.from(root.querySelectorAll<HTMLElement>('.featured-cover-grid > a, .featured-cover-grid > details'));
-  expect(cards).toHaveLength(7);
+  expect(cards).toHaveLength(6);
   expect(root.querySelector('.regional')!.nextElementSibling).toBe(root.querySelector('.featured-covers'));
-  const expectedTitles=['日本多鏡頭 Live Camera 合集','Japan Now（24/7 Live Cameras）','函館站前 JR 列車直播鏡頭','東京彩虹大橋','富士山','松山城','松本城'];
+  const expectedTitles=['日本多鏡頭 Live Camera 合集','東京彩虹大橋','函館站前 JR 列車直播鏡頭','富士山','松山城','松本城'];
   cards.forEach((card,index)=>{
     expect(card.querySelector('.featured-caption strong')?.textContent).toBe(expectedTitles[index]);
   });
-  cards.slice(3).filter((card): card is HTMLAnchorElement => card.tagName==='A').forEach(a=>{
+  expect(root.querySelector('a[href*="jLm26eRhrWg"]')).toBeNull();
+  cards.filter((card): card is HTMLAnchorElement => card instanceof HTMLAnchorElement&&new URL(card.href).searchParams.has('camera')).forEach(a=>{
     const c=catalog.cameras.find(c=>c.id===new URL(a.href).searchParams.get('camera'))!;
     expect(c.hidden).toBe(false);
     const image=a.querySelector('img');
@@ -23,15 +24,16 @@ it('puts the nationwide Live Camera collection first, followed by representative
   expect(collection.href).toBe('https://www.youtube.com/live/jL6x2Bfqdak?si=LsZYyhp_sZdq6txL');
   expect(collection.getAttribute('aria-label')).toContain('YouTube 直播合集');
   expect(collection.querySelector('img')!.src).toContain('/vi/jL6x2Bfqdak/');
-  const japanNow=cards[1] as HTMLAnchorElement;
-  expect(japanNow.href).toBe('https://www.youtube.com/live/jLm26eRhrWg?si=xz17Bdshpo-w_CxK');
-  expect(japanNow.getAttribute('aria-label')).toContain('YouTube 直播');
-  expect(japanNow.querySelector('img')!.src).toContain('/vi/jLm26eRhrWg/');
+  const tokyo=cards[1] as HTMLAnchorElement;
+  expect(tokyo.getAttribute('aria-label')).toContain('LIVE CAM');
+  const tokyoCamera=catalog.cameras.find(c=>c.embedUrl?.split('/').pop()==='r74OyneNmg8')!;
+  expect(new URL(tokyo.href).searchParams.get('camera')).toBe(tokyoCamera.id);
+  expect(tokyo.querySelector('img')!.src).toContain('/vi/r74OyneNmg8/');
   const hakodate=cards[2] as HTMLAnchorElement;
   expect(hakodate.href).toBe('https://www.youtube.com/live/h-QmoNoLWws?si=w31vHXR3_AP4RKwv');
   expect(hakodate.getAttribute('aria-label')).toBe('函館站前 JR 列車直播鏡頭・開啟 YouTube 直播');
   expect(hakodate.querySelector('img')!.src).toContain('/vi/h-QmoNoLWws/');
-  const fuji=cards[4]!;
+  const fuji=cards[3]!;
   expect(fuji.tagName).toBe('DETAILS');
   expect(fuji.querySelector('summary img')?.getAttribute('src')).toContain('/photos/seasons/fuji-summer.webp');
   expect(fuji.querySelector('summary .featured-caption strong')?.textContent).toBe('富士山');
@@ -69,14 +71,13 @@ it('keeps the eleven user-excluded cameras out of the homepage while retaining t
 it('replaces an earlier featured section when the same root is hydrated again',()=>{
   const root=document.createElement('main');mountFeaturedCovers(root,catalog);mountFeaturedCovers(root,catalog);
   expect(root.querySelectorAll('.featured-covers')).toHaveLength(1);
-  expect(root.querySelectorAll('.featured-cover-grid > a, .featured-cover-grid > details')).toHaveLength(7);
+  expect(root.querySelectorAll('.featured-cover-grid > a, .featured-cover-grid > details')).toHaveLength(6);
 });
-it('keeps the nationwide collection visible when featured location cameras are absent',()=>{
+it('keeps the nationwide collection and Hakodate stream when featured location cameras are absent',()=>{
   const root=document.createElement('main');root.innerHTML='<section class="regional"></section>';mountFeaturedCovers(root,{cameras:[],doors:[]});
   const links=Array.from(root.querySelectorAll<HTMLAnchorElement>('.featured-cover-grid > a'));
-  expect(links).toHaveLength(3);
+  expect(links).toHaveLength(2);
   expect(links[0]!.href).toBe('https://www.youtube.com/live/jL6x2Bfqdak?si=LsZYyhp_sZdq6txL');
-  expect(links[1]!.href).toBe('https://www.youtube.com/live/jLm26eRhrWg?si=xz17Bdshpo-w_CxK');
-  expect(links[2]!.href).toBe('https://www.youtube.com/live/h-QmoNoLWws?si=w31vHXR3_AP4RKwv');
+  expect(links[1]!.href).toBe('https://www.youtube.com/live/h-QmoNoLWws?si=w31vHXR3_AP4RKwv');
   expect(root.querySelectorAll('.fuji-video-list a')).toHaveLength(0);
 });

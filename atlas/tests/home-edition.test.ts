@@ -120,7 +120,7 @@ describe('photo-first homepage edition', () => {
     // Top-level selector lists use line breaks; commas in :is() are not lists.
     rules.forEach(selector => selector.split(/,\s*\n/).forEach(part => expect(part).toContain('.home-main')));
     expect(root.querySelector('.hero-picture')?.getAttribute('style')).toContain('/photos/hero-shinjuku');
-    expect(root.querySelectorAll('.featured-cover-grid > a, .featured-cover-grid > details')).toHaveLength(7);
+    expect(root.querySelectorAll('.featured-cover-grid > a, .featured-cover-grid > details')).toHaveLength(6);
   });
 
 	  it('keeps the mobile homepage clean and shows Fuji photos without cover cropping', () => {
