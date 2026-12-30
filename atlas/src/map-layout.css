@@ -66,6 +66,14 @@
     min-height:var(--atlas-map-frame-min-height);
     max-height:var(--atlas-map-frame-max-height);
   }
+  .hm-map-frame:not(.is-fullscreen) {
+    height:auto!important;
+    min-height:0!important;
+    max-height:none!important;
+  }
+  .hm-map-frame:not(.is-fullscreen) .hm-map-surface {
+    flex:0 0 auto;
+  }
 }
 @media (max-width:760px) {
   :is(.ma-map-stage,.wh-map,.mt-map,.castle-map,.hm-map-surface,.pa-sheet):not(.is-fullscreen):not(.mt-map-expanded) {

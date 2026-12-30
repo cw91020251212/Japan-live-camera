@@ -108,3 +108,12 @@
   .hm-year-buttons button span{font-size:.62rem;}
   .hm-map-frame:has(.hm-timeline.is-roads) .hm-timeline{order:-1;}
 }
+
+/* Keep 五畿七道 legend and year controls unclipped in fullscreen and short landscape viewports. */
+.hm-map-frame.is-fullscreen .hm-map-surface { min-height:120px; }
+.hm-map-frame.is-fullscreen .hm-road-key { max-height:32dvh; overflow-y:auto; overscroll-behavior:contain; }
+@media(max-height:500px) and (orientation:landscape){
+  .hm-map-frame:not(.is-fullscreen) .hm-map-surface { height:max(220px,calc(100svh - 140px)); min-height:220px; max-height:none; }
+  .hm-map-frame.is-fullscreen .hm-road-key { grid-template-columns:repeat(4,minmax(0,1fr)); gap:3px 4px; padding:4px 6px; }
+  .hm-map-frame.is-fullscreen .hm-road-key-item { min-height:34px; padding:2px 5px; font-size:12px; }
+}
