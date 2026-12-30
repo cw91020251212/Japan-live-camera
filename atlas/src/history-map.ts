@@ -1,6 +1,6 @@
 import type {Feature, FeatureCollection, LineString, MultiLineString, MultiPolygon, Polygon} from 'geojson';
 import {PREFECTURES, REGIONS} from './regions';
-import {PREF_GEOMETRY, MAP_FRAME, PREF_COASTLINE} from './prefecture-map-geometry';
+import {PREF_GEOMETRY, MAP_FRAME, PREF_COASTLINE, PREF_INTERNAL_BOUNDARIES} from './prefecture-map-geometry';
 import {HISTORY_LAND_UNDERLAYS} from './history-land-underlay';
 import {PREFECTURE_LABELS} from './prefecture-labels';
 import {PREFECTURE_LABEL_FONT,visibleMapLabels} from './map-label-layout';
@@ -39,9 +39,6 @@ const PALETTES:Record<string,string[]>={
 // This is the exact palette and 47-piece geometry used by the existing prefecture atlas.
 const PREFECTURE_PALETTE = ['#a6cdb2','#f1b5a2','#e5ce88','#a8c8e4'];
 const HISTORY_PALETTE = ['#d97842','#527ea7','#6b965c','#ab6e9b','#d0a633','#3d8c83','#bf5960','#7667b2','#8b7b55','#4f8795'];
-// Keep the 2019 on-demand burst below the browser connection / parse peak.
-// The data remains complete; only the number of simultaneous fetches changes.
-const CURRENT_FETCH_CONCURRENCY = 6;
 const GROUPS: Record<string,string> = {
   alliance:'同盟分組', aizu:'會津', bakufu:'幕府', choshu:'長州', hizen:'肥前',
   other:'其他', satsuma:'薩摩', shonai:'庄內', tosa:'土佐',
@@ -83,17 +80,30 @@ const MAINLAND = {scale:0.000384177288, tx:332.726443351015, ty:1961.12748835182
 const OKINAWA = {scale:0.000312564634, tx:868.747403723149, ty:1504.889727792512};
 // One dissolved silhouette avoids independent clip edges at prefecture seams.
 const MAINLAND_CLIP = `<path d="${PREF_COASTLINE}" clip-rule="evenodd"/>`;
-const PREFECTURE_CLIPS = PREFECTURES.map(pref =>
-  `<clipPath id="hm-clip-${pref.code}" clipPathUnits="userSpaceOnUse"><path d="${PREF_GEOMETRY[pref.code].d}" clip-rule="evenodd"/></clipPath>`).join('');
 
 function text(value: unknown, fallback = ''): string {
   return typeof value === 'string' && value.trim() ? value.trim() : fallback;
 }
-function fetchJson<T>(url: string, signal: AbortSignal): Promise<T> {
-  return fetch(url, {signal}).then(async response => {
+function fetchJson<T>(url: string, signal: AbortSignal, noStore = false): Promise<T> {
+  return fetch(url, noStore ? {signal, cache: 'no-store'} : {signal}).then(async response => {
     if (!response.ok) throw new Error(`資料載入失敗：${response.status}`);
     return response.json() as Promise<T>;
   });
+}
+async function clearHistoryCaches(): Promise<void> {
+  try {
+    if (typeof window === 'undefined' || !('caches' in window) || !window.caches) return;
+    const names = await window.caches.keys();
+    await Promise.all(names.map(async name => {
+      const cache = await window.caches.open(name);
+      const requests = await cache.keys();
+      await Promise.all(requests
+        .filter(request => /\/(?:history-data|prefecture-boundaries)\//.test(request.url))
+        .map(request => cache.delete(request)));
+    }));
+  } catch {
+    // CacheStorage may be unavailable or restricted in private/test contexts.
+  }
 }
 function validCollection(value: unknown): value is AreaCollection {
   const data = value as AreaCollection | null;
@@ -144,26 +154,54 @@ function boundsForGeometry(geometry: AreaGeometry): MapBounds {
   }
   return bounds;
 }
-function simplifyProjected(points: XY[], minDistSq = 0.05): XY[] {
-  if (points.length <= 6) return points;
+function simplifyProjected(points: XY[], epsilon = 0.18): XY[] {
+  const n = points.length;
+  if (n <= 6) return points;
   let minXi = 0, maxXi = 0, minYi = 0, maxYi = 0;
-  for (let i = 1; i < points.length; i++) {
+  for (let i = 1; i < n; i++) {
     if (points[i][0] < points[minXi][0]) minXi = i;
     if (points[i][0] > points[maxXi][0]) maxXi = i;
     if (points[i][1] < points[minYi][1]) minYi = i;
     if (points[i][1] > points[maxYi][1]) maxYi = i;
   }
-  const out: XY[] = [points[0]];
-  let lx = points[0][0], ly = points[0][1];
-  for (let i = 1; i < points.length - 1; i++) {
-    const dx = points[i][0] - lx, dy = points[i][1] - ly;
-    if (i === minXi || i === maxXi || i === minYi || i === maxYi || dx * dx + dy * dy >= minDistSq) {
-      out.push(points[i]);
-      lx = points[i][0];
-      ly = points[i][1];
+  const keep = new Uint8Array(n);
+  keep[0] = 1;
+  keep[n - 1] = 1;
+  keep[minXi] = 1;
+  keep[maxXi] = 1;
+  keep[minYi] = 1;
+  keep[maxYi] = 1;
+  const anchors = [0, n - 1, minXi, maxXi, minYi, maxYi].sort((a, b) => a - b);
+  const epsSq = epsilon * epsilon;
+  const stack: Array<[number, number]> = [];
+  for (let i = 0; i < anchors.length - 1; i++) {
+    if (anchors[i + 1] - anchors[i] > 1) stack.push([anchors[i], anchors[i + 1]]);
+  }
+  while (stack.length) {
+    const [start, end] = stack.pop()!;
+    const [ax, ay] = points[start], [bx, by] = points[end];
+    const dx = bx - ax, dy = by - ay, lenSq = dx * dx + dy * dy;
+    let maxDistSq = -1, maxIdx = -1;
+    for (let i = start + 1; i < end; i++) {
+      const px = points[i][0] - ax, py = points[i][1] - ay;
+      let distSq: number;
+      if (lenSq === 0) {
+        distSq = px * px + py * py;
+      } else {
+        const t = Math.max(0, Math.min(1, (px * dx + py * dy) / lenSq));
+        const cx = px - t * dx, cy = py - t * dy;
+        distSq = cx * cx + cy * cy;
+      }
+      if (distSq > maxDistSq) { maxDistSq = distSq; maxIdx = i; }
+    }
+    if (maxDistSq > epsSq && maxIdx !== -1) {
+      keep[maxIdx] = 1;
+      if (maxIdx - start > 1) stack.push([start, maxIdx]);
+      if (end - maxIdx > 1) stack.push([maxIdx, end]);
     }
   }
-  out.push(points[points.length - 1]);
+  const out: XY[] = [];
+  for (let i = 0; i < n; i++) if (keep[i]) out.push(points[i]);
   return out;
 }
 function pathForGeometry(geometry: AreaGeometry, inset = false): string {
@@ -171,7 +209,7 @@ function pathForGeometry(geometry: AreaGeometry, inset = false): string {
   let d = '';
   for (const polygon of polygons) for (const ring of polygon) {
     if (!ring.length) continue;
-    const points = simplifyProjected(ring.map(position => mapPoint(position, inset)));
+    const points = simplifyProjected(ring.map(position => mapPoint(position, inset)), 0.18);
     d += `M${points.map(([x,y]) => `${x.toFixed(2)},${y.toFixed(2)}`).join('L')}Z`;
   }
   return d;
@@ -179,33 +217,9 @@ function pathForGeometry(geometry: AreaGeometry, inset = false): string {
 function pathForLineGeometry(geometry: LineGeometry, inset = false): string {
   const lines=geometry.type==='LineString'?[geometry.coordinates]:geometry.coordinates;
   return lines.map(line=>{
-    const points=simplifyProjected(line.map(position=>mapPoint(position,inset)));
+    const points=simplifyProjected(line.map(position=>mapPoint(position,inset)), 0.35);
     return `M${points.map(([x,y])=>`${x.toFixed(2)},${y.toFixed(2)}`).join('L')}`;
   }).join('');
-}
-async function pathForLineCollectionProgressive(collection: LineCollection, signal: AbortSignal, inset = false): Promise<string | null> {
-  const chunks: string[] = [];
-  let pointsSinceYield = 0;
-  for (const feature of collection.features) {
-    const lines = feature.geometry.type === 'LineString' ? [feature.geometry.coordinates] : feature.geometry.coordinates;
-    for (const line of lines) {
-      if (!line.length) continue;
-      for (let start = 0; start < line.length; start += 4096) {
-        if (signal.aborted) return null;
-        const end = Math.min(line.length, start + 4096);
-        const raw = line.slice(Math.max(0, start - (start ? 1 : 0)), end);
-        const points = simplifyProjected(raw.map(position => mapPoint(position, inset)));
-        const path = points.map(([x, y], index) => `${index === 0 ? 'M' : 'L'}${x.toFixed(2)},${y.toFixed(2)}`).join('');
-        if (path) chunks.push(path);
-        pointsSinceYield += raw.length;
-        if (pointsSinceYield >= 8192) {
-          pointsSinceYield = 0;
-          if (!(await nextRenderFrame(signal))) return null;
-        }
-      }
-    }
-  }
-  return chunks.join('');
 }
 function centerOf(geometry: AreaGeometry, inset = false): XY {
   const polygons = geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.coordinates;
@@ -260,17 +274,6 @@ function svgElement<T extends SVGElement>(tag: string, attrs: Record<string,stri
   for(const [key,value] of Object.entries(attrs))element.setAttribute(key,value);
   return element;
 }
-function nextRenderFrame(signal: AbortSignal): Promise<boolean> {
-  return new Promise(resolve=>{
-    const finish=()=>resolve(!signal.aborted);
-    // Yield at a paint boundary instead of racing the browser's layout work
-    // with a zero-delay timer. This keeps progressive SVG insertion aligned
-    // with the same frame used by viewport painting, while retaining a timer
-    // fallback for non-visual test environments.
-    if(typeof window.requestAnimationFrame==='function')window.requestAnimationFrame(finish);
-    else window.setTimeout(finish,0);
-  });
-}
 
 export function mountHistory(root: HTMLElement): void {
   mounted.get(root)?.();
@@ -279,7 +282,7 @@ export function mountHistory(root: HTMLElement): void {
 	    <div class="hm-workspace">
 	      <div class="hm-map-column">
 	        <div class="wh-map-frame hm-map-frame"><div class="hm-map-surface"><div class="atlas-map-scroll-rail atlas-map-scroll-rail-left" aria-hidden="true"></div><div class="atlas-map-scroll-rail atlas-map-scroll-rail-right" aria-hidden="true"></div><button type="button" class="atlas-user-location hm-user-location" aria-label="定位我目前位置" title="定位我目前位置"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button><svg class="hm-svg" id="hm-interactive-map" role="region" aria-label="日本歷史疆界互動地圖" viewBox="0 0 ${MAP_FRAME.width} ${MAP_FRAME.height}">
-          <defs><clipPath id="hm-mainland-clip" clipPathUnits="userSpaceOnUse">${MAINLAND_CLIP}</clipPath>${PREFECTURE_CLIPS}<clipPath id="hm-okinawa-inset-clip" clipPathUnits="userSpaceOnUse"><path d="${PREF_GEOMETRY['47'].d}" clip-rule="evenodd"/></clipPath></defs>
+          <defs><clipPath id="hm-mainland-clip" clipPathUnits="userSpaceOnUse">${MAINLAND_CLIP}</clipPath><clipPath id="hm-okinawa-inset-clip" clipPathUnits="userSpaceOnUse"><path d="${PREF_GEOMETRY['47'].d}" clip-rule="evenodd"/></clipPath></defs>
           <g class="hm-world"><rect class="hm-inset" x="470" y="565" width="186" height="111" rx="4"/><path class="hm-land-underlay" d="${PREF_COASTLINE}" fill="${gradientFill('#d3ded5')}" fill-rule="evenodd" stroke="none" pointer-events="none" aria-hidden="true"/>${PREFECTURES.map(pref=>prefectureShape(pref.code)).join('')}
             <g class="hm-slices"><g class="hm-old-layer hm-year-slice hm-year-bakumatsu" data-slice="bakumatsu" aria-hidden="true"><g class="hm-old-shapes" clip-path="url(#hm-mainland-clip)"><g class="hm-old-underlays" pointer-events="none">${HISTORY_LAND_UNDERLAYS.map(item=>`<path data-kuni="${esc(item.name)}" d="${item.d}" fill="${gradientFill(keyColor(item.name))}" fill-rule="evenodd" stroke="none"/>`).join('')}</g></g><g class="hm-old-borders" clip-path="url(#hm-mainland-clip)"></g><g class="hm-old-names"></g></g>
             ${SLICES.filter(s=>s.key==='1868'||s.key==='1920'||s.key==='1950'||s.key==='2000').map(s=>`<g class="hm-static-layer hm-year-slice hm-static-${s.key}" data-slice="${s.key}" aria-hidden="true" style="display:none"><g class="hm-static-shapes"></g><g class="hm-static-names"></g></g>`).join('')}
@@ -338,6 +341,7 @@ export function mountHistory(root: HTMLElement): void {
   const boundaryToggle=get<HTMLInputElement>('[data-boundary-layer]'),labelToggle=get<HTMLInputElement>('[data-label-layer]'),domainToggle=get<HTMLInputElement>('[data-domain-layer]');
   const oldGroup=get<SVGGElement>('.hm-old-layer'),domainGroup=get<SVGGElement>('.hm-domain-layer');
   const currentGroup=get<SVGGElement>('.hm-current-layer'),currentOkinawaGroup=get<SVGGElement>('.hm-current-okinawa-layer');
+  const landUnderlay=get<SVGPathElement>('.hm-land-underlay');
   const oldShapes=get<SVGGElement>('.hm-old-shapes'),oldBorders=get<SVGGElement>('.hm-old-borders'),oldNames=get<SVGGElement>('.hm-old-names'),roadNameLayer=get<SVGGElement>('.hm-road-names');
   const domainShapes=get<SVGGElement>('.hm-domain-shapes'),domainNames=get<SVGGElement>('.hm-domain-names');
   const currentShapes=get<SVGGElement>('.hm-current-shapes'),currentBorders=get<SVGGElement>('.hm-current-borders'),currentNames=get<SVGGElement>('.hm-current-names');
@@ -356,7 +360,7 @@ export function mountHistory(root: HTMLElement): void {
   function setDataStatus(message:string):void{dataStatus.textContent=message;}
   async function loadManifest(force=false,signal:AbortSignal=controller.signal):Promise<HistoryManifest>{
     const url=`${BASE}history-data/manifest.json${force?`?refresh=${Date.now()}`:''}`;
-    const manifest=await fetchJson<HistoryManifest>(url,signal);
+    const manifest=await fetchJson<HistoryManifest>(url,signal,force);
     if(!validManifest(manifest))throw new Error('Invalid history data manifest');
     return manifest;
   }
@@ -374,7 +378,7 @@ export function mountHistory(root: HTMLElement): void {
   let focusPending=false,autoFocusTimer=0;
   const roadBounds=new Map<string,MapBounds>();
   const labelMeta=new WeakMap<SVGTextElement,{x:number;y:number;w:number;key:string}>();
-  let lastLabelK=-1,lastLabelCount=-1;
+  let lastLabelK=-1,lastLabelCount=-1,labelsDirty=true;
   const viewport=bindAtlasViewport(svg,{extent:{width:960,height:960},onChange:paint,onCommit:next=>{if(paintFrame){window.cancelAnimationFrame(paintFrame);paintFrame=0;pendingView=null;draw(next);}else updateLabels(next.k);}});
   const userLocationMarker=get<SVGCircleElement>('.hm-user-location-marker');
   const showUserLocation=(position:{latitude:number;longitude:number}):void=>{const [x,y]=atlasPointFromGeo(position.latitude,position.longitude);const next=viewport.getView();viewport.setView({k:Math.max(next.k,minK*1.8),cx:x,cy:y},{allowCenterOutside:true});userLocationMarker.setAttribute('cx',String(x));userLocationMarker.setAttribute('cy',String(y));userLocationMarker.removeAttribute('hidden');};
@@ -403,6 +407,7 @@ export function mountHistory(root: HTMLElement): void {
   function scheduleLayout(force=false):void {if(layoutFrame)window.cancelAnimationFrame(layoutFrame);layoutFrame=window.requestAnimationFrame(()=>{layoutFrame=0;layout(force);});}
   function layout(force=false):void {const rect=svg.getBoundingClientRect(),w=Math.round(rect.width)||375,h=Math.round(rect.height)||450;if(!force&&w===width&&h===height)return;const first=width===0,oldMin=minK,previous=viewport.getView();width=w;height=h;minK=Math.min((w-24)/MAP_FRAME.width,(h-24)/MAP_FRAME.height);const nextMin=Math.max(.12,minK);viewport.setFrame(w,h,nextMin,Math.max(20,nextMin*48));if(first)viewport.setView({k:nextMin,cx:MAP_FRAME.width/2,cy:MAP_FRAME.height/2});else viewport.setView({k:previous.k/Math.max(oldMin,.001)*nextMin,cx:previous.cx,cy:previous.cy});updateLabels();}
   function updateLabels(k=viewport.getView().k):void {
+    if(!labelsDirty&&k===lastLabelK)return;
     const key=SLICES[selected].key,zoom=k/Math.max(minK,.001),candidates:SVGTextElement[]=[];
 	    if(labelToggle.checked){if((view==='roads'||key==='bakumatsu')&&oldReady)candidates.push(...oldLabels);if(view==='history'&&key==='2019'&&currentReady)candidates.push(...currentLabels);if(view==='history')candidates.push(...(staticLabels.get(key)||[]));if(view==='history'&&key==='1868'&&domainReady&&domainToggle.checked&&zoom>=2.2)candidates.push(...domainLabels);}
 	    if(view==='roads'&&selectedRoad!==null){for(let i=candidates.length-1;i>=0;i--){const label=candidates[i];if(label.classList.contains('hm-old-label')&&ROAD_BY_KUNI.get(label.dataset.name||'')?.key!==selectedRoad)candidates.splice(i,1);}for(const label of oldLabels)if(ROAD_BY_KUNI.get(label.dataset.name||'')?.key!==selectedRoad)label.style.display='none';}
@@ -424,14 +429,14 @@ export function mountHistory(root: HTMLElement): void {
     // previously loaded labels in this pass made every later year pay the
     // 2019 label cost even though its layer was hidden.
     const visible=visibleMapLabels(boxes,null),all=candidates;
-    const scaleChanged=k!==lastLabelK||all.length!==lastLabelCount;
-    const fontSize=scaleChanged?`${PREFECTURE_LABEL_FONT/k}px`:'',strokeWidth=scaleChanged?`${1.7/k}px`:'';
+    const scaleChanged=k!==lastLabelK||labelsDirty||all.length!==lastLabelCount;
+    const fontSize=scaleChanged?`${PREFECTURE_LABEL_FONT/k}px`:'';
     for(const label of all){
-      if(scaleChanged){label.style.fontSize=fontSize;label.style.strokeWidth=strokeWidth;}
+      if(scaleChanged)label.style.fontSize=fontSize;
       const nextDisplay=visible.has(metaOf(label).key)?'':'none';
       if(label.style.display!==nextDisplay)label.style.display=nextDisplay;
     }
-    lastLabelK=k;lastLabelCount=all.length;
+    labelsDirty=false;lastLabelK=k;lastLabelCount=all.length;
   }
 	  function statusText(key:string):string {if(key==='bakumatsu')return oldFailed?'幕末六十八國資料載入失敗。':'幕末六十八國復原圖：不含北海道。';if(key==='1868')return `1868年73區切片：不含北海道。${domainToggle.checked?'藩領分組僅為局部示意，非完整藩界。':''}`;const slice=SLICES.find(s=>s.key===key)!;if(key==='1950')return '1950-10-01：47區資料；沖繩及奄美當時由美國軍政管理。';if(key==='2019'){if(currentFailed)return '2019年縣界資料載入失敗。';if(currentRenderStage==='shapes')return '正在繪製都道府縣界線…';if(currentRenderStage==='details')return '正在加入內部邊界與海岸線…';if(currentRenderStage==='labels')return '正在整理地名標籤…';return currentReady?'2019-01-01：47都道府縣，含北海道。':'正在載入2019年都道府縣資料…';}return `${slice.date}：47都道府縣，含北海道。`;}
   let cachedOldPaths:SVGPathElement[]|null=null;
@@ -452,6 +457,7 @@ export function mountHistory(root: HTMLElement): void {
     for(const [name,group] of staticGroups)group.style.display=!roads&&name===key?'':'none';
     currentGroup.style.display=!roads&&key==='2019'&&currentShapesReady?'':'none';
     currentOkinawaGroup.style.display=!roads&&key==='2019'&&currentShapesReady?'':'none';
+    landUnderlay.style.display=!roads&&key==='2019'&&currentShapesReady&&boundaryToggle.checked?'none':'';
     domainGroup.style.display=!roads&&key==='1868'&&domainToggle.checked&&domainReady?'':'none';
 	    roadNameLayer.replaceChildren();
 	    roadNameLayer.style.display='none';
@@ -461,13 +467,34 @@ export function mountHistory(root: HTMLElement): void {
     svg.setAttribute('aria-label',roads?'五畿七道分區互動地圖':'日本歷史疆界互動地圖');
 	    const selectedRoadGroup=ROAD_GROUPS.find(group=>group.key===selectedRoad);
 	    status.textContent=roads?(oldFailed?'五畿七道資料載入失敗。':selectedRoadGroup?`只顯示${selectedRoadGroup.label}（${selectedRoadGroup.subtitle}）；再按該道顯示全部。不含北海道。`:'五畿七道：同道同色，深色國界；點選道名只看該道，再按一次顯示全部。不含北海道。'):statusText(key);
+	    labelsDirty=true;
 	    updateLabels();
 	  }
 	  function releaseCurrentVisuals():void {
 	    currentShapes.replaceChildren();currentOkinawaShapes.replaceChildren();
 	    currentBorders.replaceChildren();currentNames.replaceChildren();currentOkinawaNames.replaceChildren();
 	    svg.querySelector<SVGPathElement>('.hm-coastline-okinawa')?.remove();
-	    currentLabels.length=0;currentReady=false;currentShapesReady=false;currentRenderStage='idle';
+	    currentLabels.length=0;currentReady=false;currentShapesReady=false;currentRenderStage='idle';labelsDirty=true;
+	  }
+	  function resetTransientLayers():void {
+	    releaseCurrentVisuals();
+	    currentPromise=null;
+	    const mainlandClip=svg.querySelector<SVGClipPathElement>('#hm-mainland-clip');
+	    if(mainlandClip)mainlandClip.innerHTML=MAINLAND_CLIP;
+	    const okinawaClip=svg.querySelector<SVGClipPathElement>('#hm-okinawa-inset-clip');
+	    if(okinawaClip)okinawaClip.innerHTML=`<path d="${PREF_GEOMETRY['47'].d}" clip-rule="evenodd"/>`;
+	    svg.querySelector<SVGPathElement>('.hm-land-underlay')?.setAttribute('d',PREF_COASTLINE);
+	    svg.querySelector<SVGPathElement>('.hm-coastline')?.setAttribute('d',PREF_COASTLINE);
+	    for(const [sliceKey,group] of staticGroups){
+	      group.querySelector('.hm-static-shapes')?.replaceChildren();
+	      group.querySelector('.hm-static-names')?.replaceChildren();
+	      group.querySelector('.hm-static-borders')?.remove();
+	      staticLabels.set(sliceKey,[]);
+	    }
+	    staticSlicePromises.clear();
+	    domainShapes.replaceChildren();domainNames.replaceChildren();domainLabels.length=0;domainReady=false;domainLoading=false;
+	    currentFailed=false;
+	    labelsDirty=true;lastLabelK=-1;lastLabelCount=-1;
 	  }
   function cancelCurrentRender(clearPartial=true):void {
     renderController.abort();
@@ -495,8 +522,6 @@ export function mountHistory(root: HTMLElement): void {
   for(const group of [...Array.from(staticGroups.values()),oldGroup,currentGroup])group.addEventListener('click',event=>{const target=event.target as SVGElement,name=target.dataset.name;if(name)status.textContent=`${SLICES[selected].label}・${name}`;});
   async function loadCurrent(generation:number):Promise<void>{
     try{
-      const borders=await fetchJson<LineCollection>(dataUrl('prefecture-boundaries/internal-borders.geojson'),dataSignal());
-      if(!validLineCollection(borders))throw new Error('Invalid 2019 prefecture internal border GeoJSON');
       const active=()=>!controller.signal.aborted&&generation===currentRenderGeneration;
       if(!active())return;
 
@@ -504,9 +529,9 @@ export function mountHistory(root: HTMLElement): void {
       const okinawaClip=svg.querySelector<SVGClipPathElement>('#hm-okinawa-inset-clip')!;
       const mainlandClipFrag=document.createDocumentFragment(),okinawaClipFrag=document.createDocumentFragment();
       const mainlandParts:string[]=[];
-      // Reuse checked PREF_GEOMETRY directly for the 47 fills and clips; keep
-      // the lightweight PREF_COASTLINE (67 KB, 40 sub-paths) instead of loading
-      // the raw 5 MB / 30,921-subpath coastline-2019.geojson which freezes zoom.
+      // Reuse checked in-memory MLIT N03 2019 geometry for fills, clips, coastline,
+      // and internal borders (same data used by prefecture-atlas.ts at locked 60fps).
+      // This avoids fetching/rendering raw multi-megabyte GeoJSON that freezes zoom.
       const curShapeFrag=document.createDocumentFragment(),okiShapeFrag=document.createDocumentFragment();
       const curNameFrag=document.createDocumentFragment(),okiNameFrag=document.createDocumentFragment();
       const labelNodes:SVGTextElement[]=[];
@@ -533,10 +558,7 @@ export function mountHistory(root: HTMLElement): void {
       currentOkinawaShapes.querySelector('.hm-current-okinawa-underlay')?.remove();
       currentShapes.append(curShapeFrag);currentOkinawaShapes.append(okiShapeFrag);
 
-      currentRenderStage='details';updateSlice();
-      const borderD=await pathForLineCollectionProgressive(borders,dataSignal());
-      if (borderD===null||!active()) return;
-      const network=svgElement<SVGPathElement>('path',{class:'hm-boundary-network hm-current-boundaries',d:borderD,fill:'none','vector-effect':'non-scaling-stroke','aria-hidden':'true'});
+      const network=svgElement<SVGPathElement>('path',{class:'hm-boundary-network hm-current-boundaries',d:PREF_INTERNAL_BOUNDARIES,fill:'none','vector-effect':'non-scaling-stroke','aria-hidden':'true'});
       currentBorders.append(network);
       const coastPath=svg.querySelector<SVGPathElement>('.hm-coastline')!;
       coastPath.setAttribute('d',PREF_COASTLINE);
@@ -546,7 +568,7 @@ export function mountHistory(root: HTMLElement): void {
       }
       currentNames.append(curNameFrag);currentOkinawaNames.append(okiNameFrag);
       currentLabels.push(...labelNodes);
-      currentShapesReady=true;currentReady=true;currentRenderStage='ready';updateSlice();
+      currentShapesReady=true;currentReady=true;currentRenderStage='ready';labelsDirty=true;updateSlice();
     }catch(error){
       if(controller.signal.aborted||generation!==dataGeneration)return;
       currentFailed=true;
@@ -557,9 +579,10 @@ export function mountHistory(root: HTMLElement): void {
 
 	  async function loadOld(generation=dataGeneration):Promise<void>{
     try{
+      const noStore=Boolean(refreshSignal);
       const[data,borders]=await Promise.all([
-        fetchJson<AreaCollection>(dataUrl('history-data/provinces-1868-dissolved.geojson'),dataSignal()),
-        fetchJson<LineCollection>(dataUrl('history-data/provinces-1868-internal-borders.geojson'),dataSignal()),
+        fetchJson<AreaCollection>(dataUrl('history-data/provinces-1868-dissolved.geojson'),dataSignal(),noStore),
+        fetchJson<LineCollection>(dataUrl('history-data/provinces-1868-internal-borders.geojson'),dataSignal(),noStore),
       ]);
       if(!validCollection(data))throw new Error('Invalid Bakumatsu old-country GeoJSON');
       const unclassified=data.features.map(feature=>text(feature.properties?.kuni68)||text(feature.properties?.kuni)).filter(name=>!ROAD_BY_KUNI.has(name));
@@ -585,13 +608,13 @@ export function mountHistory(root: HTMLElement): void {
       oldShapes.append(shapeFrag);oldNames.append(nameFrag);
       cachedOldPaths=null;
       const network=svgElement<SVGPathElement>('path',{class:'hm-boundary-network hm-old-boundaries',d:borders.features.map(feature=>pathForLineGeometry(feature.geometry)).join(''),fill:'none','vector-effect':'non-scaling-stroke','aria-hidden':'true'});
-      oldBorders.append(network);oldReady=true;updateSlice();
+      oldBorders.append(network);oldReady=true;labelsDirty=true;updateSlice();
       if(focusPending&&selectedRoad)focusRoad(selectedRoad);
 	  }catch(error){
 	    if(!controller.signal.aborted&&generation===dataGeneration){oldFailed=true;focusPending=false;console.error('Historical map Bakumatsu data failed',error);updateSlice();}
     }
   }
-	  async function loadDomains(generation=dataGeneration):Promise<void>{domainLoading=true;try{const data=await fetchJson<AreaCollection>(dataUrl('history-data/domains-1868.geojson'),dataSignal());if(!validCollection(data))throw new Error('Invalid 1868 domains GeoJSON');if(controller.signal.aborted||generation!==dataGeneration)return;data.features.forEach((feature,index)=>{const wrapper=document.createElementNS(svgNS,'g');wrapper.innerHTML=featureMarkup(feature,index,'domain');const boundary=wrapper.querySelector<SVGPathElement>('.hm-domain-boundary');if(boundary){boundary.dataset.name=text(feature.properties?.name);domainShapes.append(boundary);}const label=wrapper.querySelector<SVGTextElement>('.hm-domain-label');if(label){label.dataset.slice='domain';domainNames.append(label);domainLabels.push(label);}});domainReady=true;updateSlice();}catch(error){if(!controller.signal.aborted&&generation===dataGeneration){domainToggle.checked=false;console.error('Historical map domains data failed',error);updateSlice();}}finally{if(generation===dataGeneration)domainLoading=false;}}
+	  async function loadDomains(generation=dataGeneration):Promise<void>{domainLoading=true;try{const data=await fetchJson<AreaCollection>(dataUrl('history-data/domains-1868.geojson'),dataSignal(),Boolean(refreshSignal));if(!validCollection(data))throw new Error('Invalid 1868 domains GeoJSON');if(controller.signal.aborted||generation!==dataGeneration)return;data.features.forEach((feature,index)=>{const wrapper=document.createElementNS(svgNS,'g');wrapper.innerHTML=featureMarkup(feature,index,'domain');const boundary=wrapper.querySelector<SVGPathElement>('.hm-domain-boundary');if(boundary){boundary.dataset.name=text(feature.properties?.name);domainShapes.append(boundary);}const label=wrapper.querySelector<SVGTextElement>('.hm-domain-label');if(label){label.dataset.slice='domain';domainNames.append(label);domainLabels.push(label);}});domainReady=true;labelsDirty=true;updateSlice();}catch(error){if(!controller.signal.aborted&&generation===dataGeneration){domainToggle.checked=false;console.error('Historical map domains data failed',error);updateSlice();}}finally{if(generation===dataGeneration)domainLoading=false;}}
 	  let currentPromise:Promise<void>|null=null;
 	  const ensureCurrent=():Promise<void>=>{
 	    if(currentReady||currentFailed)return Promise.resolve();
@@ -607,9 +630,10 @@ export function mountHistory(root: HTMLElement): void {
 	    const generation=dataGeneration;
 	    const task=(async()=>{
       try{
+        const noStore=Boolean(refreshSignal);
         const [data,borders]=await Promise.all([
-          fetchJson<AreaCollection>(dataUrl(`history-data/${slice.file}`),dataSignal()),
-          fetchJson<LineCollection>(dataUrl(`history-data/internal-borders-${slice.key}.geojson`),dataSignal()),
+          fetchJson<AreaCollection>(dataUrl(`history-data/${slice.file}`),dataSignal(),noStore),
+          fetchJson<LineCollection>(dataUrl(`history-data/internal-borders-${slice.key}.geojson`),dataSignal(),noStore),
         ]);
         if(controller.signal.aborted||generation!==dataGeneration)return;
         const expected=slice.key==='1868'?73:47;
@@ -634,6 +658,7 @@ export function mountHistory(root: HTMLElement): void {
         const borderGroup=svgElement<SVGGElement>('g',{class:'hm-static-borders','clip-path':'url(#hm-mainland-clip)','pointer-events':'none'});
         borderGroup.append(svgElement<SVGPathElement>('path',{class:'hm-boundary-network hm-slice-boundaries','d':borders.features.map(feature=>pathForLineGeometry(feature.geometry)).join(''),fill:'none','vector-effect':'non-scaling-stroke','aria-hidden':'true'}));
         group.insertBefore(borderGroup,names);
+        labelsDirty=true;
         updateSlice();
       }catch(error){
         if(!controller.signal.aborted&&generation===dataGeneration){
@@ -679,18 +704,18 @@ export function mountHistory(root: HTMLElement): void {
         staticLabels.clear();for(const[key,labels]of savedState.staticLabels)staticLabels.set(key,labels);
         roadBounds.clear();for(const[key,bounds]of savedState.roadBounds)roadBounds.set(key,bounds);
         oldReady=savedState.oldReady;oldFailed=savedState.oldFailed;domainReady=savedState.domainReady;domainLoading=savedState.domainLoading;currentReady=savedState.currentReady;currentShapesReady=savedState.currentShapesReady;currentFailed=savedState.currentFailed;currentRenderStage=savedState.currentRenderStage;
+        labelsDirty=true;lastLabelK=-1;lastLabelCount=-1;
       };
       // A manual refresh is also a recovery action. Abort any in-flight render
-      // even when the manifest is unchanged, then rebuild the selected view
-      // from fresh versioned requests instead of leaving stale SVG state alive.
+      // even when the manifest is unchanged, clear cached history/boundary entries,
+      // then rebuild the selected view from fresh no-store versioned requests.
       renderController.abort();
       renderController=new AbortController();
+      await clearHistoryCaches();
       setManifest(manifest);
 	      refreshToken=String(Date.now());dataGeneration++;currentPromise=null;
       oldShapes.replaceChildren();oldNames.replaceChildren();oldBorders.replaceChildren();oldLabels.length=0;roadBounds.clear();cachedOldPaths=null;
-      for(const [sliceKey,group] of staticGroups){group.querySelector('.hm-static-shapes')?.replaceChildren();group.querySelector('.hm-static-names')?.replaceChildren();group.querySelector('.hm-static-borders')?.remove();staticLabels.set(sliceKey,[]);}
-      domainShapes.replaceChildren();domainNames.replaceChildren();domainLabels.length=0;domainReady=false;domainLoading=false;
-      releaseCurrentVisuals();oldReady=false;oldFailed=false;currentFailed=false;staticSlicePromises.clear();
+      resetTransientLayers();oldReady=false;oldFailed=false;
       select(previousSelected);view=previousView;selectedRoad=previousRoad;updateSlice();
 	      const generation=dataGeneration,jobs:Promise<void>[]=[loadOld(generation)];
       if(key==='2019')jobs.push(ensureCurrent());
@@ -704,6 +729,7 @@ export function mountHistory(root: HTMLElement): void {
       domainToggle.checked=false;boundaryToggle.checked=true;labelToggle.checked=true;
       if(fullscreen.getAttribute('aria-pressed')==='true')fullscreen.click();
       unbindUserLocation();userLocationMarker.setAttribute('hidden','');userLocationButton.disabled=false;delete userLocationButton.dataset.locationState;userLocationButton.title='定位我目前位置';userLocationButton.setAttribute('aria-label','定位我目前位置');unbindUserLocation=bindUserLocation(userLocationButton,showUserLocation);
+      resetTransientLayers();
       select(0);viewport.setView({k:minK,cx:MAP_FRAME.width/2,cy:MAP_FRAME.height/2});updateSlice();
       try{window.sessionStorage.removeItem('hm-pending-year');}catch{}
       setDataStatus(`資料版本：${manifest.version.replace(/^sha256-/,'').slice(0,12)}…｜資料更新：${manifest.updatedAt}`);

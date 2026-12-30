@@ -586,6 +586,39 @@ describe('Japan historical map slices and five-capitals/seven-circuits overlay',
     expect(root.querySelector('.hm-data-status')?.textContent).toContain(newVersion.slice(7,19));
   });
 
+  it('purges transient 2019 layers and uses no-store fetches when refreshing from 2019',async()=>{
+    const fetch=vi.mocked(globalThis.fetch);
+    await vi.waitFor(()=>expect(root.querySelector('.hm-data-status')?.textContent).toContain('資料版本：'));
+    await vi.waitFor(()=>expect(root.querySelectorAll('.hm-old-boundary')).toHaveLength(68));
+    root.querySelector<HTMLButtonElement>('[data-year="2019"]')!.click();
+    await vi.waitFor(()=>{
+      expect(root.querySelectorAll('.hm-current-boundary')).toHaveLength(47);
+      expect(root.querySelectorAll('.hm-current-boundaries')).toHaveLength(1);
+      expect(root.querySelectorAll('.hm-current-label')).toHaveLength(47);
+      expect(root.querySelectorAll('.hm-coastline-okinawa')).toHaveLength(1);
+      expect(root.querySelectorAll('#hm-mainland-clip path')).toHaveLength(46);
+    });
+    fetch.mockClear();
+    root.querySelector<HTMLButtonElement>('.hm-refresh')!.click();
+    await vi.waitFor(()=>expect(root.querySelector('.hm-timeline-status')?.textContent).toContain('已清除暫存'));
+    const refreshCalls=fetch.mock.calls.filter(([input])=>String(input).includes('history-data/'));
+    expect(refreshCalls.length).toBeGreaterThan(0);
+    expect(refreshCalls.every(([,init])=>init?.cache==='no-store')).toBe(true);
+    expect(root.querySelector('[data-year="bakumatsu"]')?.getAttribute('aria-pressed')).toBe('true');
+    expect(root.querySelectorAll('.hm-old-boundary')).toHaveLength(68);
+    expect(root.querySelectorAll('.hm-current-boundary')).toHaveLength(0);
+    expect(root.querySelectorAll('.hm-current-boundaries')).toHaveLength(0);
+    expect(root.querySelectorAll('.hm-current-label')).toHaveLength(0);
+    expect(root.querySelectorAll('.hm-coastline-okinawa')).toHaveLength(0);
+    expect(root.querySelectorAll('#hm-mainland-clip path')).toHaveLength(1);
+    root.querySelector<HTMLButtonElement>('[data-year="2019"]')!.click();
+    await vi.waitFor(()=>{
+      expect(root.querySelectorAll('.hm-current-boundary')).toHaveLength(47);
+      expect(root.querySelectorAll('.hm-current-boundaries')).toHaveLength(1);
+      expect(root.querySelectorAll('.hm-current-label')).toHaveLength(47);
+    });
+  });
+
   it('shows a direct load-failure state without blocking the page',async()=>{
     const fetch=vi.mocked(globalThis.fetch);fetch.mockRejectedValue(new Error('offline'));
     root.innerHTML='';mountHistory(root);
