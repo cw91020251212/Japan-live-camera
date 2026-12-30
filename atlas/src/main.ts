@@ -17,6 +17,7 @@ import './map-zoom-controls.css';
 import './journal-shell.css';
 import './site-back.css';
 import './map-control-standard.css';
+import './ui-polish.css';
 import {bindSiteShare,homepageShareUrl,registerShareCameraIds,registerShareHeritageSites,shareButtonMarkup,shareHomeButtonMarkup} from './share-site';
 import {clearMapResume,getGalleryPreferences} from './memory';
 import {bindMemoryControls} from './memory-controls';
