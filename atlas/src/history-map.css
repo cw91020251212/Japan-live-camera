@@ -101,12 +101,12 @@
 .hm-prefecture:focus-visible .hm-pref-shape{stroke:#a95919;stroke-width:2.5px;vector-effect:non-scaling-stroke;filter:brightness(.96)}
 
 /* Desktop windows with ordinary laptop widths need readable year controls.
-   Seven equal columns make the labels too narrow and the map frame clips them. */
+   Keep `.hm-timeline` docked below `.hm-road-key` (`map-layout.css` sets the
+   frame to auto-height so neither bar clips or jumps above the map). */
 @media(min-width:641px) and (max-width:1100px){
   .hm-year-buttons{grid-template-columns:repeat(4,minmax(0,1fr));}
   .hm-year-buttons button strong{font-size:.72rem;}
   .hm-year-buttons button span{font-size:.62rem;}
-  .hm-map-frame:has(.hm-timeline.is-roads) .hm-timeline{order:-1;}
 }
 
 /* Keep 五畿七道 legend and year controls unclipped in fullscreen and short landscape viewports. */

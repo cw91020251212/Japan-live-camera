@@ -85,7 +85,7 @@ describe('Japan historical map slices and five-capitals/seven-circuits overlay',
     const css=readFileSync('src/history-map.css','utf8');
     expect(css).toContain('@media(min-width:641px) and (max-width:1100px)');
     expect(css).toContain('.hm-year-buttons{grid-template-columns:repeat(4,minmax(0,1fr));}');
-    expect(css).toContain('.hm-map-frame:has(.hm-timeline.is-roads) .hm-timeline{order:-1;}');
+    expect(css).not.toContain('.hm-map-frame:has(.hm-timeline.is-roads) .hm-timeline{order:-1;}');
     const layoutCss=readFileSync('src/map-layout.css','utf8');
     expect(layoutCss).toMatch(/@media \(min-width:761px\)[\s\S]*\.hm-map-frame:not\(\.is-fullscreen\)\s*\{\s*height:auto!important;\s*min-height:0!important;\s*max-height:none!important;/);
   });
