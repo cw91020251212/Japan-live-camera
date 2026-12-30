@@ -110,6 +110,16 @@
 }
 
 /* Home header trigger buttons (desktop 選單 & mobile 字級 / 分享 / 選單) */
+.site-header.home-site-header nav .share-home-trigger {
+  justify-content: flex-start;
+}
+/* Align Aa 字體大小 on row 1 at 769-1250px (and XL reading size), matching share-site.css grid-template-areas. */
+@media (min-width: 769px) and (max-width: 1250px) {
+  .site-header.map-site-header .reading-trigger { grid-area: size; }
+}
+@media (min-width: 769px) {
+  :root[data-reading-size='xl'] .site-header.map-site-header .reading-trigger { grid-area: size; }
+}
 .site-header.home-site-header .home-menu-trigger,
 .site-header.home-site-header > .header-inner > :is(.reading-trigger, .share-trigger) {
   background: #fffdf8;
@@ -332,8 +342,10 @@
 }
 
 /* ── Interactive Maps: Castles Zoom Fix + Frosted Controls & Cards ──────────── */
-/* Push Castles Leaflet zoom controls below the shared top-left refresh button. */
-.castle-map-frame .leaflet-top.leaflet-left .leaflet-control-zoom {
+/* Push Castles & LIVE CAM Leaflet zoom controls below the shared top-left refresh button.
+ * Onsen (.on-map-frame) already offsets .leaflet-top.leaflet-left by top: 54px. */
+.castle-map-frame .leaflet-top.leaflet-left .leaflet-control-zoom,
+.ma-map-stage:not(.on-map-frame) .leaflet-top.leaflet-left .leaflet-control-zoom {
   margin-top: 52px !important;
 }
 
@@ -430,6 +442,16 @@
   background: radial-gradient(circle at 32% 28%, #fffaf2 0%, #f5e6d6 70%, #ebd3be 100%);
   border: 1.5px solid #c99a7d;
   box-shadow: inset 0 0 0 3px rgba(255, 250, 242, 0.72), 0 4px 12px rgb(164 74 50 / 16%);
+}
+@media (max-width: 760px) {
+  .mt-count,
+  .on-count {
+    box-shadow: inset 0 0 0 2px rgba(255, 250, 242, 0.72), 0 3px 10px rgb(164 74 50 / 16%);
+  }
+  .on-count strong {
+    line-height: 1.05;
+    margin-top: 2px;
+  }
 }
 .on-tab {
   transition: background-color var(--ui-ease), color var(--ui-ease), border-color var(--ui-ease);
