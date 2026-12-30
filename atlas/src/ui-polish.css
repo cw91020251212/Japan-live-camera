@@ -256,6 +256,16 @@
   border-radius: 8px;
   transition: background-color var(--ui-ease), color var(--ui-ease);
 }
+main.home-main .home-feature-links {
+  display: block;
+}
+main.home-main .home-feature-links a {
+  box-shadow: var(--ui-shadow-sm);
+  transition: background-color var(--ui-ease), border-color var(--ui-ease), color var(--ui-ease), transform var(--ui-ease);
+}
+main.home-main .home-feature-links a:hover {
+  transform: translateY(-1px);
+}
 
 /* ── Prefecture Detail Page ─────────────────────────────────────────────────── */
 .pf-page .pf-shortcuts {
@@ -575,6 +585,7 @@
   .site-header :is(a, button, summary),
   .site-history-back-button,
   .home-main :is(a, button, select, summary, li, .spot-search),
+  main.home-main .home-feature-links a,
   .pf-page .pf-jump,
   .hm-year-buttons button,
   .hm-road-key-item,

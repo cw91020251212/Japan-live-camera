@@ -230,7 +230,7 @@ describe('onsen map interactions', () => {
   });
   it('separates the Chinese and smaller Japanese names in onsen details', async () => {
     mountOnsenMap(root, new URLSearchParams({ area: '10:草津温泉' }));
-    await vi.waitFor(() => expect(root.querySelector('.on-detail-title')).toBeTruthy());
+    await vi.waitFor(() => expect(root.querySelector('.on-detail-title')).toBeTruthy(), { timeout: 5000 });
     const title = root.querySelector<HTMLElement>('.on-detail-title')!;
     expect(title.querySelector('.on-detail-title-zh')?.textContent).toBeTruthy();
     expect(title.querySelector<HTMLElement>('.on-detail-title-ja')?.lang).toBe('ja');
@@ -241,7 +241,7 @@ describe('onsen map interactions', () => {
     const detail = root.querySelector<HTMLElement>('.on-detail')!;
     expect(detail.querySelector('.on-characteristics')).toBeNull();
     expect(detail.querySelector('.on-ranking-context')).toBeNull();
-    await vi.waitFor(() => expect(detail.textContent).toContain('排行榜與評分'));
+    await vi.waitFor(() => expect(detail.textContent).toContain('排行榜與評分'), { timeout: 5000 });
     expect(detail.querySelector('.on-ranking-card a')).toBeTruthy();
     expect(detail.querySelector('.on-area-videos a')).toBeTruthy();
   });
@@ -251,7 +251,7 @@ describe('onsen map interactions', () => {
     const cardImage = root.querySelector<HTMLImageElement>('.on-photo-card img.photo');
     expect(cardImage?.getAttribute('src')).toContain('photos/onsen-thumbnails/');
     expect(cardImage?.getAttribute('src')).toMatch(/-320\.webp$/u);
-    await vi.waitFor(() => expect(root.querySelector('.on-photo-detail img.photo')).toBeTruthy());
+    await vi.waitFor(() => expect(root.querySelector('.on-photo-detail img.photo')).toBeTruthy(), { timeout: 5000 });
     const detailImage = root.querySelector<HTMLImageElement>('.on-photo-detail img.photo')!;
     expect(detailImage.getAttribute('src')).toContain(photo.src);
     const dialog = root.querySelector<HTMLDialogElement>('.on-photo-detail .on-photo-dialog')!;

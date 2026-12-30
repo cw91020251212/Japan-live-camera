@@ -76,7 +76,7 @@ describe('日本百名山清單選峰',()=>{
     expect(state.mapOptions).toMatchObject({scrollWheelZoom:true,minZoom:3,maxZoom:17,zoomControl:true,zoomSnap:0.25,zoomDelta:0.25});
     expect(state.tileLayers.find(layer=>layer.url.includes('/std/'))).toMatchObject({
       url:'https://cyberjapandata.gsi.go.jp/xyz/std/{z}/{x}/{y}.png',
-      options:{pane:'mt-base-pane',minZoom:3,minNativeZoom:4,maxZoom:4,maxNativeZoom:4},
+      options:{pane:'mt-base-pane',minZoom:3,minNativeZoom:4,maxZoom:5,maxNativeZoom:4},
     });
     expect(state.tileLayers.find(layer=>layer.url.includes('/relief/'))?.options).toMatchObject({pane:'mt-relief-pane',minZoom:5,minNativeZoom:5,maxZoom:17,maxNativeZoom:15});
     expect(state.map.fitBounds).toHaveBeenCalledWith(expect.anything(),expect.objectContaining({maxZoom:5,animate:false}));

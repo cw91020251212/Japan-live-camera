@@ -127,7 +127,7 @@ export function mountJapaneseMountains(root:HTMLElement,params:URLSearchParams,d
   map.createPane('mt-shade-pane');map.getPane('mt-shade-pane')!.style.zIndex='205';
   map.createPane('mt-contour-pane');map.getPane('mt-contour-pane')!.style.zIndex='210';
   const originalLayers=[
-    L.tileLayer('https://cyberjapandata.gsi.go.jp/xyz/std/{z}/{x}/{y}.png',{pane:'mt-base-pane',minZoom:3,minNativeZoom:4,maxZoom:4,maxNativeZoom:4,updateWhenZooming:false,keepBuffer:1,attribution:gsiAttribution}),
+    L.tileLayer('https://cyberjapandata.gsi.go.jp/xyz/std/{z}/{x}/{y}.png',{pane:'mt-base-pane',minZoom:3,minNativeZoom:4,maxZoom:5,maxNativeZoom:4,updateWhenZooming:false,keepBuffer:1,attribution:gsiAttribution}),
     // GSI relief/shade tiles are not complete at the low overview zooms used
     // on phones. Showing them below their native coverage leaves rectangular
     // ocean patches while neighbouring tiles are still on the standard map.
