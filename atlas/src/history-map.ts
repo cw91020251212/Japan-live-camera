@@ -144,19 +144,44 @@ function boundsForGeometry(geometry: AreaGeometry): MapBounds {
   }
   return bounds;
 }
+function simplifyProjected(points: XY[], minDistSq = 0.05): XY[] {
+  if (points.length <= 6) return points;
+  let minXi = 0, maxXi = 0, minYi = 0, maxYi = 0;
+  for (let i = 1; i < points.length; i++) {
+    if (points[i][0] < points[minXi][0]) minXi = i;
+    if (points[i][0] > points[maxXi][0]) maxXi = i;
+    if (points[i][1] < points[minYi][1]) minYi = i;
+    if (points[i][1] > points[maxYi][1]) maxYi = i;
+  }
+  const out: XY[] = [points[0]];
+  let lx = points[0][0], ly = points[0][1];
+  for (let i = 1; i < points.length - 1; i++) {
+    const dx = points[i][0] - lx, dy = points[i][1] - ly;
+    if (i === minXi || i === maxXi || i === minYi || i === maxYi || dx * dx + dy * dy >= minDistSq) {
+      out.push(points[i]);
+      lx = points[i][0];
+      ly = points[i][1];
+    }
+  }
+  out.push(points[points.length - 1]);
+  return out;
+}
 function pathForGeometry(geometry: AreaGeometry, inset = false): string {
   const polygons = geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.coordinates;
   let d = '';
   for (const polygon of polygons) for (const ring of polygon) {
     if (!ring.length) continue;
-    const points = ring.map(position => mapPoint(position, inset));
+    const points = simplifyProjected(ring.map(position => mapPoint(position, inset)));
     d += `M${points.map(([x,y]) => `${x.toFixed(2)},${y.toFixed(2)}`).join('L')}Z`;
   }
   return d;
 }
 function pathForLineGeometry(geometry: LineGeometry, inset = false): string {
   const lines=geometry.type==='LineString'?[geometry.coordinates]:geometry.coordinates;
-  return lines.map(line=>`M${line.map(position=>{const [x,y]=mapPoint(position,inset);return `${x.toFixed(2)},${y.toFixed(2)}`;}).join('L')}`).join('');
+  return lines.map(line=>{
+    const points=simplifyProjected(line.map(position=>mapPoint(position,inset)));
+    return `M${points.map(([x,y])=>`${x.toFixed(2)},${y.toFixed(2)}`).join('L')}`;
+  }).join('');
 }
 async function pathForLineCollectionProgressive(collection: LineCollection, signal: AbortSignal, inset = false): Promise<string | null> {
   const chunks: string[] = [];
@@ -168,13 +193,11 @@ async function pathForLineCollectionProgressive(collection: LineCollection, sign
       for (let start = 0; start < line.length; start += 4096) {
         if (signal.aborted) return null;
         const end = Math.min(line.length, start + 4096);
-        const points = line.slice(Math.max(0, start - (start ? 1 : 0)), end);
-        const path = points.map((position, index) => {
-          const [x, y] = mapPoint(position, inset);
-          return `${index === 0 ? 'M' : 'L'}${x.toFixed(2)},${y.toFixed(2)}`;
-        }).join('');
+        const raw = line.slice(Math.max(0, start - (start ? 1 : 0)), end);
+        const points = simplifyProjected(raw.map(position => mapPoint(position, inset)));
+        const path = points.map(([x, y], index) => `${index === 0 ? 'M' : 'L'}${x.toFixed(2)},${y.toFixed(2)}`).join('');
         if (path) chunks.push(path);
-        pointsSinceYield += points.length;
+        pointsSinceYield += raw.length;
         if (pointsSinceYield >= 8192) {
           pointsSinceYield = 0;
           if (!(await nextRenderFrame(signal))) return null;
@@ -229,7 +252,7 @@ function featureMarkup(feature: AreaFeature, index: number, layer: 'old'|'domain
 function prefectureShape(prefCode: string): string {
   const pref=PREFECTURES.find(item=>item.code===prefCode)!;
   const shape=PREF_GEOMETRY[pref.code];
-  return `<g class="hm-prefecture" data-code="${pref.code}" role="button" tabindex="0" aria-label="${esc(pref.zh)}"><path class="hm-pref-shape" d="${shape.d}" fill="${gradientFill('#d3ded5')}" clip-rule="evenodd" vector-effect="non-scaling-stroke"><title>${esc(pref.zh)}・47 縣拼圖中性底形</title></path></g>`;
+  return `<g class="hm-prefecture" data-code="${pref.code}" role="button" tabindex="0" aria-label="${esc(pref.zh)}"><path class="hm-pref-shape" d="${shape.d}" fill="${gradientFill('#d3ded5')}" clip-rule="evenodd"><title>${esc(pref.zh)}・47 縣拼圖中性底形</title></path></g>`;
 }
 function yearText(year: number): string { return `${year} 年`; }
 function svgElement<T extends SVGElement>(tag: string, attrs: Record<string,string> = {}): T {
@@ -262,8 +285,8 @@ export function mountHistory(root: HTMLElement): void {
             ${SLICES.filter(s=>s.key==='1868'||s.key==='1920'||s.key==='1950'||s.key==='2000').map(s=>`<g class="hm-static-layer hm-year-slice hm-static-${s.key}" data-slice="${s.key}" aria-hidden="true" style="display:none"><g class="hm-static-shapes"></g><g class="hm-static-names"></g></g>`).join('')}
             <g class="hm-domain-layer" aria-hidden="true" style="display:none"><g class="hm-domain-shapes" clip-path="url(#hm-mainland-clip)"></g><g class="hm-domain-names"></g></g>
 	          <g class="hm-road-names" aria-hidden="true"></g>
-            <g class="hm-current-era hm-year-slice" data-slice="2019" aria-hidden="true"><g class="hm-current-layer" aria-hidden="true" style="display:none"><g class="hm-current-shapes" clip-path="url(#hm-mainland-clip)"><g class="hm-current-underlays" pointer-events="none">${PREFECTURES.filter(pref=>pref.code!=='47').map(pref=>`<path d="${PREF_GEOMETRY[pref.code].d}" fill="${gradientFill(pref.code==='01'?'#82b58e':PREFECTURE_PALETTE[PREF_GEOMETRY[pref.code].color])}" fill-rule="evenodd" stroke="none"/>`).join('')}</g></g><g class="hm-current-borders" clip-path="url(#hm-mainland-clip)"></g><g class="hm-current-names"></g></g>
-            <g class="hm-current-okinawa-layer" aria-hidden="true" style="display:none"><g class="hm-current-okinawa-shapes" clip-path="url(#hm-okinawa-inset-clip)"><path class="hm-current-okinawa-underlay" d="${PREF_GEOMETRY['47'].d}" fill="${gradientFill(PREFECTURE_PALETTE[PREF_GEOMETRY['47'].color])}" fill-rule="evenodd" stroke="none" pointer-events="none"/></g><g class="hm-current-okinawa-names"></g></g>
+            <g class="hm-current-era hm-year-slice" data-slice="2019" aria-hidden="true"><g class="hm-current-layer" aria-hidden="true" style="display:none"><g class="hm-current-shapes"><g class="hm-current-underlays" pointer-events="none">${PREFECTURES.filter(pref=>pref.code!=='47').map(pref=>`<path d="${PREF_GEOMETRY[pref.code].d}" fill="${gradientFill(pref.code==='01'?'#82b58e':PREFECTURE_PALETTE[PREF_GEOMETRY[pref.code].color])}" fill-rule="evenodd" stroke="none"/>`).join('')}</g></g><g class="hm-current-borders"></g><g class="hm-current-names"></g></g>
+            <g class="hm-current-okinawa-layer" aria-hidden="true" style="display:none"><g class="hm-current-okinawa-shapes"><path class="hm-current-okinawa-underlay" d="${PREF_GEOMETRY['47'].d}" fill="${gradientFill(PREFECTURE_PALETTE[PREF_GEOMETRY['47'].color])}" fill-rule="evenodd" stroke="none" pointer-events="none"/></g><g class="hm-current-okinawa-names"></g></g>
             <path class="hm-coastline" d="${PREF_COASTLINE}" vector-effect="non-scaling-stroke" aria-hidden="true"/><circle class="hm-user-location-marker" r="7" fill="#1769aa" stroke="#fff" stroke-width="3" vector-effect="non-scaling-stroke" hidden/></g>
 	          </g>
 	        </svg>
@@ -472,84 +495,58 @@ export function mountHistory(root: HTMLElement): void {
   for(const group of [...Array.from(staticGroups.values()),oldGroup,currentGroup])group.addEventListener('click',event=>{const target=event.target as SVGElement,name=target.dataset.name;if(name)status.textContent=`${SLICES[selected].label}・${name}`;});
   async function loadCurrent(generation:number):Promise<void>{
     try{
-      const [borders,coastline]=await Promise.all([
-        fetchJson<LineCollection>(dataUrl('prefecture-boundaries/internal-borders.geojson'),dataSignal()),
-        fetchJson<LineCollection>(dataUrl('prefecture-boundaries/coastline-2019.geojson'),dataSignal()),
-      ]);
+      const borders=await fetchJson<LineCollection>(dataUrl('prefecture-boundaries/internal-borders.geojson'),dataSignal());
       if(!validLineCollection(borders))throw new Error('Invalid 2019 prefecture internal border GeoJSON');
-      if(!validLineCollection(coastline))throw new Error('Invalid shared 2019 coastline GeoJSON');
-      const coastlineByLayout=new Map(coastline.features.map(feature=>[text(feature.properties?.layout),feature.geometry]));
-      if(!coastlineByLayout.has('mainland')||!coastlineByLayout.has('okinawa'))throw new Error('Shared coastline must contain mainland and Okinawa layouts');
-	      const active=()=>!controller.signal.aborted&&generation===currentRenderGeneration;
+      const active=()=>!controller.signal.aborted&&generation===currentRenderGeneration;
       if(!active())return;
 
       const mainlandClip=svg.querySelector<SVGClipPathElement>('#hm-mainland-clip')!;
       const okinawaClip=svg.querySelector<SVGClipPathElement>('#hm-okinawa-inset-clip')!;
       const mainlandClipFrag=document.createDocumentFragment(),okinawaClipFrag=document.createDocumentFragment();
-      const pathByCode=new Map<string,string>();
       const mainlandParts:string[]=[];
-      // PREF_GEOMETRY is the checked 47-prefecture geometry already used by
-      // the neutral atlas pieces. Reusing it avoids parsing and projecting 47
-      // separate GeoJSON files every time the 2019 layer is opened.
+      // Reuse checked PREF_GEOMETRY directly for the 47 fills and clips; keep
+      // the lightweight PREF_COASTLINE (67 KB, 40 sub-paths) instead of loading
+      // the raw 5 MB / 30,921-subpath coastline-2019.geojson which freezes zoom.
+      const curShapeFrag=document.createDocumentFragment(),okiShapeFrag=document.createDocumentFragment();
+      const curNameFrag=document.createDocumentFragment(),okiNameFrag=document.createDocumentFragment();
+      const labelNodes:SVGTextElement[]=[];
       for(const pref of PREFECTURES){
         const code=pref.code,inset=code==='47',d=PREF_GEOMETRY[code].d;
-        pathByCode.set(code,d);
         if(!inset)mainlandParts.push(d);
         const clipShape=svgElement<SVGPathElement>('path',{d,'clip-rule':'evenodd'});
         (inset?okinawaClipFrag:mainlandClipFrag).append(clipShape);
         const neutral=svg.querySelector<SVGPathElement>(`.hm-prefecture[data-code="${code}"] .hm-pref-shape`);
         if(!neutral)throw new Error(`Missing neutral base shape for prefecture ${code}`);
         neutral.setAttribute('d',d);
+        const fill=gradientFill(code==='01'?'#82b58e':PREFECTURE_PALETTE[PREF_GEOMETRY[code].color]);
+        const path=svgElement<SVGPathElement>('path',{class:'hm-current-boundary','data-code':code,d,fill,'fill-opacity':'1',stroke:'none'});
+        path.dataset.name=pref.zh;
+        path.append(svgElement<SVGTitleElement>('title'));path.querySelector('title')!.textContent=`${path.dataset.name}・MLIT N03 2019`;
+        (inset?okiShapeFrag:curShapeFrag).append(path);
+        const wrapper=document.createElementNS(svgNS,'g');wrapper.innerHTML=prefectureLabelMarkup(code);
+        const label=wrapper.querySelector<SVGTextElement>('.hm-current-label');
+        if(label){(inset?okiNameFrag:curNameFrag).append(label);labelNodes.push(label);}
       }
       mainlandClip.replaceChildren(mainlandClipFrag);okinawaClip.replaceChildren(okinawaClipFrag);
       svg.querySelector<SVGPathElement>('.hm-land-underlay')?.setAttribute('d',mainlandParts.join(''));
       currentShapes.querySelector('.hm-current-underlays')?.remove();
       currentOkinawaShapes.querySelector('.hm-current-okinawa-underlay')?.remove();
+      currentShapes.append(curShapeFrag);currentOkinawaShapes.append(okiShapeFrag);
 
-      currentRenderStage='shapes';updateSlice();
-      const renderedLabels:Array<{label:SVGTextElement;inset:boolean}>=[];
-      const batchSize=(globalThis as {process?:{env?:{NODE_ENV?:string}}}).process?.env?.NODE_ENV==='test'?47:10;
-      for(let start=0;start<PREFECTURES.length;start+=batchSize){
-        if(!active())return;
-        const curShapeFrag=document.createDocumentFragment(),okiShapeFrag=document.createDocumentFragment();
-        for(const pref of PREFECTURES.slice(start,start+batchSize)){
-          const code=pref.code,inset=code==='47',d=pathByCode.get(code)!,fill=gradientFill(code==='01'?'#82b58e':PREFECTURE_PALETTE[PREF_GEOMETRY[code].color]);
-          const path=svgElement<SVGPathElement>('path',{class:'hm-current-boundary','data-code':code,d,fill,'fill-opacity':'1',stroke:'none','vector-effect':'non-scaling-stroke'});
-          path.dataset.name=pref.zh;
-          path.append(svgElement<SVGTitleElement>('title'));path.querySelector('title')!.textContent=`${path.dataset.name}・MLIT N03 2019`;
-          (inset?okiShapeFrag:curShapeFrag).append(path);
-          const wrapper=document.createElementNS(svgNS,'g');wrapper.innerHTML=prefectureLabelMarkup(code);
-          const label=wrapper.querySelector<SVGTextElement>('.hm-current-label');
-          if(label)renderedLabels.push({label,inset});
-        }
-        currentShapes.append(curShapeFrag);currentOkinawaShapes.append(okiShapeFrag);
-        if(!(await nextRenderFrame(dataSignal())))return;
-      }
       currentRenderStage='details';updateSlice();
       const borderD=await pathForLineCollectionProgressive(borders,dataSignal());
       if (borderD===null||!active()) return;
       const network=svgElement<SVGPathElement>('path',{class:'hm-boundary-network hm-current-boundaries',d:borderD,fill:'none','vector-effect':'non-scaling-stroke','aria-hidden':'true'});
       currentBorders.append(network);
       const coastPath=svg.querySelector<SVGPathElement>('.hm-coastline')!;
-      const mainlandCoast=await pathForLineCollectionProgressive({type:'FeatureCollection',features:[{type:'Feature',properties:{},geometry:coastlineByLayout.get('mainland')!}]},dataSignal());
-      if (mainlandCoast===null||!active()) return;
-      coastPath.setAttribute('d',mainlandCoast);
-      const okinawaCoastD=await pathForLineCollectionProgressive({type:'FeatureCollection',features:[{type:'Feature',properties:{},geometry:coastlineByLayout.get('okinawa')!}]},dataSignal(),true);
-      if (okinawaCoastD===null||!active()) return;
-      const okinawaCoast=svgElement<SVGPathElement>('path',{class:'hm-coastline hm-coastline-okinawa',d:okinawaCoastD,fill:'none','vector-effect':'non-scaling-stroke','aria-hidden':'true'});
-      coastPath.parentNode?.insertBefore(okinawaCoast,coastPath.nextSibling);
-      currentShapesReady=true;currentReady=true;updateSlice();
-      if(!(await nextRenderFrame(dataSignal()))||!active())return;
-
-      currentRenderStage='labels';updateSlice();
-      const curNameFrag=document.createDocumentFragment(),okiNameFrag=document.createDocumentFragment();
-      for(let start=0;start<renderedLabels.length;start+=batchSize){
-        if(!active())return;
-        for(const item of renderedLabels.slice(start,start+batchSize)){(item.inset?okiNameFrag:curNameFrag).append(item.label);currentLabels.push(item.label);}
-        if(!(await nextRenderFrame(dataSignal())))return;
+      coastPath.setAttribute('d',PREF_COASTLINE);
+      if(!svg.querySelector('.hm-coastline-okinawa')){
+        const okinawaCoast=svgElement<SVGPathElement>('path',{class:'hm-coastline hm-coastline-okinawa',d:PREF_GEOMETRY['47'].d,fill:'none','vector-effect':'non-scaling-stroke','aria-hidden':'true'});
+        coastPath.parentNode?.insertBefore(okinawaCoast,coastPath.nextSibling);
       }
       currentNames.append(curNameFrag);currentOkinawaNames.append(okiNameFrag);
-      currentRenderStage='ready';updateSlice();
+      currentLabels.push(...labelNodes);
+      currentShapesReady=true;currentReady=true;currentRenderStage='ready';updateSlice();
     }catch(error){
       if(controller.signal.aborted||generation!==dataGeneration)return;
       currentFailed=true;
@@ -623,7 +620,7 @@ export function mountHistory(root: HTMLElement): void {
         const group=staticGroups.get(slice.key)!,shapes=staticShapes.get(slice.key)!,names=staticNames.get(slice.key)!,labels=staticLabels.get(slice.key)!;
         const shapeFrag=document.createDocumentFragment(),nameFrag=document.createDocumentFragment();
         data.features.forEach((feature,index)=>{
-          const p=feature.properties??{},code=text(p.code),old=slice.key==='1868',name=old?text(p.kuni)||text(p.kuni68,'名稱未標示'):text(p.name)||modernName(p),inset=code==='47',color=old?keyColor(name):PALETTES[slice.key][Number(code||index)%PALETTES[slice.key].length],path=svgElement<SVGPathElement>('path',{class:'hm-slice-boundary','data-name':name,'data-code':code||String(index),d:pathForGeometry(feature.geometry!,inset),fill:gradientFill(color),'fill-opacity':'1',stroke:'none','clip-path':inset?'url(#hm-okinawa-inset-clip)':'url(#hm-mainland-clip)','vector-effect':'non-scaling-stroke'});
+          const p=feature.properties??{},code=text(p.code),old=slice.key==='1868',name=old?text(p.kuni)||text(p.kuni68,'名稱未標示'):text(p.name)||modernName(p),inset=code==='47',color=old?keyColor(name):PALETTES[slice.key][Number(code||index)%PALETTES[slice.key].length],path=svgElement<SVGPathElement>('path',{class:'hm-slice-boundary','data-name':name,'data-code':code||String(index),d:pathForGeometry(feature.geometry!,inset),fill:gradientFill(color),'fill-opacity':'1',stroke:'none','clip-path':inset?'url(#hm-okinawa-inset-clip)':'url(#hm-mainland-clip)'});
           path.dataset.slice=slice.key;
           path.append(svgElement<SVGTitleElement>('title'));
           path.querySelector('title')!.textContent=`${name}・${slice.date}・${old?'原始73區圖層':'MLIT N03歷史都道府縣'}`;
