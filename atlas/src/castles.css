@@ -514,3 +514,4 @@
   text-align: center;
 }
 body.castle-image-open { overflow: hidden !important; overscroll-behavior: none; }
+.castle-card:not(.is-castle-detail-active) { content-visibility: auto; contain-intrinsic-size: auto 640px; }

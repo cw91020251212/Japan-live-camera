@@ -108,16 +108,21 @@ export function mountSharedBasemapControl(
         return {element, anchor: L.latLng(anchor[1], anchor[0])};
       }).filter((item): item is {element: HTMLSpanElement; anchor: L.LatLng} => item !== null);
   };
+  let moving = false;
+  const onMoveStart = () => { moving = true; prefectureNameHost.hidden = true; };
   const refreshPrefectureNames = () => {
+    moving = false;
     const visible = mode === 'prefectures' && map.getZoom() >= 6;
     prefectureNameHost.hidden = !visible || !prefectureNamesPane;
     if (!visible) return;
     for (const item of prefectureNameElements) {
       const point = map.latLngToLayerPoint(item.anchor);
-      item.element.style.left = `${point.x}px`;
-      item.element.style.top = `${point.y}px`;
+      const left = `${point.x}px`, top = `${point.y}px`;
+      if (item.element.style.left !== left) item.element.style.left = left;
+      if (item.element.style.top !== top) item.element.style.top = top;
     }
   };
+  map.on('movestart zoomstart', onMoveStart);
   map.on('moveend zoomend resize', refreshPrefectureNames);
   let openFreeMap: OpenFreeMapBasemap | null = null;
   let opening = false;
@@ -211,6 +216,7 @@ export function mountSharedBasemapControl(
       removeStreet();
       removePrefectures();
       removeOriginal();
+      map.off?.('movestart zoomstart', onMoveStart);
       map.off?.('moveend zoomend resize', refreshPrefectureNames);
       prefectureNameHost.remove();
       streetLayer = null;

@@ -13,6 +13,7 @@ import {bindMapOverlayDismissal} from './map-overlay-dismissal';
 import {fitJapanOverview} from './japan-map-standards';
 import {createMountLifecycle} from './mount-lifecycle';
 import {googleMapsStreetViewUrl} from './place-locations-ui';
+import {measureMarkerAndLabel,primeLabelSizes,type LabelSizeCache} from './map-label-measure';
 import './heritage.css';
 import './heritage-fullscreen.css';
 
@@ -75,11 +76,17 @@ export function mountHeritage(root:HTMLElement,params:URLSearchParams,data:Herit
   const basemap=mountSharedBasemapControl(map,get<HTMLElement>('.wh-basemap-host'),{compact:true});
   const markerLayer=L.layerGroup().addTo(map);
   const markers=new Map<string,L.Marker>();
+  const listButtonsBySite=new Map<string,HTMLButtonElement[]>();
   const key=(site:HeritageSite,place:HeritagePlace)=>`${site.id}:${site.places.indexOf(place)}`;
   const markerKey=(site:HeritageSite,place:HeritagePlace)=>place.markerId??key(site,place);
   const markerNumbers=new Map<string,string>();
   let labelFrame=0;
   let activePlaceLabels:HTMLElement[]=[];
+  let labelSizeCache:LabelSizeCache=new WeakMap();
+  let activeMarker:L.Marker|undefined;
+  let activeListButtons:HTMLButtonElement[]=[];
+  const onReadingChange=()=>{labelSizeCache=new WeakMap();refreshPlaceLabels();};
+  window.addEventListener('atlas-reading-change',onReadingChange);
   data.sites.forEach((site,siteIndex)=>site.places.forEach((place,placeIndex)=>{
     markerNumbers.set(key(site,place),`${siteIndex+1}-${placeIndex+1}`);
   }));
@@ -93,14 +100,25 @@ export function mountHeritage(root:HTMLElement,params:URLSearchParams,data:Herit
     history.replaceState(history.state,'',url);
   }
   function paintSelection(){
-    list.querySelectorAll<HTMLButtonElement>('[data-site]').forEach(button=>{
-      const active=button.dataset.site===selected?.id && (!button.dataset.place || button.dataset.place===String(selected?.places.indexOf(selectedPlace!)));
-      button.setAttribute('aria-pressed',String(active));
-    });
+    for(const button of activeListButtons)button.setAttribute('aria-pressed','false');
+    const nextButtons:HTMLButtonElement[]=[];
+    if(selected){
+      const placeIndex=selectedPlace?String(selected.places.indexOf(selectedPlace)):'';
+      for(const button of listButtonsBySite.get(selected.id)??[]){
+        const active=!button.dataset.place||button.dataset.place===placeIndex;
+        if(active){button.setAttribute('aria-pressed','true');nextButtons.push(button);}
+      }
+    }
+    activeListButtons=nextButtons;
     const selectedMarker=selected&&selectedPlace?markers.get(key(selected,selectedPlace)):undefined;
-    for(const [id,marker] of markers){
-      const active=!!selectedMarker&&marker===selectedMarker;
-      marker.getElement()?.classList.toggle('is-selected',active);marker.setZIndexOffset(active?1000:0);
+    if(activeMarker&&activeMarker!==selectedMarker){
+      activeMarker.getElement()?.classList.remove('is-selected');
+      activeMarker.setZIndexOffset(0);
+    }
+    activeMarker=selectedMarker;
+    if(selectedMarker){
+      selectedMarker.getElement()?.classList.add('is-selected');
+      selectedMarker.setZIndexOffset(1000);
     }
     refreshPlaceLabels();
   }
@@ -119,18 +137,24 @@ export function mountHeritage(root:HTMLElement,params:URLSearchParams,data:Herit
       const viewBounds=showAll&&typeof map.getBounds==='function'?map.getBounds().pad(0.15):null;
       const labelById=new Map<string,HTMLElement>();
       const candidates:PlaceLabelCandidate[]=[];
+      const entriesToMeasure:Array<{id:string;isSelected:boolean;element:HTMLElement;label:HTMLElement}>=[];
       for(const [id,marker] of markers){
         const isSelected=id===selectedId;
         if(!showAll&&!isSelected)continue;
         if(!isSelected&&viewBounds&&typeof marker.getLatLng==='function'&&!viewBounds.contains(marker.getLatLng()))continue;
         const element=marker.getElement(),placeLabel=element?.querySelector<HTMLElement>('.wh-place-label');
         if(!element||!placeLabel)continue;
+        entriesToMeasure.push({id,isSelected,element,label:placeLabel});
+      }
+      primeLabelSizes(entriesToMeasure.map(item=>item.label),labelSizeCache);
+      for(const {id,isSelected,element,label:placeLabel} of entriesToMeasure){
         labelById.set(id,placeLabel);
-        candidates.push({id,selected:isSelected,pin:element.getBoundingClientRect(),label:placeLabel.getBoundingClientRect()});
+        const measured=measureMarkerAndLabel(map,mapRect,element,placeLabel,labelSizeCache,32,32,16,16);
+        candidates.push({id,selected:isSelected,pin:measured.pin,label:measured.label});
       }
       const rect=(element:Element|null):LabelRect|null=>{if(!element)return null;const r=element.getBoundingClientRect();return r.width&&r.height?{left:r.left,top:r.top,right:r.right,bottom:r.bottom}:null;};
       const frame=get<HTMLElement>('.wh-map-frame');
-      const obstacles=[...Array.from(frame.querySelectorAll<HTMLElement>('.leaflet-control')),get<HTMLButtonElement>('.wh-fullscreen'),get<HTMLElement>('.wh-marker-readout')].filter(element=>!element.hidden).map(rect).filter((item):item is LabelRect=>Boolean(item));
+      const obstacles=candidates.length?[...Array.from(frame.querySelectorAll<HTMLElement>('.leaflet-control')),get<HTMLButtonElement>('.wh-fullscreen'),get<HTMLElement>('.wh-marker-readout')].filter(element=>!element.hidden).map(rect).filter((item):item is LabelRect=>Boolean(item)):[];
       const placements=visiblePlaceLabels(candidates,{left:mapRect.left,top:mapRect.top,right:mapRect.right,bottom:mapRect.bottom},obstacles);
       for(const label of activePlaceLabels)label.classList.remove('is-visible','is-top','is-right','is-left','is-bottom');
       const nextActive:HTMLElement[]=[];
@@ -268,23 +292,25 @@ export function mountHeritage(root:HTMLElement,params:URLSearchParams,data:Herit
   root.addEventListener('click',openPopupDetail,true);
   function render(fit=true){
     const sites=filterHeritageSites(data,kind,pref,order).filter(site=>!siteFilter||site.id===siteFilter);
-    markerLayer.clearLayers();markers.clear();list.replaceChildren();
+    markerLayer.clearLayers();markers.clear();listButtonsBySite.clear();activeListButtons=[];list.replaceChildren();
+    const listFragment=document.createDocumentFragment();
     const points:HeritagePlace[]=[];
     for(const site of sites){
       const row=document.createElement('li');row.className='wh-list-item';
       const places=site.places.filter(place=>!pref||heritagePlaceHasPrefecture(place,pref));
-      const button=document.createElement('button');button.type='button';button.className='wh-site-select';button.dataset.site=site.id;
+      const button=document.createElement('button');button.type='button';button.className='wh-site-select';button.dataset.site=site.id;button.setAttribute('aria-pressed','false');
       button.textContent=`${site.zh} · ${heritageKindLabel(site.kind)} · ${places.length} 個景點 · 列入年份：${site.year}`;
       button.addEventListener('click',()=>choose(site,places.find(place=>place===selectedPlace)??places[0],true));row.append(button);
+      const siteButtons=[button];
       const localList=document.createElement('ul');localList.className='wh-local-list';
       const renderedMarkers=new Map<string,L.Marker>();
       for(const place of places){
         points.push(place);
-        const local=document.createElement('li'),pick=document.createElement('button');pick.type='button';pick.dataset.site=site.id;pick.dataset.place=String(site.places.indexOf(place));pick.className='wh-place-select';
+        const local=document.createElement('li'),pick=document.createElement('button');pick.type='button';pick.dataset.site=site.id;pick.dataset.place=String(site.places.indexOf(place));pick.className='wh-place-select';pick.setAttribute('aria-pressed','false');
         const placePrefectures=heritagePlacePrefectureCodes(place).map(code=>PREFECTURES.find(p=>p.code===code)?.zh).filter(Boolean).join('／');
         const number=markerNumbers.get(key(site,place))??'??';
         pick.textContent=`#${number} · ${placePrefectures} · ${place.label}${place.markerId?' · 共用 marker':''}`;
-        pick.addEventListener('click',()=>choose(site,place,true));local.append(pick);localList.append(local);
+        pick.addEventListener('click',()=>choose(site,place,true));siteButtons.push(pick);local.append(pick);localList.append(local);
         const group=markerKey(site,place);let marker=renderedMarkers.get(group);
         if(!marker){
           marker=L.marker([place.lat,place.lon],{keyboard:true,title:`#${number} · ${site.zh} · ${placePrefectures} · ${place.label}`,alt:`#${number} · ${site.zh} · ${placePrefectures} · ${place.label}`,
@@ -302,8 +328,10 @@ export function mountHeritage(root:HTMLElement,params:URLSearchParams,data:Herit
         }
         markers.set(key(site,place),marker);
       }
-      row.append(localList);list.append(row);
+      listButtonsBySite.set(site.id,siteButtons);
+      row.append(localList);listFragment.append(row);
     }
+    list.append(listFragment);
     if(!sites.length){const empty=document.createElement('li');empty.className='wh-empty';empty.textContent=data.sites.length?'此篩選沒有已列入名錄的世界遺產。':'世界遺產資料準備中。';list.append(empty);}
     if(fit){if(points.length)map.fitBounds(L.latLngBounds(points.map(p=>L.latLng(p.lat,p.lon))),{padding:[25,25],maxZoom:10,animate:false});else national();}
     paintSelection();updateUrl();
@@ -335,6 +363,6 @@ export function mountHeritage(root:HTMLElement,params:URLSearchParams,data:Herit
   const stopFullscreen=bindAtlasFullscreen(frame,get<HTMLButtonElement>('.wh-fullscreen'),()=>map.invalidateSize({pan:true}),()=>map.closePopup());
   const resize=typeof ResizeObserver!=='undefined'?new ResizeObserver(()=>map.invalidateSize({pan:false})):undefined;
   resize?.observe(get('.wh-map'));
-  lifecycle.add(()=>{document.removeEventListener('click',dismissSiteOptions);document.removeEventListener('keydown',siteOptionsKeydown);if(labelFrame&&typeof cancelAnimationFrame==='function')cancelAnimationFrame(labelFrame);document.body.classList.remove('wh-detail-open');document.removeEventListener('keydown',dialogKeydown);window.removeEventListener('popstate',onHeritageHistory);root.removeEventListener('click',openPopupDetail,true);mapElement.removeEventListener('click',onPopupCloseButton,true);unbindMapOverlayDismissal();unbindMapRefresh();unbindUserLocation();stopFullscreen();resize?.disconnect();basemap.destroy();map.remove();});
+  lifecycle.add(()=>{window.removeEventListener('atlas-reading-change',onReadingChange);document.removeEventListener('click',dismissSiteOptions);document.removeEventListener('keydown',siteOptionsKeydown);if(labelFrame&&typeof cancelAnimationFrame==='function')cancelAnimationFrame(labelFrame);document.body.classList.remove('wh-detail-open');document.removeEventListener('keydown',dialogKeydown);window.removeEventListener('popstate',onHeritageHistory);root.removeEventListener('click',openPopupDetail,true);mapElement.removeEventListener('click',onPopupCloseButton,true);unbindMapOverlayDismissal();unbindMapRefresh();unbindUserLocation();stopFullscreen();resize?.disconnect();basemap.destroy();map.remove();});
   mounted.set(root,()=>lifecycle.dispose());
 }

@@ -40,12 +40,18 @@ export async function mountOpenFreeMap(leafletMap:L.Map):Promise<OpenFreeMapBase
     pane.style.height=`${size.y}px`;
     return true;
   };
+  let cachedOriginX = 0, cachedOriginY = 0, originMeasured = false;
   const syncPaneTransform=()=>{
-    const computed=getComputedStyle(mapPane);
-    const transform=computed.transform==='none'?'matrix(1,0,0,1,0,0)':computed.transform;
-    const matrix=new DOMMatrix(transform);
-    const [originX,originY]=computed.transformOrigin.split(/\s+/).map(value=>Number.parseFloat(value)||0);
-    const aroundOrigin=new DOMMatrix().translate(originX,originY).multiply(matrix).translate(-originX,-originY);
+    const inlineTransform = mapPane.style.transform;
+    let transform = inlineTransform;
+    if(!originMeasured || !inlineTransform){
+      const computed=getComputedStyle(mapPane);
+      if(!transform)transform=computed.transform;
+      const [ox,oy]=computed.transformOrigin.split(/\s+/).map(value=>Number.parseFloat(value)||0);
+      cachedOriginX=ox;cachedOriginY=oy;originMeasured=true;
+    }
+    const matrix=new DOMMatrix(!transform||transform==='none'?'matrix(1,0,0,1,0,0)':transform);
+    const aroundOrigin=new DOMMatrix().translate(cachedOriginX,cachedOriginY).multiply(matrix).translate(-cachedOriginX,-cachedOriginY);
     pane.style.transform=aroundOrigin.inverse().toString();
   };
   syncPaneSize();

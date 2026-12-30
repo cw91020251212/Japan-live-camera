@@ -144,6 +144,7 @@ export function bindAtlasFullscreen(
     if (disposed || !sheet.isConnected) return;
     const current = ++sequence;
     active = true;
+    observeChain();
     returnFocus = doc.activeElement;
     closeList();
     className(sheet, 'is-fullscreen');
@@ -207,11 +208,33 @@ export function bindAtlasFullscreen(
     win.removeEventListener('hashchange', leave);
     observer.disconnect();
   }
+  let watchingSubtree = false;
+  const observeChain = () => {
+    observer.disconnect();
+    if (sheet.isConnected && toggle.isConnected) {
+      watchingSubtree = false;
+      const roots = new Set<Node>();
+      for (const start of [sheet, toggle]) {
+        for (let node: Node | null = start.parentNode; node; node = node.parentNode) {
+          roots.add(node);
+          if (node === doc.body || node === doc.documentElement) break;
+        }
+      }
+      for (const node of roots) observer.observe(node, { childList: true });
+    } else {
+      watchingSubtree = true;
+      observer.observe(doc.body, { childList: true, subtree: true });
+    }
+  };
   const observer = new MutationObserver(() => {
-    if (!sheet.isConnected || !toggle.isConnected) destroy();
-    else if (active) isolate();
+    if (!sheet.isConnected || !toggle.isConnected) {
+      if (!watchingSubtree) destroy();
+      return;
+    }
+    if (watchingSubtree) observeChain();
+    if (active) isolate();
   });
-  observer.observe(doc.body, { childList: true, subtree: true });
+  observeChain();
   // Leaflet may render popup content outside the fullscreen sheet. Capture at
   // document level so those detail actions can also release the old overlay.
   doc.addEventListener('click', detailAction, true);

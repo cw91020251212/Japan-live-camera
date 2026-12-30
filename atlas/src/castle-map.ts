@@ -10,6 +10,7 @@ import CASTLE_LOCATIONS from 'virtual:place-locations/castle';
 import {getPlaceLocationFromData, locationCoordinates, googleMapsPlaceUrl, googleMapsStreetViewUrl} from './place-locations-ui';
 import {escapeHtml as esc} from './ui';
 import {fitJapanOverview} from './japan-map-standards';
+import {measureMarkerAndLabel,primeLabelSizes,type LabelSizeCache} from './map-label-measure';
 import './castle-map.css';
 import './shared-basemap-control.css';
 
@@ -101,15 +102,26 @@ export function mountCastleMap(host:HTMLElement,castles:readonly CastleRecord[],
   const markerLabelFrame={id:0};
 
   const pickerFragment=document.createDocumentFragment();
+  const pickerButtonById=new Map<string,HTMLButtonElement>();
   const pickerButtons=castles.map(castle=>{
-    const button=document.createElement('button');button.type='button';button.className='castle-picker-option';button.dataset.castleId=castle.id;button.setAttribute('role','option');button.setAttribute('aria-selected','false');button.textContent=`#${numbers.get(castle.id)} · ${castle.name} · ${castle.prefecture}`;pickerFragment.append(button);return button;
+    const button=document.createElement('button');button.type='button';button.className='castle-picker-option';button.dataset.castleId=castle.id;button.setAttribute('role','option');button.setAttribute('aria-selected','false');button.textContent=`#${numbers.get(castle.id)} · ${castle.name} · ${castle.prefecture}`;pickerFragment.append(button);pickerButtonById.set(castle.id,button);return button;
   });
   options.append(pickerFragment);
+  let activeMarker:L.Marker|undefined,activePickerButton:HTMLButtonElement|undefined;
+  let labelSizeCache:LabelSizeCache=new WeakMap();
+  const onReadingChange=()=>{labelSizeCache=new WeakMap();refreshLabels();};
+  window.addEventListener('atlas-reading-change',onReadingChange);
   function closePicker(restore=false){panel.hidden=true;toggle.setAttribute('aria-expanded','false');if(restore)toggle.focus({preventScroll:true});}
   function setSelected(castle:CastleRecord){
     selected=castle;toggle.setAttribute('aria-label',`選擇城名，目前為${castle.name}`);toggle.title=`選擇城名：${castle.name}`;status.textContent=`已選擇：#${numbers.get(castle.id)} · ${castle.name} · ${castle.prefecture}・${castle.city}`;
-    for(const button of pickerButtons)button.setAttribute('aria-selected',String(button.dataset.castleId===castle.id));
-    for(const [id,marker] of markers){const active=id===castle.id;marker.getElement()?.classList.toggle('is-selected',active);marker.setZIndexOffset(active?1000:0);}
+    const nextButton=pickerButtonById.get(castle.id);
+    if(activePickerButton&&activePickerButton!==nextButton)activePickerButton.setAttribute('aria-selected','false');
+    activePickerButton=nextButton;
+    if(nextButton)nextButton.setAttribute('aria-selected','true');
+    const nextMarker=markers.get(castle.id);
+    if(activeMarker&&activeMarker!==nextMarker){activeMarker.getElement()?.classList.remove('is-selected');activeMarker.setZIndexOffset(0);}
+    activeMarker=nextMarker;
+    if(nextMarker){nextMarker.getElement()?.classList.add('is-selected');nextMarker.setZIndexOffset(1000);}
     refreshLabels();
   }
   function showOnMap(castle:CastleRecord,focusMap=false){
@@ -154,22 +166,24 @@ export function mountCastleMap(host:HTMLElement,castles:readonly CastleRecord[],
       const mapRect=mapEl.getBoundingClientRect();
       const center=map.getSize().divideBy(2);
       const viewBounds=showAll&&typeof map.getBounds==='function'?map.getBounds().pad(0.15):null;
-      const visible=Array.from(markers,([id,marker])=>{
+      const visibleEntries=Array.from(markers,([id,marker])=>{
         const isSelected=id===selectedId;
         if(!showAll&&!isSelected)return null;
         if(!isSelected&&viewBounds&&!viewBounds.contains(marker.getLatLng()))return null;
         const element=marker.getElement();
         const label=element?.querySelector<HTMLElement>('.cm-marker-label');
         if(!element||!label)return null;
-        const pinRect=element.getBoundingClientRect();
-        const labelRect=label.getBoundingClientRect();
+        return {id,isSelected,marker,element,label};
+      }).filter((entry):entry is NonNullable<typeof entry>=>Boolean(entry));
+      primeLabelSizes(visibleEntries.map(entry=>entry.label),labelSizeCache);
+      const visible=visibleEntries.map(({id,isSelected,marker,element,label})=>{
+        const measured=measureMarkerAndLabel(map,mapRect,element,label,labelSizeCache,32,34,16,16);
         const dist=map.latLngToContainerPoint(marker.getLatLng()).distanceTo(center);
-        return {id,isSelected,label,pinRect,width:labelRect.width,height:labelRect.height,dist};
-      }).filter((entry):entry is NonNullable<typeof entry>=>Boolean(entry))
-        .sort((a,b)=>Number(b.isSelected)-Number(a.isSelected)||a.dist-b.dist);
+        return {id,isSelected,label,pinRect:measured.pin,width:measured.label.right-measured.label.left,height:measured.label.bottom-measured.label.top,dist};
+      }).sort((a,b)=>Number(b.isSelected)-Number(a.isSelected)||a.dist-b.dist);
       const placed:Array<{left:number;right:number;top:number;bottom:number}>=[];
       const chosen:Array<{label:HTMLElement;position:''|(typeof positions)[number]}>=[];
-      const candidateRect=(pin:DOMRect,w:number,h:number,pos:''|(typeof positions)[number])=>{
+      const candidateRect=(pin:{left:number;right:number;top:number;bottom:number},w:number,h:number,pos:''|(typeof positions)[number])=>{
         if(pos==='cm-label-left')return {left:pin.right-34-w,right:pin.right-34,top:pin.top+1,bottom:pin.top+1+h};
         if(pos==='cm-label-above'){const cx=(pin.left+pin.right)/2;return {left:cx-w/2,right:cx+w/2,top:pin.bottom-34-h,bottom:pin.bottom-34};}
         if(pos==='cm-label-below'){const cx=(pin.left+pin.right)/2;return {left:cx-w/2,right:cx+w/2,top:pin.top+34,bottom:pin.top+34+h};}
@@ -238,5 +252,5 @@ export function mountCastleMap(host:HTMLElement,castles:readonly CastleRecord[],
       pendingReturnCastle=undefined;if(returnRestoreTimer){window.clearTimeout(returnRestoreTimer);returnRestoreTimer=0;}
     }else map.invalidateSize({pan:false});
   }):undefined;resize?.observe(mapEl);
-  const cleanup=()=>{if(markerLabelFrame.id)cancelAnimationFrame(markerLabelFrame.id);if(returnRestoreTimer)window.clearTimeout(returnRestoreTimer);resize?.disconnect();unbindMapOverlayDismissal();unbindUserLocation();unbindFullscreen();unbindMapRefresh();host.removeEventListener('click',onPopupDetailClick,true);host.removeEventListener('click',onPopupCloseButton,true);document.removeEventListener('pointerdown',outside,true);basemapSelect.removeEventListener('change',onBasemapChange);basemap.destroy();map.remove();mounted.delete(host);};mounted.set(host,cleanup);return cleanup;
+  const cleanup=()=>{window.removeEventListener('atlas-reading-change',onReadingChange);if(markerLabelFrame.id)cancelAnimationFrame(markerLabelFrame.id);if(returnRestoreTimer)window.clearTimeout(returnRestoreTimer);resize?.disconnect();unbindMapOverlayDismissal();unbindUserLocation();unbindFullscreen();unbindMapRefresh();host.removeEventListener('click',onPopupDetailClick,true);host.removeEventListener('click',onPopupCloseButton,true);document.removeEventListener('pointerdown',outside,true);basemapSelect.removeEventListener('change',onBasemapChange);basemap.destroy();map.remove();mounted.delete(host);};mounted.set(host,cleanup);return cleanup;
 }

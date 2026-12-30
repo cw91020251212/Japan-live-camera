@@ -107,6 +107,7 @@ export function mountPrefectureAtlas(root:HTMLElement,params:URLSearchParams):vo
     side=Math.max(7,parseFloat(cs.left)||0,parseFloat(cs.right)||0);floor=Math.max(7,parseFloat(getComputedStyle(sheet).getPropertyValue('--pa-floor'))||0);
     roof=Math.max(0,rect(toolbar).b||44)+6;
   }
+  const labelWidths=new Map(PREFECTURES.map(p=>[p.code,Array.from(p.zh).length*PREFECTURE_LABEL_FONT*1.25]));
   function paint(v:AtlasView){
     const {k,cx,cy}=v,tx=width/2-cx*k,ty=height/2-cy*k;
     // One camera matrix for land and names; labels paint after every county
@@ -116,11 +117,17 @@ export function mountPrefectureAtlas(root:HTMLElement,params:URLSearchParams):vo
       const {x,y}=PREFECTURE_ATLAS_LABELS[p.code],font=PREFECTURE_LABEL_FONT;
       // CJK glyph metrics vary by installed fallback font; use a generous
       // conservative box so painted labels do not touch across platforms.
-      const cx=x*k+tx,cy=y*k+ty,w=Array.from(p.zh).length*font*1.25;
+      const cx=x*k+tx,cy=y*k+ty,w=labelWidths.get(p.code)!;
       return {code:p.code,left:cx-w/2,top:cy-font*.72,right:cx+w/2,bottom:cy+font*.72};
     });
     const visibleLabels=visibleMapLabels(labelBoxes,selected?.code??null);
-    for(const [code,label] of texts){label.style.display=visibleLabels.has(code)?'':'none';label.style.fontSize=`${PREFECTURE_LABEL_FONT/k}px`;}
+    const scaleChanged=k!==lastK;
+    const fontSize=scaleChanged?`${PREFECTURE_LABEL_FONT/k}px`:'';
+    for(const [code,label] of texts){
+      const nextDisplay=visibleLabels.has(code)?'':'none';
+      if(label.style.display!==nextDisplay)label.style.display=nextDisplay;
+      if(scaleChanged)label.style.fontSize=fontSize;
+    }
     lastK=k;lastTx=tx;lastTy=ty;
     for(const [key,value] of [['scale',k],['zoom',k/minK],['cx',cx],['cy',cy]] as const){const text=String(rounded(value));if(svg.dataset[key]!==text)svg.dataset[key]=text;}
     const global=isGlobal(v);inBtn.disabled=k>=maxK-.0001;outBtn.disabled=k<=minK+.0001;

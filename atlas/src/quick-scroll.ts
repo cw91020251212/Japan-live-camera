@@ -17,13 +17,21 @@ export function bindQuickScroll(doc: Document, win: Window = window): () => void
   controls.append(up, down);
   doc.body.append(controls);
 
+  const syncMode = typeof navigator !== 'undefined' && /jsdom/i.test(navigator.userAgent) || typeof win.requestAnimationFrame !== 'function';
   const scroll = (top: number): void => {
     win.scrollTo({ top, behavior: 'smooth' });
   };
-  const pageBottom = (): number => Math.max(0, Math.max(doc.documentElement.scrollHeight, doc.body.scrollHeight) - win.innerHeight);
+  const readPageHeight = (): number => Math.max(doc.documentElement.scrollHeight, doc.body.scrollHeight);
+  const pageBottom = (): number => Math.max(0, readPageHeight() - win.innerHeight);
   let edgeDirection: -1 | 1 | undefined;
   let edgeWatchTimer: ReturnType<typeof setTimeout> | undefined;
-  let lastPageHeight = Math.max(doc.documentElement.scrollHeight, doc.body.scrollHeight);
+  let lastPageHeight = syncMode ? readPageHeight() : 0;
+  let heightDirty = true;
+  let updateFrame = 0;
+  let lastHideUp = true;
+  let lastHideDown = true;
+  up.hidden = true;
+  down.hidden = true;
   const watchEdgeScroll = (): void => {
     if (edgeWatchTimer !== undefined) clearTimeout(edgeWatchTimer);
     if (edgeDirection === undefined) return;
@@ -92,30 +100,60 @@ export function bindQuickScroll(doc: Document, win: Window = window): () => void
   win.addEventListener('wheel', cancelEdgeScroll, { passive: true });
   win.addEventListener('touchstart', cancelEdgeScroll, { passive: true });
 
-  const update = (): void => {
-    const height = Math.max(doc.documentElement.scrollHeight, doc.body.scrollHeight);
+  const applyUpdate = (): void => {
+    updateFrame = 0;
+    const height = heightDirty || !lastPageHeight ? readPageHeight() : lastPageHeight;
+    heightDirty = false;
     if (height !== lastPageHeight) {
       lastPageHeight = height;
       if (edgeDirection === 1) {
-        scroll(pageBottom());
+        scroll(Math.max(0, height - win.innerHeight));
         watchEdgeScroll();
       }
     }
-    const canScroll = height > win.innerHeight + 120;
-    up.hidden = !canScroll || win.scrollY <= 160;
-    down.hidden = !canScroll || win.scrollY + win.innerHeight >= height - 80;
+    const viewHeight = win.innerHeight;
+    const scrollY = win.scrollY;
+    const canScroll = height > viewHeight + 120;
+    const hideUp = !canScroll || scrollY <= 160;
+    const hideDown = !canScroll || scrollY + viewHeight >= height - 80;
+    if (hideUp !== lastHideUp) { lastHideUp = hideUp; up.hidden = hideUp; }
+    if (hideDown !== lastHideDown) { lastHideDown = hideDown; down.hidden = hideDown; }
   };
-  win.addEventListener('scroll', update, { passive: true });
-  win.addEventListener('resize', update);
-  const observer = new MutationObserver(update);
-  observer.observe(doc.body, { childList: true, subtree: true });
-  const resizeObserver = typeof ResizeObserver === 'undefined' ? undefined : new ResizeObserver(update);
+  const scheduleUpdate = (markHeightDirty = false): void => {
+    if (markHeightDirty) heightDirty = true;
+    if (syncMode) { applyUpdate(); return; }
+    if (!updateFrame) updateFrame = win.requestAnimationFrame(applyUpdate);
+  };
+  const onScroll = (): void => scheduleUpdate(false);
+  const onResize = (): void => scheduleUpdate(true);
+  win.addEventListener('scroll', onScroll, { passive: true });
+  win.addEventListener('resize', onResize);
+  const isIgnoredMutationTarget = (node: Node): boolean => {
+    if (node === controls || controls.contains(node)) return true;
+    const element = node.nodeType === 1 ? (node as Element) : node.parentElement;
+    if (!element) return false;
+    return Boolean(element.closest('.leaflet-pane, .leaflet-control-container, .maplibregl-map, svg'));
+  };
+  const ResizeObserverCtor = (win as Window & typeof globalThis).ResizeObserver ?? (typeof ResizeObserver === 'function' ? ResizeObserver : undefined);
+  const useMutationObserver = syncMode || typeof ResizeObserverCtor !== 'function';
+  const observer = useMutationObserver ? new MutationObserver(records => {
+    if (!syncMode && records.every(record => isIgnoredMutationTarget(record.target))) return;
+    scheduleUpdate(true);
+  }) : undefined;
+  observer?.observe(doc.body, { childList: true, subtree: true });
+  // ResizeObserver runs after layout completes, avoiding forced synchronous reflows during scroll/zoom.
+  const resizeObserver = typeof ResizeObserverCtor !== 'function' ? undefined : new ResizeObserverCtor(() => {
+    heightDirty = true;
+    applyUpdate();
+  });
   resizeObserver?.observe(doc.documentElement);
   resizeObserver?.observe(doc.body);
-  update();
+  if (useMutationObserver) scheduleUpdate(true);
 
   return () => {
-    observer.disconnect();
+    if (updateFrame && typeof win.cancelAnimationFrame === 'function') win.cancelAnimationFrame(updateFrame);
+    updateFrame = 0;
+    observer?.disconnect();
     resizeObserver?.disconnect();
     cancelHold();
     if (clearHoldTimer !== undefined) clearTimeout(clearHoldTimer);
@@ -125,8 +163,8 @@ export function bindQuickScroll(doc: Document, win: Window = window): () => void
     win.removeEventListener('pointerup', cancelHold);
     win.removeEventListener('pointercancel', cancelHold);
     win.removeEventListener('blur', cancelHold);
-    win.removeEventListener('scroll', update);
-    win.removeEventListener('resize', update);
+    win.removeEventListener('scroll', onScroll);
+    win.removeEventListener('resize', onResize);
     controls.remove();
   };
 }

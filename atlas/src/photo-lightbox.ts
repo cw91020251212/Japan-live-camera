@@ -36,9 +36,11 @@ function isPhotoImage(image: HTMLImageElement, container: HTMLElement): boolean 
   // Most site photos carry a figure and attribution. Also cover standalone editorial
   // photos without making small thumbnails, controls, portraits-as-icons or maps clickable.
   if (!figure && !(cameraCard && image.parentElement === cameraCard) && !declaredPhoto && !storyVideoCover && !mapPopupPhoto) {
-    const width=Number(image.getAttribute('width'))||image.naturalWidth||image.width;
-    const height=Number(image.getAttribute('height'))||image.naturalHeight||image.height;
-    if (!(width>=200&&height>=120)) return false;
+    const attrWidth = Number(image.getAttribute('width')) || image.naturalWidth;
+    const attrHeight = Number(image.getAttribute('height')) || image.naturalHeight;
+    const width = attrWidth || (image.complete ? image.width : 0);
+    const height = attrHeight || (image.complete ? image.height : 0);
+    if (!(width >= 200 && height >= 120)) return false;
   }
   const link = image.closest<HTMLAnchorElement>('a[href]');
   if (link) {
@@ -294,11 +296,26 @@ export function bindPhotoLightbox(container: HTMLElement): () => void {
   container.addEventListener('keydown', onKeydown, true);
   doc.addEventListener('keydown', onDocumentKeydown, true);
 
-  const prepare = (node: Node) => {
-    if (node instanceof win.HTMLImageElement) prepareImage(node, container);
-    else if (node instanceof win.Element) node.querySelectorAll('img').forEach(img => prepareImage(img, container));
+  const SKIP_SUBTREE = '.leaflet-tile-pane,.leaflet-marker-pane,.leaflet-shadow-pane,.leaflet-overlay-pane,.leaflet-cameraGeography-pane,.leaflet-cameraGeographyNames-pane,.maplibregl-map';
+  const prepareOne = (img: HTMLImageElement) => {
+    if (img.dataset.photoLightboxReady === 'true') return;
+    prepareImage(img, container);
+    if (img.dataset.photoLightboxReady !== 'true' && !img.complete && !img.getAttribute('width')) {
+      img.addEventListener('load', () => prepareImage(img, container), { once: true });
+    }
   };
-  container.querySelectorAll('img').forEach(img => prepareImage(img, container));
+  const shouldSkipNode = (node: Node): boolean => {
+    if (node.nodeType !== 1) return true;
+    const element = node as Element;
+    if (element instanceof win.SVGElement || element.classList.contains('leaflet-tile')) return true;
+    return Boolean(element.closest(SKIP_SUBTREE));
+  };
+  const prepare = (node: Node) => {
+    if (shouldSkipNode(node)) return;
+    if (node instanceof win.HTMLImageElement) prepareOne(node);
+    else if (node instanceof win.Element && node.firstElementChild) node.querySelectorAll('img').forEach(prepareOne);
+  };
+  container.querySelectorAll('img').forEach(prepareOne);
   const Observer = win.MutationObserver;
   const observer = Observer ? new Observer(records => {
     for (const record of records) {

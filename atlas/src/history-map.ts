@@ -411,7 +411,9 @@ export function mountHistory(root: HTMLElement): void {
     lastLabelK=k;lastLabelCount=all.length;
   }
 	  function statusText(key:string):string {if(key==='bakumatsu')return oldFailed?'幕末六十八國資料載入失敗。':'幕末六十八國復原圖：不含北海道。';if(key==='1868')return `1868年73區切片：不含北海道。${domainToggle.checked?'藩領分組僅為局部示意，非完整藩界。':''}`;const slice=SLICES.find(s=>s.key===key)!;if(key==='1950')return '1950-10-01：47區資料；沖繩及奄美當時由美國軍政管理。';if(key==='2019'){if(currentFailed)return '2019年縣界資料載入失敗。';if(currentRenderStage==='shapes')return '正在繪製都道府縣界線…';if(currentRenderStage==='details')return '正在加入內部邊界與海岸線…';if(currentRenderStage==='labels')return '正在整理地名標籤…';return currentReady?'2019-01-01：47都道府縣，含北海道。':'正在載入2019年都道府縣資料…';}return `${slice.date}：47都道府縣，含北海道。`;}
-	  function updateSlice():void {
+  let cachedOldPaths:SVGPathElement[]|null=null;
+  const oldShapePaths=()=>cachedOldPaths??=Array.from(oldShapes.querySelectorAll<SVGPathElement>('.hm-old-boundary,.hm-old-underlays path'));
+  function updateSlice():void {
 	    const slice=SLICES[selected],key=slice.key,roads=view==='roads';
 	    timeline.classList.toggle('is-roads',roads);
 	    range.value=String(selected);range.disabled=roads;output.value=roads?'五畿七道':slice.label;output.textContent=roads?'五畿七道':slice.label;
@@ -423,7 +425,7 @@ export function mountHistory(root: HTMLElement): void {
     get<HTMLElement>('.hm-history-legend').hidden=roads;
 	    get<HTMLElement>('.hm-roads-legend').hidden=!roads;
 	    oldGroup.style.display=(roads||key==='bakumatsu')&&oldReady?'':'none';
-		    for(const path of Array.from(oldShapes.querySelectorAll<SVGPathElement>('.hm-old-boundary,.hm-old-underlays path'))){const name=path.dataset.kuni||path.dataset.name||'';path.setAttribute('fill',gradientFill(roads?historicFill(name):keyColor(name)));path.style.display=!roads||selectedRoad===null||ROAD_BY_KUNI.get(name)?.key===selectedRoad?'':'none';}
+		    for(const path of oldShapePaths()){const name=path.dataset.kuni||path.dataset.name||'';path.setAttribute('fill',gradientFill(roads?historicFill(name):keyColor(name)));path.style.display=!roads||selectedRoad===null||ROAD_BY_KUNI.get(name)?.key===selectedRoad?'':'none';}
     for(const [name,group] of staticGroups)group.style.display=!roads&&name===key?'':'none';
     currentGroup.style.display=!roads&&key==='2019'&&currentShapesReady?'':'none';
     currentOkinawaGroup.style.display=!roads&&key==='2019'&&currentShapesReady?'':'none';
@@ -584,6 +586,7 @@ export function mountHistory(root: HTMLElement): void {
         if(label){label.dataset.slice='bakumatsu';nameFrag.append(label);oldLabels.push(label);}
       });
       oldShapes.append(shapeFrag);oldNames.append(nameFrag);
+      cachedOldPaths=null;
       const network=svgElement<SVGPathElement>('path',{class:'hm-boundary-network hm-old-boundaries',d:borders.features.map(feature=>pathForLineGeometry(feature.geometry)).join(''),fill:'none','vector-effect':'non-scaling-stroke','aria-hidden':'true'});
       oldBorders.append(network);oldReady=true;updateSlice();
       if(focusPending&&selectedRoad)focusRoad(selectedRoad);
@@ -687,7 +690,7 @@ export function mountHistory(root: HTMLElement): void {
       renderController=new AbortController();
       setManifest(manifest);
 	      refreshToken=String(Date.now());dataGeneration++;currentPromise=null;
-      oldShapes.replaceChildren();oldNames.replaceChildren();oldBorders.replaceChildren();oldLabels.length=0;roadBounds.clear();
+      oldShapes.replaceChildren();oldNames.replaceChildren();oldBorders.replaceChildren();oldLabels.length=0;roadBounds.clear();cachedOldPaths=null;
       for(const [sliceKey,group] of staticGroups){group.querySelector('.hm-static-shapes')?.replaceChildren();group.querySelector('.hm-static-names')?.replaceChildren();group.querySelector('.hm-static-borders')?.remove();staticLabels.set(sliceKey,[]);}
       domainShapes.replaceChildren();domainNames.replaceChildren();domainLabels.length=0;domainReady=false;domainLoading=false;
       releaseCurrentVisuals();oldReady=false;oldFailed=false;currentFailed=false;staticSlicePromises.clear();

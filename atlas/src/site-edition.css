@@ -2,8 +2,15 @@
 /* Reading pages only: keep both colours visible within each viewport, even on
    long locality articles. Map canvases, photographs and controls stay untouched. */
 body:has(.home-main, .place-main) {
+  background: #e9ede4;
+}
+body:has(.home-main, .place-main)::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
   background: linear-gradient(180deg, #f9e3d2 0%, #e9ede4 48%, #cfe5e3 100%);
-  background-attachment: fixed;
 }
 
 .site-header {

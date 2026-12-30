@@ -88,21 +88,22 @@
 .castle-map .castle-map-marker { overflow: visible !important; }
 .castle-map .cm-marker-dot {
   position: absolute;
-  display: grid;
-  place-items: center;
+  display: block;
   left: 3px;
   top: 3px;
   width: 26px;
   height: 26px;
   border: 2px solid #fff;
   border-radius: 50%;
-  background: linear-gradient(to top right, color-mix(in srgb, #964b32 78%, #000), color-mix(in srgb, #964b32 82%, #fff));
+  background: linear-gradient(to top right, #753b27, #a96b57);
+  line-height: 22px;
+  text-align: center;
   box-shadow: 0 1px 5px rgb(35 48 42 / 45%);
 }
 .castle-map .cm-marker-dot > span { color: #fff; font: 800 10px/1 system-ui, sans-serif; font-variant-numeric: tabular-nums; }
 .castle-map .castle-map-marker.is-selected .cm-marker-dot {
   border-color: #f1cf63;
-  background: linear-gradient(to top right, color-mix(in srgb, #22533f 78%, #000), color-mix(in srgb, #22533f 82%, #fff));
+  background: linear-gradient(to top right, #1b4131, #4a7262);
   box-shadow: 0 0 0 2px #fff, 0 1px 5px rgb(35 48 42 / 45%);
 }
 .castle-map .cm-marker-label {
@@ -110,7 +111,7 @@
   top: 1px;
   left: 34px;
   z-index: 2;
-  display: block;
+  display: none;
   width: max-content;
   max-width: 150px;
   padding: 3px 6px;
@@ -125,6 +126,8 @@
   visibility: hidden;
   pointer-events: none;
 }
+.castle-map .cm-marker-label.is-visible,
+.castle-map .cm-marker-label.is-measuring { display: block; }
 .castle-map .cm-marker-label.is-visible { visibility: visible; }
 .castle-map .cm-marker-label.cm-label-left { right: 34px; left: auto; }
 .castle-map .cm-marker-label.cm-label-above {

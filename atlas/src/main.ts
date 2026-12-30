@@ -39,6 +39,21 @@ const canonicalUrl=canonicalAtlasUrl(startupUrl);
 if(stateChanged||canonicalUrl.href!==location.href)history.replaceState(state,'',canonicalUrl.href);
 const params=new URLSearchParams(canonicalUrl.search);
 const route=resolveAtlasRoute(canonicalUrl.pathname,params);
+const prefetch=<T>(promise:Promise<T>):Promise<T>=>{promise.catch(()=>{});return promise;};
+const routeBoot=(()=>{
+  if(route.kind==='home')return {kind:'home' as const,catalog:prefetch(fetchCatalog()),hydrate:prefetch(import('./home-hydrate')),home:prefetch(import('./home'))};
+  if(route.kind==='map')return {kind:'map' as const,catalog:prefetch(fetchCatalog()),map:prefetch(import('./map-page'))};
+  if(route.kind==='place')return {kind:'place' as const,catalog:prefetch(fetchCatalog()),page:prefetch(import('./prefecture-page')),bundle:prefetch(import('./prefecture-bundle-loader').then(mod=>mod.loadPrefectureBundle(route.pref.code))),heritageData:prefetch(import('./heritage-data')),heritageDetails:prefetch(import('./heritage-details'))};
+  if(route.kind==='heritage')return {kind:'heritage' as const,heritageData:prefetch(import('./heritage-data')),heritageMap:prefetch(import('./heritage-map'))};
+  if(route.kind==='history')return {kind:'history' as const,mod:prefetch(import('./history-map'))};
+  if(route.kind==='mountains')return {kind:'mountains' as const,mod:prefetch(import('./mountain-map'))};
+  if(route.kind==='onsen')return {kind:'onsen' as const,mod:prefetch(import('./onsen-map'))};
+  if(route.kind==='castles')return {kind:'castles' as const,mod:prefetch(import('./castles'))};
+  if(route.kind==='mascots')return {kind:'mascots' as const,mod:prefetch(import('./mascot-directory'))};
+  if(route.kind==='phrasebook')return {kind:'phrasebook' as const,mod:prefetch(import('./phrasebook'))};
+  if(route.kind==='prefecture-map')return {kind:'prefecture-map' as const,mod:prefetch(import('./prefecture-atlas'))};
+  return {kind:'missing' as const};
+})();
 const historyPage=route.kind==='history';
 const atlasPage=route.kind==='prefecture-map';
 const mapPage=route.kind==='map'||atlasPage||historyPage;
@@ -196,9 +211,9 @@ async function run(){
       mountMascotDirectory(root,params);
       return;
     }
-    if(route.kind==='phrasebook'){
+    if(routeBoot.kind==='phrasebook'){
       document.title='旅日一句通｜日本在望';
-      const {mountPhrasebook}=await import('./phrasebook');
+      const {mountPhrasebook}=await routeBoot.mod;
       mountPhrasebook(root);
       return;
     }
@@ -208,51 +223,51 @@ async function run(){
       mountJapaneseMountains(root,params);
       return;
     }
-    if(route.kind==='onsen'){
+    if(routeBoot.kind==='onsen'){
       document.title='日本溫泉地圖｜日本在望';
-      const {mountOnsenMap}=await import('./onsen-map');
+      const {mountOnsenMap}=await routeBoot.mod;
       mountOnsenMap(root,params);
       return;
     }
-    if(route.kind==='castles'){
+    if(routeBoot.kind==='castles'){
       document.title='日本名城｜天守、古城與居城人物｜日本在望';
-      const {mountJapaneseCastles}=await import('./castles');
+      const {mountJapaneseCastles}=await routeBoot.mod;
       mountJapaneseCastles(root);
       return;
     }
-    if(route.kind==='heritage'){
+    if(routeBoot.kind==='heritage'){
       document.title='日本世界遺產地圖｜日本在望';
-      const [{HERITAGE_DATA},{mountHeritage}]=await Promise.all([import('./heritage-data'),import('./heritage-map')]);
+      const [{HERITAGE_DATA},{mountHeritage}]=await Promise.all([routeBoot.heritageData,routeBoot.heritageMap]);
       registerShareHeritageSites(HERITAGE_DATA.sites);
       mountHeritage(root,params);
       return;
     }
-    if(route.kind==='history'){
+    if(routeBoot.kind==='history'){
       document.title='日本歷史疆界互動地圖｜日本在望';
-      const {mountHistory}=await import('./history-map');
+      const {mountHistory}=await routeBoot.mod;
       mountHistory(root);
       return;
     }
-    if(route.kind==='prefecture-map'){
-      document.title=route.pref?`${route.pref.zh}・都道府縣位置地圖｜日本在望`:'都道府縣位置地圖｜日本在望';
-      const atlasParams=new URLSearchParams(route.pref?{pref:route.pref.code}:{});
+    if(routeBoot.kind==='prefecture-map'){
+      document.title=route.kind==='prefecture-map'&&route.pref?`${route.pref.zh}・都道府縣位置地圖｜日本在望`:'都道府縣位置地圖｜日本在望';
+      const atlasParams=new URLSearchParams(route.kind==='prefecture-map'&&route.pref?{pref:route.pref.code}:{});
       directoryContext(params).forEach((value,key)=>atlasParams.set(key,value));
-      const {mountPrefectureAtlas}=await import('./prefecture-atlas');
+      const {mountPrefectureAtlas}=await routeBoot.mod;
       mountPrefectureAtlas(root,atlasParams);
       return;
     }
-    if(route.kind==='map'){
+    if(routeBoot.kind==='map'&&route.kind==='map'){
       document.title=`${mapLabel==='全國地圖'?'全國':mapLabel}・LIVE CAM 鏡頭地圖｜日本在望`;
-      const [catalog,{mountMap}]=await Promise.all([fetchCatalog(),import('./map-page')]);
+      const [catalog,{mountMap}]=await Promise.all([routeBoot.catalog,routeBoot.map]);
       mountMap(root,catalog,route.region,params.get('camera'),route.pref);
-    }else if(route.kind==='place'){
+    }else if(routeBoot.kind==='place'&&route.kind==='place'){
       document.title=`${route.pref.zh}・景點與鏡頭｜日本在望`;
       const [catalog,{mountPrefecture},,{HERITAGE_DATA},{attachPrefectureHeritage}]=await Promise.all([
-        fetchCatalog(),
-        import('./prefecture-page'),
-        import('./prefecture-bundle-loader').then(mod=>mod.loadPrefectureBundle(route.pref.code)),
-        import('./heritage-data'),
-        import('./heritage-details'),
+        routeBoot.catalog,
+        routeBoot.page,
+        routeBoot.bundle,
+        routeBoot.heritageData,
+        routeBoot.heritageDetails,
       ]);
       mountPrefecture(root,catalog,route.pref);
       // DOM-only reciprocal links preserve the article's own photo handling and lazy directory data.
@@ -267,13 +282,11 @@ async function run(){
       }
       registerShareHeritageSites(HERITAGE_DATA.sites);
       attachPrefectureHeritage(root,route.pref);
-    }else{
-      const catalogPromise=fetchCatalog();
-      const hydratePromise=import('./home-hydrate');
-      const {mountHomeShell}=await import('./home');
+    }else if(routeBoot.kind==='home'){
+      const {mountHomeShell}=await routeBoot.home;
       const shell=mountHomeShell(root);
       if(location.hash==='#regions')document.getElementById('regions')?.scrollIntoView?.({block:'start',behavior:'instant'});
-      const [catalog,{hydrateHome}]=await Promise.all([catalogPromise,hydratePromise]);
+      const [catalog,{hydrateHome}]=await Promise.all([routeBoot.catalog,routeBoot.hydrate]);
       hydrateHome(root,catalog,shell);
     }
   }catch(error){console.error(error);root.innerHTML='<section class="error-block"><h1>暫時未能載入</h1><p>請確認網絡連線後再試。</p><button onclick="location.reload()">重新載入</button></section>';}
@@ -294,7 +307,9 @@ async function fetchCatalog():Promise<Catalog>{
     const response=await fetch(`${import.meta.env.BASE_URL}catalog.json`);
     if(!response.ok)throw Error('catalog');
     const catalog=await response.json() as Catalog;
-    try{sessionStorage.setItem(cacheKey,JSON.stringify({savedAt:Date.now(),catalog}));}catch{}
+    const persist=()=>{try{sessionStorage.setItem(cacheKey,JSON.stringify({savedAt:Date.now(),catalog}));}catch{}};
+    const idle=(window as Window&{requestIdleCallback?:(cb:()=>void,opts?:{timeout:number})=>number}).requestIdleCallback;
+    if(typeof idle==='function')idle(persist,{timeout:2000});else setTimeout(persist,0);
     registerShareCameraIds(catalog.cameras.map(camera=>camera.id));
     return catalog;
   }catch(error){

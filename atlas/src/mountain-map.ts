@@ -14,6 +14,7 @@ import {bindLeafletUserLocationWithHook,isJapanCoordinate} from './user-location
 import {atlasMapRefreshMarkup,bindAtlasMapRefresh} from './atlas-map-refresh';
 import mountainPhotos from './mountain-photos.json';
 import {createMountainEnrichmentLoader,MOUNTAIN_ENRICHMENT_IDS} from './mountain-enrichment-loader';
+import {measureMarkerAndLabel,primeLabelSizes,type LabelSizeCache} from './map-label-measure';
 import './mountain-map.css';
 import './place-location.css';
 
@@ -149,9 +150,15 @@ export function mountJapaneseMountains(root:HTMLElement,params:URLSearchParams,d
   // Keep every summit as its own marker at every zoom; IDs do not change with scale.
   const markerLayer=L.layerGroup().addTo(map);
   const markers=new Map<string,L.Marker>();
+  const listButtons=new Map<string,HTMLButtonElement>();
   const fitJapan=()=>fitJapanOverview(map);
   let labelFrame=0;
   let activeLabels:HTMLElement[]=[];
+  let labelSizeCache:LabelSizeCache=new WeakMap();
+  let activeMarker:L.Marker|undefined;
+  let activeListButton:HTMLButtonElement|undefined;
+  const onReadingChange=()=>{labelSizeCache=new WeakMap();refreshMountainLabels();};
+  window.addEventListener('atlas-reading-change',onReadingChange);
   const refreshMountainLabels=()=>{
     if(labelFrame)cancelAnimationFrame(labelFrame);
     // Re-measure after Leaflet finishes updating marker positions.
@@ -170,17 +177,23 @@ export function mountJapaneseMountains(root:HTMLElement,params:URLSearchParams,d
       const viewBounds=showAll&&typeof map.getBounds==='function'?map.getBounds().pad(0.15):null;
       const candidates:MountainLabelCandidate[]=[];
       const labels=new Map<string,HTMLElement>();
+      const entriesToMeasure:Array<{id:string;isSelected:boolean;element:HTMLElement;label:HTMLElement}>=[];
       for(const [id,marker] of markers){
         const isSelected=id===selectedId;
         if(!showAll&&!isSelected)continue;
         if(!isSelected&&viewBounds&&typeof marker.getLatLng==='function'&&!viewBounds.contains(marker.getLatLng()))continue;
         const element=marker.getElement(),label=element?.querySelector<HTMLElement>('.mt-mountain-label');
         if(!element||!label)continue;
-        labels.set(id,label);
-        candidates.push({id,label:label.getBoundingClientRect(),pin:element.getBoundingClientRect(),selected:isSelected});
+        entriesToMeasure.push({id,isSelected,element,label});
       }
-      const obstacles=Array.from(mapFrame.querySelectorAll<HTMLElement>('.mt-picker-slot,.mt-fullscreen,.leaflet-control-zoom,.leaflet-control-attribution'))
-        .map(element=>element.getBoundingClientRect());
+      primeLabelSizes(entriesToMeasure.map(item=>item.label),labelSizeCache);
+      for(const {id,isSelected,element,label} of entriesToMeasure){
+        labels.set(id,label);
+        const measured=measureMarkerAndLabel(map,bounds,element,label,labelSizeCache,32,40,16,39);
+        candidates.push({id,label:measured.label,pin:measured.pin,selected:isSelected});
+      }
+      const obstacles=candidates.length?Array.from(mapFrame.querySelectorAll<HTMLElement>('.mt-picker-slot,.mt-fullscreen,.leaflet-control-zoom,.leaflet-control-attribution'))
+        .map(element=>element.getBoundingClientRect()):[];
       const placements=visibleMountainLabels(candidates,bounds,obstacles);
       for(const label of activeLabels)label.classList.remove('is-visible','is-top','is-right','is-left');
       const nextActive:HTMLElement[]=[];
@@ -252,11 +265,20 @@ export function mountJapaneseMountains(root:HTMLElement,params:URLSearchParams,d
     history.replaceState(history.state,'',url);
   }
   function paintSelection(){
-    for(const [id,marker] of markers){
-      marker.getElement()?.classList.toggle('mt-active',id===selected?.id);
-      marker.setZIndexOffset(id===selected?.id?1000:0);
+    const nextMarker=selected?markers.get(selected.id):undefined;
+    if(activeMarker&&activeMarker!==nextMarker){
+      activeMarker.getElement()?.classList.remove('mt-active');
+      activeMarker.setZIndexOffset(0);
     }
-    list.querySelectorAll<HTMLButtonElement>('[data-mountain]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.mountain===selected?.id)));
+    activeMarker=nextMarker;
+    if(nextMarker){
+      nextMarker.getElement()?.classList.add('mt-active');
+      nextMarker.setZIndexOffset(1000);
+    }
+    const nextButton=selected?listButtons.get(selected.id):undefined;
+    if(activeListButton&&activeListButton!==nextButton)activeListButton.setAttribute('aria-pressed','false');
+    activeListButton=nextButton;
+    if(nextButton)nextButton.setAttribute('aria-pressed','true');
   }
   const detailGenerations=new WeakMap<HTMLElement,number>();
   function renderDetail(mountain:JapaneseMountain,target:HTMLElement=detail){
@@ -408,13 +430,13 @@ export function mountJapaneseMountains(root:HTMLElement,params:URLSearchParams,d
     const normalized=normalize(query);
     let mountains=data.filter(m=>(area==='全部區域'||m.region===area)&&(!normalized||normalize(`${m.name} ${m.region} ${m.prefecture}`).includes(normalized)));
     mountains.sort(order==='high'?(a,b)=>b.heightMeters-a.heightMeters||Number(a.id.slice(1))-Number(b.id.slice(1)):(a,b)=>Number(a.id.slice(1))-Number(b.id.slice(1)));
-    markerLayer.clearLayers();markers.clear();list.replaceChildren();
+    markerLayer.clearLayers();markers.clear();listButtons.clear();activeListButton=undefined;list.replaceChildren();
     const listFragment=document.createDocumentFragment();
     for(const mountain of mountains){
       const number=mountainNumber(mountain.id);
       const button=document.createElement('button');button.type='button';button.className='mt-list-item';button.dataset.mountain=mountain.id;button.setAttribute('aria-pressed',String(mountain.id===selected?.id));
       button.innerHTML=`<span class="mt-list-name">#${number} · ${esc(mountain.name)}</span><span class="mt-list-meta">${esc(mountain.region)} · ${mountain.heightMeters.toLocaleString('zh-Hant')} m</span>`;
-      button.addEventListener('click',()=>choose(mountain,'list',true));const li=document.createElement('li');li.append(button);listFragment.append(li);
+      button.addEventListener('click',()=>choose(mountain,'list',true));listButtons.set(mountain.id,button);const li=document.createElement('li');li.append(button);listFragment.append(li);
       const marker=L.marker([mountain.latitude,mountain.longitude],{keyboard:true,title:`#${number} · ${mountain.name} · ${mountain.heightMeters.toLocaleString()}公尺`,alt:`#${number} · ${mountain.name}，標高${mountain.heightMeters}公尺`,
         icon:L.divIcon({className:'mt-marker',html:`<span class="mt-pin-wrap" aria-hidden="true"><svg viewBox="0 0 32 40" focusable="false"><path class="mt-pin-path" d="M16 39S3 22.7 3 14a13 13 0 1 1 26 0c0 8.7-13 25-13 25Z"/><circle cx="16" cy="14" r="10.5"/><text class="mt-marker-number" x="16" y="17.5">${number}</text></svg></span><span class="mt-mountain-label" aria-hidden="true">${esc(mountain.name)}</span>`,iconSize:[32,40],iconAnchor:[16,39]})});
       const popupPhoto=(mountainPhotos as Record<string,{src:string;alt:string}>)[mountain.id];
@@ -445,5 +467,5 @@ export function mountJapaneseMountains(root:HTMLElement,params:URLSearchParams,d
     if(!observedInitialResize){observedInitialResize=true;return;}
     map.invalidateSize({pan:false});
   }):undefined;
-  resize?.observe(get('.mt-map'));mounted.set(root,()=>{unbindMapOverlayDismissal();unbindUserLocation();if(labelFrame)cancelAnimationFrame(labelFrame);resize?.disconnect();unbindMapRefresh();picker?.destroy();document.removeEventListener('click',onPopupDetailClick,true);mapFrame.removeEventListener('click',onPopupCloseButton,true);document.body.classList.remove('mt-mountain-detail-open');document.removeEventListener('fullscreenchange',onFullscreenChange);document.removeEventListener('keydown',onFullscreenKey);document.removeEventListener('keydown',onDialogKey);window.removeEventListener('popstate',onMountainHistory);if(mapFrame.classList.contains('mt-map-expanded'))setFallbackFullscreen(false);basemap.destroy();map.remove();});
+  resize?.observe(get('.mt-map'));mounted.set(root,()=>{window.removeEventListener('atlas-reading-change',onReadingChange);unbindMapOverlayDismissal();unbindUserLocation();if(labelFrame)cancelAnimationFrame(labelFrame);resize?.disconnect();unbindMapRefresh();picker?.destroy();document.removeEventListener('click',onPopupDetailClick,true);mapFrame.removeEventListener('click',onPopupCloseButton,true);document.body.classList.remove('mt-mountain-detail-open');document.removeEventListener('fullscreenchange',onFullscreenChange);document.removeEventListener('keydown',onFullscreenKey);document.removeEventListener('keydown',onDialogKey);window.removeEventListener('popstate',onMountainHistory);if(mapFrame.classList.contains('mt-map-expanded'))setFallbackFullscreen(false);basemap.destroy();map.remove();});
 }

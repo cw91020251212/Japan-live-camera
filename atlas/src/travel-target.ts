@@ -110,7 +110,10 @@ export function bindTravelTargets(root: HTMLElement, page: HTMLElement | null): 
   win.addEventListener('hashchange', reveal);
   page.addEventListener('toggle', onToggle, true);
   page.addEventListener('click', onClick);
-  removal.observe(root.ownerDocument.documentElement, { childList: true, subtree: true });
+  for (let node: Node | null = page.parentNode; node; node = node.parentNode) {
+    removal.observe(node, { childList: true });
+    if (node === root.ownerDocument.documentElement) break;
+  }
   reveal();
   return dispose;
 }

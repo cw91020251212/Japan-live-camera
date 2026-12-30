@@ -139,7 +139,10 @@ export function createPronunciationPlayer(sample: Pronunciation): HTMLElement | 
     audio.onerror = () => failed();
     window.addEventListener('pagehide', stop);
     observer = new MutationObserver(() => { if (!host.isConnected) stop(); });
-    observer.observe(document.documentElement, { childList: true, subtree: true });
+    for (let node: Node | null = host.parentNode; node; node = node.parentNode) {
+      observer.observe(node, { childList: true });
+      if (node === document.documentElement) break;
+    }
     update('playing');
     // Call play synchronously in the user's activation; a stale rejection must not
     // change a newer session, even when the same button was clicked again.

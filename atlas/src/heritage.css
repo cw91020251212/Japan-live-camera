@@ -67,7 +67,8 @@
 
 /* Place names stay attached to their fixed numbered marker and only appear after zoom-in. */
 .wh-map .wh-marker{overflow:visible!important;position:absolute}
-.wh-map .wh-marker>span.wh-place-label{position:absolute;top:50%;left:calc(100% + 7px);z-index:2;display:block;box-sizing:border-box;width:max-content;max-width:180px;height:auto;padding:4px 7px;border:1px solid #81998a;border-radius:5px;transform:translateY(-50%);background:#fffef4;color:#173d2e;font:700 14px/1.3 system-ui,sans-serif;text-align:center;white-space:normal;overflow-wrap:anywhere;box-shadow:0 1px 4px #16231f50;visibility:hidden;pointer-events:none}
+.wh-map .wh-marker>span.wh-place-label{position:absolute;top:50%;left:calc(100% + 7px);z-index:2;display:none;box-sizing:border-box;width:max-content;max-width:180px;height:auto;padding:4px 7px;border:1px solid #81998a;border-radius:5px;transform:translateY(-50%);background:#fffef4;color:#173d2e;font:700 14px/1.3 system-ui,sans-serif;text-align:center;white-space:normal;overflow-wrap:anywhere;box-shadow:0 1px 4px #16231f50;visibility:hidden;pointer-events:none}
+.wh-map .wh-marker>span.wh-place-label.is-visible,.wh-map .wh-marker>span.wh-place-label.is-measuring{display:block}
 .wh-map .wh-marker>span.wh-place-label.is-visible{visibility:visible}
 .wh-map .wh-marker>span.wh-place-label.is-top{top:auto;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%)}
 .wh-map .wh-marker>span.wh-place-label.is-right{top:50%;left:calc(100% + 6px);transform:translateY(-50%)}
@@ -80,8 +81,8 @@
 body.wh-detail-open{overflow:hidden!important;overscroll-behavior:none}
 
 /* Numbered heritage markers retain their original category colours with the shared lower-left to upper-right gradient. */
-.wh-cultural{background:linear-gradient(to top right,color-mix(in srgb,#a45228 78%,#000),color-mix(in srgb,#a45228 82%,#fff))}
-.wh-natural{background:linear-gradient(to top right,color-mix(in srgb,#22694d 78%,#000),color-mix(in srgb,#22694d 82%,#fff))}
+.wh-cultural{background:linear-gradient(to top right,#80401f,#b4714f)}
+.wh-natural{background:linear-gradient(to top right,#1b523c,#4a846d)}
 
 /* Keep the basemap trigger inside the map, clear of the fullscreen control. */
 .wh-map-frame{position:relative}
@@ -142,3 +143,5 @@ body.wh-detail-open{overflow:hidden!important;overscroll-behavior:none}
 /* Four- and five-character component numbers stay inside the fixed 32px heritage markers. */
 .wh-map .wh-marker.wh-marker-compact-number>span:not(.wh-place-label){font-size:12px}
 .wh-map .wh-marker.wh-marker-long-number>span:not(.wh-place-label){font-size:10px}
+.wh-list-item{content-visibility:auto;contain-intrinsic-size:auto 120px}
+.wh-marker{contain:layout style}

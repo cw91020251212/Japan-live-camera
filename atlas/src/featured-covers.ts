@@ -30,7 +30,7 @@ export function mountFeaturedCovers(root:HTMLElement,catalog:Catalog){
   const grid=document.createElement('div');grid.className='featured-cover-grid';
   const cameras=new Map(catalog.cameras.filter(c=>!c.hidden&&c.kind==='video').map(c=>[posterVideoId(c),c]));
   for(const collection of featuredCollections){
-    const poster=createStaticYoutubeThumbnail(collection.videoId,collection.title,'list');
+    const poster=createStaticYoutubeThumbnail(collection.videoId,collection.title,'list',true);
     if(!poster)continue;
     const a=document.createElement('a');a.href=collection.href;a.target='_blank';a.rel='noopener noreferrer';
     a.setAttribute('aria-describedby','cover-note');a.setAttribute('aria-label',`${collection.title}・開啟 YouTube 直播合集`);
@@ -56,7 +56,7 @@ export function mountFeaturedCovers(root:HTMLElement,catalog:Catalog){
     }
   };
   appendFeaturedCamera(featured[0]);
-  const stationPoster=createStaticYoutubeThumbnail(hakodateStationCamera.videoId,hakodateStationCamera.title,'list');
+  const stationPoster=createStaticYoutubeThumbnail(hakodateStationCamera.videoId,hakodateStationCamera.title,'list',true);
   if(stationPoster){
     const a=document.createElement('a');a.href=hakodateStationCamera.href;a.target='_blank';a.rel='noopener noreferrer';
     a.setAttribute('aria-describedby','cover-note');a.setAttribute('aria-label',`${hakodateStationCamera.title}・開啟 YouTube 直播`);

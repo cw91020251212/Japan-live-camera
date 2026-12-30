@@ -16,6 +16,8 @@ export function createYouTubeVideoCard(videoId: unknown, title: unknown, context
   thumbnail.className = 'pf-sight-video-thumbnail';
   thumbnail.src = `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`;
   thumbnail.alt = '';
+  thumbnail.width = 480;
+  thumbnail.height = 270;
   thumbnail.loading = 'lazy';
   thumbnail.decoding = 'async';
   thumbnail.referrerPolicy = 'no-referrer';

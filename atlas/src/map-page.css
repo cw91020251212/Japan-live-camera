@@ -17,7 +17,7 @@
   background: #e9ede4;
   font: 1rem/1.5 "Noto Sans TC", "Noto Sans JP", system-ui, sans-serif;
 }
-.ma-map-page *, .ma-map-page *::before, .ma-map-page *::after { box-sizing: border-box; }
+.ma-map-page * { box-sizing: border-box; }
 .ma-map-page [hidden] { display: none !important; }
 .ma-map-page h2, .ma-map-page h3, .ma-map-page p { margin: 0; }
 .ma-map-page button, .ma-map-page select, .ma-map-page input { font: inherit; }
@@ -61,10 +61,10 @@
 .ma-map-canvas > .atlas-map-load-status{position:absolute;z-index:800;top:.5rem;left:76px;right:76px;width:max-content;max-width:calc(100% - 152px);margin:0}.ma-map-canvas > .atlas-map-load-status button{min-height:36px}
 .ma-map-page .leaflet-control-attribution { background: var(--ma-paper); padding: 0 .4rem; font-size: .9rem; color: var(--ma-muted); line-height: 1.35; white-space: nowrap; }
 .ma-map-page .leaflet-control-attribution a { color: var(--ma-accent); display: inline-flex; align-items: center; min-height: 48px; }
-.ma-camera-marker { background: transparent; border: 0; display: grid; place-items: center; }
-.ma-marker-dot { display: grid; place-items: center; width: 32px; height: 32px; border: 2px solid white; border-radius: 50%; background: linear-gradient(to top right, color-mix(in srgb, var(--ma-accent) 78%, #000), color-mix(in srgb, var(--ma-accent) 82%, #fff)); box-shadow: 0 0 0 2px #333c32, 0 2px 5px #0006; color: white; font-size: .67rem; font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1; }
-.ma-marker-image .ma-marker-dot { background: linear-gradient(to top right, color-mix(in srgb, #275a3a 78%, #000), color-mix(in srgb, #275a3a 82%, #fff)); }
-.ma-marker-link .ma-marker-dot { background: linear-gradient(to top right, color-mix(in srgb, #655022 78%, #000), color-mix(in srgb, #655022 82%, #fff)); border-radius: 4px; }
+.ma-camera-marker { background: transparent; border: 0; display: block; }
+.ma-marker-dot { display: block; width: 32px; height: 32px; margin: 3px auto; border: 2px solid white; border-radius: 50%; background: linear-gradient(to top right, #752717, #a95747); box-shadow: 0 0 0 2px #333c32, 0 2px 5px #0006; color: white; font-size: .67rem; font-weight: 800; font-variant-numeric: tabular-nums; line-height: 28px; text-align: center; }
+.ma-marker-image .ma-marker-dot { background: linear-gradient(to top right, #1e462d, #4e785d); }
+.ma-marker-link .ma-marker-dot { background: linear-gradient(to top right, #4f3e1b, #81704a); border-radius: 4px; }
 .ma-camera-marker:hover .ma-marker-dot { outline: 3px solid #153fa4; outline-offset: 3px; }
 .ma-marker-selected .ma-marker-dot { outline: 3px solid #153fa4; outline-offset: 3px; }
 .ma-map-page .leaflet-tooltip { font: inherit; font-size: 1rem; padding: .4rem .6rem; border-radius: 6px; border: 2px solid var(--ma-line); color: var(--ma-ink); background: var(--ma-paper); max-width: 16rem; white-space: normal; }
@@ -199,8 +199,9 @@
 .ma-map-page .leaflet-container a.leaflet-popup-close-button{z-index:4;display:grid;place-items:center;width:34px;height:34px;padding:0;border:1px solid var(--ma-line);border-radius:8px;background:var(--ma-paper);color:var(--ma-ink);font-size:1.5rem;line-height:34px;box-shadow:0 1px 4px #1c2d2638}
 .ma-map-style-label{display:flex;align-items:center;gap:.35rem;min-height:48px;padding:0 .45rem;border:1px solid var(--ma-line);border-radius:6px;font-size:.85rem;font-weight:650}
 .ma-map-style-select{min-height:40px;max-width:12rem;border:0;background:transparent;color:var(--ma-ink);font:inherit}
-.ma-marker-content{position:relative;display:grid;place-items:center;width:38px;height:38px;overflow:visible}
-.ma-marker-place-label{position:absolute;top:50%;left:calc(100% + 7px);z-index:2;display:block;box-sizing:border-box;width:max-content;max-width:170px;padding:4px 7px;border:1px solid #81998a;border-radius:5px;translate:0 -50%;background:#fffef4;color:#173d2e;font:700 .875rem/1.3 system-ui,sans-serif;text-align:center;white-space:normal;overflow-wrap:anywhere;box-shadow:0 1px 4px #16231f50;visibility:hidden;pointer-events:none}
+.ma-marker-content{position:relative;display:block;width:38px;height:38px;overflow:visible}
+.ma-marker-place-label{position:absolute;top:50%;left:calc(100% + 7px);z-index:2;display:none;box-sizing:border-box;width:max-content;max-width:170px;padding:4px 7px;border:1px solid #81998a;border-radius:5px;translate:0 -50%;background:#fffef4;color:#173d2e;font:700 .875rem/1.3 system-ui,sans-serif;text-align:center;white-space:normal;overflow-wrap:anywhere;box-shadow:0 1px 4px #16231f50;visibility:hidden;pointer-events:none}
+.ma-marker-place-label.is-visible,.ma-marker-place-label.is-measuring{display:block}
 .ma-marker-place-label.is-visible{visibility:visible}
 .ma-marker-place-label.is-top{top:auto;bottom:calc(100% + 6px);left:50%;translate:-50% 0}
 .ma-marker-place-label.is-right{top:50%;left:calc(100% + 6px);translate:0 -50%}
@@ -232,3 +233,4 @@
 
 /* The open toolbox owns the interaction surface; map overlays must not sit above it. */
 .ma-map-page:has(.ma-toolbox[open]) .ma-map-stage :is(.ma-map-scroll-rail,.ma-map-basemap-control,.ma-map-fullscreen,.ma-user-location,.leaflet-control-zoom,.leaflet-control-attribution){visibility:hidden;pointer-events:none}
+.ma-camera-marker{contain:layout style}

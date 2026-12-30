@@ -33,6 +33,7 @@ import { publisherPosterVideoId } from "./camera-publisher-posters";
 import { appPathname } from "./pages-path";
 import { verifiedLocationFor, highlightVerifiedLocation, type VerifiedLocation } from "./camera-verified-locations";
 import { visibleMountainLabels as visiblePlaceLabels,type MountainLabelCandidate as PlaceLabelCandidate,type LabelRect } from "./mountain-map-labels";
+import { measureMarkerAndLabel, primeLabelSizes, type LabelSizeCache } from "./map-label-measure";
 
 import { bindMapOverlayDismissal } from './map-overlay-dismissal';
 
@@ -410,10 +411,25 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
   let markerMountToken = 0;
   let freeExploreRefreshFrame = 0;
   let activePlaceLabels: HTMLElement[] = [];
+  let labelSizeCache: LabelSizeCache = new WeakMap();
+  let activeSelectedMarker: L.Marker | null = null;
   let drawerReturn: HTMLElement = listToggle;
   const markers = new Map<string, L.Marker>();
   const markerCache = new Map<string, { ids: string[]; marker: L.Marker }>();
   const markerMountImmediate = typeof navigator !== "undefined" && /jsdom/i.test(navigator.userAgent);
+  const setMarkerSelectedState = (marker: L.Marker | null | undefined, active: boolean) => {
+    const element = marker?.getElement();
+    if (!element) return;
+    element.classList.toggle("ma-marker-selected", active);
+    element.setAttribute("aria-label", `${active ? "已選取：" : "選取位置："}${marker!.options.title}`);
+  };
+  const syncSelectedMarker = (nextMarker: L.Marker | null) => {
+    if (activeSelectedMarker && activeSelectedMarker !== nextMarker) {
+      setMarkerSelectedState(activeSelectedMarker, false);
+    }
+    activeSelectedMarker = nextMarker;
+    if (nextMarker) setMarkerSelectedState(nextMarker, true);
+  };
   const cancelMarkerMount = () => {
     if (!markerMountFrame) return;
     if (markerMountIdle) (window as Window & { cancelIdleCallback?: (id:number)=>void }).cancelIdleCallback?.(markerMountFrame);
@@ -421,14 +437,14 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
     markerMountFrame = 0;
     markerMountIdle = false;
   };
-  const scheduleMarkerMount = (callback: () => void) => {
-    const idleWindow = window as Window & { requestIdleCallback?: (callback:() => void, options?:{timeout:number})=>number };
+  const scheduleMarkerMount = (callback: (deadline?: IdleDeadline) => void) => {
+    const idleWindow = window as Window & { requestIdleCallback?: (callback:(deadline: IdleDeadline) => void, options?:{timeout:number})=>number };
     if (idleWindow.requestIdleCallback) {
       markerMountIdle = true;
-      markerMountFrame = idleWindow.requestIdleCallback(callback, { timeout: 100 });
+      markerMountFrame = idleWindow.requestIdleCallback(callback, { timeout: 120 });
     } else {
       markerMountIdle = false;
-      markerMountFrame = requestAnimationFrame(callback);
+      markerMountFrame = requestAnimationFrame(() => callback());
     }
   };
   let resultLimit = 80;
@@ -716,7 +732,7 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
     selected = null;
     updateUrl(null);
     rememberSelection(null);
-    for (const marker of markers.values()) marker.getElement()?.classList.remove('ma-marker-selected');
+    syncSelectedMarker(null);
     stopMedia();
     card.hidden = true;
     drawer.hidden = true;
@@ -865,10 +881,7 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
     closeSmallSheet();
     stopMedia();
     card.hidden = true;
-    for (const marker of markers.values()) {
-      marker.getElement()?.classList.remove("ma-marker-selected");
-      marker.getElement()?.setAttribute("aria-label", `選取鏡頭：${marker.options.title}`);
-    }
+    syncSelectedMarker(null);
     if (syncUrl) updateUrl(null);
     rememberSelection(null);
     refreshPlaceLabels();
@@ -899,6 +912,7 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
       const unique=showAll?[...new Set(markers.values())]:[selectedMarker!];
       const labelById=new Map<string,HTMLElement>();
       const candidates:PlaceLabelCandidate[]=[];
+      const entriesToMeasure:Array<{id:string;isSelected:boolean;element:HTMLElement;label:HTMLElement;marker:L.Marker}>=[];
       let index=0;
       for(const marker of unique){
         const isSelected=marker===selectedMarker;
@@ -907,12 +921,17 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
         const label=element?.querySelector<HTMLElement>(".ma-marker-place-label");
         if(!element||!label){index++;continue;}
         const id=String((marker as L.Marker&{locationNumber?:string}).locationNumber??index++);
+        entriesToMeasure.push({id,isSelected,element,label,marker});
+      }
+      primeLabelSizes(entriesToMeasure.map(item=>item.label),labelSizeCache);
+      for(const {id,isSelected,element,label,marker} of entriesToMeasure){
         labelById.set(id,label);
-        candidates.push({id,selected:isSelected,pin:element.getBoundingClientRect(),label:label.getBoundingClientRect()});
+        const measured=measureMarkerAndLabel(map!,viewport,element,label,labelSizeCache,38,38,19,19);
+        candidates.push({id,selected:isSelected,pin:measured.pin,label:measured.label});
       }
       const rect=(element:Element|null):LabelRect|null=>{if(!element)return null;const r=element.getBoundingClientRect();return r.width&&r.height?{left:r.left,top:r.top,right:r.right,bottom:r.bottom}:null;};
-      const obstacles=Array.from(mapElement.querySelectorAll<HTMLElement>(".leaflet-control")).map(rect).filter((item):item is LabelRect=>Boolean(item));
-      if(!mapAlert.hidden){const alertRect=rect(mapAlert);if(alertRect)obstacles.push(alertRect);}
+      const obstacles=candidates.length?Array.from(mapElement.querySelectorAll<HTMLElement>(".leaflet-control")).map(rect).filter((item):item is LabelRect=>Boolean(item)):[];
+      if(candidates.length&&!mapAlert.hidden){const alertRect=rect(mapAlert);if(alertRect)obstacles.push(alertRect);}
       const placements=visiblePlaceLabels(candidates,{left:viewport.left,top:viewport.top,right:viewport.right,bottom:viewport.bottom},obstacles);
       for(const label of activePlaceLabels)label.classList.remove("is-visible","is-top","is-right","is-left","is-bottom");
       const nextActive:HTMLElement[]=[];
@@ -958,11 +977,9 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
     if(!map)return;
     closeGroup(false);stopMedia();selected=camera;updateUrl(camera.id);rememberSelection(camera.id);
     card.hidden=true;drawer.hidden=true;listToggle.setAttribute('aria-expanded','false');closeSmallSheet();
-    for(const marker of new Set(markers.values())){
-      const active=marker===markers.get(camera.id);marker.getElement()?.classList.toggle('ma-marker-selected',active);
-      marker.getElement()?.setAttribute('aria-label',`${active?'已選取：':'選取位置：'}${marker.options.title}`);
-    }
-    const marker=markers.get(camera.id);marker?.closePopup();
+    const marker=markers.get(camera.id) ?? null;
+    syncSelectedMarker(marker);
+    marker?.closePopup();
     sizePage();
     const targetMap=map,center=L.latLng(camera.latitude,camera.longitude),zoom=Math.max(targetMap.getZoom(),14);
     cancelAnimationFrame(revealFrame);
@@ -983,12 +1000,8 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
     if (syncUrl) updateUrl(camera.id);
     rememberSelection(camera.id);
     drawer.hidden = true;
-    const selectedMarker = markers.get(camera.id);
-    for (const marker of new Set(markers.values())) {
-      const active = marker === selectedMarker;
-      marker.getElement()?.classList.toggle("ma-marker-selected", active);
-      marker.getElement()?.setAttribute("aria-label", `${active ? "已選取：" : "選取位置："}${marker.options.title}`);
-    }
+    const selectedMarker = markers.get(camera.id) ?? null;
+    syncSelectedMarker(selectedMarker);
     if(showDetails){
       renderCard(camera);openDrawer(false);card.scrollTop=0;
       const cardTitle=card.querySelector<HTMLElement>(".ma-card-title");if(cardTitle)reveal(cardTitle,card);
@@ -1554,10 +1567,11 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
       }
       const entries = [...locations.entries()];
       let cursor = 0;
-      const mountBatch = () => {
+      const mountBatch = (deadline?: IdleDeadline) => {
         if (!alive || token !== markerMountToken || !markerLayer) return;
-        const end = Math.min(cursor + (freeExplore && !markerMountImmediate ? 4 : entries.length), entries.length);
-        for (; cursor < end; cursor++) {
+        const limit = freeExplore && !markerMountImmediate ? Math.min(cursor + 16, entries.length) : entries.length;
+        for (; cursor < limit; cursor++) {
+          if (freeExplore && !markerMountImmediate && deadline && cursor > 0 && deadline.timeRemaining() < 6) break;
           const [key, members] = entries[cursor];
         const camera = members[0];
         const number = locationNumbers.get(key) ?? '000';
@@ -1591,8 +1605,12 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
           });
           marker.on("add", () => {
             const active = Boolean(selected && members.some(member => member.id === selected?.id));
-            marker.getElement()?.classList.toggle("ma-marker-selected", active);
-            marker.getElement()?.setAttribute("aria-label", `${active ? "已選取：" : "選取固定地點："}${label}${suffix}`);
+            if (active) activeSelectedMarker = marker;
+            const element = marker.getElement();
+            if (element) {
+              if (active) element.classList.add("ma-marker-selected");
+              element.setAttribute("aria-label", `${active ? "已選取：" : "選取固定地點："}${label}${suffix}`);
+            }
           });
           markerCache.set(key, { ids, marker });
         }
@@ -1762,8 +1780,12 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
     }
     renderResults();
   };
+  const onReadingChange = () => {
+    labelSizeCache = new WeakMap();
+    scheduleSize();
+  };
   window.addEventListener("atlas-memory-change", memoryChanged);
-  window.addEventListener("atlas-reading-change", scheduleSize);
+  window.addEventListener("atlas-reading-change", onReadingChange);
   window.addEventListener("resize", scheduleSize);
   window.visualViewport?.addEventListener("resize", scheduleSize);
   // Route code may replace root instead of calling mountMap again. Disconnect
@@ -1798,7 +1820,7 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
     document.removeEventListener("pointerdown", outsideTools);
     document.removeEventListener("focusin", outsideTools);
     window.removeEventListener("atlas-memory-change", memoryChanged);
-    window.removeEventListener("atlas-reading-change", scheduleSize);
+    window.removeEventListener("atlas-reading-change", onReadingChange);
     window.removeEventListener("resize", scheduleSize);
     window.visualViewport?.removeEventListener("resize", scheduleSize);
     map?.off("zoomend moveend", loadCameraDetailAtCloseZoom);
