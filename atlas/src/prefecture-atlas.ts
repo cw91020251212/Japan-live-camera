@@ -100,6 +100,7 @@ export function mountPrefectureAtlas(root:HTMLElement,params:URLSearchParams):vo
   const isGlobal=(v:AtlasView)=>Math.abs(v.k/minK-1)<.002&&Math.abs(v.cx-national.cx)<1&&Math.abs(v.cy-national.cy)<1;
   // Read static overlay boxes only on layout, never inside a drag/pinch frame.
   let lastK=NaN,lastTx=NaN,lastTy=NaN;
+  let lastLabelK=NaN,lastLabelSelected:Prefecture|undefined;
   let paintFrame=0,latest:AtlasView|null=null;
   function measureFurniture(base:DOMRect){
     const rect=(el:Element)=>{const b=el.getBoundingClientRect();return {l:b.left-base.left,t:b.top-base.top,r:b.right-base.left,b:b.bottom-base.top};};
@@ -113,20 +114,23 @@ export function mountPrefectureAtlas(root:HTMLElement,params:URLSearchParams):vo
     // One camera matrix for land and names; labels paint after every county
     // polygon and are collision-filtered in screen space.
     if(k!==lastK||tx!==lastTx||ty!==lastTy)world.setAttribute('transform',`matrix(${k} 0 0 ${k} ${tx} ${ty})`);
-    const labelBoxes=PREFECTURES.map(p=>{
-      const {x,y}=PREFECTURE_ATLAS_LABELS[p.code],font=PREFECTURE_LABEL_FONT;
-      // CJK glyph metrics vary by installed fallback font; use a generous
-      // conservative box so painted labels do not touch across platforms.
-      const cx=x*k+tx,cy=y*k+ty,w=labelWidths.get(p.code)!;
-      return {code:p.code,left:cx-w/2,top:cy-font*.72,right:cx+w/2,bottom:cy+font*.72};
-    });
-    const visibleLabels=visibleMapLabels(labelBoxes,selected?.code??null);
-    const scaleChanged=k!==lastK;
-    const fontSize=scaleChanged?`${PREFECTURE_LABEL_FONT/k}px`:'';
-    for(const [code,label] of texts){
-      const nextDisplay=visibleLabels.has(code)?'':'none';
-      if(label.style.display!==nextDisplay)label.style.display=nextDisplay;
-      if(scaleChanged)label.style.fontSize=fontSize;
+    if(k!==lastLabelK||selected!==lastLabelSelected){
+      const labelBoxes=PREFECTURES.map(p=>{
+        const {x,y}=PREFECTURE_ATLAS_LABELS[p.code],font=PREFECTURE_LABEL_FONT;
+        // CJK glyph metrics vary by installed fallback font; use a generous
+        // conservative box so painted labels do not touch across platforms.
+        const cx=x*k+tx,cy=y*k+ty,w=labelWidths.get(p.code)!;
+        return {code:p.code,left:cx-w/2,top:cy-font*.72,right:cx+w/2,bottom:cy+font*.72};
+      });
+      const visibleLabels=visibleMapLabels(labelBoxes,selected?.code??null);
+      const scaleChanged=k!==lastLabelK;
+      const fontSize=scaleChanged?`${PREFECTURE_LABEL_FONT/k}px`:'';
+      for(const [code,label] of texts){
+        const nextDisplay=visibleLabels.has(code)?'':'none';
+        if(label.style.display!==nextDisplay)label.style.display=nextDisplay;
+        if(scaleChanged)label.style.fontSize=fontSize;
+      }
+      lastLabelK=k;lastLabelSelected=selected;
     }
     lastK=k;lastTx=tx;lastTy=ty;
     for(const [key,value] of [['scale',k],['zoom',k/minK],['cx',cx],['cy',cy]] as const){const text=String(rounded(value));if(svg.dataset[key]!==text)svg.dataset[key]=text;}

@@ -585,6 +585,251 @@ function buildPreparedData(root: string) {
   return { bundles, mascotBoot, normalizedLocations };
 }
 
+const COMPACT_MASCOT_SCOPES = ['prefecture', 'municipality', 'regional', 'organization'] as const;
+const COMPACT_MASCOT_LABELS = ['ゆるキャラグランプリ公式サイト', '日本ご当地キャラクター協会'] as const;
+const YURUGP_SOURCE_PREFIX = 'https://www.yurugp.jp/yvs/vote/detail/';
+const YURUGP_BLOB_PREFIX = 'https://www.yurugp.jp/rails/active_storage/blobs/proxy/';
+const ASSOC_UPLOAD_PREFIX = 'https://gotouchi-chara.jp/wp_jlca/wp-content/uploads/';
+const CAMERA_LAND_COMPACT_ID = '\0virtual:camera-land-compact.js';
+
+export function encodeCameraLandModule(rawJson: string): string {
+  const land = JSON.parse(rawJson) as {
+    type: string;
+    features: Array<{
+      type: string;
+      properties: { code: string; anchor: [number, number]; clearM: number; color: number; [k: string]: unknown };
+      geometry: { type: 'Polygon' | 'MultiPolygon'; coordinates: number[][][] | number[][][][] };
+    }>;
+  };
+  if (land.type !== 'FeatureCollection' || !Array.isArray(land.features)) {
+    throw new Error('Unexpected camera-land.json structure');
+  }
+  const encodeRing = (ring: number[][]): number[] => {
+    const out: number[] = [];
+    let px = 0;
+    let py = 0;
+    for (const pair of ring) {
+      const lon = pair[0];
+      const lat = pair[1];
+      const x = Math.round(lon * 1e6);
+      const y = Math.round(lat * 1e6);
+      if (x / 1e6 !== lon || y / 1e6 !== lat) {
+        throw new Error(`camera-land.json coordinate exceeds 1e6 lossless precision: [${lon}, ${lat}]`);
+      }
+      out.push(x - px, y - py);
+      px = x;
+      py = y;
+    }
+    return out;
+  };
+  const encoded = land.features.map(feature => {
+    const p = feature.properties;
+    const g = feature.geometry;
+    const coords = g.type === 'Polygon'
+      ? (g.coordinates as number[][][]).map(encodeRing)
+      : (g.coordinates as number[][][][]).map(poly => poly.map(encodeRing));
+    const propKeys = Object.keys(p);
+    const hasOnlyStandardProps = propKeys.length === 4
+      && propKeys.includes('code') && propKeys.includes('anchor')
+      && propKeys.includes('clearM') && propKeys.includes('color');
+    const row: unknown[] = [p.code, p.anchor[0], p.anchor[1], p.clearM, p.color, g.type === 'Polygon' ? 0 : 1, coords];
+    if (!hasOnlyStandardProps) row.push(p);
+    return row;
+  });
+  return `
+const rows = ${JSON.stringify(encoded)};
+function decodeRing(arr) {
+  const ring = new Array(arr.length / 2);
+  let x = 0, y = 0;
+  for (let i = 0, j = 0; i < arr.length; i += 2, j++) {
+    x += arr[i]; y += arr[i + 1];
+    ring[j] = [x / 1e6, y / 1e6];
+  }
+  return ring;
+}
+export default {
+  type: 'FeatureCollection',
+  features: rows.map(r => ({
+    type: 'Feature',
+    properties: r[7] ?? { code: r[0], anchor: [r[1], r[2]], clearM: r[3], color: r[4] },
+    geometry: {
+      type: r[5] === 0 ? 'Polygon' : 'MultiPolygon',
+      coordinates: r[5] === 0 ? r[6].map(decodeRing) : r[6].map(poly => poly.map(decodeRing)),
+    },
+  })),
+};
+`;
+}
+
+function encodeMascotBootModule(
+  mascotBoot: {
+    asOf: string;
+    entries: any[];
+    articlePhotos: any[];
+    staticEmbeds: any[];
+    linkPreviews: Record<string, string | [string, string]>;
+    rawPreviews: Record<string, { url: string; sourceUrl: string }>;
+  },
+  renderModule: string,
+  anchorModule: string,
+): string {
+  const prefBaseTerms: Record<string, string[]> = {};
+  for (const pref of PREFECTURES) {
+    prefBaseTerms[pref.code] = Array.from(new Set(
+      [pref.ja, pref.zh, PREF_ROMAJI[Number(pref.code) - 1]].filter(Boolean).map(normalizeMascotQuery),
+    ));
+  }
+  const coreKeys = new Set([
+    'id', 'name', 'code', 'locality', 'scope', 'summary',
+    'sourceUrl', 'sourceLabel', 'sourceId', 'nameTerms', 'extraTerms',
+  ]);
+  const compactRows = mascotBoot.entries.map((entry: any) => {
+    const isDefaultYuru = typeof entry.sourceId === 'string'
+      && entry.id === `yurugp-${entry.sourceId}`
+      && entry.sourceUrl === `${YURUGP_SOURCE_PREFIX}${entry.sourceId}`;
+    const scopeIdx = COMPACT_MASCOT_SCOPES.indexOf(entry.scope);
+    const labelIdx = entry.sourceLabel !== undefined
+      ? (COMPACT_MASCOT_LABELS as readonly string[]).indexOf(entry.sourceLabel)
+      : -2;
+    const nameSet = new Set<string>(entry.nameTerms);
+    const expectedExtra = Array.from(new Set([
+      normalizeMascotQuery(entry.locality),
+      ...(prefBaseTerms[entry.code] ?? []),
+    ])).filter(t => t && !nameSet.has(t));
+    const sameExtra = expectedExtra.length === entry.extraTerms.length
+      && expectedExtra.every((t, i) => t === entry.extraTerms[i]);
+    const isSimpleName = entry.nameTerms.length === 1
+      && entry.nameTerms[0] === normalizeMascotQuery(entry.name);
+    const rest: Record<string, unknown> = {};
+    let hasRest = false;
+    for (const [k, v] of Object.entries(entry)) {
+      if (!coreKeys.has(k) && v !== undefined) {
+        rest[k] = v;
+        hasRest = true;
+      }
+    }
+    const row: unknown[] = [
+      isDefaultYuru ? 0 : entry.id,
+      entry.name,
+      entry.code,
+      entry.locality,
+      scopeIdx >= 0 ? scopeIdx : entry.scope,
+      isDefaultYuru ? 0 : entry.sourceUrl,
+      labelIdx === -2 ? null : labelIdx >= 0 ? labelIdx : entry.sourceLabel,
+      isSimpleName ? 0 : entry.nameTerms,
+      sameExtra ? 0 : entry.extraTerms,
+      entry.summary ?? null,
+      entry.sourceId ?? null,
+    ];
+    if (hasRest) row.push(rest);
+    else if (entry.sourceId === undefined) {
+      row.pop();
+      if (entry.summary === undefined) row.pop();
+    }
+    return row;
+  });
+
+  const yurugpPreviews: Record<string, string> = {};
+  const assocPreviews: Record<string, [string, string]> = {};
+  const otherPreviews: Record<string, string | [string, string]> = {};
+  for (const [id, item] of Object.entries(mascotBoot.rawPreviews)) {
+    if (!item || typeof item.url !== 'string' || typeof item.sourceUrl !== 'string') continue;
+    if (id.startsWith('yurugp-') && item.url.startsWith(YURUGP_BLOB_PREFIX) && item.sourceUrl === `${YURUGP_SOURCE_PREFIX}${id.slice(7)}`) {
+      yurugpPreviews[id.slice(7)] = item.url.slice(YURUGP_BLOB_PREFIX.length);
+    } else if (id.startsWith('association-') && item.url.startsWith(ASSOC_UPLOAD_PREFIX)) {
+      assocPreviews[id.slice(12)] = [item.url.slice(ASSOC_UPLOAD_PREFIX.length), item.sourceUrl];
+    } else {
+      otherPreviews[id] = [item.url, item.sourceUrl];
+    }
+  }
+
+  return `
+    import { renderMascotStaticEmbed } from ${JSON.stringify(renderModule)};
+    import { travelAnchor } from ${JSON.stringify(anchorModule)};
+    const SCOPES = ${JSON.stringify(COMPACT_MASCOT_SCOPES)};
+    const LABELS = ${JSON.stringify(COMPACT_MASCOT_LABELS)};
+    const YURUGP_SRC = ${JSON.stringify(YURUGP_SOURCE_PREFIX)};
+    const YURUGP_BLOB = ${JSON.stringify(YURUGP_BLOB_PREFIX)};
+    const ASSOC_UP = ${JSON.stringify(ASSOC_UPLOAD_PREFIX)};
+    const VARIANTS = ${JSON.stringify(MASCOT_VARIANTS)};
+    const PREF_BASE = ${JSON.stringify(prefBaseTerms)};
+    const norm = v => v.normalize('NFKC').toLowerCase().replace(/[\\u30a1-\\u30f6]/g, c => String.fromCharCode(c.charCodeAt(0) - 0x60)).normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').normalize('NFC').replace(/./gu, c => VARIANTS[c] ?? c).replace(/[\\s\\u3000・･＆&（）()：:、,\\-–—'’]/g, '');
+    const compactRows = ${JSON.stringify(compactRows)};
+    const data = { asOf: ${JSON.stringify(mascotBoot.asOf)}, items: [] };
+    const articlePhotos = ${JSON.stringify(mascotBoot.articlePhotos)};
+    const staticEmbeds = ${JSON.stringify(mascotBoot.staticEmbeds)};
+    const yurugpPreviews = ${JSON.stringify(yurugpPreviews)};
+    const assocPreviews = ${JSON.stringify(assocPreviews)};
+    const otherPreviews = ${JSON.stringify(otherPreviews)};
+    let cachedBoot;
+    let previewMap;
+    export function loadMascotDirectoryBoot() {
+      if (!cachedBoot) {
+        const entries = compactRows.map(r => {
+          const code = r[2];
+          const locality = r[3];
+          const sourceId = r[10] ?? undefined;
+          const id = r[0] === 0 ? 'yurugp-' + sourceId : r[0];
+          const sourceUrl = r[5] === 0 ? YURUGP_SRC + sourceId : r[5];
+          const sourceLabel = r[6] === null || r[6] === undefined ? undefined : typeof r[6] === 'number' ? LABELS[r[6]] : r[6];
+          const nameTerms = r[7] === 0 ? [norm(r[1])] : r[7];
+          let extraTerms;
+          if (r[8] === 0) {
+            const nameSet = new Set(nameTerms);
+            const loc = norm(locality);
+            const base = PREF_BASE[code] || [];
+            const seen = new Set();
+            extraTerms = [];
+            if (loc && !nameSet.has(loc)) { seen.add(loc); extraTerms.push(loc); }
+            for (const t of base) {
+              if (t && !nameSet.has(t) && !seen.has(t)) { seen.add(t); extraTerms.push(t); }
+            }
+          } else {
+            extraTerms = r[8];
+          }
+          const terms = [...nameTerms, ...extraTerms];
+          const item = { id, name: r[1], code, locality, scope: typeof r[4] === 'number' ? SCOPES[r[4]] : r[4], sourceUrl };
+          if (r[9] !== null && r[9] !== undefined) item.summary = r[9];
+          if (sourceLabel !== undefined) item.sourceLabel = sourceLabel;
+          if (sourceId !== undefined) item.sourceId = sourceId;
+          if (r[11]) Object.assign(item, r[11]);
+          item.nameTerms = nameTerms;
+          item.terms = terms;
+          item.searchText = terms.join('|');
+          return item;
+        });
+        cachedBoot = { data, entries };
+      }
+      return cachedBoot;
+    }
+    export function getMascotLinkPreviews() {
+      if (!previewMap) {
+        previewMap = Object.create(null);
+        for (const [suffix, blob] of Object.entries(yurugpPreviews)) {
+          previewMap['yurugp-' + suffix] = { url: YURUGP_BLOB + blob, sourceUrl: YURUGP_SRC + suffix };
+        }
+        for (const [suffix, pair] of Object.entries(assocPreviews)) {
+          previewMap['association-' + suffix] = { url: ASSOC_UP + pair[0], sourceUrl: pair[1] };
+        }
+        for (const [id, value] of Object.entries(otherPreviews)) {
+          previewMap[id] = { url: value[0], sourceUrl: value[1] };
+        }
+      }
+      return previewMap;
+    }
+    export function findMascotGuideArticlePhoto(code, title) {
+      return articlePhotos.find(item => item.code === code && item.title === title);
+    }
+    export function appendMascotPreviewStaticEmbed(holder, code, title) {
+      if (holder.tagName !== 'ARTICLE' || holder.id !== travelAnchor('guide', title)
+        || holder.getAttribute('aria-label') !== title || !holder.querySelector('.lg-item-text')
+        || holder.querySelector('.pf-article-photo, .lg-mascot-static-embed')) return false;
+      const item = staticEmbeds.find(value => value.code === code && value.title === title);
+      return item ? renderMascotStaticEmbed(holder, item) : false;
+    }
+  `;
+}
+
 export function dataSplitPlugin(): Plugin {
   let root = process.cwd();
   let isBuild = false;
@@ -629,10 +874,18 @@ export function dataSplitPlugin(): Plugin {
         if (id === './home-hydrate' && normalizedImporter.endsWith('/src/home.ts')) {
           return '\0virtual:home-hydrate-stub';
         }
+        if (id === './camera-land.json' && (normalizedImporter.endsWith('/src/camera-basemap.ts') || normalizedImporter.endsWith('/src/shared-basemap-control.ts'))) {
+          return CAMERA_LAND_COMPACT_ID;
+        }
       }
       return undefined;
     },
     load(id) {
+      if (id === CAMERA_LAND_COMPACT_ID) {
+        const file = resolve(root, 'src/camera-land.json');
+        this.addWatchFile(file);
+        return encodeCameraLandModule(readFileSync(file, 'utf8'));
+      }
       if (id === `\0${PRONUNCIATION_ID}`) {
         const file = resolve(root, 'data/pronunciation-sources.json');
         this.addWatchFile(file);
@@ -682,44 +935,10 @@ export function dataSplitPlugin(): Plugin {
       }
       if (id === '\0virtual:mascot-boot-compiled') {
         const { mascotBoot } = getPrepared();
+        const rawPreviews = JSON.parse(readFileSync(resolve(root, 'data/mascot-link-previews.json'), 'utf8')).items as Record<string, { url: string; sourceUrl: string }>;
         const renderModule = resolve(root, 'src/mascot-static-embed-render.ts').replaceAll('\\', '/');
         const anchorModule = resolve(root, 'src/travel-anchor.ts').replaceAll('\\', '/');
-        return `
-          import { renderMascotStaticEmbed } from ${JSON.stringify(renderModule)};
-          import { travelAnchor } from ${JSON.stringify(anchorModule)};
-          const compactEntries = ${JSON.stringify(mascotBoot.entries)};
-          const entries = compactEntries.map(({ extraTerms, ...rest }) => {
-            const terms = [...rest.nameTerms, ...extraTerms];
-            return { ...rest, terms, searchText: terms.join('|') };
-          });
-          const data = { asOf: ${JSON.stringify(mascotBoot.asOf)}, items: [] };
-          const articlePhotos = ${JSON.stringify(mascotBoot.articlePhotos)};
-          const staticEmbeds = ${JSON.stringify(mascotBoot.staticEmbeds)};
-          const compactPreviews = ${JSON.stringify(mascotBoot.linkPreviews)};
-          let previewMap;
-          export function loadMascotDirectoryBoot() { return { data, entries }; }
-          export function getMascotLinkPreviews() {
-            if (!previewMap) {
-              previewMap = Object.create(null);
-              for (const [id, value] of Object.entries(compactPreviews)) {
-                previewMap[id] = typeof value === 'string'
-                  ? { url: value, sourceUrl: 'https://www.yurugp.jp/yvs/vote/detail/' + id.slice(7) }
-                  : { url: value[0], sourceUrl: value[1] };
-              }
-            }
-            return previewMap;
-          }
-          export function findMascotGuideArticlePhoto(code, title) {
-            return articlePhotos.find(item => item.code === code && item.title === title);
-          }
-          export function appendMascotPreviewStaticEmbed(holder, code, title) {
-            if (holder.tagName !== 'ARTICLE' || holder.id !== travelAnchor('guide', title)
-              || holder.getAttribute('aria-label') !== title || !holder.querySelector('.lg-item-text')
-              || holder.querySelector('.pf-article-photo, .lg-mascot-static-embed')) return false;
-            const item = staticEmbeds.find(value => value.code === code && value.title === title);
-            return item ? renderMascotStaticEmbed(holder, item) : false;
-          }
-        `;
+        return encodeMascotBootModule({ ...mascotBoot, rawPreviews }, renderModule, anchorModule);
       }
       if (id.startsWith(`\0${BUNDLE_PREFIX}`)) {
         const code = id.slice(`\0${BUNDLE_PREFIX}`.length);

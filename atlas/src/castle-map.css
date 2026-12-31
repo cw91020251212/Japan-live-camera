@@ -469,3 +469,4 @@ body.castle-detail-open { overflow: hidden !important; overscroll-behavior: none
 .castle-map-frame.is-fullscreen .castle-picker-slot{left:calc(max(10px,env(safe-area-inset-left,0px)) + 42px)}
 .castle-map-frame.is-fullscreen .castle-basemap-host{top:max(10px,env(safe-area-inset-top,0px));left:calc(max(10px,env(safe-area-inset-left,0px)) + 84px)}
 @media(max-width:760px){.castle-basemap-host{top:10px;left:94px}.castle-picker-slot{top:10px;left:52px;max-width:calc(100% - 162px)}.castle-picker-toggle{width:34px;height:34px;min-height:34px}.castle-map-frame.is-fullscreen .castle-picker-slot{left:calc(max(10px,env(safe-area-inset-left,0px)) + 42px)}}
+.castle-map-marker{contain:layout style}

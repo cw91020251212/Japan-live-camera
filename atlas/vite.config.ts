@@ -8,7 +8,7 @@ export default defineConfig({
   server:{allowedHosts:true},
   build:{rollupOptions:{
     input:{main:'index.html',credits:'photo-credits.html'},
-    output:{manualChunks(id){if(id.endsWith('/src/camera-land.json'))return 'camera-geography';}},
+    output:{manualChunks(id){if(id.endsWith('/src/camera-land.json')||id==='\0virtual:camera-land-compact.js')return 'camera-geography';}},
   }},
   test:{environment:'node'}
 });

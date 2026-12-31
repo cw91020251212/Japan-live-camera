@@ -6,6 +6,28 @@ import './youtube-poster.css';
 export type PosterSize = 'list' | 'detail';
 const VIDEO_ID = /^[A-Za-z0-9_-]{11}$/;
 
+let sharedObserverCtor: typeof IntersectionObserver | undefined;
+let sharedObserver: IntersectionObserver | undefined;
+const observedPosterCallbacks = new WeakMap<Element, () => void>();
+function observePoster(element: Element, onVisible: () => void): void {
+  const Ctor = typeof IntersectionObserver === 'function' ? IntersectionObserver : undefined;
+  if (!Ctor) { onVisible(); return; }
+  if (!sharedObserver || sharedObserverCtor !== Ctor) {
+    sharedObserverCtor = Ctor;
+    sharedObserver = new Ctor(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        const callback = observedPosterCallbacks.get(entry.target);
+        sharedObserver?.unobserve(entry.target);
+        observedPosterCallbacks.delete(entry.target);
+        callback?.();
+      }
+    }, { rootMargin: '240px' });
+  }
+  observedPosterCallbacks.set(element, onVisible);
+  sharedObserver.observe(element);
+}
+
 export function createPoster(id: string, size: PosterSize, alt: string, candidates: string[], missingLabel = '暫無封面', unavailableLabel = missingLabel, deferUntilVisible = false): HTMLElement {
   const frame = document.createElement('span');
   frame.className = `yt-poster yt-poster-${size}`;
@@ -50,13 +72,12 @@ export function createPoster(id: string, size: PosterSize, alt: string, candidat
   const start = () => {
     if (started) return;
     started = true;
-    observer?.disconnect();
+    sharedObserver?.unobserve(frame);
+    observedPosterCallbacks.delete(frame);
     next();
   };
-  const observer = deferUntilVisible && typeof IntersectionObserver === 'function'
-    ? new IntersectionObserver(entries => { if (entries.some(entry => entry.isIntersecting)) start(); }, { rootMargin: '240px' })
-    : undefined;
-  if (observer) observer.observe(frame); else start();
+  if (deferUntilVisible && typeof IntersectionObserver === 'function') observePoster(frame, start);
+  else start();
   return frame;
 }
 

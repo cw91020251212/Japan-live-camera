@@ -151,6 +151,7 @@ export function mountCameraBasemap(map:L.Map,selectedCode:string|undefined,large
   let destroyed=false, moving=false;
   let detail=false;
 
+  const iconMetrics=new WeakMap<HTMLElement,{w:number;h:number;ml:number;mt:number}>();
   function refreshLabels():void {
     if(destroyed || moving)return;
     const font=largeNames?24:16;
@@ -181,12 +182,18 @@ export function mountCameraBasemap(map:L.Map,selectedCode:string|undefined,large
       for(const icon of Array.from(icons)){
         if(icon.hidden || icon.style.display==='none' || icon.style.visibility==='hidden' || icon.style.opacity==='0')continue;
         const pos=(icon as HTMLElement & {_leaflet_pos?:L.Point})._leaflet_pos;
-        const w=parseFloat(icon.style.width),h=parseFloat(icon.style.height);
+        let metrics=iconMetrics.get(icon);
+        if(!metrics){
+          const w=parseFloat(icon.style.width),h=parseFloat(icon.style.height);
+          if(w>0 && h>0){
+            metrics={w,h,ml:parseFloat(icon.style.marginLeft)||0,mt:parseFloat(icon.style.marginTop)||0};
+            iconMetrics.set(icon,metrics);
+          }
+        }
         let rect:Rect;
-        if(pos && w>0 && h>0){
+        if(pos && metrics){
           const pt=map.layerPointToContainerPoint(pos);
-          const ml=parseFloat(icon.style.marginLeft)||0,mt=parseFloat(icon.style.marginTop)||0;
-          rect={left:pt.x+ml-CAMERA_GAP,top:pt.y+mt-CAMERA_GAP,right:pt.x+ml+w+CAMERA_GAP,bottom:pt.y+mt+h+CAMERA_GAP};
+          rect={left:pt.x+metrics.ml-CAMERA_GAP,top:pt.y+metrics.mt-CAMERA_GAP,right:pt.x+metrics.ml+metrics.w+CAMERA_GAP,bottom:pt.y+metrics.mt+metrics.h+CAMERA_GAP};
         }else{
           const bounds=icon.getBoundingClientRect();
           if(bounds.width<=0 || bounds.height<=0)continue;

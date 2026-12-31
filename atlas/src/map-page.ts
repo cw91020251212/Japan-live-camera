@@ -33,7 +33,7 @@ import { publisherPosterVideoId } from "./camera-publisher-posters";
 import { appPathname } from "./pages-path";
 import { verifiedLocationFor, highlightVerifiedLocation, type VerifiedLocation } from "./camera-verified-locations";
 import { visibleMountainLabels as visiblePlaceLabels,type MountainLabelCandidate as PlaceLabelCandidate,type LabelRect } from "./mountain-map-labels";
-import { measureMarkerAndLabel, primeLabelSizes, type LabelSizeCache } from "./map-label-measure";
+import { getCachedMarkerLabel, measureMarkerAndLabel, primeLabelSizes, type LabelSizeCache } from "./map-label-measure";
 
 import { bindMapOverlayDismissal } from './map-overlay-dismissal';
 
@@ -475,15 +475,20 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
   const regionCameras = exploreCameras.filter((camera) => region === "all" || camera.regionId === region);
   const allCameras = regionCameras.filter((camera) => !pref
     || (camera.prefectureJa === pref.ja && camera.regionId === pref.regionId));
-  const prefectureCameraCounts = new Map(PREFECTURES.map(item => [item.code,
-    exploreCameras.filter(camera => camera.regionId === item.regionId && camera.prefectureJa === item.ja).length]));
+  const prefByCode = new Map(PREFECTURES.map(item => [item.code, item]));
+  const prefCodeByRegionAndJa = new Map(PREFECTURES.map(item => [`${item.regionId}\0${item.ja}`, item.code]));
+  const prefectureCameraCounts = new Map<string, number>();
+  for (const camera of exploreCameras) {
+    const code = prefCodeByRegionAndJa.get(`${camera.regionId}\0${camera.prefectureJa}`);
+    if (code) prefectureCameraCounts.set(code, (prefectureCameraCounts.get(code) ?? 0) + 1);
+  }
   const prefecturePicker = bindPrefecturePicker(prefecturePickerHost, code => {
-    const next = PREFECTURES.find(item => item.code === code);
+    const next = prefByCode.get(code);
     if (next) window.location.assign(new URL(mapRouteHref(next.regionId, next), window.location.origin).href);
   });
   const prefecturePickerToggle = prefecturePickerHost.querySelector<HTMLButtonElement>(".pa-picker-toggle")!;
   for (const option of Array.from(prefecturePickerHost.querySelectorAll<HTMLButtonElement>("[data-pref-code]"))) {
-    const selectedPref = PREFECTURES.find(item => item.code === option.dataset.prefCode);
+    const selectedPref = option.dataset.prefCode ? prefByCode.get(option.dataset.prefCode) : undefined;
     if (!selectedPref) continue;
     const cameraCount = prefectureCameraCounts.get(selectedPref.code) ?? 0;
     option.append(el("span", "ma-pref-camera-count", String(cameraCount)));
@@ -918,7 +923,7 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
         const isSelected=marker===selectedMarker;
         if(!isSelected&&viewBounds&&!viewBounds.contains(marker.getLatLng())){index++;continue;}
         const element=marker.getElement();
-        const label=element?.querySelector<HTMLElement>(".ma-marker-place-label");
+        const label=element?getCachedMarkerLabel(element,".ma-marker-place-label"):null;
         if(!element||!label){index++;continue;}
         const id=String((marker as L.Marker&{locationNumber?:string}).locationNumber??index++);
         entriesToMeasure.push({id,isSelected,element,label,marker});
@@ -1417,8 +1422,12 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
     // Rebuild on opening; the shared poster component handles visible-row loading.
     if (drawer.hidden) return;
     const terms = searchTerms(query);
-    const cameraMatches = visibleCameras.filter((camera) => searchMatchesText(cameraSearchText.get(camera.id) ?? "", terms));
-    const doorMatches = visibleDoors.filter((door) => searchMatchesText(doorSearchText.get(door.id) ?? "", terms));
+    const cameraMatches = terms.length
+      ? visibleCameras.filter((camera) => searchMatchesText(cameraSearchText.get(camera.id) ?? "", terms))
+      : visibleCameras;
+    const doorMatches = terms.length
+      ? visibleDoors.filter((door) => searchMatchesText(doorSearchText.get(door.id) ?? "", terms))
+      : visibleDoors;
     resultSummary.textContent = `${cameraMatches.length} 個鏡頭 · ${doorMatches.length} 個無座標入口${query ? `，搜尋「${query}」` : ""}`;
     if (regionalSources.length) resultSummary.textContent += ` · ${regionalSources.length} 個地方索引`;
     if (cameraMatches.length) {
@@ -1618,7 +1627,14 @@ export function mountMap(root: HTMLElement, catalog: Catalog, region: RegionId |
         if (!markerLayer.hasLayer(marker)) markerLayer.addLayer(marker);
       }
         if (cursor < entries.length) scheduleMarkerMount(mountBatch);
-        else { markerMountFrame = 0; markerMountIdle = false; }
+        else {
+          markerMountFrame = 0;
+          markerMountIdle = false;
+          if (freeExplore && !markerMountImmediate) {
+            basemap?.refreshLabels();
+            refreshPlaceLabels();
+          }
+        }
       };
       if (freeExplore && !markerMountImmediate) scheduleMarkerMount(mountBatch);
       else mountBatch();

@@ -89,9 +89,9 @@ function collectClosure(index: BundleIndex, entryModuleIds: readonly string[]): 
   return { js, css: [...css] };
 }
 
-function routeModuleTargets(route: string, srcRoot: string): string[] {
+export function routeModuleTargets(route: string, srcRoot: string): string[] {
   const src = (name: string) => `${srcRoot}/${name}`;
-  if (route === '') return [src('home.ts')];
+  if (route === '') return [src('home.ts'), src('home-hydrate.ts')];
   if (route.startsWith('map/')) return [src('map-page.ts')];
   if (route === 'onsen') return [src('onsen-map.ts')];
   if (route === 'mountains') return [src('mountain-map.ts')];
@@ -100,7 +100,7 @@ function routeModuleTargets(route: string, srcRoot: string): string[] {
   if (route === 'prefecture-map') return [src('prefecture-atlas.ts')];
   if (route === 'history') return [src('history-map.ts')];
   if (route === 'mascots') return [src('mascot-directory.ts')];
-  if (route === 'phrasebook') return [src('phrasebook-page.ts')];
+  if (route === 'phrasebook') return [src('phrasebook.ts')];
   if (route.startsWith('places/')) {
     const code = route.slice('places/'.length);
     return [
@@ -114,7 +114,7 @@ function routeModuleTargets(route: string, srcRoot: string): string[] {
   return [];
 }
 
-function injectRouteHints(html: string, route: string, base: string, srcRoot: string, index: BundleIndex | null): string {
+export function injectRouteHints(html: string, route: string, base: string, srcRoot: string, index: BundleIndex | null): string {
   if (!index) return html;
   const { js, css } = collectClosure(index, routeModuleTargets(route, srcRoot));
   const tags: string[] = [];
@@ -156,7 +156,7 @@ function injectRouteHints(html: string, route: string, base: string, srcRoot: st
   }
   if (route === 'mountains') {
     pushLink('<link rel="preconnect" href="https://cyberjapandata.gsi.go.jp" crossorigin/>', 'https://cyberjapandata.gsi.go.jp');
-  } else if (route === 'heritage') {
+  } else if (route === 'heritage' || route.startsWith('map/') || route === 'onsen') {
     pushLink('<link rel="preconnect" href="https://tile.openstreetmap.org" crossorigin/>', 'https://tile.openstreetmap.org');
   }
 

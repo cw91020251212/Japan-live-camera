@@ -113,6 +113,8 @@
   border: 1px solid var(--pb-line);
   border-radius: 8px;
   background: var(--pb-paper);
+  content-visibility: auto;
+  contain-intrinsic-size: auto 116px;
 }
 .pb-phrase-copy { min-width: 0; overflow-wrap: anywhere; }
 .pb-phrase-copy p { margin: 0; }

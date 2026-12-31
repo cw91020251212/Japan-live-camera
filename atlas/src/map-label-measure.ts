@@ -3,6 +3,21 @@ import type { LabelRect } from './mountain-map-labels';
 
 export type LabelSizeCache = WeakMap<HTMLElement, { width: number; height: number }>;
 
+const cachedMarkerLabels = new WeakMap<HTMLElement, Map<string, HTMLElement | null>>();
+
+/** Cache marker-to-label element lookup so pan/zoom passes skip repeated querySelector walks. */
+export function getCachedMarkerLabel(markerElement: HTMLElement, selector: string): HTMLElement | null {
+  let bySelector = cachedMarkerLabels.get(markerElement);
+  if (!bySelector) {
+    bySelector = new Map();
+    cachedMarkerLabels.set(markerElement, bySelector);
+  }
+  if (bySelector.has(selector)) return bySelector.get(selector) ?? null;
+  const label = markerElement.querySelector<HTMLElement>(selector);
+  bySelector.set(selector, label);
+  return label;
+}
+
 /**
  * Batch-measure uncached label elements that are temporarily display:block via
  * `.is-measuring` so hidden labels (`display: none`) skip layout until needed.

@@ -148,28 +148,79 @@ export function bindPhotoLightbox(container: HTMLElement): () => void {
   const caption = doc.createElement('figcaption'); caption.className = 'photo-lightbox-caption';
   stage.append(image); figure.append(stage, caption); dialog.append(close, zoomControls, figure); doc.body.append(dialog);
   let zoomScale = 1, offsetX = 0, offsetY = 0;
+  let appliedScale = 1;
+  let stageMetrics: { stageLeft: number; stageTop: number; stageW: number; stageH: number; imgBaseW: number; imgBaseH: number } | null = null;
+  let lastZoomedAttr = '';
+  let lastCursor = '';
+  let lastZoomText = '';
+  let lastTransform = '';
   let activePointer: number | null = null, dragX = 0, dragY = 0, didPan = false, didPinch = false;
   const pointers = new Map<number,{x:number;y:number}>();
   let pinchStartDistance = 0, pinchStartZoom = 1;
+  const invalidateMetrics = () => { stageMetrics = null; };
+  const readMetrics = () => {
+    if (stageMetrics && stageMetrics.stageW > 0 && stageMetrics.imgBaseW > 0) return stageMetrics;
+    const stageBox = stage.getBoundingClientRect();
+    const imageBox = image.getBoundingClientRect();
+    const divisor = appliedScale || 1;
+    const metrics = {
+      stageLeft: stageBox.left,
+      stageTop: stageBox.top,
+      stageW: stageBox.width,
+      stageH: stageBox.height,
+      imgBaseW: imageBox.width / divisor,
+      imgBaseH: imageBox.height / divisor,
+    };
+    if (metrics.stageW > 0 && metrics.stageH > 0 && metrics.imgBaseW > 0 && metrics.imgBaseH > 0) {
+      stageMetrics = metrics;
+    }
+    return metrics;
+  };
+  const onImageLoad = () => invalidateMetrics();
+  image.addEventListener('load', onImageLoad);
+  win.addEventListener('resize', invalidateMetrics);
   const pointerDistance = () => {
     const [first,second]=Array.from(pointers.values());
     return first&&second?Math.hypot(second.x-first.x,second.y-first.y):0;
   };
   const renderZoom = () => {
-    image.style.transform = `translate3d(${offsetX}px, ${offsetY}px, 0) scale(${zoomScale})`;
-    image.dataset.zoomed = String(zoomScale > 1);
-    image.style.cursor = zoomScale > 1 ? (activePointer === null ? 'grab' : 'grabbing') : 'zoom-in';
-    zoomStatus.textContent = `${Math.round(zoomScale * 100)}%`;
-    const stageBox = stage.getBoundingClientRect(), imageBox = image.getBoundingClientRect();
-    const maxX = Math.max(0, (imageBox.width - stageBox.width) / 2), maxY = Math.max(0, (imageBox.height - stageBox.height) / 2);
-    offsetX = Math.max(-maxX, Math.min(maxX, offsetX)); offsetY = Math.max(-maxY, Math.min(maxY, offsetY));
-    image.style.transform = `translate3d(${offsetX}px, ${offsetY}px, 0) scale(${zoomScale})`;
+    if (zoomScale === 1) {
+      offsetX = 0;
+      offsetY = 0;
+    } else {
+      const metrics = readMetrics();
+      const maxX = Math.max(0, (metrics.imgBaseW * zoomScale - metrics.stageW) / 2);
+      const maxY = Math.max(0, (metrics.imgBaseH * zoomScale - metrics.stageH) / 2);
+      offsetX = Math.max(-maxX, Math.min(maxX, offsetX));
+      offsetY = Math.max(-maxY, Math.min(maxY, offsetY));
+    }
+    const nextTransform = `translate3d(${offsetX}px, ${offsetY}px, 0) scale(${zoomScale})`;
+    if (nextTransform !== lastTransform) {
+      lastTransform = nextTransform;
+      image.style.transform = nextTransform;
+    }
+    appliedScale = zoomScale;
+    const zoomed = String(zoomScale > 1);
+    if (zoomed !== lastZoomedAttr) {
+      lastZoomedAttr = zoomed;
+      image.dataset.zoomed = zoomed;
+    }
+    const cursor = zoomScale > 1 ? (activePointer === null ? 'grab' : 'grabbing') : 'zoom-in';
+    if (cursor !== lastCursor) {
+      lastCursor = cursor;
+      image.style.cursor = cursor;
+    }
+    const zoomText = `${Math.round(zoomScale * 100)}%`;
+    if (zoomText !== lastZoomText) {
+      lastZoomText = zoomText;
+      zoomStatus.textContent = zoomText;
+    }
   };
   const setZoom = (next: number, clientX?: number, clientY?: number) => {
     const bounded = Math.max(1, Math.min(4, next));
     if (clientX !== undefined && clientY !== undefined) {
-      const box = stage.getBoundingClientRect();
-      const x = clientX - (box.left + box.width / 2), y = clientY - (box.top + box.height / 2);
+      const metrics = readMetrics();
+      const x = clientX - (metrics.stageLeft + metrics.stageW / 2), y = clientY - (metrics.stageTop + metrics.stageH / 2);
       offsetX = x - ((x - offsetX) / zoomScale) * bounded;
       offsetY = y - ((y - offsetY) / zoomScale) * bounded;
     }
@@ -187,7 +238,12 @@ export function bindPhotoLightbox(container: HTMLElement): () => void {
   };
   const closeViewer = () => {
     if (!dialog.open && !dialog.hasAttribute('open')) return;
+    invalidateMetrics();
     resetZoom();
+    image.removeAttribute('src');
+    image.alt = '';
+    caption.replaceChildren();
+    caption.hidden = true;
     if (typeof dialog.close === 'function') {
       dialog.close();
       win.queueMicrotask(restoreFocus);
@@ -208,6 +264,7 @@ export function bindPhotoLightbox(container: HTMLElement): () => void {
     opener = trigger ?? (source.closest('a[href]') as HTMLElement | null)
       ?? (source.closest('.lg-official-media-load') as HTMLElement | null) ?? source;
     focusRestored = false;
+    invalidateMetrics();
     resetZoom();
     image.src = src;
     image.alt = source.alt;
@@ -296,7 +353,7 @@ export function bindPhotoLightbox(container: HTMLElement): () => void {
   container.addEventListener('keydown', onKeydown, true);
   doc.addEventListener('keydown', onDocumentKeydown, true);
 
-  const SKIP_SUBTREE = '.leaflet-tile-pane,.leaflet-marker-pane,.leaflet-shadow-pane,.leaflet-overlay-pane,.leaflet-cameraGeography-pane,.leaflet-cameraGeographyNames-pane,.maplibregl-map';
+  const SKIP_SUBTREE = '.leaflet-tile-pane,.leaflet-marker-pane,.leaflet-shadow-pane,.leaflet-overlay-pane,.leaflet-cameraGeography-pane,.leaflet-cameraGeographyNames-pane,.maplibregl-map,.pa-picker-panel,.mt-picker,.castle-picker-panel,.on-search-options,.wh-site-options,.pb-phrase-list';
   const prepareOne = (img: HTMLImageElement) => {
     if (img.dataset.photoLightboxReady === 'true') return;
     prepareImage(img, container);
@@ -327,6 +384,8 @@ export function bindPhotoLightbox(container: HTMLElement): () => void {
 
   return () => {
     observer?.disconnect();
+    image.removeEventListener('load', onImageLoad);
+    win.removeEventListener('resize', invalidateMetrics);
     container.removeEventListener('click', onClick, true);
     container.removeEventListener('dblclick', onDoubleClick, true);
     container.removeEventListener('keydown', onKeydown, true);

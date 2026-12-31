@@ -81,7 +81,7 @@ function buildFujiAlbum(details:HTMLDetailsElement){
   const list=document.createElement('div');list.className='fuji-video-list';
   for(const video of fujiVideos){
     const a=document.createElement('a');a.href=spotnowChineseHref(video.href);a.target='_blank';a.rel='noopener noreferrer';a.setAttribute('aria-label',`${video.region}・${video.title}（開啟繁體中文 spotnow）`);
-    const thumbnail=document.createElement('img');thumbnail.dataset.src=video.thumbnail;thumbnail.alt=`${video.title}影片縮圖`;thumbnail.loading='lazy';
+    const thumbnail=document.createElement('img');thumbnail.dataset.src=video.thumbnail;thumbnail.alt=`${video.title}影片縮圖`;thumbnail.loading='lazy';thumbnail.decoding='async';thumbnail.width=320;thumbnail.height=180;
     const region=document.createElement('span');region.className='fuji-video-region';region.textContent=video.region;
     const label=document.createElement('strong');label.textContent=video.title;
     const source=document.createElement('span');source.className='fuji-video-source';source.textContent='spotnow 直播 ↗';

@@ -10,7 +10,7 @@ import {createRequestGeneration} from './request-generation';
 import {PREFECTURES} from './regions';
 import {escapeHtml as esc} from './ui';
 import {mountCameraBasemap} from './camera-basemap';
-import land from './camera-land.json';
+import {liveBoundaryBounds} from './live-boundary';
 import {bindPrefecturePicker} from './atlas-pref-picker';
 import {bindAtlasFullscreen} from './atlas-fullscreen';
 import {bindLeafletUserLocationWithHook, isJapanCoordinate} from './user-location';
@@ -19,7 +19,7 @@ import {visibleMountainLabels as visiblePlaceLabels, type MountainLabelCandidate
 import {createStaticYoutubeThumbnail} from './youtube-thumbnail';
 import {fitJapanOverview} from './japan-map-standards';
 import {googleMapsStreetViewUrl} from './place-locations-ui';
-import {measureMarkerAndLabel,primeLabelSizes,type LabelSizeCache} from './map-label-measure';
+import {getCachedMarkerLabel,measureMarkerAndLabel,primeLabelSizes,type LabelSizeCache} from './map-label-measure';
 import './mountain-map.css';
 import './onsen-map.css';
 import './onsen-photo.css';
@@ -37,6 +37,14 @@ const safeExternalHref=(value:string)=>{
   try{const url=new URL(value);return url.protocol==='https:'?url.href:'';}catch{return '';}
 };
 const prefectureForBath=(bath:ConfirmedFreeBath)=>PREFECTURES.find(pref=>pref.zh.replace(/[縣府]$/u,'')===bath.prefecture_zh_hant.replace(/[縣府]$/u,''));
+const bathById=new Map(CONFIRMED_FREE_BATHS.map(bath=>[bath.id,bath]));
+const bathPrefById=new Map(CONFIRMED_FREE_BATHS.map(bath=>[bath.id,prefectureForBath(bath)?.code??'']));
+const bathLocationsById=new Map<string,BathLocation[]>();
+for(const location of BATH_LOCATIONS){
+  const list=bathLocationsById.get(location.id)??[];
+  list.push(location);
+  bathLocationsById.set(location.id,list);
+}
 const bathCount=CONFIRMED_FREE_BATHS.length;
 const bathLocations=BATH_LOCATIONS;
 const bathLocationKey=(location:Pick<BathLocation,'id'|'name'>)=>`${location.id}:${location.name}`;
@@ -171,7 +179,7 @@ function buildBathCard(bath:ConfirmedFreeBath):HTMLElement{
   const tag=document.createElement('span');tag.className='on-free-tag';tag.textContent='已核實免費';card.append(tag);
   const hours=document.createElement('p');hours.className='on-bath-hours';hours.textContent=`開放時間：${bath.hours_zh_hant}`;card.append(hours);
   const note=document.createElement('p');note.textContent=bath.notes_zh_hant;card.append(note);
-  const locations=bathLocations.filter(location=>location.id===bath.id);
+  const locations=bathLocationsById.get(bath.id)??[];
   if(locations.length){
     const locationSection=document.createElement('div');locationSection.className='on-bath-location';
     for(const location of locations){
@@ -287,7 +295,7 @@ export function mountOnsenMap(root:HTMLElement,params:URLSearchParams):void{
         const isSelected=key===selectedId;
         if(!showAll&&!isSelected)continue;
         if(!isSelected&&viewBounds&&!viewBounds.contains(marker.getLatLng()))continue;
-        const element=marker.getElement(),label=element?.querySelector<HTMLElement>('.mt-mountain-label');
+        const element=marker.getElement(),label=element?getCachedMarkerLabel(element,'.mt-mountain-label'):null;
         if(!element||!label)continue;
         entriesToMeasure.push({key,isSelected,element,label});
       }
@@ -309,8 +317,8 @@ export function mountOnsenMap(root:HTMLElement,params:URLSearchParams):void{
   const filteredBathLocations=()=>bathLocations.filter((location):location is BathLocation&{lat:number;lon:number}=>{
     if(location.lat===null||location.lon===null)return false;
     if(!prefectureCode)return true;
-    const bath=CONFIRMED_FREE_BATHS.find(item=>item.id===location.id);
-    return Boolean(bath&&prefectureForBath(bath)?.code===prefectureCode);
+    const bath=bathById.get(location.id);
+    return Boolean(bath&&bathPrefById.get(bath.id)===prefectureCode);
   });
   const fitBathLocations=()=>{
     const points=filteredBathLocations();
@@ -322,10 +330,10 @@ export function mountOnsenMap(root:HTMLElement,params:URLSearchParams):void{
     const points=filteredAreas().map(area=>locationByArea.get(areaKey(area))).filter((item):item is NonNullable<typeof item>=>Boolean(item));
     if(points.length===1)map.setView([points[0].lat,points[0].lon],8,{animate:false});
     else if(points.length>1)map.fitBounds(L.latLngBounds(points.map(point=>L.latLng(point.lat,point.lon))),{padding:[24,24],maxZoom:6,animate:false});
-    else if(prefectureCode){const feature=land.features.find(item=>item.properties.code===prefectureCode);if(feature)map.fitBounds(L.geoJSON(feature as GeoJSON.Feature).getBounds(),{padding:[24,24],maxZoom:8,animate:false});}
+    else if(prefectureCode)map.fitBounds(liveBoundaryBounds(prefectureCode),{padding:[24,24],maxZoom:8,animate:false});
   };
   const selectPrefecture=(code:string)=>{prefectureCode=code;render();fitFiltered();};
-  const pickerIcon=document.createElement('img');pickerIcon.className='on-pref-picker-icon';pickerIcon.src=`${import.meta.env.BASE_URL}icons/onsen-picker-icon.png`;pickerIcon.alt='';pickerIcon.setAttribute('aria-hidden','true');
+  const pickerIcon=document.createElement('img');pickerIcon.className='on-pref-picker-icon';pickerIcon.src=`${import.meta.env.BASE_URL}icons/onsen-picker-icon.png`;pickerIcon.alt='';pickerIcon.width=20;pickerIcon.height=20;pickerIcon.decoding='async';pickerIcon.setAttribute('aria-hidden','true');
   const prefecturePicker=bindPrefecturePicker(pickerHost,selectPrefecture,pickerIcon,true);
   const pickerToggle=pickerHost.querySelector<HTMLButtonElement>('.pa-picker-toggle')!;pickerToggle.title='選都道府縣';
   prefecturePicker.setCurrent(prefectureCode||null);
@@ -346,7 +354,8 @@ export function mountOnsenMap(root:HTMLElement,params:URLSearchParams):void{
     mapColumn.setAttribute('aria-label',tab==='baths'?'足湯位置地圖':'溫泉位置地圖');
     areaTab.setAttribute('aria-pressed',String(tab==='areas'));bathTab.setAttribute('aria-pressed',String(tab==='baths'));
     if(tab==='areas'){
-      renderMarkers(filteredAreas());mapNode.setAttribute('aria-label','日本溫泉互動地圖');mapNote.textContent='標記為溫泉區參考位置。';status.textContent=`顯示 ${filteredAreas().length} 個溫泉區`;
+      const areas=filteredAreas();
+      renderMarkers(areas);mapNode.setAttribute('aria-label','日本溫泉互動地圖');mapNote.textContent='標記為溫泉區參考位置。';status.textContent=`顯示 ${areas.length} 個溫泉區`;
       requestAnimationFrame(()=>{map.invalidateSize({pan:false});if(selected){const location=locationByArea.get(areaKey(selected));if(location)map.setView([location.lat,location.lon],Math.max(map.getZoom(),8),{animate:false});}else if(prefectureCode||query)fitFiltered();else fitJapanOverview(map);refreshPlaceLabels();});
     }else{
       renderBaths();
@@ -378,8 +387,8 @@ export function mountOnsenMap(root:HTMLElement,params:URLSearchParams):void{
   const renderBaths=()=>{
     if(bathsRenderedPref===prefectureCode)return;
     bathsRenderedPref=prefectureCode;
-    const baths=CONFIRMED_FREE_BATHS.filter(bath=>!prefectureCode||prefectureForBath(bath)?.code===prefectureCode);
-    bathStatus.textContent=`${baths.length} / ${prefectureCode?CONFIRMED_FREE_BATHS.filter(bath=>prefectureForBath(bath)?.code===prefectureCode).length:bathCount}處`;
+    const baths=CONFIRMED_FREE_BATHS.filter(bath=>!prefectureCode||bathPrefById.get(bath.id)===prefectureCode);
+    bathStatus.textContent=`${baths.length} / ${prefectureCode?baths.length:bathCount}處`;
     bathsList.replaceChildren();
     if(!baths.length){const empty=document.createElement('p');empty.className='on-empty';empty.textContent='暫無免費足湯資料';bathsList.append(empty);return;}
     const fragment=document.createDocumentFragment();for(const bath of baths)fragment.append(buildBathCard(bath));bathsList.append(fragment);
@@ -408,7 +417,7 @@ export function mountOnsenMap(root:HTMLElement,params:URLSearchParams):void{
   };
   const closeDetail=()=>{
     if(detailDialog.hidden)return;
-    detailDialog.hidden=true;dialogDetailRequest.cancel();document.body.classList.remove('mt-mountain-detail-open');
+    detailDialog.hidden=true;dialogDetailRequest.cancel();dialogDetail.replaceChildren();document.body.classList.remove('mt-mountain-detail-open');
     if(dialogTrigger?.isConnected)dialogTrigger.focus({preventScroll:true});dialogTrigger=null;
   };
   dialogClose.addEventListener('click',closeDetail);
@@ -424,21 +433,43 @@ export function mountOnsenMap(root:HTMLElement,params:URLSearchParams):void{
     }
   };
   document.addEventListener('keydown',onDialogKey);
+  const areaMarkerCache=new Map<string,L.Marker>();
+  const activeAreaMarkers=new Set<L.Marker>();
   const renderMarkers=(areas:OnsenDirectoryArea[])=>{
     bathMarkerLayer.remove();if(!map.hasLayer(markerLayer))markerLayer.addTo(map);
-    markerLayer.clearLayers();markers.clear();
+    markers.clear();
+    const nextMarkers=new Set<L.Marker>();
     for(const area of areas){
       const key=areaKey(area),location=locationByArea.get(key);if(!location)continue;
-      const number=locationNumberByArea.get(key)||'--';
-      const marker=L.marker([location.lat,location.lon],{keyboard:true,title:`#${number} · ${area.name_zh_hant} · ${area.name_ja}`,alt:`#${number} · ${area.name_zh_hant}溫泉區代表位置`,icon:L.divIcon({className:'mt-marker',html:`<span class="mt-pin-wrap" aria-hidden="true"><svg viewBox="0 0 32 40" focusable="false"><path class="mt-pin-path" d="M16 39S3 22.7 3 14a13 13 0 1 1 26 0c0 8.7-13 25-13 25Z"/><circle cx="16" cy="14" r="10.5"/><text class="mt-marker-number" x="16" y="17.5">${esc(number)}</text></svg></span><span class="mt-mountain-label" aria-hidden="true">${esc(area.name_zh_hant)}</span>`,iconSize:[32,40],iconAnchor:[16,39]})});
-      marker.bindPopup(`<div class="mt-map-popup"><strong>#${number} · ${esc(area.name_zh_hant)}</strong><span>${esc(area.prefecture_zh_hant)} · 溫泉區代表位置</span><button type="button" class="mt-popup-detail" data-onsen-key="${esc(key)}">查看溫泉資料</button><a class="mt-popup-street-view" href="${googleMapsStreetViewUrl(location.lat,location.lon)}" target="_blank" rel="noopener noreferrer">附近 360° 街景 ↗</a></div>`,{closeButton:true,autoPan:true,keepInView:true,autoPanPaddingTopLeft:[8,64],autoPanPaddingBottomRight:[56,8]});
-      marker.on('click',()=>selectArea(area,false));marker.on('add',()=>marker.getElement()?.classList.toggle('mt-active',selected===area));
-      markers.set(key,marker);markerLayer.addLayer(marker);
+      let marker=areaMarkerCache.get(key);
+      if(!marker){
+        const number=locationNumberByArea.get(key)||'--';
+        marker=L.marker([location.lat,location.lon],{keyboard:true,title:`#${number} · ${area.name_zh_hant} · ${area.name_ja}`,alt:`#${number} · ${area.name_zh_hant}溫泉區代表位置`,icon:L.divIcon({className:'mt-marker',html:`<span class="mt-pin-wrap" aria-hidden="true"><svg viewBox="0 0 32 40" focusable="false"><path class="mt-pin-path" d="M16 39S3 22.7 3 14a13 13 0 1 1 26 0c0 8.7-13 25-13 25Z"/><circle cx="16" cy="14" r="10.5"/><text class="mt-marker-number" x="16" y="17.5">${esc(number)}</text></svg></span><span class="mt-mountain-label" aria-hidden="true">${esc(area.name_zh_hant)}</span>`,iconSize:[32,40],iconAnchor:[16,39]})});
+        marker.bindPopup(`<div class="mt-map-popup"><strong>#${number} · ${esc(area.name_zh_hant)}</strong><span>${esc(area.prefecture_zh_hant)} · 溫泉區代表位置</span><button type="button" class="mt-popup-detail" data-onsen-key="${esc(key)}">查看溫泉資料</button><a class="mt-popup-street-view" href="${googleMapsStreetViewUrl(location.lat,location.lon)}" target="_blank" rel="noopener noreferrer">附近 360° 街景 ↗</a></div>`,{closeButton:true,autoPan:true,keepInView:true,autoPanPaddingTopLeft:[8,64],autoPanPaddingBottomRight:[56,8]});
+        marker.on('click',()=>selectArea(area,false));marker.on('add',()=>marker!.getElement()?.classList.toggle('mt-active',selected===area));
+        areaMarkerCache.set(key,marker);
+      }
+      markers.set(key,marker);nextMarkers.add(marker);
+    }
+    if(typeof markerLayer.removeLayer==='function'){
+      for(const previous of activeAreaMarkers){
+        if(!nextMarkers.has(previous)){markerLayer.removeLayer(previous);activeAreaMarkers.delete(previous);}
+      }
+      for(const next of nextMarkers){
+        if(!activeAreaMarkers.has(next)){markerLayer.addLayer(next);activeAreaMarkers.add(next);}
+      }
+    }else{
+      markerLayer.clearLayers();
+      activeAreaMarkers.clear();
+      for(const next of nextMarkers){
+        markerLayer.addLayer(next);
+        activeAreaMarkers.add(next);
+      }
     }
     paintSelection();refreshPlaceLabels();
   };
   const renderBathMarkers=()=>{
-    markerLayer.remove();markerLayer.clearLayers();markers.clear();bathMarkerLayer.clearLayers();
+    markerLayer.remove();markers.clear();bathMarkerLayer.clearLayers();
     for(const location of filteredBathLocations()){
       const number=bathLocationNumberByKey.get(bathLocationKey(location))||'--';
       const marker=L.marker([location.lat,location.lon],{keyboard:true,title:`#${number} · ${location.name}`,alt:`#${number} · ${location.name}足湯位置`,icon:L.divIcon({className:'on-bath-map-marker',html:`<span class="on-bath-map-marker-number" aria-hidden="true">${esc(number)}</span>`,iconSize:[34,34],iconAnchor:[17,17]})});
@@ -447,10 +478,25 @@ export function mountOnsenMap(root:HTMLElement,params:URLSearchParams):void{
     }
     bathMarkerLayer.addTo(map);refreshPlaceLabels();
   };
+  const areaCardCache=new Map<string,{card:HTMLElement;button:HTMLButtonElement|null}>();
   const renderDirectory=(areas:OnsenDirectoryArea[])=>{
-    list.replaceChildren();listButtons.clear();activeListButton=undefined;const fragment=document.createDocumentFragment();
-    for(const area of areas){const key=areaKey(area);const card=buildAreaCard(area,selected,(choice,trigger)=>openDetail(choice,trigger,true));const button=card.querySelector<HTMLButtonElement>('.on-select-area');if(button)listButtons.set(key,button);if(selected===area)activeListButton=button??undefined;fragment.append(card);}
-    list.append(fragment);listCount.textContent=`${areas.length} / ${ONSEN_DIRECTORY.length}個`;
+    listButtons.clear();activeListButton=undefined;const fragment=document.createDocumentFragment();
+    for(const area of areas){
+      const key=areaKey(area);
+      let cached=areaCardCache.get(key);
+      if(!cached){
+        const card=buildAreaCard(area,selected,(choice,trigger)=>openDetail(choice,trigger,true));
+        cached={card,button:card.querySelector<HTMLButtonElement>('.on-select-area')};
+        areaCardCache.set(key,cached);
+      }
+      if(cached.button){
+        cached.button.setAttribute('aria-pressed',String(selected===area));
+        listButtons.set(key,cached.button);
+        if(selected===area)activeListButton=cached.button;
+      }
+      fragment.append(cached.card);
+    }
+    list.replaceChildren(fragment);listCount.textContent=`${areas.length} / ${ONSEN_DIRECTORY.length}個`;
   };
   const render=()=>{
     const areas=filteredAreas();
@@ -479,5 +525,5 @@ export function mountOnsenMap(root:HTMLElement,params:URLSearchParams):void{
   let initialResize=true;
   const resize=typeof ResizeObserver!=='undefined'?new ResizeObserver(()=>{if(initialResize){initialResize=false;return;}map.invalidateSize({pan:false});refreshPlaceLabels();}):undefined;
   resize?.observe(mapNode);
-  mounted.set(root,()=>{disposed=true;detailRequest.dispose();dialogDetailRequest.dispose();window.removeEventListener('atlas-reading-change',onReadingChange);document.removeEventListener('click',onSearchOutsideClick);searchOptions.removeEventListener('click',onSearchOptionsClick);searchRow.removeEventListener('keydown',onSearchOptionsKeyDown);resize?.disconnect();if(labelFrame)cancelAnimationFrame(labelFrame);map.off('zoomend moveend resize',refreshPlaceLabels);mapFrame.removeEventListener('click',onPopupCloseClick,true);mapFrame.removeEventListener('click',onPopupDetailClick,true);document.removeEventListener('keydown',onDialogKey);document.body.classList.remove('mt-mountain-detail-open');unbindFullscreen();unbindMapRefresh();unbindUserLocation();prefecturePicker.destroy();basemap.destroy();map.remove();});
+  mounted.set(root,()=>{disposed=true;bathsList.querySelectorAll('.on-bath-map').forEach(frame=>frame.remove());detailRequest.dispose();dialogDetailRequest.dispose();window.removeEventListener('atlas-reading-change',onReadingChange);document.removeEventListener('click',onSearchOutsideClick);searchOptions.removeEventListener('click',onSearchOptionsClick);searchRow.removeEventListener('keydown',onSearchOptionsKeyDown);resize?.disconnect();if(labelFrame)cancelAnimationFrame(labelFrame);map.off('zoomend moveend resize',refreshPlaceLabels);mapFrame.removeEventListener('click',onPopupCloseClick,true);mapFrame.removeEventListener('click',onPopupDetailClick,true);document.removeEventListener('keydown',onDialogKey);document.body.classList.remove('mt-mountain-detail-open');unbindFullscreen();unbindMapRefresh();unbindUserLocation();prefecturePicker.destroy();basemap.destroy();map.remove();});
 }

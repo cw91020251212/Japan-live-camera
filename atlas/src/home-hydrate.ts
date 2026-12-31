@@ -7,7 +7,10 @@ import {regionCounts} from './select';
 import {icon,escapeHtml as esc,displayName} from './ui';
 import type {HomeShellHandle} from './home';
 
+const mountedHydrate = new WeakMap<HTMLElement, () => void>();
+
 export function hydrateHome(root:HTMLElement,catalog:Catalog,shell:HomeShellHandle){
+  mountedHydrate.get(root)?.();
   const early=shell.consumeEarlySearch();
   const counts=regionCounts(catalog.cameras,catalog.doors);
   mountHomeSearch(root,catalog);
@@ -28,10 +31,20 @@ export function hydrateHome(root:HTMLElement,catalog:Catalog,shell:HomeShellHand
   };
   mountFeaturedCovers(root,catalog);
   refreshResume();
-  const onPrefs=()=>{refreshResume();};
+  const cleanup=()=>{
+    window.removeEventListener('atlas-memory-change',onPrefs);
+    window.removeEventListener('pageshow',onPrefs);
+    window.removeEventListener('storage',onPrefs);
+    if(mountedHydrate.get(root)===cleanup)mountedHydrate.delete(root);
+  };
+  const onPrefs=()=>{
+    if(!root.isConnected){cleanup();return;}
+    refreshResume();
+  };
   window.addEventListener('atlas-memory-change',onPrefs);
   window.addEventListener('pageshow',onPrefs);
   window.addEventListener('storage',onPrefs);
+  mountedHydrate.set(root,cleanup);
 
   if(early.submitted){
     root.querySelector<HTMLFormElement>('.spot-search')?.dispatchEvent(new Event('submit',{cancelable:true}));

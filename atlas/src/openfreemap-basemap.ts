@@ -41,6 +41,8 @@ export async function mountOpenFreeMap(leafletMap:L.Map):Promise<OpenFreeMapBase
     return true;
   };
   let cachedOriginX = 0, cachedOriginY = 0, originMeasured = false;
+  let lastAppliedTransform = '';
+  const PURE_TRANSLATE3D = /^translate3d\(\s*([+-]?(?:\d+\.?\d*|\.\d+))px,\s*([+-]?(?:\d+\.?\d*|\.\d+))px,\s*0(?:px)?\s*\)$/;
   const syncPaneTransform=()=>{
     const inlineTransform = mapPane.style.transform;
     let transform = inlineTransform;
@@ -50,9 +52,21 @@ export async function mountOpenFreeMap(leafletMap:L.Map):Promise<OpenFreeMapBase
       const [ox,oy]=computed.transformOrigin.split(/\s+/).map(value=>Number.parseFloat(value)||0);
       cachedOriginX=ox;cachedOriginY=oy;originMeasured=true;
     }
-    const matrix=new DOMMatrix(!transform||transform==='none'?'matrix(1,0,0,1,0,0)':transform);
-    const aroundOrigin=new DOMMatrix().translate(cachedOriginX,cachedOriginY).multiply(matrix).translate(-cachedOriginX,-cachedOriginY);
-    pane.style.transform=aroundOrigin.inverse().toString();
+    const pure=transform?PURE_TRANSLATE3D.exec(transform):null;
+    let nextTransform:string;
+    if(pure){
+      nextTransform=`translate3d(${-Number(pure[1])}px, ${-Number(pure[2])}px, 0px)`;
+    }else if(!transform||transform==='none'){
+      nextTransform='translate3d(0px, 0px, 0px)';
+    }else{
+      const matrix=new DOMMatrix(transform);
+      const aroundOrigin=new DOMMatrix().translate(cachedOriginX,cachedOriginY).multiply(matrix).translate(-cachedOriginX,-cachedOriginY);
+      nextTransform=aroundOrigin.inverse().toString();
+    }
+    if(nextTransform!==lastAppliedTransform){
+      lastAppliedTransform=nextTransform;
+      pane.style.transform=nextTransform;
+    }
   };
   syncPaneSize();
   syncPaneTransform();

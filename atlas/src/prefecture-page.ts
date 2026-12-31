@@ -14,7 +14,7 @@ import { travelAnchor } from './travel-anchor';
 import { bindTravelTargets, findTravelTarget, markTravelTarget } from './travel-target';
 import { bindGuideInlinePhotos } from './guide-inline-photos';
 import { appendPlaceLocation } from './place-locations-ui';
-import { createJapaneseReading, createPronunciationPlayer, createTermPronunciationLine, getPrefecturePronunciation } from './pronunciation-player';
+import { createJapaneseReading, createPronunciationPlayer, createTermPronunciationLine, getPrefecturePronunciation, stopPronunciationWithin } from './pronunciation-player';
 import { createYouTubeVideoCard } from './youtube-video-card';
 import {
   applyHistoryArticles,
@@ -244,6 +244,7 @@ export function mountPrefecture(root: HTMLElement, catalog: Catalog, pref: Prefe
     image.src = imageUrl;
     image.alt = photo.alt;
     image.decoding = 'async';
+    image.fetchPriority = 'high';
     image.referrerPolicy = 'no-referrer';
     const caption = element('figcaption', 'pf-photo-credit');
     markTravelTarget(caption, 'travel-photo-main');
@@ -269,7 +270,9 @@ export function mountPrefecture(root: HTMLElement, catalog: Catalog, pref: Prefe
     const caption = lead.querySelector('figcaption');
     if (caption) markTravelTarget(caption, travelAnchor('photo', leadPhoto.caption));
     lead.classList.add('pf-extra-lead');
-    lead.querySelector('img')!.addEventListener('error', () => {
+    const leadImg = lead.querySelector('img')!;
+    leadImg.fetchPriority = 'high';
+    leadImg.addEventListener('error', () => {
       if (lead.closest('.lg-item')) { lead.querySelector('img')?.remove(); return; }
       keepPhotoText(caption, note => copy.append(note));
       lead.remove();
@@ -556,6 +559,7 @@ export function mountPrefecture(root: HTMLElement, catalog: Catalog, pref: Prefe
       else hero.after(localGuide);
     }
   }
+  stopPronunciationWithin(root);
   root.replaceChildren(page);
   bindGuideInlinePhotos(page, pref.code, allExtraPhotos);
   if (isCanonicalProfile) applyHistoryArticles(page, pref.code);

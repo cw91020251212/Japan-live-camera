@@ -5,22 +5,39 @@ import type {MascotEntry} from './mascot-directory';
 
 type SourcePreview=MascotSourcePreview;
 const previews=getMascotLinkPreviews();
+const sourcePreviewCache=new WeakMap<MascotEntry,SourcePreview|null>();
+const entriesByPrefCache=new WeakMap<readonly MascotEntry[],Map<string,MascotEntry[]>>();
+function getEntriesByPref(entries:readonly MascotEntry[]):Map<string,MascotEntry[]> {
+  let map=entriesByPrefCache.get(entries);
+  if(!map){
+    map=new Map<string,MascotEntry[]>();
+    for(const item of entries){
+      if(!sourceMascotPreview(item))continue;
+      const list=map.get(item.code);
+      if(list)list.push(item);else map.set(item.code,[item]);
+    }
+    entriesByPrefCache.set(entries,map);
+  }
+  return map;
+}
 /** Link previews are source-hosted, not a claim of an open image licence. */
 export function sourceMascotPreview(entry:MascotEntry):SourcePreview|undefined {
+  if(sourcePreviewCache.has(entry))return sourcePreviewCache.get(entry)??undefined;
   const preview=previews[entry.id];
-  if(!preview||preview.sourceUrl!==entry.sourceUrl)return undefined;
+  if(!preview||preview.sourceUrl!==entry.sourceUrl){sourcePreviewCache.set(entry,null);return undefined;}
   try {
     const url=new URL(preview.url);
-    if(url.protocol!=='https:'||url.port||url.username||url.password||url.search||url.hash)return undefined;
+    if(url.protocol!=='https:'||url.port||url.username||url.password||url.search||url.hash){sourcePreviewCache.set(entry,null);return undefined;}
     if(entry.id.startsWith('association-')){
       if(!entry.sourceUrl.startsWith('https://gotouchi-chara.jp/chara/')||url.hostname!=='gotouchi-chara.jp'
-        ||!url.pathname.startsWith('/wp_jlca/wp-content/uploads/')||!/\.(?:jpe?g|png|gif|webp)$/i.test(url.pathname))return undefined;
+        ||!url.pathname.startsWith('/wp_jlca/wp-content/uploads/')||!/\.(?:jpe?g|png|gif|webp)$/i.test(url.pathname)){sourcePreviewCache.set(entry,null);return undefined;}
     }else if(!entry.sourceId||!/^\d{4,8}$/.test(entry.sourceId)||entry.id!==`yurugp-${entry.sourceId}`
       ||entry.sourceUrl!==`https://www.yurugp.jp/yvs/vote/detail/${entry.sourceId}`||url.hostname!=='www.yurugp.jp'
       ||!url.pathname.startsWith('/rails/active_storage/blobs/proxy/')
-      ||!/\.(?:jpe?g|png|gif|webp)$/i.test(url.pathname))return undefined;
+      ||!/\.(?:jpe?g|png|gif|webp)$/i.test(url.pathname)){sourcePreviewCache.set(entry,null);return undefined;}
+    sourcePreviewCache.set(entry,preview);
     return preview;
-  }catch{return undefined;}
+  }catch{sourcePreviewCache.set(entry,null);return undefined;}
 }
 function sourceLink(label:string,href:string):HTMLAnchorElement {
   const link=document.createElement('a');link.textContent=label;link.href=href;
@@ -45,10 +62,9 @@ export function appendMascotPreview(card:HTMLElement,entry:MascotEntry,entries:r
     }
   }
   if(!figure){
-    const candidates=entry.articleTitle?entries.filter(other=>other.code===entry.code&&sourceMascotPreview(other)
-      &&other.nameTerms.some(term=>entry.nameTerms.includes(term))):[];
-    const source=sourceMascotPreview(entry)?entry:candidates[0];
-    const preview=source&&sourceMascotPreview(source);
+    const selfPreview=sourceMascotPreview(entry);
+    const source=selfPreview?entry:entry.articleTitle?(getEntriesByPref(entries).get(entry.code)??[]).find(other=>other.nameTerms.some(term=>entry.nameTerms.includes(term))):undefined;
+    const preview=source?sourceMascotPreview(source):undefined;
     if(source&&preview){
       figure=document.createElement('figure');figure.className='mascot-source-preview';
       const link=sourceLink('',preview.sourceUrl);link.setAttribute('aria-label',`${source.name}：查看來源圖片及介紹`);

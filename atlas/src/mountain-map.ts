@@ -14,7 +14,7 @@ import {bindLeafletUserLocationWithHook,isJapanCoordinate} from './user-location
 import {atlasMapRefreshMarkup,bindAtlasMapRefresh} from './atlas-map-refresh';
 import mountainPhotos from './mountain-photos.json';
 import {createMountainEnrichmentLoader,MOUNTAIN_ENRICHMENT_IDS} from './mountain-enrichment-loader';
-import {measureMarkerAndLabel,primeLabelSizes,type LabelSizeCache} from './map-label-measure';
+import {getCachedMarkerLabel,measureMarkerAndLabel,primeLabelSizes,type LabelSizeCache} from './map-label-measure';
 import './mountain-map.css';
 import './place-location.css';
 
@@ -182,7 +182,7 @@ export function mountJapaneseMountains(root:HTMLElement,params:URLSearchParams,d
         const isSelected=id===selectedId;
         if(!showAll&&!isSelected)continue;
         if(!isSelected&&viewBounds&&typeof marker.getLatLng==='function'&&!viewBounds.contains(marker.getLatLng()))continue;
-        const element=marker.getElement(),label=element?.querySelector<HTMLElement>('.mt-mountain-label');
+        const element=marker.getElement(),label=element?getCachedMarkerLabel(element,'.mt-mountain-label'):null;
         if(!element||!label)continue;
         entriesToMeasure.push({id,isSelected,element,label});
       }
@@ -344,6 +344,9 @@ export function mountJapaneseMountains(root:HTMLElement,params:URLSearchParams,d
   function closeDetailDialog(restoreView=true){
     if(dialog.hidden)return;
     dialog.hidden=true;
+    detailGenerations.set(dialogDetail,(detailGenerations.get(dialogDetail)||0)+1);
+    dialogDetail.removeAttribute('data-mountain-id');
+    dialogDetail.replaceChildren();
     document.body.classList.remove('mt-mountain-detail-open');
     const snapshot=dialogSnapshot;dialogSnapshot=undefined;
     if(snapshot&&restoreView){
@@ -426,29 +429,73 @@ export function mountJapaneseMountains(root:HTMLElement,params:URLSearchParams,d
   }
   picker=bindMountainPicker(get<HTMLElement>('.mt-picker'),data,id=>{const mountain=data.find(item=>item.id===id);if(mountain)choose(mountain,'list',true);});
   picker.setCurrent(selected?.id??null);
+  const mountainSearchCache=new WeakMap<JapaneseMountain,string>();
+  const mountainEntries=new Map<string,{li:HTMLLIElement;button:HTMLButtonElement;marker:L.Marker}>();
+  const activeLayerMarkers=new Set<L.Marker>();
   function render(fit=false){
     const normalized=normalize(query);
-    let mountains=data.filter(m=>(area==='全部區域'||m.region===area)&&(!normalized||normalize(`${m.name} ${m.region} ${m.prefecture}`).includes(normalized)));
+    let mountains=data.filter(m=>{
+      if(area!=='全部區域'&&m.region!==area)return false;
+      if(!normalized)return true;
+      let text=mountainSearchCache.get(m);
+      if(text===undefined){
+        text=normalize(`${m.name} ${m.region} ${m.prefecture}`);
+        mountainSearchCache.set(m,text);
+      }
+      return text.includes(normalized);
+    });
     mountains.sort(order==='high'?(a,b)=>b.heightMeters-a.heightMeters||Number(a.id.slice(1))-Number(b.id.slice(1)):(a,b)=>Number(a.id.slice(1))-Number(b.id.slice(1)));
-    markerLayer.clearLayers();markers.clear();listButtons.clear();activeListButton=undefined;list.replaceChildren();
+    markers.clear();listButtons.clear();activeListButton=undefined;
     const listFragment=document.createDocumentFragment();
+    const nextMarkers=new Set<L.Marker>();
     for(const mountain of mountains){
-      const number=mountainNumber(mountain.id);
-      const button=document.createElement('button');button.type='button';button.className='mt-list-item';button.dataset.mountain=mountain.id;button.setAttribute('aria-pressed',String(mountain.id===selected?.id));
-      button.innerHTML=`<span class="mt-list-name">#${number} · ${esc(mountain.name)}</span><span class="mt-list-meta">${esc(mountain.region)} · ${mountain.heightMeters.toLocaleString('zh-Hant')} m</span>`;
-      button.addEventListener('click',()=>choose(mountain,'list',true));listButtons.set(mountain.id,button);const li=document.createElement('li');li.append(button);listFragment.append(li);
-      const marker=L.marker([mountain.latitude,mountain.longitude],{keyboard:true,title:`#${number} · ${mountain.name} · ${mountain.heightMeters.toLocaleString()}公尺`,alt:`#${number} · ${mountain.name}，標高${mountain.heightMeters}公尺`,
-        icon:L.divIcon({className:'mt-marker',html:`<span class="mt-pin-wrap" aria-hidden="true"><svg viewBox="0 0 32 40" focusable="false"><path class="mt-pin-path" d="M16 39S3 22.7 3 14a13 13 0 1 1 26 0c0 8.7-13 25-13 25Z"/><circle cx="16" cy="14" r="10.5"/><text class="mt-marker-number" x="16" y="17.5">${number}</text></svg></span><span class="mt-mountain-label" aria-hidden="true">${esc(mountain.name)}</span>`,iconSize:[32,40],iconAnchor:[16,39]})});
-      const popupPhoto=(mountainPhotos as Record<string,{src:string;alt:string}>)[mountain.id];
-      const popupPhotoMarkup=popupPhoto?`<img class="mt-popup-thumbnail" src="${esc(import.meta.env.BASE_URL+popupPhoto.src.replace(/^\//,''))}" alt="${esc(popupPhoto.alt)}" loading="lazy" decoding="async">`:'';
-      marker.bindPopup(`<div class="mt-map-popup"><div class="mt-map-popup-heading${popupPhotoMarkup?' has-thumbnail':''}">${popupPhotoMarkup}<div class="mt-map-popup-copy"><strong>#${number} · ${esc(mountain.name)}</strong><span>標高 ${mountain.heightMeters.toLocaleString('zh-Hant')} m · ${esc(mountain.region)}</span></div></div><button type="button" class="mt-popup-detail" data-mountain-id="${esc(mountain.id)}">查看完整山峰資料</button><a class="mt-popup-street-view" href="${googleMapsStreetViewUrl(mountain.latitude,mountain.longitude)}" target="_blank" rel="noopener noreferrer">附近 360° 街景 ↗</a></div>`,{closeButton:true,autoPan:true,keepInView:true,autoPanPaddingTopLeft:[8,64],autoPanPaddingBottomRight:[56,8]});
-      marker.on('click',()=>choose(mountain,'marker',false));
-      markers.set(mountain.id,marker);markerLayer.addLayer(marker);
+      let entry=mountainEntries.get(mountain.id);
+      if(!entry){
+        const number=mountainNumber(mountain.id);
+        const button=document.createElement('button');button.type='button';button.className='mt-list-item';button.dataset.mountain=mountain.id;button.setAttribute('aria-pressed',String(mountain.id===selected?.id));
+        button.innerHTML=`<span class="mt-list-name">#${number} · ${esc(mountain.name)}</span><span class="mt-list-meta">${esc(mountain.region)} · ${mountain.heightMeters.toLocaleString('zh-Hant')} m</span>`;
+        button.addEventListener('click',()=>choose(mountain,'list',true));
+        const li=document.createElement('li');li.append(button);
+        const marker=L.marker([mountain.latitude,mountain.longitude],{keyboard:true,title:`#${number} · ${mountain.name} · ${mountain.heightMeters.toLocaleString()}公尺`,alt:`#${number} · ${mountain.name}，標高${mountain.heightMeters}公尺`,
+          icon:L.divIcon({className:'mt-marker',html:`<span class="mt-pin-wrap" aria-hidden="true"><svg viewBox="0 0 32 40" focusable="false"><path class="mt-pin-path" d="M16 39S3 22.7 3 14a13 13 0 1 1 26 0c0 8.7-13 25-13 25Z"/><circle cx="16" cy="14" r="10.5"/><text class="mt-marker-number" x="16" y="17.5">${number}</text></svg></span><span class="mt-mountain-label" aria-hidden="true">${esc(mountain.name)}</span>`,iconSize:[32,40],iconAnchor:[16,39]})});
+        const popupPhoto=(mountainPhotos as Record<string,{src:string;alt:string}>)[mountain.id];
+        const popupPhotoMarkup=popupPhoto?`<img class="mt-popup-thumbnail" src="${esc(import.meta.env.BASE_URL+popupPhoto.src.replace(/^\//,''))}" alt="${esc(popupPhoto.alt)}" width="56" height="42" loading="lazy" decoding="async">`:'';
+        marker.bindPopup(`<div class="mt-map-popup"><div class="mt-map-popup-heading${popupPhotoMarkup?' has-thumbnail':''}">${popupPhotoMarkup}<div class="mt-map-popup-copy"><strong>#${number} · ${esc(mountain.name)}</strong><span>標高 ${mountain.heightMeters.toLocaleString('zh-Hant')} m · ${esc(mountain.region)}</span></div></div><button type="button" class="mt-popup-detail" data-mountain-id="${esc(mountain.id)}">查看完整山峰資料</button><a class="mt-popup-street-view" href="${googleMapsStreetViewUrl(mountain.latitude,mountain.longitude)}" target="_blank" rel="noopener noreferrer">附近 360° 街景 ↗</a></div>`,{closeButton:true,autoPan:true,keepInView:true,autoPanPaddingTopLeft:[8,64],autoPanPaddingBottomRight:[56,8]});
+        marker.on('click',()=>choose(mountain,'marker',false));
+        entry={li,button,marker};
+        mountainEntries.set(mountain.id,entry);
+      }
+      entry.button.setAttribute('aria-pressed',String(mountain.id===selected?.id));
+      listButtons.set(mountain.id,entry.button);
+      listFragment.append(entry.li);
+      markers.set(mountain.id,entry.marker);
+      nextMarkers.add(entry.marker);
     }
-    list.append(listFragment);
+    if(typeof markerLayer.removeLayer==='function'){
+      for(const previous of activeLayerMarkers){
+        if(!nextMarkers.has(previous)){
+          markerLayer.removeLayer(previous);
+          activeLayerMarkers.delete(previous);
+        }
+      }
+      for(const next of nextMarkers){
+        if(!activeLayerMarkers.has(next)){
+          markerLayer.addLayer(next);
+          activeLayerMarkers.add(next);
+        }
+      }
+    }else{
+      markerLayer.clearLayers();
+      activeLayerMarkers.clear();
+      for(const next of nextMarkers){
+        markerLayer.addLayer(next);
+        activeLayerMarkers.add(next);
+      }
+    }
+    if(mountains.length)list.replaceChildren(listFragment);
+    else{const li=document.createElement('li');li.className='mt-empty';li.textContent='沒有符合條件的山峰，試試其他名稱或區域。';list.replaceChildren(li);}
     listCount.textContent=`${mountains.length} / ${data.length} 座`;
     status.textContent=`顯示 ${mountains.length} 座名山${selected&& !mountains.includes(selected)?'；所選山峰不在目前篩選結果內':''}`;
-    if(!mountains.length){const li=document.createElement('li');li.className='mt-empty';li.textContent='沒有符合條件的山峰，試試其他名稱或區域。';list.append(li);}
     if(fit&&mountains.length)map.fitBounds(L.latLngBounds(mountains.map(m=>L.latLng(m.latitude,m.longitude))),{padding:[20,20],maxZoom:7,animate:false});
     paintSelection();updateUrl();refreshMountainLabels();
   }
@@ -467,5 +514,5 @@ export function mountJapaneseMountains(root:HTMLElement,params:URLSearchParams,d
     if(!observedInitialResize){observedInitialResize=true;return;}
     map.invalidateSize({pan:false});
   }):undefined;
-  resize?.observe(get('.mt-map'));mounted.set(root,()=>{window.removeEventListener('atlas-reading-change',onReadingChange);unbindMapOverlayDismissal();unbindUserLocation();if(labelFrame)cancelAnimationFrame(labelFrame);resize?.disconnect();unbindMapRefresh();picker?.destroy();document.removeEventListener('click',onPopupDetailClick,true);mapFrame.removeEventListener('click',onPopupCloseButton,true);document.body.classList.remove('mt-mountain-detail-open');document.removeEventListener('fullscreenchange',onFullscreenChange);document.removeEventListener('keydown',onFullscreenKey);document.removeEventListener('keydown',onDialogKey);window.removeEventListener('popstate',onMountainHistory);if(mapFrame.classList.contains('mt-map-expanded'))setFallbackFullscreen(false);basemap.destroy();map.remove();});
+  resize?.observe(get('.mt-map'));mounted.set(root,()=>{detail.querySelectorAll('iframe').forEach(frame=>frame.remove());dialogDetail.querySelectorAll('iframe').forEach(frame=>frame.remove());window.removeEventListener('atlas-reading-change',onReadingChange);unbindMapOverlayDismissal();unbindUserLocation();if(labelFrame)cancelAnimationFrame(labelFrame);resize?.disconnect();unbindMapRefresh();picker?.destroy();document.removeEventListener('click',onPopupDetailClick,true);mapFrame.removeEventListener('click',onPopupCloseButton,true);document.body.classList.remove('mt-mountain-detail-open');document.removeEventListener('fullscreenchange',onFullscreenChange);document.removeEventListener('keydown',onFullscreenKey);document.removeEventListener('keydown',onDialogKey);window.removeEventListener('popstate',onMountainHistory);if(mapFrame.classList.contains('mt-map-expanded'))setFallbackFullscreen(false);basemap.destroy();map.remove();});
 }

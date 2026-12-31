@@ -40,6 +40,9 @@ const canonicalUrl=canonicalAtlasUrl(startupUrl);
 if(stateChanged||canonicalUrl.href!==location.href)history.replaceState(state,'',canonicalUrl.href);
 const params=new URLSearchParams(canonicalUrl.search);
 const route=resolveAtlasRoute(canonicalUrl.pathname,params);
+let memoryCatalog:Catalog|null=null;
+let inFlightCatalog:Promise<Catalog>|null=null;
+function* shareIdsOf(catalog:Catalog):Iterable<string>{for(const camera of catalog.cameras)yield camera.id;}
 const prefetch=<T>(promise:Promise<T>):Promise<T>=>{promise.catch(()=>{});return promise;};
 const routeBoot=(()=>{
   if(route.kind==='home')return {kind:'home' as const,catalog:prefetch(fetchCatalog()),hydrate:prefetch(import('./home-hydrate')),home:prefetch(import('./home'))};
@@ -75,11 +78,15 @@ const siteFooter=`<footer class="site-foot edition-foot" aria-label="網站資�
 	const guideButton=`<button type="button" class="guide-trigger" aria-label="使用指南" aria-haspopup="dialog">${icon('book',20)} <span>指南</span></button>`;
 // On the homepage, request the opening photograph alongside the camera catalogue.
 if(route.kind==='home'&&getGalleryPreferences().season==='all'){
-  const photo=document.createElement('link');
-  photo.rel='preload';photo.as='image';photo.fetchPriority='high';
   const hero=window.matchMedia('(max-width: 640px)').matches?'hero-shinjuku-sm.webp':'hero-shinjuku.webp';
-  photo.href=`${import.meta.env.BASE_URL}photos/${hero}`;
-  document.head.append(photo);
+  const href=`${import.meta.env.BASE_URL}photos/${hero}`;
+  const alreadyPreloaded=Array.from(document.head.querySelectorAll<HTMLLinkElement>('link[rel="preload"][as="image"]')).some(link=>link.getAttribute('href')===href);
+  if(!alreadyPreloaded){
+    const photo=document.createElement('link');
+    photo.rel='preload';photo.as='image';photo.fetchPriority='high';
+    photo.href=href;
+    document.head.append(photo);
+  }
 }
 	app.innerHTML=`<header class="site-header ${compactHeader?'map-site-header':'home-site-header'}"><div class="header-inner">
 	  <a href="/" class="brand" aria-label="日本在望首頁"><img src="/icons/fuji-180.png" alt="" width="40" height="40"><b>日本在望</b></a>
@@ -293,6 +300,11 @@ async function run(){
   }catch(error){console.error(error);root.innerHTML='<section class="error-block"><h1>暫時未能載入</h1><p>請確認網絡連線後再試。</p><button onclick="location.reload()">重新載入</button></section>';}
 }
 async function fetchCatalog():Promise<Catalog>{
+  if(memoryCatalog){
+    registerShareCameraIds(shareIdsOf(memoryCatalog));
+    return memoryCatalog;
+  }
+  if(inFlightCatalog)return inFlightCatalog;
   const cacheKey=`${import.meta.env.BASE_URL}catalog-cache-v1`;
   const maxAge=10*60*1000;
   let cached:{savedAt:number;catalog:Catalog}|null=null;
@@ -301,24 +313,33 @@ async function fetchCatalog():Promise<Catalog>{
     if(raw)cached=JSON.parse(raw) as {savedAt:number;catalog:Catalog};
   }catch{}
   if(cached?.catalog&&Date.now()-cached.savedAt<maxAge){
-    registerShareCameraIds(cached.catalog.cameras.map(camera=>camera.id));
+    memoryCatalog=cached.catalog;
+    registerShareCameraIds(shareIdsOf(cached.catalog));
     return cached.catalog;
   }
-  try{
-    const response=await fetch(`${import.meta.env.BASE_URL}catalog.json`);
-    if(!response.ok)throw Error('catalog');
-    const catalog=await response.json() as Catalog;
-    const persist=()=>{try{sessionStorage.setItem(cacheKey,JSON.stringify({savedAt:Date.now(),catalog}));}catch{}};
-    const idle=(window as Window&{requestIdleCallback?:(cb:()=>void,opts?:{timeout:number})=>number}).requestIdleCallback;
-    if(typeof idle==='function')idle(persist,{timeout:2000});else setTimeout(persist,0);
-    registerShareCameraIds(catalog.cameras.map(camera=>camera.id));
-    return catalog;
-  }catch(error){
-    if(cached?.catalog){
-      registerShareCameraIds(cached.catalog.cameras.map(camera=>camera.id));
-      return cached.catalog;
+  const loadCatalog=async():Promise<Catalog>=>{
+    try{
+      const response=await fetch(`${import.meta.env.BASE_URL}catalog.json`);
+      if(!response.ok)throw Error('catalog');
+      const catalog=await response.json() as Catalog;
+      memoryCatalog=catalog;
+      const persist=()=>{try{sessionStorage.setItem(cacheKey,JSON.stringify({savedAt:Date.now(),catalog}));}catch{}};
+      const idle=(window as Window&{requestIdleCallback?:(cb:()=>void,opts?:{timeout:number})=>number}).requestIdleCallback;
+      if(typeof idle==='function')idle(persist,{timeout:2000});else setTimeout(persist,0);
+      registerShareCameraIds(shareIdsOf(catalog));
+      return catalog;
+    }catch(error){
+      if(cached?.catalog){
+        memoryCatalog=cached.catalog;
+        registerShareCameraIds(shareIdsOf(cached.catalog));
+        return cached.catalog;
+      }
+      throw error;
     }
-    throw error;
-  }
+  };
+  const request=loadCatalog();
+  inFlightCatalog=request;
+  request.then(()=>{if(inFlightCatalog===request)inFlightCatalog=null;},()=>{if(inFlightCatalog===request)inFlightCatalog=null;});
+  return request;
 }
 void run();

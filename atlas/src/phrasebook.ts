@@ -84,7 +84,22 @@ const TAXI_PATTERNS = {
 
 type TaxiPattern = keyof typeof TAXI_PATTERNS;
 
+const mounted = new WeakMap<HTMLElement, () => void>();
+const sceneSearchIndex = new WeakMap<Scene, Array<{ item: Phrase; haystack: string }>>();
+function getSceneSearchIndex(scene: Scene): Array<{ item: Phrase; haystack: string }> {
+  let indexed = sceneSearchIndex.get(scene);
+  if (!indexed) {
+    indexed = scene.phrases.map(item => ({
+      item,
+      haystack: normalize(`${scene.title} ${item.ja} ${item.kana} ${item.romaji} ${item.zh}`),
+    }));
+    sceneSearchIndex.set(scene, indexed);
+  }
+  return indexed;
+}
+
 export function mountPhrasebook(root: HTMLElement): void {
+  mounted.get(root)?.();
   let activeScene = SCENES.find(scene => scene.id === 'restaurant') ?? SCENES[0];
   root.innerHTML = `<section class="phrasebook-page" aria-labelledby="pb-title">
     <header class="pb-heading"><p class="pb-eyebrow">旅行日語・按一下聽發音</p><h1 id="pb-title">旅日一句通</h1><p>按場景找常用日語，查看假名與羅馬字，或聽裝置讀出來。</p></header>
@@ -146,9 +161,12 @@ export function mountPhrasebook(root: HTMLElement): void {
   const renderResults = (): void => {
     const query = normalize(search.value);
     if (query) {
-      const matches = SCENES.flatMap(scene => scene.phrases
-        .filter(item => normalize(`${scene.title} ${item.ja} ${item.kana} ${item.romaji} ${item.zh}`).includes(query))
-        .map(item => ({item, scene})));
+      const matches: Array<{ item: Phrase; scene: Scene }> = [];
+      for (const scene of SCENES) {
+        for (const entry of getSceneSearchIndex(scene)) {
+          if (entry.haystack.includes(query)) matches.push({ item: entry.item, scene });
+        }
+      }
       resultTitle.textContent = '搜尋結果';
       resultCount.textContent = `${matches.length} 句`;
       list.innerHTML = matches.length
@@ -268,12 +286,13 @@ export function mountPhrasebook(root: HTMLElement): void {
   drinkItem.addEventListener('change', updateDrink);
   foodCount.addEventListener('change', updateFood);
   foodItem.addEventListener('change', updateFood);
-  root.addEventListener('change', event => {
+  const onRootChange = (event: Event) => {
     if ((event.target as HTMLElement).matches('input[name="pb-food-avoid"], input[name="pb-food-replacement"], input[name="pb-food-cook"]')) updateFoodSwap();
-  });
+  };
+  root.addEventListener('change', onRootChange);
   destination.addEventListener('change', updateTaxi);
   taxiPattern.addEventListener('change', updateTaxi);
-  root.addEventListener('click', event => {
+  const onRootClick = (event: Event) => {
     const button = (event.target as HTMLElement).closest<HTMLButtonElement>('[data-speak]');
     if (!button) return;
     const text = button.dataset.speak?.trim();
@@ -303,8 +322,16 @@ export function mountPhrasebook(root: HTMLElement): void {
     } catch {
       speechStatus.textContent = '語音播放失敗，請檢查裝置的日語語音設定。';
     }
+  };
+  root.addEventListener('click', onRootClick);
+  const onPagehide = () => window.speechSynthesis?.cancel();
+  window.addEventListener('pagehide', onPagehide, {once: true});
+  mounted.set(root, () => {
+    root.removeEventListener('change', onRootChange);
+    root.removeEventListener('click', onRootClick);
+    window.removeEventListener('pagehide', onPagehide);
+    window.speechSynthesis?.cancel();
   });
-  window.addEventListener('pagehide', () => window.speechSynthesis?.cancel(), {once: true});
 
   updateSceneSelection();
   renderResults();

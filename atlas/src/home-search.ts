@@ -34,9 +34,22 @@ export function mountHomeSearch(root: HTMLElement, catalog: Catalog,
   let travelState: 'idle' | 'loading' | 'ready' | 'error' = 'idle';
   let travelModule: Promise<TravelSearch> | undefined;
   let inputTimer: ReturnType<typeof setTimeout> | undefined;
+  let headTitle: HTMLElement;
   let cameraGroup: HTMLElement;
   let travelGroup: HTMLElement;
   let status: HTMLElement;
+  let shellReady = false;
+
+  const ensureResultsShell = () => {
+    if (shellReady && results.contains(cameraGroup) && results.contains(travelGroup)) return;
+    results.innerHTML = `<div class="result-head"><strong></strong><span role="status" aria-live="polite" aria-atomic="true"></span><button type="button" aria-label="關閉搜尋結果" class="close-result">${icon('x', 22)}<span>關閉</span></button></div><section class="camera-search-group" aria-labelledby="home-camera-matches"></section><section class="travel-search-group" aria-labelledby="home-travel-matches" hidden></section>`;
+    headTitle = results.querySelector('.result-head strong')!;
+    cameraGroup = results.querySelector('.camera-search-group')!;
+    travelGroup = results.querySelector('.travel-search-group')!;
+    status = results.querySelector('[role="status"]')!;
+    results.querySelector('.close-result')!.addEventListener('click', () => closeResults(true));
+    shellReady = true;
+  };
 
   const onFocusIn = () => { focusRevision++; };
   document.addEventListener('focusin', onFocusIn);
@@ -185,11 +198,8 @@ export function mountHomeSearch(root: HTMLElement, catalog: Catalog,
     travelState = query ? 'loading' : 'idle';
     results.hidden = false;
     input.setAttribute('aria-expanded', 'true');
-    results.innerHTML = `<div class="result-head"><strong>${query ? '搜尋結果' : '全國鏡頭'}</strong><span role="status" aria-live="polite" aria-atomic="true"></span><button type="button" aria-label="關閉搜尋結果" class="close-result">${icon('x', 22)}<span>關閉</span></button></div><section class="camera-search-group" aria-labelledby="home-camera-matches"></section><section class="travel-search-group" aria-labelledby="home-travel-matches" hidden></section>`;
-    cameraGroup = results.querySelector('.camera-search-group')!;
-    travelGroup = results.querySelector('.travel-search-group')!;
-    status = results.querySelector('[role="status"]')!;
-    results.querySelector('.close-result')!.addEventListener('click', () => closeResults(true));
+    ensureResultsShell();
+    headTitle.textContent = query ? '搜尋結果' : '全國鏡頭';
     drawCameras();
     drawTravel();
     updateStatus();

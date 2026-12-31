@@ -59,20 +59,32 @@ function fold(character: string): string {
   if (code >= 0x30a1 && code <= 0x30f6) return String.fromCodePoint(code - 0x60);
   return variants.get(character) ?? character.toLowerCase();
 }
+const STRIP_RE = /[\s\p{P}\p{S}]/gu;
+const charCache = new Map<string, string>();
 function normalize(value: string): string {
-  return Array.from(value.normalize('NFKC'), fold).join('').replace(/[\s\p{P}\p{S}]/gu, '');
+  return Array.from(value.normalize('NFKC'), fold).join('').replace(STRIP_RE, '');
+}
+function normalizeChar(character: string): string {
+  let cached = charCache.get(character);
+  if (cached === undefined) {
+    cached = normalize(character);
+    charCache.set(character, cached);
+  }
+  return cached;
 }
 function searchable(source: string): SearchText {
   const offsets: number[] = [];
-  let normalized = '';
+  const parts: string[] = [];
   let offset = 0;
   for (const character of source) {
-    const part = normalize(character);
-    normalized += part;
-    for (let index = 0; index < part.length; index++) offsets.push(offset);
+    const part = normalizeChar(character);
+    if (part) {
+      parts.push(part);
+      for (let index = 0; index < part.length; index++) offsets.push(offset);
+    }
     offset += character.length;
   }
-  return { source, normalized, offsets };
+  return { source, normalized: parts.join(''), offsets };
 }
 const clean = (value: unknown): string => typeof value === 'string' ? value.trim() : '';
 function safeUrl(value: unknown, httpsOnly = false): boolean {

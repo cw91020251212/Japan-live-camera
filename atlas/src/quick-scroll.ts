@@ -143,8 +143,7 @@ export function bindQuickScroll(doc: Document, win: Window = window): () => void
   observer?.observe(doc.body, { childList: true, subtree: true });
   // ResizeObserver runs after layout completes, avoiding forced synchronous reflows during scroll/zoom.
   const resizeObserver = typeof ResizeObserverCtor !== 'function' ? undefined : new ResizeObserverCtor(() => {
-    heightDirty = true;
-    applyUpdate();
+    scheduleUpdate(true);
   });
   resizeObserver?.observe(doc.documentElement);
   resizeObserver?.observe(doc.body);

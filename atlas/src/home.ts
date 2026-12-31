@@ -2,7 +2,7 @@ import './home-reading.css';
 import './home-secondary-type.css';
 import {mountPrefectureDirectory} from './prefecture-directory';
 import {icon,escapeHtml as esc} from './ui';
-import {mountStreetGallery} from './street-gallery';
+import {mountStreetGallery,unmountStreetGallery} from './street-gallery';
 import {seasonalPhotos} from './seasonal-photos';
 import type {Catalog} from './catalog';
 import {hydrateHome} from './home-hydrate';
@@ -16,7 +16,10 @@ export interface HomeShellHandle {
   consumeEarlySearch: () => { submitted: boolean; typed: boolean };
 }
 
+const mountedShell = new WeakMap<HTMLElement, () => void>();
+
 export function mountHomeShell(root:HTMLElement): HomeShellHandle {
+  mountedShell.get(root)?.();
   const total=String(seasonalPhotos.length).padStart(2,'0');
   root.innerHTML=`<section class="hero-wrap" aria-labelledby="hero-title"><div class="hero">
    <section class="hero-scene" aria-label="日本四季風景相簿" aria-roledescription="輪播相簿">
@@ -93,10 +96,15 @@ export function mountHomeShell(root:HTMLElement): HomeShellHandle {
       event.preventDefault();event.stopPropagation();expanded=false;syncGalleryDisclosure();disclosure.focus();
     }
   });
-  narrow?.addEventListener('change',()=>{
+  const onNarrowChange=()=>{
     // Do not leave keyboard focus in controls hidden by a breakpoint change.
     const restoreFocus=isNarrow()&&!expanded&&tools.contains(document.activeElement);
     syncGalleryDisclosure();if(restoreFocus)disclosure.focus();
+  };
+  narrow?.addEventListener('change',onNarrowChange);
+  mountedShell.set(root,()=>{
+    narrow?.removeEventListener('change',onNarrowChange);
+    unmountStreetGallery(scene);
   });
   syncGalleryDisclosure();
   mountStreetGallery(scene);

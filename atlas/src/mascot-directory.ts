@@ -78,10 +78,12 @@ export function filterMascots(entries:readonly MascotEntry[],query:string,pref='
   };
   return entries.filter(e=>(!pref||e.code===pref)&&(!scope||e.scope===scope)&&(!key||e.searchText.includes(key))).map((e,index)=>({e,index,rank:rank(e)})).sort((a,b)=>a.rank-b.rank||a.index-b.index).map(row=>row.e);
 }
+const PREF_BY_CODE=new Map(PREFECTURES.map(p=>[p.code,p]));
 const cleanups=new WeakMap<HTMLElement,()=>void>();
 export function mountMascotDirectory(root:HTMLElement,params:URLSearchParams,entries:readonly MascotEntry[]=MASCOT_ENTRIES,asOf=MASCOT_DATA.asOf):()=>void {
   cleanups.get(root)?.();
-  let query=params.get('q')??'',pref=PREFECTURES.some(p=>p.code===params.get('pref'))?params.get('pref')!:'',scope=Object.hasOwn(scopes,params.get('scope')??'')?params.get('scope')!:'',page=Math.max(1,Number(params.get('page'))||1);
+  let query=params.get('q')??'',pref=PREF_BY_CODE.has(params.get('pref')??'')?params.get('pref')!:'',scope=Object.hasOwn(scopes,params.get('scope')??'')?params.get('scope')!:'',page=Math.max(1,Number(params.get('page'))||1);
+  let lastPages=-1;
   root.innerHTML=`<section class="mascot-directory" aria-labelledby="mascot-title"><div class="mascot-heading"><div><p class="mascot-kicker">角色 → 出身地方</p><h1 id="mascot-title">日本吉祥物目錄</h1><p>想知一個吉祥物係邊個、來自邊度？搜尋名字，再睇所屬縣市同角色介紹。</p></div><a href="${import.meta.env.BASE_URL}#regions">← 選都道府縣</a></div>
   <p class="mascot-coverage">收錄 47 個都道府縣的原文角色／組合，並加入有公開來源的市町村、地區及機構角色。日本吉祥物遠多於 47 個；本目錄持續補充，並非全國完整名單。</p>
   <form class="mascot-controls" role="search" aria-label="搜尋日本吉祥物"><label class="mascot-search-label" for="mascot-query">吉祥物名或地方<div class="mascot-search-row"><input id="mascot-query" data-qa="mascot-query" type="search" autocomplete="off" placeholder="熊本熊、さいたまっち、Kumamon…" aria-controls="mascot-results" aria-describedby="mascot-search-help"><button type="submit">搜尋</button></div></label><label>都道府縣<select class="mascot-pref" data-qa="mascot-pref"><option value="">全日本</option>${PREFECTURES.map(p=>`<option value="${p.code}">${esc(p.zh)}</option>`).join('')}</select></label><label>角色所屬<select class="mascot-scope" data-qa="mascot-scope"><option value="">全部類別</option>${Object.entries(scopes).map(([v,label])=>`<option value="${v}">${label}</option>`).join('')}</select></label><button type="button" class="mascot-reset">清除篩選</button></form>
@@ -94,10 +96,12 @@ export function mountMascotDirectory(root:HTMLElement,params:URLSearchParams,ent
     input.value=query;prefSelect.value=pref;scopeSelect.value=scope;
     const matches=filterMascots(entries,query,pref,scope),pages=Math.max(1,Math.ceil(matches.length/MASCOT_PAGE_SIZE));page=Math.min(pages,Math.max(1,Math.floor(page)));
     const start=(page-1)*MASCOT_PAGE_SIZE,visible=matches.slice(start,start+MASCOT_PAGE_SIZE);
+    const normalizedQuery=query?normalizeMascotQuery(query):'';
     get('.mascot-status').textContent=`${query?`「${query}」：`:''}${matches.length} 筆角色／組合${matches.length?` · 顯示 ${start+1}–${start+visible.length}`:''}`;
     get('.mascot-results').innerHTML=visible.map(entry=>{
-      const county=PREFECTURES.find(p=>p.code===entry.code)!,article=mascotArticleHref(entry),photo=entry.photo;
-      const alias=query?(entry.aliases??[]).find(a=>normalizeMascotQuery(a)===normalizeMascotQuery(query)&&!normalizeMascotQuery(entry.name).includes(normalizeMascotQuery(query))):undefined;
+      const county=PREF_BY_CODE.get(entry.code)!,article=mascotArticleHref(entry),photo=entry.photo;
+      const entryNameNorm=entry.nameTerms[0]??'';
+      const alias=normalizedQuery&&!entryNameNorm.includes(normalizedQuery)?(entry.aliases??[]).find(a=>normalizeMascotQuery(a)===normalizedQuery):undefined;
       const location=entry.locality===county.zh||entry.locality===county.ja?county.zh:`${county.zh} · ${entry.locality}`;
       return `<li class="mascot-card" data-qa="mascot-card" data-mascot-id="${esc(entry.id)}"><article aria-label="${esc(entry.name+' · '+location)}"><p class="mascot-location">${esc(location)} <span class="mascot-scope-label">${scopes[entry.scope]}</span></p><h3 lang="ja">${esc(entry.name)}</h3>${alias?`<p class="mascot-kana">別名／成員：${esc(alias)}</p>`:''}${entry.kana?`<p class="mascot-kana" lang="ja">${esc(entry.kana)}</p>`:''}${entry.summary?`<p class="mascot-summary">${esc(entry.summary)}</p>`:''}${reusableMascotPhoto(photo)?`<figure class="mascot-photo"><a href="${esc(photo.sourceUrl)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(entry.name+'：到原作查看圖片')}"><img src="${esc(import.meta.env.BASE_URL+photo.url.slice(1))}" alt="${esc(photo.alt)}" width="${photo.width}" height="${photo.height}" loading="lazy" decoding="async"></a><figcaption>${esc(photo.caption)}<br>${esc(photo.creditLine||photo.author)} · <a href="${esc(photo.sourceUrl)}" target="_blank" rel="noopener noreferrer">原作</a> · <a href="${esc(photo.licenseUrl)}" target="_blank" rel="noopener noreferrer">${esc(photo.license)}</a></figcaption></figure>`:''}<div class="mascot-card-links">${article?`<a class="mascot-article-link" href="${esc(article)}" aria-label="${esc(entry.name+' · '+location+'：睇原文及圖片')}">睇原文及圖片</a>`:''}<a class="mascot-source-link" href="${esc(entry.sourceUrl)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(entry.name+' · '+location+'：'+(entry.sourceLabel??'角色來源介紹'))}">${article?'角色來源':'睇角色原頁'} ↗</a></div>${entry.sourceLabel?`<p class="mascot-source-label">${esc(entry.sourceLabel)}</p>`:''}</article></li>`;
     }).join('')||'<li class="mascot-empty">沒有相符的已收錄角色。試試日文名字，或清除地方篩選。</li>';
@@ -105,7 +109,11 @@ export function mountMascotDirectory(root:HTMLElement,params:URLSearchParams,ent
     get<HTMLButtonElement>('[data-mascot-prev]').disabled=page===1;get<HTMLButtonElement>('[data-mascot-next]').disabled=page===pages;
     get('.mascot-page-status').textContent=`第 ${page} / ${pages} 頁 · 每頁最多 ${MASCOT_PAGE_SIZE} 筆`;
     // A page chooser is bounded even for large imports; only result cards are paginated.
-    pageSelect.innerHTML=Array.from({length:pages},(_,i)=>`<option value="${i+1}">${i+1}</option>`).join('');pageSelect.value=String(page);
+    if(pages!==lastPages){
+      lastPages=pages;
+      pageSelect.innerHTML=Array.from({length:pages},(_,i)=>`<option value="${i+1}">${i+1}</option>`).join('');
+    }
+    pageSelect.value=String(page);
     save();if(focus){heading.focus({preventScroll:true});heading.scrollIntoView?.({block:'nearest'});}
   }
   get<HTMLFormElement>('form').addEventListener('submit',event=>{event.preventDefault();query=input.value.trim();page=1;render(true);});
