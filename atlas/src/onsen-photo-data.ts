@@ -16,8 +16,11 @@ export type OnsenPhoto = {
 };
 
 export const ONSEN_PHOTOS = photoSource as OnsenPhoto[];
+export function onsenPhotosForArea(area: Pick<OnsenArea, 'prefecture_code'|'name_ja'>): OnsenPhoto[] {
+  return ONSEN_PHOTOS.filter(item => item.prefecture_code === area.prefecture_code && item.name_ja === area.name_ja && !item.historical);
+}
 export function onsenVisualForArea(area: Pick<OnsenArea, 'prefecture_code'|'name_ja'>) {
-  const photo = ONSEN_PHOTOS.find(item => item.prefecture_code === area.prefecture_code && item.name_ja === area.name_ja);
-  if (photo && !photo.historical) return {kind: 'photo' as const, photo};
+  const photo = onsenPhotosForArea(area)[0];
+  if (photo) return {kind: 'photo' as const, photo};
   return {kind: 'pending-photo' as const, prefecture_code: area.prefecture_code, name_ja: area.name_ja};
 }

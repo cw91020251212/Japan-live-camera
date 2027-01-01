@@ -9,10 +9,10 @@
     "targetWidth": 320
   },
   "totals": {
-    "sourcePhotos": 71,
-    "sourceBytes": 25695828,
-    "variantFiles": 71,
-    "variantBytes": 1224324
+    "sourcePhotos": 211,
+    "sourceBytes": 73837390,
+    "variantFiles": 211,
+    "variantBytes": 3911430
   },
   "photos": [
     {
@@ -46,29 +46,203 @@
     },
     {
       "source": {
-        "prefecture_code": "02",
-        "name_ja": "酸ヶ湯温泉",
-        "src": "photos/onsen-sukayu.webp",
-        "alt": "酸湯溫泉旅館建築與後方八甲田大岳",
-        "caption": "酸湯溫泉與八甲田大岳。",
-        "author": "らんで",
-        "source_url": "https://commons.wikimedia.org/wiki/File:八甲田大岳と酸ヶ湯温泉.JPG",
-        "license": "公有領域",
-        "license_url": "https://commons.wikimedia.org/wiki/File:八甲田大岳と酸ヶ湯温泉.JPG#Licensing"
+        "prefecture_code": "01",
+        "name_ja": "登別温泉",
+        "src": "photos/extra-01-6c14c5fbb7.webp",
+        "alt": "登別溫泉實景：地獄谷冒煙的硫磺谷地",
+        "caption": "登別溫泉：地獄谷冒煙的硫磺谷地",
+        "author": "663highland",
+        "source_url": "https://commons.wikimedia.org/wiki/File:131102_Noboribetsu_Onsen_Hokkaido_Japan03s3.jpg",
+        "license": "CC BY 2.5",
+        "license_url": "https://creativecommons.org/licenses/by/2.5"
       },
       "master": {
-        "src": "photos/onsen-sukayu.webp",
-        "width": 1280,
-        "height": 960,
-        "bytes": 219964,
-        "sha256": "a0a7807553032d1fd1487ddf8909d0131cd9da2aa335ee8f316966004c999a7d"
+        "src": "photos/extra-01-6c14c5fbb7.webp",
+        "width": 1600,
+        "height": 1063,
+        "bytes": 579350,
+        "sha256": "db59d55c9cedcbb4f28af97176a92298cd85a72235958fc6bd76cbf1ccfe48bc"
       },
       "thumbnail": {
-        "src": "photos/onsen-thumbnails/onsen-sukayu-320.webp",
+        "src": "photos/onsen-thumbnails/extra-01-6c14c5fbb7-320.webp",
+        "width": 320,
+        "height": 213,
+        "bytes": 21102,
+        "sha256": "37d0c5a72b7894a8382e1d8e4a580b0076fa9a26a6486f463771a64d77bfb54f",
+        "format": "webp",
+        "quality": 82
+      }
+    },
+    {
+      "source": {
+        "prefecture_code": "01",
+        "name_ja": "登別温泉",
+        "src": "photos/extra-01-7276233edc.webp",
+        "alt": "登別溫泉實景：夜晚藍光映照的地獄谷步道",
+        "caption": "登別溫泉：夜晚藍光映照的地獄谷步道",
+        "author": "663highland",
+        "source_url": "https://commons.wikimedia.org/wiki/File:131102_Noboribetsu_Onsen_Hokkaido_Japan06s5.jpg",
+        "license": "CC BY 2.5",
+        "license_url": "https://creativecommons.org/licenses/by/2.5"
+      },
+      "master": {
+        "src": "photos/extra-01-7276233edc.webp",
+        "width": 1600,
+        "height": 1063,
+        "bytes": 336954,
+        "sha256": "643b3fa78dea7a39aa1f43406bc105821095d1420f03af2529694bb27e6ea144"
+      },
+      "thumbnail": {
+        "src": "photos/onsen-thumbnails/extra-01-7276233edc-320.webp",
+        "width": 320,
+        "height": 213,
+        "bytes": 15502,
+        "sha256": "8eb91b11e3cccea97796b4de8dbe72760ccfe5daaab31e1d2701c4d11870932e",
+        "format": "webp",
+        "quality": 82
+      }
+    },
+    {
+      "source": {
+        "prefecture_code": "01",
+        "name_ja": "登別温泉",
+        "src": "photos/extra-01-acd6418b8c.webp",
+        "alt": "登別溫泉實景：夜晚溫泉街間歇泉噴出的蒸氣",
+        "caption": "登別溫泉：夜晚溫泉街間歇泉噴出的蒸氣",
+        "author": "T DMY",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Spa_Noboribetu%EF%BC%8F%E7%99%BB%E5%88%A5%E6%B8%A9%E6%B3%89%E8%A1%97%E3%83%BB%E9%96%93%E6%AC%A0%E6%B3%89_-_panoramio.jpg",
+        "license": "CC BY 3.0",
+        "license_url": "https://creativecommons.org/licenses/by/3.0"
+      },
+      "master": {
+        "src": "photos/extra-01-acd6418b8c.webp",
+        "width": 1600,
+        "height": 1200,
+        "bytes": 392676,
+        "sha256": "67634de2892eb5bdccc97aa96a00657ac3251a16aa4ab262bf94ae995aeff47d"
+      },
+      "thumbnail": {
+        "src": "photos/onsen-thumbnails/extra-01-acd6418b8c-320.webp",
         "width": 320,
         "height": 240,
-        "bytes": 13984,
-        "sha256": "8d30d09856e0d030588e5bdeba739e229d83cbb5f8d6f4a26d4006c16be324e4",
+        "bytes": 6656,
+        "sha256": "f14f8aee99e0200a2db38b0eede67fbdcd0ae6fe7334387f49f89ecd6d804172",
+        "format": "webp",
+        "quality": 82
+      }
+    },
+    {
+      "source": {
+        "prefecture_code": "01",
+        "name_ja": "登別温泉",
+        "src": "photos/extra-01-a145b397ac.webp",
+        "alt": "登別溫泉實景：地獄谷硫磺地表與溪流",
+        "caption": "登別溫泉：地獄谷硫磺地表與溪流",
+        "author": "Wpcpey",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Noboribetsu_Jigokudani_(Hell_valley)_201406.JPG",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "master": {
+        "src": "photos/extra-01-a145b397ac.webp",
+        "width": 1600,
+        "height": 1200,
+        "bytes": 532322,
+        "sha256": "ffe6df5a7e202a0b7ec1efe7357ac79703c0f83203ef3491f2618d8f22faefd0"
+      },
+      "thumbnail": {
+        "src": "photos/onsen-thumbnails/extra-01-a145b397ac-320.webp",
+        "width": 320,
+        "height": 240,
+        "bytes": 18780,
+        "sha256": "f1ec0a4878dc236c9ae732a7dff1bb8a504ffd13201ef780f3ef9faf522e9910",
+        "format": "webp",
+        "quality": 82
+      }
+    },
+    {
+      "source": {
+        "prefecture_code": "02",
+        "name_ja": "酸ヶ湯温泉",
+        "src": "photos/extra-02-dfd3dcd428.webp",
+        "alt": "酸湯溫泉實景：雪中的酸ヶ湯溫泉本館",
+        "caption": "酸湯溫泉：雪中的酸ヶ湯溫泉本館",
+        "author": "Thirteen-fri",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Sukayu%E3%83%BConsen_(in_Winter).jpg",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      "master": {
+        "src": "photos/extra-02-dfd3dcd428.webp",
+        "width": 1600,
+        "height": 1200,
+        "bytes": 169698,
+        "sha256": "082251dfcd2806af574bb8069e8bf34bca82c2def0ca5cb9e64b9063858ae804"
+      },
+      "thumbnail": {
+        "src": "photos/onsen-thumbnails/extra-02-dfd3dcd428-320.webp",
+        "width": 320,
+        "height": 240,
+        "bytes": 9966,
+        "sha256": "4c9ffadeeff9a3ee5626e14959603a18ff0bcc11ae724c5a74680c29af80cc95",
+        "format": "webp",
+        "quality": 82
+      }
+    },
+    {
+      "source": {
+        "prefecture_code": "02",
+        "name_ja": "酸ヶ湯温泉",
+        "src": "photos/extra-02-937f686666.webp",
+        "alt": "酸湯溫泉實景：雪中的酸ヶ湯溫泉旅館",
+        "caption": "酸湯溫泉：雪中的酸ヶ湯溫泉旅館",
+        "author": "ゆ＾ω＾び",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Sukayu_Onsen_01.jpg",
+        "license": "CC BY-SA 2.1 jp",
+        "license_url": "https://creativecommons.org/licenses/by-sa/2.1/jp/"
+      },
+      "master": {
+        "src": "photos/extra-02-937f686666.webp",
+        "width": 1600,
+        "height": 833,
+        "bytes": 337120,
+        "sha256": "e3ec02a501c33fed340f4def336984a0e1fae8be6de077f5d85196adfbc884b4"
+      },
+      "thumbnail": {
+        "src": "photos/onsen-thumbnails/extra-02-937f686666-320.webp",
+        "width": 320,
+        "height": 167,
+        "bytes": 14850,
+        "sha256": "4e4ff60eb34f21fbafd2a6388f6018d66a4ac173e5e92faa156dc54a29a369e3",
+        "format": "webp",
+        "quality": 82
+      }
+    },
+    {
+      "source": {
+        "prefecture_code": "02",
+        "name_ja": "酸ヶ湯温泉",
+        "src": "photos/extra-02-47f53c9d8e.webp",
+        "alt": "酸湯溫泉實景：千人風呂乳白溫泉池",
+        "caption": "酸湯溫泉：千人風呂乳白溫泉池",
+        "author": "振",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Sukayu_Onsen_03.jpg",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      "master": {
+        "src": "photos/extra-02-47f53c9d8e.webp",
+        "width": 1600,
+        "height": 1200,
+        "bytes": 64582,
+        "sha256": "4871044e8b1743a1ca2708f2436e201aa540ce6eb4b19a0f5e06764d3152a780"
+      },
+      "thumbnail": {
+        "src": "photos/onsen-thumbnails/extra-02-47f53c9d8e-320.webp",
+        "width": 320,
+        "height": 240,
+        "bytes": 6246,
+        "sha256": "df3a7b6737312bfd86f7ff30704325fa7e69eca113a8ff0c88384b501eb14cdc",
         "format": "webp",
         "quality": 82
       }
@@ -77,27 +251,56 @@
       "source": {
         "prefecture_code": "02",
         "name_ja": "浅虫温泉",
-        "src": "photos/onsen-asamushi.webp",
-        "alt": "淺蟲溫泉飲泉所外觀",
-        "caption": "淺蟲溫泉飲泉所外觀。",
-        "author": "ぺ有家音",
-        "source_url": "https://commons.wikimedia.org/wiki/File:Asamushionsen_insenzyo.JPG",
-        "license": "CC0 1.0",
-        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+        "src": "photos/extra-02-d6e26908f1.webp",
+        "alt": "淺蟲溫泉實景：柳之湯旅館露天風呂",
+        "caption": "淺蟲溫泉：柳之湯旅館露天風呂",
+        "author": "振",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Asamushi_Onsen_-Yanagi_no_yu.jpg",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
       },
       "master": {
-        "src": "photos/onsen-asamushi.webp",
-        "width": 1280,
-        "height": 960,
-        "bytes": 296494,
-        "sha256": "23fb8ccdcc2c33625232cf61c5cfe7c0769ceb1dba7d6b78fa92bfd7ac6ea7e6"
+        "src": "photos/extra-02-d6e26908f1.webp",
+        "width": 1600,
+        "height": 1200,
+        "bytes": 166454,
+        "sha256": "3876620d5d61d013aadd258b7bcdc5060eef3c8e33bb16f543591f13469017aa"
       },
       "thumbnail": {
-        "src": "photos/onsen-thumbnails/onsen-asamushi-320.webp",
+        "src": "photos/onsen-thumbnails/extra-02-d6e26908f1-320.webp",
         "width": 320,
         "height": 240,
-        "bytes": 15480,
-        "sha256": "2aeecec7ddc48750d5cc686ec6945dc5bc9674aa0edf6bbadf22296b191b2c18",
+        "bytes": 13648,
+        "sha256": "5862354da9d636dde60391feeb7df08278c43d25467fe1ea725773eb4f369bac",
+        "format": "webp",
+        "quality": 82
+      }
+    },
+    {
+      "source": {
+        "prefecture_code": "02",
+        "name_ja": "浅虫温泉",
+        "src": "photos/extra-02-7927215ffe.webp",
+        "alt": "淺蟲溫泉實景：辰巳館溫泉旅館建築",
+        "caption": "淺蟲溫泉：辰巳館溫泉旅館建築",
+        "author": "Abasaa",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Asamushi_Onsen_Tatsumikan.JPG",
+        "license": "公有領域",
+        "license_url": "https://commons.wikimedia.org/wiki/File:Asamushi_Onsen_Tatsumikan.JPG#Licensing"
+      },
+      "master": {
+        "src": "photos/extra-02-7927215ffe.webp",
+        "width": 1600,
+        "height": 1200,
+        "bytes": 261492,
+        "sha256": "b0ae97fbaf9dde13c585ea1fd36788ce77f52a98eb9e3b8eb2a228f9aca9fad2"
+      },
+      "thumbnail": {
+        "src": "photos/onsen-thumbnails/extra-02-7927215ffe-320.webp",
+        "width": 320,
+        "height": 240,
+        "bytes": 13600,
+        "sha256": "b35f4582fbf2e79b2302c827fac1cab079222471d23a13e12db486921a478722",
         "format": "webp",
         "quality": 82
       }
@@ -106,27 +309,27 @@
       "source": {
         "prefecture_code": "04",
         "name_ja": "鳴子温泉郷",
-        "src": "photos/onsen-04-鳴子温泉郷.webp",
-        "alt": "鳴子溫泉鄉戶外實景：鳴子温泉郷",
-        "caption": "鳴子溫泉鄉：鳴子温泉郷",
-        "author": "suzune konoo",
-        "source_url": "https://commons.wikimedia.org/wiki/File%3A%E9%B3%B4%E5%AD%90%E6%B8%A9%E6%B3%89%E9%83%B7_-_panoramio.jpg",
-        "license": "CC BY-SA 3.0",
-        "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+        "src": "photos/extra-04-3f34e4227a.webp",
+        "alt": "鳴子溫泉鄉實景：滝之湯公共浴場建築",
+        "caption": "鳴子溫泉鄉：滝之湯公共浴場建築",
+        "author": "Zhaitengli",
+        "source_url": "https://commons.wikimedia.org/wiki/File:NarukoTakiNoYu.jpg",
+        "license": "CC BY 4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0"
       },
       "master": {
-        "src": "photos/onsen-04-鳴子温泉郷.webp",
+        "src": "photos/extra-04-3f34e4227a.webp",
         "width": 1600,
-        "height": 900,
-        "bytes": 241008,
-        "sha256": "91b6576978e00932dc590b24bbc3eb9d21096200b7be05e55804f1a5ec7be56d"
+        "height": 1600,
+        "bytes": 646834,
+        "sha256": "97d00a8b9067954ad524db3a6b48aaa96c1aaa5405b3591fcce6feeaa15a92dc"
       },
       "thumbnail": {
-        "src": "photos/onsen-thumbnails/onsen-04-鳴子温泉郷-320.webp",
+        "src": "photos/onsen-thumbnails/extra-04-3f34e4227a-320.webp",
         "width": 320,
-        "height": 180,
-        "bytes": 7344,
-        "sha256": "fb5004056c0bb38b7d37136d23bda14464e820917f92b18b5f0a1e8a1e664c6e",
+        "height": 320,
+        "bytes": 26138,
+        "sha256": "d299b8df6f9ce2c16dd43508230e578901e72d06cbbf4c4e1b17c1f8a11be77a",
         "format": "webp",
         "quality": 82
       }
@@ -163,28 +366,434 @@
     {
       "source": {
         "prefecture_code": "05",
-        "name_ja": "玉川温泉",
-        "src": "photos/onsen-05-玉川温泉.webp",
-        "alt": "玉川溫泉戶外實景：玉川温泉 ガス噴出孔",
-        "caption": "玉川溫泉：玉川温泉 ガス噴出孔",
-        "author": "Hige-hige-Japan",
-        "source_url": "https://commons.wikimedia.org/wiki/File%3A%E7%8E%89%E5%B7%9D%E6%B8%A9%E6%B3%89_%E3%82%AC%E3%82%B9%E5%99%B4%E5%87%BA%E5%AD%94.JPG",
+        "name_ja": "乳頭温泉郷",
+        "src": "photos/extra-05-35f7e47182.webp",
+        "alt": "乳頭溫泉鄉實景：雪中冒著湯煙的蟹場溫泉小屋",
+        "caption": "乳頭溫泉鄉：雪中冒著湯煙的蟹場溫泉小屋",
+        "author": "Fumiaki Yoshimatsu from Tokyo, Japan",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Ganiba_Onsen_02.jpg",
+        "license": "CC BY-SA 2.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/2.0"
+      },
+      "master": {
+        "src": "photos/extra-05-35f7e47182.webp",
+        "width": 1600,
+        "height": 1071,
+        "bytes": 410120,
+        "sha256": "6daf83114d33b73d39716854a41a87042ef91c12cfb95c9ed08655b838150c7f"
+      },
+      "thumbnail": {
+        "src": "photos/onsen-thumbnails/extra-05-35f7e47182-320.webp",
+        "width": 320,
+        "height": 214,
+        "bytes": 21830,
+        "sha256": "d60607a46b6b0403cb16574ddc455b933c1b776beb450d7bf8aa4f3c780ddcdf",
+        "format": "webp",
+        "quality": 82
+      }
+    },
+    {
+      "source": {
+        "prefecture_code": "05",
+        "name_ja": "乳頭温泉郷",
+        "src": "photos/extra-05-bd34bed556.webp",
+        "alt": "乳頭溫泉鄉實景：紅葉環繞的乳頭溫泉鄉黑木旅館",
+        "caption": "乳頭溫泉鄉：紅葉環繞的乳頭溫泉鄉黑木旅館",
+        "author": "lumoplank",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Nyuto_Onsen_-_NyutoOnsen7042.jpg",
+        "license": "CC0 1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "master": {
+        "src": "photos/extra-05-bd34bed556.webp",
+        "width": 1600,
+        "height": 895,
+        "bytes": 373358,
+        "sha256": "30495284405f48394d2cb775c1ea1988c52f0e6addda945b0be8db72a88fb74b"
+      },
+      "thumbnail": {
+        "src": "photos/onsen-thumbnails/extra-05-bd34bed556-320.webp",
+        "width": 320,
+        "height": 179,
+        "bytes": 15736,
+        "sha256": "11d879ddae77715e288d5cae1c28dc18e0b7b99a76d85b7659c63af9c39d87bf",
+        "format": "webp",
+        "quality": 82
+      }
+    },
+    {
+      "source": {
+        "prefecture_code": "05",
+        "name_ja": "乳頭温泉郷",
+        "src": "photos/extra-05-e8b34dafff.webp",
+        "alt": "乳頭溫泉鄉實景：秋色溪流旁的鶴之湯湯屋",
+        "caption": "乳頭溫泉鄉：秋色溪流旁的鶴之湯湯屋",
+        "author": "lumoplank",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Nyuto_Onsen_-_NyutoOnsen7043.jpg",
+        "license": "CC0 1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "master": {
+        "src": "photos/extra-05-e8b34dafff.webp",
+        "width": 1600,
+        "height": 1067,
+        "bytes": 612814,
+        "sha256": "6768964d72cd5c569170ce7fc8dffe1cf0dc305349a2da41d8552c9adfafd898"
+      },
+      "thumbnail": {
+        "src": "photos/onsen-thumbnails/extra-05-e8b34dafff-320.webp",
+        "width": 320,
+        "height": 213,
+        "bytes": 23330,
+        "sha256": "ee77153ef77864fd3fee86b0e63269f5584faf3d2158e0086a4438df4bc57207",
+        "format": "webp",
+        "quality": 82
+      }
+    },
+    {
+      "source": {
+        "prefecture_code": "05",
+        "name_ja": "乳頭温泉郷",
+        "src": "photos/extra-05-0136b52c20.webp",
+        "alt": "乳頭溫泉鄉實景：茅葺屋頂的鶴之湯本陣",
+        "caption": "乳頭溫泉鄉：茅葺屋頂的鶴之湯本陣",
+        "author": "Yosemite",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Tsurunoyu_Hotspring_in_Akita_Pref_Japan_001.JPG",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      "master": {
+        "src": "photos/extra-05-0136b52c20.webp",
+        "width": 800,
+        "height": 600,
+        "bytes": 131474,
+        "sha256": "9273bf7d8338e6f212153ed09bf2963b188933dd089c546a5bb7ad7ae02d0e0b"
+      },
+      "thumbnail": {
+        "src": "photos/onsen-thumbnails/extra-05-0136b52c20-320.webp",
+        "width": 320,
+        "height": 240,
+        "bytes": 23058,
+        "sha256": "4b8ed973af6d3396a5a70779a8412e0a74801445cb8a0676cb6bf8beb818f373",
+        "format": "webp",
+        "quality": 82
+      }
+    },
+    {
+      "source": {
+        "prefecture_code": "05",
+        "name_ja": "乳頭温泉郷",
+        "src": "photos/extra-05-8004eaa74c.webp",
+        "alt": "乳頭溫泉鄉實景：乳白水色的一本松溫泉露天風呂",
+        "caption": "乳頭溫泉鄉：乳白水色的一本松溫泉露天風呂",
+        "author": "Koda6029",
+        "source_url": "https://commons.wikimedia.org/wiki/File:%E4%B8%80%E6%9C%AC%E6%9D%BE%E6%B8%A9%E6%B3%89.jpg",
         "license": "CC BY-SA 4.0",
         "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
       },
       "master": {
-        "src": "photos/onsen-05-玉川温泉.webp",
+        "src": "photos/extra-05-8004eaa74c.webp",
         "width": 1600,
-        "height": 1060,
-        "bytes": 347112,
-        "sha256": "a6fdce0397a2795f08f1acff18957f839e0da8aa162543dfa4dff9915a996a37"
+        "height": 1067,
+        "bytes": 492276,
+        "sha256": "fd6b049bac699ea6691a7e045ab4ac03e943ae2f15b3f0c21a5741cf1b0839b2"
       },
       "thumbnail": {
-        "src": "photos/onsen-thumbnails/onsen-05-玉川温泉-320.webp",
+        "src": "photos/onsen-thumbnails/extra-05-8004eaa74c-320.webp",
         "width": 320,
-        "height": 212,
-        "bytes": 8900,
-        "sha256": "786520f76ef41f4b6e8be3096bd26433c1f6ac21e93417114411da6914854d10",
+        "height": 213,
+        "bytes": 19334,
+        "sha256": "bacdab807b4c34e3816be8551c297a8ad8328715b11beabdd04d9f829ee837b4",
+        "format": "webp",
+        "quality": 82
+      }
+    },
+    {
+      "source": {
+        "prefecture_code": "05",
+        "name_ja": "乳頭温泉郷",
+        "src": "photos/extra-05-69fbc49e5b.webp",
+        "alt": "乳頭溫泉鄉實景：雪中的孫六溫泉茅葺湯屋",
+        "caption": "乳頭溫泉鄉：雪中的孫六溫泉茅葺湯屋",
+        "author": "秋空から蛇が降ってきた",
+        "source_url": "https://commons.wikimedia.org/wiki/File:%E5%AD%AB%E5%85%AD%E6%B8%A9%E6%B3%89%E3%81%AE%E5%86%ACImg351.jpg",
+        "license": "公有領域",
+        "license_url": "https://commons.wikimedia.org/wiki/File:%E5%AD%AB%E5%85%AD%E6%B8%A9%E6%B3%89%E3%81%AE%E5%86%ACImg351.jpg#Licensing"
+      },
+      "master": {
+        "src": "photos/extra-05-69fbc49e5b.webp",
+        "width": 1280,
+        "height": 909,
+        "bytes": 335990,
+        "sha256": "cc2851a628761e133c55af196d0eec05c842e023e917d6ab09fdcabddd0c72d3"
+      },
+      "thumbnail": {
+        "src": "photos/onsen-thumbnails/extra-05-69fbc49e5b-320.webp",
+        "width": 320,
+        "height": 227,
+        "bytes": 14166,
+        "sha256": "3a1dc75672c46219a3aa329766f5227ffa1a50412ba6b79c1a85dd197d945d40",
+        "format": "webp",
+        "quality": 82
+      }
+    },
+    {
+      "source": {
+        "prefecture_code": "05",
+        "name_ja": "乳頭温泉郷",
+        "src": "photos/extra-05-0c4d7f9ee4.webp",
+        "alt": "乳頭溫泉鄉實景：大雪覆蓋的黑湯溫泉湯屋",
+        "caption": "乳頭溫泉鄉：大雪覆蓋的黑湯溫泉湯屋",
+        "author": "松岡明芳",
+        "source_url": "https://commons.wikimedia.org/wiki/File:%E9%9B%AA%E3%81%AE%E9%BB%92%E6%B9%AF%E6%B8%A9%E6%B3%89Img354.jpg",
+        "license": "公有領域",
+        "license_url": "https://commons.wikimedia.org/wiki/File:%E9%9B%AA%E3%81%AE%E9%BB%92%E6%B9%AF%E6%B8%A9%E6%B3%89Img354.jpg#Licensing"
+      },
+      "master": {
+        "src": "photos/extra-05-0c4d7f9ee4.webp",
+        "width": 1600,
+        "height": 1073,
+        "bytes": 299732,
+        "sha256": "80b2635cf0be971e900c98338c14b976c77afeccfd82260453dd4571a67cfe04"
+      },
+      "thumbnail": {
+        "src": "photos/onsen-thumbnails/extra-05-0c4d7f9ee4-320.webp",
+        "width": 320,
+        "height": 215,
+        "bytes": 10868,
+        "sha256": "94e1d2fb4f25edbf523078967f4e31988db7bbdfe8921e31870b61fd916d731a",
+        "format": "webp",
+        "quality": 82
+      }
+    },
+    {
+      "source": {
+        "prefecture_code": "05",
+        "name_ja": "乳頭温泉郷",
+        "src": "photos/extra-05-ff122852f6.webp",
+        "alt": "乳頭溫泉鄉實景：雪中冒著湯煙的鶴之湯露天風呂",
+        "caption": "乳頭溫泉鄉：雪中冒著湯煙的鶴之湯露天風呂",
+        "author": "Fumiaki Yoshimatsu from Tokyo, Japan",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Tsurunoyu_Onsen_02.jpg",
+        "license": "CC BY-SA 2.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/2.0"
+      },
+      "master": {
+        "src": "photos/extra-05-ff122852f6.webp",
+        "width": 1600,
+        "height": 1071,
+        "bytes": 249070,
+        "sha256": "5131bc1a06b37611a8f8430efc7fc162013d849631d8138072e64ad3f5d11be9"
+      },
+      "thumbnail": {
+        "src": "photos/onsen-thumbnails/extra-05-ff122852f6-320.webp",
+        "width": 320,
+        "height": 214,
+        "bytes": 13062,
+        "sha256": "e54780db61d352b5250657ffb911f99bf86b4c0fb11bf406ea294334fc46b28b",
+        "format": "webp",
+        "quality": 82
+      }
+    },
+    {
+      "source": {
+        "prefecture_code": "05",
+        "name_ja": "乳頭温泉郷",
+        "src": "photos/extra-05-645aee9990.webp",
+        "alt": "乳頭溫泉鄉實景：紅葉環繞的鶴之湯溫泉旅館",
+        "caption": "乳頭溫泉鄉：紅葉環繞的鶴之湯溫泉旅館",
+        "author": "掬茶",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Tsurunoyu_Onsen_photographed_in_autumn_2022_(1).jpg",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "master": {
+        "src": "photos/extra-05-645aee9990.webp",
+        "width": 1600,
+        "height": 1067,
+        "bytes": 656838,
+        "sha256": "18d1e4d8fa09aa1ce89b6799309ae9cd8c526f7894cfda08195ab61f714381af"
+      },
+      "thumbnail": {
+        "src": "photos/onsen-thumbnails/extra-05-645aee9990-320.webp",
+        "width": 320,
+        "height": 213,
+        "bytes": 22432,
+        "sha256": "9702dcf4999f12ac354695ce7f7aea3d214d49a6bcd5afc34bcecdb0fc137aaa",
+        "format": "webp",
+        "quality": 82
+      }
+    },
+    {
+      "source": {
+        "prefecture_code": "05",
+        "name_ja": "乳頭温泉郷",
+        "src": "photos/extra-05-1ff2aa370f.webp",
+        "alt": "乳頭溫泉鄉實景：秋色樹林中的鶴之湯山之宿",
+        "caption": "乳頭溫泉鄉：秋色樹林中的鶴之湯山之宿",
+        "author": "掬茶",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Tsurunoyu_Yama-no-yado_(1).jpg",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "master": {
+        "src": "photos/extra-05-1ff2aa370f.webp",
+        "width": 1600,
+        "height": 1067,
+        "bytes": 749776,
+        "sha256": "a8097144bd48754884eb0d97a46f2a586f55855d08063ce8ea9c94cf29450a45"
+      },
+      "thumbnail": {
+        "src": "photos/onsen-thumbnails/extra-05-1ff2aa370f-320.webp",
+        "width": 320,
+        "height": 213,
+        "bytes": 30560,
+        "sha256": "c603ed18271deb66a183d3c422020a0ee765c9b046481a7fc53cf11e222422e9",
+        "format": "webp",
+        "quality": 82
+      }
+    },
+    {
+      "source": {
+        "prefecture_code": "05",
+        "name_ja": "乳頭温泉郷",
+        "src": "photos/extra-05-712299ebf6.webp",
+        "alt": "乳頭溫泉鄉實景：大雪中的鶴之湯入口橋",
+        "caption": "乳頭溫泉鄉：大雪中的鶴之湯入口橋",
+        "author": "SpringField1967",
+        "source_url": "https://commons.wikimedia.org/wiki/File:%E4%B9%B3%E9%A0%AD%E6%B8%A9%E6%B3%89%E9%83%B7-%E9%B6%B4%E3%81%AE%E6%B9%AF_-_panoramio.jpg",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      "master": {
+        "src": "photos/extra-05-712299ebf6.webp",
+        "width": 1600,
+        "height": 1067,
+        "bytes": 249300,
+        "sha256": "24b61f962db53f227afe8444032f0c8acdd35dbdc1b6037c5b52f8b94aceaed5"
+      },
+      "thumbnail": {
+        "src": "photos/onsen-thumbnails/extra-05-712299ebf6-320.webp",
+        "width": 320,
+        "height": 213,
+        "bytes": 13226,
+        "sha256": "61b366f9de44bd704b2e96c6f9885562e57ade6cb2b4feffa86fd5fb2fff7dd4",
+        "format": "webp",
+        "quality": 82
+      }
+    },
+    {
+      "source": {
+        "prefecture_code": "05",
+        "name_ja": "玉川温泉",
+        "src": "photos/extra-05-be84a17c57.webp",
+        "alt": "玉川溫泉實景：湯煙繚繞的玉川溫泉源泉地",
+        "caption": "玉川溫泉：湯煙繚繞的玉川溫泉源泉地",
+        "author": "Raita Futo from Tokyo, Japan",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Tamagawa_Onsen_(44985135534).jpg",
+        "license": "CC BY 2.0",
+        "license_url": "https://creativecommons.org/licenses/by/2.0"
+      },
+      "master": {
+        "src": "photos/extra-05-be84a17c57.webp",
+        "width": 1600,
+        "height": 1067,
+        "bytes": 436962,
+        "sha256": "87b1f370c37a326cfee3bd880ae425a2d5e6b2efcd49a468d205ac1bf2b471dd"
+      },
+      "thumbnail": {
+        "src": "photos/onsen-thumbnails/extra-05-be84a17c57-320.webp",
+        "width": 320,
+        "height": 213,
+        "bytes": 17886,
+        "sha256": "55969361424adf743fe9778b16e9f9d66865278bf1a16be559f553ee4eca4ca3",
+        "format": "webp",
+        "quality": 82
+      }
+    },
+    {
+      "source": {
+        "prefecture_code": "05",
+        "name_ja": "玉川温泉",
+        "src": "photos/extra-05-16154574f4.webp",
+        "alt": "玉川溫泉實景：玉川溫泉源泉溪流與木棧道",
+        "caption": "玉川溫泉：玉川溫泉源泉溪流與木棧道",
+        "author": "Thirteen-fri",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Tamagawa-onsen_(Yunohana).JPG",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      "master": {
+        "src": "photos/extra-05-16154574f4.webp",
+        "width": 1600,
+        "height": 900,
+        "bytes": 164174,
+        "sha256": "a5c502b540ea615c4269b8daf91328025d0b2ce3c39f5b9db049aa446338fd57"
+      },
+      "thumbnail": {
+        "src": "photos/onsen-thumbnails/extra-05-16154574f4-320.webp",
+        "width": 320,
+        "height": 180,
+        "bytes": 10390,
+        "sha256": "22355100dabe386e8c32b94b49c802b6922f2bb5dccbf9c4c7915b6e6f7bef4a",
+        "format": "webp",
+        "quality": 82
+      }
+    },
+    {
+      "source": {
+        "prefecture_code": "05",
+        "name_ja": "玉川温泉",
+        "src": "photos/extra-05-c3044902e2.webp",
+        "alt": "玉川溫泉實景：玉川溫泉源泉區與遊客",
+        "caption": "玉川溫泉：玉川溫泉源泉區與遊客",
+        "author": "Mamusi Taka",
+        "source_url": "https://commons.wikimedia.org/wiki/File:%E7%8E%89%E5%B7%9D%E6%B8%A9%E6%B3%89_-_panoramio.jpg",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      "master": {
+        "src": "photos/extra-05-c3044902e2.webp",
+        "width": 1600,
+        "height": 1200,
+        "bytes": 370794,
+        "sha256": "01a51dda1c7df03332cde831057664d8662e3f536285889863112fe14939ab39"
+      },
+      "thumbnail": {
+        "src": "photos/onsen-thumbnails/extra-05-c3044902e2-320.webp",
+        "width": 320,
+        "height": 240,
+        "bytes": 16704,
+        "sha256": "e21f99cb8bfcbd7da940ee44c9bd999da4debcc6d2b08c39b8ea0d864413cf80",
+        "format": "webp",
+        "quality": 82
+      }
+    },
+    {
+      "source": {
+        "prefecture_code": "05",
+        "name_ja": "玉川温泉",
+        "src": "photos/extra-05-872d8d835e.webp",
+        "alt": "玉川溫泉實景：玉川溫泉硫磺谷地與湯煙",
+        "caption": "玉川溫泉：玉川溫泉硫磺谷地與湯煙",
+        "author": "whiz0520",
+        "source_url": "https://commons.wikimedia.org/wiki/File:%E7%8E%89%E5%B7%9D%E6%B8%A9%E6%B3%89_-_panoramio_(1).jpg",
+        "license": "CC BY 3.0",
+        "license_url": "https://creativecommons.org/licenses/by/3.0"
+      },
+      "master": {
+        "src": "photos/extra-05-872d8d835e.webp",
+        "width": 1600,
+        "height": 1200,
+        "bytes": 376700,
+        "sha256": "1c586ed549d22b48db8a8f10b0661b902be325f2e7dff2bdf7dbfba900f27990"
+      },
+      "thumbnail": {
+        "src": "photos/onsen-thumbnails/extra-05-872d8d835e-320.webp",
+        "width": 320,
+        "height": 240,
+        "bytes": 15698,
+        "sha256": "eb6c4dc631b8c3c37ced452d9d83f8e65bb69d6386260f39a97935945aa90dfd",
         "format": "webp",
         "quality": 82
       }
@@ -214,6 +823,267 @@
         "height": 427,
         "bytes": 46354,
         "sha256": "cffc6447c7d3e8d79f5df03b54bf558d63967a4085575a7d5c29cb42e5686a39",
+        "format": "webp",
+        "quality": 82
+      }
+    },
+    {
+      "source": {
+        "prefecture_code": "06",
+        "name_ja": "銀山温泉",
+        "src": "photos/extra-06-050b4aa121.webp",
+        "alt": "銀山溫泉實景：夜晚燈火通明的木造旅館街",
+        "caption": "銀山溫泉：夜晚燈火通明的木造旅館街",
+        "author": "lumoplank",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Architecture_of_Ginzan_Onsen.jpg",
+        "license": "CC0 1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "master": {
+        "src": "photos/extra-06-050b4aa121.webp",
+        "width": 1600,
+        "height": 1200,
+        "bytes": 432526,
+        "sha256": "449c8007213e4681d61e9007440e8e8ce56fcf29d358232abca91a997fb155ab"
+      },
+      "thumbnail": {
+        "src": "photos/onsen-thumbnails/extra-06-050b4aa121-320.webp",
+        "width": 320,
+        "height": 240,
+        "bytes": 24638,
+        "sha256": "5e970fb5602738876ce3f0d6ed735935381cda4d02d9a76457636905119087ee",
+        "format": "webp",
+        "quality": 82
+      }
+    },
+    {
+      "source": {
+        "prefecture_code": "06",
+        "name_ja": "銀山温泉",
+        "src": "photos/extra-06-46f1455a7b.webp",
+        "alt": "銀山溫泉實景：暮色中燈籠照亮的溫泉街",
+        "caption": "銀山溫泉：暮色中燈籠照亮的溫泉街",
+        "author": "さかおり",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Evening_twilight_in_Ginzan_Onsen_town_January_2022_A.jpg",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "master": {
+        "src": "photos/extra-06-46f1455a7b.webp",
+        "width": 1600,
+        "height": 1067,
+        "bytes": 379260,
+        "sha256": "d937563236387e68febdb660846191b7babdce7434e4b624731e1c7ce38d8ed6"
+      },
+      "thumbnail": {
+        "src": "photos/onsen-thumbnails/extra-06-46f1455a7b-320.webp",
+        "width": 320,
+        "height": 213,
+        "bytes": 21696,
+        "sha256": "5cedc1453e66f7f4403f94c708b7f421a7a8a1c2d649dc33d47fa517666836fc",
+        "format": "webp",
+        "quality": 82
+      }
+    },
+    {
+      "source": {
+        "prefecture_code": "06",
+        "name_ja": "銀山温泉",
+        "src": "photos/extra-06-30cbeb7929.webp",
+        "alt": "銀山溫泉實景：夜晚河面倒映燈火的銀山川",
+        "caption": "銀山溫泉：夜晚河面倒映燈火的銀山川",
+        "author": "lumoplank",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Ginzan_Onsen%2C_the_other_side.jpg",
+        "license": "CC0 1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "master": {
+        "src": "photos/extra-06-30cbeb7929.webp",
+        "width": 1200,
+        "height": 1600,
+        "bytes": 414114,
+        "sha256": "b3e6e92563e4b20e7e6ff0fd1d1e253b1ed37880b30702c62c1e3c0fe76147ce"
+      },
+      "thumbnail": {
+        "src": "photos/onsen-thumbnails/extra-06-30cbeb7929-320.webp",
+        "width": 320,
+        "height": 427,
+        "bytes": 33956,
+        "sha256": "5062976db94cf1e0049aec77cfe7a5f9b89b1be030fa4184f768813ff821431e",
+        "format": "webp",
+        "quality": 82
+      }
+    },
+    {
+      "source": {
+        "prefecture_code": "06",
+        "name_ja": "銀山温泉",
+        "src": "photos/extra-06-bf79046602.webp",
+        "alt": "銀山溫泉實景：紅橋與洋風旅館瀧見館",
+        "caption": "銀山溫泉：紅橋與洋風旅館瀧見館",
+        "author": "ブルーノ・プラス",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Ginzan_Onsen_Takimi_Bridge.jpg",
+        "license": "CC BY 4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0"
+      },
+      "master": {
+        "src": "photos/extra-06-bf79046602.webp",
+        "width": 1600,
+        "height": 1200,
+        "bytes": 557130,
+        "sha256": "c9fdea45c6c03175737350bb75921579c9cb69def594c48a86ae29bafebe271f"
+      },
+      "thumbnail": {
+        "src": "photos/onsen-thumbnails/extra-06-bf79046602-320.webp",
+        "width": 320,
+        "height": 240,
+        "bytes": 27564,
+        "sha256": "658821e75ad278426c5cb4a04c964a6274b977698f2fb0ec341195b8c37bcbb0",
+        "format": "webp",
+        "quality": 82
+      }
+    },
+    {
+      "source": {
+        "prefecture_code": "06",
+        "name_ja": "銀山温泉",
+        "src": "photos/extra-06-4ec1200f0d.webp",
+        "alt": "銀山溫泉實景：藍調時刻燈火點亮的溫泉街",
+        "caption": "銀山溫泉：藍調時刻燈火點亮的溫泉街",
+        "author": "lumoplank",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Ginzan_Onsen_in_blue_hour.jpg",
+        "license": "CC0 1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "master": {
+        "src": "photos/extra-06-4ec1200f0d.webp",
+        "width": 1600,
+        "height": 1200,
+        "bytes": 486196,
+        "sha256": "2273faea564a844db7ff66be642383388c4c7ce01553ff2cbe611f53e1b10021"
+      },
+      "thumbnail": {
+        "src": "photos/onsen-thumbnails/extra-06-4ec1200f0d-320.webp",
+        "width": 320,
+        "height": 240,
+        "bytes": 23870,
+        "sha256": "d135fc294cbb0f22349c26313715ab1f0808257f4067926ce37095a479492bf0",
+        "format": "webp",
+        "quality": 82
+      }
+    },
+    {
+      "source": {
+        "prefecture_code": "06",
+        "name_ja": "銀山温泉",
+        "src": "photos/extra-06-cba544ed1d.webp",
+        "alt": "銀山溫泉實景：雪中的銀山溫泉街",
+        "caption": "銀山溫泉：雪中的銀山溫泉街",
+        "author": "さかおり",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Afternoon_in_Ginzan_Onsen_Town_in_January_2022_A.jpg",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "master": {
+        "src": "photos/extra-06-cba544ed1d.webp",
+        "width": 1600,
+        "height": 1067,
+        "bytes": 353928,
+        "sha256": "f9196e8324d31aadef7be7cb784392cf5db314a530c191a8bebc67097d591dcd"
+      },
+      "thumbnail": {
+        "src": "photos/onsen-thumbnails/extra-06-cba544ed1d-320.webp",
+        "width": 320,
+        "height": 213,
+        "bytes": 19086,
+        "sha256": "2a2e61492abca7662ce7ec963359612b44471153ac56c51c21419e44ab1a9c65",
+        "format": "webp",
+        "quality": 82
+      }
+    },
+    {
+      "source": {
+        "prefecture_code": "06",
+        "name_ja": "銀山温泉",
+        "src": "photos/extra-06-785a8cd8ae.webp",
+        "alt": "銀山溫泉實景：雪中沿河的木造旅館街",
+        "caption": "銀山溫泉：雪中沿河的木造旅館街",
+        "author": "indri",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Ginzan_Onsen_01.jpg",
+        "license": "CC BY 2.0",
+        "license_url": "https://creativecommons.org/licenses/by/2.0"
+      },
+      "master": {
+        "src": "photos/extra-06-785a8cd8ae.webp",
+        "width": 1024,
+        "height": 768,
+        "bytes": 145092,
+        "sha256": "60ecebcae6154c540baf693aa609209138fe4af75703de557f397cd6a7157578"
+      },
+      "thumbnail": {
+        "src": "photos/onsen-thumbnails/extra-06-785a8cd8ae-320.webp",
+        "width": 320,
+        "height": 240,
+        "bytes": 19192,
+        "sha256": "a7f6813864ff30e0a99b9d8c7d311993a5fa3d5190a2083f652e35684d588751",
+        "format": "webp",
+        "quality": 82
+      }
+    },
+    {
+      "source": {
+        "prefecture_code": "06",
+        "name_ja": "銀山温泉",
+        "src": "photos/extra-06-5750972f1c.webp",
+        "alt": "銀山溫泉實景：秋日陽光下的溫泉街與橋",
+        "caption": "銀山溫泉：秋日陽光下的溫泉街與橋",
+        "author": "掬茶",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Ginzan_Onsen_in_autumn_2018.jpg",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "master": {
+        "src": "photos/extra-06-5750972f1c.webp",
+        "width": 1600,
+        "height": 900,
+        "bytes": 365480,
+        "sha256": "a74e510d5dc837affa343add99974cdcadee12f81f912d1f65625496feb9b77f"
+      },
+      "thumbnail": {
+        "src": "photos/onsen-thumbnails/extra-06-5750972f1c-320.webp",
+        "width": 320,
+        "height": 180,
+        "bytes": 19666,
+        "sha256": "2126d06d0b40f43f5da7718e36048a9f1baf6a628337f61d09fb0c43847b3307",
+        "format": "webp",
+        "quality": 82
+      }
+    },
+    {
+      "source": {
+        "prefecture_code": "06",
+        "name_ja": "銀山温泉",
+        "src": "photos/extra-06-8097456f28.webp",
+        "alt": "銀山溫泉實景：銀山川畔的溫泉街入口",
+        "caption": "銀山溫泉：銀山川畔的溫泉街入口",
+        "author": "pakku",
+        "source_url": "https://commons.wikimedia.org/wiki/File:%E9%8A%80%E5%B1%B1%E6%B8%A9%E6%B3%89%E5%85%A5%E5%8F%A3_-_panoramio.jpg",
+        "license": "CC BY 3.0",
+        "license_url": "https://creativecommons.org/licenses/by/3.0"
+      },
+      "master": {
+        "src": "photos/extra-06-8097456f28.webp",
+        "width": 1600,
+        "height": 1200,
+        "bytes": 288326,
+        "sha256": "79699fe12e35ea84359f0270586143b5e5adc7f1ba325da7f970a1a57108c072"
+      },
+      "thumbnail": {
+        "src": "photos/onsen-thumbnails/extra-06-8097456f28-320.webp",
+        "width": 320,
+        "height": 240,
+        "bytes": 22658,
+        "sha256": "75e8f9086b803f225588d6b2374524d85f6299eff0ee3c54cb93dcc05d379ef0",
         "format": "webp",
         "quality": 82
       }
@@ -279,28 +1149,289 @@
     {
       "source": {
         "prefecture_code": "10",
+        "name_ja": "草津温泉",
+        "src": "photos/extra-10-1c5e91a7a5.webp",
+        "alt": "草津溫泉實景：溫泉街入口與湯煙",
+        "caption": "草津溫泉：溫泉街入口與湯煙",
+        "author": "Aspere",
+        "source_url": "https://commons.wikimedia.org/wiki/File:251128_Onsen_Town_in_Kusatsu_01.jpg",
+        "license": "CC0 1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "master": {
+        "src": "photos/extra-10-1c5e91a7a5.webp",
+        "width": 1600,
+        "height": 900,
+        "bytes": 481432,
+        "sha256": "0351e94c3771fb1f836d60261ad4de9d894c99e4f5a12fd20eae82785603f039"
+      },
+      "thumbnail": {
+        "src": "photos/onsen-thumbnails/extra-10-1c5e91a7a5-320.webp",
+        "width": 320,
+        "height": 180,
+        "bytes": 19568,
+        "sha256": "ec6a71f9e80a8b8faeb6ae6e25631b201044443a01526e829f917e33b1769974",
+        "format": "webp",
+        "quality": 82
+      }
+    },
+    {
+      "source": {
+        "prefecture_code": "10",
+        "name_ja": "草津温泉",
+        "src": "photos/extra-10-74cc203378.webp",
+        "alt": "草津溫泉實景：夜晚燈籠照亮的溫泉街建築",
+        "caption": "草津溫泉：夜晚燈籠照亮的溫泉街建築",
+        "author": "Σ64",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Kusatsu_Shirahata-gensen%2C_Gunma_01.jpg",
+        "license": "CC BY 4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0"
+      },
+      "master": {
+        "src": "photos/extra-10-74cc203378.webp",
+        "width": 1600,
+        "height": 1067,
+        "bytes": 360354,
+        "sha256": "49d3ce3e30d82a230e0d9fd0c2084afe6e9fc36a04a200bc5a3d90690461a418"
+      },
+      "thumbnail": {
+        "src": "photos/onsen-thumbnails/extra-10-74cc203378-320.webp",
+        "width": 320,
+        "height": 213,
+        "bytes": 16760,
+        "sha256": "d46ef3768a1a0f7a7a83f58135e50e3cb4a1a40919d7560033a8316ba4e6e2d4",
+        "format": "webp",
+        "quality": 82
+      }
+    },
+    {
+      "source": {
+        "prefecture_code": "10",
+        "name_ja": "草津温泉",
+        "src": "photos/extra-10-692c88d92b.webp",
+        "alt": "草津溫泉實景：湯煙繚繞的湯畑源泉",
+        "caption": "草津溫泉：湯煙繚繞的湯畑源泉",
+        "author": "YedidyaPopper",
+        "source_url": "https://commons.wikimedia.org/wiki/File:2023.04.26_Yubatake_(Kusatsu_Onsen).jpg",
+        "license": "CC BY 4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0"
+      },
+      "master": {
+        "src": "photos/extra-10-692c88d92b.webp",
+        "width": 1600,
+        "height": 703,
+        "bytes": 341558,
+        "sha256": "3f4cfd50861e5924b992f157896894f2a3f6e6a3d275697dc2bcfef7ec8085e3"
+      },
+      "thumbnail": {
+        "src": "photos/onsen-thumbnails/extra-10-692c88d92b-320.webp",
+        "width": 320,
+        "height": 141,
+        "bytes": 14966,
+        "sha256": "029f9e7c4e67bfec61bca3ac3504dd1b67816e3b60ecd194cd387036dc5b6d2d",
+        "format": "webp",
+        "quality": 82
+      }
+    },
+    {
+      "source": {
+        "prefecture_code": "10",
+        "name_ja": "草津温泉",
+        "src": "photos/extra-10-3a50b919d3.webp",
+        "alt": "草津溫泉實景：夜晚燈火映照的湯畑",
+        "caption": "草津溫泉：夜晚燈火映照的湯畑",
+        "author": "Aspere",
+        "source_url": "https://commons.wikimedia.org/wiki/File:251128_Yubatake%2C_Kusatsu_17.jpg",
+        "license": "CC0 1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "master": {
+        "src": "photos/extra-10-3a50b919d3.webp",
+        "width": 1600,
+        "height": 900,
+        "bytes": 152878,
+        "sha256": "39e262c73b47e2be3533122e68640a30918d7aa84209eb386e33485d5327ca7b"
+      },
+      "thumbnail": {
+        "src": "photos/onsen-thumbnails/extra-10-3a50b919d3-320.webp",
+        "width": 320,
+        "height": 180,
+        "bytes": 8650,
+        "sha256": "1431a8c42a6f1622bcc2c6f376d2a36a79ac2a00c7872c926116b238bad77acf",
+        "format": "webp",
+        "quality": 82
+      }
+    },
+    {
+      "source": {
+        "prefecture_code": "10",
+        "name_ja": "草津温泉",
+        "src": "photos/extra-10-4dcec7cd3c.webp",
+        "alt": "草津溫泉實景：湯畑石砌源泉池",
+        "caption": "草津溫泉：湯畑石砌源泉池",
+        "author": "Abasaa",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Kusatsu_Yubatake_01.JPG",
+        "license": "公有領域",
+        "license_url": "https://commons.wikimedia.org/wiki/File:Kusatsu_Yubatake_01.JPG#Licensing"
+      },
+      "master": {
+        "src": "photos/extra-10-4dcec7cd3c.webp",
+        "width": 1600,
+        "height": 1200,
+        "bytes": 333206,
+        "sha256": "a93124e09fb2e76964befaf5ae6e3b837d6bc4c79642b0d8ccff9b8cb175ebf3"
+      },
+      "thumbnail": {
+        "src": "photos/onsen-thumbnails/extra-10-4dcec7cd3c-320.webp",
+        "width": 320,
+        "height": 240,
+        "bytes": 26364,
+        "sha256": "b8cf52dc6eed573c243971f4cba586cc288747612c8ef8a6f0534049e5e6a2ca",
+        "format": "webp",
+        "quality": 82
+      }
+    },
+    {
+      "source": {
+        "prefecture_code": "10",
+        "name_ja": "草津温泉",
+        "src": "photos/extra-10-5fe9bb17db.webp",
+        "alt": "草津溫泉實景：湯滝溫泉瀑布",
+        "caption": "草津溫泉：湯滝溫泉瀑布",
+        "author": "Mikkabie",
+        "source_url": "https://commons.wikimedia.org/wiki/File:%E6%B9%AF%E7%95%91.jpg",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "master": {
+        "src": "photos/extra-10-5fe9bb17db.webp",
+        "width": 1600,
+        "height": 1200,
+        "bytes": 501354,
+        "sha256": "868b9661e43818442b67e9c563aacda10ab20fe6485474eb4307e1aa573dee0d"
+      },
+      "thumbnail": {
+        "src": "photos/onsen-thumbnails/extra-10-5fe9bb17db-320.webp",
+        "width": 320,
+        "height": 240,
+        "bytes": 20464,
+        "sha256": "3e4ac7bf180a830e40ebc76837df25540571ad4abd093cb1836f03e01dac1a18",
+        "format": "webp",
+        "quality": 82
+      }
+    },
+    {
+      "source": {
+        "prefecture_code": "10",
+        "name_ja": "草津温泉",
+        "src": "photos/extra-10-554c89b308.webp",
+        "alt": "草津溫泉實景：湯揉表演",
+        "caption": "草津溫泉：湯揉表演",
+        "author": "ジョンドウ",
+        "source_url": "https://commons.wikimedia.org/wiki/File:%E8%8D%89%E6%B4%A5%E6%B8%A9%E6%B3%89_%E6%B9%AF%E3%82%82%E3%81%BF.jpg",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "master": {
+        "src": "photos/extra-10-554c89b308.webp",
+        "width": 1600,
+        "height": 1200,
+        "bytes": 186816,
+        "sha256": "6c108446866fdeb35c82ec6f6efc65b7a6922796a11e4fbd59a81d514398c084"
+      },
+      "thumbnail": {
+        "src": "photos/onsen-thumbnails/extra-10-554c89b308-320.webp",
+        "width": 320,
+        "height": 240,
+        "bytes": 15052,
+        "sha256": "d27d9330f04b1ab605a9daf861e7232508d9610ee466a7df93b59fd887a767f2",
+        "format": "webp",
+        "quality": 82
+      }
+    },
+    {
+      "source": {
+        "prefecture_code": "10",
         "name_ja": "伊香保温泉",
-        "src": "photos/onsen-10-伊香保温泉.webp",
-        "alt": "伊香保溫泉戶外實景：伊香保温泉・千明仁泉亭からの眺望。",
-        "caption": "伊香保溫泉：伊香保温泉・千明仁泉亭からの眺望。",
-        "author": "Tomo",
-        "source_url": "https://commons.wikimedia.org/wiki/File%3AIkaho_Onsen_01.jpg",
+        "src": "photos/extra-10-2b251a8e6f.webp",
+        "alt": "伊香保溫泉實景：溪谷中的露天風呂",
+        "caption": "伊香保溫泉：溪谷中的露天風呂",
+        "author": "NY066",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Ikaho_open_air_bath.JPG",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      "master": {
+        "src": "photos/extra-10-2b251a8e6f.webp",
+        "width": 1024,
+        "height": 768,
+        "bytes": 194864,
+        "sha256": "5d571aa0c63b9999f2351cdec56194f20ffd817862a77909472d6cd1bae7b399"
+      },
+      "thumbnail": {
+        "src": "photos/onsen-thumbnails/extra-10-2b251a8e6f-320.webp",
+        "width": 320,
+        "height": 240,
+        "bytes": 20630,
+        "sha256": "3917cfd50d8c68a1383ea4bf2b54efae0f5fedb5618acdc6b276b77d01b1f90d",
+        "format": "webp",
+        "quality": 82
+      }
+    },
+    {
+      "source": {
+        "prefecture_code": "10",
+        "name_ja": "伊香保温泉",
+        "src": "photos/extra-10-0c0b5feecb.webp",
+        "alt": "伊香保溫泉實景：石段街",
+        "caption": "伊香保溫泉：石段街",
+        "author": "NY066",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Ikaho_Ishidan_Street.JPG",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      "master": {
+        "src": "photos/extra-10-0c0b5feecb.webp",
+        "width": 768,
+        "height": 1024,
+        "bytes": 138070,
+        "sha256": "c01b4011175d9904b44d94c1e860b30912eced4c76c2382303685a862b3b2728"
+      },
+      "thumbnail": {
+        "src": "photos/onsen-thumbnails/extra-10-0c0b5feecb-320.webp",
+        "width": 320,
+        "height": 427,
+        "bytes": 29408,
+        "sha256": "41e9e3565cb172d67084215d86da38826e80113cbd12a4040c1b42da8bea45d3",
+        "format": "webp",
+        "quality": 82
+      }
+    },
+    {
+      "source": {
+        "prefecture_code": "10",
+        "name_ja": "伊香保温泉",
+        "src": "photos/extra-10-cb84524331.webp",
+        "alt": "伊香保溫泉實景：石段之湯公共浴場",
+        "caption": "伊香保溫泉：石段之湯公共浴場",
+        "author": "Norimasa Hayashida",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Ikaho_Onsen%2C_Ishidan_no_yu_01.jpg",
         "license": "CC BY 2.0",
         "license_url": "https://creativecommons.org/licenses/by/2.0"
       },
       "master": {
-        "src": "photos/onsen-10-伊香保温泉.webp",
-        "width": 1595,
-        "height": 1600,
-        "bytes": 559752,
-        "sha256": "be895783c478cc17a5e95e8d73bc99851e9d79b99bcec2f742f41a35fe1bfd5a"
+        "src": "photos/extra-10-cb84524331.webp",
+        "width": 1600,
+        "height": 1200,
+        "bytes": 545040,
+        "sha256": "f8ca5a6a0a5fdc4f3730262ad0a39f4407d4a67f2936568f6c44417f65a5d5d0"
       },
       "thumbnail": {
-        "src": "photos/onsen-thumbnails/onsen-10-伊香保温泉-320.webp",
+        "src": "photos/onsen-thumbnails/extra-10-cb84524331-320.webp",
         "width": 320,
-        "height": 321,
-        "bytes": 19394,
-        "sha256": "fb7422fe8065ce186d1a43cb2b5a722cd6472c3dbefeca60ec573a462cce242b",
+        "height": 240,
+        "bytes": 25926,
+        "sha256": "feac5f40357a26aebf58605ab7ccca1db6d3f92d555fad02c6a42755d473bca8",
         "format": "webp",
         "quality": 82
       }
@@ -336,29 +1467,116 @@
     },
     {
       "source": {
-        "prefecture_code": "15",
-        "name_ja": "月岡温泉",
-        "src": "photos/onsen-15-月岡温泉.webp",
-        "alt": "月岡溫泉戶外實景：月岡温泉 月あかりの庭（2020年5月）",
-        "caption": "月岡溫泉：月岡温泉 月あかりの庭（2020年5月）",
-        "author": "Drph17",
-        "source_url": "https://commons.wikimedia.org/wiki/File%3ATsukioka_Onsen_Tsukiakari_May2020.jpg",
-        "license": "CC BY 4.0",
-        "license_url": "https://creativecommons.org/licenses/by/4.0"
+        "prefecture_code": "14",
+        "name_ja": "湯河原温泉",
+        "src": "photos/extra-14-2e0a855b80.webp",
+        "alt": "湯河原溫泉實景：溫泉街沿河旅館",
+        "caption": "湯河原溫泉：溫泉街沿河旅館",
+        "author": "Quercus acuta",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Fujiki_river_-_Yugawara_onsen.jpg",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
       },
       "master": {
-        "src": "photos/onsen-15-月岡温泉.webp",
+        "src": "photos/extra-14-2e0a855b80.webp",
         "width": 1600,
-        "height": 1067,
-        "bytes": 838894,
-        "sha256": "0841f9cd307e81c2dbcac45b637cacc351ecec55c438bcfc690be54a979a96dc"
+        "height": 1199,
+        "bytes": 514532,
+        "sha256": "1ca4cfec94cd5463eb73ad589b09500ba6497b80eebb3c08aac6e0404e172326"
       },
       "thumbnail": {
-        "src": "photos/onsen-thumbnails/onsen-15-月岡温泉-320.webp",
+        "src": "photos/onsen-thumbnails/extra-14-2e0a855b80-320.webp",
+        "width": 320,
+        "height": 240,
+        "bytes": 22024,
+        "sha256": "7786fcb627cf6fbe8f40ce59be866d45d3ea8531584c791e7c05eefc448b6472",
+        "format": "webp",
+        "quality": 82
+      }
+    },
+    {
+      "source": {
+        "prefecture_code": "15",
+        "name_ja": "月岡温泉",
+        "src": "photos/extra-15-fb6d3456af.webp",
+        "alt": "月岡溫泉實景：夜晚燈火的木造溫泉街商店",
+        "caption": "月岡溫泉：夜晚燈火的木造溫泉街商店",
+        "author": "663highland",
+        "source_url": "https://commons.wikimedia.org/wiki/File:160717_Tsukioka_Onsen_Shibata_Niigata_pref_Japan12s3.jpg",
+        "license": "CC BY 2.5",
+        "license_url": "https://creativecommons.org/licenses/by/2.5"
+      },
+      "master": {
+        "src": "photos/extra-15-fb6d3456af.webp",
+        "width": 1600,
+        "height": 1067,
+        "bytes": 242244,
+        "sha256": "8c93ac040d4ec3ded16066b131a55b24f4fd19d8febff99dd0c65b1c92b5a2fe"
+      },
+      "thumbnail": {
+        "src": "photos/onsen-thumbnails/extra-15-fb6d3456af-320.webp",
         "width": 320,
         "height": 213,
-        "bytes": 25394,
-        "sha256": "2fc78b62ade9c753b3f7bd993bd58c0f845d2731e204524f4440b1a38002be17",
+        "bytes": 14980,
+        "sha256": "499197d52d2522cfd189f0e493e78dcb2a41c0945b7f6250f19694ceaf036658",
+        "format": "webp",
+        "quality": 82
+      }
+    },
+    {
+      "source": {
+        "prefecture_code": "15",
+        "name_ja": "月岡温泉",
+        "src": "photos/extra-15-e29f30deab.webp",
+        "alt": "月岡溫泉實景：足湯池與庭園",
+        "caption": "月岡溫泉：足湯池與庭園",
+        "author": "663highland",
+        "source_url": "https://commons.wikimedia.org/wiki/File:160717_Tsukioka_Onsen_Shibata_Niigata_pref_Japan01s3.jpg",
+        "license": "CC BY 2.5",
+        "license_url": "https://creativecommons.org/licenses/by/2.5"
+      },
+      "master": {
+        "src": "photos/extra-15-e29f30deab.webp",
+        "width": 1600,
+        "height": 1066,
+        "bytes": 487148,
+        "sha256": "4d84ca5e2f705768131ff18c8717f18554f510b833f01319031578b151fd3d6c"
+      },
+      "thumbnail": {
+        "src": "photos/onsen-thumbnails/extra-15-e29f30deab-320.webp",
+        "width": 320,
+        "height": 213,
+        "bytes": 23220,
+        "sha256": "8c7deccd0384b1f3236cb8679a77d1a2b3fd88c858c30dbbc13c941959759f92",
+        "format": "webp",
+        "quality": 82
+      }
+    },
+    {
+      "source": {
+        "prefecture_code": "15",
+        "name_ja": "月岡温泉",
+        "src": "photos/extra-15-f30f887de2.webp",
+        "alt": "月岡溫泉實景：冒著湯煙的共同浴場「月岡溫泉」",
+        "caption": "月岡溫泉：冒著湯煙的共同浴場「月岡溫泉」",
+        "author": "663highland",
+        "source_url": "https://commons.wikimedia.org/wiki/File:160717_Tsukioka_Onsen_Shibata_Niigata_pref_Japan14s3.jpg",
+        "license": "CC BY 2.5",
+        "license_url": "https://creativecommons.org/licenses/by/2.5"
+      },
+      "master": {
+        "src": "photos/extra-15-f30f887de2.webp",
+        "width": 1600,
+        "height": 1067,
+        "bytes": 215344,
+        "sha256": "fa93541990af19e86fe8beaf5c5bb67f8b7e0d12754c63368c7e60e7ee889937"
+      },
+      "thumbnail": {
+        "src": "photos/onsen-thumbnails/extra-15-f30f887de2-320.webp",
+        "width": 320,
+        "height": 213,
+        "bytes": 15272,
+        "sha256": "ec353386c44c032743a18789a7fec6647c8f6d69a027c10059b085005399b0db",
         "format": "webp",
         "quality": 82
       }
@@ -367,27 +1585,27 @@
       "source": {
         "prefecture_code": "16",
         "name_ja": "宇奈月温泉",
-        "src": "photos/onsen-unazuki.webp",
-        "alt": "宇奈月溫泉 Feel 宇奈月酒店外觀",
-        "caption": "宇奈月溫泉 Feel 宇奈月酒店外觀。",
-        "author": "妖精書士",
-        "source_url": "https://commons.wikimedia.org/wiki/File:Feel_Unazuki.jpg",
-        "license": "CC0 1.0",
-        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+        "src": "photos/extra-16-1cfbba5e4a.webp",
+        "alt": "宇奈月溫泉實景：溫泉噴泉",
+        "caption": "宇奈月溫泉：溫泉噴泉",
+        "author": "Fffkk",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Unazuki-onsen_hot_spring_fountain.JPG",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
       },
       "master": {
-        "src": "photos/onsen-unazuki.webp",
-        "width": 1280,
-        "height": 960,
-        "bytes": 233246,
-        "sha256": "080ff3b4e72f98ea5e0d66d9a0562e91f3dc62fa63f0abf78e106af5b71c311f"
+        "src": "photos/extra-16-1cfbba5e4a.webp",
+        "width": 1600,
+        "height": 1200,
+        "bytes": 363942,
+        "sha256": "fc23243fd8fec30e5413becc60e30d39c8b6c4bc1b02808732cf3330a45aa1ed"
       },
       "thumbnail": {
-        "src": "photos/onsen-thumbnails/onsen-unazuki-320.webp",
+        "src": "photos/onsen-thumbnails/extra-16-1cfbba5e4a-320.webp",
         "width": 320,
         "height": 240,
-        "bytes": 14668,
-        "sha256": "d18ad900d46a4cba58d5de08d00766e6fe939e12b65d96e1fa7a3d0f02851911",
+        "bytes": 17108,
+        "sha256": "181ceb3cb7096e6cead2487ec2b7dad67dcd16324739986f839ed0cd016483c4",
         "format": "webp",
         "quality": 82
       }
@@ -425,28 +1643,86 @@
     {
       "source": {
         "prefecture_code": "17",
-        "name_ja": "山代温泉",
-        "src": "photos/onsen-17-山代温泉.webp",
-        "alt": "山代溫泉戶外實景：山代温泉",
-        "caption": "山代溫泉：山代温泉",
-        "author": "kajikawa",
-        "source_url": "https://commons.wikimedia.org/wiki/File%3A%E5%B1%B1%E4%BB%A3%E6%B8%A9%E6%B3%89_-_panoramio.jpg",
-        "license": "CC BY 3.0",
-        "license_url": "https://creativecommons.org/licenses/by/3.0"
+        "name_ja": "和倉温泉",
+        "src": "photos/extra-17-6a917861a2.webp",
+        "alt": "和倉溫泉實景：黃昏海邊的溫泉旅館",
+        "caption": "和倉溫泉：黃昏海邊的溫泉旅館",
+        "author": "Steph & Adam from Calgary, Canada",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Wakura_Onsen_01.jpg",
+        "license": "CC BY 2.0",
+        "license_url": "https://creativecommons.org/licenses/by/2.0"
       },
       "master": {
-        "src": "photos/onsen-17-山代温泉.webp",
-        "width": 1600,
-        "height": 1200,
-        "bytes": 497572,
-        "sha256": "df25d37c1f9b30999e330a623657163ba7de0e6180521171c7a0a859362f1f06"
+        "src": "photos/extra-17-6a917861a2.webp",
+        "width": 1200,
+        "height": 1600,
+        "bytes": 227016,
+        "sha256": "a152c7afb30071555d41f8399af7ceb5f76cd78f94510dcd234bc8ab87da6ad5"
       },
       "thumbnail": {
-        "src": "photos/onsen-thumbnails/onsen-17-山代温泉-320.webp",
+        "src": "photos/onsen-thumbnails/extra-17-6a917861a2-320.webp",
+        "width": 320,
+        "height": 427,
+        "bytes": 15958,
+        "sha256": "b37fdb8919666e931010c20d3aa5bc32ecc55bb3e9e15a459afccb0a93f505e7",
+        "format": "webp",
+        "quality": 82
+      }
+    },
+    {
+      "source": {
+        "prefecture_code": "17",
+        "name_ja": "和倉温泉",
+        "src": "photos/extra-17-14da60f290.webp",
+        "alt": "和倉溫泉實景：七尾灣畔的溫泉旅館街",
+        "caption": "和倉溫泉：七尾灣畔的溫泉旅館街",
+        "author": "Totti",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Wakura_Onsen_200906-1.jpg",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "master": {
+        "src": "photos/extra-17-14da60f290.webp",
+        "width": 1600,
+        "height": 1200,
+        "bytes": 359570,
+        "sha256": "fc7a6e22225c84664679c490cf8a7abbb06195c3d90d4feeb9d434b87c550efa"
+      },
+      "thumbnail": {
+        "src": "photos/onsen-thumbnails/extra-17-14da60f290-320.webp",
         "width": 320,
         "height": 240,
-        "bytes": 20520,
-        "sha256": "cc4f6dd382d01c1b82751e30b187bcbf4769d4d964fed5d85226b7622fc66d91",
+        "bytes": 17098,
+        "sha256": "c86e2f3ec6104b4539aa21a1f770daa7807efc5aed911bc1128441ad7b801bfb",
+        "format": "webp",
+        "quality": 82
+      }
+    },
+    {
+      "source": {
+        "prefecture_code": "17",
+        "name_ja": "山代温泉",
+        "src": "photos/extra-17-6ea99e8cb8.webp",
+        "alt": "山代溫泉實景：古総湯與展望樓",
+        "caption": "山代溫泉：古総湯與展望樓",
+        "author": "Asturio Cantabrio",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Ko-Soyu_ac_(1).jpg",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "master": {
+        "src": "photos/extra-17-6ea99e8cb8.webp",
+        "width": 1600,
+        "height": 1063,
+        "bytes": 318216,
+        "sha256": "23526860f45a825ab569423ab57f573496d602af605b308c9f0a249bcc46d76b"
+      },
+      "thumbnail": {
+        "src": "photos/onsen-thumbnails/extra-17-6ea99e8cb8-320.webp",
+        "width": 320,
+        "height": 213,
+        "bytes": 13590,
+        "sha256": "0e3e3488b7b46e170c8e12948143366d89a58bd9ce757878589f152f32f98c7f",
         "format": "webp",
         "quality": 82
       }
@@ -512,6 +1788,35 @@
     },
     {
       "source": {
+        "prefecture_code": "21",
+        "name_ja": "下呂温泉",
+        "src": "photos/extra-21-f060020d8b.webp",
+        "alt": "下呂溫泉實景：噴泉池河灘免費露天風呂",
+        "caption": "下呂溫泉：噴泉池河灘免費露天風呂",
+        "author": "Soica2001 (talk)",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Gero_spa_hunsentou_rotenburo.jpg",
+        "license": "公有領域",
+        "license_url": "https://commons.wikimedia.org/wiki/File:Gero_spa_hunsentou_rotenburo.jpg#Licensing"
+      },
+      "master": {
+        "src": "photos/extra-21-f060020d8b.webp",
+        "width": 1094,
+        "height": 821,
+        "bytes": 111598,
+        "sha256": "4873dc72e5997f8f3161d5df81e3491e8a6b13a1836f4fafd95d79a97684cccd"
+      },
+      "thumbnail": {
+        "src": "photos/onsen-thumbnails/extra-21-f060020d8b-320.webp",
+        "width": 320,
+        "height": 240,
+        "bytes": 15976,
+        "sha256": "b0f5efd972ca9fdac422bc49057f9d7c1619da385a2cdabb52484d348130a9aa",
+        "format": "webp",
+        "quality": 82
+      }
+    },
+    {
+      "source": {
         "prefecture_code": "26",
         "name_ja": "夕日ヶ浦温泉",
         "src": "photos/onsen-26-夕日ヶ浦温泉.webp",
@@ -535,6 +1840,35 @@
         "height": 213,
         "bytes": 15912,
         "sha256": "8cfda45498ebfa78a821e3122549463dcbbe04d71bc1c5515cd49fecf98bb370",
+        "format": "webp",
+        "quality": 82
+      }
+    },
+    {
+      "source": {
+        "prefecture_code": "26",
+        "name_ja": "夕日ヶ浦温泉",
+        "src": "photos/extra-26-34b2914506.webp",
+        "alt": "夕日浦溫泉實景：夕日之浦木津溫泉站月台足湯",
+        "caption": "夕日浦溫泉：夕日之浦木津溫泉站月台足湯",
+        "author": "VinayaMoto",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Shirasaginoyu.jpg",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "master": {
+        "src": "photos/extra-26-34b2914506.webp",
+        "width": 1600,
+        "height": 1200,
+        "bytes": 390430,
+        "sha256": "edd9f3ffdf00fa63df8b41ee1dc6cbc78a1e679afd8220fe0c38b260dba62f7d"
+      },
+      "thumbnail": {
+        "src": "photos/onsen-thumbnails/extra-26-34b2914506-320.webp",
+        "width": 320,
+        "height": 240,
+        "bytes": 21598,
+        "sha256": "7b965bbba1b2615745e5168c4150349b7b298e78e7d27339a32523653ff4f400",
         "format": "webp",
         "quality": 82
       }
@@ -572,27 +1906,143 @@
       "source": {
         "prefecture_code": "28",
         "name_ja": "有馬温泉",
-        "src": "photos/onsen-28-有馬温泉.webp",
-        "alt": "有馬溫泉戶外實景：有馬温泉 メープル有馬, 有馬温泉, 兵庫県神戸市",
-        "caption": "有馬溫泉：有馬温泉 メープル有馬, 有馬温泉, 兵庫県神戸市",
-        "author": "金具",
-        "source_url": "https://commons.wikimedia.org/wiki/File%3A%E6%9C%89%E9%A6%AC%E6%B8%A9%E6%B3%89_%E3%83%A1%E3%83%BC%E3%83%97%E3%83%AB%E6%9C%89%E9%A6%AC.jpg",
+        "src": "photos/extra-28-3b2154d9e3.webp",
+        "alt": "有馬溫泉實景：金泉「金之湯」茶褐色溫泉池",
+        "caption": "有馬溫泉：金泉「金之湯」茶褐色溫泉池",
+        "author": "663highland",
+        "source_url": "https://commons.wikimedia.org/wiki/File:141108_Gekkoen_Yugetsusanso_Arima_Onsen_Kobe_Japan01bs3.jpg",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "master": {
+        "src": "photos/extra-28-3b2154d9e3.webp",
+        "width": 1600,
+        "height": 1066,
+        "bytes": 408100,
+        "sha256": "6958125b02258100950779129f81df8868e1aa633a8b8c3717f05458654fd1d4"
+      },
+      "thumbnail": {
+        "src": "photos/onsen-thumbnails/extra-28-3b2154d9e3-320.webp",
+        "width": 320,
+        "height": 213,
+        "bytes": 20198,
+        "sha256": "e3c3a126e7dd8e2863e091b59879eeea9407f8c7f092271ea2b1cb62fa012298",
+        "format": "webp",
+        "quality": 82
+      }
+    },
+    {
+      "source": {
+        "prefecture_code": "28",
+        "name_ja": "有馬温泉",
+        "src": "photos/extra-28-9feec5781c.webp",
+        "alt": "有馬溫泉實景：冒著湯煙的溫泉街木桶泉源",
+        "caption": "有馬溫泉：冒著湯煙的溫泉街木桶泉源",
+        "author": "Mass Ave 975",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Arima00.JPG",
         "license": "CC BY-SA 3.0",
         "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
       },
       "master": {
-        "src": "photos/onsen-28-有馬温泉.webp",
-        "width": 1500,
-        "height": 997,
-        "bytes": 496290,
-        "sha256": "4d214ed4db51540f0a7abfcc77640ec063cbf7488381af35104ff76cc93a2edf"
+        "src": "photos/extra-28-9feec5781c.webp",
+        "width": 1067,
+        "height": 1600,
+        "bytes": 298020,
+        "sha256": "405a1db6614ccfc3bcfb66864f7d44dd3d098fa3d66da8fed351de8cdbfa328c"
       },
       "thumbnail": {
-        "src": "photos/onsen-thumbnails/onsen-28-有馬温泉-320.webp",
+        "src": "photos/onsen-thumbnails/extra-28-9feec5781c-320.webp",
         "width": 320,
-        "height": 213,
-        "bytes": 19490,
-        "sha256": "43d1d3b6d15aa53670fcf547d706d60b77a6d6b7a092cb60b924281ba762f53a",
+        "height": 480,
+        "bytes": 37922,
+        "sha256": "55a141e169aaafc9f8d8ddbcd39a9f845aa2ae6ee2da1af99cd57c89ebd9c4ce",
+        "format": "webp",
+        "quality": 82
+      }
+    },
+    {
+      "source": {
+        "prefecture_code": "28",
+        "name_ja": "有馬温泉",
+        "src": "photos/extra-28-bb16772bac.webp",
+        "alt": "有馬溫泉實景：溫泉街溪流與湯池",
+        "caption": "有馬溫泉：溫泉街溪流與湯池",
+        "author": "Wpcpey",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Arima_Onsen_River_2013.jpg",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "master": {
+        "src": "photos/extra-28-bb16772bac.webp",
+        "width": 1600,
+        "height": 1200,
+        "bytes": 550118,
+        "sha256": "e673d2088961d1043a64d22bb17b79dd199605ccabc6261d7428ac4c473683c2"
+      },
+      "thumbnail": {
+        "src": "photos/onsen-thumbnails/extra-28-bb16772bac-320.webp",
+        "width": 320,
+        "height": 240,
+        "bytes": 25048,
+        "sha256": "325786296c2054e6a97a39f82969e9226b3aa6695b56dc341bfd46b8496985d2",
+        "format": "webp",
+        "quality": 82
+      }
+    },
+    {
+      "source": {
+        "prefecture_code": "28",
+        "name_ja": "有馬温泉",
+        "src": "photos/extra-28-83b5107563.webp",
+        "alt": "有馬溫泉實景：金之湯公共浴場建築",
+        "caption": "有馬溫泉：金之湯公共浴場建築",
+        "author": "Wpcpey",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Kin-no-yu_Arima_Onsen_2013.jpg",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "master": {
+        "src": "photos/extra-28-83b5107563.webp",
+        "width": 1600,
+        "height": 1200,
+        "bytes": 355046,
+        "sha256": "c548c1494bf72bbd30556eb07ffe8e6ee8927c43c6d453a777455f61e066e3ee"
+      },
+      "thumbnail": {
+        "src": "photos/onsen-thumbnails/extra-28-83b5107563-320.webp",
+        "width": 320,
+        "height": 240,
+        "bytes": 19594,
+        "sha256": "489f20bfd7b15cbcbc3418799c7e47cab3fabc5053160a9c31716720d7972644",
+        "format": "webp",
+        "quality": 82
+      }
+    },
+    {
+      "source": {
+        "prefecture_code": "28",
+        "name_ja": "有馬温泉",
+        "src": "photos/extra-28-2823867c5e.webp",
+        "alt": "有馬溫泉實景：夜晚燈火的溫泉街湯本坂",
+        "caption": "有馬溫泉：夜晚燈火的溫泉街湯本坂",
+        "author": "663highland",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Arima_Onsen_Yumotozaka01s3200.jpg",
+        "license": "CC BY 2.5",
+        "license_url": "https://creativecommons.org/licenses/by/2.5"
+      },
+      "master": {
+        "src": "photos/extra-28-2823867c5e.webp",
+        "width": 1600,
+        "height": 1071,
+        "bytes": 233518,
+        "sha256": "a8d722f565cf6b1d743958947f160493e2c7e580b12cc683517dbfdbbd9831c0"
+      },
+      "thumbnail": {
+        "src": "photos/onsen-thumbnails/extra-28-2823867c5e-320.webp",
+        "width": 320,
+        "height": 214,
+        "bytes": 18230,
+        "sha256": "6835dedbf591146fa7124470d8bd6bca059fe5cdf73cd0c320dfb3d6d2a367a9",
         "format": "webp",
         "quality": 82
       }
@@ -629,28 +2079,86 @@
     {
       "source": {
         "prefecture_code": "29",
-        "name_ja": "十津川温泉",
-        "src": "photos/onsen-29-十津川温泉.webp",
-        "alt": "十津川溫泉戶外實景：十津川温泉街中心部。二津野湖対岸より撮影。",
-        "caption": "十津川溫泉：十津川温泉街中心部。二津野湖対岸より撮影。",
-        "author": "Soica2001 (talk)",
-        "source_url": "https://commons.wikimedia.org/wiki/File%3ATotsukawa_spa_town_2011.JPG",
-        "license": "Public domain",
-        "license_url": "https://commons.wikimedia.org/wiki/File%3ATotsukawa_spa_town_2011.JPG#Licensing"
+        "name_ja": "洞川温泉",
+        "src": "photos/extra-29-e089606e11.webp",
+        "alt": "洞川溫泉實景：夜晚燈火的溫泉街老街",
+        "caption": "洞川溫泉：夜晚燈火的溫泉街老街",
+        "author": "松岡明芳",
+        "source_url": "https://commons.wikimedia.org/wiki/File:2016-09-09_Dorogawa-Onsen%2C_Tenkawa%2C_Nara%2C%E6%B4%9E%E5%B7%9D%E6%B8%A9%E6%B3%89_DSCF0356%E2%98%86%E5%BD%A1.jpg",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
       },
       "master": {
-        "src": "photos/onsen-29-十津川温泉.webp",
+        "src": "photos/extra-29-e089606e11.webp",
         "width": 1600,
-        "height": 1200,
-        "bytes": 550844,
-        "sha256": "7c66487df50fcbe81988b275ded99219ec5d27998c46f1e55044131df4af3e62"
+        "height": 1067,
+        "bytes": 397958,
+        "sha256": "9802089d6273b104d6e9b47c4a47d0da66e7d7c9ef9fe98fd964adfe8aebf919"
       },
       "thumbnail": {
-        "src": "photos/onsen-thumbnails/onsen-29-十津川温泉-320.webp",
+        "src": "photos/onsen-thumbnails/extra-29-e089606e11-320.webp",
+        "width": 320,
+        "height": 213,
+        "bytes": 16844,
+        "sha256": "3a2a0be29deefb45c99d22d7798631a6d06f456fa18c6ddcb2452793650fabb5",
+        "format": "webp",
+        "quality": 82
+      }
+    },
+    {
+      "source": {
+        "prefecture_code": "29",
+        "name_ja": "洞川温泉",
+        "src": "photos/extra-29-d29c28c724.webp",
+        "alt": "洞川溫泉實景：溫泉街老舖與石板路",
+        "caption": "洞川溫泉：溫泉街老舖與石板路",
+        "author": "伊勢雷堂2",
+        "source_url": "https://commons.wikimedia.org/wiki/File:%E6%B4%9E%E5%B7%9D%E6%B8%A9%E6%B3%89_%E5%A2%97%E8%B0%B7%E4%B9%85%E5%85%AB.jpg",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "master": {
+        "src": "photos/extra-29-d29c28c724.webp",
+        "width": 1600,
+        "height": 1067,
+        "bytes": 398154,
+        "sha256": "dc569a233de7c957cfc85051353f03841ea422790592dc0d7403dd0b12b14a19"
+      },
+      "thumbnail": {
+        "src": "photos/onsen-thumbnails/extra-29-d29c28c724-320.webp",
+        "width": 320,
+        "height": 213,
+        "bytes": 20076,
+        "sha256": "9165e1e241134048543f5d0862d71fdf62c0ff689b71a1ba90981efb09ad7a48",
+        "format": "webp",
+        "quality": 82
+      }
+    },
+    {
+      "source": {
+        "prefecture_code": "29",
+        "name_ja": "十津川温泉",
+        "src": "photos/extra-29-5afb645dc0.webp",
+        "alt": "十津川溫泉實景：河川露天風呂",
+        "caption": "十津川溫泉：河川露天風呂",
+        "author": "Soica2001 (talk)",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Kamiyu_spa_2011.JPG",
+        "license": "公有領域",
+        "license_url": "https://commons.wikimedia.org/wiki/File:Kamiyu_spa_2011.JPG#Licensing"
+      },
+      "master": {
+        "src": "photos/extra-29-5afb645dc0.webp",
+        "width": 1600,
+        "height": 1200,
+        "bytes": 369868,
+        "sha256": "a02d61b6d59c3dc1d804d741a9d40ed3c90a3ea04f6d36df6b4c62bc39684f8a"
+      },
+      "thumbnail": {
+        "src": "photos/onsen-thumbnails/extra-29-5afb645dc0-320.webp",
         "width": 320,
         "height": 240,
-        "bytes": 19760,
-        "sha256": "2d9e2c013449a189318f18862d635d20b460d95203275bee6bba660564d17f7f",
+        "bytes": 15690,
+        "sha256": "4ffeb87c32c5210e0acc34c933c2c9316aae04359ae56ff9cec89ec201d96ebb",
         "format": "webp",
         "quality": 82
       }
@@ -687,6 +2195,35 @@
     {
       "source": {
         "prefecture_code": "30",
+        "name_ja": "白浜温泉",
+        "src": "photos/extra-30-fc1be836ab.webp",
+        "alt": "白濱溫泉實景：洞窟溫泉露天風呂",
+        "caption": "白濱溫泉：洞窟溫泉露天風呂",
+        "author": "Prue Simmons",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Cave_onsen_-Shirahama.jpg",
+        "license": "CC BY 2.0",
+        "license_url": "https://creativecommons.org/licenses/by/2.0"
+      },
+      "master": {
+        "src": "photos/extra-30-fc1be836ab.webp",
+        "width": 1600,
+        "height": 1198,
+        "bytes": 498168,
+        "sha256": "1ec3c4aa490ae50bb91658e774edabf3b6e250831eeab6164c41741780a2ac56"
+      },
+      "thumbnail": {
+        "src": "photos/onsen-thumbnails/extra-30-fc1be836ab-320.webp",
+        "width": 320,
+        "height": 240,
+        "bytes": 23970,
+        "sha256": "68686a77b97cd8414f40010c6851ad7358fef041b2c9e015faa5f55d27ef3917",
+        "format": "webp",
+        "quality": 82
+      }
+    },
+    {
+      "source": {
+        "prefecture_code": "30",
         "name_ja": "湯の峰温泉",
         "src": "photos/onsen-30-湯の峰温泉-audit-202612.webp",
         "alt": "湯之峰溫泉つぼ湯浴池內景",
@@ -710,6 +2247,122 @@
         "height": 240,
         "bytes": 18278,
         "sha256": "197c80e8175d2df20e6d36be6ad9839982ce26f9ae39fbbaa7ee0884dc78059b",
+        "format": "webp",
+        "quality": 82
+      }
+    },
+    {
+      "source": {
+        "prefecture_code": "30",
+        "name_ja": "湯の峰温泉",
+        "src": "photos/extra-30-ab4c0c40df.webp",
+        "alt": "湯之峯溫泉實景：石板路與湯筒",
+        "caption": "湯之峯溫泉：石板路與湯筒",
+        "author": "Nekosuki",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Kumano_Kodo_pilgrimage_route_Yunomine_Onsen_World_heritage_%E7%86%8A%E9%87%8E%E5%8F%A4%E9%81%93_%E6%B9%AF%E3%81%AE%E5%B3%B0%E6%B8%A9%E6%B3%89116.JPG",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "master": {
+        "src": "photos/extra-30-ab4c0c40df.webp",
+        "width": 1600,
+        "height": 1200,
+        "bytes": 587404,
+        "sha256": "87165da0d2ad9a9cf8fb8bded5c1e026f36c3cec43df9fc61a6cbb5b16ec6035"
+      },
+      "thumbnail": {
+        "src": "photos/onsen-thumbnails/extra-30-ab4c0c40df-320.webp",
+        "width": 320,
+        "height": 240,
+        "bytes": 23860,
+        "sha256": "b53ccc685971515217aa44cc1757d22b0673f8497c46d414715e007122cf19c6",
+        "format": "webp",
+        "quality": 82
+      }
+    },
+    {
+      "source": {
+        "prefecture_code": "30",
+        "name_ja": "湯の峰温泉",
+        "src": "photos/extra-30-089ad7daf0.webp",
+        "alt": "湯之峯溫泉實景：世界遺產壺湯小屋",
+        "caption": "湯之峯溫泉：世界遺產壺湯小屋",
+        "author": "Nekosuki",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Tsuboyu_yunomineonsen2.JPG",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "master": {
+        "src": "photos/extra-30-089ad7daf0.webp",
+        "width": 1200,
+        "height": 1600,
+        "bytes": 492528,
+        "sha256": "c002574b1a24ef1f9275aef9c6c166680f76592bb0ad9eae9c25a075044fd460"
+      },
+      "thumbnail": {
+        "src": "photos/onsen-thumbnails/extra-30-089ad7daf0-320.webp",
+        "width": 320,
+        "height": 427,
+        "bytes": 38858,
+        "sha256": "493ba45741567ae8e127dbdba503e0bcddd399caa585ad14d9af02a6729c12d2",
+        "format": "webp",
+        "quality": 82
+      }
+    },
+    {
+      "source": {
+        "prefecture_code": "30",
+        "name_ja": "湯の峰温泉",
+        "src": "photos/extra-30-3f2ab53d6a.webp",
+        "alt": "湯之峯溫泉實景：溪谷溫泉街與湯煙",
+        "caption": "湯之峯溫泉：溪谷溫泉街與湯煙",
+        "author": "YOSHIFUMI OGISO",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Yunomine_Onsen_20131019_-_panoramio.jpg",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      "master": {
+        "src": "photos/extra-30-3f2ab53d6a.webp",
+        "width": 1201,
+        "height": 1600,
+        "bytes": 393386,
+        "sha256": "acac6da524e83a3218cad4358b63fe98c2ecd6a38fff584073bf07f43650e97c"
+      },
+      "thumbnail": {
+        "src": "photos/onsen-thumbnails/extra-30-3f2ab53d6a-320.webp",
+        "width": 320,
+        "height": 426,
+        "bytes": 34776,
+        "sha256": "08efc686291d85fd8209041e2c0c3b56aed86529f2d89910db1bc54736df8704",
+        "format": "webp",
+        "quality": 82
+      }
+    },
+    {
+      "source": {
+        "prefecture_code": "30",
+        "name_ja": "湯の峰温泉",
+        "src": "photos/extra-30-0dd2273e15.webp",
+        "alt": "湯之峯溫泉實景：冒著湯煙的河邊湯筒",
+        "caption": "湯之峯溫泉：冒著湯煙的河邊湯筒",
+        "author": "Akiyoshi's Room",
+        "source_url": "https://commons.wikimedia.org/wiki/File:%E6%B9%AF%E3%81%AE%E5%B3%B0%E6%B8%A9%E6%B3%89%E6%B9%AF%E7%AD%92_%E4%B8%8A%E6%B5%81%E5%81%B4%E3%82%88%E3%82%8A%E8%A6%8B%E3%82%8BImg987.jpg",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      "master": {
+        "src": "photos/extra-30-0dd2273e15.webp",
+        "width": 1280,
+        "height": 896,
+        "bytes": 171936,
+        "sha256": "f48d6259d0da46760d1c5682e40c05a6f87fda4983d139ed7c816705717d7dd4"
+      },
+      "thumbnail": {
+        "src": "photos/onsen-thumbnails/extra-30-0dd2273e15-320.webp",
+        "width": 320,
+        "height": 224,
+        "bytes": 13086,
+        "sha256": "874c4aea2e8ec827ef07f1196ae53c5e5ab9e83394cb0b2885404242ff289b0b",
         "format": "webp",
         "quality": 82
       }
@@ -745,6 +2398,93 @@
     },
     {
       "source": {
+        "prefecture_code": "31",
+        "name_ja": "三朝温泉",
+        "src": "photos/extra-31-76c1a045f6.webp",
+        "alt": "三朝溫泉實景：三徳川河原露天風呂",
+        "caption": "三朝溫泉：三徳川河原露天風呂",
+        "author": "663highland",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Misasa_onsen01bs3200.jpg",
+        "license": "CC BY 2.5",
+        "license_url": "https://creativecommons.org/licenses/by/2.5"
+      },
+      "master": {
+        "src": "photos/extra-31-76c1a045f6.webp",
+        "width": 1600,
+        "height": 1071,
+        "bytes": 510810,
+        "sha256": "e2bfa0bf54cc0956828d3e7df41fb8176ba8b3f23e2335946e388b0a40467698"
+      },
+      "thumbnail": {
+        "src": "photos/onsen-thumbnails/extra-31-76c1a045f6-320.webp",
+        "width": 320,
+        "height": 214,
+        "bytes": 20208,
+        "sha256": "abc79dc8945fefada8134f6e2d4d5d3a1a97b6522125abd46105f47aaddc9441",
+        "format": "webp",
+        "quality": 82
+      }
+    },
+    {
+      "source": {
+        "prefecture_code": "31",
+        "name_ja": "三朝温泉",
+        "src": "photos/extra-31-c854476439.webp",
+        "alt": "三朝溫泉實景：藥師之湯湯屋與燈籠",
+        "caption": "三朝溫泉：藥師之湯湯屋與燈籠",
+        "author": "Tzu-hsun Hsu",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Yakushi-no-Yu_in_Misasa_Onsen.jpg",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "master": {
+        "src": "photos/extra-31-c854476439.webp",
+        "width": 1600,
+        "height": 900,
+        "bytes": 218812,
+        "sha256": "3cf57828d085f4583410155ace079248991a64bd3b1f721c4649a06ec84c7f28"
+      },
+      "thumbnail": {
+        "src": "photos/onsen-thumbnails/extra-31-c854476439-320.webp",
+        "width": 320,
+        "height": 180,
+        "bytes": 13644,
+        "sha256": "a61b62229a9c282d6d2ab09cf6d34886fd4e88dbf6989e88e68ebe1389800323",
+        "format": "webp",
+        "quality": 82
+      }
+    },
+    {
+      "source": {
+        "prefecture_code": "31",
+        "name_ja": "三朝温泉",
+        "src": "photos/extra-31-8763204b83.webp",
+        "alt": "三朝溫泉實景：夜晚燈火的木屋旅館",
+        "caption": "三朝溫泉：夜晚燈火的木屋旅館",
+        "author": "木屋旅館",
+        "source_url": "https://commons.wikimedia.org/wiki/File:%E4%B8%89%E6%9C%9D%E6%B8%A9%E6%B3%89%E6%9C%A8%E5%B1%8B%E6%97%85%E9%A4%A8.jpg",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "master": {
+        "src": "photos/extra-31-8763204b83.webp",
+        "width": 1600,
+        "height": 1067,
+        "bytes": 449122,
+        "sha256": "1f368948da9024ed12520882cf5f37c01d76715c8ba0c02255f7abdc990ff0b8"
+      },
+      "thumbnail": {
+        "src": "photos/onsen-thumbnails/extra-31-8763204b83-320.webp",
+        "width": 320,
+        "height": 213,
+        "bytes": 20246,
+        "sha256": "832fef035954a712432e7d44efe8ff8cc7bffb80f8f070f9f10efe6919674664",
+        "format": "webp",
+        "quality": 82
+      }
+    },
+    {
+      "source": {
         "prefecture_code": "32",
         "name_ja": "玉造温泉",
         "src": "photos/onsen-32-玉造温泉.webp",
@@ -774,6 +2514,35 @@
     },
     {
       "source": {
+        "prefecture_code": "32",
+        "name_ja": "玉造温泉",
+        "src": "photos/extra-32-a2202f4b09.webp",
+        "alt": "玉造溫泉實景：玉湯川沿岸步道與溫泉街",
+        "caption": "玉造溫泉：玉湯川沿岸步道與溫泉街",
+        "author": "663highland",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Tamatsukuri_onsen03s4592.jpg",
+        "license": "CC BY 2.5",
+        "license_url": "https://creativecommons.org/licenses/by/2.5"
+      },
+      "master": {
+        "src": "photos/extra-32-a2202f4b09.webp",
+        "width": 1600,
+        "height": 1065,
+        "bytes": 581506,
+        "sha256": "2056994deaa20cd2ae4b9167f0216e1d5c4c61c5e8b060407cb725a736e48159"
+      },
+      "thumbnail": {
+        "src": "photos/onsen-thumbnails/extra-32-a2202f4b09-320.webp",
+        "width": 320,
+        "height": 213,
+        "bytes": 21104,
+        "sha256": "d202fee2a6949fa698c74d65d612e4b2dd328907e2b09adf017b88d32c658111",
+        "format": "webp",
+        "quality": 82
+      }
+    },
+    {
+      "source": {
         "prefecture_code": "33",
         "name_ja": "湯原温泉",
         "src": "photos/onsen-33-湯原温泉.webp",
@@ -797,6 +2566,35 @@
         "height": 188,
         "bytes": 22632,
         "sha256": "988030b9947547ec5de3f10d397d7616429a771086c6c108153dbd45fb5c4ac7",
+        "format": "webp",
+        "quality": 82
+      }
+    },
+    {
+      "source": {
+        "prefecture_code": "33",
+        "name_ja": "湯原温泉",
+        "src": "photos/extra-33-9e01e2351d.webp",
+        "alt": "湯原溫泉實景：旭川河畔的砂湯露天風呂",
+        "caption": "湯原溫泉：旭川河畔的砂湯露天風呂",
+        "author": "User:Mjmalin20",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Open-air_hot_springs%2C_Yubara%2C_Okayama.jpg",
+        "license": "公有領域",
+        "license_url": "https://commons.wikimedia.org/wiki/File:Open-air_hot_springs%2C_Yubara%2C_Okayama.jpg#Licensing"
+      },
+      "master": {
+        "src": "photos/extra-33-9e01e2351d.webp",
+        "width": 1600,
+        "height": 1200,
+        "bytes": 323492,
+        "sha256": "e06862e7c0d88b48c2a66efdbee52a077c31a5f702f33b198e942ca6aee1bb64"
+      },
+      "thumbnail": {
+        "src": "photos/onsen-thumbnails/extra-33-9e01e2351d-320.webp",
+        "width": 320,
+        "height": 240,
+        "bytes": 14312,
+        "sha256": "0d651bc22318cf8c4ebbe9372e822eee472a0e61a887959d99a319f50c81bb9d",
         "format": "webp",
         "quality": 82
       }
@@ -948,6 +2746,151 @@
     },
     {
       "source": {
+        "prefecture_code": "38",
+        "name_ja": "道後温泉",
+        "src": "photos/extra-38-b0c4e018b7.webp",
+        "alt": "道後溫泉實景：夜晚燈火的道後溫泉別館飛鳥乃湯泉",
+        "caption": "道後溫泉：夜晚燈火的道後溫泉別館飛鳥乃湯泉",
+        "author": "Dokudami",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Asukanoyu01.jpg",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "master": {
+        "src": "photos/extra-38-b0c4e018b7.webp",
+        "width": 1600,
+        "height": 908,
+        "bytes": 137280,
+        "sha256": "bbb95bd24edf92de95bdf37271750055e528381f08898e7ef37297c4350eac0a"
+      },
+      "thumbnail": {
+        "src": "photos/onsen-thumbnails/extra-38-b0c4e018b7-320.webp",
+        "width": 320,
+        "height": 182,
+        "bytes": 14470,
+        "sha256": "b2ba76d36c87445431e55e88577848084b3a2d2b17f386d3565fb78e555e12bd",
+        "format": "webp",
+        "quality": 82
+      }
+    },
+    {
+      "source": {
+        "prefecture_code": "38",
+        "name_ja": "道後温泉",
+        "src": "photos/extra-38-7c6b6e8cb8.webp",
+        "alt": "道後溫泉實景：機關鐘前的湯釜與足湯",
+        "caption": "道後溫泉：機關鐘前的湯釜與足湯",
+        "author": "キアラア",
+        "source_url": "https://commons.wikimedia.org/wiki/File:%E9%81%93%E5%BE%8C%E6%B8%A9%E6%B3%89%E3%81%AE%E3%81%8B%E3%82%89%E3%81%8F%E3%82%8A%E6%99%82%E8%A8%88%E5%89%8D%E3%81%AB%E3%81%82%E3%82%8B%E6%B9%AF%E9%87%9C%E3%81%A8%E8%B6%B3%E6%B9%AF.jpg",
+        "license": "CC0 1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "master": {
+        "src": "photos/extra-38-7c6b6e8cb8.webp",
+        "width": 1600,
+        "height": 1200,
+        "bytes": 657596,
+        "sha256": "d345dec119e4eb1e02a89134cf807879689a16e205daa09db951d1d3a341fa95"
+      },
+      "thumbnail": {
+        "src": "photos/onsen-thumbnails/extra-38-7c6b6e8cb8-320.webp",
+        "width": 320,
+        "height": 240,
+        "bytes": 24870,
+        "sha256": "2e8b2573a9fcff5743f314ee67d232f103854c7e9780f3327dbf7d3a55367006",
+        "format": "webp",
+        "quality": 82
+      }
+    },
+    {
+      "source": {
+        "prefecture_code": "38",
+        "name_ja": "道後温泉",
+        "src": "photos/extra-38-fe366d6851.webp",
+        "alt": "道後溫泉實景：道後溫泉本館",
+        "caption": "道後溫泉：道後溫泉本館",
+        "author": "Jyo81 (ja:User)",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Dogo_Hot_Spring.JPG",
+        "license": "CC BY 3.0",
+        "license_url": "https://creativecommons.org/licenses/by/3.0"
+      },
+      "master": {
+        "src": "photos/extra-38-fe366d6851.webp",
+        "width": 1600,
+        "height": 1200,
+        "bytes": 349354,
+        "sha256": "c7463d7c66d849e7eceede142a747b7880c9ef2c7b2f46a29b74c08f0e573ba7"
+      },
+      "thumbnail": {
+        "src": "photos/onsen-thumbnails/extra-38-fe366d6851-320.webp",
+        "width": 320,
+        "height": 240,
+        "bytes": 16702,
+        "sha256": "d540695c612549701354090e73a8501c01087d3b92558410880385553e230505",
+        "format": "webp",
+        "quality": 82
+      }
+    },
+    {
+      "source": {
+        "prefecture_code": "38",
+        "name_ja": "道後温泉",
+        "src": "photos/extra-38-c86021d654.webp",
+        "alt": "道後溫泉實景：道後溫泉本館全景",
+        "caption": "道後溫泉：道後溫泉本館全景",
+        "author": "NevinThompson",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Dogo_Onsen_Honkan%2C_Matsuyama%2C_June_2016.jpg",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "master": {
+        "src": "photos/extra-38-c86021d654.webp",
+        "width": 1600,
+        "height": 1067,
+        "bytes": 271850,
+        "sha256": "6f06266ced1a7471926d1d8abac30b3fb79e36450a3f1fe34c7f7d499b99a4b4"
+      },
+      "thumbnail": {
+        "src": "photos/onsen-thumbnails/extra-38-c86021d654-320.webp",
+        "width": 320,
+        "height": 213,
+        "bytes": 15628,
+        "sha256": "940a39a41cd3604c4e2f9a07e38e8b5cdd798b2e168209441183ebc6bf0bdc65",
+        "format": "webp",
+        "quality": 82
+      }
+    },
+    {
+      "source": {
+        "prefecture_code": "38",
+        "name_ja": "道後温泉",
+        "src": "photos/extra-38-688a740308.webp",
+        "alt": "道後溫泉實景：穿浴衣遊客在道後溫泉本館前",
+        "caption": "道後溫泉：穿浴衣遊客在道後溫泉本館前",
+        "author": "NevinThompson",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Front_of_Dogo_Onsen_Honkan_with_bathers_in_yukata%2C_Matsuyama%2C_June_2016.jpg",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "master": {
+        "src": "photos/extra-38-688a740308.webp",
+        "width": 1600,
+        "height": 900,
+        "bytes": 216022,
+        "sha256": "e45d13dd931b34e7069b72192dae267566ad079ca91ff6b5f928703fdc9dc629"
+      },
+      "thumbnail": {
+        "src": "photos/onsen-thumbnails/extra-38-688a740308-320.webp",
+        "width": 320,
+        "height": 180,
+        "bytes": 14408,
+        "sha256": "321f8676beee867405fc24db1e85944f9b7c331231f949978026b9769278ce86",
+        "format": "webp",
+        "quality": 82
+      }
+    },
+    {
+      "source": {
         "prefecture_code": "40",
         "name_ja": "原鶴温泉",
         "src": "photos/onsen-40-原鶴温泉.webp",
@@ -1009,27 +2952,85 @@
       "source": {
         "prefecture_code": "41",
         "name_ja": "嬉野温泉",
-        "src": "photos/onsen-41-嬉野温泉.webp",
-        "alt": "嬉野溫泉戶外實景：嬉野温泉足湯",
-        "caption": "嬉野溫泉：嬉野温泉足湯",
-        "author": "ハポニアラ",
-        "source_url": "https://commons.wikimedia.org/wiki/File%3A%E5%AC%89%E9%87%8E%E6%B8%A9%E6%B3%89%E8%B6%B3%E6%B9%AF.jpg",
-        "license": "CC BY 4.0",
-        "license_url": "https://creativecommons.org/licenses/by/4.0"
+        "src": "photos/extra-41-59a69339d8.webp",
+        "alt": "嬉野溫泉實景：夜晚燈火倒映水面的溫泉旅館",
+        "caption": "嬉野溫泉：夜晚燈火倒映水面的溫泉旅館",
+        "author": "Totti",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Ureshino_onsen.jpg",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
       },
       "master": {
-        "src": "photos/onsen-41-嬉野温泉.webp",
+        "src": "photos/extra-41-59a69339d8.webp",
         "width": 1600,
         "height": 1200,
-        "bytes": 576948,
-        "sha256": "b81471654ee7291bf08268e4e29387fdfb33792d24657b4ae4412a489d51013b"
+        "bytes": 227316,
+        "sha256": "e39f3cd845c736318e5652d8be1756cab77d95bbd55c077716fa558ce1f784f0"
       },
       "thumbnail": {
-        "src": "photos/onsen-thumbnails/onsen-41-嬉野温泉-320.webp",
+        "src": "photos/onsen-thumbnails/extra-41-59a69339d8-320.webp",
         "width": 320,
         "height": 240,
-        "bytes": 15924,
-        "sha256": "50458f64e888c7d94dd4df7e0a3551d243972194d3c2d2d41a3a315b714774d1",
+        "bytes": 9202,
+        "sha256": "194ae41fe659a8a90f4e66c94ee37da3a77964c79d4b1e62f8d62b649e901df8",
+        "format": "webp",
+        "quality": 82
+      }
+    },
+    {
+      "source": {
+        "prefecture_code": "41",
+        "name_ja": "嬉野温泉",
+        "src": "photos/extra-41-3801782072.webp",
+        "alt": "嬉野溫泉實景：嬉野溫泉公共浴場「シーボルトの湯」",
+        "caption": "嬉野溫泉：嬉野溫泉公共浴場「シーボルトの湯」",
+        "author": "STA3816",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Ureshino_Onsen_Siebold-no-yu.jpg",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "master": {
+        "src": "photos/extra-41-3801782072.webp",
+        "width": 1600,
+        "height": 1200,
+        "bytes": 313494,
+        "sha256": "8792f70ba5199627e71e28eecf3040bf39a7a9c528d4a0e5e0f82cfd22fb5aa4"
+      },
+      "thumbnail": {
+        "src": "photos/onsen-thumbnails/extra-41-3801782072-320.webp",
+        "width": 320,
+        "height": 240,
+        "bytes": 16496,
+        "sha256": "54297abcd7b5a69bef6bea4af0deb68b84f2270e917eecb805b86b449b0cd9f0",
+        "format": "webp",
+        "quality": 82
+      }
+    },
+    {
+      "source": {
+        "prefecture_code": "41",
+        "name_ja": "嬉野温泉",
+        "src": "photos/extra-41-9254cf1bb7.webp",
+        "alt": "嬉野溫泉實景：うれしの廣場足湯",
+        "caption": "嬉野溫泉：うれしの廣場足湯",
+        "author": "Peka",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Yuttsura_Square_footbath.jpg",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "master": {
+        "src": "photos/extra-41-9254cf1bb7.webp",
+        "width": 1600,
+        "height": 1200,
+        "bytes": 428718,
+        "sha256": "b3d074e0effb6e23660a80caf12ef7f6f02d355f9fb5155d502d94f1800582a3"
+      },
+      "thumbnail": {
+        "src": "photos/onsen-thumbnails/extra-41-9254cf1bb7-320.webp",
+        "width": 320,
+        "height": 240,
+        "bytes": 16480,
+        "sha256": "2bcf7606b2204c74243a47670326ae9b0f9dd9423c49585e348a3737c6bdb4e5",
         "format": "webp",
         "quality": 82
       }
@@ -1038,27 +3039,85 @@
       "source": {
         "prefecture_code": "41",
         "name_ja": "武雄温泉",
-        "src": "photos/onsen-41-武雄温泉.webp",
-        "alt": "武雄溫泉戶外實景：武雄温泉",
-        "caption": "武雄溫泉：武雄温泉",
-        "author": "warabi hatogaya",
-        "source_url": "https://commons.wikimedia.org/wiki/File%3A%E6%AD%A6%E9%9B%84%E6%B8%A9%E6%B3%89_-_panoramio_%282%29.jpg",
-        "license": "CC BY 3.0",
-        "license_url": "https://creativecommons.org/licenses/by/3.0"
+        "src": "photos/extra-41-09274efdcf.webp",
+        "alt": "武雄溫泉實景：武雄溫泉樓門",
+        "caption": "武雄溫泉：武雄溫泉樓門",
+        "author": "そらみみ",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Gate_of_Takeo_Hot_Spring.jpg",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
       },
       "master": {
-        "src": "photos/onsen-41-武雄温泉.webp",
+        "src": "photos/extra-41-09274efdcf.webp",
         "width": 1600,
         "height": 1200,
-        "bytes": 208386,
-        "sha256": "7abcd760352a4a8246c8ed8738412973ec667ef48215d85e54cc7bc63dceef46"
+        "bytes": 258252,
+        "sha256": "eacf88982fea49151cf5d347e8249e270bb611669bfd57e70e2f9c8c7466c9f6"
       },
       "thumbnail": {
-        "src": "photos/onsen-thumbnails/onsen-41-武雄温泉-320.webp",
+        "src": "photos/onsen-thumbnails/extra-41-09274efdcf-320.webp",
         "width": 320,
         "height": 240,
-        "bytes": 7584,
-        "sha256": "b457a51b109c6172a23852923efd5ef0e60440529a113b3021f92772ba8666f4",
+        "bytes": 13214,
+        "sha256": "51c8e805c7d44ab2255a93eb2a234dd7161e8019dfd140fb04b93909fc003bff",
+        "format": "webp",
+        "quality": 82
+      }
+    },
+    {
+      "source": {
+        "prefecture_code": "41",
+        "name_ja": "武雄温泉",
+        "src": "photos/extra-41-53af2e2984.webp",
+        "alt": "武雄溫泉實景：夜晚燈火的武雄溫泉新館",
+        "caption": "武雄溫泉：夜晚燈火的武雄溫泉新館",
+        "author": "Suicasmo",
+        "source_url": "https://commons.wikimedia.org/wiki/File:New_hall_of_Takeo_Onsen_20221021.jpg",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "master": {
+        "src": "photos/extra-41-53af2e2984.webp",
+        "width": 1600,
+        "height": 1067,
+        "bytes": 182664,
+        "sha256": "b142e342bd5944b06b4b011334dd26e3013b9d013b1ede8b1f05eb0500b3d43c"
+      },
+      "thumbnail": {
+        "src": "photos/onsen-thumbnails/extra-41-53af2e2984-320.webp",
+        "width": 320,
+        "height": 213,
+        "bytes": 11848,
+        "sha256": "770aaa6602abb0b638ac9876713c869ff6fedbf8047aa90d820e760b7ef8bf7b",
+        "format": "webp",
+        "quality": 82
+      }
+    },
+    {
+      "source": {
+        "prefecture_code": "41",
+        "name_ja": "武雄温泉",
+        "src": "photos/extra-41-2abcc30b21.webp",
+        "alt": "武雄溫泉實景：夜晚紅燈映照的武雄溫泉樓門",
+        "caption": "武雄溫泉：夜晚紅燈映照的武雄溫泉樓門",
+        "author": "Suicasmo",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Takeoonsen_rohmon_20221021.jpg",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "master": {
+        "src": "photos/extra-41-2abcc30b21.webp",
+        "width": 1600,
+        "height": 1067,
+        "bytes": 144356,
+        "sha256": "c1dbb78919021d42a8816c351aac51b8a4338e9365f11e403260baafed30e6aa"
+      },
+      "thumbnail": {
+        "src": "photos/onsen-thumbnails/extra-41-2abcc30b21-320.webp",
+        "width": 320,
+        "height": 213,
+        "bytes": 12434,
+        "sha256": "d29db6fbebefc8eaddf3f9a5bfab4c23550777dd58b9b1a34b8eafd9d2a2c5ae",
         "format": "webp",
         "quality": 82
       }
@@ -1095,6 +3154,93 @@
     {
       "source": {
         "prefecture_code": "42",
+        "name_ja": "雲仙温泉",
+        "src": "photos/extra-42-cb204d2be4.webp",
+        "alt": "雲仙溫泉實景：雲仙地獄冒出的大量湯煙",
+        "caption": "雲仙溫泉：雲仙地獄冒出的大量湯煙",
+        "author": "663highland",
+        "source_url": "https://commons.wikimedia.org/wiki/File:140322_Unzen_Onsen_Jigoku_Unzen_Nagasaki_pref_Japan02o.JPG",
+        "license": "CC BY 2.5",
+        "license_url": "https://creativecommons.org/licenses/by/2.5"
+      },
+      "master": {
+        "src": "photos/extra-42-cb204d2be4.webp",
+        "width": 1600,
+        "height": 1067,
+        "bytes": 230216,
+        "sha256": "d500d83204700081ce4f4c39beb4aab55b1e13e8562b9b85bef2756befb683f9"
+      },
+      "thumbnail": {
+        "src": "photos/onsen-thumbnails/extra-42-cb204d2be4-320.webp",
+        "width": 320,
+        "height": 213,
+        "bytes": 11538,
+        "sha256": "a97932ac75b3a03703b1e8f3bd06982b4e21bd5d0741b2c28cf45e1d4a6ded7d",
+        "format": "webp",
+        "quality": 82
+      }
+    },
+    {
+      "source": {
+        "prefecture_code": "42",
+        "name_ja": "雲仙温泉",
+        "src": "photos/extra-42-a03d485357.webp",
+        "alt": "雲仙溫泉實景：雲仙地獄木棧道與噴氣孔",
+        "caption": "雲仙溫泉：雲仙地獄木棧道與噴氣孔",
+        "author": "NevinThompson",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Unzen_Jigoku_volcanic_fumaroles_with_boardwalk%2C_Unzen%2C_April_2015.jpg",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "master": {
+        "src": "photos/extra-42-a03d485357.webp",
+        "width": 1600,
+        "height": 1200,
+        "bytes": 461388,
+        "sha256": "55f706ae74ffd13e46e0117b03972c3213acf66cc99d8a71117f0d90fac5cc31"
+      },
+      "thumbnail": {
+        "src": "photos/onsen-thumbnails/extra-42-a03d485357-320.webp",
+        "width": 320,
+        "height": 240,
+        "bytes": 18106,
+        "sha256": "411b7e28c25e2a27b134e780011a9ea2d6571d5bc8174195e19f158e62f226bb",
+        "format": "webp",
+        "quality": 82
+      }
+    },
+    {
+      "source": {
+        "prefecture_code": "42",
+        "name_ja": "雲仙温泉",
+        "src": "photos/extra-42-7d875a45d5.webp",
+        "alt": "雲仙溫泉實景：秋色中的雲仙地獄木棧道",
+        "caption": "雲仙溫泉：秋色中的雲仙地獄木棧道",
+        "author": "mahlervv",
+        "source_url": "https://commons.wikimedia.org/wiki/File:%E9%9B%B2%E4%BB%99%E5%9C%B0%E7%8D%84_-_panoramio.jpg",
+        "license": "CC BY 3.0",
+        "license_url": "https://creativecommons.org/licenses/by/3.0"
+      },
+      "master": {
+        "src": "photos/extra-42-7d875a45d5.webp",
+        "width": 1600,
+        "height": 1059,
+        "bytes": 321738,
+        "sha256": "57b0585fd380cf39c46517731d256ee75b3dba15f7560dc34d5c22bfa24269c2"
+      },
+      "thumbnail": {
+        "src": "photos/onsen-thumbnails/extra-42-7d875a45d5-320.webp",
+        "width": 320,
+        "height": 212,
+        "bytes": 15950,
+        "sha256": "12c84e6c7553c68c87228d96e5f5aa42f9c280936a984ded168faba1b10383e6",
+        "format": "webp",
+        "quality": 82
+      }
+    },
+    {
+      "source": {
+        "prefecture_code": "42",
         "name_ja": "小浜温泉",
         "src": "photos/onsen-42-小浜温泉-audit-202612.webp",
         "alt": "小浜溫泉ほっとふっと105足湯與蒸氣",
@@ -1124,30 +3270,174 @@
     },
     {
       "source": {
-        "prefecture_code": "43",
-        "name_ja": "黒川温泉",
-        "src": "photos/onsen-43-黒川温泉-audit-202612.webp",
-        "alt": "熊本縣南小國町黑川溫泉穴湯浴場內景",
-        "caption": "熊本縣黑川溫泉穴湯浴場內景。",
-        "author": "sk01",
-        "source_url": "https://commons.wikimedia.org/wiki/File:%E9%BB%92%E5%B7%9D%E6%B8%A9%E6%B3%89%E7%A9%B4%E6%B9%AF1_-_panoramio.jpg",
+        "prefecture_code": "42",
+        "name_ja": "小浜温泉",
+        "src": "photos/extra-42-47f55f49ba.webp",
+        "alt": "小浜溫泉實景：波之湯「茜」室內海景溫泉池",
+        "caption": "小浜溫泉：波之湯「茜」室內海景溫泉池",
+        "author": "NY066",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Obama-Hotspring-Akane.JPG",
         "license": "CC BY-SA 3.0",
-        "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
-        "modification_note": "已縮放並轉為 WebP"
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
       },
       "master": {
-        "src": "photos/onsen-43-黒川温泉-audit-202612.webp",
-        "width": 1600,
-        "height": 1200,
-        "bytes": 131054,
-        "sha256": "01c1e2bdc2fd273335a7d0c3c39219b3194a95585fae19c23baf41d5df060908"
+        "src": "photos/extra-42-47f55f49ba.webp",
+        "width": 1024,
+        "height": 768,
+        "bytes": 89508,
+        "sha256": "149961fccf9172030a76f822e0d877cb3d418ed259b6e53b51205874d2b197ff"
       },
       "thumbnail": {
-        "src": "photos/onsen-thumbnails/onsen-43-黒川温泉-audit-202612-320.webp",
+        "src": "photos/onsen-thumbnails/extra-42-47f55f49ba-320.webp",
         "width": 320,
         "height": 240,
-        "bytes": 11670,
-        "sha256": "2809761a4b920df508c0f8496562be6b38e54c379ff79da7d5d3dc9edf1139ff",
+        "bytes": 9784,
+        "sha256": "e5ff03b4fcbf5280a06f36f1c0d711ba94ad583a2174879721228008ec2d5200",
+        "format": "webp",
+        "quality": 82
+      }
+    },
+    {
+      "source": {
+        "prefecture_code": "42",
+        "name_ja": "小浜温泉",
+        "src": "photos/extra-42-43a2104ba3.webp",
+        "alt": "小浜溫泉實景：小浜海洋公園足湯「ほっとふっと105」湯煙",
+        "caption": "小浜溫泉：小浜海洋公園足湯「ほっとふっと105」湯煙",
+        "author": "Asturio Cantabrio",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Obama-Onsen_2026-07_ac_(3).jpg",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "master": {
+        "src": "photos/extra-42-43a2104ba3.webp",
+        "width": 1600,
+        "height": 1067,
+        "bytes": 447038,
+        "sha256": "a12516c6839aff26e2959276e4a11e113dc04e1d1450d9c497ac08c218b1f262"
+      },
+      "thumbnail": {
+        "src": "photos/onsen-thumbnails/extra-42-43a2104ba3-320.webp",
+        "width": 320,
+        "height": 213,
+        "bytes": 16704,
+        "sha256": "1cefcaef06b4cc2f7ec8888b02a36101aceb72833a8862780ee4a621eb3ef5b4",
+        "format": "webp",
+        "quality": 82
+      }
+    },
+    {
+      "source": {
+        "prefecture_code": "43",
+        "name_ja": "黒川温泉",
+        "src": "photos/extra-43-f0e5770a55.webp",
+        "alt": "黑川溫泉實景：夜晚燈籠點亮的田の原川畔",
+        "caption": "黑川溫泉：夜晚燈籠點亮的田の原川畔",
+        "author": "MaedaAkihiko",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Kurokawa-Onsen_Light-up.jpg",
+        "license": "CC0 1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "master": {
+        "src": "photos/extra-43-f0e5770a55.webp",
+        "width": 1600,
+        "height": 1067,
+        "bytes": 471882,
+        "sha256": "43a5d48420ea14d523ac711ec174e62321510d06418f2264dcdde2b09d5b8f8b"
+      },
+      "thumbnail": {
+        "src": "photos/onsen-thumbnails/extra-43-f0e5770a55-320.webp",
+        "width": 320,
+        "height": 213,
+        "bytes": 21960,
+        "sha256": "5cc7e6af8376a06ef6e65c60dd15cfac4a521c4566fd119585531e64108c684d",
+        "format": "webp",
+        "quality": 82
+      }
+    },
+    {
+      "source": {
+        "prefecture_code": "43",
+        "name_ja": "黒川温泉",
+        "src": "photos/extra-43-3a5f5f0c02.webp",
+        "alt": "黑川溫泉實景：穿浴衣遊客漫步的溫泉街",
+        "caption": "黑川溫泉：穿浴衣遊客漫步的溫泉街",
+        "author": "hiroooooki from Tokyo, Japan",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Kurokawa_Onsen_-%E6%B8%A9%E6%B3%89%E8%A1%97.jpg",
+        "license": "CC BY 2.0",
+        "license_url": "https://creativecommons.org/licenses/by/2.0"
+      },
+      "master": {
+        "src": "photos/extra-43-3a5f5f0c02.webp",
+        "width": 1024,
+        "height": 685,
+        "bytes": 116868,
+        "sha256": "10cd91350454c60880e41e4763bc33b9ea98087c176a7b7621e397c6c787d500"
+      },
+      "thumbnail": {
+        "src": "photos/onsen-thumbnails/extra-43-3a5f5f0c02-320.webp",
+        "width": 320,
+        "height": 214,
+        "bytes": 17262,
+        "sha256": "f2357d093c19a42e3a6c347f9604ed9d868bcd5c631ab0876244c0eee0a1949d",
+        "format": "webp",
+        "quality": 82
+      }
+    },
+    {
+      "source": {
+        "prefecture_code": "43",
+        "name_ja": "黒川温泉",
+        "src": "photos/extra-43-cd8db8d843.webp",
+        "alt": "黑川溫泉實景：溫泉街與丸鈴橋",
+        "caption": "黑川溫泉：溫泉街與丸鈴橋",
+        "author": "Tzu-hsun, Hsu",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Street_in_Kurokawa_Onsen.jpg",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "master": {
+        "src": "photos/extra-43-cd8db8d843.webp",
+        "width": 1600,
+        "height": 1200,
+        "bytes": 463530,
+        "sha256": "375f3cb0c125b23b4c34eb3ca0625a3f0ce256408430f617d5e469e9d1c40d5b"
+      },
+      "thumbnail": {
+        "src": "photos/onsen-thumbnails/extra-43-cd8db8d843-320.webp",
+        "width": 320,
+        "height": 240,
+        "bytes": 21054,
+        "sha256": "38c2986b02da61730a14a8fe3138e0ab5254c4e3190692405749c452a2e693b1",
+        "format": "webp",
+        "quality": 82
+      }
+    },
+    {
+      "source": {
+        "prefecture_code": "43",
+        "name_ja": "黒川温泉",
+        "src": "photos/extra-43-022ecd20da.webp",
+        "alt": "黑川溫泉實景：茅葺屋頂的穴湯入口",
+        "caption": "黑川溫泉：茅葺屋頂的穴湯入口",
+        "author": "certified",
+        "source_url": "https://commons.wikimedia.org/wiki/File:%E9%BB%92%E5%B7%9D%E6%B8%A9%E6%B3%89_-_panoramio.jpg",
+        "license": "CC BY 3.0",
+        "license_url": "https://creativecommons.org/licenses/by/3.0"
+      },
+      "master": {
+        "src": "photos/extra-43-022ecd20da.webp",
+        "width": 1600,
+        "height": 1200,
+        "bytes": 740904,
+        "sha256": "50b343a47a0c6cc14655c2a29459496b1194bc490889aaea7e64f8e627c79db6"
+      },
+      "thumbnail": {
+        "src": "photos/onsen-thumbnails/extra-43-022ecd20da-320.webp",
+        "width": 320,
+        "height": 240,
+        "bytes": 24152,
+        "sha256": "967860032c82c33e039ba6ec0c2a1e1d7415686ea945aa96d48e887efb1a12ee",
         "format": "webp",
         "quality": 82
       }
@@ -1156,27 +3446,56 @@
       "source": {
         "prefecture_code": "44",
         "name_ja": "由布院温泉",
-        "src": "photos/onsen-44-由布院温泉.webp",
-        "alt": "由布院溫泉戶外實景：由布院温泉街にある宇奈岐日女神社の大鳥居",
-        "caption": "由布院溫泉：由布院温泉街にある宇奈岐日女神社の大鳥居",
-        "author": "そらみみ",
-        "source_url": "https://commons.wikimedia.org/wiki/File%3AGrand_torii_of_Unaguhime_Shrine_in_Yufuin_Onsen_Street.JPG",
-        "license": "CC BY-SA 4.0",
-        "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+        "src": "photos/extra-44-c428dad3cf.webp",
+        "alt": "由布院溫泉實景：霧氣中的夢想園露天風呂",
+        "caption": "由布院溫泉：霧氣中的夢想園露天風呂",
+        "author": "Yasuhiro from Tokyo, Japan",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Yufuin_Onsen_-Mus%C5%8Den_02.jpg",
+        "license": "CC BY 2.0",
+        "license_url": "https://creativecommons.org/licenses/by/2.0"
       },
       "master": {
-        "src": "photos/onsen-44-由布院温泉.webp",
+        "src": "photos/extra-44-c428dad3cf.webp",
         "width": 1600,
         "height": 1200,
-        "bytes": 487648,
-        "sha256": "9c40a0b89be7d3bdda26af4d3bf90d74c74f88ca09363ef85c86b3c609b6fdc8"
+        "bytes": 107476,
+        "sha256": "55378ecac845a224fc88739e45af9cc1fe4de9e184996f301760801062861592"
       },
       "thumbnail": {
-        "src": "photos/onsen-thumbnails/onsen-44-由布院温泉-320.webp",
+        "src": "photos/onsen-thumbnails/extra-44-c428dad3cf-320.webp",
         "width": 320,
         "height": 240,
-        "bytes": 15132,
-        "sha256": "a0af7abe74d9c1c0e841e0c60d737280d72e74ee3ef4ca1f9c4ee853ece596c0",
+        "bytes": 5090,
+        "sha256": "63a0ba3e5e86e82fcbace41be715f6502612ee1f40bd77b26ecbdd59538beb88",
+        "format": "webp",
+        "quality": 82
+      }
+    },
+    {
+      "source": {
+        "prefecture_code": "44",
+        "name_ja": "由布院温泉",
+        "src": "photos/extra-44-b8d2390541.webp",
+        "alt": "由布院溫泉實景：茅葺小屋聚落",
+        "caption": "由布院溫泉：茅葺小屋聚落",
+        "author": "alonfloc",
+        "source_url": "https://commons.wikimedia.org/wiki/File:%E6%B9%AF%E5%B8%83%E9%99%A2_-_panoramio_-_alonfloc.jpg",
+        "license": "CC BY 3.0",
+        "license_url": "https://creativecommons.org/licenses/by/3.0"
+      },
+      "master": {
+        "src": "photos/extra-44-b8d2390541.webp",
+        "width": 1600,
+        "height": 1200,
+        "bytes": 327746,
+        "sha256": "9f92f57031d4d026d6352b1e92ea9443b536582724b892d9072dfcf2f10bffed"
+      },
+      "thumbnail": {
+        "src": "photos/onsen-thumbnails/extra-44-b8d2390541-320.webp",
+        "width": 320,
+        "height": 240,
+        "bytes": 19218,
+        "sha256": "47d076fffee079d5a180dca501cf9ca26ea5ee540191a177d7e2dcc15a99789d",
         "format": "webp",
         "quality": 82
       }
@@ -1206,6 +3525,180 @@
         "height": 240,
         "bytes": 17688,
         "sha256": "0b23a9008be629ca809169a996f27367d7fc7ad9f6701abae283db97681231de",
+        "format": "webp",
+        "quality": 82
+      }
+    },
+    {
+      "source": {
+        "prefecture_code": "01",
+        "name_ja": "定山渓温泉",
+        "src": "photos/extra-01-d18d62785f.webp",
+        "alt": "定山溪溫泉實景：掛滿鯉魚旗的豐平川畔溫泉旅館街",
+        "caption": "定山溪溫泉：掛滿鯉魚旗的豐平川畔溫泉旅館街",
+        "author": "MIKI Yoshihito from Sapporo City,Hokkaido., JAPAN",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Jozankei_Hot_Springs._(47978462228).jpg",
+        "license": "CC BY 2.0",
+        "license_url": "https://creativecommons.org/licenses/by/2.0"
+      },
+      "master": {
+        "src": "photos/extra-01-d18d62785f.webp",
+        "width": 1600,
+        "height": 1067,
+        "bytes": 531516,
+        "sha256": "6736c04f330a56f29230122b52b942dce36d42249aa88a52fb73be4fb45af8bf"
+      },
+      "thumbnail": {
+        "src": "photos/onsen-thumbnails/extra-01-d18d62785f-320.webp",
+        "width": 320,
+        "height": 213,
+        "bytes": 18640,
+        "sha256": "ab206e7a5abf19f1b038606b9e5a46a1fb7c7e75bbac2271e1a44e96481c5cb9",
+        "format": "webp",
+        "quality": 82
+      }
+    },
+    {
+      "source": {
+        "prefecture_code": "01",
+        "name_ja": "定山渓温泉",
+        "src": "photos/extra-01-31bccc53e2.webp",
+        "alt": "定山溪溫泉實景：雪中豐平川溪谷與兩岸溫泉旅館",
+        "caption": "定山溪溫泉：雪中豐平川溪谷與兩岸溫泉旅館",
+        "author": "MIKI Yoshihito. (#mikiyoshihito)",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Jozankei_Onsen%2C_Sapporo%2C_Hokkaido_Prefecture%3B_January_2018_(08).jpg",
+        "license": "CC BY 2.0",
+        "license_url": "https://creativecommons.org/licenses/by/2.0"
+      },
+      "master": {
+        "src": "photos/extra-01-31bccc53e2.webp",
+        "width": 1067,
+        "height": 1600,
+        "bytes": 522422,
+        "sha256": "824ad5c2d1a31b3cc9907445ed5f1e43665dd99bd52a5fafdf58244762248d2a"
+      },
+      "thumbnail": {
+        "src": "photos/onsen-thumbnails/extra-01-31bccc53e2-320.webp",
+        "width": 320,
+        "height": 480,
+        "bytes": 46036,
+        "sha256": "b3bc98757adde5f9c0887ad56d627cd857960fed48c42d8a0481b9abc53bb51c",
+        "format": "webp",
+        "quality": 82
+      }
+    },
+    {
+      "source": {
+        "prefecture_code": "01",
+        "name_ja": "定山渓温泉",
+        "src": "photos/extra-01-ba4e918bed.webp",
+        "alt": "定山溪溫泉實景：雪中溫泉街老舖旅館",
+        "caption": "定山溪溫泉：雪中溫泉街老舖旅館",
+        "author": "MIKI Yoshihito. (#mikiyoshihito)",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Jozankei_Onsen%2C_Sapporo%2C_Hokkaido_Prefecture%3B_January_2018_(12).jpg",
+        "license": "CC BY 2.0",
+        "license_url": "https://creativecommons.org/licenses/by/2.0"
+      },
+      "master": {
+        "src": "photos/extra-01-ba4e918bed.webp",
+        "width": 1600,
+        "height": 1071,
+        "bytes": 543048,
+        "sha256": "268651a6bf8ce17767a4a3611acef4a9f05be06975b507ae193ffda9abedbb24"
+      },
+      "thumbnail": {
+        "src": "photos/onsen-thumbnails/extra-01-ba4e918bed-320.webp",
+        "width": 320,
+        "height": 214,
+        "bytes": 21486,
+        "sha256": "104530b0442c9ce0b6d4f09a71f7a4f38ecf6ea337f467d8324671d480fd4bf9",
+        "format": "webp",
+        "quality": 82
+      }
+    },
+    {
+      "source": {
+        "prefecture_code": "01",
+        "name_ja": "定山渓温泉",
+        "src": "photos/extra-01-d2bd5e0553.webp",
+        "alt": "定山溪溫泉實景：雪中木造足湯小屋",
+        "caption": "定山溪溫泉：雪中木造足湯小屋",
+        "author": "MIKI Yoshihito. (#mikiyoshihito)",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Jozankei_Onsen%2C_Sapporo%2C_Hokkaido_Prefecture%3B_January_2018_(14).jpg",
+        "license": "CC BY 2.0",
+        "license_url": "https://creativecommons.org/licenses/by/2.0"
+      },
+      "master": {
+        "src": "photos/extra-01-d2bd5e0553.webp",
+        "width": 1600,
+        "height": 1067,
+        "bytes": 207016,
+        "sha256": "d2b1e958ef94b232ba9a66e81cd5063da91f56a8cac2e1196ed9bd2d3ae00a99"
+      },
+      "thumbnail": {
+        "src": "photos/onsen-thumbnails/extra-01-d2bd5e0553-320.webp",
+        "width": 320,
+        "height": 213,
+        "bytes": 11848,
+        "sha256": "cabd02169501cb9ec8391ecf1ee5ea0f2ea05de8fedec0367384b118a5949d82",
+        "format": "webp",
+        "quality": 82
+      }
+    },
+    {
+      "source": {
+        "prefecture_code": "01",
+        "name_ja": "定山渓温泉",
+        "src": "photos/extra-01-b416e02e4e.webp",
+        "alt": "定山溪溫泉實景：冬日夕照下雪中溫泉街與豐平川全景",
+        "caption": "定山溪溫泉：冬日夕照下雪中溫泉街與豐平川全景",
+        "author": "Ch1pabeck",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Toyohira_River_running_through_J%C5%8Dzankei%2C_Sapporo%2C_Hokkaido%2C_Japan_(January_2024).jpg",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "master": {
+        "src": "photos/extra-01-b416e02e4e.webp",
+        "width": 1600,
+        "height": 1067,
+        "bytes": 532466,
+        "sha256": "7dc54aa7febc139b10e9e0c3a819e303fe032d631be97b529599c6554afc7148"
+      },
+      "thumbnail": {
+        "src": "photos/onsen-thumbnails/extra-01-b416e02e4e-320.webp",
+        "width": 320,
+        "height": 213,
+        "bytes": 23984,
+        "sha256": "9c4b70b7a60004b7b27074ceaf236c7d35ebfb4df6fe016a21ae33f217826b3e",
+        "format": "webp",
+        "quality": 82
+      }
+    },
+    {
+      "source": {
+        "prefecture_code": "01",
+        "name_ja": "定山渓温泉",
+        "src": "photos/extra-01-dbd4d385f6.webp",
+        "alt": "定山溪溫泉實景：大雪中的木造足湯亭",
+        "caption": "定山溪溫泉：大雪中的木造足湯亭",
+        "author": "MIKI Yoshihito. (#mikiyoshihito)",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Jozankei_Onsen%2C_Sapporo%2C_Hokkaido_Prefecture%3B_January_2018_(04).jpg",
+        "license": "CC BY 2.0",
+        "license_url": "https://creativecommons.org/licenses/by/2.0"
+      },
+      "master": {
+        "src": "photos/extra-01-dbd4d385f6.webp",
+        "width": 1600,
+        "height": 899,
+        "bytes": 391204,
+        "sha256": "f35cea8e8b3e9ca2a3d18150e25be73284c9adc0746ab8bd2afa86b9adc338a8"
+      },
+      "thumbnail": {
+        "src": "photos/onsen-thumbnails/extra-01-dbd4d385f6-320.webp",
+        "width": 320,
+        "height": 180,
+        "bytes": 20050,
+        "sha256": "0a32d20f5c70c455cd3addd3b7d3a5e52ecc75a216c9c1c63a622d5c5c3fd3cc",
         "format": "webp",
         "quality": 82
       }
@@ -1242,6 +3735,93 @@
     {
       "source": {
         "prefecture_code": "03",
+        "name_ja": "花巻温泉郷（花巻12湯）",
+        "src": "photos/extra-03-5898c3397f.webp",
+        "alt": "花卷溫泉鄉（花卷12湯）實景：志戸平溫泉旅館的露天風呂與溪流",
+        "caption": "花卷溫泉鄉（花卷12湯）：志戸平溫泉旅館的露天風呂與溪流",
+        "author": "Soul of Japan",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Hotel_Shidotaira_Ryoukan_Onsen_Hotel_-_panoramio.jpg",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      "master": {
+        "src": "photos/extra-03-5898c3397f.webp",
+        "width": 1600,
+        "height": 1067,
+        "bytes": 199654,
+        "sha256": "57aa7ffeba2d6349f3c272648d3089775a7c06fa152691ad1e24bf4f951cdf68"
+      },
+      "thumbnail": {
+        "src": "photos/onsen-thumbnails/extra-03-5898c3397f-320.webp",
+        "width": 320,
+        "height": 213,
+        "bytes": 13434,
+        "sha256": "a87e5607fbde4739314483f5cd8332802f2289275e9a7619ded660701791a803",
+        "format": "webp",
+        "quality": 82
+      }
+    },
+    {
+      "source": {
+        "prefecture_code": "03",
+        "name_ja": "花巻温泉郷（花巻12湯）",
+        "src": "photos/extra-03-9d089c3662.webp",
+        "alt": "花卷溫泉鄉（花卷12湯）實景：雪中的中嶋旅館茅葺屋頂",
+        "caption": "花卷溫泉鄉（花卷12湯）：雪中的中嶋旅館茅葺屋頂",
+        "author": "No machine-readable author provided. EMPEX assumed (based on copyright claims).",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Nakajimaryokan.jpg",
+        "license": "CC BY 2.5",
+        "license_url": "https://creativecommons.org/licenses/by/2.5"
+      },
+      "master": {
+        "src": "photos/extra-03-9d089c3662.webp",
+        "width": 851,
+        "height": 1280,
+        "bytes": 200908,
+        "sha256": "e8a1c56de0ad3796e53b6becaf9839674f543860c40606a453016dba9a98c297"
+      },
+      "thumbnail": {
+        "src": "photos/onsen-thumbnails/extra-03-9d089c3662-320.webp",
+        "width": 320,
+        "height": 481,
+        "bytes": 31204,
+        "sha256": "4064f3024a5f7666783e42b3d41d498c547b284643859b130c4ec3c170ef52cc",
+        "format": "webp",
+        "quality": 82
+      }
+    },
+    {
+      "source": {
+        "prefecture_code": "03",
+        "name_ja": "花巻温泉郷（花巻12湯）",
+        "src": "photos/extra-03-e2a00b2f9c.webp",
+        "alt": "花卷溫泉鄉（花卷12湯）實景：大沢溫泉菊水館與綠意山坡",
+        "caption": "花卷溫泉鄉（花卷12湯）：大沢溫泉菊水館與綠意山坡",
+        "author": "掬茶",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Osawa_Onsen_Kikusuikan.jpg",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "master": {
+        "src": "photos/extra-03-e2a00b2f9c.webp",
+        "width": 1600,
+        "height": 1067,
+        "bytes": 705500,
+        "sha256": "5c29aa238971f78080a19173cabd24f95ddcae09f550bd04829b21e68e5d176d"
+      },
+      "thumbnail": {
+        "src": "photos/onsen-thumbnails/extra-03-e2a00b2f9c-320.webp",
+        "width": 320,
+        "height": 213,
+        "bytes": 25186,
+        "sha256": "37219c8ac9f7e1a1c7cad94a8a0536b8ab35a43f760566e452a41e793ba500db",
+        "format": "webp",
+        "quality": 82
+      }
+    },
+    {
+      "source": {
+        "prefecture_code": "03",
         "name_ja": "盛岡つなぎ温泉",
         "src": "photos/onsen-03-盛岡つなぎ温泉.webp",
         "alt": "盛岡系溫泉實景：雪中的繫溫泉街與溫泉旅館",
@@ -1264,6 +3844,35 @@
         "height": 213,
         "bytes": 15808,
         "sha256": "6151d80fee37bbd5499281503e2f8131b6d3ecd1cf073fde327795d970e142f0",
+        "format": "webp",
+        "quality": 82
+      }
+    },
+    {
+      "source": {
+        "prefecture_code": "03",
+        "name_ja": "盛岡つなぎ温泉",
+        "src": "photos/extra-03-1385bb0071.webp",
+        "alt": "盛岡繫溫泉實景：雪季中的つなぎ溫泉旅館街",
+        "caption": "盛岡繫溫泉：雪季中的つなぎ溫泉旅館街",
+        "author": "掬茶",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Tsunagi_Onsen_in_snow_season.jpg",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "master": {
+        "src": "photos/extra-03-1385bb0071.webp",
+        "width": 1600,
+        "height": 1067,
+        "bytes": 294258,
+        "sha256": "d7d56354b1c38f967855a64eccaa4618441e46798e03a49e72034c811deb26cc"
+      },
+      "thumbnail": {
+        "src": "photos/onsen-thumbnails/extra-03-1385bb0071-320.webp",
+        "width": 320,
+        "height": 213,
+        "bytes": 11314,
+        "sha256": "2d7ef2bf76a901f85af1f0c6793330c053ffa743c02f8f5f1cd5551ed61a4ccb",
         "format": "webp",
         "quality": 82
       }
@@ -1293,6 +3902,64 @@
         "height": 213,
         "bytes": 16794,
         "sha256": "57611c6457ecc3537a07d4124a14bddc92fa124991ebd8c06e693c3de5b86875",
+        "format": "webp",
+        "quality": 82
+      }
+    },
+    {
+      "source": {
+        "prefecture_code": "04",
+        "name_ja": "秋保温泉",
+        "src": "photos/extra-04-33d341d23e.webp",
+        "alt": "秋保溫泉實景：綠水亭旅館晨霧中的露天風呂",
+        "caption": "秋保溫泉：綠水亭旅館晨霧中的露天風呂",
+        "author": "gp from Japan.",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Akiu_Onsen%2C_Ryokusuitei_01.jpg",
+        "license": "CC BY-SA 2.1 jp",
+        "license_url": "https://creativecommons.org/licenses/by-sa/2.1/jp/"
+      },
+      "master": {
+        "src": "photos/extra-04-33d341d23e.webp",
+        "width": 1024,
+        "height": 768,
+        "bytes": 82854,
+        "sha256": "e28cde3e7f15a28a731094611b63a400f3a8d1064bd07bb96a1cd2fea5fb0a2d"
+      },
+      "thumbnail": {
+        "src": "photos/onsen-thumbnails/extra-04-33d341d23e-320.webp",
+        "width": 320,
+        "height": 240,
+        "bytes": 12756,
+        "sha256": "9f2e4d5e0e156ae0e47d6ea07a6270b9adf9c7959730228134b24952055abe47",
+        "format": "webp",
+        "quality": 82
+      }
+    },
+    {
+      "source": {
+        "prefecture_code": "04",
+        "name_ja": "秋保温泉",
+        "src": "photos/extra-04-86e34f1d50.webp",
+        "alt": "秋保溫泉實景：秋色溪谷旁的溫泉旅館",
+        "caption": "秋保溫泉：秋色溪谷旁的溫泉旅館",
+        "author": "No machine-readable author provided. Crown of Lenten rose assumed (based on copyright claims).",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Akiu_spa_Hotel_zuiho_2008.jpg",
+        "license": "CC BY 3.0",
+        "license_url": "https://creativecommons.org/licenses/by/3.0"
+      },
+      "master": {
+        "src": "photos/extra-04-86e34f1d50.webp",
+        "width": 1600,
+        "height": 1000,
+        "bytes": 457538,
+        "sha256": "ba497c1394892cd5f4956810534779d16744db68ea68ac60fbac05e1998a6d0a"
+      },
+      "thumbnail": {
+        "src": "photos/onsen-thumbnails/extra-04-86e34f1d50-320.webp",
+        "width": 320,
+        "height": 200,
+        "bytes": 20714,
+        "sha256": "cf6612985bb2ea6364ff1b44326f53c2dec8473dc7f8691d9d6d13e99d6f1d4f",
         "format": "webp",
         "quality": 82
       }
@@ -1329,28 +3996,86 @@
     {
       "source": {
         "prefecture_code": "07",
-        "name_ja": "土湯温泉",
-        "src": "photos/onsen-07-土湯温泉.webp",
-        "alt": "土湯溫泉實景：山谷中的土湯溫泉街遠景",
-        "caption": "土湯溫泉：山谷中的土湯溫泉街遠景",
-        "author": "Yauchi",
-        "source_url": "https://commons.wikimedia.org/wiki/File:Tsuchiyu_Onsen_100808.jpg",
+        "name_ja": "飯坂温泉",
+        "src": "photos/extra-07-0620e1e8bd.webp",
+        "alt": "飯坂溫泉實景：鯖湖湯公共浴場外觀",
+        "caption": "飯坂溫泉：鯖湖湯公共浴場外觀",
+        "author": "Brian Adler 05:13, 17 June 2007 (UTC)",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Exterior_Shot_of_Sabakoyu_Onsen.jpg",
         "license": "公有領域",
-        "license_url": "https://commons.wikimedia.org/wiki/File%3ATsuchiyu_Onsen_100808.jpg#Licensing"
+        "license_url": "https://commons.wikimedia.org/wiki/File:Exterior_Shot_of_Sabakoyu_Onsen.jpg#Licensing"
       },
       "master": {
-        "src": "photos/onsen-07-土湯温泉.webp",
-        "width": 1200,
-        "height": 900,
-        "bytes": 121218,
-        "sha256": "04195ff2e7a9660ad77059e7d8a3802952eec9345a0cda544f5081bc63af7559"
+        "src": "photos/extra-07-0620e1e8bd.webp",
+        "width": 800,
+        "height": 600,
+        "bytes": 79964,
+        "sha256": "6bc594205eaa9570229f32b063484c62ddbac30f2da651bbfd58bdf8b6ccb35a"
       },
       "thumbnail": {
-        "src": "photos/onsen-thumbnails/onsen-07-土湯温泉-320.webp",
+        "src": "photos/onsen-thumbnails/extra-07-0620e1e8bd-320.webp",
         "width": 320,
         "height": 240,
-        "bytes": 14154,
-        "sha256": "1090f1e7e027c7e94409fb13087234c0afe9c8b1de2c57ca6543e2440924893d",
+        "bytes": 15886,
+        "sha256": "02c3ab469250927ae58d8652de12f58bd37e26d4dac78f664874ad21d55ad850",
+        "format": "webp",
+        "quality": 82
+      }
+    },
+    {
+      "source": {
+        "prefecture_code": "07",
+        "name_ja": "飯坂温泉",
+        "src": "photos/extra-07-dcd2469e5c.webp",
+        "alt": "飯坂溫泉實景：波来湯共同浴場的木造建築",
+        "caption": "飯坂溫泉：波来湯共同浴場的木造建築",
+        "author": "Suikotei",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Iizaka_Onsen_Hakoyu_02.jpg",
+        "license": "CC BY 4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0"
+      },
+      "master": {
+        "src": "photos/extra-07-dcd2469e5c.webp",
+        "width": 1600,
+        "height": 1235,
+        "bytes": 312350,
+        "sha256": "7102698ee36a1575140659d73d97b3f8b2a235c07bbe12925c41e63d72b57261"
+      },
+      "thumbnail": {
+        "src": "photos/onsen-thumbnails/extra-07-dcd2469e5c-320.webp",
+        "width": 320,
+        "height": 247,
+        "bytes": 17258,
+        "sha256": "6c72d74b2f5337de21df343344aa2b80ce2d52e417f5a0aa246f8c68249adea7",
+        "format": "webp",
+        "quality": 82
+      }
+    },
+    {
+      "source": {
+        "prefecture_code": "07",
+        "name_ja": "土湯温泉",
+        "src": "photos/extra-07-833f83858e.webp",
+        "alt": "土湯溫泉實景：相模屋旅館旁冒出的湯煙",
+        "caption": "土湯溫泉：相模屋旅館旁冒出的湯煙",
+        "author": "pakku",
+        "source_url": "https://commons.wikimedia.org/wiki/File:%E7%9B%B8%E6%A8%A1%E5%B1%8B%E6%97%85%E9%A4%A8%EF%BC%88hotel_Sagamiya%2Chot_spring%EF%BC%89_-_panoramio.jpg",
+        "license": "CC BY 3.0",
+        "license_url": "https://creativecommons.org/licenses/by/3.0"
+      },
+      "master": {
+        "src": "photos/extra-07-833f83858e.webp",
+        "width": 1600,
+        "height": 1198,
+        "bytes": 382958,
+        "sha256": "f7067747557f902bc06a7803911a7ee6d6144d4fb3009873dd6b2fc3e4c6dfca"
+      },
+      "thumbnail": {
+        "src": "photos/onsen-thumbnails/extra-07-833f83858e-320.webp",
+        "width": 320,
+        "height": 240,
+        "bytes": 12576,
+        "sha256": "c60d8034258a1aa582a60c5e61abfd884cb9e42acfa1014047991954ce4f6d1e",
         "format": "webp",
         "quality": 82
       }
@@ -1380,6 +4105,64 @@
         "height": 240,
         "bytes": 11790,
         "sha256": "70b131d0f806eacb0312304bf315db320b594956766b6fb59d53a648a5aedb0a",
+        "format": "webp",
+        "quality": 82
+      }
+    },
+    {
+      "source": {
+        "prefecture_code": "09",
+        "name_ja": "鬼怒川温泉",
+        "src": "photos/extra-09-27f7070171.webp",
+        "alt": "鬼怒川溫泉實景：鬼怒川溪谷秋色與溫泉旅館群",
+        "caption": "鬼怒川溫泉：鬼怒川溪谷秋色與溫泉旅館群",
+        "author": "Kzaral",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Kinugawa_Onsen%2C_Nikko_-_Nov_5%2C_2016_(1).jpg",
+        "license": "CC BY 2.0",
+        "license_url": "https://creativecommons.org/licenses/by/2.0"
+      },
+      "master": {
+        "src": "photos/extra-09-27f7070171.webp",
+        "width": 1600,
+        "height": 1200,
+        "bytes": 417968,
+        "sha256": "ad8085aaec1d7c5f595a370e082691e2306648a8bd7230066aac7a87767a4948"
+      },
+      "thumbnail": {
+        "src": "photos/onsen-thumbnails/extra-09-27f7070171-320.webp",
+        "width": 320,
+        "height": 240,
+        "bytes": 15904,
+        "sha256": "4f25f9b7c5eb4a05bf4f344aadf8b66a2165e53ebadcc9f12c8653626e61a84e",
+        "format": "webp",
+        "quality": 82
+      }
+    },
+    {
+      "source": {
+        "prefecture_code": "09",
+        "name_ja": "鬼怒川温泉",
+        "src": "photos/extra-09-ce2fc23993.webp",
+        "alt": "鬼怒川溫泉實景：鬼怒川紅葉溪谷與沿岸溫泉旅館",
+        "caption": "鬼怒川溫泉：鬼怒川紅葉溪谷與沿岸溫泉旅館",
+        "author": "Kzaral",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Kinugawa_Onsen%2C_Nikko_-_Nov_5%2C_2016_(2).jpg",
+        "license": "CC BY 2.0",
+        "license_url": "https://creativecommons.org/licenses/by/2.0"
+      },
+      "master": {
+        "src": "photos/extra-09-ce2fc23993.webp",
+        "width": 1600,
+        "height": 1200,
+        "bytes": 472780,
+        "sha256": "6cafec39bef4f88168f603b4da87aa6e31507ddbba0876fd88c3ebdd9fde596b"
+      },
+      "thumbnail": {
+        "src": "photos/onsen-thumbnails/extra-09-ce2fc23993-320.webp",
+        "width": 320,
+        "height": 240,
+        "bytes": 20298,
+        "sha256": "2c8bbfdaa2d7bb1f879c4d33d5c7e9323b56c51e4a6213d4af401a0f9952cc98",
         "format": "webp",
         "quality": 82
       }
@@ -1502,6 +4285,93 @@
     },
     {
       "source": {
+        "prefecture_code": "18",
+        "name_ja": "あわら温泉（芦原温泉）",
+        "src": "photos/extra-18-c5f5fb6949.webp",
+        "alt": "蘆原溫泉實景：芦湯足湯外觀與彩燈",
+        "caption": "蘆原溫泉：芦湯足湯外觀與彩燈",
+        "author": "Asturio Cantabrio",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Ashiyu_Awara_ac_(2).jpg",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "master": {
+        "src": "photos/extra-18-c5f5fb6949.webp",
+        "width": 1600,
+        "height": 1064,
+        "bytes": 198056,
+        "sha256": "383070aa228b48b549fb051297fe1778c5fdb322f4b0fbc5ea0e4f8f8c7ea6b5"
+      },
+      "thumbnail": {
+        "src": "photos/onsen-thumbnails/extra-18-c5f5fb6949-320.webp",
+        "width": 320,
+        "height": 213,
+        "bytes": 12240,
+        "sha256": "ff2056cb85ba3be07559221b526ae0176aa8dba62bf74bb6ec085d7d473029d6",
+        "format": "webp",
+        "quality": 82
+      }
+    },
+    {
+      "source": {
+        "prefecture_code": "18",
+        "name_ja": "あわら温泉（芦原温泉）",
+        "src": "photos/extra-18-52feeca389.webp",
+        "alt": "蘆原溫泉實景：芦湯足湯內彩繪玻璃長廊",
+        "caption": "蘆原溫泉：芦湯足湯內彩繪玻璃長廊",
+        "author": "Asturio Cantabrio",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Ashiyu_Awara_ac_(3).jpg",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "master": {
+        "src": "photos/extra-18-52feeca389.webp",
+        "width": 1600,
+        "height": 1064,
+        "bytes": 183004,
+        "sha256": "dcd73a638fc4b575d87a3f13d031780d96c54fb18559b12407ba44bbfd337ebf"
+      },
+      "thumbnail": {
+        "src": "photos/onsen-thumbnails/extra-18-52feeca389-320.webp",
+        "width": 320,
+        "height": 213,
+        "bytes": 13378,
+        "sha256": "cf32a2c0a83d8a93ad5578bab11a9694689a5b1136172ee971f5280d171b2416",
+        "format": "webp",
+        "quality": 82
+      }
+    },
+    {
+      "source": {
+        "prefecture_code": "18",
+        "name_ja": "あわら温泉（芦原温泉）",
+        "src": "photos/extra-18-98660146e4.webp",
+        "alt": "蘆原溫泉實景：芦湯足湯池",
+        "caption": "蘆原溫泉：芦湯足湯池",
+        "author": "Asturio Cantabrio",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Ashiyu_Awara_ac_(4).jpg",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "master": {
+        "src": "photos/extra-18-98660146e4.webp",
+        "width": 1600,
+        "height": 1064,
+        "bytes": 235004,
+        "sha256": "f437e8a34a3e41a2502d113ea792179cbf9ef20d7ea1df048f8c73bd94c58f1e"
+      },
+      "thumbnail": {
+        "src": "photos/onsen-thumbnails/extra-18-98660146e4-320.webp",
+        "width": 320,
+        "height": 213,
+        "bytes": 16040,
+        "sha256": "0aa228ce8d934a1229d18025462a814f72e602b916eacafc37f0fad762e5531a",
+        "format": "webp",
+        "quality": 82
+      }
+    },
+    {
+      "source": {
         "prefecture_code": "19",
         "name_ja": "下部温泉",
         "src": "photos/onsen-19-下部温泉.webp",
@@ -1561,6 +4431,209 @@
     {
       "source": {
         "prefecture_code": "20",
+        "name_ja": "野沢温泉",
+        "src": "photos/extra-20-f4c0915705.webp",
+        "alt": "野澤溫泉實景：外湯松葉之湯木造建築",
+        "caption": "野澤溫泉：外湯松葉之湯木造建築",
+        "author": "小石川人晃",
+        "source_url": "https://commons.wikimedia.org/wiki/File:%22Matsuba-no-Yu%22_in_Nozawa_Onsen.jpg",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "master": {
+        "src": "photos/extra-20-f4c0915705.webp",
+        "width": 1600,
+        "height": 1067,
+        "bytes": 372920,
+        "sha256": "069d09857d6f3f8b6e68f2575d94fa156ff672c644f18b3b0f74fea485536879"
+      },
+      "thumbnail": {
+        "src": "photos/onsen-thumbnails/extra-20-f4c0915705-320.webp",
+        "width": 320,
+        "height": 213,
+        "bytes": 19068,
+        "sha256": "5f8ffae2c62030f96ff58e21196bfad36d98727f92aac430c1d35b5ddd66bc64",
+        "format": "webp",
+        "quality": 82
+      }
+    },
+    {
+      "source": {
+        "prefecture_code": "20",
+        "name_ja": "野沢温泉",
+        "src": "photos/extra-20-69df6c31e0.webp",
+        "alt": "野澤溫泉實景：大湯公共浴場建築",
+        "caption": "野澤溫泉：大湯公共浴場建築",
+        "author": "Miya.m",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Nozawaonsen_ohyu.jpg",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      "master": {
+        "src": "photos/extra-20-69df6c31e0.webp",
+        "width": 900,
+        "height": 1200,
+        "bytes": 136958,
+        "sha256": "b9c9bfaa3ad07a4dc32d5266b05bc52500c55ed2d63fc351108a14683ce54148"
+      },
+      "thumbnail": {
+        "src": "photos/onsen-thumbnails/extra-20-69df6c31e0-320.webp",
+        "width": 320,
+        "height": 427,
+        "bytes": 25330,
+        "sha256": "1b24c6e281ecb3324f500a6a4be262f227c3479b6d397914afbaa66194a8cadc",
+        "format": "webp",
+        "quality": 82
+      }
+    },
+    {
+      "source": {
+        "prefecture_code": "20",
+        "name_ja": "野沢温泉",
+        "src": "photos/extra-20-2d3d36e51d.webp",
+        "alt": "野澤溫泉實景：冒著湯煙的煮蛋場「御釜」",
+        "caption": "野澤溫泉：冒著湯煙的煮蛋場「御釜」",
+        "author": "Miya.m",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Nozawaonsen_okama.jpg",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      "master": {
+        "src": "photos/extra-20-2d3d36e51d.webp",
+        "width": 1200,
+        "height": 900,
+        "bytes": 162444,
+        "sha256": "ad3fe319314a13e4153ae6863dff566cd4e88961bd9cfc31868d9b38fac0d71d"
+      },
+      "thumbnail": {
+        "src": "photos/onsen-thumbnails/extra-20-2d3d36e51d-320.webp",
+        "width": 320,
+        "height": 240,
+        "bytes": 17264,
+        "sha256": "11ef2f6c88899bb49ef2feb4bb6303489f7fac3e004c7852b244f006a69ae8ba",
+        "format": "webp",
+        "quality": 82
+      }
+    },
+    {
+      "source": {
+        "prefecture_code": "20",
+        "name_ja": "野沢温泉",
+        "src": "photos/extra-20-a93d463a47.webp",
+        "alt": "野澤溫泉實景：雨夜中的大湯溫泉街",
+        "caption": "野澤溫泉：雨夜中的大湯溫泉街",
+        "author": "Zacharymccune",
+        "source_url": "https://commons.wikimedia.org/wiki/File:O-Yu_onsen_on_rainy_night.jpg",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "master": {
+        "src": "photos/extra-20-a93d463a47.webp",
+        "width": 1067,
+        "height": 1600,
+        "bytes": 211602,
+        "sha256": "157112136ee219bd8f39b13aedfd36fc852f7a457d46f98e1756ddc35469a356"
+      },
+      "thumbnail": {
+        "src": "photos/onsen-thumbnails/extra-20-a93d463a47-320.webp",
+        "width": 320,
+        "height": 480,
+        "bytes": 26792,
+        "sha256": "d920b86057c35462ccf47e41b1156b23b03202c7a38ab407be4f93b6af039268",
+        "format": "webp",
+        "quality": 82
+      }
+    },
+    {
+      "source": {
+        "prefecture_code": "20",
+        "name_ja": "野沢温泉",
+        "src": "photos/extra-20-f83f41471b.webp",
+        "alt": "野澤溫泉實景：ふるさとの湯外觀與紅葉",
+        "caption": "野澤溫泉：ふるさとの湯外觀與紅葉",
+        "author": "Koda6029",
+        "source_url": "https://commons.wikimedia.org/wiki/File:%E3%81%B5%E3%82%8B%E3%81%95%E3%81%A8%E3%81%AE%E6%B9%AF.jpg",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "master": {
+        "src": "photos/extra-20-f83f41471b.webp",
+        "width": 1600,
+        "height": 1067,
+        "bytes": 259830,
+        "sha256": "e0ea54a07d0dcfff0edc292509bd20cbabba238bc757a174260885dc8394b7f6"
+      },
+      "thumbnail": {
+        "src": "photos/onsen-thumbnails/extra-20-f83f41471b-320.webp",
+        "width": 320,
+        "height": 213,
+        "bytes": 12892,
+        "sha256": "350e4592773107614ca5fd8d38731c898b12dca94f67f43b381341f20368388f",
+        "format": "webp",
+        "quality": 82
+      }
+    },
+    {
+      "source": {
+        "prefecture_code": "20",
+        "name_ja": "野沢温泉",
+        "src": "photos/extra-20-fe4dae8b0c.webp",
+        "alt": "野澤溫泉實景：河原湯外觀",
+        "caption": "野澤溫泉：河原湯外觀",
+        "author": "Koda6029",
+        "source_url": "https://commons.wikimedia.org/wiki/File:%E6%B2%B3%E5%8E%9F%E6%B9%AF.jpg",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "master": {
+        "src": "photos/extra-20-fe4dae8b0c.webp",
+        "width": 1600,
+        "height": 1067,
+        "bytes": 208226,
+        "sha256": "fbd6f0feff43e8915a29fd29389f8bce92302e2b367cc60b6855cfb50bc92247"
+      },
+      "thumbnail": {
+        "src": "photos/onsen-thumbnails/extra-20-fe4dae8b0c-320.webp",
+        "width": 320,
+        "height": 213,
+        "bytes": 14330,
+        "sha256": "4267666a9c844e9fab6407178eada9ede7851a927d79bf247288d3a8c0248a68",
+        "format": "webp",
+        "quality": 82
+      }
+    },
+    {
+      "source": {
+        "prefecture_code": "20",
+        "name_ja": "野沢温泉",
+        "src": "photos/extra-20-3836bc7a77.webp",
+        "alt": "野澤溫泉實景：雪中的熊之手洗湯",
+        "caption": "野澤溫泉：雪中的熊之手洗湯",
+        "author": "Koda6029",
+        "source_url": "https://commons.wikimedia.org/wiki/File:%E7%86%8A%E3%81%AE%E6%89%8B%E6%B4%97%E6%B9%AF.jpg",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "master": {
+        "src": "photos/extra-20-3836bc7a77.webp",
+        "width": 1600,
+        "height": 1067,
+        "bytes": 213370,
+        "sha256": "5fffa72dadd1dae999a5df55aa8beaf63d8442948595eb5adfa5b8d1723c2e9e"
+      },
+      "thumbnail": {
+        "src": "photos/onsen-thumbnails/extra-20-3836bc7a77-320.webp",
+        "width": 320,
+        "height": 213,
+        "bytes": 16162,
+        "sha256": "d25804e43b2121416de00ed2bca765773f3a0b5dd4e421b5221092e36ce8eec6",
+        "format": "webp",
+        "quality": 82
+      }
+    },
+    {
+      "source": {
+        "prefecture_code": "20",
         "name_ja": "渋温泉",
         "src": "photos/onsen-20-渋温泉.webp",
         "alt": "澀溫泉實景：夜間的澀溫泉街",
@@ -1583,6 +4656,180 @@
         "height": 180,
         "bytes": 11116,
         "sha256": "13518df5d0d93777356fb10f1a824a9dab32e0a028847be42adb86a0efc7acdb",
+        "format": "webp",
+        "quality": 82
+      }
+    },
+    {
+      "source": {
+        "prefecture_code": "20",
+        "name_ja": "渋温泉",
+        "src": "photos/extra-20-17fc393f90.webp",
+        "alt": "澀溫泉實景：夜晚石板路溫泉街",
+        "caption": "澀溫泉：夜晚石板路溫泉街",
+        "author": "Yiannis Theologos Michellis",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Japan_A_Night_in_Shibu_Onsen_(14012826572).jpg",
+        "license": "CC0 1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "master": {
+        "src": "photos/extra-20-17fc393f90.webp",
+        "width": 1600,
+        "height": 1066,
+        "bytes": 259846,
+        "sha256": "5de8b33296feab4a6dda0802c2659fd664677cd41b42fe90b3c012d3f95b731b"
+      },
+      "thumbnail": {
+        "src": "photos/onsen-thumbnails/extra-20-17fc393f90-320.webp",
+        "width": 320,
+        "height": 213,
+        "bytes": 12690,
+        "sha256": "0297b4b57d6868bd4fd2ef30e52074a91992fd25705ba254d376e9761332c974",
+        "format": "webp",
+        "quality": 82
+      }
+    },
+    {
+      "source": {
+        "prefecture_code": "20",
+        "name_ja": "渋温泉",
+        "src": "photos/extra-20-13ba100dba.webp",
+        "alt": "澀溫泉實景：夜晚燈籠映照的木造旅館",
+        "caption": "澀溫泉：夜晚燈籠映照的木造旅館",
+        "author": "Yiannis Theologos Michellis",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Lantern_at_Shibu_Onsen_Japan_20170406104707_(34422556475).jpg",
+        "license": "CC0 1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "master": {
+        "src": "photos/extra-20-13ba100dba.webp",
+        "width": 1600,
+        "height": 1067,
+        "bytes": 138972,
+        "sha256": "bafdaaadd3562d60f463b38321df68d64eef6c4d9efd37b3b48cddb26ed13d8d"
+      },
+      "thumbnail": {
+        "src": "photos/onsen-thumbnails/extra-20-13ba100dba-320.webp",
+        "width": 320,
+        "height": 213,
+        "bytes": 11240,
+        "sha256": "83e72fcb746694ab42127b44455f8ade41e8e6e14a0878bbda26f530a4e4806a",
+        "format": "webp",
+        "quality": 82
+      }
+    },
+    {
+      "source": {
+        "prefecture_code": "20",
+        "name_ja": "渋温泉",
+        "src": "photos/extra-20-d452b19f4e.webp",
+        "alt": "澀溫泉實景：黃昏中的九番湯「渋大湯」",
+        "caption": "澀溫泉：黃昏中的九番湯「渋大湯」",
+        "author": "Totti",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Shibu_No.9_Shibu-Oyu.jpg",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "master": {
+        "src": "photos/extra-20-d452b19f4e.webp",
+        "width": 1600,
+        "height": 1200,
+        "bytes": 406054,
+        "sha256": "ed855be913528ac7cb5a22cc9831c7862b0c484a6406f923cc45decfeedff645"
+      },
+      "thumbnail": {
+        "src": "photos/onsen-thumbnails/extra-20-d452b19f4e-320.webp",
+        "width": 320,
+        "height": 240,
+        "bytes": 19114,
+        "sha256": "d677c3477c047c5ee310fbd3794245685fb950bf12c410b95808288932e4f13e",
+        "format": "webp",
+        "quality": 82
+      }
+    },
+    {
+      "source": {
+        "prefecture_code": "20",
+        "name_ja": "渋温泉",
+        "src": "photos/extra-20-cdbc3f87a6.webp",
+        "alt": "澀溫泉實景：紅葉時節的溫泉街巷弄",
+        "caption": "澀溫泉：紅葉時節的溫泉街巷弄",
+        "author": "Bryan Ledgard",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Shibu_Onsen%2C_Yudanaka_(6289612301).jpg",
+        "license": "CC BY 2.0",
+        "license_url": "https://creativecommons.org/licenses/by/2.0"
+      },
+      "master": {
+        "src": "photos/extra-20-cdbc3f87a6.webp",
+        "width": 1600,
+        "height": 1062,
+        "bytes": 292132,
+        "sha256": "e82abac553861df2cc57e7b118ed59a4e0976a7c88d433bff6c094fc58e3c014"
+      },
+      "thumbnail": {
+        "src": "photos/onsen-thumbnails/extra-20-cdbc3f87a6-320.webp",
+        "width": 320,
+        "height": 212,
+        "bytes": 12462,
+        "sha256": "4ba810b15ab7cdd0c34c52a3c6c8b924f1adc1f6f642a6c329da1961dc4eeaa2",
+        "format": "webp",
+        "quality": 82
+      }
+    },
+    {
+      "source": {
+        "prefecture_code": "20",
+        "name_ja": "渋温泉",
+        "src": "photos/extra-20-5c52dcfbd8.webp",
+        "alt": "澀溫泉實景：夜晚燈火通明的木造旅館",
+        "caption": "澀溫泉：夜晚燈火通明的木造旅館",
+        "author": "Bernie Ongewe",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Shibu_onsen.jpg",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      "master": {
+        "src": "photos/extra-20-5c52dcfbd8.webp",
+        "width": 1600,
+        "height": 1200,
+        "bytes": 406762,
+        "sha256": "b831c7c2364adf0fed7f4cbf26694f3fa4ac15bcd8f37d54c012b2fa7adb1301"
+      },
+      "thumbnail": {
+        "src": "photos/onsen-thumbnails/extra-20-5c52dcfbd8-320.webp",
+        "width": 320,
+        "height": 240,
+        "bytes": 21630,
+        "sha256": "08d05d350ef3b85a6e35ce25484f900394c2fde7c88cf07f1f1faab13bb3d0d3",
+        "format": "webp",
+        "quality": 82
+      }
+    },
+    {
+      "source": {
+        "prefecture_code": "20",
+        "name_ja": "渋温泉",
+        "src": "photos/extra-20-ff2bc5cb3b.webp",
+        "alt": "澀溫泉實景：夜色中的溫泉街全景",
+        "caption": "澀溫泉：夜色中的溫泉街全景",
+        "author": "Totti",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Shibu_onsen_night_view.jpg",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "master": {
+        "src": "photos/extra-20-ff2bc5cb3b.webp",
+        "width": 1600,
+        "height": 1200,
+        "bytes": 384906,
+        "sha256": "14d47afa18bf0d5be64235077a453397d873d7261a8611bb02c175185880a781"
+      },
+      "thumbnail": {
+        "src": "photos/onsen-thumbnails/extra-20-ff2bc5cb3b-320.webp",
+        "width": 320,
+        "height": 240,
+        "bytes": 15596,
+        "sha256": "f0a201e00b50d096fd4c5debb61328e622651f0969ea2a0e949baf199343834f",
         "format": "webp",
         "quality": 82
       }
@@ -1618,6 +4865,209 @@
     },
     {
       "source": {
+        "prefecture_code": "22",
+        "name_ja": "修善寺温泉",
+        "src": "photos/extra-22-19c81869e5.webp",
+        "alt": "修善寺溫泉實景：紅葉旁的筥湯公共浴場",
+        "caption": "修善寺溫泉：紅葉旁的筥湯公共浴場",
+        "author": "しんかわな",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Hakoyu.jpg",
+        "license": "CC BY 3.0",
+        "license_url": "https://creativecommons.org/licenses/by/3.0"
+      },
+      "master": {
+        "src": "photos/extra-22-19c81869e5.webp",
+        "width": 1210,
+        "height": 908,
+        "bytes": 210940,
+        "sha256": "89abcde9da82426ee1d23d258a3f5e6cfbe51d5c9f58b9468d37e86206a1be1d"
+      },
+      "thumbnail": {
+        "src": "photos/onsen-thumbnails/extra-22-19c81869e5-320.webp",
+        "width": 320,
+        "height": 240,
+        "bytes": 21854,
+        "sha256": "912ee8d25599dc0f27729185b994d953dded0f080d2f51244cb0610e3038bbfe",
+        "format": "webp",
+        "quality": 82
+      }
+    },
+    {
+      "source": {
+        "prefecture_code": "22",
+        "name_ja": "修善寺温泉",
+        "src": "photos/extra-22-1072ca8e8d.webp",
+        "alt": "修善寺溫泉實景：綠意中的紅色楓橋",
+        "caption": "修善寺溫泉：綠意中的紅色楓橋",
+        "author": "Batholith (talk)",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Kaede_bridge_20110919.jpg",
+        "license": "公有領域",
+        "license_url": "https://commons.wikimedia.org/wiki/File:Kaede_bridge_20110919.jpg#Licensing"
+      },
+      "master": {
+        "src": "photos/extra-22-1072ca8e8d.webp",
+        "width": 1000,
+        "height": 750,
+        "bytes": 278454,
+        "sha256": "462e79e9a7af68ec1c21cc76afab4c8931e094ffd76658a3b3cc84cbd1295b45"
+      },
+      "thumbnail": {
+        "src": "photos/onsen-thumbnails/extra-22-1072ca8e8d-320.webp",
+        "width": 320,
+        "height": 240,
+        "bytes": 28538,
+        "sha256": "2a7d020d27169f004aa69e505e8ed083493768561f1b2527a93d070141962671",
+        "format": "webp",
+        "quality": 82
+      }
+    },
+    {
+      "source": {
+        "prefecture_code": "22",
+        "name_ja": "修善寺温泉",
+        "src": "photos/extra-22-0787ac2935.webp",
+        "alt": "修善寺溫泉實景：紅葉映襯的修善寺川紅色桂橋",
+        "caption": "修善寺溫泉：紅葉映襯的修善寺川紅色桂橋",
+        "author": "伊豆市",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Shizuoka-Shuzenji_Onsen_Town-xl.jpg",
+        "license": "CC BY 4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0"
+      },
+      "master": {
+        "src": "photos/extra-22-0787ac2935.webp",
+        "width": 1600,
+        "height": 1200,
+        "bytes": 863522,
+        "sha256": "6280637de67d0e4906af1288122d1022755741d13083afd8ca3c0966f17f4814"
+      },
+      "thumbnail": {
+        "src": "photos/onsen-thumbnails/extra-22-0787ac2935-320.webp",
+        "width": 320,
+        "height": 240,
+        "bytes": 33234,
+        "sha256": "c9ec80848e77386db4655cedfbb3af6f2f4232cb194b5ad36cd4d5f06c999475",
+        "format": "webp",
+        "quality": 82
+      }
+    },
+    {
+      "source": {
+        "prefecture_code": "22",
+        "name_ja": "修善寺温泉",
+        "src": "photos/extra-22-2efbd2f00a.webp",
+        "alt": "修善寺溫泉實景：竹林中的紅色欄杆步道橋",
+        "caption": "修善寺溫泉：竹林中的紅色欄杆步道橋",
+        "author": "Motokoka",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Shuzenji_Onsen_02.jpg",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "master": {
+        "src": "photos/extra-22-2efbd2f00a.webp",
+        "width": 1600,
+        "height": 1200,
+        "bytes": 515766,
+        "sha256": "c1178b9bb78860821f01ee6f9cdc4066a4c066695d1fafaf40a6e379edbddeb6"
+      },
+      "thumbnail": {
+        "src": "photos/onsen-thumbnails/extra-22-2efbd2f00a-320.webp",
+        "width": 320,
+        "height": 240,
+        "bytes": 27092,
+        "sha256": "62951200ea50801e094508521ba6daa3d4efe61ac61822ac2dc0ddc9b8334dfe",
+        "format": "webp",
+        "quality": 82
+      }
+    },
+    {
+      "source": {
+        "prefecture_code": "22",
+        "name_ja": "修善寺温泉",
+        "src": "photos/extra-22-b92fdeffd6.webp",
+        "alt": "修善寺溫泉實景：竹林步道與紅色欄杆橋",
+        "caption": "修善寺溫泉：竹林步道與紅色欄杆橋",
+        "author": "Batholith",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Shuzenji_onsen_20110919_A.jpg",
+        "license": "公有領域",
+        "license_url": "https://commons.wikimedia.org/wiki/File:Shuzenji_onsen_20110919_A.jpg#Licensing"
+      },
+      "master": {
+        "src": "photos/extra-22-b92fdeffd6.webp",
+        "width": 1500,
+        "height": 1125,
+        "bytes": 506702,
+        "sha256": "2dcfebe67a9fc7a36859a88b58da490bf6b7a3dfd7cbdae81b75a5222b1c4c17"
+      },
+      "thumbnail": {
+        "src": "photos/onsen-thumbnails/extra-22-b92fdeffd6-320.webp",
+        "width": 320,
+        "height": 240,
+        "bytes": 32400,
+        "sha256": "f4e527c579372ceef082565543d97b90b127c881294a13a1a93c6a2bbafa174f",
+        "format": "webp",
+        "quality": 82
+      }
+    },
+    {
+      "source": {
+        "prefecture_code": "22",
+        "name_ja": "修善寺温泉",
+        "src": "photos/extra-22-b02f04e4ca.webp",
+        "alt": "修善寺溫泉實景：桂川沿岸老舖旅館街",
+        "caption": "修善寺溫泉：桂川沿岸老舖旅館街",
+        "author": "Batholith",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Shuzenji_onsen_20110919_C.jpg",
+        "license": "公有領域",
+        "license_url": "https://commons.wikimedia.org/wiki/File:Shuzenji_onsen_20110919_C.jpg#Licensing"
+      },
+      "master": {
+        "src": "photos/extra-22-b02f04e4ca.webp",
+        "width": 1000,
+        "height": 750,
+        "bytes": 173334,
+        "sha256": "94f09d61781a08be822c32c7045075352c44aae775d77739af8e053bbf7ae76b"
+      },
+      "thumbnail": {
+        "src": "photos/onsen-thumbnails/extra-22-b02f04e4ca-320.webp",
+        "width": 320,
+        "height": 240,
+        "bytes": 21192,
+        "sha256": "fea64afbeb955927d25dac3ca4df8518a16ea179e6d4a7b0bd290778d1a5e977",
+        "format": "webp",
+        "quality": 82
+      }
+    },
+    {
+      "source": {
+        "prefecture_code": "22",
+        "name_ja": "修善寺温泉",
+        "src": "photos/extra-22-e6638e03cf.webp",
+        "alt": "修善寺溫泉實景：修善寺川畔的新井旅館",
+        "caption": "修善寺溫泉：修善寺川畔的新井旅館",
+        "author": "Batholith",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Arai_ryokan_20110919.jpg",
+        "license": "公有領域",
+        "license_url": "https://commons.wikimedia.org/wiki/File:Arai_ryokan_20110919.jpg#Licensing"
+      },
+      "master": {
+        "src": "photos/extra-22-e6638e03cf.webp",
+        "width": 1000,
+        "height": 750,
+        "bytes": 165074,
+        "sha256": "32a1b507122491089a4fbf5c6f81b040d39e1759f4fa111aaa4cc4f2d19f21aa"
+      },
+      "thumbnail": {
+        "src": "photos/onsen-thumbnails/extra-22-e6638e03cf-320.webp",
+        "width": 320,
+        "height": 240,
+        "bytes": 22968,
+        "sha256": "aba08402536deda7f87127078b2a1f5bdc91bc3d03dcaf5a9d5576198f46c4c3",
+        "format": "webp",
+        "quality": 82
+      }
+    },
+    {
+      "source": {
         "prefecture_code": "23",
         "name_ja": "湯谷温泉",
         "src": "photos/onsen-23-湯谷温泉.webp",
@@ -1641,6 +5091,35 @@
         "height": 213,
         "bytes": 27600,
         "sha256": "b715ef8595a3bbaa5070289409fd4b2df4f9bc495312fbf14b22cbf41c80e032",
+        "format": "webp",
+        "quality": 82
+      }
+    },
+    {
+      "source": {
+        "prefecture_code": "23",
+        "name_ja": "湯谷温泉",
+        "src": "photos/extra-23-5bb9a25539.webp",
+        "alt": "湯谷溫泉實景：秋色溪谷中的溫泉旅館群遠景",
+        "caption": "湯谷溫泉：秋色溪谷中的溫泉旅館群遠景",
+        "author": "KAMUI",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Yuya_Onsen01.jpg",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      "master": {
+        "src": "photos/extra-23-5bb9a25539.webp",
+        "width": 1600,
+        "height": 1178,
+        "bytes": 406334,
+        "sha256": "683de356eb1397ab5d3477b5f4c5411cc6662deb91d829059e591faf052b1630"
+      },
+      "thumbnail": {
+        "src": "photos/onsen-thumbnails/extra-23-5bb9a25539-320.webp",
+        "width": 320,
+        "height": 236,
+        "bytes": 21038,
+        "sha256": "a26e28e4ab831b5785bf21c851139c16f7d6ac70a5a236ab6728ffb263e81570",
         "format": "webp",
         "quality": 82
       }
@@ -1736,27 +5215,27 @@
       "source": {
         "prefecture_code": "25",
         "name_ja": "おごと温泉",
-        "src": "photos/onsen-25-おごと温泉.webp",
-        "alt": "雄琴溫泉實景：琵琶湖大酒店（琵琶湖グランドホテル）外觀",
-        "caption": "雄琴溫泉：琵琶湖大酒店（琵琶湖グランドホテル）外觀",
-        "author": "運動会プロテインパワー",
-        "source_url": "https://commons.wikimedia.org/wiki/File:Biwako_Grand_Hotel.jpg",
-        "license": "CC BY-SA 4.0",
-        "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+        "src": "photos/extra-25-f66fca14b9.webp",
+        "alt": "雄琴溫泉實景：湯元館露天風呂「湯幻逍遥」",
+        "caption": "雄琴溫泉：湯元館露天風呂「湯幻逍遥」",
+        "author": "イーゴス108",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Yumotokan-Ogoto_onsen_Rotenburo_%E9%9C%B2%E5%A4%A9%E6%B9%AF%E5%B9%BB%E9%80%8D%E9%81%A5-Yugenshoyo.jpg",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
       },
       "master": {
-        "src": "photos/onsen-25-おごと温泉.webp",
-        "width": 1600,
-        "height": 1200,
-        "bytes": 288570,
-        "sha256": "368bb710ceb2e42b0f5aedec4232b7ba859dc26b502e6b660831ec11e1419939"
+        "src": "photos/extra-25-f66fca14b9.webp",
+        "width": 1280,
+        "height": 960,
+        "bytes": 301368,
+        "sha256": "241ebd9a522b419e923f0f8926bc45d9f0a920b69a9f2c9dec7cb5eebf732d38"
       },
       "thumbnail": {
-        "src": "photos/onsen-thumbnails/onsen-25-おごと温泉-320.webp",
+        "src": "photos/onsen-thumbnails/extra-25-f66fca14b9-320.webp",
         "width": 320,
         "height": 240,
-        "bytes": 16404,
-        "sha256": "393a71d211cc376e12b8c785f39ce5683fd220852d4bbfeb3a171b16e291f822",
+        "bytes": 20976,
+        "sha256": "8d2d1f5fb0097444179890ca1d8e5eb74d0daff91cd97d55f4bc254a2743780e",
         "format": "webp",
         "quality": 82
       }
@@ -1792,29 +5271,261 @@
     },
     {
       "source": {
-        "prefecture_code": "32",
-        "name_ja": "温泉津温泉",
-        "src": "photos/onsen-32-温泉津温泉.webp",
-        "alt": "溫泉津溫泉實景：溫泉津溫泉的老街",
-        "caption": "溫泉津溫泉：溫泉津溫泉的老街",
-        "author": "contri from Yonezawa-Shi, Yamagata, Japan",
-        "source_url": "https://commons.wikimedia.org/wiki/File:Yunotsu_-%E6%B8%A9%E6%B3%89%E6%B4%A5-_(2047054454).jpg",
-        "license": "CC BY-SA 2.0",
-        "license_url": "https://creativecommons.org/licenses/by-sa/2.0"
+        "prefecture_code": "28",
+        "name_ja": "城崎温泉",
+        "src": "photos/extra-28-13ddf111a9.webp",
+        "alt": "城崎溫泉實景：櫻花盛開的溫泉街老舖",
+        "caption": "城崎溫泉：櫻花盛開的溫泉街老舖",
+        "author": "Samchan91",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Cherry_blossoms_in_Kinosaki_Onsen.jpg",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
       },
       "master": {
-        "src": "photos/onsen-32-温泉津温泉.webp",
+        "src": "photos/extra-28-13ddf111a9.webp",
         "width": 1600,
         "height": 1200,
-        "bytes": 273246,
-        "sha256": "469d891b0b097cf0cd0135c3b8c070c73321aa312e42e159f8fec24de7a06af3"
+        "bytes": 567744,
+        "sha256": "a3ca849495a76aec9a5827589679b259b341efc944bc71209f77ec915606ea43"
       },
       "thumbnail": {
-        "src": "photos/onsen-thumbnails/onsen-32-温泉津温泉-320.webp",
+        "src": "photos/onsen-thumbnails/extra-28-13ddf111a9-320.webp",
         "width": 320,
         "height": 240,
-        "bytes": 19162,
-        "sha256": "97080953f1201dcfae285267993d44bf73a1213e3fe2fec50fe0468440bf7490",
+        "bytes": 25888,
+        "sha256": "54159083a81db68be4e82591c9410525890fed3b18157365af15583cd038a807",
+        "format": "webp",
+        "quality": 82
+      }
+    },
+    {
+      "source": {
+        "prefecture_code": "28",
+        "name_ja": "城崎温泉",
+        "src": "photos/extra-28-aedb90d867.webp",
+        "alt": "城崎溫泉實景：大谿川上掛滿鯉魚旗",
+        "caption": "城崎溫泉：大谿川上掛滿鯉魚旗",
+        "author": "Davide Mauro",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Kinosaki_Onsen_(2019)_01.jpg",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "master": {
+        "src": "photos/extra-28-aedb90d867.webp",
+        "width": 1600,
+        "height": 1067,
+        "bytes": 426466,
+        "sha256": "c7490e2c2e3deb6807af20237d95b5881a73d8aa2a5ce3c125b8f9e3370293c5"
+      },
+      "thumbnail": {
+        "src": "photos/onsen-thumbnails/extra-28-aedb90d867-320.webp",
+        "width": 320,
+        "height": 213,
+        "bytes": 19058,
+        "sha256": "472190cd8af550b336127bf64d14c43f3f47c94ba363fba8cc3c99141a2a1c63",
+        "format": "webp",
+        "quality": 82
+      }
+    },
+    {
+      "source": {
+        "prefecture_code": "28",
+        "name_ja": "城崎温泉",
+        "src": "photos/extra-28-82205f3a0d.webp",
+        "alt": "城崎溫泉實景：雪中的大谿川與溫泉街",
+        "caption": "城崎溫泉：雪中的大谿川與溫泉街",
+        "author": "Asturio Cantabrio",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Kinosaki_Onsen_Otani_River_2026-02_ac_(1).jpg",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "master": {
+        "src": "photos/extra-28-82205f3a0d.webp",
+        "width": 1600,
+        "height": 1067,
+        "bytes": 448852,
+        "sha256": "3ef421a03c593467b8c8402dc66d04cc7d64addf98849c05f6bb503adf3e86cf"
+      },
+      "thumbnail": {
+        "src": "photos/onsen-thumbnails/extra-28-82205f3a0d-320.webp",
+        "width": 320,
+        "height": 213,
+        "bytes": 19964,
+        "sha256": "0d2fa36543f3bc672dceef5856b84ebecc9a3b678fc5ec3c6fbcfdd6282ec3d3",
+        "format": "webp",
+        "quality": 82
+      }
+    },
+    {
+      "source": {
+        "prefecture_code": "28",
+        "name_ja": "城崎温泉",
+        "src": "photos/extra-28-7bc2e707bd.webp",
+        "alt": "城崎溫泉實景：雪中大谿川拱橋與柳樹",
+        "caption": "城崎溫泉：雪中大谿川拱橋與柳樹",
+        "author": "Asturio Cantabrio",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Kinosaki_Onsen_Otani_River_2026-02_ac_(3).jpg",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "master": {
+        "src": "photos/extra-28-7bc2e707bd.webp",
+        "width": 1600,
+        "height": 1067,
+        "bytes": 448700,
+        "sha256": "b1f59dcf17ce2f23f236c9646c4f0c610f214083b85b0f38c746a06514efe64e"
+      },
+      "thumbnail": {
+        "src": "photos/onsen-thumbnails/extra-28-7bc2e707bd-320.webp",
+        "width": 320,
+        "height": 213,
+        "bytes": 17952,
+        "sha256": "05521659bb6d63e462aaa2aeac19de2cce3022ec960ecedcdbdce0625b559a83",
+        "format": "webp",
+        "quality": 82
+      }
+    },
+    {
+      "source": {
+        "prefecture_code": "28",
+        "name_ja": "城崎温泉",
+        "src": "photos/extra-28-f3e59d5eb1.webp",
+        "alt": "城崎溫泉實景：穿浴衣漫步溫泉街的遊客",
+        "caption": "城崎溫泉：穿浴衣漫步溫泉街的遊客",
+        "author": "Mypom9",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Kinosaki_Aruki.jpg",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "master": {
+        "src": "photos/extra-28-f3e59d5eb1.webp",
+        "width": 1600,
+        "height": 1065,
+        "bytes": 473944,
+        "sha256": "5a0bd07046792a42d932a7a44e94d5ee5aba018092b29258599c3847a2b3ee71"
+      },
+      "thumbnail": {
+        "src": "photos/onsen-thumbnails/extra-28-f3e59d5eb1-320.webp",
+        "width": 320,
+        "height": 213,
+        "bytes": 20466,
+        "sha256": "dca9c5c3f15fbe97cf111e58ecb42264073baa42bdadc632e81520bc0bc0da96",
+        "format": "webp",
+        "quality": 82
+      }
+    },
+    {
+      "source": {
+        "prefecture_code": "28",
+        "name_ja": "城崎温泉",
+        "src": "photos/extra-28-f063813306.webp",
+        "alt": "城崎溫泉實景：櫻花下穿浴衣撐傘的遊客",
+        "caption": "城崎溫泉：櫻花下穿浴衣撐傘的遊客",
+        "author": "Nishimuraya Kinosaki Onsen",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Kinosaki_Onsen_-_Winter_(29698737166).jpg",
+        "license": "CC BY 2.0",
+        "license_url": "https://creativecommons.org/licenses/by/2.0"
+      },
+      "master": {
+        "src": "photos/extra-28-f063813306.webp",
+        "width": 1440,
+        "height": 960,
+        "bytes": 122634,
+        "sha256": "877821594e0ce623af5988120ce2e4a3f158c7df41b6521f5466f0b0401ff52b"
+      },
+      "thumbnail": {
+        "src": "photos/onsen-thumbnails/extra-28-f063813306-320.webp",
+        "width": 320,
+        "height": 213,
+        "bytes": 18004,
+        "sha256": "c7b1c0485b84482c5281aeaf1629c7740c1711da6e9225d9961b2044f04dd77a",
+        "format": "webp",
+        "quality": 82
+      }
+    },
+    {
+      "source": {
+        "prefecture_code": "28",
+        "name_ja": "城崎温泉",
+        "src": "photos/extra-28-996dc66975.webp",
+        "alt": "城崎溫泉實景：外湯「里之湯」建築",
+        "caption": "城崎溫泉：外湯「里之湯」建築",
+        "author": "663highland",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Kinosaki_satonoyu01_2048.jpg",
+        "license": "CC BY 2.5",
+        "license_url": "https://creativecommons.org/licenses/by/2.5"
+      },
+      "master": {
+        "src": "photos/extra-28-996dc66975.webp",
+        "width": 1200,
+        "height": 1600,
+        "bytes": 383004,
+        "sha256": "a63295f66f42974580ea31ced46b3040a78e075e6d11fc6ec7bb5c5d82472adf"
+      },
+      "thumbnail": {
+        "src": "photos/onsen-thumbnails/extra-28-996dc66975-320.webp",
+        "width": 320,
+        "height": 427,
+        "bytes": 30146,
+        "sha256": "1ded2ac2f19231c26462bf2f6a5607b871d0965f781294a1bd6fbcf251db7bc5",
+        "format": "webp",
+        "quality": 82
+      }
+    },
+    {
+      "source": {
+        "prefecture_code": "28",
+        "name_ja": "城崎温泉",
+        "src": "photos/extra-28-55fb03807f.webp",
+        "alt": "城崎溫泉實景：柳樹與溫泉街沿河景色",
+        "caption": "城崎溫泉：柳樹與溫泉街沿河景色",
+        "author": "Shift",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Stream_in_Kinosaki_Onsen_20110504.jpg",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      "master": {
+        "src": "photos/extra-28-55fb03807f.webp",
+        "width": 1600,
+        "height": 1065,
+        "bytes": 537548,
+        "sha256": "7fda71f892a82bc360853ba5036a86c4cfd7778457a9a9420a32d7ce63b9b802"
+      },
+      "thumbnail": {
+        "src": "photos/onsen-thumbnails/extra-28-55fb03807f-320.webp",
+        "width": 320,
+        "height": 213,
+        "bytes": 25892,
+        "sha256": "20f6754821747bf141540710870b529bd81c56dae99b3fd13ce654726a041449",
+        "format": "webp",
+        "quality": 82
+      }
+    },
+    {
+      "source": {
+        "prefecture_code": "32",
+        "name_ja": "温泉津温泉",
+        "src": "photos/extra-32-e98ae52448.webp",
+        "alt": "溫泉津溫泉實景：夜晚的溫泉街老街",
+        "caption": "溫泉津溫泉：夜晚的溫泉街老街",
+        "author": "Kuma83",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Yunotsuonsen01.jpg",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "master": {
+        "src": "photos/extra-32-e98ae52448.webp",
+        "width": 1600,
+        "height": 1067,
+        "bytes": 239118,
+        "sha256": "ec2ffbc28b516744445b0ff61d50111315cfc1a77549ce9ee5a1cb92c25cf64f"
+      },
+      "thumbnail": {
+        "src": "photos/onsen-thumbnails/extra-32-e98ae52448-320.webp",
+        "width": 320,
+        "height": 213,
+        "bytes": 14366,
+        "sha256": "77034e69e179e13b3fdb67aca57f9aac35d80cd8fd45b6167d39249de1fe43d8",
         "format": "webp",
         "quality": 82
       }
@@ -1844,6 +5555,35 @@
         "height": 213,
         "bytes": 16612,
         "sha256": "0a2dd8bbb32850a7ee2b13201c23255251333ec319d1047e0f78420a7b0240cf",
+        "format": "webp",
+        "quality": 82
+      }
+    },
+    {
+      "source": {
+        "prefecture_code": "35",
+        "name_ja": "湯田温泉",
+        "src": "photos/extra-35-c121d46ac7.webp",
+        "alt": "湯田溫泉實景：井上公園足湯亭",
+        "caption": "湯田溫泉：井上公園足湯亭",
+        "author": "Tzu-hsun Hsu",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Inoue_Park%2C_Yamaguchi_01.jpg",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "master": {
+        "src": "photos/extra-35-c121d46ac7.webp",
+        "width": 1600,
+        "height": 1200,
+        "bytes": 533200,
+        "sha256": "9c9eaaa76b7c6f0db7224ec50b7e1c6b78c7dae4cac18a5f4f2994bc1df15058"
+      },
+      "thumbnail": {
+        "src": "photos/onsen-thumbnails/extra-35-c121d46ac7-320.webp",
+        "width": 320,
+        "height": 240,
+        "bytes": 20256,
+        "sha256": "53a658947a22158996a5d324adaaedba1a61fd21ff68d705cd2a59ff35999572",
         "format": "webp",
         "quality": 82
       }
@@ -1902,6 +5642,35 @@
         "height": 213,
         "bytes": 12850,
         "sha256": "a8bfab467e481c09b56de4bd23677a47d239ff0bac0db3dc95ed6bb238b21971",
+        "format": "webp",
+        "quality": 82
+      }
+    },
+    {
+      "source": {
+        "prefecture_code": "37",
+        "name_ja": "こんぴら温泉郷",
+        "src": "photos/extra-37-37ad621b78.webp",
+        "alt": "琴平溫泉鄉（こんぴら溫泉鄉）實景：旅館敷島館外觀",
+        "caption": "琴平溫泉鄉（こんぴら溫泉鄉）：旅館敷島館外觀",
+        "author": "dlovins99",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Ryokan_%22Shikishimakan%22%2C_Kotohira%2C_Kagawa_-_Apr_12%2C_2023.jpg",
+        "license": "CC0 1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "master": {
+        "src": "photos/extra-37-37ad621b78.webp",
+        "width": 1600,
+        "height": 1200,
+        "bytes": 318314,
+        "sha256": "4451f2967582288d9669dec5d34541ccc5d2ea11a01480b8ea48d80342e352ab"
+      },
+      "thumbnail": {
+        "src": "photos/onsen-thumbnails/extra-37-37ad621b78-320.webp",
+        "width": 320,
+        "height": 240,
+        "bytes": 18900,
+        "sha256": "3ed1e7d1b4b391d97421ebfdd38959a1aebb4d92473d2fa2a948d5c81c8d4f30",
         "format": "webp",
         "quality": 82
       }
@@ -1989,6 +5758,296 @@
         "height": 213,
         "bytes": 24052,
         "sha256": "07246ef17c027d2ed5bd6866355b1dc411b2c79e89002461f104ac7c74f02906",
+        "format": "webp",
+        "quality": 82
+      }
+    },
+    {
+      "source": {
+        "prefecture_code": "44",
+        "name_ja": "別府温泉",
+        "src": "photos/extra-44-413a6af738.webp",
+        "alt": "別府溫泉實景：海景溫泉浴池",
+        "caption": "別府溫泉：海景溫泉浴池",
+        "author": "663highland",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Beppu_Onsen02n4272.jpg",
+        "license": "CC BY 2.5",
+        "license_url": "https://creativecommons.org/licenses/by/2.5"
+      },
+      "master": {
+        "src": "photos/extra-44-413a6af738.webp",
+        "width": 1600,
+        "height": 1067,
+        "bytes": 142284,
+        "sha256": "0f61bf6df27c50eeb41790f1c21e277219c38ee00691fef798f8a53de7e63ab0"
+      },
+      "thumbnail": {
+        "src": "photos/onsen-thumbnails/extra-44-413a6af738-320.webp",
+        "width": 320,
+        "height": 213,
+        "bytes": 8642,
+        "sha256": "afa138cd1676bcfba0dacd1fcd6e03fa636ded0041dabf71aed8ba91895eb780",
+        "format": "webp",
+        "quality": 82
+      }
+    },
+    {
+      "source": {
+        "prefecture_code": "44",
+        "name_ja": "別府温泉",
+        "src": "photos/extra-44-d151d8ec88.webp",
+        "alt": "別府溫泉實景：冒出湯煙的源泉櫓",
+        "caption": "別府溫泉：冒出湯煙的源泉櫓",
+        "author": "Miya.m",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Beppu_hotspring-well01.jpg",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      "master": {
+        "src": "photos/extra-44-d151d8ec88.webp",
+        "width": 1600,
+        "height": 1200,
+        "bytes": 251080,
+        "sha256": "382ed51a8d8efab6099a3451b988efa2cb2a4f0aee49331f0ec689104099b45e"
+      },
+      "thumbnail": {
+        "src": "photos/onsen-thumbnails/extra-44-d151d8ec88-320.webp",
+        "width": 320,
+        "height": 240,
+        "bytes": 13604,
+        "sha256": "94ce70713b45176c5c6939d1ba9eab5a6a4a22855f8cb6ab91804701d439f2f8",
+        "format": "webp",
+        "quality": 82
+      }
+    },
+    {
+      "source": {
+        "prefecture_code": "44",
+        "name_ja": "別府温泉",
+        "src": "photos/extra-44-f24e350f91.webp",
+        "alt": "別府溫泉實景：站前高等溫泉洋風建築",
+        "caption": "別府溫泉：站前高等溫泉洋風建築",
+        "author": "z tanuki",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Koutou_onsen_spa_%2C_%E9%A7%85%E5%89%8D%E9%AB%98%E7%AD%89%E6%B8%A9%E6%B3%89_-_panoramio.jpg",
+        "license": "CC BY 3.0",
+        "license_url": "https://creativecommons.org/licenses/by/3.0"
+      },
+      "master": {
+        "src": "photos/extra-44-f24e350f91.webp",
+        "width": 1067,
+        "height": 800,
+        "bytes": 178436,
+        "sha256": "3b1b0c9cf7ea38fc334fba0c63ecf23e3ffb4b15cfd7a63ac27f60c7b3baf554"
+      },
+      "thumbnail": {
+        "src": "photos/onsen-thumbnails/extra-44-f24e350f91-320.webp",
+        "width": 320,
+        "height": 240,
+        "bytes": 17268,
+        "sha256": "993575a25bc4d977ae01cf44e8430ad1a7b4029c239a86d9950bda2560ce7faf",
+        "format": "webp",
+        "quality": 82
+      }
+    },
+    {
+      "source": {
+        "prefecture_code": "44",
+        "name_ja": "別府温泉",
+        "src": "photos/extra-44-8d026f132e.webp",
+        "alt": "別府溫泉實景：湯煙四起的鐵輪溫泉街全景",
+        "caption": "別府溫泉：湯煙四起的鐵輪溫泉街全景",
+        "author": "松岡明芳",
+        "source_url": "https://commons.wikimedia.org/wiki/File:2020-02-24_Kannawa_Onsen_%E9%89%84%E8%BC%AA%E6%B8%A9%E6%B3%89%E5%85%A8%E6%99%AF_DSCF8631.jpg",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "master": {
+        "src": "photos/extra-44-8d026f132e.webp",
+        "width": 1600,
+        "height": 1067,
+        "bytes": 279870,
+        "sha256": "51ea546da08405dd2896b15fd0e7bdaa3cb9d36ed4b5355c3abc7847196b09b4"
+      },
+      "thumbnail": {
+        "src": "photos/onsen-thumbnails/extra-44-8d026f132e-320.webp",
+        "width": 320,
+        "height": 213,
+        "bytes": 14630,
+        "sha256": "8657d5354db1c5c4e42c5eb65c409a7f3085b1e23f1eb416903219c2b30f4140",
+        "format": "webp",
+        "quality": 82
+      }
+    },
+    {
+      "source": {
+        "prefecture_code": "44",
+        "name_ja": "別府温泉",
+        "src": "photos/extra-44-a4c4e95902.webp",
+        "alt": "別府溫泉實景：夕照中湯煙繚繞的別府街景",
+        "caption": "別府溫泉：夕照中湯煙繚繞的別府街景",
+        "author": "Unknown authorUnknown author",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Oita-Smoky_Steam_of_Beppu_Hot_Springs-xl.jpg",
+        "license": "CC BY 4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0"
+      },
+      "master": {
+        "src": "photos/extra-44-a4c4e95902.webp",
+        "width": 1600,
+        "height": 1119,
+        "bytes": 187324,
+        "sha256": "f79b92fedbf2460c48a69fa24856dac14a66175bf52676009c27bf263538b61b"
+      },
+      "thumbnail": {
+        "src": "photos/onsen-thumbnails/extra-44-a4c4e95902-320.webp",
+        "width": 320,
+        "height": 224,
+        "bytes": 8080,
+        "sha256": "ac83602ca32030e97d2e7cc88efac7ca1e7fd96756ccbc97f21e6b53b3491a55",
+        "format": "webp",
+        "quality": 82
+      }
+    },
+    {
+      "source": {
+        "prefecture_code": "44",
+        "name_ja": "別府温泉",
+        "src": "photos/extra-44-22568fa465.webp",
+        "alt": "別府溫泉實景：海地獄藍色溫泉池與湯煙",
+        "caption": "別府溫泉：海地獄藍色溫泉池與湯煙",
+        "author": "Bpcon98",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Umi_Jigoku_(Sea_Hell)_in_Beppu.jpg",
+        "license": "CC0 1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "master": {
+        "src": "photos/extra-44-22568fa465.webp",
+        "width": 1553,
+        "height": 1170,
+        "bytes": 183966,
+        "sha256": "8f1cf7d2af6012e899c966aa1d56395b10a78af9545f7f3e48d62e715b08bde4"
+      },
+      "thumbnail": {
+        "src": "photos/onsen-thumbnails/extra-44-22568fa465-320.webp",
+        "width": 320,
+        "height": 241,
+        "bytes": 12702,
+        "sha256": "09b3e4e1a9fa22d639986d02264afbcad1d7afdb8ec4d14c0bc85efbc7ff58ea",
+        "format": "webp",
+        "quality": 82
+      }
+    },
+    {
+      "source": {
+        "prefecture_code": "44",
+        "name_ja": "別府温泉",
+        "src": "photos/extra-44-65e01827e4.webp",
+        "alt": "別府溫泉實景：明礬溫泉湯煙與溫泉小屋",
+        "caption": "別府溫泉：明礬溫泉湯煙與溫泉小屋",
+        "author": "松岡明芳",
+        "source_url": "https://commons.wikimedia.org/wiki/File:2023-04-03_Myoban_Onsen%E3%80%81%E6%98%8E%E7%A4%AC%E6%B8%A9%E6%B3%89_DSCF0074.jpg",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "master": {
+        "src": "photos/extra-44-65e01827e4.webp",
+        "width": 1600,
+        "height": 1067,
+        "bytes": 539820,
+        "sha256": "2fe8ecda8e44105e35981985dc8be347e78c6816eab03b82d75717f8264c275b"
+      },
+      "thumbnail": {
+        "src": "photos/onsen-thumbnails/extra-44-65e01827e4-320.webp",
+        "width": 320,
+        "height": 213,
+        "bytes": 21172,
+        "sha256": "ea885c31aea65eca87e95c8b76639be05557977a6ba8fcd8bae18ca19c00b720",
+        "format": "webp",
+        "quality": 82
+      }
+    },
+    {
+      "source": {
+        "prefecture_code": "44",
+        "name_ja": "別府温泉",
+        "src": "photos/extra-44-52b672aa7c.webp",
+        "alt": "別府溫泉實景：鐵輪溫泉「鐵輪むし湯」",
+        "caption": "別府溫泉：鐵輪溫泉「鐵輪むし湯」",
+        "author": "Belle Equipe",
+        "source_url": "https://commons.wikimedia.org/wiki/File:KannawaMushiyu.jpg",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      "master": {
+        "src": "photos/extra-44-52b672aa7c.webp",
+        "width": 1600,
+        "height": 1000,
+        "bytes": 201770,
+        "sha256": "b98f0b1c50d2eb4a9a0d3b8b9ea96807ba7833be464c85542320eee9b48352dd"
+      },
+      "thumbnail": {
+        "src": "photos/onsen-thumbnails/extra-44-52b672aa7c-320.webp",
+        "width": 320,
+        "height": 200,
+        "bytes": 12622,
+        "sha256": "007d8e256923b9c1df50cf7c3edf171953494f73586f927801c4fae3809e4371",
+        "format": "webp",
+        "quality": 82
+      }
+    },
+    {
+      "source": {
+        "prefecture_code": "44",
+        "name_ja": "別府温泉",
+        "src": "photos/extra-44-7c8c0117ed.webp",
+        "alt": "別府溫泉實景：明礬溫泉茅葺湯之花小屋",
+        "caption": "別府溫泉：明礬溫泉茅葺湯之花小屋",
+        "author": "松岡明芳",
+        "source_url": "https://commons.wikimedia.org/wiki/File:2023-04-03_Myoban_Onsen%E3%80%81%E6%98%8E%E7%A4%AC%E6%B8%A9%E6%B3%89%E6%B9%AF%E3%81%AE%E8%8A%B1%E5%B0%8F%E5%B1%8B_DSCF0052.jpg",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "master": {
+        "src": "photos/extra-44-7c8c0117ed.webp",
+        "width": 1600,
+        "height": 1067,
+        "bytes": 573884,
+        "sha256": "f51c8eb090945c71ecc511a82be89172abe714edab31b2b11ab602382293d55a"
+      },
+      "thumbnail": {
+        "src": "photos/onsen-thumbnails/extra-44-7c8c0117ed-320.webp",
+        "width": 320,
+        "height": 213,
+        "bytes": 24536,
+        "sha256": "17c3fec6fccf0611c28c68acdbf2dc7ccc01f6bc03a0a751ec37a40a6c687a22",
+        "format": "webp",
+        "quality": 82
+      }
+    },
+    {
+      "source": {
+        "prefecture_code": "44",
+        "name_ja": "別府温泉",
+        "src": "photos/extra-44-19af12466e.webp",
+        "alt": "別府溫泉實景：夜晚燈火通明的竹瓦溫泉",
+        "caption": "別府溫泉：夜晚燈火通明的竹瓦溫泉",
+        "author": "z tanuki",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Takegawara_onsen_spa_%2C_%E7%AB%B9%E7%93%A6%E6%B8%A9%E6%B3%89_-_panoramio.jpg",
+        "license": "CC BY 3.0",
+        "license_url": "https://creativecommons.org/licenses/by/3.0"
+      },
+      "master": {
+        "src": "photos/extra-44-19af12466e.webp",
+        "width": 1600,
+        "height": 655,
+        "bytes": 158200,
+        "sha256": "5f3fd6100a879bb217d4afca46b9cd958b52673429be24bf64ca6b3c695dadd6"
+      },
+      "thumbnail": {
+        "src": "photos/onsen-thumbnails/extra-44-19af12466e-320.webp",
+        "width": 320,
+        "height": 131,
+        "bytes": 7886,
+        "sha256": "cced1e6a7ef92df98413591443d81a23560bb52a9e948c66b8e45607e20b5b09",
         "format": "webp",
         "quality": 82
       }

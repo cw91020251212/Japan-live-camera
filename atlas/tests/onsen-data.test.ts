@@ -1,7 +1,7 @@
 import {describe,it,expect} from 'vitest';
 import {existsSync} from 'node:fs';
 import {resolve} from 'node:path';
-import {CONFIRMED_FREE_BATHS,ONSEN_AREAS,ONSEN_LOCATIONS,ONSEN_PHOTOS,findOnsenArea,filterOnsenAreas,onsenVisualForArea,youtubeVideoId} from '../src/onsen-data';
+import {CONFIRMED_FREE_BATHS,ONSEN_AREAS,ONSEN_LOCATIONS,ONSEN_PHOTOS,findOnsenArea,filterOnsenAreas,onsenPhotosForArea,onsenVisualForArea,youtubeVideoId} from '../src/onsen-data';
 
 	describe('the integrated onsen atlas data',()=>{
 	  it('preserves all 79 source entries, their prefectures, source links, ranking claims and videos',()=>{
@@ -15,29 +15,36 @@ import {CONFIRMED_FREE_BATHS,ONSEN_AREAS,ONSEN_LOCATIONS,ONSEN_PHOTOS,findOnsenA
 
   it('shows a matching licensed outdoor photo or an explicit photo slot for every onsen area',()=>{
     const visuals=ONSEN_AREAS.map(onsenVisualForArea);
-    expect(ONSEN_PHOTOS).toHaveLength(71);
+    expect(ONSEN_PHOTOS).toHaveLength(211);
     const photoKeys=ONSEN_PHOTOS.map(photo=>`${photo.prefecture_code}:${photo.name_ja}`);
-    expect(new Set(photoKeys).size).toBe(ONSEN_PHOTOS.length);
+    expect(new Set(photoKeys).size).toBe(71);
+    expect(new Set(ONSEN_PHOTOS.map(photo=>photo.src)).size).toBe(ONSEN_PHOTOS.length);
     expect(ONSEN_PHOTOS.every(photo=>findOnsenArea(photo.prefecture_code,photo.name_ja))).toBe(true);
-	    expect(visuals.filter(visual=>visual?.kind==='photo')).toHaveLength(ONSEN_PHOTOS.length);
-	    expect(visuals.filter(visual=>visual?.kind==='pending-photo')).toHaveLength(ONSEN_AREAS.length-ONSEN_PHOTOS.length);
+    expect(ONSEN_PHOTOS.every(photo=>existsSync(resolve(process.cwd(),'public',photo.src)))).toBe(true);
+	    expect(visuals.filter(visual=>visual?.kind==='photo')).toHaveLength(71);
+	    expect(visuals.filter(visual=>visual?.kind==='pending-photo')).toHaveLength(8);
+	    expect(ONSEN_AREAS.filter(area=>onsenPhotosForArea(area).length>1).length).toBeGreaterThan(1);
 	    for(const [index,visual] of visuals.entries()){
 	      const area=ONSEN_AREAS[index];
-	      const matchingPhoto=ONSEN_PHOTOS.find(photo=>photo.prefecture_code===area.prefecture_code&&photo.name_ja===area.name_ja);
+	      const matchingPhotos=onsenPhotosForArea(area);
+	      const matchingPhoto=matchingPhotos[0];
 	      expect(visual?.kind, `${area.prefecture_code} ${area.name_ja}`).toBe(matchingPhoto?'photo':'pending-photo');
 	      if(visual?.kind!=='photo'){
 	        if(visual?.kind==='pending-photo')expect([visual.prefecture_code,visual.name_ja]).toEqual([area.prefecture_code,area.name_ja]);
 	        continue;
 	      }
 	      const photo=visual.photo;
+	      expect(photo).toEqual(matchingPhoto);
 	      expect([photo.prefecture_code,photo.name_ja]).toEqual([area.prefecture_code,area.name_ja]);
-	      expect(photo.historical).toBeFalsy();
-	      expect(photo.src).toMatch(/^photos\/[^/]+\.webp$/);
-	      expect(existsSync(resolve(process.cwd(),'public',photo.src)),photo.src).toBe(true);
-	      expect(photo.alt && photo.caption && photo.author).toBeTruthy();
-	      expect(photo.source_url).toMatch(/^https:\/\//);
-	      expect(photo.license_url).toMatch(/^https:\/\//);
-	      expect(photo.license).toBeTruthy();
+	      for(const item of matchingPhotos){
+	        expect(item.historical).toBeFalsy();
+	        expect(item.src).toMatch(/^photos\/[^/]+\.webp$/);
+	        expect(existsSync(resolve(process.cwd(),'public',item.src)),item.src).toBe(true);
+	        expect(item.alt && item.caption && item.author).toBeTruthy();
+	        expect(item.source_url).toMatch(/^https:\/\//);
+	        expect(item.license_url).toMatch(/^https:\/\//);
+	        expect(item.license).toBeTruthy();
+	      }
 	    }
 	  });
 

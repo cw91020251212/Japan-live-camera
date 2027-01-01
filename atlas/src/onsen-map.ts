@@ -3,7 +3,7 @@ import 'leaflet/dist/leaflet.css';
 import {ONSEN_DIRECTORY, filterOnsenDirectory, type OnsenDirectoryArea} from './onsen-directory-data';
 import {ONSEN_LOCATIONS} from './onsen-location-data';
 import {CONFIRMED_FREE_BATHS, BATH_LOCATIONS, type BathLocation} from './onsen-bath-data';
-import {onsenVisualForArea, type OnsenPhoto} from './onsen-photo-data';
+import {onsenPhotosForArea, onsenVisualForArea, type OnsenPhoto} from './onsen-photo-data';
 import {youtubeVideoId} from './onsen-url';
 import type {ConfirmedFreeBath, OnsenArea} from './onsen-data';
 import {createRequestGeneration} from './request-generation';
@@ -87,6 +87,16 @@ function addPhotoFigure(parent:HTMLElement,photo:OnsenPhoto,detail=false):void{
   caption.append(credit);figure.append(caption);parent.append(figure);
 }
 
+function addPhotoGallery(parent:HTMLElement,photos:OnsenPhoto[]):void{
+  const gallery=document.createElement('section');gallery.className='on-photo-gallery';
+  gallery.setAttribute('aria-label',photos.length>1?`溫泉相片集（${photos.length}張）`:'溫泉相片');
+  if(photos.length>1){
+    const heading=document.createElement('h3');heading.className='on-photo-gallery-heading';heading.textContent=`溫泉相片（${photos.length}張）`;gallery.append(heading);
+  }
+  for(const photo of photos)addPhotoFigure(gallery,photo,true);
+  parent.append(gallery);
+}
+
 function addPendingPhoto(parent:HTMLElement,area:Pick<OnsenDirectoryArea,'name_zh_hant'>,detail=false):void{
   const slot=document.createElement('div');slot.className=detail?'on-photo-pending on-photo-pending-detail':'on-photo-pending on-photo-pending-card';
   slot.setAttribute('role','img');slot.setAttribute('aria-label',`${area.name_zh_hant}室外實景照片待補`);
@@ -153,8 +163,8 @@ function renderAreaDetail(target:HTMLElement,area:OnsenArea|null):void{
   const japaneseTitle=document.createElement('span');japaneseTitle.className='on-detail-title-ja';japaneseTitle.lang='ja';japaneseTitle.textContent=` · ${area.name_ja}`;
   title.append(chineseTitle,japaneseTitle);target.append(title);
   const summary=document.createElement('p');summary.className='on-detail-summary';summary.textContent=area.summary_zh_hant;target.append(summary);
-  const visual=onsenVisualForArea(area);
-  if(visual?.kind==='photo')addPhotoFigure(target,visual.photo,true);
+  const photos=onsenPhotosForArea(area);
+  if(photos.length)addPhotoGallery(target,photos);
   else addPendingPhoto(target,area,true);
   const location=locationByArea.get(areaKey(area));
   const position=document.createElement('section');position.className='on-detail-section on-location-detail';
