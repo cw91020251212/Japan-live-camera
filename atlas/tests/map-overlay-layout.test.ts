@@ -69,6 +69,13 @@ describe('Atlas map inventory and shared overlay layout', () => {
     expect(castleCss).toContain('touch-action: pan-y');
   });
 
+  it('keeps the icon-only LIVE CAM basemap options readable in every interactive state', () => {
+    const mapCss = read('map-page.css');
+    expect(mapCss).toMatch(/\.ma-map-basemap-select option\s*\{[^}]*color:\s*var\(--ma-ink\);[^}]*background-color:\s*var\(--ma-paper\)/s);
+    expect(mapCss).toMatch(/\.ma-map-basemap-select option:hover,[^\{]*option:checked\s*\{[^}]*color:\s*#fff;[^}]*background-color:\s*#1d4ed8/s);
+    expect(mapCss).toContain('.ma-map-basemap-select:focus-visible{outline:3px solid #153fa4');
+  });
+
   it('aligns the prefecture map, mountain chooser, and their dropdowns to the same top-left pattern', () => {
     expect(prefectureCss).toMatch(/\.pa-toolbar\s*\{[^}]*top:\s*10px;[^}]*left:\s*10px/s);
     expect(prefectureCss).toMatch(/\.pa-toolbar>\.pa-picker\s*\{[^}]*margin-left:\s*94px/s);
