@@ -133,6 +133,23 @@
   border-color: #c8a284;
 }
 
+/* Desktop map and prefecture pages reserve their space for the page content. */
+@media (min-width: 769px) {
+  :root .site-header.map-site-header .header-inner,
+  :root[data-reading-size='xl'] .site-header.map-site-header .header-inner {
+    grid-template-columns: minmax(0, 1fr) auto auto auto;
+    grid-template-areas: 'brand size share guide';
+    grid-template-rows: minmax(52px, auto);
+  }
+  :root .site-header.map-site-header .reading-trigger { grid-area: size; }
+  .site-header.map-site-header .header-inner nav { display: none; }
+  .site-header.livecam-site-header ~ main .ma-map-stage:not(.is-fullscreen) {
+    height: auto;
+    min-height: 240px;
+    max-height: none;
+  }
+}
+
 /* ── Persistent Back Button ─────────────────────────────────────────────────── */
 .site-history-back-button {
   gap: 6px;

@@ -88,7 +88,7 @@ if(route.kind==='home'&&getGalleryPreferences().season==='all'){
     document.head.append(photo);
   }
 }
-	app.innerHTML=`<header class="site-header ${compactHeader?'map-site-header':'home-site-header'}"><div class="header-inner">
+	app.innerHTML=`<header class="site-header ${compactHeader?'map-site-header':'home-site-header'}${route.kind==='map'?' livecam-site-header':''}"><div class="header-inner">
 	  <a href="/" class="brand" aria-label="日本在望首頁"><img src="/icons/fuji-180.png" alt="" width="40" height="40"><b>日本在望</b></a>
 	  ${compactHeader?`<span class="map-header-place" aria-label="${mapPage?'目前地圖':(castlePage||mountainPage)?'目前專題':'目前地方'}：${mapLabel||placeLabel}">${mapLabel||placeLabel}</span>`:''}
 	  ${shareButtonMarkup}
